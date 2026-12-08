@@ -99,6 +99,14 @@ scripts/
 
 ## 发布到 GitHub Pages
 
-推到 GitHub 后：仓库 **Settings → Pages → Build and deployment → Source 选 GitHub Actions**，
-之后 `main` 分支每次 push 自动发布到
+仓库已配置好 **Deploy from a branch → `gh-pages` 分支**：`deploy.yml` 在每次 push 到 `main`
+后构建（带 `BASE_PATH=/<仓库名>/`），并把 `.vitepress/dist` 推到 `gh-pages` 分支，Pages 从该分支发布到
 `https://<用户名>.github.io/<仓库名>/`。
+
+> 为什么不用 Actions 直接部署（Source = GitHub Actions）？REST API 无法把 Pages 源切到
+> GitHub Actions（网页端专属），而 `GITHUB_TOKEN` 首次创建 Pages 站点会报
+> "Resource not accessible by integration"，所以走最稳的分支发布模式。若换仓库名，
+> 只需重新指向新仓库即可，`gh-pages` 分支由工作流自动维护。
+
+注意 `package-lock.json` 里的下载地址必须是公网 `registry.npmjs.org`（内网 mirror 的地址
+CI 无法访问），本地重新生成 lock 时留意 `npm config get registry`。
