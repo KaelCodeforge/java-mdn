@@ -43,7 +43,11 @@ jobs:
           node-version: '20'
           cache: npm
 
-      - run: npm ci
+      # runner 自带的 npm 10 在 npm ci 时会触发「Exit handler never called」崩溃，
+      # 导致 node_modules 残缺（vitepress 丢失）但退出码为 0，升级到 npm 11 规避
+      - run: npm install -g npm@11
+
+      - run: npm ci --no-audit --no-fund
       - run: python3 scripts/gen_compat.py
       - run: python3 scripts/doctest.py
 
