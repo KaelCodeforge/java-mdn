@@ -1,0 +1,149 @@
+/* 版式参考 MDN 的参考页：白底、蓝色链接、浅灰代码块、定义列表列成员 */
+
+:root {
+  --vp-c-brand-1: #0069c2;
+  --vp-c-brand-2: #0079d6;
+  --vp-c-brand-3: #0087e0;
+  --vp-font-family-base: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.vp-doc h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.vp-doc h2 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+  padding: 0 0 6px;
+  border-top: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.75;
+}
+
+/* 顶部面包屑：参考 / java.lang / String / equals */
+.crumbs {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}
+
+.crumbs a {
+  color: var(--vp-c-brand-1);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+/* 类页的成员列表：MDN 用 dt（名称）+ dd（一句说明） */
+.api-group {
+  font-size: 1.5rem !important;
+  margin-top: 2.5rem !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.api-list dt {
+  margin-top: 1.1rem;
+  font-weight: 600;
+}
+
+.api-list dt code {
+  font-size: 0.95em;
+  background: none;
+  padding: 0;
+}
+
+.api-list dd {
+  margin: 2px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 兼容性表格：列按 JDK 全部发行版展开，窄屏横向滚动 */
+.compat-scroll {
+  overflow-x: auto;
+  margin: 12px 0 8px;
+}
+
+.compat-table {
+  border-collapse: collapse;
+  font-size: 13px;
+  width: 100%;
+}
+
+.compat-table th,
+.compat-table td {
+  border: 1px solid var(--vp-c-divider);
+  padding: 5px 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.compat-table th {
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.compat-table th:first-child,
+.compat-table td:first-child {
+  text-align: left;
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.compat-legend {
+  margin: 0 0 20px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+/* 徽章 */
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: middle;
+}
+
+.badge--warn {
+  background: var(--vp-c-warning-soft);
+  color: var(--vp-c-warning-1);
+}
+
+.badge--danger {
+  background: var(--vp-c-danger-soft);
+  color: var(--vp-c-danger-1);
+}
+
+.badge--todo {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+
+/* 代码块与行内代码，贴近 MDN 的浅灰风格 */
+.vp-doc div[class*='language-'] {
+  border-radius: 6px;
+  margin: 16px 0;
+}
+
+.vp-doc code {
+  font-size: 0.875em;
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "title": "indent(int)",
+    "name": "indent",
+    "params": "int n",
+    "kind": "method",
+    "since": "12",
+    "summary": "按 n 调整每一行的缩进：n 为正时每行左侧补 n 个空格，为负时最多去掉 -n 个前导空白，同时把行尾统一成 \\n"
+  },
+  {
+    "title": "transform(Function)",
+    "name": "transform",
+    "params": "Function<? super String, ? extends R> f",
+    "kind": "method",
+    "since": "12",
+    "summary": "把本字符串作为参数交给给定函数，返回函数的结果，用于在链式调用中间插入一段自定义处理"
+  },
+  {
+    "title": "describeConstable()",
+    "name": "describeConstable",
+    "params": "",
+    "kind": "method",
+    "since": "12",
+    "summary": "返回包含本实例名义描述符的 Optional；字符串是常量，描述符就是它自己"
+  },
+  {
+    "title": "resolveConstantDesc(MethodHandles.Lookup)",
+    "name": "resolveConstantDesc",
+    "params": "MethodHandles.Lookup lookup",
+    "kind": "method",
+    "since": "12",
+    "summary": "把本实例解析为常量描述符，结果就是字符串本身，供常量 API 使用"
+  },
+  {
+    "title": "stripIndent()",
+    "name": "stripIndent",
+    "params": "",
+    "kind": "method",
+    "since": "15",
+    "summary": "去掉每行行首的最小公共缩进和行尾空白（附随空白），并把行尾统一成 \\n，用于处理文本块式的多行字符串"
+  },
+  {
+    "title": "translateEscapes()",
+    "name": "translateEscapes",
+    "params": "",
+    "kind": "method",
+    "since": "15",
+    "summary": "把字符串里的转义序列按字符串字面量规则翻译成真实字符，例如 \\n 变成换行、\\t 变成制表符；遇到无法识别的序列抛 IllegalArgumentException"
+  },
+  {
+    "title": "formatted(Object...)",
+    "name": "formatted",
+    "params": "Object... args",
+    "kind": "method",
+    "since": "15",
+    "summary": "以本字符串为格式串、用给定参数格式化，等价于 String.format(this, args)"
+  },
+  {
+    "title": "indexOf(int, int, int)",
+    "name": "indexOf",
+    "params": "int ch, int beginIndex, int endIndex",
+    "kind": "method",
+    "since": "21",
+    "summary": "返回指定字符在 [beginIndex, endIndex) 范围内第一次出现的索引，找不到返回 -1"
+  },
+  {
+    "title": "indexOf(String, int, int)",
+    "name": "indexOf",
+    "params": "String str, int beginIndex, int endIndex",
+    "kind": "method",
+    "since": "21",
+    "summary": "返回指定子串在 [beginIndex, endIndex) 范围内第一次出现的索引，找不到返回 -1"
+  },
+  {
+    "title": "splitWithDelimiters(String, int)",
+    "name": "splitWithDelimiters",
+    "params": "String regex, int limit",
+    "kind": "method",
+    "since": "21",
+    "summary": "按给定正则拆分字符串，返回长度是片段两倍的数组：偶数下标是拆出的片段，奇数下标是匹配到的分隔符"
+  }
+]

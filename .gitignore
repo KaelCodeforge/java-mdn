@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.vitepress/dist/
+.vitepress/cache/
+build/
+flaws.json
+.DS_Store

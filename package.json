@@ -1,0 +1,20 @@
+{
+  "name": "java-mdn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "以 Java 8 为基线的 Java 标准库中文参考（MDN 风格）",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "compat": "python3 scripts/gen_compat.py",
+    "doctest": "python3 scripts/doctest.py",
+    "doctest:check": "python3 scripts/doctest.py --check",
+    "flaws": "python3 scripts/flaws.py",
+    "verify": "npm run flaws && npm run doctest:check && npm run build"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
