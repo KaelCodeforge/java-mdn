@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -57,21 +55,12 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: npm run build
 
-      # enablement: 首次运行时自动开启 Pages（Source = GitHub Actions）
-      - uses: actions/configure-pages@v5
+      # Pages 用「Deploy from a branch → gh-pages」模式：把构建产物推到 gh-pages 分支发布。
+      # REST API 无法把 Source 设为 GitHub Actions（网页端专属），legacy 分支模式反而是最稳的路。
+      - name: 发布到 gh-pages 分支
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          enablement: true
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .vitepress/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .vitepress/dist
+          force_orphan: true
+          commit_message: "deploy ${{ github.sha }}"
