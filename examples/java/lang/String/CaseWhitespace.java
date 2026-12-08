@@ -28,7 +28,7 @@ public class CaseWhitespace {
         System.out.println("无可删时返回原对象：" + (clean.trim() == clean));
         String all = "   ";
         String r = all.trim();
-        System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，r == \"\"：" + (r == ""));
+        System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，equals(\"\")：" + r.equals(""));
 
         // ---------- stripLeading ----------
         section("strip-leading-basic");

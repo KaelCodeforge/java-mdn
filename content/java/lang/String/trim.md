@@ -30,7 +30,7 @@ public String trim()
 
 也就是说，"看起来是空白"的中文全角空格、NBSP **都不会被删**。要按 Unicode 空白判定，用 {{Jref java.lang.String#strip}}（Java 11，按 `Character.isWhitespace()` 判定，两者差异详见该页）。
 
-引用语义实测：无可删时 `trim()` 返回原对象；全空白串（如 `"   "`）的 `trim()` 结果 `== ""` 为 `true`。它只删首尾，不碰中间；`String` 不可变，原字符串不受影响。
+引用语义实测：无可删时 `trim()` 返回原对象；全空白串（如 `"   "`）的 `trim()` 结果 `equals("")` 为 `true`，但它和字面量 `""` 是否同一个对象取决于 JDK 实现（同为 JDK 8，8u201 是 `true`，更新的构建是 `false`），别依赖这个。它只删首尾，不碰中间；`String` 不可变，原字符串不受影响。
 
 ## 示例
 
@@ -72,8 +72,8 @@ System.out.println("无可删时返回原对象：" + (clean.trim() == clean));
 // => 无可删时返回原对象：true
 String all = "   ";
 String r = all.trim();
-System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，r == \"\"：" + (r == ""));
-// => 全空白 trim 后 isEmpty()：true，r == ""：true
+System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，equals(\"\")：" + r.equals(""));
+// => 全空白 trim 后 isEmpty()：true，equals("")：true
 
 // ---------- stripLeading ----------
 ```
