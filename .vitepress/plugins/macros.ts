@@ -94,7 +94,11 @@ function supported(since: string | null, version: string) {
   return a1 < b1 || (a1 === b1 && a2 <= b2) ? 'yes' : 'no'
 }
 
-const ICON: Record<string, string> = { yes: '✅', no: '❌', unknown: '❔' }
+const CELL: Record<string, string> = {
+  yes: '<span class="cbt cbt--yes" role="img" aria-label="可用">✓</span>',
+  no: '<span class="cbt cbt--no" role="img" aria-label="不可用">✕</span>',
+  unknown: '<span class="cbt cbt--unk" role="img" aria-label="未知">?</span>',
+}
 
 /** 显示名：方法一律带括号，构造器原本就带 */
 function label(e: CompatEntry) {
@@ -129,7 +133,14 @@ function renderCompat(arg: string) {
   const entries = arg.split(',').map((k) => lookup(k)).filter(Boolean)
   const rows = entries
     .map((e) => {
-      const cells = VERSIONS.map((v) => `<td>${ICON[supported(e.since, v)]}</td>`).join('')
+      let seenYes = false
+      const cells = VERSIONS.map((v) => {
+  const state = supported(e.since, v)
+  // 第一个「可用」的版本单独标出，一眼看出从哪个 JDK 开始提供
+  const first = state === 'yes' && !seenYes
+  if (state === 'yes') seenYes = true
+  return `<td${first ? ' class="cbt-first"' : ''}>${CELL[state]}</td>`
+}).join('')
       const dep = e.deprecated ? ' <span class="badge badge--danger">已废弃</span>' : ''
       return `<tr><td><code>${esc(label(e))}</code>${dep}</td>${cells}</tr>`
     })
@@ -140,11 +151,11 @@ function renderCompat(arg: string) {
   return `
 <div class="compat-scroll">
 <table class="compat-table">
-<thead><tr><th>语法</th>${VERSIONS.map((v) => `<th>${v}</th>`).join('')}</tr></thead>
+<thead><tr><th class="cbt-ver">JDK 版本</th>${VERSIONS.map((v) => `<th>${v}</th>`).join('')}</tr></thead>
 <tbody>${rows}</tbody>
 </table>
 </div>
-<p class="compat-legend">✅ 该版本可用 &nbsp;·&nbsp; ❌ 尚未提供${since}</p>
+<p class="compat-legend"><span class="cbt cbt--yes">✓</span> 该版本可用 &nbsp;·&nbsp; <span class="cbt cbt--no">✕</span> 尚未提供${since}</p>
 `
 }
 

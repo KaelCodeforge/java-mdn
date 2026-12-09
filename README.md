@@ -97,6 +97,21 @@ scripts/
 .github/workflows/     ci.yml（检查）、deploy.yml（发布到 Pages）
 ```
 
+## 视觉与主题
+
+科技感方向：网格 + 光晕背景、渐变强调色、玻璃拟态导航、深浅双模式。
+
+- **设计令牌**在 `.vitepress/theme/custom.css` 顶部：`:root` 是浅色（冷蓝灰），`.dark` 是深色（近黑蓝），
+  都映射到 VitePress 的 `--vp-c-*` 变量，所以组件、搜索框、代码复制按钮会自动跟随。
+- **默认深色**：`appearance: 'dark'`，右上角开关可切浅色，选择记在 localStorage。
+- **代码高亮**：shiki 双主题 `vitesse-light` / `vitesse-dark`，切模式时自动换。
+- **动效**：`.vitepress/theme/index.ts` 用 `IntersectionObserver` 给正文块做交错入场（首屏元素不动画）；
+  系统开启「减少动态效果」时全部关闭（`prefers-reduced-motion`），首页插画里的动画同理。
+- **静态资源**：`content/public/logo.svg`（导航图标 + favicon）、`hero-code.svg`（首页右侧插画，自带
+  CSS 动画，纯 SVG 无外部依赖）。
+- CSS 类契约：正文宏产出的 `.crumbs` / `.api-list` / `.compat-table` / `.cbt` / `.badge--*` 都在
+  `custom.css` 里有对应规则，改样式时别只改宏不改 CSS。
+
 ## 发布到 GitHub Pages
 
 仓库已配置好 **Deploy from a branch → `gh-pages` 分支**：`deploy.yml` 在每次 push 到 `main`

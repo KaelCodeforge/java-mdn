@@ -7,6 +7,9 @@ import { macros } from './plugins/macros'
 const ROOT = process.cwd()
 const compat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'compat.json'), 'utf8'))
 
+/** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */
+const base = process.env.BASE_PATH || '/'
+
 function pageExists(cls: string, slug: string) {
   return fs.existsSync(path.join(ROOT, 'content', ...cls.split('.'), slug + '.md'))
 }
@@ -43,7 +46,7 @@ function memberGroups(cls: string) {
 
 export default defineConfig({
   // GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径
-  base: process.env.BASE_PATH || '/',
+  base,
   site: process.env.SITE_URL || 'https://example.github.io/java-mdn/',
   lang: 'zh-CN',
   title: 'Java API 中文文档',
@@ -51,8 +54,14 @@ export default defineConfig({
     '以 Java 8 为基线的 Java 标准库中文参考：每个语法一页，示例与运行输出都由 JDK 8 真实执行。',
   srcDir: 'content',
   cleanUrls: true,
-  head: [['meta', { name: 'theme-color', content: '#ffffff' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#05070e' }],
+    // 主题 logo 会自动拼 base，head 里的绝对路径不会，得手动带上
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'logo.svg' }],
+  ],
+  appearance: 'dark',
   themeConfig: {
+    logo: '/logo.svg',
     nav: [
       { text: '参考', link: '/java/lang/String/' },
       { text: 'Java 8 不可用', link: '/java8' },
@@ -84,8 +93,9 @@ export default defineConfig({
     },
   },
   markdown: {
-    // MDN 的代码块不带行号
+    // MDN 的代码块不带行号；代码高亮深浅模式各用一套主题
     lineNumbers: false,
+    theme: { light: 'vitesse-light', dark: 'vitesse-dark' },
     config: (md) => {
       md.use(macros)
     },
