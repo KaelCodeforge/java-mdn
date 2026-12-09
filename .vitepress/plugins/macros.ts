@@ -94,8 +94,6 @@ function supported(since: string | null, version: string) {
   return a1 < b1 || (a1 === b1 && a2 <= b2) ? 'yes' : 'no'
 }
 
-/** 表头里单独加重的长期支持版本：读者主要按这几个版本判断能不能用 */
-const LTS = new Set(['8', '11', '17', '21', '25'])
 
 /** 显示名：方法一律带括号，构造器原本就带 */
 function label(e: CompatEntry) {
@@ -129,22 +127,17 @@ function esc(s: string) {
 function renderCompat(arg: string) {
   const entries = arg.split(',').map((k) => lookup(k)).filter(Boolean) as CompatEntry[]
 
+  const CELL: Record<string, string> = {
+    yes: '<td class="yes">✓</td>',
+    no: '<td class="no">—</td>',
+    unknown: '<td class="unk">?</td>',
+  }
+
   const rows = entries
     .map((e) => {
-      let started = false
-      // 每个版本一格，渲染成一小段灯带：可用是实心渐变，不可用是浅色轨道
-      const cells = VERSIONS.map((v) => {
-        const state = supported(e.since, v)
-        if (state === 'yes') {
-          const first = !started
-          started = true
-          return `<td class="on${first ? ' fst' : ''}"><i></i></td>`
-        }
-        return state === 'no' ? '<td><i></i></td>' : '<td class="unk"><i></i></td>'
-      }).join('')
+      const cells = VERSIONS.map((v) => CELL[supported(e.since, v)]).join('')
       const dep = e.deprecated ? '<span class="badge badge--danger">已废弃</span>' : ''
-      const since = e.since ? `<span class="cbt-since">${esc(e.since)}+</span>` : ''
-      return `<tr><td class="cbt-name"><code>${esc(label(e))}</code>${since}${dep}</td>${cells}</tr>`
+      return `<tr><td><code>${esc(label(e))}</code>${dep}</td>${cells}</tr>`
     })
     .join('')
 
@@ -152,18 +145,16 @@ function renderCompat(arg: string) {
     ? ` &nbsp;·&nbsp; 首次提供：JDK ${entries[0].since}`
     : ''
 
-  const head = VERSIONS
-    .map((v) => `<th${LTS.has(v) ? ' class="cbt-lts"' : ''}>${v}</th>`)
-    .join('')
+  const head = VERSIONS.map((v) => `<th>${v}</th>`).join('')
 
   return `
 <div class="compat-scroll">
 <table class="compat-table">
-<thead><tr><th class="cbt-ver">成员</th>${head}</tr></thead>
+<thead><tr><th>成员</th>${head}</tr></thead>
 <tbody>${rows}</tbody>
 </table>
 </div>
-<p class="compat-legend"><span class="cbt-key cbt-key--on"></span>该版本可用<span class="cbt-key"></span>尚未提供 &nbsp;·&nbsp; 表头加重的是 LTS 版本 &nbsp;·&nbsp; 共 ${VERSIONS.length} 个版本，表格可横向滚动${note}</p>
+<p class="compat-legend">✓ 可用 &nbsp;·&nbsp; — 尚未提供${note}</p>
 `
 }
 

@@ -606,21 +606,15 @@ body {
 }
 
 /* --------------------------------------------------------- 兼容性表格 */
-/* 26 个版本逐列排开：每行是一条连续色带，左边浅轨=尚未提供，右段实色=可用。
-   字号按正常正文大小给足，装不下就横向滚动（首列和表头都固定） */
+/* 就是一张普通表格：1px 线、表头浅底、格子居中；26 列放不下时横向滚动 */
 .compat-scroll {
-  position: relative;
   overflow-x: auto;
-  margin: 20px 0 10px;
-  border: 1px solid var(--jr-line-2);
-  border-radius: 16px;
-  background: var(--jr-surface);
-  box-shadow: var(--jr-shadow-card);
+  margin: 18px 0 8px;
   scrollbar-width: thin;
 }
 
 .compat-scroll::-webkit-scrollbar {
-  height: 10px;
+  height: 8px;
 }
 
 .compat-scroll::-webkit-scrollbar-thumb {
@@ -628,85 +622,36 @@ body {
   border-radius: 999px;
 }
 
-/* 还能往右滚时，右边缘渐隐，提示「后面还有版本」；滚到头就取消 */
-.compat-scroll.can-scroll-right {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-}
-
-.compat-scroll.can-scroll-right.can-scroll-left {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-}
-
-/* 26 列各留 33px，版本号才读得清；放不下就横向滚动（首列与表头固定） */
 .compat-table {
+  border-collapse: collapse;
   width: max-content;
   min-width: 100%;
-  border-collapse: separate;
-  border-collapse: separate;
-  border-spacing: 0;
+  font-size: 13px;
   font-family: var(--vp-font-family-mono);
 }
 
 .compat-table th,
 .compat-table td {
-  border: none;
-  padding: 0;
-  width: 33px;
+  border: 1px solid var(--jr-line);
+  padding: 7px 10px;
   text-align: center;
-}
-
-.compat-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 13px 0 11px;
-  background: var(--jr-surface-2);
-  color: var(--jr-ink-2);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  border-bottom: 1px solid var(--jr-line);
-}
-
-/* LTS 版本加重，判断「能不能用」主要看这几列 */
-.compat-table thead th.cbt-lts {
-  color: var(--jr-brand);
-  font-weight: 700;
-}
-
-.compat-table th.cbt-ver,
-.compat-table td.cbt-name {
-  position: sticky;
-  left: 0;
-  width: auto;
-  min-width: 170px;
-  padding-left: 16px;
-  padding-right: 18px;
-  text-align: left;
-  background: var(--jr-surface);
-  box-shadow: 1px 0 0 var(--jr-line);
   white-space: nowrap;
 }
 
-.compat-table th.cbt-ver {
-  z-index: 3;
+.compat-table th {
   background: var(--jr-surface-2);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--jr-ink-3);
+  color: var(--jr-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
-.compat-table td.cbt-name {
-  font-size: 14px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--jr-line);
+.compat-table th:first-child,
+.compat-table td:first-child {
+  text-align: left;
 }
 
-.compat-table td.cbt-name code {
-  font-size: 14px;
+.compat-table td:first-child code {
+  font-size: 13px;
   font-weight: 500;
   color: var(--jr-ink-1);
   background: none;
@@ -714,110 +659,32 @@ body {
   padding: 0;
 }
 
-.compat-table tbody td:not(.cbt-name) {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--jr-line);
-}
-
-.compat-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* 色带本体：格与格之间不留缝，整行连成一条 */
-.compat-table tbody td i {
-  display: block;
-  height: 12px;
-  margin: 0;
-  background: var(--jr-track);
-}
-
-.compat-table tbody td.on i {
-  background: linear-gradient(180deg, var(--jr-brand-2), var(--jr-brand));
-}
-
-/* 起点那一格换个色相，色带从紫跳到青蓝，起止位置一目了然 */
-.compat-table tbody td.on.fst i {
-  background: linear-gradient(180deg, var(--jr-brand-3), var(--jr-brand));
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.75);
-}
-
-.compat-table tbody td.unk i {
-  background: var(--vp-c-warning-soft);
-}
-
-/* 深色下底色太暗，轨道和色带都要提亮，否则整张表糊在背景里 */
-.dark .compat-table thead th,
-.dark .compat-table th.cbt-ver {
-  background: #111b2e;
-}
-
-.dark .compat-table tbody td i {
-  background: rgba(150, 180, 255, 0.22);
-}
-
-.dark .compat-table tbody td.on i {
-  background: linear-gradient(180deg, #5fe3ff, #3f8bff);
-}
-
-.dark .compat-table tbody td.on.fst i {
-  background: linear-gradient(180deg, #b58cff, #4f8bff);
-}
-
-/* 色带两端切圆角，中间不切，避免看起来像一串断开的小方块 */
-.compat-table tbody td.cbt-name + td i {
-  border-radius: 5px 0 0 5px;
-}
-
-.compat-table tbody td:last-child i {
-  border-radius: 0 5px 5px 0;
-}
-
-.compat-table tbody tr:hover td.cbt-name {
+.compat-table tbody tr:hover td {
   background: var(--jr-surface-2);
 }
 
-.compat-table tbody tr:hover td.on i {
-  filter: brightness(1.1);
+.compat-table td.yes {
+  color: #0f9d63;
+  font-weight: 600;
 }
 
-/* 1.7 与 8 之间：JDK 从 1.x 命名改成 8/9/10…，划一道线把两段分开 */
-.compat-table th:nth-child(10),
-.compat-table tbody td:nth-child(10) {
-  border-left: 1px solid var(--jr-line);
-}
-
-.cbt-since {
-  margin-left: 10px;
-  font-size: 12px;
+.compat-table td.no {
   color: var(--jr-ink-3);
+  opacity: 0.55;
 }
 
-/* 图例 */
+.compat-table td.unk {
+  color: var(--vp-c-warning-1);
+}
+
+.dark .compat-table td.yes {
+  color: #35e0a1;
+}
+
 .compat-legend {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   color: var(--jr-ink-3);
-  font-size: 13px;
-}
-
-.cbt-key {
-  display: inline-block;
-  width: 20px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--jr-track);
-}
-
-.cbt-key:not(:first-child) {
-  margin-left: 12px;
-}
-
-.cbt-key--on {
-  background: linear-gradient(180deg, var(--jr-brand-2), var(--jr-brand));
+  font-size: 12.5px;
 }
 
 /* ------------------------------------------------------------- 分页导航 */
