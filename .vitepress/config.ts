@@ -55,14 +55,14 @@ export default defineConfig({
   srcDir: 'content',
   cleanUrls: true,
   head: [
-    ['meta', { name: 'theme-color', content: '#05070e' }],
+    ['meta', { name: 'theme-color', content: '#f5f7fc' }],
     // 主题 logo 会自动拼 base，head 里的绝对路径不会，得手动带上
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'logo.svg' }],
   ],
-  appearance: 'dark',
+  // 只要一套浅色主题：不渲染深/浅色切换开关
+  appearance: false,
   themeConfig: {
     logo: '/logo.svg',
-    nav: [{ text: '参考', link: '/java/lang/String/' }],
     // MDN 右侧是「在本页」，章节层级只到 h3
     outline: { label: '在本页', level: [2, 3] },
     docFooter: { prev: '上一节', next: '下一节' },
@@ -74,19 +74,6 @@ export default defineConfig({
           items: [{ text: '概述', link: '/java/lang/String/' }, ...memberGroups('java.lang.String')],
         },
       ],
-    },
-    search: {
-      provider: 'local',
-      options: {
-        translations: {
-          button: { buttonText: '搜索语法', buttonAriaLabel: '搜索语法' },
-          modal: {
-            noResultsText: '没有找到结果',
-            resetButtonTitle: '清除',
-            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
-          },
-        },
-      },
     },
   },
   markdown: {
