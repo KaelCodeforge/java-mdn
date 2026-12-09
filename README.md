@@ -111,7 +111,7 @@ scripts/
   系统开启「减少动态效果」时全部关闭（`prefers-reduced-motion`），首页插画里的动画同理。
 - **静态资源**：`content/public/logo.svg`（导航图标 + favicon）、`hero-code.svg`（首页右侧插画，自带
   CSS 动画，纯 SVG 无外部依赖）。
-- CSS 类契约：正文宏产出的 `.crumbs` / `.api-list` / `.compat-table` / `.cbt` / `.badge--*` 都在
+- CSS 类契约：正文宏产出的 `.crumbs` / `.api-list` / `.compat-table`（灯带用 `td.on` / `.fst` / `.unk`） / `.cbt-key` / `.badge--*` 都在
   `custom.css` 里有对应规则，改样式时别只改宏不改 CSS。
 
 ## 发布到 GitHub Pages

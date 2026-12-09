@@ -94,11 +94,8 @@ function supported(since: string | null, version: string) {
   return a1 < b1 || (a1 === b1 && a2 <= b2) ? 'yes' : 'no'
 }
 
-const CELL: Record<string, string> = {
-  yes: '<span class="cbt cbt--yes" role="img" aria-label="可用">✓</span>',
-  no: '<span class="cbt cbt--no" role="img" aria-label="不可用">✕</span>',
-  unknown: '<span class="cbt cbt--unk" role="img" aria-label="未知">?</span>',
-}
+/** 表头里单独加重的长期支持版本：读者主要按这几个版本判断能不能用 */
+const LTS = new Set(['8', '11', '17', '21', '25'])
 
 /** 显示名：方法一律带括号，构造器原本就带 */
 function label(e: CompatEntry) {
@@ -130,32 +127,43 @@ function esc(s: string) {
 
 /** 兼容表：逐列列出每个 JDK 版本的支持情况 */
 function renderCompat(arg: string) {
-  const entries = arg.split(',').map((k) => lookup(k)).filter(Boolean)
+  const entries = arg.split(',').map((k) => lookup(k)).filter(Boolean) as CompatEntry[]
+
   const rows = entries
     .map((e) => {
-      let seenYes = false
+      let started = false
+      // 每个版本一格，渲染成一小段灯带：可用是实心渐变，不可用是浅色轨道
       const cells = VERSIONS.map((v) => {
-  const state = supported(e.since, v)
-  // 第一个「可用」的版本单独标出，一眼看出从哪个 JDK 开始提供
-  const first = state === 'yes' && !seenYes
-  if (state === 'yes') seenYes = true
-  return `<td${first ? ' class="cbt-first"' : ''}>${CELL[state]}</td>`
-}).join('')
-      const dep = e.deprecated ? ' <span class="badge badge--danger">已废弃</span>' : ''
-      return `<tr><td><code>${esc(label(e))}</code>${dep}</td>${cells}</tr>`
+        const state = supported(e.since, v)
+        if (state === 'yes') {
+          const first = !started
+          started = true
+          return `<td class="on${first ? ' fst' : ''}"><i></i></td>`
+        }
+        return state === 'no' ? '<td><i></i></td>' : '<td class="unk"><i></i></td>'
+      }).join('')
+      const dep = e.deprecated ? '<span class="badge badge--danger">已废弃</span>' : ''
+      const since = e.since ? `<span class="cbt-since">${esc(e.since)}+</span>` : ''
+      return `<tr><td class="cbt-name"><code>${esc(label(e))}</code>${since}${dep}</td>${cells}</tr>`
     })
     .join('')
-  const since = entries.length === 1 && entries[0].since
+
+  const note = entries.length === 1 && entries[0]?.since
     ? ` &nbsp;·&nbsp; 首次提供：JDK ${entries[0].since}`
     : ''
+
+  const head = VERSIONS
+    .map((v) => `<th${LTS.has(v) ? ' class="cbt-lts"' : ''}>${v}</th>`)
+    .join('')
+
   return `
 <div class="compat-scroll">
 <table class="compat-table">
-<thead><tr><th class="cbt-ver">JDK 版本</th>${VERSIONS.map((v) => `<th>${v}</th>`).join('')}</tr></thead>
+<thead><tr><th class="cbt-ver">成员</th>${head}</tr></thead>
 <tbody>${rows}</tbody>
 </table>
 </div>
-<p class="compat-legend"><span class="cbt cbt--yes">✓</span> 该版本可用 &nbsp;·&nbsp; <span class="cbt cbt--no">✕</span> 尚未提供${since}</p>
+<p class="compat-legend"><span class="cbt-key cbt-key--on"></span>该版本可用<span class="cbt-key"></span>尚未提供 &nbsp;·&nbsp; 表头加重的是 LTS 版本${note}</p>
 `
 }
 

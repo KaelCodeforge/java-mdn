@@ -22,6 +22,7 @@
   --jr-glow: rgba(31, 94, 255, 0.16);
   --jr-glow-2: rgba(0, 145, 224, 0.14);
   --jr-code-bg: #f6f8ff;
+  --jr-track: rgba(13, 26, 51, 0.12);
   --jr-grid: rgba(13, 26, 51, 0.075);
   --jr-shadow-card: 0 1px 2px rgba(10, 20, 40, 0.04), 0 12px 28px -22px rgba(10, 20, 40, 0.35);
 
@@ -82,6 +83,7 @@
   --jr-glow: rgba(80, 140, 255, 0.28);
   --jr-glow-2: rgba(53, 224, 255, 0.2);
   --jr-code-bg: #070b16;
+  --jr-track: rgba(150, 180, 255, 0.16);
   --jr-grid: rgba(150, 180, 255, 0.16);
   --jr-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 40px -30px rgba(0, 0, 0, 0.9);
 
@@ -604,6 +606,7 @@ body {
 }
 
 /* --------------------------------------------------------- 兼容性表格 */
+/* 26 个版本逐列排开，做成一条时间轴灯带：亮格=可用，浅轨=尚未提供 */
 .compat-scroll {
   overflow-x: auto;
   margin: 18px 0 10px;
@@ -624,71 +627,70 @@ body {
 }
 
 .compat-table {
+  width: max-content;
+  min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  width: 100%;
-  /* 26 个版本列不能挤成一条线：给最小宽度，窄屏靠横向滚动 */
-  min-width: max-content;
-  font-size: 12.5px;
   font-family: var(--vp-font-family-mono);
 }
 
 .compat-table th,
 .compat-table td {
   border: none;
-  border-bottom: 1px solid var(--jr-line);
-  padding: 7px 7px;
+  padding: 0;
+  width: 27px;
   text-align: center;
-  white-space: nowrap;
-  min-width: 34px;
 }
 
 .compat-table thead th {
   position: sticky;
   top: 0;
   z-index: 2;
+  padding: 9px 0 8px;
   background: var(--jr-surface-2);
   color: var(--jr-ink-3);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  backdrop-filter: blur(8px);
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--jr-line);
 }
 
-.compat-table thead th.cbt-ver {
-  text-align: left;
-  padding-left: 14px;
-  letter-spacing: 0.02em;
-  color: var(--jr-ink-2);
+/* LTS 版本在表头上加重，判断「能不能用」主要看这几列 */
+.compat-table thead th.cbt-lts {
+  color: var(--jr-brand);
+  font-weight: 700;
 }
 
-.compat-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.compat-table tbody tr:hover td {
-  background: var(--jr-surface-2);
-}
-
-.compat-table th:first-child,
-.compat-table td:first-child {
+.compat-table th.cbt-ver,
+.compat-table td.cbt-name {
   position: sticky;
   left: 0;
-  z-index: 1;
-  text-align: left;
+  width: auto;
+  min-width: 168px;
   padding-left: 14px;
   padding-right: 14px;
+  text-align: left;
   background: var(--jr-surface);
   box-shadow: 1px 0 0 var(--jr-line);
   white-space: nowrap;
 }
 
-.compat-table thead th:first-child {
+.compat-table th.cbt-ver {
   z-index: 3;
   background: var(--jr-surface-2);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.compat-table td:first-child code {
+.compat-table td.cbt-name {
+  font-size: 12.5px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--jr-line);
+}
+
+.compat-table td.cbt-name code {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--jr-ink-1);
@@ -697,56 +699,85 @@ body {
   padding: 0;
 }
 
-/* 单元格符号 */
-.cbt {
-  display: inline-block;
-  font-size: 13px;
-  line-height: 1;
-  font-weight: 700;
+/* 灯带本体：每格一小段，连起来就是该成员可用的版本区间 */
+.compat-table tbody td:not(.cbt-name) {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--jr-line);
 }
 
-.cbt--yes {
-  color: #12b76a;
-  text-shadow: 0 0 12px rgba(18, 183, 106, 0.45);
+.compat-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
-.dark .cbt--yes {
-  color: #35e0a1;
-  text-shadow: 0 0 14px rgba(53, 224, 161, 0.55);
+.compat-table tbody td i {
+  display: block;
+  height: 9px;
+  margin: 0 1.5px;
+  border-radius: 2.5px;
+  background: var(--jr-track);
 }
 
-.cbt--no {
+.compat-table tbody td.on i {
+  background: linear-gradient(180deg, var(--jr-brand-2), var(--jr-brand));
+}
+
+/* 起点那一格单独点亮，一眼看出「从哪个版本开始有」 */
+.compat-table tbody td.on.fst i {
+  border-radius: 4px 2.5px 2.5px 4px;
+  box-shadow: 0 0 0 1px var(--jr-brand), 0 0 14px var(--jr-glow);
+}
+
+.compat-table tbody td.unk i {
+  background: var(--vp-c-warning-soft);
+}
+
+.compat-table tbody tr:hover td.cbt-name {
+  background: var(--jr-surface-2);
+}
+
+.compat-table tbody tr:hover td.on i {
+  filter: brightness(1.12);
+}
+
+/* 1.7 与 8 之间：JDK 从 1.x 命名改成 8/9/10…，划一道线把两段分开 */
+.compat-table th:nth-child(10),
+.compat-table tbody td:nth-child(10) {
+  border-left: 1px solid var(--jr-line);
+}
+
+.cbt-since {
+  margin-left: 8px;
+  font-size: 10.5px;
   color: var(--jr-ink-3);
-  opacity: 0.32;
-  font-weight: 500;
 }
 
-.cbt--unk {
-  color: var(--vp-c-warning-1);
-}
-
-/* 「首次可用」的那一格单独标出来 */
-.compat-table td.cbt-first {
-  position: relative;
-  background: var(--vp-c-brand-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jr-brand) 34%, transparent);
-}
-
-.compat-table td.cbt-first::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--jr-brand), var(--jr-brand-2));
-}
-
+/* 图例 */
 .compat-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 0 0 22px;
   color: var(--jr-ink-3);
   font-size: 12px;
   font-family: var(--vp-font-family-mono);
+}
+
+.cbt-key {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  border-radius: 2.5px;
+  background: var(--jr-track);
+}
+
+.cbt-key:not(:first-child) {
+  margin-left: 10px;
+}
+
+.cbt-key--on {
+  background: linear-gradient(180deg, var(--jr-brand-2), var(--jr-brand));
 }
 
 /* ------------------------------------------------------------- 分页导航 */
