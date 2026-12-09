@@ -42,17 +42,38 @@ function initReveal(): void {
   for (const el of items) io.observe(el)
 }
 
+/** 兼容表比内容区宽，能往右滚时给边缘加渐隐，提示后面还有版本 */
+function initCompatScroll(): void {
+  for (const el of document.querySelectorAll<HTMLElement>('.compat-scroll')) {
+    if (el.dataset.scrollInit === '1') continue
+    el.dataset.scrollInit = '1'
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      el.classList.toggle('can-scroll-left', el.scrollLeft > 4)
+      el.classList.toggle('can-scroll-right', max > 4 && el.scrollLeft < max - 4)
+    }
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update, { passive: true })
+    update()
+  }
+}
+
+function setupPage(): void {
+  initReveal()
+  initCompatScroll()
+}
+
 export default {
   extends: DefaultTheme,
   enhanceApp({ router }) {
     if (typeof window === 'undefined') return
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initReveal, { once: true })
+      document.addEventListener('DOMContentLoaded', setupPage, { once: true })
     } else {
-      initReveal()
+      setupPage()
     }
     router.onAfterRouteChanged = () => {
-      window.requestAnimationFrame(initReveal)
+      window.requestAnimationFrame(setupPage)
     }
   },
 } satisfies Theme

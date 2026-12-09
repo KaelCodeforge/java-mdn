@@ -163,7 +163,7 @@ function renderCompat(arg: string) {
 <tbody>${rows}</tbody>
 </table>
 </div>
-<p class="compat-legend"><span class="cbt-key cbt-key--on"></span>该版本可用<span class="cbt-key"></span>尚未提供 &nbsp;·&nbsp; 表头加重的是 LTS 版本${note}</p>
+<p class="compat-legend"><span class="cbt-key cbt-key--on"></span>该版本可用<span class="cbt-key"></span>尚未提供 &nbsp;·&nbsp; 表头加重的是 LTS 版本 &nbsp;·&nbsp; 共 ${VERSIONS.length} 个版本，表格可横向滚动${note}</p>
 `
 }
 
