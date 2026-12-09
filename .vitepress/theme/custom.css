@@ -156,6 +156,18 @@ body {
   color: var(--jr-brand) !important;
 }
 
+/* VitePress 默认把深/浅色开关折进「⋯」菜单（<1280px）。本站没有导航项和社交链接，
+   那个菜单里只剩开关本身，不如让开关一直露出来，别让用户以为没有这个功能 */
+@media (min-width: 768px) {
+  .VPNavBarAppearance {
+    display: flex !important;
+  }
+
+  .VPNavBarExtra {
+    display: none !important;
+  }
+}
+
 /* 侧栏 */
 .VPSidebar {
   background: linear-gradient(180deg, var(--jr-bg) 0%, var(--jr-bg-alt) 100%);

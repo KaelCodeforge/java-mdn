@@ -101,12 +101,12 @@ scripts/
 
 科技感方向：网格 + 光晕背景、渐变强调色、玻璃拟态导航。
 
-- **只有一套浅色主题**：`appearance: false`，不渲染深/浅切换开关。`custom.css` 里的 `.dark` 令牌先留着，
-  将来要恢复深色只需把 `appearance` 改回 `'dark'`，CSS 不用动。
+- **深/浅双模式**：`appearance: true`，默认跟随系统，右上角开关切换，选择记在 localStorage；
+  两套令牌分别在 `:root`（浅色）与 `.dark`（深色）。
 - **设计令牌**在 `.vitepress/theme/custom.css` 顶部：`:root` 的 `--jr-*` 映射到 VitePress 的 `--vp-c-*`，
   组件与代码复制按钮会自动跟随。
 - **代码高亮**：shiki 双主题 `vitesse-light` / `vitesse-dark`（当前只用 light）。
-- **导航**：只保留 logo 与站点名，没有 nav 项；`themeConfig.search` 已移除，站内不提供搜索。
+- **导航**：只保留 logo 与站点名，没有 nav 项；站内搜索用 VitePress 本地索引（`themeConfig.search`）。
 - **动效**：`.vitepress/theme/index.ts` 用 `IntersectionObserver` 给正文块做交错入场（首屏元素不动画）；
   系统开启「减少动态效果」时全部关闭（`prefers-reduced-motion`），首页插画里的动画同理。
 - **静态资源**：`content/public/logo.svg`（导航图标 + favicon）、`hero-code.svg`（首页右侧插画，自带
