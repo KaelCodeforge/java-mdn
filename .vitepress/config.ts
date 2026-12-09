@@ -62,10 +62,7 @@ export default defineConfig({
   appearance: 'dark',
   themeConfig: {
     logo: '/logo.svg',
-    nav: [
-      { text: '参考', link: '/java/lang/String/' },
-      { text: 'Java 8 不可用', link: '/java8' },
-    ],
+    nav: [{ text: '参考', link: '/java/lang/String/' }],
     // MDN 右侧是「在本页」，章节层级只到 h3
     outline: { label: '在本页', level: [2, 3] },
     docFooter: { prev: '上一节', next: '下一节' },
