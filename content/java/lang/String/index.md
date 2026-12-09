@@ -119,6 +119,5 @@ System.out.println("equalsIgnoreCase(APPLE) = " + m.equalsIgnoreCase("APPLE"));
 
 ## 参见
 
-- [Java 8 里没有的 String 语法](/java8)
 - [equals](/java/lang/String/equals) —— 内容比较的正确方式
 - [strip](/java/lang/String/strip) —— 去掉首尾空白，按 `Character.isWhitespace()` 判定

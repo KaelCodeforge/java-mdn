@@ -12,14 +12,11 @@ hero:
     - theme: brand
       text: 浏览 java.lang.String
       link: /java/lang/String/
-    - theme: alt
-      text: Java 8 里没有的语法
-      link: /java8
 
 features:
   - icon: '01'
     title: 以 Java 8 为基线
-    details: 每个语法都标明从哪个版本开始可用，Java 8 用不了的单独列出，一眼能认出来。
+    details: 每个语法都标明从哪个版本开始可用，版本兼容表里一眼能认出来。
   - icon: '02'
     title: 示例不是手写的
     details: examples/**.java 里的代码由 scripts/doctest.py 用真实 JDK 编译运行，输出原样注入文档，CI 里逐块校验。
