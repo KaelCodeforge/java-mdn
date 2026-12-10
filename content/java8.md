@@ -14,4 +14,4 @@
 | `formatted()` / `stripIndent()` / `translateEscapes()` | Java 15 | `String.format(...)`；`trim()`；`StringEscapeUtils` 或手写 |
 | `indexOf(..., int, int)`（三参范围版）/ `splitWithDelimiters()` | Java 21 | `indexOf(ch, from)` 后自己判断边界；循环里记下正则匹配到的分隔符 |
 
-每篇成员页只描述方法本身的行为；Java 8 项目里遇到这些写法，按上表第三列自己写替代实现。
+每篇成员小节只描述方法本身的行为；Java 8 项目里遇到这些写法，按上表第三列自己写替代实现。

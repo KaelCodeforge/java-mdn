@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """构建期质量检查，等价于 MDN 的「flaws」：把每页缺什么列出来，并写进 flaws.json。
 
-检查项：
-1. frontmatter 必须有 title、compat；
-2. compat 外键必须能在 data/compat.json 里解析到；
-3. 必备小节：## 说明 / ## 返回值 / ## 示例 / ## 相关（有参数的方法还要 ## 参数）；
-4. `java8: false` 的语法必须有 ## Java 8 等价写法；
-5. 示例必须已由 scripts/doctest.py 注入真实输出，不能还是空壳；
-6. 统计每个类的页面覆盖率（86 个成员里写了几页）。
+页面粒度是「一个类一页 + 页内锚点」，所以只有两类页面，各有各的门槛：
+- 成品类页：## 描述 / {{Members}} / {{Compat}} + 至少一段已注入的 doctest；
+  并且类页里每个成员小节（### 名字 {#锚点}）都要有定义段和 doctest；
+- 骨架页（stub: true）：声明块 / {{Members}} / {{Compat}}，且不允许出现 doctest（正文还没写）。
+
+四类结构守卫：
+- 孤儿页：content 里有这个 .md、却不是任何类的 index.md（成员已并入类页）；
+- 孤儿锚点：类页里写了 `{#锚点}`，但 compat.json 里没有这个成员；
+- JDK 8 反射里有、人工清单里缺的成员：真缺口；
+- 人工清单标了 java8=true、JDK 8 反射里却没有的成员：版本标注错了。
 """
 import json
 import re
@@ -17,10 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 COMPAT = json.loads((ROOT / 'data' / 'compat.json').read_text(encoding='utf-8'))
+LANG = ROOT / 'data' / 'lang-types.json'
 
-# 页面骨架对齐 MDN 参考页：语法（含参数/返回值）→ 描述 → 示例 → 兼容性 → 参见
-REQUIRED = ['## 语法', '## 描述', '## 返回值', '## 示例', '## 版本兼容性', '## 参见']
-PLACEHOLDER = '<!-- doctest'
+CLASS_REQUIRED = ['## 描述', '{{Members', '{{Compat']
+STUB_REQUIRED = ['## 语法', '{{Members', '{{Compat']
+
+# 成员小节标题：`### isBlank() {#isBlank}`，锚点由 scripts/merge_members.py 写入
+SECTION_RE = re.compile(r'^### .+? \{#([A-Za-z0-9_\-]+)\}\s*$', re.M)
+# 分组锚点（## 构造函数 {#group-constructors}）不算成员小节
+GROUP_PREFIX = 'group-'
 
 
 def frontmatter(text: str) -> dict:
@@ -43,72 +51,171 @@ def resolve(key: str):
     return klass if not member else klass['members'].get(member)
 
 
+def class_dir(cls: str) -> Path:
+    """java.lang.String -> content/java/lang/String"""
+    return CONTENT.joinpath(*cls.split('.'))
+
+
+def anchor_of(m: dict) -> str:
+    """成员在类页里的锚点：合并页（一组重载共用一个页面）用页面 slug"""
+    return m.get('page') or m['slug']
+
+
+def sections(text: str):
+    """切出类页里的成员小节：[(锚点, 正文行列表)]"""
+    out = []
+    cur = None
+    for line in text.split('\n'):
+        m = SECTION_RE.match(line)
+        if m:
+            cur = (m.group(1), [])
+            out.append(cur)
+            continue
+        if line.startswith('## ') or line.startswith('### '):
+            cur = None
+            continue
+        if cur is not None:
+            cur[1].append(line)
+    return out
+
+
+def check_section(rel, anchor, body, issues):
+    """一个成员小节：要有定义段，也要有真实跑过的示例"""
+    text = '\n'.join(body)
+    prose = [ln for ln in body if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
+    if not prose:
+        issues.append((f'{rel}#{anchor}', 'error', '成员小节没有定义段'))
+    if '<!-- doctest' not in text:
+        issues.append((f'{rel}#{anchor}', 'error', '成员小节没有 doctest 代码块'))
+    elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
+        issues.append((f'{rel}#{anchor}', 'error', 'doctest 块是空的，先跑 npm run doctest'))
+
+
+def check_class_page(rel, text, stub, cls, issues):
+    if stub:
+        for need in STUB_REQUIRED:
+            if need not in text:
+                issues.append((rel, 'error', f'骨架页缺少「{need}」'))
+        if '```java' not in text:
+            issues.append((rel, 'error', '骨架页缺少类型声明代码块'))
+        if '<!-- doctest' in text:
+            issues.append((rel, 'error', '骨架页不该有 doctest：要么补正文并去掉 stub，要么别放示例'))
+        return 0
+
+    for need in CLASS_REQUIRED:
+        if need not in text:
+            issues.append((rel, 'error', f'类页缺少「{need}」'))
+    if '<!-- doctest' not in text:
+        issues.append((rel, 'error', '成品类页没有任何 doctest'))
+    elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
+        issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
+
+    # 成员小节：锚点必须是 compat.json 里的成员，每条都要有定义段和示例
+    valid = {anchor_of(m) for m in COMPAT[cls]['members'].values()}
+    for anchor, body in sections(text):
+        if anchor.startswith(GROUP_PREFIX):
+            continue
+        if anchor not in valid:
+            issues.append((f'{rel}#{anchor}', 'error',
+                           '孤儿锚点：compat.json 里没有这个成员，左栏和正文都链不到它'))
+            continue
+        check_section(rel, anchor, body, issues)
+
+
+def check_orphans(issues):
+    """content 里有 .md、却不是任何类的 index.md：成员已并入类页，这类页面永远点不到。"""
+    java = CONTENT / 'java'
+    if not java.is_dir():
+        return
+    for md in sorted(java.rglob('*.md')):
+        if md.name == 'index.md':
+            continue                       # 包索引页 / 类页，按目录存在即合法
+        issues.append((md.relative_to(CONTENT).as_posix(), 'error',
+                       '孤儿页：成员应该写进类页的成员小节，不再单独开页面'))
+
+
+def check_reflection(warnings, issues):
+    """人工清单与 JDK 8 反射互校：缺口要报错，版本标注也要对得上。"""
+    if not LANG.exists():
+        warnings.append('data/lang-types.json 缺失，跳过反射交叉校验（先跑 npm run lang）')
+        return
+    types = json.loads(LANG.read_text(encoding='utf-8'))
+    for cls, klass in COMPAT.items():
+        refl_type = types.get(cls)
+        if not refl_type:
+            continue
+        declared = {m['name'] for m in refl_type['members']}
+        # 可用性：声明在类上的 + 从父类型继承来的（default 方法在 declare 里看不见，
+        # 例如 String.chars() 是 CharSequence 的 default 方法）
+        visible = set(refl_type.get('visible') or []) | declared
+        hand = {m['name'] for m in klass['members'].values()}
+        for name in sorted(declared - hand):
+            issues.append((cls, 'error', f'JDK 8 反射有这个成员、人工清单里没有：{name}'))
+        for name in sorted(hand - visible):
+            wrong = [s for s, m in klass['members'].items() if m['name'] == name and m['java8']]
+            if wrong:
+                issues.append((f'{cls}#{wrong[0]}', 'error',
+                               f'{name} 在 JDK 8 里不存在，却标成了 java8=true'))
+
+
 def main() -> int:
-    issues, pages, covered = [], 0, set()
+    issues, warnings = [], []
+    hand, stub = [], []
+    written: dict[str, tuple[int, int]] = {}
 
     for md in sorted(CONTENT.rglob('*.md')):
         text = md.read_text(encoding='utf-8')
         fm = frontmatter(text)
         rel = md.relative_to(CONTENT).as_posix()
+        key = fm.get('compat')
+        if not key:
+            continue                       # 非 API 页（首页、包索引、版本页）不查
 
-        if not fm.get('compat'):
-            continue                     # 非 API 页（首页、版本页）不查
-        if '#' not in fm['compat']:
-            continue                     # 类概述页只挂 Compat 宏，不按成员页规则查
-
-        pages += 1
-        entry = resolve(fm['compat'])
-        if not entry:
-            issues.append((rel, 'error', f'compat 外键无法解析：{fm["compat"]}'))
+        # 目录里的 index.md 是类页；成员正文已经并进类页，不再有独立成员页
+        if md.name != 'index.md':
+            continue                       # 由 check_orphans 统一报
+        if not resolve(key) or '#' in key:
+            issues.append((rel, 'error', f'类页 compat 外键无法解析：{key}'))
             continue
-        cls = fm['compat'].split('#')[0]
-        member = fm['compat'].split('#')[1] if '#' in fm['compat'] else ''
-        if member:
-            covered.add(f'{cls}#{member}')
+        is_stub = bool(fm.get('stub'))
+        (stub if is_stub else hand).append(key)
+        check_class_page(rel, text, is_stub, key, issues)
+        # 覆盖按成员算：合并页的多个重载共用一个锚点，锚点在就等于这一组写完了
+        anchors = {a for a, _ in sections(text) if not a.startswith(GROUP_PREFIX)}
+        covered = sum(1 for m in COMPAT[key]['members'].values() if anchor_of(m) in anchors)
+        written[key] = (covered, len(COMPAT[key]['members']))
 
-        for need in REQUIRED:
-            if need not in text:
-                issues.append((rel, 'error', f'缺少小节「{need}」'))
-        if entry.get('params') and '### 参数' not in text:
-            issues.append((rel, 'error', '有参数但缺少「### 参数」小节'))
-        if '<!-- doctest' not in text:
-            issues.append((rel, 'error', '没有任何 doctest 代码块'))
-        elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
-            issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
+    # 类型覆盖：compat.json 里的每个类都得有类页
+    types_missing = [cls for cls in COMPAT if not (class_dir(cls) / 'index.md').exists()]
+    for cls in types_missing:
+        issues.append((cls, 'error', 'compat.json 里有这个类，但没有 content/<类>/index.md'))
 
-    # 覆盖率：合并页（多个重载共用一个页面）只要目标页面存在就算已覆盖
-    total = 0
-    gaps = []
-    for cls, klass in COMPAT.items():
-        for slug, m in klass['members'].items():
-            total += 1
-    for cls, klass in COMPAT.items():
-        for slug, m in klass['members'].items():
-            if m.get('page'):
-                if (CONTENT.joinpath(*cls.split('.')) / (m['page'] + '.md')).exists():
-                    covered.add(f'{cls}#{slug}')
-    for cls, klass in COMPAT.items():
-        for slug, m in klass['members'].items():
-            if f'{cls}#{slug}' not in covered:
-                gaps.append(f'{cls}#{slug}')
+    check_orphans(issues)
+    check_reflection(warnings, issues)
 
     report = {
-        'pages': pages,
-        'coverage': {'done': total - len(gaps), 'total': total,
-                     'percent': round((total - len(gaps)) * 100 / total, 1) if total else 0},
+        'classPages': {'handwritten': len(hand), 'stub': len(stub)},
+        'types': {'pages': len(COMPAT) - len(types_missing), 'total': len(COMPAT)},
+        'memberSections': {cls: {'written': w, 'total': t}
+                           for cls, (w, t) in written.items() if w or t},
         'issues': [{'file': f, 'level': l, 'message': m} for f, l, m in issues],
-        'missing': gaps,
+        'warnings': warnings,
     }
     (ROOT / 'flaws.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n',
                                      encoding='utf-8')
 
-    print(f'页面 {pages} 篇 | 覆盖率 {report["coverage"]["done"]}/{total} '
-          f'({report["coverage"]["percent"]}%) | 问题 {len(issues)} 条')
+    done = sum(w for w, _ in written.values())
+    total = sum(t for _, t in written.values())
+    started = [f'{cls.split(".")[-1]} {w}/{t}' for cls, (w, t) in written.items() if w]
+    print(f'类页 {len(hand) + len(stub)} 篇（手写 {len(hand)} / 骨架 {len(stub)}）'
+          f' | 类型覆盖 {len(COMPAT) - len(types_missing)}/{len(COMPAT)}'
+          f' | 成员正文 {done}/{total}'
+          + (f'（{"、".join(started)}）' if started else ''))
+    print(f'问题 {len(issues)} 条' + (f'，提醒 {len(warnings)} 条' if warnings else ''))
     for f, level, msg in issues:
         print(f'  [{level}] {f}: {msg}')
-    if len(gaps) <= 12:
-        for g in gaps:
-            print(f'  [todo] 还没写的成员：{g}')
+    for w in warnings:
+        print(f'  [warn] {w}')
 
     return 1 if any(l == 'error' for _, l, _ in issues) else 0
 

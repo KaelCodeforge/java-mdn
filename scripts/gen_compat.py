@@ -13,6 +13,7 @@ import re
 
 SRC = 'data/km-members.json'
 SRC_NEW = 'data/members-jdk12plus.json'
+LANG = 'data/lang-types.json'
 OUT = 'data/compat.json'
 
 # 已核实的起始版本（javadoc 的 Since: 语义），没把握的一律留空
@@ -195,7 +196,38 @@ def main():
 
     out = {'java.lang.String': {
         'title': 'String', 'kind': 'class', 'since': '1.0', 'java8': True, 'members': table}}
+
+    # java.lang 其余类型：结构来自 data/lang-types.json（JDK 反射 + javadoc @since），
+    # 成员的中文说明与逐成员版本还没核对，先留空，由页面显示「待写 / ?」
+    added = 0
+    for name, t in json.load(open(LANG, encoding='utf-8')).items():
+        if name in out:
+            continue            # String 用人工词条，含 96 个成员的摘要
+        # 反射签名里的内部类用 $ 连接（StackWalker$Option），展示时换成 javadoc 的写法 .
+        titles = [m['name'].replace('$', '.') + ('(%s)' % m['params'].replace('$', '.') if m.get('params') else '') for m in t['members']]
+        slots = build_slugs(titles)
+        members = {}
+        for m, title in zip(t['members'], titles):
+            slug = slots[title]
+            members[slug] = {
+                'title': title,
+                'name': m['name'].replace('$', '.'),
+                'slug': slug,
+                'kind': m['kind'],
+                'params': m.get('params', '').replace('$', '.'),
+                # 后续版本才出现的类型，成员的起始版本就是类型本身的（反射拿不到 @since）
+                'since': t['java8'] and None or t['since'],
+                'java8': t['java8'],
+                'deprecated': bool(m.get('deprecated')),
+                'summary': '',
+            }
+        out[name] = {'title': t['simple'], 'kind': t['kind'], 'since': t['since'],
+                     'java8': t['java8'], 'members': members}
+        added += 1
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2, sort_keys=True)
+    total = sum(len(k['members']) for k in out.values())
+    print('类: %d | 成员: %d（String 人工词条 %d + 自动生成 %d）'
+          % (len(out), total, len(table), total - len(table)))
     miss = sorted(v['slug'] for v in table.values() if not v['since'])
     print('members: %d | since 待核: %d' % (len(table), len(miss)))
     if miss:

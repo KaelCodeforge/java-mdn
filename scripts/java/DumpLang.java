@@ -1,0 +1,209 @@
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.TreeSet;
+
+/**
+ * 用 JDK 8 的反射把 java.lang 下每个公开类型的成员清单吐成 JSON。
+ * 输出只包含**能从字节码确证的事实**：种类、修饰符、父类、接口、成员签名、是否废弃。
+ * 版本号（@since）与中文说明不在这里，由 scripts/gen_lang.py 从源码注释和人工词条补。
+ *
+ * 用法：java DumpLang &lt;类型清单文件&gt;
+ */
+public class DumpLang {
+
+    public static void main(String[] args) throws Exception {
+        List<String> names = Files.readAllLines(Paths.get(args[0]), StandardCharsets.UTF_8);
+        StringBuilder out = new StringBuilder("{\n");
+        boolean firstType = true;
+        for (String raw : names) {
+            String name = raw.trim();
+            if (name.isEmpty()) continue;
+            Class<?> c = Class.forName(name);
+            if (!firstType) out.append(",\n");
+            firstType = false;
+            out.append(typeOf(c));
+        }
+        out.append("\n}\n");
+        System.out.println(out);
+    }
+
+    private static String typeOf(Class<?> c) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("  \"").append(c.getName()).append("\": {\n");
+        sb.append("    \"simple\": \"").append(c.getSimpleName()).append("\",\n");
+        sb.append("    \"kind\": \"").append(kindOf(c)).append("\",\n");
+        sb.append("    \"modifiers\": ").append(strArray(modifiersOf(c))).append(",\n");
+        sb.append("    \"deprecated\": ").append(c.isAnnotationPresent(Deprecated.class)).append(",\n");
+        Object sup = c.getGenericSuperclass();
+        sb.append("    \"super\": ").append(sup == null ? "null" : "\"" + esc(tidy((Type) sup)) + "\"").append(",\n");
+        List<String> ifs = new ArrayList<String>();
+        for (Type t : c.getGenericInterfaces()) ifs.add("\"" + esc(tidy(t)) + "\"");
+        sb.append("    \"interfaces\": [").append(join(ifs)).append("],\n");
+        sb.append("    \"declaration\": \"").append(esc(declaration(c))).append("\",\n");
+        // 可用性清单（含从父类/接口继承来的方法）：declare 里看不到 default 方法，
+        // 例如 String.chars() 是 CharSequence 的 default 方法，用 getMethods 才看得见
+        sb.append("    \"visible\": ").append(strArray(visibleMethods(c))).append(",\n");
+
+        List<String> members = new ArrayList<String>();
+        Constructor<?>[] ctors = c.getDeclaredConstructors();
+        Arrays.sort(ctors, new Comparator<Constructor<?>>() {
+            public int compare(Constructor<?> a, Constructor<?> b) {
+                return a.toString().compareTo(b.toString());
+            }
+        });
+        for (Constructor<?> m : ctors) {
+            if (!Modifier.isPublic(m.getModifiers())) continue;
+            members.add(member("constructor", c.getSimpleName(), params(m.getGenericParameterTypes()),
+                    false, false, m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), null));
+        }
+        Field[] fields = c.getDeclaredFields();
+        Arrays.sort(fields, new Comparator<Field>() {
+            public int compare(Field a, Field b) { return a.getName().compareTo(b.getName()); }
+        });
+        for (Field f : fields) {
+            if (!Modifier.isPublic(f.getModifiers())) continue;
+            members.add(member("field", f.getName(), "", Modifier.isStatic(f.getModifiers()),
+                    false, f.isAnnotationPresent(Deprecated.class), false, tidy(f.getGenericType())));
+        }
+        Method[] methods = c.getDeclaredMethods();
+        Arrays.sort(methods, new Comparator<Method>() {
+            public int compare(Method a, Method b) {
+                int byName = a.getName().compareTo(b.getName());
+                return byName != 0 ? byName
+                        : a.getGenericParameterTypes().length - b.getGenericParameterTypes().length;
+            }
+        });
+        for (Method m : methods) {
+            if (!Modifier.isPublic(m.getModifiers())) continue;
+            if (m.isSynthetic() || m.isBridge()) continue;
+            members.add(member("method", m.getName(), params(m.getGenericParameterTypes()),
+                    Modifier.isStatic(m.getModifiers()), Modifier.isAbstract(m.getModifiers()),
+                    m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), tidy(m.getGenericReturnType())));
+        }
+        Class<?>[] inner = c.getDeclaredClasses();
+        Arrays.sort(inner, new Comparator<Class<?>>() {
+            public int compare(Class<?> a, Class<?> b) { return a.getSimpleName().compareTo(b.getSimpleName()); }
+        });
+        for (Class<?> n : inner) {
+            if (!Modifier.isPublic(n.getModifiers())) continue;
+            members.add(member("nested", n.getSimpleName(), "", Modifier.isStatic(n.getModifiers()),
+                    Modifier.isAbstract(n.getModifiers()),
+                    n.isAnnotationPresent(Deprecated.class), false, kindOf(n)));
+        }
+        sb.append("    \"members\": [\n      ").append(join(members)).append("\n    ]\n");
+        sb.append("  }");
+        return sb.toString();
+    }
+
+    private static String member(String kind, String name, String params, boolean isStatic,
+                                 boolean isAbstract, boolean deprecated, boolean varargs, String returns) {
+        StringBuilder sb = new StringBuilder("{");
+        sb.append("\"kind\": \"").append(kind).append("\"");
+        sb.append(", \"name\": \"").append(esc(name)).append("\"");
+        if (!params.isEmpty()) sb.append(", \"params\": \"").append(esc(params)).append("\"");
+        if (returns != null) sb.append(", \"returns\": \"").append(esc(returns)).append("\"");
+        if (isStatic) sb.append(", \"static\": true");
+        if (isAbstract) sb.append(", \"abstract\": true");
+        if (varargs) sb.append(", \"varargs\": true");
+        if (deprecated) sb.append(", \"deprecated\": true");
+        sb.append("}");
+        return sb.toString();
+    }
+
+    private static String kindOf(Class<?> c) {
+        if (c.isAnnotation()) return "annotation";
+        if (c.isEnum()) return "enum";
+        if (c.isInterface()) return "interface";
+        return "class";
+    }
+
+    private static List<String> modifiersOf(Class<?> c) {
+        List<String> out = new ArrayList<String>();
+        int m = c.getModifiers();
+        if (Modifier.isPublic(m)) out.add("public");
+        if (Modifier.isAbstract(m) && !c.isInterface()) out.add("abstract");
+        if (Modifier.isFinal(m)) out.add("final");
+        return out;
+    }
+
+    /** 可用性清单：含从父类/接口继承来的公开方法名（declare 里看不到 default 方法） */
+    private static List<String> visibleMethods(Class<?> c) {
+        TreeSet<String> names = new TreeSet<String>();
+        for (Method m : c.getMethods()) {
+            if (!Modifier.isPublic(m.getModifiers())) continue;
+            if (m.isSynthetic() || m.isBridge()) continue;
+            names.add(m.getName());
+        }
+        return new ArrayList<String>(names);
+    }
+
+    /** 声明行：public final class String implements Serializable, Comparable<String>, CharSequence */
+    private static String declaration(Class<?> c) {
+        StringBuilder sb = new StringBuilder();
+        for (String mod : modifiersOf(c)) sb.append(mod).append(' ');
+        String kw = c.isAnnotation() ? "@interface" : c.isInterface() ? "interface"
+                : c.isEnum() ? "enum" : "class";
+        sb.append(kw).append(' ').append(c.getSimpleName());
+        TypeVariable<?>[] vars = c.getTypeParameters();
+        if (vars.length > 0) {
+            List<String> names = new ArrayList<String>();
+            for (TypeVariable<?> v : vars) names.add(v.getName());
+            sb.append('<').append(join(names)).append('>');
+        }
+        if (c.getGenericSuperclass() != null && !c.isInterface() && c != Object.class) {
+            sb.append(" extends ").append(tidy(c.getGenericSuperclass()));
+        }
+        Type[] ifs = c.getGenericInterfaces();
+        if (ifs.length > 0) {
+            List<String> list = new ArrayList<String>();
+            for (Type t : ifs) list.add(tidy(t));
+            sb.append(c.isInterface() ? " extends " : " implements ").append(join(list));
+        }
+        return sb.toString();
+    }
+
+    private static String params(Type[] types) {
+        List<String> list = new ArrayList<String>();
+        for (Type t : types) list.add(tidy(t));
+        return join(list);
+    }
+
+    /** 去掉 java.lang. 前缀，其余包保留全名（准确优先于好看） */
+    private static String tidy(Type t) {
+        String n = t.getTypeName();
+        if (!n.startsWith("java.lang.")) return n;
+        String rest = n.substring("java.lang.".length());
+        // 只有 java.lang 的直接成员才去前缀；java.lang.reflect.X 这类子包保留全名
+        return rest.indexOf('.') < 0 ? rest : n;
+    }
+
+    private static List<String> strArray(List<String> items) {
+        List<String> out = new ArrayList<String>();
+        for (String s : items) out.add("\"" + esc(s) + "\"");
+        return out;
+    }
+
+    private static String join(List<String> items) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) sb.append(", ");
+            sb.append(items.get(i));
+        }
+        return sb.toString();
+    }
+
+    private static String esc(String s) {
+        return s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+}

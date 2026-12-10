@@ -5,3 +5,4 @@ node_modules/
 build/
 flaws.json
 .DS_Store
+__pycache__/

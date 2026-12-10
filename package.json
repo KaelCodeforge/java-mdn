@@ -9,6 +9,8 @@
     "build": "vitepress build",
     "preview": "vitepress preview",
     "compat": "python3 scripts/gen_compat.py",
+    "lang": "python3 scripts/gen_lang.py && python3 scripts/gen_compat.py",
+    "pages": "python3 scripts/gen_pages.py",
     "doctest": "python3 scripts/doctest.py",
     "doctest:check": "python3 scripts/doctest.py --check",
     "flaws": "python3 scripts/flaws.py",

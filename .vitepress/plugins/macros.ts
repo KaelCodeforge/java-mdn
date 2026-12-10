@@ -1,68 +1,42 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type MarkdownIt from 'markdown-it'
+import {
+  CONTENT_DIR,
+  KIND_GROUPS,
+  compat,
+  groupsOf,
+  hasPage,
+  indexAnchor,
+  klass as compatClass,
+  label,
+  memberUrl,
+  membersOf,
+  signature,
+  type CompatEntry,
+} from '../lib/compat'
 
 /**
  * 构建期宏，版式对齐 MDN 的参考页：
- *  - {{Compat key}}    兼容性表格（MDN 的「浏览器兼容性」，这里换成 JDK 版本，列出全部的版本）
- *  - {{Members cls}}   类页的成员列表，MDN 用定义列表（名称 + 一句说明）
- *  - {{Jref key}}      行内跳转到某个语法页
- *  - {{Java8Gaps}}     Java 8 项目里写不了的语法总表
+ *  - {{Compat key}}       兼容性表格（MDN 的「浏览器兼容性」，这里换成 JDK 版本，列出全部的版本）
+ *  - {{MemberCompat cls}} 整个类的全部成员一行一条的版本表（一个类一页时的成员版本总表）
+ *  - {{Members cls}}      类页的成员一览，MDN 用定义列表（名称 + 一句说明）
+ *  - {{Jref key}}         行内跳转到某个成员小节
+ *  - {{Java8Gaps}}        Java 8 项目里写不了的语法总表
  *
  * 正文里只有占位符，真实 HTML 在**构建时**生成，产物零运行时依赖。
+ * 数据与「显示名规则」都在 .vitepress/lib/compat.ts，和左栏共用同一份。
  */
 
-const ROOT = process.cwd()
-const COMPAT_FILE = path.join(ROOT, 'data', 'compat.json')
-const CONTENT_DIR = path.join(ROOT, 'content')
+// 宏产出的是原始 HTML，VitePress 只会给 markdown 链接补 base，所以这里自己拼
+const BASE = (process.env.BASE_PATH || '/').replace(/\/?$/, '/')
+const href = (p: string) => BASE + p.replace(/^\//, '')
 // JDK 所有正式发行版，兼容表逐列列出（1.8 之后官方改用 8/9/… 编号，所以从 8 起不再带 1.）
 const VERSIONS = [
   '1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7',
   '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
   '21', '22', '23', '24', '25',
 ]
-
-export interface CompatEntry {
-  title: string
-  name: string
-  slug: string
-  kind: string
-  params: string
-  since: string | null
-  java8: boolean
-  deprecated: boolean
-  summary: string
-  /** 合并页：多个重载共用一个页面时的目标页面 slug */
-  page?: string
-  pageTitle?: string
-  /** 合并页一行一条时，代表整组的摘要 */
-  pageSummary?: string
-}
-
-let cache: any = null
-
-function compat() {
-  if (!cache) cache = JSON.parse(fs.readFileSync(COMPAT_FILE, 'utf8'))
-  return cache
-}
-
-function pageExists(cls: string, slug: string) {
-  return fs.existsSync(path.join(CONTENT_DIR, ...cls.split('.'), slug + '.md'))
-}
-
-function pageUrl(cls: string, slug: string) {
-  return '/' + cls.split('.').join('/') + '/' + slug
-}
-
-/** 成员实际所在的页面：合并页（多个重载共用一个页面）用 page 字段，定位到页内锚点 */
-function memberUrl(cls: string, m: CompatEntry) {
-  const base = pageUrl(cls, m.page || m.slug)
-  return m.page ? `${base}#${m.slug}` : base
-}
-
-function hasPage(cls: string, m: CompatEntry) {
-  return pageExists(cls, m.page || m.slug)
-}
 
 function lookup(key: string): CompatEntry & { cls: string } {
   const [cls, member] = key.trim().split('#')
@@ -95,30 +69,6 @@ function supported(since: string | null, version: string) {
 }
 
 
-/** 显示名：方法一律带括号，构造器原本就带 */
-function label(e: CompatEntry) {
-  if (e.title.includes('(')) return e.title
-  return e.kind === 'method' ? e.title + '()' : e.title
-}
-
-/** 列表 / 行内引用里的短名：不写参数，方法就是 name() */
-function shortLabel(e: CompatEntry) {
-  if (e.kind === 'constructor') return 'String(...)'
-  if (e.kind === 'field') return e.name
-  return e.name + '()'
-}
-
-/** 合并页取“参数最少的那个重载”代表这一组 */
-function primaryOf(group: CompatEntry[]) {
-  return group
-    .slice()
-    .sort((a, b) => {
-      const pa = a.params ? a.params.split(',').filter(Boolean).length : 0
-      const pb = b.params ? b.params.split(',').filter(Boolean).length : 0
-      return pa - pb || a.title.length - b.title.length
-    })[0]
-}
-
 function esc(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -137,7 +87,7 @@ function renderCompat(arg: string) {
     .map((e) => {
       const cells = VERSIONS.map((v) => CELL[supported(e.since, v)]).join('')
       const dep = e.deprecated ? '<span class="badge badge--danger">已废弃</span>' : ''
-      return `<tr><td><code>${esc(label(e))}</code>${dep}</td>${cells}</tr>`
+      return `<tr><td><code>${esc(signature(e))}</code>${dep}</td>${cells}</tr>`
     })
     .join('')
 
@@ -158,60 +108,67 @@ function renderCompat(arg: string) {
 `
 }
 
-const KIND_ORDER = [
-  ['constructor', '构造函数'],
-  ['field', '字段'],
-  ['method', '实例方法'],
-] as const
-
-/** 类页的成员列表：MDN 用「名称 + 一句说明」的定义列表；合并页（重载）只占一行 */
+/** 类页的成员一览：MDN 用「名称 + 一句说明」的定义列表；合并页（重载）只占一行。
+ *  分组标题用 h3，右侧「在本页」只到 h2，不会被 96 个成员撞满。 */
 function renderMembers(cls: string) {
-  const klass = compat()[cls]
-  if (!klass) throw new Error(`[macro] compat.json 里没有类：${cls}`)
   const out: string[] = []
-  for (const [kind, groupLabel] of KIND_ORDER) {
-    const items = (Object.values<CompatEntry>(klass.members) as CompatEntry[])
-      .filter((m) => m.kind === kind)
-    if (!items.length) continue
-    // 按页面归组：同名重载共用一个页面，列表里也就只有一行
-    const pages = new Map<string, CompatEntry[]>()
-    for (const m of items) {
-      const key = m.page || m.slug
-      pages.set(key, [...(pages.get(key) || []), m])
-    }
-    const rows = [...pages.values()]
-      .map((group) => ({ group, primary: primaryOf(group) }))
-      .sort((a, b) => shortLabel(a.primary).toLowerCase()
-        .localeCompare(shortLabel(b.primary).toLowerCase()))
-    out.push(`\n<h2 class="api-group">${groupLabel}</h2>\n<dl class="api-list">`)
+  for (const [kind, groupLabel, groupId] of KIND_GROUPS) {
+    const rows = groupsOf(cls, kind)
+    if (!rows.length) continue
+    if (!out.length) out.push('\n<h2 class="api-index" id="api-index">成员一览</h2>')
+    out.push(`\n<h3 class="api-group" id="${indexAnchor(groupId)}">${groupLabel}</h3>\n<dl class="api-list">`)
     for (const { group, primary } of rows) {
       const allDeprecated = group.every((g) => g.deprecated)
       const noneJava8 = group.every((g) => !g.java8)
+      const since = group.find((g) => g.since)?.since
       const badge = allDeprecated
         ? ' <span class="badge badge--danger">已废弃</span>'
         : noneJava8
-          ? ` <span class="badge badge--warn">Java ${group[0].since} 起</span>`
+          ? ` <span class="badge badge--warn">${since ? `Java ${since} 起` : 'Java 8 不可用'}</span>`
           : ''
       const dt = hasPage(cls, primary)
-        ? `<dt><a href="${memberUrl(cls, primary)}"><code>${esc(shortLabel(primary))}</code></a>${badge}</dt>`
-        : `<dt><code>${esc(shortLabel(primary))}</code>${badge} <span class="badge badge--todo">待写</span></dt>`
-      out.push(`${dt}\n<dd>${esc(primary.pageSummary || primary.summary)}</dd>`)
+        ? `<dt><a href="${href(memberUrl(cls, primary))}"><code>${esc(label(primary, cls))}</code></a>${badge}</dt>`
+        : `<dt><code>${esc(label(primary, cls))}</code>${badge} <span class="badge badge--todo">待写</span></dt>`
+      // 自动生成的类型只有签名没有中文说明。合并页列出全部完整签名（说明合并了哪些重载），
+      // 单条成员只在带参数时补上签名（零参方法 dt 已经写全，不再重复一行）。
+      const desc = primary.pageSummary || primary.summary
+      let note = ''
+      if (desc) {
+        note = esc(desc)
+      } else if (group.length > 1) {
+        note = group.map((g) => `<code>${esc(g.title)}</code>`).join('、')
+      } else if (primary.params) {
+        note = `<code>${esc(primary.title)}</code>`
+      }
+      out.push(note ? `${dt}\n<dd>${note}</dd>` : dt)
     }
     out.push('</dl>\n')
   }
   return out.join('\n')
 }
 
+/** 整个类的成员版本总表：一个类一页时，成员小节里不再单放 {{Compat}}，
+ *  版本信息集中到类页底部这一张表（一行一个重载，按分组顺序） */
+function renderMemberCompat(cls: string) {
+  const keys: string[] = []
+  for (const [kind] of KIND_GROUPS) {
+    for (const m of membersOf(cls, kind)) keys.push(`${cls}#${m.slug}`)
+  }
+  return renderCompat(keys.join(','))
+}
+
 function renderJava8Gaps() {
+  // 这张表挂在「Java 8 里没有的 String 语法」页下，只列 String 的成员
+  const klass = compatClass('java.lang.String')
   const rows: string[] = []
-  for (const [cls, klass] of Object.entries<any>(compat())) {
-    for (const m of Object.values<CompatEntry>(klass.members)) {
-      if (m.java8) continue
-      const link = hasPage(cls, m)
-        ? `[${m.title}](${memberUrl(cls, m)})`
-        : m.title
-      rows.push(`| \`${m.title}\` | ${link} | Java ${m.since} |`)
-    }
+  for (const m of Object.values<CompatEntry>(klass.members)) {
+    if (m.java8) continue
+    // 链接文本会穿过 markdown 渲染器，尖括号得先转义，否则 <T> 会被当成 HTML 标签
+    const safeTitle = m.title.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    const link = hasPage('java.lang.String', m)
+      ? `[${safeTitle}](${memberUrl('java.lang.String', m)})`
+      : m.title
+    rows.push(`| \`${m.title}\` | ${link} | Java ${m.since} |`)
   }
   return `
 | 语法 | 页面 | 起始版本 |
@@ -222,30 +179,39 @@ ${rows.join('\n')}
 
 function renderJref(key: string) {
   const e = lookup(key)
-  const shown = shortLabel(e)
+  const shown = label(e, e.cls)
   return hasPage(e.cls, e)
-    ? `<a href="${memberUrl(e.cls, e)}"><code>${esc(shown)}</code></a>`
+    ? `<a href="${href(memberUrl(e.cls, e))}"><code>${esc(shown)}</code></a>`
     : `<code>${esc(shown)}</code> <span class="badge badge--todo">待写</span>`
 }
 
-/** MDN 参考页顶部的面包屑：参考 / java.lang / String / equals */
+/** 目录下是否已有 index.md：java/lang → content/java/lang/index.md */
+function hasIndexPage(parts: string[]) {
+  return fs.existsSync(path.join(CONTENT_DIR, ...parts, 'index.md'))
+}
+
+/**
+ * MDN 参考页顶部的面包屑，一级目录一格：参考 / java / lang / String / equals
+ * 每一格都是上一级页面，父页面存在才做成链接，最后一格（当前页）永远是纯文本。
+ */
 function breadcrumbs(relPath: string) {
   const parts = relPath.replace(/\.md$/, '').split('/')
-  const isIndex = parts[parts.length - 1] === 'index'
-  if (isIndex) parts.pop()
-  // 约定：java/<包路径>/<类>[/<成员>].md
-  if (parts[0] !== 'java' || parts.length < 3) return ''
-  const classParts = isIndex ? parts : parts.slice(0, -1)
-  const pkg = classParts.slice(0, -1).join('.')
-  const cls = classParts[classParts.length - 1]
-  const classUrl = '/' + classParts.join('/') + '/'
-  const crumbs = [
-    '<a href="/">参考</a>',
-    `<span>${pkg}</span>`,
-    isIndex ? `<span>${cls}</span>` : `<a href="${classUrl}">${cls}</a>`,
-  ]
-  if (!isIndex) crumbs.push(`<span>${parts[parts.length - 1]}</span>`)
-  return `<nav class="crumbs">${crumbs.join(' / ')}</nav>\n\n`
+  if (parts[parts.length - 1] === 'index') parts.pop()
+  // 只有文档树的 java/ 下才加面包屑，首页等不参与
+  if (parts[0] !== 'java' || parts.length === 0) return ''
+
+  const sep = '<span class="sep">/</span>'
+  const crumbs = [`<a href="${href('/')}">参考</a>`]
+  parts.forEach((seg, i) => {
+    const dirs = parts.slice(0, i + 1)
+    const isCurrent = i === parts.length - 1
+    crumbs.push(
+      !isCurrent && hasIndexPage(dirs)
+        ? `<a href="${href(dirs.join('/') + '/')}">${seg}</a>`
+        : `<span>${seg}</span>`
+    )
+  })
+  return `<nav class="crumbs">${crumbs.join(sep)}</nav>\n\n`
 }
 
 export function macros(md: MarkdownIt) {
@@ -261,11 +227,13 @@ export function macros(md: MarkdownIt) {
 
   md.core.ruler.before('normalize', 'java_mdn_macros', (state) => {
     state.src = state.src.replace(
-      /\{\{\s*(Compat|Members|Jref|Java8Gaps)\s*([^}]*?)\s*\}\}/g,
+      /\{\{\s*(Compat|MemberCompat|Members|Jref|Java8Gaps)\s*([^}]*?)\s*\}\}/g,
       (_all, name: string, arg: string) => {
         switch (name) {
           case 'Compat':
             return '\n' + renderCompat(arg) + '\n'
+          case 'MemberCompat':
+            return '\n' + renderMemberCompat(arg) + '\n'
           case 'Members':
             return '\n' + renderMembers(arg) + '\n'
           case 'Java8Gaps':
