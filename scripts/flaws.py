@@ -147,7 +147,11 @@ def check_reflection(warnings, issues):
         declared = {m['name'] for m in refl_type['members']}
         # 可用性：声明在类上的 + 从父类型继承来的（default 方法在 declare 里看不见，
         # 例如 String.chars() 是 CharSequence 的 default 方法）
-        visible = set(refl_type.get('visible') or []) | declared
+        # protected 清单单独给出：Object.clone/finalize 这类「给子类覆写的契约」
+        # 不在 public 成员里，但文档要写，不能当成标注错
+        visible = (set(refl_type.get('visible') or [])
+                   | set(refl_type.get('protected') or [])
+                   | declared)
         hand = {m['name'] for m in klass['members'].values()}
         for name in sorted(declared - hand):
             issues.append((cls, 'error', f'JDK 8 反射有这个成员、人工清单里没有：{name}'))

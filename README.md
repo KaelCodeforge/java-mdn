@@ -2,7 +2,7 @@
 
 MDN 风格的中文 Java 标准库参考站，**以 Java 8 为基线**，纯静态，部署在 GitHub Pages。
 
-覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。目前写完的是 `String`：96 个成员全在**同一个类页**里（57 个成员小节，同名重载共用一个）。
+覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。目前写完的是 `String`（96 个成员 / 57 个成员小节）和 `Object`（12 个成员 / 10 个成员小节）：每个类的成员全在**同一个类页**里，同名重载共用一个。
 
 ## 快速开始
 
@@ -44,19 +44,19 @@ npm run build        # 产出 .vitepress/dist
 类页分两种，骨架一致：
 
 - **成品类页**（现在只有 `String`）：`# String` → 一句定义 → `## 描述`（含 `### 创建字符串` 等小节，每节一段 doctest）→ `{{Members}}`（成员一览）→ `## 构造函数 {#group-constructors}` / `## 字段 {#group-fields}` / `## 实例方法 {#group-methods}`，每组下面逐成员一个 `###` 小节 → `## 版本兼容性` → `## 参见`。
-- **骨架页**（其余 106 个，`stub: true`）：类型声明 → `{{Members}}` 成员一览 → `{{Compat}}` 版本表，正文与示例待补。`scripts/gen_pages.py` **只补缺失的页**，已有正文不会被覆盖；`npm run flaws` 会分开统计手写页与骨架页。
+- **骨架页**（其余 105 个，`stub: true`）：类型声明 → `{{Members}}` 成员一览 → `{{Compat}}` 版本表，正文与示例待补。`scripts/gen_pages.py` **只补缺失的页**，已有正文不会被覆盖；`npm run flaws` 会分开统计手写页与骨架页。
 
 **成员小节的内部结构**（`scripts/merge_members.py` 从旧成员页转换时定下的格式）：定义段 → 语法代码块 → `**参数**` / `**返回值**` → 说明 → `**示例**`（doctest）→ `**参见**`。不再有 `## 语法` / `## 版本兼容性` 这种子标题：版本信息集中到类页底部的 `{{MemberCompat}}` 总表（一行一个重载），成员小节里只靠定义段和示例说话。
 
-`scripts/flaws.py` 的门槛：成品类页要有 `## 描述` / `{{Members` / `{{Compat` / doctest，**并且每个成员小节都要有定义段和一个非空 doctest**；骨架页反过来不允许出现 doctest。四条结构守卫都会真的报错（都实测过）：成员并入类页后残留的独立**孤儿页**、类页里写了但 `compat.json` 没有的**孤儿锚点**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验）。输出口径：「类页 107 篇（手写 1 / 骨架 106）| 类型覆盖 107/107 | 成员正文 96/1366（String 96/96）」。
+`scripts/flaws.py` 的门槛：成品类页要有 `## 描述` / `{{Members` / `{{Compat` / doctest，**并且每个成员小节都要有定义段和一个非空 doctest**；骨架页反过来不允许出现 doctest。四条结构守卫都会真的报错（都实测过）：成员并入类页后残留的独立**孤儿页**、类页里写了但 `compat.json` 没有的**孤儿锚点**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验）。输出口径：「类页 107 篇（手写 2 / 骨架 105）| 类型覆盖 107/107 | 成员正文 108/1368（Object 12/12、String 96/96）」。
 
 **旧地址不会死**：每个原成员页地址（`/java/lang/String/isBlank`）都记在 `data/redirects.json`，`config.ts` 的 `buildEnd` 生成一个 meta refresh 的 `index.html`，dev 时用 Vite middleware 直接 302。
 
-**面包屑就是目录层级，一级目录一格**：`参考 / java / lang / String`，对应 `/`、`/java/`、`/java/lang/`、`/java/lang/String/` 四个真实页面，最后一项是当前页。宏按 `content/` 的相对路径逐段生成，**父级目录下有 `index.md` 才做成链接**，没有就退化成纯文本，不会点出 404；左栏层级与它一致（`包索引` → `java.lang` → 类 → 成员分组）。成员不再占一层——`#isBlank` 是页内锚点，不进面包屑。
+**面包屑就是目录层级，一级目录一格**：`参考 / java / lang / String`，对应 `/`、`/java/`、`/java/lang/`、`/java/lang/String/` 四个真实页面，最后一项是当前页。宏按 `content/` 的相对路径逐段生成，**父级目录下有 `index.md` 才做成链接**，没有就退化成纯文本，不会点出 404。成员不再占一层——`#isBlank` 是页内锚点，不进面包屑。
 
-**左栏是数据驱动的树**：`.vitepress/config.ts` 用 `packageNode(包名)` 从 `data/compat.json` 生成，`java.lang` 下 107 个类节点按名字排序，每个节点展开后都是「概述 + 构造函数 / 字段 / 实例方法 / 嵌套类型」四段：有正文的成员逐个列出，链接直接是类页锚点（`/java/lang/String/#isBlank`）；一个都没写的分组降级成带计数的锚点（如 `实例方法（47）` → `#api-methods`），跳到类页里的「成员一览」。加新包时只需再 `packageNode('java.util')` 一行。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
+**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`）列这个包的 107 个类型（按 类 / 接口 / 注解 分组），类页（`/java/lang/String/`）只列这个类的成员分组，跨类跳转走面包屑。页面本身就是索引的（首页、`/java/` 包索引、`java8` 速记）**不给菜单**：VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染。类页里有正文的成员逐个列出（链接是 `#isBlank` 这样的页内锚点）；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到页内的「成员一览」。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
 
-**重载合并**：同名重载共用一个成员小节（标题是 `indexOf()`，锚点 `{#indexOf}`），构造器全部归到 `{#constructors}`。`scripts/gen_compat.py` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` 字段，`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个锚点，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
+**重载合并**：同名重载共用一个成员小节（标题是 `indexOf()`，锚点 `{#indexOf}`），构造器全部归到 `{#constructors}`。`scripts/gen_compat.py` 的 `merge_overloads()` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` / `pageSummary`，**人工词条与反射生成的成员走同一套规则**——骨架页里 `toString` / `toString-int` / `toString-int-int` 也是同一个锚点 `#toString`，手写一个小节就覆盖三个重载。`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个锚点，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
 
 **显示名一律不带参数**：左栏、成员一览、`{{Jref}}` 里方法只显示 `name()`、字段只显示 `name`、构造器显示 `String(...)`——完整签名只出现在成员小节开头的语法代码块和兼容表里，用来区分重载。
 
@@ -105,6 +105,9 @@ System.out.println("strip -> [" + s.strip() + "]");
    ````
 
    锚点一写，左栏、`{{Members}}`、`{{Jref}}` 全部自动亮起来（它们只认锚点，不认目录结构）。
+   dev 下这一步也是自动的：改完类页会清掉这个类的锚点缓存（页内「待写」立刻消失）；
+   如果左栏形状也变了（分组从「实例方法（47）」变成逐个列成员），插件会碰一下 `config.ts` 的
+   mtime，让 VitePress 走自己的配置重启路径重建左栏——`server.restart()` 在 VitePress 下会失败，别用。
 3. 示例处只写标记，脚本会填充：
 
    ```markdown
@@ -121,7 +124,8 @@ content/               文档源码（VitePress srcDir）
   java/index.md        java 包的索引页：java.* 的 63 个包分组列全
   java/lang/index.md   包概述页：java.lang 里有什么（107 个类型全量）
   java/lang/String/    String 类页 `index.md`：96 个成员全在这里（57 个成员小节、同名重载共用一个）
-  java/lang/<Type>/    其余 106 个类型各一篇 index.md（stub: true 骨架页，结构同 String）
+  java/lang/Object/    Object 类页：12 个成员（含 protected 的 clone / finalize）
+  java/lang/<Type>/    其余 105 个类型各一篇 index.md（stub: true 骨架页，结构同 String）
   java8.md             Java 8 里没有的 String 语法速记
 data/
   km-members.json      96 个 String 成员清单（从学城文档整理）

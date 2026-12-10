@@ -54,6 +54,9 @@ public class DumpLang {
         // 可用性清单（含从父类/接口继承来的方法）：declare 里看不到 default 方法，
         // 例如 String.chars() 是 CharSequence 的 default 方法，用 getMethods 才看得见
         sb.append("    \"visible\": ").append(strArray(visibleMethods(c))).append(",\n");
+        // 本类声明的 protected 方法：Object.clone/finalize 这类「给子类覆写的契约」
+        // 在 public 清单里看不到，但文档必须写
+        sb.append("    \"protected\": ").append(strArray(protectedMethods(c))).append(",\n");
 
         List<String> members = new ArrayList<String>();
         Constructor<?>[] ctors = c.getDeclaredConstructors();
@@ -142,6 +145,17 @@ public class DumpLang {
         TreeSet<String> names = new TreeSet<String>();
         for (Method m : c.getMethods()) {
             if (!Modifier.isPublic(m.getModifiers())) continue;
+            if (m.isSynthetic() || m.isBridge()) continue;
+            names.add(m.getName());
+        }
+        return new ArrayList<String>(names);
+    }
+
+    /** 本类声明的 protected 方法名（getDeclaredMethods 里能看见，getMethods 里看不见） */
+    private static List<String> protectedMethods(Class<?> c) {
+        TreeSet<String> names = new TreeSet<String>();
+        for (Method m : c.getDeclaredMethods()) {
+            if (!Modifier.isProtected(m.getModifiers())) continue;
             if (m.isSynthetic() || m.isBridge()) continue;
             names.add(m.getName());
         }

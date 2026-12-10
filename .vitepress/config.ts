@@ -3,12 +3,16 @@ import path from 'node:path'
 import { defineConfig } from 'vitepress'
 import { macros } from './plugins/macros'
 import {
+  CONTENT_DIR,
   KIND_GROUPS,
   classBase,
   classNames,
+  compat,
+  forgetAnchors,
   groupsOf,
   hasPage,
   indexAnchor,
+  klass as compatClass,
   label,
   memberUrl,
   simpleName,
@@ -44,27 +48,65 @@ function memberGroups(cls: string) {
   return groups
 }
 
-/** 左栏的类节点：概述 + 成员分组，展开后与 String 的菜单同构 */
-function classNode(cls: string) {
-  const base = classBase(cls)
-  return {
-    text: simpleName(cls),
-    link: base,
-    collapsed: true,
-    items: [{ text: '概述', link: base }, ...memberGroups(cls)],
-  }
+/** 类页的左栏：概述 + 成员分组。只列本页的目录，不摆其他类——跨类走面包屑。 */
+function classDirectory(cls: string) {
+  return [{ text: '概述', link: classBase(cls) }, ...memberGroups(cls)]
 }
 
-/** 一个包的左栏子树：包名作组标题，下面挂这个包的全部类（新增包只需再加一行） */
-function packageNode(pkg: string) {
-  return {
-    text: pkg,
-    link: '/' + pkg.split('.').join('/') + '/',
-    collapsed: false,
-    items: classNames()
-      .filter((cls) => cls.startsWith(pkg + '.'))
-      .map(classNode),
+/** 包页的左栏：这个包的全部类型，按 类 / 接口 / 注解 分组 */
+const TYPE_GROUPS: ReadonlyArray<readonly [string, string]> = [
+  ['class', '类'],
+  ['interface', '接口'],
+  ['annotation', '注解'],
+]
+
+function packageDirectory(pkg: string) {
+  const prefix = pkg + '.'
+  const nodes: any[] = []
+  for (const [kind, text] of TYPE_GROUPS) {
+    const items = classNames()
+      .filter((cls) => cls.startsWith(prefix) && compatClass(cls).kind === kind)
+      .map((cls) => ({ text: simpleName(cls), link: classBase(cls) }))
+    if (items.length) nodes.push({ text: `${text}（${items.length}）`, collapsed: true, items })
   }
+  return nodes
+}
+
+/** 左栏 = 当前面包屑所在那一层的「目录」，不是全站树：
+ *  - 包页（/java/lang/）列这个包的类型，类页（/java/lang/String/）列这个类的成员；
+ *  - 首页、/java/ 包索引页、/java8 速记页本身就是索引，不给菜单（没匹配就什么都不渲染）。 */
+const sidebar: Record<string, any[]> = {
+  '/java/lang/': packageDirectory('java.lang'),
+}
+for (const cls of classNames()) sidebar[classBase(cls)] = classDirectory(cls)
+
+/** content/java/lang/Object/index.md -> java.lang.Object；不是已知类页就返回 null */
+function classOfContentFile(file: string): string | null {
+  const rel = path.relative(CONTENT_DIR, file)
+  if (rel.startsWith('..') || !rel.endsWith('index.md')) return null
+  const segs = rel.split(path.sep).slice(0, -1)
+  if (!segs.length) return null
+  const cls = segs.join('.')
+  return compat()[cls] ? cls : null
+}
+
+/** 左栏里这个类节点的“形状”：哪些分组已经有成员正文。只有它变了（新写一个成员小节）
+ *  才需要重启 dev 服务器，否则清掉锚点缓存就够了。 */
+function sidebarKey(cls: string): string {
+  return KIND_GROUPS.map(([kind]) =>
+    groupsOf(cls, kind)
+      .filter(({ primary }) => hasPage(cls, primary))
+      .map(({ primary }) => label(primary, cls))
+      .join('|')
+  ).join(';')
+}
+
+/** 让 VitePress 重建左栏：它只监听 config 文件，所以“碰”一下 mtime，走官方重启路径。
+ *  （Vite 自己的 server.restart() 在 VitePress 下会重建失败，不能用） */
+function touchConfig() {
+  const file = path.join(process.cwd(), '.vitepress', 'config.ts')
+  const now = new Date()
+  fs.utimesSync(file, now, now)
 }
 
 export default defineConfig({
@@ -93,13 +135,7 @@ export default defineConfig({
     // MDN 右侧是「在本页」，只看 h2：成员在类页里是 h3，靠左栏和成员一览导航
     outline: { label: '在本页', level: [2, 2] },
     docFooter: { prev: '上一节', next: '下一节' },
-    sidebar: {
-      '/java/': [
-        // 层级与面包屑一致：包索引 → java.lang → 类 → 成员分组
-        { text: '包索引', link: '/java/' },
-        packageNode('java.lang'),
-      ],
-    },
+    sidebar,
     search: {
       provider: 'local',
       options: {
@@ -163,6 +199,30 @@ export default defineConfig({
             res.writeHead(302, { Location: url.slice(0, url.lastIndexOf('/') + 1) + to })
             res.end()
           })
+
+          // 类页的成员锚点变了（骨架页写成成品页、新增/删除成员小节）之后：
+          // 「已写成员」的判定是按类缓存的，而左栏 sidebar 是启动时算好的快照。
+          // 先清缓存让页内 {{Members}} 立刻正确；只有左栏形状真的变了才让它重启一次。
+          const timers = new Map<string, NodeJS.Timeout>()
+          const onContentChange = (file: string) => {
+            const cls = classOfContentFile(file)
+            if (!cls) return
+            clearTimeout(timers.get(cls))
+            timers.set(
+              cls,
+              setTimeout(() => {
+                timers.delete(cls)
+                const before = sidebarKey(cls)
+                forgetAnchors(cls)
+                const after = sidebarKey(cls)
+                if (before === after) return
+                touchConfig()
+              }, 80)
+            )
+          }
+          for (const event of ['add', 'change', 'unlink'] as const) {
+            server.watcher.on(event, onContentChange)
+          }
         },
       },
     ],

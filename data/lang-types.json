@@ -28,6 +28,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -56,6 +57,7 @@
   "visible": [
    "append"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -112,6 +114,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -156,6 +159,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -205,6 +209,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -249,6 +254,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -312,6 +318,7 @@
   "visible": [
    "close"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -356,6 +363,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -516,6 +524,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -576,6 +585,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -769,6 +779,7 @@
    "subSequence",
    "toString"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -885,6 +896,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -1994,6 +2006,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -2374,6 +2387,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -2418,6 +2432,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -2462,6 +2477,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -2509,6 +2525,23 @@
    "setPackageAssertionStatus",
    "toString",
    "wait"
+  ],
+  "protected": [
+   "defineClass",
+   "definePackage",
+   "findClass",
+   "findLibrary",
+   "findLoadedClass",
+   "findResource",
+   "findResources",
+   "findSystemClass",
+   "getClassLoadingLock",
+   "getPackage",
+   "getPackages",
+   "loadClass",
+   "registerAsParallelCapable",
+   "resolveClass",
+   "setSigners"
   ],
   "members": [
    {
@@ -2625,6 +2658,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -2677,6 +2711,9 @@
    "toString",
    "wait"
   ],
+  "protected": [
+   "computeValue"
+  ],
   "members": [
    {
     "kind": "method",
@@ -2724,6 +2761,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -2750,6 +2788,7 @@
   "interfaces": [],
   "declaration": "public interface Cloneable",
   "visible": [],
+  "protected": [],
   "members": [],
   "since": "1.0",
   "summary": "标记接口，不实现它调 `Object.clone` 会抛 `CloneNotSupportedException`",
@@ -2768,6 +2807,7 @@
   "visible": [
    "compareTo"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -2806,6 +2846,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -2863,6 +2904,7 @@
    "hashCode",
    "toString"
   ],
+  "protected": [],
   "members": [],
   "since": "1.5",
   "summary": "标记已废弃，工具会给出告警",
@@ -2910,6 +2952,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3194,6 +3237,10 @@
    "valueOf",
    "wait"
   ],
+  "protected": [
+   "clone",
+   "finalize"
+  ],
   "members": [
    {
     "kind": "method",
@@ -3275,6 +3322,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3325,6 +3373,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3379,6 +3428,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3434,6 +3484,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3506,6 +3557,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3785,6 +3837,7 @@
    "hashCode",
    "toString"
   ],
+  "protected": [],
   "members": [],
   "since": "1.8",
   "summary": "声明\"这是函数式接口\"，多于一个抽象方法就报错",
@@ -3819,6 +3872,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3863,6 +3917,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3907,6 +3962,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -3961,6 +4017,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4015,6 +4072,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4059,6 +4117,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4113,6 +4172,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4157,6 +4217,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4201,6 +4262,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4238,6 +4300,9 @@
    "toString",
    "wait",
    "withInitial"
+  ],
+  "protected": [
+   "childValue"
   ],
   "members": [
    {
@@ -4278,6 +4343,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4322,6 +4388,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4393,6 +4460,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4779,6 +4847,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4833,6 +4902,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4863,6 +4933,7 @@
    "iterator",
    "spliterator"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -4915,6 +4986,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -4969,6 +5041,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -5044,6 +5117,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -5424,6 +5498,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -5502,6 +5577,7 @@
    "ulp",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "field",
@@ -6075,6 +6151,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -6233,6 +6310,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -6357,6 +6435,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6401,6 +6480,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6445,6 +6525,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6489,6 +6570,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6533,6 +6615,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6577,6 +6660,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6621,6 +6705,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6664,6 +6749,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6737,6 +6823,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6770,6 +6857,10 @@
    "notifyAll",
    "toString",
    "wait"
+  ],
+  "protected": [
+   "clone",
+   "finalize"
   ],
   "members": [
    {
@@ -6858,6 +6949,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -6891,6 +6983,7 @@
    "hashCode",
    "toString"
   ],
+  "protected": [],
   "members": [],
   "since": "1.5",
   "summary": "声明\"这是重写\"，写错签名编译器直接报错",
@@ -6935,6 +7028,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7084,6 +7178,7 @@
    "wait",
    "waitFor"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -7175,6 +7270,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -7335,6 +7431,7 @@
    "pid",
    "supportsNormalTermination"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7460,6 +7557,7 @@
   "visible": [
    "read"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7493,6 +7591,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7547,6 +7646,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -7585,6 +7685,7 @@
   "visible": [
    "run"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7635,6 +7736,7 @@
    "traceMethodCalls",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -7812,6 +7914,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -7862,6 +7965,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -7896,6 +8000,7 @@
    "hashCode",
    "toString"
   ],
+  "protected": [],
   "members": [],
   "since": "1.7",
   "summary": "声明泛型可变参数方法是安全的，消除调用点告警",
@@ -7927,6 +8032,7 @@
    "wait",
    "where"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -8015,6 +8121,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -8085,6 +8192,15 @@
    "notifyAll",
    "toString",
    "wait"
+  ],
+  "protected": [
+   "classDepth",
+   "classLoaderDepth",
+   "currentClassLoader",
+   "currentLoadedClass",
+   "getClassContext",
+   "inClass",
+   "inClassLoader"
   ],
   "members": [
    {
@@ -8333,6 +8449,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -8544,6 +8661,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -8586,6 +8704,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -8662,6 +8781,7 @@
    "wait",
    "walk"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -8789,6 +8909,7 @@
    "ulp",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "field",
@@ -9337,6 +9458,7 @@
    "valueOf",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -9884,6 +10006,7 @@
    "trimToSize",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -10238,6 +10361,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -10500,6 +10624,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -10539,6 +10664,7 @@
    "toString",
    "value"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "method",
@@ -10596,6 +10722,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "field",
@@ -10857,6 +10984,9 @@
    "toString",
    "wait",
    "yield"
+  ],
+  "protected": [
+   "clone"
   ],
   "members": [
    {
@@ -11204,6 +11334,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11255,6 +11386,7 @@
    "uncaughtException",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11427,6 +11559,9 @@
    "wait",
    "withInitial"
   ],
+  "protected": [
+   "initialValue"
+  ],
   "members": [
    {
     "kind": "constructor",
@@ -11491,6 +11626,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11616,6 +11752,7 @@
    "typeName",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11661,6 +11798,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11705,6 +11843,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11749,6 +11888,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11793,6 +11933,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11847,6 +11988,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11892,6 +12034,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",
@@ -11937,6 +12080,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "field",
@@ -11979,6 +12123,7 @@
    "toString",
    "wait"
   ],
+  "protected": [],
   "members": [
    {
     "kind": "constructor",

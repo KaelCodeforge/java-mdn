@@ -16,6 +16,8 @@ export interface CompatEntry {
   java8: boolean
   deprecated: boolean
   summary: string
+  /** 受保护方法：只能被子类调用（Object.clone / Object.finalize） */
+  protected?: boolean
   /** 合并页：多个重载共用一个页面时的目标页面 slug */
   page?: string
   pageTitle?: string
@@ -109,6 +111,13 @@ export function classAnchors(cls: string): Set<string> {
   }
   anchorsCache.set(cls, set)
   return set
+}
+
+/** 丢掉某个类（或缺省 = 全部）的锚点缓存。改完类页正文后由 .vitepress/config.ts
+ *  的 dev 插件调用——否则骨架页写成成品页后，本次 dev 会话里还会一直显示「待写」。 */
+export function forgetAnchors(cls?: string) {
+  if (cls) anchorsCache.delete(cls)
+  else anchorsCache.clear()
 }
 
 /** 这个成员是否已经有正文（类页里存在对应锚点的小节） */

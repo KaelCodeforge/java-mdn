@@ -13,6 +13,7 @@ import re
 
 SRC = 'data/km-members.json'
 SRC_NEW = 'data/members-jdk12plus.json'
+SRC_OBJECT = 'data/object-members.json'
 LANG = 'data/lang-types.json'
 OUT = 'data/compat.json'
 
@@ -141,9 +142,8 @@ def build_slugs(sigs):
     return slugs
 
 
-def main():
-    members = json.load(open(SRC, encoding='utf-8'))
-    members += json.load(open(SRC_NEW, encoding='utf-8'))
+def build_table(members, simple):
+    """人工词条 -> 该类在 compat.json 里的 members 表（包含重载合并）"""
     sigs = [m['title'] for m in members]
     slugs = build_slugs(sigs)
     table = {}
@@ -153,9 +153,10 @@ def main():
         name = sig.partition('(')[0]
         params = sig.partition('(')[2].rstrip(')')
         kind = m.get('kind') or (
-            'field' if re.fullmatch(r'[A-Z][A-Z0-9_]*', sig.partition('(')[0])
-            else 'constructor' if sig.partition('(')[0] == 'String' and '(' in sig
-            else 'method')
+            'field' if re.fullmatch(r'[A-Z][A-Z0-9_]*', name)
+            else 'constructor' if name == simple and '(' in sig
+            else 'method'
+        )
         since = m.get('since') or SINCE.get(slug) or SINCE.get(name)
         java8 = m.get('java8', JAVA8_OVERRIDE.get(slug, derive_java8(since)))
         table[slug] = {
@@ -166,27 +167,42 @@ def main():
             'params': params,
             'since': since,
             'java8': java8,
-            'deprecated': '已废弃' in sig or slug in DEPRECATED,
+            'deprecated': bool(m.get('deprecated')) or '已废弃' in sig or slug in DEPRECATED,
             'summary': m['summary'],
         }
+        if m.get('protected'):
+            table[slug]['protected'] = True
         if slug in PAGE:
             table[slug]['page'], table[slug]['pageTitle'] = PAGE[slug]
             table[slug]['pageSummary'] = CONSTRUCTORS_SUMMARY
 
-    # 同名重载合并：一页一个方法名，标题就是 String.xxx()
+    return merge_overloads(table, simple)
+
+
+def merge_overloads(table, simple):
+    """同名重载合并：一个方法名 / 一组构造器只占一条（page/pageTitle），页面内再按重载拆小节。
+
+    人工词条与反射生成的成员走同一套规则，
+    这样骨架页的 `toString` / `toString-int` 不再各占一个锚点。
+    """
     counts = {}
     for v in table.values():
-        if v['kind'] == 'method':
-            counts[v['name']] = counts.get(v['name'], 0) + 1
+        if v['kind'] in ('method', 'constructor'):
+            counts[(v['kind'], v['name'])] = counts.get((v['kind'], v['name']), 0) + 1
     for v in table.values():
-        if v['kind'] == 'method' and counts[v['name']] > 1:
-            v['page'] = v['name']
-            v['pageTitle'] = '%s()' % v['name']
+        if v['kind'] not in ('method', 'constructor'):
+            continue
+        if counts[(v['kind'], v['name'])] <= 1:
+            continue
+        if v['kind'] == 'constructor':
+            v['page'], v['pageTitle'] = 'constructors', '%s 构造器' % simple
+        else:
+            v['page'], v['pageTitle'] = v['name'], '%s()' % v['name']
 
     # 合并页的摘要：取参数最少的那个重载，给成员列表用
     groups = {}
     for v in table.values():
-        if v.get('page') and v['kind'] == 'method':
+        if v.get('page'):
             groups.setdefault(v['page'], []).append(v)
     for vs in groups.values():
         primary = sorted(vs, key=lambda v: (
@@ -194,8 +210,22 @@ def main():
         for v in vs:
             v['pageSummary'] = primary['summary']
 
+    return table
+
+
+def main():
+    # 有人工词条的类：成员摘要、逐成员版本都核对过
+    string_members = json.load(open(SRC, encoding='utf-8'))
+    string_members += json.load(open(SRC_NEW, encoding='utf-8'))
+    table = build_table(string_members, 'String')
+    tables = {'java.lang.String': table}
     out = {'java.lang.String': {
         'title': 'String', 'kind': 'class', 'since': '1.0', 'java8': True, 'members': table}}
+
+    object_table = build_table(json.load(open(SRC_OBJECT, encoding='utf-8')), 'Object')
+    tables['java.lang.Object'] = object_table
+    out['java.lang.Object'] = {
+        'title': 'Object', 'kind': 'class', 'since': '1.0', 'java8': True, 'members': object_table}
 
     # java.lang 其余类型：结构来自 data/lang-types.json（JDK 反射 + javadoc @since），
     # 成员的中文说明与逐成员版本还没核对，先留空，由页面显示「待写 / ?」
@@ -221,15 +251,18 @@ def main():
                 'deprecated': bool(m.get('deprecated')),
                 'summary': '',
             }
+        merge_overloads(members, t['simple'])
         out[name] = {'title': t['simple'], 'kind': t['kind'], 'since': t['since'],
                      'java8': t['java8'], 'members': members}
         added += 1
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2, sort_keys=True)
     total = sum(len(k['members']) for k in out.values())
-    print('类: %d | 成员: %d（String 人工词条 %d + 自动生成 %d）'
-          % (len(out), total, len(table), total - len(table)))
-    miss = sorted(v['slug'] for v in table.values() if not v['since'])
-    print('members: %d | since 待核: %d' % (len(table), len(miss)))
+    manual = sum(len(t) for t in tables.values())
+    print('类: %d | 成员: %d（人工词条 %d + 自动生成 %d）'
+          % (len(out), total, manual, total - manual))
+    miss = sorted('%s#%s' % (cls.split('.')[-1], v['slug'])
+                  for cls, t in tables.items() for v in t.values() if not v['since'])
+    print('人工词条: %d | since 待核: %d' % (manual, len(miss)))
     if miss:
         print('待核:', ', '.join(miss))
 

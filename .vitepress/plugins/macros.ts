@@ -120,12 +120,16 @@ function renderMembers(cls: string) {
     for (const { group, primary } of rows) {
       const allDeprecated = group.every((g) => g.deprecated)
       const noneJava8 = group.every((g) => !g.java8)
+      const onlyProtected = group.every((g) => g.protected)
       const since = group.find((g) => g.since)?.since
-      const badge = allDeprecated
-        ? ' <span class="badge badge--danger">已废弃</span>'
-        : noneJava8
-          ? ` <span class="badge badge--warn">${since ? `Java ${since} 起` : 'Java 8 不可用'}</span>`
-          : ''
+      const badges: string[] = []
+      // protected 先说：它决定了「谁能调」，比版本信息更靠前
+      if (onlyProtected) badges.push(' <span class="badge badge--warn">protected</span>')
+      if (allDeprecated) badges.push(' <span class="badge badge--danger">已废弃</span>')
+      if (noneJava8) {
+        badges.push(` <span class="badge badge--warn">${since ? `Java ${since} 起` : 'Java 8 不可用'}</span>`)
+      }
+      const badge = badges.join('')
       const dt = hasPage(cls, primary)
         ? `<dt><a href="${href(memberUrl(cls, primary))}"><code>${esc(label(primary, cls))}</code></a>${badge}</dt>`
         : `<dt><code>${esc(label(primary, cls))}</code>${badge} <span class="badge badge--todo">待写</span></dt>`
