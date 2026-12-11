@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """构建期质量检查，等价于 MDN 的「flaws」：把每页缺什么列出来，并写进 flaws.json。
 
-页面粒度是「一个类一页 + 页内锚点」，所以只有两类页面，各有各的门槛：
-- 成品类页：## 描述 / {{Members}} / {{Compat}} + 至少一段已注入的 doctest；
-  并且类页里每个成员小节（### 名字 {#锚点}）都要有定义段和 doctest；
+页面粒度是「每个语法一页」，所以有三类页面，各有各的门槛：
+- 成品类页：## 描述 / {{Members}} / {{Compat}} + doctest；不能再有成员小节；
+- 成员页（<类>/<slug>/index.md）：h1 / 定义段 / doctest，方法还要把返回值说清楚；
 - 骨架页（stub: true）：声明块 / {{Members}} / {{Compat}}，且不允许出现 doctest（正文还没写）。
 
 四类结构守卫：
-- 孤儿页：content 里有这个 .md、却不是任何类的 index.md（成员已并入类页）；
-- 孤儿锚点：类页里写了 `{#锚点}`，但 compat.json 里没有这个成员；
+- 孤儿页：成员页的目录名对不上 compat.json 里的任何成员；
+- 孤儿小节：类页里又长出了 `### 名字 {#锚点}`（成员应该各占一页）；
 - JDK 8 反射里有、人工清单里缺的成员：真缺口；
 - 人工清单标了 java8=true、JDK 8 反射里却没有的成员：版本标注错了。
 """
@@ -25,10 +25,10 @@ LANG = ROOT / 'data' / 'lang-types.json'
 CLASS_REQUIRED = ['## 描述', '{{Members', '{{Compat']
 STUB_REQUIRED = ['## 语法', '{{Members', '{{Compat']
 
-# 成员小节标题：`### isBlank() {#isBlank}`，锚点由 scripts/merge_members.py 写入
+# 成员小节标题：`### isBlank() {#isBlank}`——拆页之后类页里不该再出现
 SECTION_RE = re.compile(r'^### .+? \{#([A-Za-z0-9_\-]+)\}\s*$', re.M)
-# 分组锚点（## 构造函数 {#group-constructors}）不算成员小节
-GROUP_PREFIX = 'group-'
+# 成员页的 h1
+H1_RE = re.compile(r'^# (.+)$', re.M)
 
 
 def frontmatter(text: str) -> dict:
@@ -48,7 +48,12 @@ def resolve(key: str):
     klass = COMPAT.get(cls)
     if not klass:
         return None
-    return klass if not member else klass['members'].get(member)
+    if not member:
+        return klass
+    # members 的键是具体重载的 slug（String-char），成员页用的是归并后的目录名
+    # （constructors）——找不到时按 page 字段反查
+    return klass['members'].get(member) or next(
+        (m for m in klass['members'].values() if m.get('page') == member), None)
 
 
 def class_dir(cls: str) -> Path:
@@ -61,46 +66,46 @@ def anchor_of(m: dict) -> str:
     return m.get('page') or m['slug']
 
 
-def sections(text: str):
-    """切出类页里的成员小节：[(锚点, 标题, 正文行列表)]"""
-    out = []
-    cur = None
-    for line in text.split('\n'):
-        m = SECTION_RE.match(line)
-        if m:
-            title = line[4:].split('{#')[0].strip()
-            cur = (m.group(1), title, [])
-            out.append(cur)
-            continue
-        if line.startswith('## ') or line.startswith('### '):
-            cur = None
-            continue
-        if cur is not None:
-            cur[2].append(line)
-    return out
+def member_dir(cls: str, slug: str) -> Path:
+    """java.lang.String + charAt -> content/java/lang/String/charAt"""
+    return class_dir(cls) / slug
 
 
-def check_section(rel, anchor, title, body, issues):
-    """一个成员小节：要有定义段、真实跑过的示例，还要把返回值说清楚"""
-    text = '\n'.join(body)
-    prose = [ln for ln in body if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
+def check_section(rel, title, text, issues):
+    """一个成员页：要有定义段、真实跑过的示例，还要把返回值说清楚"""
+    prose = [ln for ln in text.split('\n')
+             if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
     if not prose:
-        issues.append((f'{rel}#{anchor}', 'error', '成员小节没有定义段'))
+        issues.append((rel, 'error', '成员页没有定义段'))
     # 返回值口径：方法是「返回值」，字段是「字段值」——两套词不能串用
     sig = re.search(r'```java\n(.*?)\n```', text, re.S)
     sig = sig.group(1) if sig else ''
-    is_ctor = '...' in title
-    is_field = '(' not in title and not is_ctor
-    has_ret = '**返回值**' in text or '**返回' in text
+    is_ctor = title.endswith('(...)')
+    is_field = not title.endswith(')')
+    # 字段用严格口径（出现「返回值」就是串词）；方法用宽松口径（「**返回**：…」也算写了）
+    has_ret = '## 返回值' in text or '**返回值**' in text
+    said_ret = has_ret or '## 返回' in text or '**返回' in text
     is_void = bool(re.search(r'\bvoid\s+\w+\s*\(', sig))
-    if is_field and '**返回值**' in text:
-        issues.append((f'{rel}#{anchor}', 'error', '字段没有返回值：这段要写「字段值」或直接描述，别用「返回值」'))
-    elif not is_field and not is_ctor and not is_void and sig and not has_ret:
-        issues.append((f'{rel}#{anchor}', 'error', '方法小节没写返回值：加一段「**返回值**：…」，把边界和是否返回原对象说清楚'))
+    if is_field and has_ret:
+        issues.append((rel, 'error', '字段没有返回值：这段要写「字段值」或直接描述，别用「返回值」'))
+    elif not is_field and not is_ctor and not is_void and sig and not said_ret:
+        issues.append((rel, 'error', '方法页没写返回值：加一节「## 返回值」，把边界和是否返回原对象说清楚'))
     if '<!-- doctest' not in text:
-        issues.append((f'{rel}#{anchor}', 'error', '成员小节没有 doctest 代码块'))
+        issues.append((rel, 'error', '成员页没有 doctest 代码块'))
     elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
-        issues.append((f'{rel}#{anchor}', 'error', 'doctest 块是空的，先跑 npm run doctest'))
+        issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
+
+
+def check_member_page(rel, text, issues):
+    """成员页除了正文，还要有一个不带参数列表的 h1（面包屑和左栏靠它对齐）"""
+    m = H1_RE.search(text)
+    if not m:
+        issues.append((rel, 'error', '成员页没有 h1 标题'))
+        return
+    title = m.group(1).strip()
+    if '(' in title and not title.endswith('()') and not title.endswith('(...)'):
+        issues.append((rel, 'error', f'h1 不能带参数列表：{title}'))
+    check_section(rel, title, text[m.end():], issues)
 
 
 def check_class_page(rel, text, stub, cls, issues):
@@ -117,33 +122,38 @@ def check_class_page(rel, text, stub, cls, issues):
     for need in CLASS_REQUIRED:
         if need not in text:
             issues.append((rel, 'error', f'类页缺少「{need}」'))
-    if '<!-- doctest' not in text:
-        issues.append((rel, 'error', '成品类页没有任何 doctest'))
-    elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
+    # 类页不再强制 doctest：示例跟着成员走，那才是读者真正要抄的代码
+    if re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
         issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
 
-    # 成员小节：锚点必须是 compat.json 里的成员，每条都要有定义段和示例
-    valid = {anchor_of(m) for m in COMPAT[cls]['members'].values()}
-    for anchor, title, body in sections(text):
-        if anchor.startswith(GROUP_PREFIX):
-            continue
-        if anchor not in valid:
-            issues.append((f'{rel}#{anchor}', 'error',
-                           '孤儿锚点：compat.json 里没有这个成员，左栏和正文都链不到它'))
-            continue
-        check_section(rel, anchor, title, body, issues)
+    # 成员已经各占一页；类页里再长出成员小节，就等于同一个语法有两个地址
+    for m in SECTION_RE.finditer(text):
+        issues.append((f'{rel}#{m.group(1)}', 'error',
+                       '类页里还有成员小节：成员应该各占一页（<类>/<slug>/index.md）'))
 
 
 def check_orphans(issues):
-    """content 里有 .md、却不是任何类的 index.md：成员已并入类页，这类页面永远点不到。"""
+    """类目录下的每个成员子目录都要对得上 compat.json，否则左栏和成员一览都链不到它。"""
     java = CONTENT / 'java'
     if not java.is_dir():
         return
+    # 散落的 .md（不是任何页的 index.md）一律当孤儿
     for md in sorted(java.rglob('*.md')):
-        if md.name == 'index.md':
-            continue                       # 包索引页 / 类页，按目录存在即合法
-        issues.append((md.relative_to(CONTENT).as_posix(), 'error',
-                       '孤儿页：成员应该写进类页的成员小节，不再单独开页面'))
+        if md.name != 'index.md':
+            issues.append((md.relative_to(CONTENT).as_posix(), 'error',
+                           '孤儿页：页面统一用 <目录>/index.md，这样 URL 才带尾斜杠'))
+    for cls, klass in COMPAT.items():
+        d = class_dir(cls)
+        if not d.is_dir():
+            continue
+        known = {anchor_of(m) for m in klass['members'].values()}
+        for sub in sorted(p for p in d.iterdir() if p.is_dir()):
+            if not (sub / 'index.md').exists():
+                continue
+            if sub.name in known:
+                continue
+            issues.append(((sub / 'index.md').relative_to(CONTENT).as_posix(), 'error',
+                           f'孤儿页：compat.json 的 {cls} 里没有 {sub.name} 这个成员'))
 
 
 def check_reflection(warnings, issues):
@@ -187,18 +197,21 @@ def main() -> int:
         if not key:
             continue                       # 非 API 页（首页、包索引、版本页）不查
 
-        # 目录里的 index.md 是类页；成员正文已经并进类页，不再有独立成员页
+        # 全部页面都用 <目录>/index.md；带 # 的是成员页，不带的是类页
         if md.name != 'index.md':
             continue                       # 由 check_orphans 统一报
-        if not resolve(key) or '#' in key:
-            issues.append((rel, 'error', f'类页 compat 外键无法解析：{key}'))
+        if not resolve(key):
+            issues.append((rel, 'error', f'compat 外键无法解析：{key}'))
+            continue
+        if '#' in key:
+            check_member_page(rel, text, issues)
             continue
         is_stub = bool(fm.get('stub'))
         (stub if is_stub else hand).append(key)
         check_class_page(rel, text, is_stub, key, issues)
-        # 覆盖按成员算：合并页的多个重载共用一个锚点，锚点在就等于这一组写完了
-        anchors = {a for a, _, _ in sections(text) if not a.startswith(GROUP_PREFIX)}
-        covered = sum(1 for m in COMPAT[key]['members'].values() if anchor_of(m) in anchors)
+        # 覆盖按成员算：合并页的多个重载共用一个目录，目录在就等于这一组写完了
+        covered = sum(1 for m in COMPAT[key]['members'].values()
+                      if (member_dir(key, anchor_of(m)) / 'index.md').exists())
         written[key] = (covered, len(COMPAT[key]['members']))
 
     # 类型覆盖：compat.json 里的每个类都得有类页

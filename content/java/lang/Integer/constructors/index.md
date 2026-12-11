@@ -1,0 +1,38 @@
+---
+title: Integer(...)
+compat: java.lang.Integer#constructors
+---
+
+# Integer(...)
+
+两个构造器：接 `int` 或数字字符串。**JDK 9 起两者都废弃**（构建新实例一律用 [valueOf()](../valueOf/)，走缓存）；新的代码永远不该写 `new Integer(...)`。
+
+```java
+@Deprecated(since = "9")
+public Integer(int value)
+
+@Deprecated(since = "9")
+public Integer(String s) throws NumberFormatException
+```
+
+## 参数
+
+- `value` —— 装箱的数值
+- `s` —— 待解析的十进制字符串，规则与 `parseInt(String)` 一致，非法时抛 `NumberFormatException`
+
+构造器**不走装箱缓存**：`new Integer(42)` 每次都建新对象，这也是它被废弃的理由之一。两个 `new` 出来的对象即使同值，`==` 也是 `false`：
+
+## 示例
+
+<!-- doctest java/lang/Integer/IntegerBasics.java#ctor -->
+```java
+Integer a = new Integer(42);
+Integer b = new Integer("42");
+System.out.println("new Integer(42) -> " + a + "，new Integer(\"42\") -> " + b);
+// => new Integer(42) -> 42，new Integer("42") -> 42
+System.out.println("两个对象用 == 比是 false：" + (a == b));
+// => 两个对象用 == 比是 false：false
+System.out.println("但 equals 是 true：" + a.equals(b));
+// => 但 equals 是 true：true
+```
+<!-- /doctest -->

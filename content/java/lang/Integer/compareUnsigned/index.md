@@ -1,0 +1,27 @@
+---
+title: compareUnsigned()
+compat: java.lang.Integer#compareUnsigned
+---
+
+# compareUnsigned()
+
+把两个 `int` 的 32 位**当无符号数**比较。`-1` 的位模式按无符号解释是 4294967295，比 1 大。JDK 1.8 起。
+
+```java
+public static int compareUnsigned(int x, int y)
+```
+
+## 返回值
+
+按无符号解释后 `x < y` 为负数、相等为 `0`、`x > y` 为正数。
+
+## 示例
+
+<!-- doctest java/lang/Integer/IntegerArith.java#compare-unsigned -->
+```java
+System.out.println("有符号比较 -1 < 1：" + Integer.compare(-1, 1));
+// => 有符号比较 -1 < 1：-1
+System.out.println("无符号比较把 -1 当 4294967295 > 1：" + Integer.compareUnsigned(-1, 1));
+// => 无符号比较把 -1 当 4294967295 > 1：1
+```
+<!-- /doctest -->

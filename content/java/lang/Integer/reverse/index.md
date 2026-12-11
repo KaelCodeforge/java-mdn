@@ -1,0 +1,27 @@
+---
+title: reverse()
+compat: java.lang.Integer#reverse
+---
+
+# reverse()
+
+静态位工具：把 32 个比特位**整体镜像翻转**——第 0 位换到第 31 位，第 1 位换到第 30 位……JDK 1.5 起。
+
+```java
+public static int reverse(int i)
+```
+
+## 返回值
+
+32 个比特位镜像翻转后的 `int`。
+
+## 示例
+
+<!-- doctest java/lang/Integer/IntegerBits.java#reverse -->
+```java
+System.out.println("reverse(0x12345678) = " + Integer.toHexString(Integer.reverse(0x12345678)));
+// => reverse(0x12345678) = 1e6a2c48
+```
+<!-- /doctest -->
+
+**参见**：[reverseBytes()](../reverseBytes/) —— 只按字节反转，保序更快

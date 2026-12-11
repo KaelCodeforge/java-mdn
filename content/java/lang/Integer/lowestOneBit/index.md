@@ -1,0 +1,27 @@
+---
+title: lowestOneBit()
+compat: java.lang.Integer#lowestOneBit
+---
+
+# lowestOneBit()
+
+静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `i & -i`（补码性质：`-i` 是 `i` 按位取反加一）。`0` 得 `0`。JDK 1.5 起。
+
+```java
+public static int lowestOneBit(int i)
+```
+
+## 返回值
+
+只保留最低位 1 的 `int`；参数为 `0` 时返回 `0`。
+
+## 示例
+
+<!-- doctest java/lang/Integer/IntegerBits.java#lowest-one-bit -->
+```java
+System.out.println("lowestOneBit(100) = " + Integer.lowestOneBit(100));
+// => lowestOneBit(100) = 4
+System.out.println("lowestOneBit(0) = " + Integer.lowestOneBit(0));
+// => lowestOneBit(0) = 0
+```
+<!-- /doctest -->

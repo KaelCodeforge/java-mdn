@@ -21,13 +21,7 @@ import {
 /** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */
 const base = process.env.BASE_PATH || '/'
 
-/** 已删除的成员页地址 -> 类页内的锚点（一个类一页之后，旧链接靠它跳转到新位置） */
-const REDIRECTS_FILE = path.join(process.cwd(), 'data', 'redirects.json')
-const redirects: Record<string, string> = fs.existsSync(REDIRECTS_FILE)
-  ? JSON.parse(fs.readFileSync(REDIRECTS_FILE, 'utf8'))
-  : {}
-
-/** 左栏里的成员分组：已有正文的成员逐个列出（指向类页里的锚点）；一个成员都没写的组
+/** 左栏里的成员分组：成员已拆成独立页，写了正文的逐个列出；一个成员都没写的组
  *  降级成「成员一览」里的分组锚点，这样每个类都有和 String 一样的四段。
  *  分组顺序、显示名、页面归并全在 lib/compat.ts，与页内 {{Members}} 共用。 */
 function memberGroups(cls: string) {
@@ -80,18 +74,23 @@ const sidebar: Record<string, any[]> = {
 }
 for (const cls of classNames()) sidebar[classBase(cls)] = classDirectory(cls)
 
-/** content/java/lang/Object/index.md -> java.lang.Object；不是已知类页就返回 null */
+/** content/java/lang/Object/index.md -> java.lang.Object；
+ *  content/java/lang/String/charAt/index.md -> java.lang.String（成员页归属于所在的类） */
 function classOfContentFile(file: string): string | null {
   const rel = path.relative(CONTENT_DIR, file)
   if (rel.startsWith('..') || !rel.endsWith('index.md')) return null
   const segs = rel.split(path.sep).slice(0, -1)
   if (!segs.length) return null
-  const cls = segs.join('.')
-  return compat()[cls] ? cls : null
+  // 从深到浅找第一个能对上 compat.json 的前缀：类页 3 段、成员页 4 段
+  for (let n = segs.length; n >= 2; n--) {
+    const cls = segs.slice(0, n).join('.')
+    if (compat()[cls]) return cls
+  }
+  return null
 }
 
-/** 左栏里这个类节点的“形状”：哪些分组已经有成员正文。只有它变了（新写一个成员小节）
- *  才需要重启 dev 服务器，否则清掉锚点缓存就够了。 */
+/** 左栏里这个类节点的“形状”：哪些分组已经有成员页。只有它变了（新拆出一个成员页）
+ *  才需要重启 dev 服务器，否则清掉成员页缓存就够了。 */
 function sidebarKey(cls: string): string {
   return KIND_GROUPS.map(([kind]) =>
     groupsOf(cls, kind)
@@ -119,8 +118,8 @@ export default defineConfig({
     '以 Java 8 为基线的 Java 标准库中文参考：每个语法一页，示例与运行输出都由 JDK 8 真实执行。',
   srcDir: 'content',
   cleanUrls: true,
-  // String 是「一个类一页」的样板页：96 个成员全在一页，客户端 chunk 有 2MB+。
-  // 默认的 prefetch 会让每个访客在空闲时把它拖下来，所以关掉全站预取，改成点开时按需加载。
+  // 成员已拆成独立页，每页只装一个语法，客户端 chunk 回到正常体量；
+  // 但左栏一屏就有几十个成员链接，空闲预取仍然不划算，保持点开时按需加载。
   router: { prefetchLinks: false },
   head: [
     ['meta', { name: 'theme-color', content: '#f5f7fc', media: '(prefers-color-scheme: light)' }],
@@ -158,49 +157,12 @@ export default defineConfig({
       md.use(macros)
     },
   },
-  // 旧成员页地址（/java/lang/String/isBlank）-> 类页锚点：
-  // 构建时生成目录索引页（GitHub Pages 对无扩展名路径会回落到 <路径>/index.html），
-  // 本地 dev 时用中间件直接 302，两边都不留死链。
-  buildEnd(siteConfig) {
-    const outDir = path.resolve(siteConfig.outDir)
-    for (const [from, to] of Object.entries(redirects)) {
-      const segs = from.split('/').filter(Boolean)
-      const dir = path.join(outDir, ...segs)
-      const target = base + segs.slice(0, -1).join('/') + '/' + to
-      fs.mkdirSync(dir, { recursive: true })
-      fs.writeFileSync(
-        path.join(dir, 'index.html'),
-        `<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>已并入类页</title>
-<link rel="canonical" href="${target}">
-<meta http-equiv="refresh" content="0; url=${target}">
-<meta name="robots" content="noindex">
-</head>
-<body><p>这一节已并入类页：<a href="${target}">${target}</a></p></body>
-</html>
-`,
-        'utf8'
-      )
-    }
-  },
   vite: {
     plugins: [
       {
-        name: 'java-mdn-legacy-redirect',
+        name: 'java-mdn-sidebar-sync',
         configureServer(server) {
-          server.middlewares.use((req, res, next) => {
-            const url = (req.url || '').split('?')[0].replace(/\/$/, '')
-            const to = redirects[url]
-            if (!to) return next()
-            // 旧地址 /java/lang/String/isBlank -> 类页 /java/lang/String/ 的 #isBlank
-            res.writeHead(302, { Location: url.slice(0, url.lastIndexOf('/') + 1) + to })
-            res.end()
-          })
-
-          // 类页的成员锚点变了（骨架页写成成品页、新增/删除成员小节）之后：
+          // 成员页增删（拆出新页、删掉页）之后：
           // 「已写成员」的判定是按类缓存的，而左栏 sidebar 是启动时算好的快照。
           // 先清缓存让页内 {{Members}} 立刻正确；只有左栏形状真的变了才让它重启一次。
           const timers = new Map<string, NodeJS.Timeout>()

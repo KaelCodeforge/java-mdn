@@ -1,0 +1,36 @@
+---
+title: equals()
+compat: java.lang.Integer#equals
+---
+
+# equals()
+
+覆写 `Object.equals`：**按数值比较**（拆箱后 `==`），类型不同（哪怕值相等）或 `null` 都返回 `false`。包装类 `==` 比的是对象身份，受装箱缓存影响时真时假，比较一律用 `equals`。
+
+```java
+public boolean equals(Object obj)
+```
+
+## 参数
+
+`obj` —— 待比较对象。
+
+## 返回值
+
+`obj` 是 `Integer` 且数值相等时 `true`。`Integer.valueOf(42).equals(42L)` 是 `false`——`Long` 不是 `Integer`。
+
+## 示例
+
+<!-- doctest java/lang/Integer/IntegerBasics.java#equals -->
+```java
+Integer x = Integer.valueOf(42);
+System.out.println("同值 Integer：" + x.equals(Integer.valueOf(42)));
+// => 同值 Integer：true
+System.out.println("同值 Long（类型不同）：" + x.equals(42L));
+// => 同值 Long（类型不同）：false
+System.out.println("和 null：" + x.equals(null));
+// => 和 null：false
+```
+<!-- /doctest -->
+
+**参见**：{{Jref java.lang.Object#equals}} —— 通用契约：`equals` / `hashCode` / `toString` 一起覆写

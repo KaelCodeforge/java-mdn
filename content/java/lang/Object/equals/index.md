@@ -1,0 +1,67 @@
+---
+title: equals()
+compat: java.lang.Object#equals
+---
+
+# equals()
+
+判断本对象与 `obj` 是否"相等"。`Object` 的默认实现就是 `==`：**同一个对象才相等**；需要按内容比较的类（`String`、`Integer`……）自己覆写。
+
+```java
+public boolean equals(Object obj)
+```
+
+## 返回值
+
+`boolean`。默认实现下只有 `this == obj` 时为 `true`，`obj` 为 `null` 也是 `false`；覆写后由类的"相等"定义决定。
+
+**默认实现比的是身份**
+
+两个 `new` 出来的 `Object` 互不相等，哪怕字段全一样；`String` 覆写后变成内容比较：
+
+## 示例
+
+<!-- doctest java/lang/Object/ObjectBasics.java#equals-default -->
+```java
+Object a = new Object();
+Object b = new Object();
+System.out.println("两个不同对象 equals -> " + a.equals(b));
+// => 两个不同对象 equals -> false
+System.out.println("同一个对象 equals 自己 -> " + a.equals(a));
+// => 同一个对象 equals 自己 -> true
+String s1 = new String("hi");
+String s2 = new String("hi");
+System.out.println("内容相同的两个 String equals -> " + s1.equals(s2)
+        + "（String 覆写了 equals，比的是内容）");
+// => 内容相同的两个 String equals -> true（String 覆写了 equals，比的是内容）
+```
+<!-- /doctest -->
+
+**契约：自反、对称、传递、一致、`equals(null)` 是 `false`**
+
+覆写 `equals` 时，`instanceof` 一次就同时挡掉"类型不对"和 `null`；先判 `this == other` 是廉价的快速路径：
+
+<!-- doctest java/lang/Object/ObjectBasics.java#equals-contract -->
+```java
+Point p1 = new Point(1, 2);
+Point p2 = new Point(1, 2);
+Point p3 = new Point(1, 3);
+System.out.println("p1.equals(p2) -> " + p1.equals(p2));
+// => p1.equals(p2) -> true
+System.out.println("p1.equals(p3) -> " + p1.equals(p3));
+// => p1.equals(p3) -> false
+System.out.println("p1.equals(\"不是点\") -> " + p1.equals("不是点"));
+// => p1.equals("不是点") -> false
+System.out.println("p1.equals(null) -> " + p1.equals(null));
+// => p1.equals(null) -> false
+```
+<!-- /doctest -->
+
+**参数类型永远是 `Object`**
+
+把签名写成 `equals(Point other)` 不算覆写，只是重载：放进 `List<Point>` 里用 `contains` 时走的还是 `Object` 版本。`@Override` 注解能让这种笔误在编译期现形——所以覆写时永远带上它。
+
+## 参见
+
+- [hashCode](../hashCode/) —— 与 `equals` 成对覆写，否则不能当哈希表的键
+- {{Jref java.lang.String#equals}} —— 最经典的覆写实现，逐字符比较

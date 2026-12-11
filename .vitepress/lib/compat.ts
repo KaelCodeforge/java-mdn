@@ -87,47 +87,55 @@ export function classBase(cls: string): string {
   return '/' + cls.split('.').join('/') + '/'
 }
 
-export function pageUrl(cls: string, slug: string): string {
-  return classBase(cls) + slug
+/** 成员页的站内路径，带尾斜杠：java.lang.String + charAt -> /java/lang/String/charAt/ */
+export function memberBase(cls: string, slug: string): string {
+  return classBase(cls) + slug + '/'
 }
 
-/** 成员在类页里的锚点：合并页用页面 slug（一组重载共用一个 `###` 小节） */
+export function pageUrl(cls: string, slug: string): string {
+  return memberBase(cls, slug)
+}
+
+/** 成员页的页面 slug（合并页的重载共用一个页面）：group 里首个成员的 page / slug */
 export function anchorOf(m: CompatEntry): string {
   return m.page || m.slug
 }
 
-/** 类页里已经写了正文的成员锚点（扫 `### 名字() {#slug}`），按类缓存 */
-const anchorsCache = new Map<string, Set<string>>()
-
-export function classAnchors(cls: string): Set<string> {
-  const hit = anchorsCache.get(cls)
-  if (hit) return hit
-  const set = new Set<string>()
-  const file = path.join(CONTENT_DIR, ...cls.split('.'), 'index.md')
-  if (fs.existsSync(file)) {
-    for (const m of fs.readFileSync(file, 'utf8').matchAll(/\{#[A-Za-z0-9_-]+\}/g)) {
-      set.add(m[0].slice(2, -1))
-    }
-  }
-  anchorsCache.set(cls, set)
-  return set
+/** 成员页文件：java.lang.String + charAt -> content/java/lang/String/charAt/index.md */
+export function memberFile(cls: string, slug: string): string {
+  return path.join(CONTENT_DIR, ...cls.split('.'), slug, 'index.md')
 }
 
-/** 丢掉某个类（或缺省 = 全部）的锚点缓存。改完类页正文后由 .vitepress/config.ts
- *  的 dev 插件调用——否则骨架页写成成品页后，本次 dev 会话里还会一直显示「待写」。 */
+/** 成员是否已经有独立页面，按类 + slug 缓存（dev 里新写一页后靠 forgetAnchors 失效） */
+const pageCache = new Map<string, boolean>()
+
+/** 丢掉某个类（或缺省 = 全部）的成员页缓存。写完成员页后由 .vitepress/config.ts
+ *  的 dev 插件调用——否则新拆出来的成员页在本次 dev 会话里还会一直显示「待写」。 */
 export function forgetAnchors(cls?: string) {
-  if (cls) anchorsCache.delete(cls)
-  else anchorsCache.clear()
+  if (!cls) {
+    pageCache.clear()
+    return
+  }
+  const prefix = cls + '#'
+  for (const key of [...pageCache.keys()]) {
+    if (key.startsWith(prefix)) pageCache.delete(key)
+  }
 }
 
-/** 这个成员是否已经有正文（类页里存在对应锚点的小节） */
+/** 这个成员是否已经有正文（对应路径下存在 index.md） */
 export function hasPage(cls: string, m: CompatEntry): boolean {
-  return classAnchors(cls).has(anchorOf(m))
+  const slug = anchorOf(m)
+  const key = cls + '#' + slug
+  const hit = pageCache.get(key)
+  if (hit !== undefined) return hit
+  const ok = fs.existsSync(memberFile(cls, slug))
+  pageCache.set(key, ok)
+  return ok
 }
 
-/** 成员所在的类页地址：/java/lang/String/#isBlank */
+/** 成员页地址：/java/lang/String/charAt/ */
 export function memberUrl(cls: string, m: CompatEntry): string {
-  return classBase(cls) + '#' + anchorOf(m)
+  return memberBase(cls, anchorOf(m))
 }
 
 /** 完整签名，带参数：indexOf(String,int)，只用于兼容表第一列 */

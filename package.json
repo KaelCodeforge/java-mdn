@@ -14,7 +14,8 @@
     "doctest": "python3 scripts/doctest.py",
     "doctest:check": "python3 scripts/doctest.py --check",
     "flaws": "python3 scripts/flaws.py",
-    "verify": "npm run flaws && npm run doctest:check && npm run build"
+    "verify": "npm run flaws && npm run doctest:check && npm run build",
+    "split": "python3 scripts/split_pages.py"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"
