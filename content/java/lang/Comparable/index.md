@@ -5,17 +5,137 @@ compat: java.lang.Comparable
 
 # Comparable
 
-`Comparable<T>` 是「自然顺序」的契约：类实现 `compareTo`，它就能被 `Arrays.sort`、`Collections.sort`、`TreeSet`、`TreeMap`、`PriorityQueue` 直接排序和比较，**调用处不用传任何比较器**。
+`Comparable<T>` 给实现它的每个类的对象**强加一个全序（total ordering）**。这个顺序称为该类的**自然顺序（natural ordering）**，`compareTo` 方法称为它的**自然比较方法（natural comparison method）**。
 
 ## 描述
 
-`Comparable` 只有一个方法，用法也就三步。真正容易踩的坑不在语法，而在返回值语义和 `equals` 的一致性——这页把这两件事说透。
+### 它带来什么
 
-### 三步就能用
+实现了这个接口的对象组成的 List（和数组），可以被 `Collections.sort`（和 `Arrays.sort`）自动排序。这样的对象也可以直接用作**有序映射（sorted map）的 key**、**有序集合（sorted set）的元素**，不需要另外指定 `Comparator`。
 
-1. 类声明里写 `implements Comparable<自己>`
+排序：
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#sort-array -->
+```java
+Version[] arr = {new Version(1, 10), new Version(1, 2), new Version(2, 0), new Version(0, 9)};
+Arrays.sort(arr);
+System.out.println("Arrays.sort 之后：" + Arrays.toString(arr));
+// => Arrays.sort 之后：[0.9, 1.2, 1.10, 2.0]
+```
+<!-- /doctest -->
+
+有序集合、有序映射：
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#tree-set -->
+```java
+Set<Version> set = new TreeSet<>(Arrays.asList(new Version(1, 2), new Version(1, 2), new Version(1, 10)));
+System.out.println("传入 3 个（两个相等），TreeSet 里剩 " + set.size() + " 个：" + set);
+// => 传入 3 个（两个相等），TreeSet 里剩 2 个：[1.2, 1.10]
+```
+<!-- /doctest -->
+
+### 「与 equals 一致」是什么意思
+
+类 `C` 的自然顺序**与 equals 一致（consistent with equals）**，当且仅当：对 `C` 的任意两个对象 `e1`、`e2`，`e1.compareTo(e2) == 0` 与 `e1.equals(e2)` 的布尔值相同。
+
+注意 `null` 不是任何类的实例：`e.compareTo(null)` **应当抛 `NullPointerException`**，尽管 `e.equals(null)` 返回 `false`。两者并不矛盾——一个是"比较不了"，一个是"不相等"。
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#null-npe -->
+```java
+try {
+    v12.compareTo(null);
+    System.out.println("没抛异常");
+// => compareTo(null) 抛 NullPointerException
+} catch (NullPointerException e) {
+    System.out.println("compareTo(null) 抛 NullPointerException");
+}
+```
+<!-- /doctest -->
+
+### 为什么「强烈建议」一致
+
+官方原文是**强烈建议**（但并非要求）自然顺序与 equals 一致。原因是：没有显式比较器的有序集合（和有序映射），一旦碰上自然顺序与 equals 不一致的元素，行为会变得**「怪异」**。具体来说，这样的有序集合（或有序映射）**违反了以 `equals` 定义的 set（或 map）通用契约**。
+
+举个例子：把一个有序集合（没有显式比较器）里加入两个 key `a` 和 `b`，满足 `!a.equals(b) && a.compareTo(b) == 0`。第二次 `add` 操作会返回 `false`，集合大小也不会增加——因为在有序集合看来，两者是**等价的**：
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#equals-mismatch -->
+```java
+class ByName implements Comparable<ByName> {
+    final String name;
+
+    ByName(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public int compareTo(ByName o) {
+        return name.compareTo(o.name);
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+}
+ByName a1 = new ByName("amy");
+ByName a2 = new ByName("amy");
+Set<ByName> treeSet = new TreeSet<>();
+treeSet.add(a1);
+treeSet.add(a2);
+System.out.println("equals 认为相等：" + a1.equals(a2) + "，而 TreeSet 里只剩 " + treeSet.size() + " 个");
+// => equals 认为相等：false，而 TreeSet 里只剩 1 个
+System.out.println("同一个对象放进 HashSet：" + new HashSet<>(Arrays.asList(a1, a2)).size() + " 个（HashSet 看 hashCode/equals）");
+// => 同一个对象放进 HashSet：2 个（HashSet 看 hashCode/equals）
+```
+<!-- /doctest -->
+
+如果确实需要这样一个与 equals 不一致的自然顺序，按官方建议，应该在类的文档里明确说明这一事实，推荐的措辞是：
+
+> Note: this class has a natural ordering that is inconsistent with equals.
+
+### 唯一被点名的例外：BigDecimal
+
+几乎所有实现 `Comparable` 的 Java 核心类，自然顺序都与 equals 一致。一个例外是 `java.math.BigDecimal`：它的自然顺序把**数值相等但精度不同**的对象（例如 `4.0` 和 `4.00`）视为相等：
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#bigdecimal -->
+```java
+BigDecimal four = new BigDecimal("4.0");
+BigDecimal fourZeros = new BigDecimal("4.00");
+System.out.println("4.0.compareTo(4.00) = " + four.compareTo(fourZeros) + "，但 equals = " + four.equals(fourZeros));
+// => 4.0.compareTo(4.00) = 0，但 equals = false
+Set<BigDecimal> decimals = new TreeSet<>();
+decimals.add(four);
+decimals.add(fourZeros);
+System.out.println("TreeSet 里剩 " + decimals.size() + " 个（自然顺序认为相等）");
+// => TreeSet 里剩 1 个（自然顺序认为相等）
+System.out.println("HashSet 里 " + new HashSet<>(Arrays.asList(four, fourZeros)).size() + " 个（equals 认为不等）");
+// => HashSet 里 2 个（equals 认为不等）
+```
+<!-- /doctest -->
+
+### 数学定义
+
+给喜欢数学的读者：定义类 `C` 上自然顺序的**关系**是
+
+```
+{(x, y) | x.compareTo(y) <= 0}
+```
+
+这个全序的**商集**是
+
+```
+{(x, y) | x.compareTo(y) == 0}
+```
+
+由 `compareTo` 的契约可以直接推出：这个商集是 `C` 上的一个**等价关系**，自然顺序是 `C` 上的一个**全序**。当我们说某类的自然顺序「与 equals 一致」，意思就是：这个商集恰好等于该类 `equals(Object)` 方法定义的等价关系 `{(x, y) | x.equals(y)}`。
+
+### 怎么写：三步
+
+上面是 `Comparable` 的契约。落到 Java 代码上只有三步：
+
+1. 类声明里写 `implements Comparable<自己>`（泛型参数写自己）
 2. 实现 `public int compareTo(自己 other)`
-3. 返回**负数 / 零 / 正数**，分别表示「排在前面 / 顺序相同 / 排在后面」
+3. 返回**负数 / 零 / 正数**，分别表示本对象**小于 / 等于 / 大于**参数
 
 最小可用模板：
 
@@ -31,7 +151,7 @@ public class Version implements Comparable<Version> {
 }
 ```
 
-`Integer.compare`、`Long.compare`、`Double.compare`、`String.compareTo` 都是现成的「比一个字段」的工具，多字段就按优先级依次比、前一个分出胜负就返回：
+多字段就按优先级依次比，前一个分出胜负就返回。`Integer.compare`、`Long.compare`、`Double.compare`、`String.compareTo` 都是现成的「比一个字段」的工具：
 
 <!-- doctest java/lang/Comparable/ComparableBasics.java#declare -->
 ```java
@@ -63,17 +183,12 @@ System.out.println("1.2.compareTo(1.10) = " + v12.compareTo(v110) + "（负数�
 // => 1.2.compareTo(1.10) = -1（负数）
 System.out.println("相等时 = " + new Version(1, 2).compareTo(new Version(1, 2)));
 // => 相等时 = 0
-
-// ---- 返回值只保证符号，不保证是 -1 / 0 / 1 ----
 ```
 <!-- /doctest -->
 
-### 返回值只看符号，不是 -1 / 0 / 1
+### 返回值只看符号
 
-契约只要求「负数 / 零 / 正数」，**具体数值不作约定**。`String.compareTo` 返回的是码点差（可能是 ±5、±25），`Integer.compare` 恰好返回 ±1——两者都合法。所以：
-
-- 判断大小要写 `a.compareTo(b) < 0`，不要写 `== -1`
-- 想统一成符号用 `Integer.signum(a.compareTo(b))`
+官方用 `sgn(expression)` 表示数学上的**符号函数**：`expression` 为负、零、正时分别返回 `-1`、`0`、`1`。契约只要求 `compareTo` 返回值的**符号**正确，**具体数值不作约定**——`String.compareTo` 返回的是码点差，可能是 ±25；`Integer.compare` 恰好返回 ±1。两者都合法，所以判大小要写 `a.compareTo(b) < 0`，不要写 `== -1`：
 
 <!-- doctest java/lang/Comparable/ComparableBasics.java#three-way -->
 ```java
@@ -83,108 +198,12 @@ System.out.println("看符号：" + Integer.signum(v110.compareTo(v12))
 // => 看符号：1 / -1 / 0
 System.out.println("\"z\".compareTo(\"a\") = " + "z".compareTo("a") + "（不是 1，是码点差 25）");
 // => "z".compareTo("a") = 25（不是 1，是码点差 25）
-
-// ---- 数组排序 ----
 ```
 <!-- /doctest -->
-
-### 哪些 API 会自动用它
-
-凡是「有序」的容器和算法，都要求元素类型实现 `Comparable`，否则编译不过或运行时抛 `ClassCastException`：
-
-| 用法 | 要求 |
-|---|---|
-| `Arrays.sort(T[])` | `T` 实现 `Comparable` |
-| `Collections.sort(List<T>)` | 同上 |
-| `new TreeSet<>()` / `new TreeMap<>()` | 元素 / key 实现 `Comparable`（或构造时传 `Comparator`） |
-| `new PriorityQueue<>()` | 元素实现 `Comparable`（或传 `Comparator`） |
-| `Collections.max/min` | 元素实现 `Comparable` |
-
-排序：
-
-<!-- doctest java/lang/Comparable/ComparableBasics.java#sort-array -->
-```java
-Version[] arr = {new Version(1, 10), new Version(1, 2), new Version(2, 0), new Version(0, 9)};
-Arrays.sort(arr);
-System.out.println("Arrays.sort 之后：" + Arrays.toString(arr));
-// => Arrays.sort 之后：[0.9, 1.2, 1.10, 2.0]
-
-// ---- 集合排序 ----
-```
-<!-- /doctest -->
-
-`TreeSet` / `TreeMap` 更严格：**它用 `compareTo` 判断"是否重复"**，返回 `0` 就当作同一个元素/同一个 key，跟 `equals` 无关：
-
-<!-- doctest java/lang/Comparable/ComparableBasics.java#tree-set -->
-```java
-Set<Version> set = new TreeSet<>(Arrays.asList(new Version(1, 2), new Version(1, 2), new Version(1, 10)));
-System.out.println("传入 3 个（两个相等），TreeSet 里剩 " + set.size() + " 个：" + set);
-// => 传入 3 个（两个相等），TreeSet 里剩 2 个：[1.2, 1.10]
-
-// ---- compareTo 与 equals 不一致的后果 ----
-```
-<!-- /doctest -->
-
-`TreeMap` 的 key 必须是 `Comparable`，否则第二次 `put` 比较时抛 `ClassCastException`：
-
-<!-- doctest java/lang/Comparable/ComparableBasics.java#tree-map-key -->
-```java
-Map<Object, String> map = new TreeMap<>();
-map.put("a", "first");
-try {
-    map.put(new Object(), "second");
-    System.out.println("没抛异常");
-// => 非 Comparable 的 key：第二次 put 时抛 ClassCastException
-} catch (ClassCastException e) {
-    System.out.println("非 Comparable 的 key：第二次 put 时抛 ClassCastException");
-}
-
-// ---- 传 null 的约定 ----
-```
-<!-- /doctest -->
-
-### 与 equals 必须一致（强烈建议）
-
-javadoc 的原话是「强烈建议（strongly recommended）」：`compareTo` 返回 `0` 时 `equals` 应返回 `true`。不一致的后果是**有序集合和哈希集合行为不同**——同一个对象集，`TreeSet` 里 1 个、`HashSet` 里 2 个：
-
-<!-- doctest java/lang/Comparable/ComparableBasics.java#equals-mismatch -->
-```java
-class ByName implements Comparable<ByName> {
-    final String name;
-
-    ByName(String name) {
-        this.name = name;
-    }
-
-    @Override
-    public int compareTo(ByName o) {
-        return name.compareTo(o.name);
-    }
-
-    @Override
-    public String toString() {
-        return name;
-    }
-}
-ByName a1 = new ByName("amy");
-ByName a2 = new ByName("amy");
-Set<ByName> treeSet = new TreeSet<>();
-treeSet.add(a1);
-treeSet.add(a2);
-System.out.println("equals 认为相等：" + a1.equals(a2) + "，而 TreeSet 里只剩 " + treeSet.size() + " 个");
-// => equals 认为相等：false，而 TreeSet 里只剩 1 个
-System.out.println("同一个对象放进 HashSet：" + new HashSet<>(Arrays.asList(a1, a2)).size() + " 个（HashSet 看 hashCode/equals）");
-// => 同一个对象放进 HashSet：2 个（HashSet 看 hashCode/equals）
-
-// ---- 不想改类？用 Comparator 换顺序 ----
-```
-<!-- /doctest -->
-
-反过来，如果你只想按某个字段排序、又不想改变"相等"的含义，**别实现 `Comparable`，用 `Comparator`**。
 
 ### 一个类只能有一个自然顺序
 
-`Comparable` 是「类自带的唯一顺序」，`.java` 文件里只能写一次 `implements Comparable<X>`。要另一种顺序（倒序、按别的字段）就外挂 `Comparator`，不用改类：
+`Comparable` 是**类自带的唯一顺序**，一个类只能 `implements Comparable<X>` 一次。要另一种顺序（倒序、按别的字段排），就外挂 `Comparator`，不用改类：
 
 <!-- doctest java/lang/Comparable/ComparableBasics.java#comparator-override -->
 ```java
@@ -195,29 +214,6 @@ System.out.println("倒序：" + mixed);
 Collections.sort(mixed, (x, y) -> Integer.compare(x.minor, y.minor));
 System.out.println("只按 minor 排：" + mixed);
 // => 只按 minor 排：[2.0, 1.2, 1.10]
-
-// ---- TreeMap 的 key 必须是 Comparable（或者给 TreeMap 传 Comparator）----
-```
-<!-- /doctest -->
-
-这也是「排序规则属于使用方」时的正确做法：`Comparable` 定义**这个类型客观上怎么排**，`Comparator` 定义**这一次我想怎么排**。
-
-### 两条约定：泛型写自己、null 抛 NPE
-
-- 泛型参数写自己（`Comparable<Version>`）。写原始类型 `implements Comparable` 会得到 `compareTo(Object)`，类型检查全丢、每次都要强转——JDK 1.2 当初就是这个样子，JDK 5 才泛型化。
-- `compareTo(null)` 按约定应抛 `NullPointerException`。想容忍 null 就在方法开头自己判，别指望调用方：
-
-<!-- doctest java/lang/Comparable/ComparableBasics.java#null-npe -->
-```java
-try {
-    v12.compareTo(null);
-    System.out.println("没抛异常");
-// => compareTo(null) 抛 NullPointerException
-} catch (NullPointerException e) {
-    System.out.println("compareTo(null) 抛 NullPointerException");
-}
-
-// ---- 直接调用 compareTo 看返回值 ----
 ```
 <!-- /doctest -->
 
@@ -227,15 +223,44 @@ try {
 
 ### compareTo() {#compareTo}
 
-按自然顺序比较本对象与 `other`。`Arrays.sort`、`TreeSet` 等所有依赖自然顺序的 API，最终都只是在反复调用它。
+比较本对象与指定对象的大小顺序。当本对象**小于**、**等于**、**大于**指定对象时，分别返回**负整数**、**零**、**正整数**。
 
 ```java
 int compareTo(T o)
 ```
 
-**参数**：`o` —— 要比较的对象，与实现类的类型相同；按约定不能为 `null`。
+**参数**：`o` —— 要比较的对象。
 
-**返回值**：`int`，**只有符号有意义**——负数表示本对象排在 `o` 前面、`0` 表示两者顺序相同（在有序集合里就是"重复"）、正数表示排在后面。三个性质必须成立：`sgn(a.compareTo(b)) == -sgn(b.compareTo(a))`、可传递性（`a<b` 且 `b<c` 则 `a<c`）、与 `equals` 一致（`compareTo` 为 `0` 时 `equals` 为 `true`）。
+**返回值**：负整数、零或正整数，分别表示本对象小于、等于、大于 `o`。只有符号有约定，数值大小不作约定。
+
+**异常**
+
+- `NullPointerException` —— 指定对象为 `null`
+- `ClassCastException` —— 指定对象的类型使两者无法比较
+
+<!-- doctest java/lang/Comparable/ComparableBasics.java#class-cast -->
+```java
+Set<Object> mixedTypes = new TreeSet<>();
+mixedTypes.add("a");
+try {
+    mixedTypes.add(1);
+    System.out.println("没抛异常");
+// => String 与 Integer 不能比：第二次 add 抛 ClassCastException
+} catch (ClassCastException e) {
+    System.out.println("String 与 Integer 不能比：第二次 add 抛 ClassCastException");
+}
+```
+<!-- /doctest -->
+
+**实现者必须保证**（官方原文的三条，`sgn` 是符号函数）：
+
+1. 对任意 `x`、`y`，`sgn(x.compareTo(y)) == -sgn(y.compareTo(x))`。这蕴含：`x.compareTo(y)` 抛异常，当且仅当 `y.compareTo(x)` 抛异常。
+2. 关系可传递：`(x.compareTo(y) > 0 && y.compareTo(z) > 0)` 蕴含 `x.compareTo(z) > 0`。
+3. 对任意 `z`，`x.compareTo(y) == 0` 蕴含 `sgn(x.compareTo(z)) == sgn(y.compareTo(z))`。
+
+**强烈建议**（但并非严格要求）：`(x.compareTo(y) == 0) == (x.equals(y))`。任何实现了 `Comparable` 却违反这一条件的类，都应当明确说明这一事实。
+
+直接调用它看返回值：
 
 <!-- doctest java/lang/Comparable/ComparableBasics.java#compareto -->
 ```java
@@ -250,11 +275,11 @@ System.out.println("Arrays.sort 就是反复调它：" + Arrays.toString(words))
 ```
 <!-- /doctest -->
 
-**参见**：`java.util.Comparator` —— 外挂的比较器，不改类就能换顺序（本站的 `java.util` 包还没开）
+**参见**：`java.util.Comparator` —— 外挂的比较器，一个类可以有多个，不改类就能换顺序（本站的 `java.util` 包还没开）
 
 ## 版本兼容性
 
-接口本身从 **JDK 1.2** 就有，但当时是非泛型的 `compareTo(Object)`；**JDK 5** 起泛型化为 `Comparable<T>`，`compareTo` 的签名也随之变成 `compareTo(T)`。所以老代码里能看到的 `compareTo(Object)` 实现，都是泛型化之前的写法：
+接口本身从 **JDK 1.2** 就有，但当时是非泛型的 `compareTo(Object)`；**JDK 5** 起泛型化为 `Comparable<T>`，`compareTo` 的签名也随之变成 `compareTo(T)`。老代码里能看到的 `compareTo(Object)` 实现，都是泛型化之前的写法：
 
 {{Compat java.lang.Comparable}}
 
@@ -262,6 +287,7 @@ System.out.println("Arrays.sort 就是反复调它：" + Arrays.toString(words))
 
 ## 参见
 
-- `java.util.Comparator` —— 外挂比较器：一个类可以有多个，`Comparable` 只能有一个自然顺序
-- [Integer#compare()](../Integer/index.md#compare) / [Object#equals()](../Object/index.md#equals) —— 实现 `compareTo` 时最常用的两个工具
+- `java.util.Comparator` —— 外挂比较器：可以有很多个，`Comparable` 只能有一个自然顺序
+- [Integer#compare()](../Integer/index.md#compare) —— 实现 `compareTo` 时最常用的工具，比较两个 `int` 且不溢出
+- [Object#equals()](../Object/index.md#equals) —— 与 `compareTo` 保持一致的对象就是它
 - [`java.lang`](../index.md) —— 本包全部类型

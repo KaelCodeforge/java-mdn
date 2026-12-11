@@ -43,8 +43,16 @@ npm run build        # 产出 .vitepress/dist
 
 类页分两种，骨架一致：
 
-- **成品类页**（`String` / `Object` / `Integer`）：`# String` → 一句定义 → `## 描述`（含 `### 创建字符串` 等小节，每节一段 doctest）→ `{{Members}}`（成员一览）→ `## 构造函数 {#group-constructors}` / `## 字段 {#group-fields}` / `## 实例方法 {#group-methods}`，每组下面逐成员一个 `###` 小节 → `## 版本兼容性` → `## 参见`。
-- **骨架页**（其余 104 个，`stub: true`）：类型声明 → `{{Members}}` 成员一览 → `{{Compat}}` 版本表，正文与示例待补。`scripts/gen_pages.py` **只补缺失的页**，已有正文不会被覆盖；`npm run flaws` 会分开统计手写页与骨架页。
+- **成品类页**（`String` / `Object` / `Integer` / `Comparable`）：`# String` → 一句定义 → `## 描述`（含 `### 创建字符串` 等小节，每节一段 doctest）→ `{{Members}}`（成员一览）→ `## 构造函数 {#group-constructors}` / `## 字段 {#group-fields}` / `## 实例方法 {#group-methods}`，每组下面逐成员一个 `###` 小节 → `## 版本兼容性` → `## 参见`。
+- **骨架页**（其余 103 个，`stub: true`）：类型声明 → `{{Members}}` 成员一览 → `{{Compat}}` 版本表，正文与示例待补。`scripts/gen_pages.py` **只补缺失的页**，已有正文不会被覆盖；`npm run flaws` 会分开统计手写页与骨架页。
+
+**`## 描述` 必须对着 javadoc 原文写，不是自己总结。** 原文就在本地：
+
+```bash
+unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^public/p'
+```
+
+规矩：官方 javadoc 的**每一段定义都要在页面上有对应小节**，逐段翻译，再补“怎么写”的示例。容易漏的是这些不定睛在正文里、但官方明写的内容：`@throws` 列表（`Comparable#compareTo` 的 `ClassCastException` 就漏过）、`@param <T>` 的类型参数含义、官方举的**唯一例外**（`BigDecimal` 的 `4.0` vs `4.00`）、以及“推荐措辞”这类具体指令（`Note: this class has a natural ordering that is inconsistent with equals.`）。判断标准很简单：**读者看这一页，应该不需要再去翻英文 javadoc。**
 
 **成员小节的内部结构**（`scripts/merge_members.py` 从旧成员页转换时定下的格式）：定义段 → 语法代码块 → `**参数**` / `**返回值**` → 说明 → `**示例**`（doctest）→ `**参见**`。不再有 `## 语法` / `## 版本兼容性` 这种子标题：版本信息集中到类页底部的 `{{MemberCompat}}` 总表（一行一个重载），成员小节里只靠定义段和示例说话。
 
