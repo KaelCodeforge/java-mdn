@@ -25,3 +25,7 @@ System.out.println("reverse(0x12345678) = " + Integer.toHexString(Integer.revers
 <!-- /doctest -->
 
 **参见**：[reverseBytes()](../reverseBytes/) —— 只按字节反转，保序更快
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#reverse}}

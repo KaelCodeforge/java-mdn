@@ -21,7 +21,7 @@ public String stripLeading()
 
 与 `strip()` 的关系值得实测一下：当字符串**没有尾随空白**时，`stripLeading()` 的结果和 `strip()` 内容相等（`equals` 为 `true`）；但 JDK 17 实测两者 `==` 为 `false`——各自新建了字符串对象，不是同一引用。只有首尾都没有可删空白时，两个方法才都返回原对象。所以别用 `==` 比较它们的返回值。
 
-`String` 不可变，原字符串不受影响。Java 8 里没有这个方法；`trim()` 虽然也删前导，但判定范围不同（见 {{Jref java.lang.String#trim}}），需要精确替代时可用 `replaceFirst("^\\s+", "")`。
+`String` 不可变，原字符串不受影响。Java 8 上没有它；`trim()` 虽然也删前导，但判定范围不同（见 {{Jref java.lang.String#trim}}），需要精确替代时可用 `replaceFirst("^\\s+", "")`。
 
 ## 示例
 
@@ -69,6 +69,10 @@ System.out.println("\\u00A0abc：stripLeading 长度 " + "\u00A0abc".stripLeadin
 // ---------- stripTrailing ----------
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#stripLeading}}
 
 ## 参见
 

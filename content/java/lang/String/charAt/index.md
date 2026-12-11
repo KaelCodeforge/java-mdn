@@ -89,6 +89,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#charAt}}
+
 ## 参见
 
 - {{Jref java.lang.String#codePointAt}} —— 按码点取字符，自动合并代理对

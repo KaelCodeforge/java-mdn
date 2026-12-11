@@ -25,3 +25,7 @@ System.out.println("numberOfTrailingZeros(0) = " + Integer.numberOfTrailingZeros
 // => numberOfTrailingZeros(0) = 32
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#numberOfTrailingZeros}}

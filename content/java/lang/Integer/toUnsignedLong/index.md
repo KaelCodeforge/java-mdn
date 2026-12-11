@@ -25,3 +25,7 @@ System.out.println("toUnsignedLong(MIN_VALUE) = " + Integer.toUnsignedLong(Integ
 // => toUnsignedLong(MIN_VALUE) = 2147483648
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toUnsignedLong}}

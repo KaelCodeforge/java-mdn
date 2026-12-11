@@ -15,7 +15,7 @@ public Stream<String> lines()
 
 一个惰性求值的 `Stream<String>`，按出现顺序给出每一行。空字符串返回空流，末尾的终止符不会多切出一个空行。方法无参数、不抛异常。
 
-Java 11 起才有这个方法，Java 8 里没有它；那时要拆行只能 `split("\n")` 或 `BufferedReader`。
+Java 8 上要拆行只能 `split("\n")` 或 `BufferedReader`。
 
 只认三种行终止符：`\n`（LF）、`\r\n`（CRLF）、`\r`（CR）。别的"看起来像换行"的字符——`U+2028`（LINE SEPARATOR）、`U+0085`（NEL）、`\f`、`\u000B`——都不算，会被原样留在行内容里。`"a\u2028b".lines()` 只得到 1 行。
 
@@ -91,6 +91,10 @@ System.out.println("同一个流再用一次 -> " + reuse);
 // => 同一个流再用一次 -> IllegalStateException
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#lines}}
 
 ## 参见
 

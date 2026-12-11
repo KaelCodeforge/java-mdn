@@ -33,3 +33,7 @@ System.out.println("MAX_VALUE 减 -1 会溢出，compare 不会：" + Integer.co
 // => MAX_VALUE 减 -1 会溢出，compare 不会：1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#compare}}

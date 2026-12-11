@@ -25,3 +25,7 @@ System.out.println("lowestOneBit(0) = " + Integer.lowestOneBit(0));
 // => lowestOneBit(0) = 0
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#lowestOneBit}}

@@ -21,3 +21,7 @@ System.out.println("再加 1 就回绕成：" + (Integer.MAX_VALUE + 1));
 // => 再加 1 就回绕成：-2147483648
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#MAX_VALUE}}

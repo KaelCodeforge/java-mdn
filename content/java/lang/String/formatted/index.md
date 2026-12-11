@@ -22,7 +22,7 @@ public String formatted(Object... args)
 
 格式化后的新字符串。格式串里没有说明符时内容原样返回；空格式串返回 `""`。
 
-Java 15 起才有这个方法，Java 8 里没有它——那时写 `String.format("%s 有 %d 个", name, n)`。
+Java 8 上写 `String.format("%s 有 %d 个", name, n)`。
 
 它只是把 `String.format` 的参数顺序换了个位置：接收者成了格式串。好处是模板可以先存进变量或常量，再在链上填值：
 
@@ -72,6 +72,10 @@ try {
 }
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#formatted}}
 
 ## 参见
 

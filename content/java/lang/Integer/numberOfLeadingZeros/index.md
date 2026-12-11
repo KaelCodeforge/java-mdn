@@ -27,3 +27,7 @@ System.out.println("numberOfLeadingZeros(0) = " + Integer.numberOfLeadingZeros(0
 <!-- /doctest -->
 
 **参见**：[numberOfTrailingZeros()](../numberOfTrailingZeros/) —— 数最低位 1 后面的 0
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#numberOfLeadingZeros}}

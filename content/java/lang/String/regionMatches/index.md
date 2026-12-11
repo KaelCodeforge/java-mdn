@@ -134,6 +134,10 @@ System.out.println("\"I\".toLowerCase(tr3).equals(\"i\".toLowerCase(tr3)) -> " +
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#regionMatches-boolean-int-String-int-int, java.lang.String#regionMatches-int-String-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#equalsIgnoreCase}} —— 整串忽略大小写比较，同一套折叠规则

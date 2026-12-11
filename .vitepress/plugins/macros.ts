@@ -19,7 +19,7 @@ import {
 /**
  * 构建期宏，版式对齐 MDN 的参考页：
  *  - {{Compat key}}       兼容性表格（MDN 的「浏览器兼容性」，这里换成 JDK 版本，列出全部的版本）
- *  - {{MemberCompat cls}} 整个类的全部成员一行一条的版本表（一个类一页时的成员版本总表）
+ *  - {{MemberCompat cls}} 整个类的全部成员一行一条的版本表（类页上的一屏总览）
  *  - {{Members cls}}      类页的成员一览，MDN 用定义列表（名称 + 一句说明）
  *  - {{Jref key}}         行内跳转到某个成员小节
  *  - {{Java8Gaps}}        Java 8 项目里写不了的语法总表
@@ -151,8 +151,8 @@ function renderMembers(cls: string) {
   return out.join('\n')
 }
 
-/** 整个类的成员版本总表：一个类一页时，成员小节里不再单放 {{Compat}}，
- *  版本信息集中到类页底部这一张表（一行一个重载，按分组顺序） */
+/** 类页的成员版本总表：成员各自成页后每页有自己的 {{Compat}}，这一张是类页上的总览，
+ *  一行一个重载，按分组顺序（合并页的多个重载也分行列出） */
 function renderMemberCompat(cls: string) {
   const keys: string[] = []
   for (const [kind] of KIND_GROUPS) {

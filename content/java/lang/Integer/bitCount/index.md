@@ -29,3 +29,7 @@ System.out.println("bitCount(-1) = " + Integer.bitCount(-1));
 // => bitCount(-1) = 32
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#bitCount}}

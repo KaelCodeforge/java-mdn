@@ -5,7 +5,7 @@ compat: java.lang.Object#finalize
 
 # finalize()
 
-GC 决定回收对象前调用一次的"清理钩子"。**JDK 9 起已废弃**，Java 8 基线下它存在，但任何正确性都不该建立在它身上。
+GC 决定回收对象前调用一次的"清理钩子"。**已废弃**，Java 8 基线下它存在，但任何正确性都不该建立在它身上。
 
 ```java
 protected void finalize() throws Throwable
@@ -33,6 +33,10 @@ System.out.println("访问级别是 protected：" + Modifier.isProtected(fin.get
 - **异常被忽略**：抛出的任何异常都被丢弃，最多打一行日志。
 
 替代方案：清理逻辑放 `try-with-resources` / `close()`（`AutoCloseable`）；`ReferenceQueue` + `PhantomReference` 处理对象销毁后的外部资源。
+
+## 版本兼容性
+
+{{Compat java.lang.Object#finalize}}
 
 ## 参见
 

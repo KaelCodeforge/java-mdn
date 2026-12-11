@@ -91,6 +91,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#offsetByCodePoints}}
+
 ## 参见
 
 - {{Jref java.lang.String#codePointCount}} —— 先知道有几个码点，才好定偏移量

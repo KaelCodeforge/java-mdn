@@ -78,6 +78,10 @@ System.out.println("a.compareTo(\"Hello\") -> " + a.compareTo("Hello"));
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#compareTo}}
+
 ## 参见
 
 - {{Jref java.lang.String#equals}} —— 只问相等，不问大小

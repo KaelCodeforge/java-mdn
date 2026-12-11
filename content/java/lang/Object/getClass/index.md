@@ -37,6 +37,10 @@ System.out.println("getClass() 是 final，覆写不了：" + Modifier.isFinal(g
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.Object#getClass}}
+
 ## 参见
 
 - `Class` 的方法（`getName` / `getSimpleName` / `isInstance`……）—— 反射的入口，本站尚未收录

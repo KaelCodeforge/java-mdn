@@ -505,6 +505,10 @@ System.out.println("两者已经分家     = " + !fromBuilder.contentEquals(buil
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#String, java.lang.String#String-String, java.lang.String#String-StringBuffer, java.lang.String#String-StringBuilder, java.lang.String#String-byte, java.lang.String#String-byte-Charset, java.lang.String#String-byte-String, java.lang.String#String-byte-int, java.lang.String#String-byte-int-int, java.lang.String#String-byte-int-int-Charset, java.lang.String#String-byte-int-int-String, java.lang.String#String-byte-int-int-int, java.lang.String#String-char, java.lang.String#String-char-int-int, java.lang.String#String-int-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#getBytes}} —— 反向操作：字符串 → 字节数组

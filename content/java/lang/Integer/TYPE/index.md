@@ -21,3 +21,7 @@ System.out.println("它的名字：" + Integer.TYPE.getName());
 // => 它的名字：int
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#TYPE}}

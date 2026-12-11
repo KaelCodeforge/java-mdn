@@ -27,3 +27,7 @@ System.out.println("highestOneBit(0) = " + Integer.highestOneBit(0));
 <!-- /doctest -->
 
 **参见**：[lowestOneBit()](../lowestOneBit/) —— 对称的"只留最低位"
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#highestOneBit}}

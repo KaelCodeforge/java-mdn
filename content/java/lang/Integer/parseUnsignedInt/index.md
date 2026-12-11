@@ -36,3 +36,7 @@ try {
 <!-- /doctest -->
 
 **参见**：[toUnsignedLong()](../toUnsignedLong/) —— 要"看到"真正的无符号值，先转 `long`
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#parseUnsignedInt-String, java.lang.Integer#parseUnsignedInt-String-int}}

@@ -27,3 +27,7 @@ System.out.println("静态 hashCode(int) 一样：" + Integer.hashCode(42));
 // => 静态 hashCode(int) 一样：42
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#hashCode, java.lang.Integer#hashCode-int}}

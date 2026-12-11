@@ -71,6 +71,10 @@ System.out.println("rare.codePointCount(0, 4)  -> " + rare.codePointCount(0, rar
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#length}}
+
 ## 参见
 
 - {{Jref java.lang.String#isEmpty}} —— 只判断是不是空串

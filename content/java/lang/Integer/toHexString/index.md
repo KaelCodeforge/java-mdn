@@ -25,3 +25,7 @@ System.out.println("-1 的十六进制是 8 位全 f：" + Integer.toHexString(-
 // => -1 的十六进制是 8 位全 f：ffffffff
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toHexString}}

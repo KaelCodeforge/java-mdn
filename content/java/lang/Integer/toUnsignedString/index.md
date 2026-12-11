@@ -37,3 +37,7 @@ System.out.println("-1 的无符号二进制长度：" + Integer.toUnsignedStrin
 // => -1 的无符号二进制长度：32
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toUnsignedString-int, java.lang.Integer#toUnsignedString-int-int}}

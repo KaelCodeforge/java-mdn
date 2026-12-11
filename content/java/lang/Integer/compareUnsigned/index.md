@@ -25,3 +25,7 @@ System.out.println("无符号比较把 -1 当 4294967295 > 1：" + Integer.compa
 // => 无符号比较把 -1 当 4294967295 > 1：1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#compareUnsigned}}

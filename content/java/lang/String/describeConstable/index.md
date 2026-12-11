@@ -15,8 +15,6 @@ public Optional<String> describeConstable()
 
 `Optional` 里的值就是接收者本身：`isPresent()` 恒为 `true`，`get()` 拿到的和原字符串是同一个对象引用。不会返回空 `Optional`，也不抛异常。
 
-Java 12 起才有这个方法，Java 8 里没有它。
-
 它是 `Constable` 这套常量 API 的一半，回答"这个值能不能用常量描述、描述是什么"；把描述解析回值的那一半见 {{Jref java.lang.String#resolveConstantDesc}}。`String` 在字节码里对应 `CONSTANT_String`，是天然的可加载常量，所以描述符不需要包装、也不需要查找，直接就是 `this`。
 
 普通业务代码几乎用不到它。会碰到它的场景基本只有三类：写字节码生成/修改工具、处理 `invokedynamic` 与动态常量（condy）、自己实现 `Constable`。日常的字符串拼接、比较、拆分完全不需要。
@@ -40,6 +38,10 @@ System.out.println("空串也一样          -> " + "".describeConstable());
 // => 空串也一样          -> Optional[]
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#describeConstable}}
 
 ## 参见
 

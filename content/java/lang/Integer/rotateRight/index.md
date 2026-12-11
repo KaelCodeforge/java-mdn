@@ -25,3 +25,7 @@ System.out.println("3 普通右移 1 位：" + Integer.toHexString(3 >>> 1));
 // => 3 普通右移 1 位：1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#rotateRight}}

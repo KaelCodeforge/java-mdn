@@ -27,3 +27,7 @@ System.out.println("divideUnsigned(-1, 2) = " + Integer.divideUnsigned(-1, 2));
 <!-- /doctest -->
 
 **参见**：[remainderUnsigned()](../remainderUnsigned/) —— 对应的无符号取余
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#divideUnsigned}}

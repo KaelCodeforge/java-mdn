@@ -186,6 +186,22 @@ def rewrite_member_links(text: str, slugs: set) -> str:
     return SIBLING_RE.sub(lambda m: f'](../../{m.group(1)})', text)
 
 
+def compat_section(cls, klass, slug):
+    """成员页的版本表。合并页把该页覆盖的所有重载都列出来，一行一个签名。"""
+    keys = [f'{cls}#{m["slug"]}' for m in klass['members'].values()
+            if (m.get('page') or m['slug']) == slug]
+    keys = keys or [f'{cls}#{slug}']
+    return '## 版本兼容性\n\n{{Compat ' + ', '.join(keys) + '}}'
+
+
+def with_compat(body: str, block: str) -> str:
+    """版本表放在示例之后、参见之前（MDN 把兼容性放在页尾）。"""
+    marker = '\n## 参见'
+    if marker in body:
+        return body.replace(marker, f'\n{block}\n{marker}', 1)
+    return body.rstrip() + '\n\n' + block
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -212,6 +228,7 @@ def main():
             target = CONTENT.joinpath(*cls.split('.')) / slug / 'index.md'
             body_lines = squeeze(rewrite_member_links(
                 '\n'.join(ensure_example_head(promote(trim(sec)))), known))
+            body_lines = with_compat(body_lines, compat_section(cls, klass, slug))
             text = '\n'.join([
                 '---',
                 f'title: {title}',

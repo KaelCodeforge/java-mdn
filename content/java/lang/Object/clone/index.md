@@ -71,6 +71,10 @@ System.out.println("没实现 Cloneable，super.clone() 抛 CloneNotSupportedExc
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.Object#clone}}
+
 ## 参见
 
 - [equals](../equals/) / [hashCode](../hashCode/) —— 拷贝出来的对象 `equals` 默认不等（新对象有新身份）

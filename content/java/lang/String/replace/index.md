@@ -160,6 +160,10 @@ System.out.println("无匹配时返回同一对象 -> " + (nomatch.replace("zz",
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#replace-CharSequence-CharSequence, java.lang.String#replace-char-char}}
+
 ## 参见
 
 - {{Jref java.lang.String#replaceAll}} —— 按正则替换全部匹配

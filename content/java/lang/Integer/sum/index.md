@@ -23,3 +23,7 @@ System.out.println("sum(MAX_VALUE, 1) 回绕成：" + Integer.sum(Integer.MAX_VA
 // => sum(MAX_VALUE, 1) 回绕成：-2147483648
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#sum}}

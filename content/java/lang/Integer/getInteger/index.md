@@ -41,3 +41,7 @@ System.out.println("不是数字时用 Integer 默认值：" + Integer.getIntege
 // => 不是数字时用 Integer 默认值：81
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#getInteger-String, java.lang.Integer#getInteger-String-Integer, java.lang.Integer#getInteger-String-int}}

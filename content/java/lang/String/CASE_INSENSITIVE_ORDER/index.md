@@ -85,6 +85,10 @@ System.out.println("CASE_INSENSITIVE_ORDER compare(a, á)   = "
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#CASE_INSENSITIVE_ORDER}}
+
 ## 参见
 
 - {{Jref java.lang.String#compareToIgnoreCase}} —— 字段背后的比较语义

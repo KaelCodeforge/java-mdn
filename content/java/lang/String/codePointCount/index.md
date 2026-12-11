@@ -79,6 +79,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#codePointCount}}
+
 ## 参见
 
 - {{Jref java.lang.String#length}} —— 代码单元个数，通常大于等于码点数

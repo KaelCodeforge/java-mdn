@@ -60,3 +60,7 @@ System.out.println("进制越界不出异常，退回十进制：" + Integer.toS
 // => 进制越界不出异常，退回十进制：5
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toString, java.lang.Integer#toString-int, java.lang.Integer#toString-int-int}}

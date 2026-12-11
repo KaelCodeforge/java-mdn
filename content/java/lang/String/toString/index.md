@@ -58,6 +58,10 @@ System.out.println("v.toString().length()    -> " + v.toString().length());
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#toString}}
+
 ## 参见
 
 - {{Jref java.lang.String#valueOf-Object}} —— `null` 安全的转换，返回 `"null"`

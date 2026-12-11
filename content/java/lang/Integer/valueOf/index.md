@@ -41,3 +41,7 @@ System.out.println("valueOf(\"ff\", 16) = " + Integer.valueOf("ff", 16));
 <!-- /doctest -->
 
 **参见**：[parseInt()](../parseInt/) —— 只要 `int` 不要对象时，少一层装箱
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#valueOf-String, java.lang.Integer#valueOf-String-int, java.lang.Integer#valueOf-int}}

@@ -73,6 +73,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#subSequence}}
+
 ## 参见
 
 - {{Jref java.lang.String#substring-int-int}} —— 同参数，返回类型是 `String`

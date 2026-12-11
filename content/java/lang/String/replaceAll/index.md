@@ -92,6 +92,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#replaceAll}}
+
 ## 参见
 
 - {{Jref java.lang.String#replaceFirst}} —— 只替换第一个匹配

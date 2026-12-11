@@ -25,3 +25,7 @@ System.out.println("remainderUnsigned(-1, 10) = " + Integer.remainderUnsigned(-1
 // => remainderUnsigned(-1, 10) = 5
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#remainderUnsigned}}

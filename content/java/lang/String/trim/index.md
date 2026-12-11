@@ -75,6 +75,10 @@ System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，equals(
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#trim}}
+
 ## 参见
 
 - {{Jref java.lang.String#strip}} —— Java 11 的替代品，按 Unicode 空白判定，全角空格也能删

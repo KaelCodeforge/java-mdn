@@ -149,6 +149,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#toUpperCase, java.lang.String#toUpperCase-Locale}}
+
 ## 参见
 
 - {{Jref java.lang.String#toLowerCase}} —— 对称的小写转换，`İ` 变 `i` 加结合上加点同样会变长

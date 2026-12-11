@@ -22,8 +22,6 @@ public <R> R transform(Function<? super String, ? extends R> f)
 
 `f.apply(this)` 的结果，类型由函数决定（`R`）。函数返回 `String` 就得到 `String`，返回 `Integer` 就是 `Integer`。
 
-Java 12 起才有这个方法，Java 8 里没有它。
-
 它存在的唯一理由是**链式调用的位置**。`s.strip().toLowerCase()` 里每一步都得是 `String` 自己的方法，中间想插一段自己的处理就没地方放；`transform` 提供一条通道：
 
 ```java
@@ -70,6 +68,10 @@ System.out.println("直接调用       -> " + "abc".toUpperCase() + 3);
 // => 直接调用       -> ABC3
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#transform}}
 
 ## 参见
 

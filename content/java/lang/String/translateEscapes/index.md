@@ -15,8 +15,6 @@ public String translateEscapes()
 
 翻译后的新字符串。没有转义序列时内容原样返回；含未识别的转义序列时抛 `IllegalArgumentException`。
 
-Java 15 起才有（和文本块一起加的），Java 8 里没有它。
-
 能识别的序列：
 
 | 序列 | 结果 | 序列 | 结果 |
@@ -90,6 +88,10 @@ System.out.println("\\u0041 -> " + q);
 // => \u0041 -> IllegalArgumentException: Invalid escape sequence: \u \\u0075
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#translateEscapes}}
 
 ## 参见
 

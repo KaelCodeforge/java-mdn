@@ -15,7 +15,7 @@ public String stripIndent()
 
 处理后的新字符串。空串返回 `""`；输入不以行终止符结尾时，结果也不以 `\n` 结尾。
 
-Java 15 起才有（和文本块一起加的），Java 8 里没有它。"最小公共缩进"（min）是算出来的，规则两条：
+"最小公共缩进"（min）是算出来的，规则两条：
 
 1. 只统计**非空行**，取每行行首空白字符个数的最小值；
 2. 如果最后一行是空白行，它的长度（全是空白）也参与取最小值。
@@ -83,6 +83,10 @@ System.out.println("内容相等吗 -> " + padded.stripIndent().equals(padded.in
 // => 内容相等吗 -> false
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#stripIndent}}
 
 ## 参见
 

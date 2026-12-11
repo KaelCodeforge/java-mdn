@@ -30,7 +30,7 @@ public IntStream codePoints()
 - 转回字符串：把码点塞回 `int[]`，再用 `new String(cps, 0, cps.length)`；单个码点用 `new String(Character.toChars(cp))` 或先 `mapToObj` 再收集。
 - 转成集合：`s.codePoints().boxed().collect(Collectors.toList())`，`collect` 需要 `import java.util.stream.Collectors`。
 
-注意它同样是**延迟、单次**的流；`System.out.println(s.codePoints())` 只会打印流的对象标识，看不到内容。Java 8 项目可以直接用，但纯遍历场景下普通的 `for` + `codePointAt` 循环更轻量。
+注意它同样是**延迟、单次**的流；`System.out.println(s.codePoints())` 只会打印流的对象标识，看不到内容。纯遍历场景下普通的 `for` + `codePointAt` 循环更轻量。
 
 ## 示例
 
@@ -67,6 +67,10 @@ System.out.println("按码点重建 -> " + rebuilt + "，与原文 equals -> " +
 // => 按码点重建 -> 😀𠮷，与原文 equals -> true
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#codePoints}}
 
 ## 参见
 

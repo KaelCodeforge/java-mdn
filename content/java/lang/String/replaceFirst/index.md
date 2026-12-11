@@ -76,6 +76,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#replaceFirst}}
+
 ## 参见
 
 - {{Jref java.lang.String#replaceAll}} —— 替换全部匹配

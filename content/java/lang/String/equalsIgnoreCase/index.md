@@ -80,6 +80,10 @@ System.out.println("代理对：😀 与 😀 -> " + "\uD83D\uDE00".equalsIgnore
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#equalsIgnoreCase}}
+
 ## 参见
 
 - {{Jref java.lang.String#equals}} —— 大小写敏感的版本

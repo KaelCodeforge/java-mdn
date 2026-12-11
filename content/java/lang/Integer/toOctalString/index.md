@@ -25,3 +25,7 @@ System.out.println("-1 的八进制：" + Integer.toOctalString(-1));
 // => -1 的八进制：37777777777
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toOctalString}}

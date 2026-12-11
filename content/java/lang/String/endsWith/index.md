@@ -72,6 +72,10 @@ System.out.println("\"abc\".startsWith(\"abcd\")       -> " + "abc".startsWith("
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#endsWith}}
+
 ## 参见
 
 - {{Jref java.lang.String#startsWith-String}} —— 判断开头

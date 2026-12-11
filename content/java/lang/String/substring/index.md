@@ -168,6 +168,10 @@ System.out.println("substring(1, 2) 落单的码元 -> " + (int) emoji.substring
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#substring-int, java.lang.String#substring-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#subSequence}} —— 同参数、同语义，返回 `CharSequence`

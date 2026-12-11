@@ -21,3 +21,7 @@ System.out.println("取绝对值还是它自己（没有对应的正数）：" +
 // => 取绝对值还是它自己（没有对应的正数）：true
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#MIN_VALUE}}

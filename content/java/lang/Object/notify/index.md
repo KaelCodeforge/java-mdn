@@ -46,6 +46,10 @@ for (String line : log) {
 
 `notify` 是 `notifyAll` 的"优化"，但省下的只是唤醒开销——醒了的线程照样要竞争锁，抢不到照样回去等。**拿不准就用 [notifyAll](../notifyAll/)**。
 
+## 版本兼容性
+
+{{Compat java.lang.Object#notify}}
+
 ## 参见
 
 - [notifyAll](../notifyAll/) —— 唤醒全部等待者

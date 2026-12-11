@@ -50,3 +50,7 @@ try {
 <!-- /doctest -->
 
 **参见**：[decode()](../decode/) —— 认 `0x` / `#` / 前导 0 记号；[valueOf()](../valueOf/) —— 解析结果装箱版（结果相同，返回对象）
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#parseInt-String, java.lang.Integer#parseInt-String-int}}

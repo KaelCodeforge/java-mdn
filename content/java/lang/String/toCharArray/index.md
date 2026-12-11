@@ -64,6 +64,10 @@ System.out.println("与 getChars 等值 -> " + Arrays.equals(viaGetChars, s6.toC
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#toCharArray}}
+
 ## 参见
 
 - {{Jref java.lang.String#getChars}} —— 复制指定区间到已有数组

@@ -34,3 +34,7 @@ System.out.println("和 null：" + x.equals(null));
 <!-- /doctest -->
 
 **参见**：{{Jref java.lang.Object#equals}} —— 通用契约：`equals` / `hashCode` / `toString` 一起覆写
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#equals}}

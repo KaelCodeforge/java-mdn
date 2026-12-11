@@ -142,6 +142,10 @@ System.out.println("\"a b \".split(\" \", -1) -> " + Arrays.toString("a b ".spli
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#split-String, java.lang.String#split-String-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#splitWithDelimiters}} —— JDK 21 起：分隔符也一起留在结果里

@@ -31,7 +31,7 @@ public IntStream chars()
 - **返回的是 `IntStream`**（`java.util.stream.IntStream`），不是 `Stream<Character>`。要转成对象流得用 `mapToObj`，比如 `s.chars().mapToObj(c -> (char) c)`。
 - **打印要看清楚**。`System.out.println(s.chars())` 打印的是流对象的 `toString`（如 `java.util.stream.IntStream@...`），想看到内容得先收集：`.boxed().collect(Collectors.toList())` 或 `Arrays.toString(s.chars().toArray())`。
 
-Java 8 起才有这个方法，Java 8 项目可以直接用；不需要流的场景下，普通 `for` 循环加 `charAt` 更快也更省内存。
+不需要流的场景下，普通 `for` 循环加 `charAt` 更快也更省内存。
 
 ## 示例
 
@@ -67,6 +67,10 @@ System.out.println("chars() 给出 55357（高代理），codePoints() 才给出
 // => chars() 给出 55357（高代理），codePoints() 才给出 128512
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#chars}}
 
 ## 参见
 

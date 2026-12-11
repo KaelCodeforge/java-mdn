@@ -5,7 +5,7 @@ compat: java.lang.String#join
 
 # join()
 
-`String` 的 **`join()`** 用一个分隔符把若干元素连成一串，是 Java 8 新增的静态方法。两个重载只差元素从哪来：可变参数，还是 `Iterable`（`List`、`Set`、队列）。
+`String` 的 **`join()`** 用一个分隔符把若干元素连成一串，是静态方法。两个重载只差元素从哪来：可变参数，还是 `Iterable`（`List`、`Set`、队列）。
 
 它解决的是"拼接时最后一个元素后面不要多一个分隔符"这个老问题，替掉手写 `StringBuilder` 加 `if (first)` 的模板代码。
 
@@ -123,6 +123,10 @@ System.out.println("元素是 StringBuilder -> " + String.join("-", builders));
 // => 元素是 StringBuilder -> x-y
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#join-CharSequence-CharSequence, java.lang.String#join-CharSequence-Iterable}}
 
 ## 参见
 

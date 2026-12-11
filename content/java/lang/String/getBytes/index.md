@@ -224,6 +224,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#getBytes, java.lang.String#getBytes-Charset, java.lang.String#getBytes-String, java.lang.String#getBytes-int-int-byte-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#String-byte-Charset}} —— 反方向：按指定字符集把字节数组解成字符串

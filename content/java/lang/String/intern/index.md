@@ -80,6 +80,10 @@ System.out.println("new 出来的对象不在池里 -> " + (new String("dup") ==
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#intern}}
+
 ## 参见
 
 - {{Jref java.lang.String#equals}} —— 不用池也能比内容

@@ -95,6 +95,17 @@ def check_section(rel, title, text, issues):
     elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
         issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
 
+    # 版本事实只能来自 compat.json：正文里手写「Java 11 起才有」既会和表对不上，也容易写错
+    # （chars 曾写成「Java 8 起才有」）。修订口径写替代方案就够了：「Java 8 上写 …」。
+    if '## 版本兼容性' not in text or '{{Compat' not in text:
+        issues.append((rel, 'error', '成员页缺版本表：加一节「## 版本兼容性」+ {{Compat 类#成员}}'))
+    body = text.split('## 版本兼容性')[0]
+    hand = re.search(r'(?:Java|JDK)\s*[\d.]+\s*起(?:才有|已废弃)|Java 8 里没有(?:这个)?方法', body)
+    if hand:
+        issues.append((rel, 'error',
+                       f'正文别手写版本结论（{hand.group(0)}）：交给「## 版本兼容性」，'
+                       '正文只写 Java 8 上的替代做法'))
+
 
 def check_member_page(rel, text, issues):
     """成员页除了正文，还要有一个不带参数列表的 h1（面包屑和左栏靠它对齐）"""

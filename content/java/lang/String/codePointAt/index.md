@@ -92,6 +92,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#codePointAt}}
+
 ## 参见
 
 - {{Jref java.lang.String#charAt}} —— 按代码单元取，不合并代理对

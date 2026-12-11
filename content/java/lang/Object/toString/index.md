@@ -35,6 +35,10 @@ System.out.println("默认 toString 是 类名@十六进制 的形式：" + s.st
 
 没覆写 `toString` 的类，日志里就是 `java.lang.Object@1b6d3586` 这种没法排查的形式；` getClass().getName() + '@' + Integer.toHexString(hashCode())` 就是默认实现的全部。
 
+## 版本兼容性
+
+{{Compat java.lang.Object#toString}}
+
 ## 参见
 
 - [getClass](../getClass/) —— 默认实现里类名的来源

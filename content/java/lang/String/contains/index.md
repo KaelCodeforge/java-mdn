@@ -69,6 +69,10 @@ System.out.println("s2.contains(\"\")  -> " + s2.contains(""));
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#contains}}
+
 ## 参见
 
 - {{Jref java.lang.String#indexOf-String}} —— 同一个查找，返回下标而不是布尔

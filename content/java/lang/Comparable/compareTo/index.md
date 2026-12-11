@@ -48,3 +48,7 @@ System.out.println("Arrays.sort 就是反复调它：" + Arrays.toString(words))
 <!-- /doctest -->
 
 **参见**：`java.util.Comparator` —— 外挂的比较器，一个类可以有多个，不必修改类（本站的 `java.util` 包尚未收录）
+
+## 版本兼容性
+
+{{Compat java.lang.Comparable#compareTo}}

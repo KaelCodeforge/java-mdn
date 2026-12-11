@@ -78,6 +78,10 @@ System.out.println("\"I\".toLowerCase(tr2).compareTo(\"i\".toLowerCase(tr2)) -> 
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#compareToIgnoreCase}}
+
 ## 参见
 
 - {{Jref java.lang.String#compareTo}} —— 区分大小写的字典序比较

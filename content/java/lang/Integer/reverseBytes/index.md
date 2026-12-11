@@ -23,3 +23,7 @@ System.out.println("reverseBytes(0x12345678) = " + Integer.toHexString(Integer.r
 // => reverseBytes(0x12345678) = 78563412
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#reverseBytes}}

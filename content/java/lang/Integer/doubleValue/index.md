@@ -23,3 +23,7 @@ System.out.println("16777217 转 double 仍然精确：" + Integer.valueOf(16777
 // => 16777217 转 double 仍然精确：1.6777217E7
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#doubleValue}}

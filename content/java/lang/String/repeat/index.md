@@ -22,7 +22,7 @@ public String repeat(int count)
 
 重复 `count` 次的新字符串，长度是 `length() * count`。`count == 0` 返回 `""`；本字符串本来就是空串时，任何 `count` 都返回 `""`。
 
-Java 11 起才有这个方法，Java 8 里没有它；那时一般写 `String.join("", Collections.nCopies(n, s))` 或用 `StringBuilder` 循环追加，效果一样。
+Java 8 上一般写 `String.join("", Collections.nCopies(n, s))` 或用 `StringBuilder` 循环追加，效果一样。
 
 三个边界：
 
@@ -69,6 +69,10 @@ System.out.println("只有 0 才是空串 -> [" + "ab".repeat(0) + "]");
 // => 只有 0 才是空串 -> []
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#repeat}}
 
 ## 参见
 

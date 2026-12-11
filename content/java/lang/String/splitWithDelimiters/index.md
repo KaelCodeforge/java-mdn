@@ -24,7 +24,7 @@ public String[] splitWithDelimiters(String regex, int limit)
 
 `String[]`：下标 `0`、`2`、`4`…… 是片段，`1`、`3`、`5`…… 是对应的分隔符原文。没有匹配时分隔符不存在，数组只有原串一个元素。
 
-Java 21 起才有，Java 8 里没有它；那时想保留分隔符只能用 `Matcher` 自己循环切。`limit` 的语义和 `split` 相同，但数组长度要注意：
+Java 8 上想保留分隔符只能用 `Matcher` 自己循环切。`limit` 的语义和 `split` 相同，但数组长度要注意：
 
 | `limit` | 行为（以 `"a,b,c"` 为例） |
 |---|---|
@@ -93,6 +93,10 @@ try {
 }
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#splitWithDelimiters}}
 
 ## 参见
 

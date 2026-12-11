@@ -21,7 +21,7 @@ public String stripTrailing()
 
 与 `strip()` 的关系与 `stripLeading()` 对称：当字符串**没有前导空白**时，`stripTrailing()` 的结果和 `strip()` 内容相等（`equals` 为 `true`）；但 JDK 17 实测两者 `==` 为 `false`——各自新建了字符串对象。只有首尾都没有可删空白时，两个方法才都返回原对象。别用 `==` 比较它们的返回值。
 
-`String` 不可变，原字符串不受影响。Java 8 里没有这个方法；`trim()` 虽然也删尾随，但判定范围不同（见 {{Jref java.lang.String#trim}}），需要精确替代时可用 `replaceAll("\\s+$", "")`。
+`String` 不可变，原字符串不受影响。Java 8 上没有它；`trim()` 虽然也删尾随，但判定范围不同（见 {{Jref java.lang.String#trim}}），需要精确替代时可用 `replaceAll("\\s+$", "")`。
 
 ## 示例
 
@@ -65,6 +65,10 @@ System.out.println("abc\\u00A0：stripTrailing 长度 " + "abc\u00A0".stripTrail
 // ---------- isBlank ----------
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#stripTrailing}}
 
 ## 参见
 

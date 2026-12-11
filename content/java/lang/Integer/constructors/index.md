@@ -5,7 +5,7 @@ compat: java.lang.Integer#constructors
 
 # Integer(...)
 
-两个构造器：接 `int` 或数字字符串。**JDK 9 起两者都废弃**（构建新实例一律用 [valueOf()](../valueOf/)，走缓存）；新的代码永远不该写 `new Integer(...)`。
+两个构造器：接 `int` 或数字字符串。**两个构造器都已废弃**（构建新实例一律用 [valueOf()](../valueOf/)，走缓存）；新的代码永远不该写 `new Integer(...)`。
 
 ```java
 @Deprecated(since = "9")
@@ -36,3 +36,7 @@ System.out.println("但 equals 是 true：" + a.equals(b));
 // => 但 equals 是 true：true
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#Integer-String, java.lang.Integer#Integer-int}}

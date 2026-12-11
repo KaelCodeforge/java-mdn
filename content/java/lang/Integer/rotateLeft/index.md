@@ -34,3 +34,7 @@ System.out.println("旋 33 位等于旋 1 位：" + Integer.toHexString(Integer.
 <!-- /doctest -->
 
 **参见**：[rotateRight()](../rotateRight/) —— 反方向
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#rotateLeft}}

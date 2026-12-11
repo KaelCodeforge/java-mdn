@@ -31,7 +31,7 @@ public boolean isBlank()
 if (id == null || id.isBlank()) { /* 没填 */ }
 ```
 
-Java 8 里没有这个方法，近似写法是 `s.trim().isEmpty()`，但注意 `trim()` 只删码点 `<= U+0020` 的字符，全角空格开头的串会被漏判为"非空白"（更接近的等价是 `s.chars().allMatch(Character::isWhitespace)`）。
+Java 8 上近似写法是 `s.trim().isEmpty()`，但注意 `trim()` 只删码点 `<= U+0020` 的字符，全角空格开头的串会被漏判为"非空白"（更接近的等价是 `s.chars().allMatch(Character::isWhitespace)`）。
 
 ## 示例
 
@@ -79,6 +79,10 @@ try {
 // ---------- toLowerCase ----------
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#isBlank}}
 
 ## 参见
 

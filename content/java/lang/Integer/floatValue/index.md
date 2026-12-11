@@ -23,3 +23,7 @@ System.out.println("16777217 转 float：" + Integer.valueOf(16777217).floatValu
 // => 16777217 转 float：1.6777216E7
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#floatValue}}

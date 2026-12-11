@@ -68,7 +68,7 @@ public static String format(Locale l, String format, Object... args)
 
 **输出要稳定的地方一律显式传 `Locale`**：协议报文、CSV、文件名、日志解析、单元测试断言。`Locale.ROOT` 或 `Locale.US` 都行，关键是别依赖机器；只给人看的控制台提示可以跟随默认。
 
-**Java 8 里没有实例方法 formatted()**
+**没有实例方法 formatted()**
 
 `"%s-%s".formatted("a", "b")` 是 JDK 15 才加的。Java 8 里只能 `String.format(...)`；如果只是拼接、不需要宽度精度，用 `+` 或 `StringBuilder` 更快。
 
@@ -164,6 +164,10 @@ System.out.println("索引参数       -> " + String.format("%1$s-%1$s-%2$s", "a
 // => 索引参数       -> a-a-b
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#format-Locale-String-Object, java.lang.String#format-String-Object}}
 
 ## 参见
 

@@ -23,3 +23,7 @@ System.out.println("min(-5, 5) = " + Integer.min(-5, 5));
 // => min(-5, 5) = -5
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#min}}

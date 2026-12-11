@@ -262,6 +262,10 @@ System.out.println("s15.lastIndexOf(0x1F600, 2) -> " + s15.lastIndexOf(0x1F600, 
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#lastIndexOf-String, java.lang.String#lastIndexOf-String-int, java.lang.String#lastIndexOf-int, java.lang.String#lastIndexOf-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#indexOf-String}} —— 正方向：找第一次出现

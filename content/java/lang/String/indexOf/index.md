@@ -183,7 +183,7 @@ System.out.println("abc.indexOf(\"c\", 10) -> " + s11.indexOf("c", 10));
 public int indexOf(String str, int beginIndex, int endIndex)
 ```
 
-Java 21 起才有这个重载，Java 8 里没有它。它在 `[beginIndex, endIndex)` 这段范围里找子串，判断标准是**整个子串得放得下**：命中位置 `i` 满足 `beginIndex <= i` 且 `i + str.length() <= endIndex`。所以 `"abcabc".indexOf("abc", 1, 5)` 是 `-1`——从 1 到 5 只有 `"bcab"`，装不下 3 个字符；把 `endIndex` 放到 6 就得到 `3`。
+它在 `[beginIndex, endIndex)` 这段范围里找子串，判断标准是**整个子串得放得下**：命中位置 `i` 满足 `beginIndex <= i` 且 `i + str.length() <= endIndex`。所以 `"abcabc".indexOf("abc", 1, 5)` 是 `-1`——从 1 到 5 只有 `"bcab"`，装不下 3 个字符；把 `endIndex` 放到 6 就得到 `3`。
 
 空子串直接返回 `beginIndex`：`indexOf("", 2, 3)` 返回 `2`。范围非法抛 `StringIndexOutOfBoundsException`，消息形如 `Range [0, 7) out of bounds for length 6`。
 
@@ -345,7 +345,7 @@ System.out.println("s9.indexOf(0xDE00, 2)  -> " + s9.indexOf(0xDE00, 2));
 public int indexOf(int ch, int beginIndex, int endIndex)
 ```
 
-Java 21 起才有这个重载，Java 8 里没有它。范围左闭右开：`"abcabc".indexOf('c', 0, 2)` 是 `-1`（`[0, 2)` 里只有 `'a'`、`'b'`），换成 `indexOf('c', 0, 3)` 才得到 `2`。空区间（`beginIndex == endIndex`）不算越界，直接返回 `-1`。
+范围左闭右开：`"abcabc".indexOf('c', 0, 2)` 是 `-1`（`[0, 2)` 里只有 `'a'`、`'b'`），换成 `indexOf('c', 0, 3)` 才得到 `2`。空区间（`beginIndex == endIndex`）不算越界，直接返回 `-1`。
 
 `ch` 是 code point，代理对必须**整个**落在范围内才算命中：`"a😀b"` 的 `indexOf(0x1F600, 0, 2)` 是 `-1`（范围只到高代理），`indexOf(0x1F600, 0, 3)` 才是 `1`。
 
@@ -388,6 +388,10 @@ try {
 }
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#indexOf-String, java.lang.String#indexOf-String-int, java.lang.String#indexOf-String-int-int, java.lang.String#indexOf-int, java.lang.String#indexOf-int-int, java.lang.String#indexOf-int-int-int}}
 
 ## 参见
 

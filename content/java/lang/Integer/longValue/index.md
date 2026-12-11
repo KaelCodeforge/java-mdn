@@ -23,3 +23,7 @@ System.out.println("-1 符号扩展成 long：" + Integer.valueOf(-1).longValue(
 // => -1 符号扩展成 long：-1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#longValue}}

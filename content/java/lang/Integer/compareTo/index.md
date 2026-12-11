@@ -33,3 +33,7 @@ System.out.println("7 比 7：" + Integer.valueOf(7).compareTo(Integer.valueOf(7
 <!-- /doctest -->
 
 **参见**：[compare()](../compare/) —— 不装箱、不判空，纯数值版本
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#compareTo}}

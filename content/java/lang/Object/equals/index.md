@@ -61,6 +61,10 @@ System.out.println("p1.equals(null) -> " + p1.equals(null));
 
 把签名写成 `equals(Point other)` 不算覆写，只是重载：放进 `List<Point>` 里用 `contains` 时走的还是 `Object` 版本。`@Override` 注解能让这种笔误在编译期现形——所以覆写时永远带上它。
 
+## 版本兼容性
+
+{{Compat java.lang.Object#equals}}
+
 ## 参见
 
 - [hashCode](../hashCode/) —— 与 `equals` 成对覆写，否则不能当哈希表的键

@@ -85,6 +85,10 @@ System.out.println("h << 5 再减 h     -> " + (times32 - "Aa".hashCode()) + "�
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#hashCode}}
+
 ## 参见
 
 - {{Jref java.lang.String#equals}} —— 与 `hashCode` 配套的契约

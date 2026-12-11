@@ -25,3 +25,7 @@ System.out.println("max(-5, 5) = " + Integer.max(-5, 5));
 <!-- /doctest -->
 
 **参见**：[min()](../min/) / [sum()](../sum/) —— 同批加入的同族方法
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#max}}

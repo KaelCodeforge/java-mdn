@@ -83,6 +83,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#matches}}
+
 ## 参见
 
 - {{Jref java.lang.String#replaceFirst}} —— 按正则替换第一处匹配

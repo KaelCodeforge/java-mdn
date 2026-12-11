@@ -135,6 +135,10 @@ System.out.println("\"abcd\".contentEquals(buf) -> " + "abcd".contentEquals(shar
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#contentEquals-CharSequence, java.lang.String#contentEquals-StringBuffer}}
+
 ## 参见
 
 - {{Jref java.lang.String#equals}} —— 只接受 `String` 的相等比较

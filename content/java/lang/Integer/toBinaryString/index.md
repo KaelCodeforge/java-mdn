@@ -27,3 +27,7 @@ System.out.println("-1 的二进制正好 32 位：" + Integer.toBinaryString(-1
 <!-- /doctest -->
 
 **参见**：[toHexString()](../toHexString/) / [toOctalString()](../toOctalString/) —— 同族，进制不同；[toString(int, int)](../toString/) —— 要符号时用它
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#toBinaryString}}

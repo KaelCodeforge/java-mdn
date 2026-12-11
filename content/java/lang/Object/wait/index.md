@@ -126,6 +126,10 @@ public final void wait(long timeoutMillis, int nanos) throws InterruptedExceptio
 
 带纳秒补充的超时：实际等待时间约为 `timeoutMillis + nanos`（`nanos` 在 `[0, 999999]` 之外抛 `IllegalArgumentException`）。粒度上很少有系统能精确到纳秒，JVM 只保证**至少**等满要求的时间。
 
+## 版本兼容性
+
+{{Compat java.lang.Object#wait, java.lang.Object#wait-long, java.lang.Object#wait-long-int}}
+
 ## 参见
 
 - [notify](../notify/) / [notifyAll](../notifyAll/) —— 唤醒的另一侧

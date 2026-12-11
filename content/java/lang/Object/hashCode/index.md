@@ -48,6 +48,10 @@ System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode
 
 `BadPoint` 这种"只覆写 `equals`"的类放进 `HashMap` 会直接失踪：两个相等的键落在不同哈希桶里，用其中一个存、另一个取，根本查不到。
 
+## 版本兼容性
+
+{{Compat java.lang.Object#hashCode}}
+
 ## 参见
 
 - [equals](../equals/) —— 契约的另一半，两者成对覆写

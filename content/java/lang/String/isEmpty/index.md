@@ -19,7 +19,7 @@ public boolean isEmpty()
 
 几处容易混的地方：
 
-- **空串不等于空白串**。`""` 是空串，`" "`、`"\t\n"` 不是，`isEmpty()` 对它们返回 `false`。要判断"是不是全空白"，Java 8 里写 `s.trim().isEmpty()`；`isBlank()` 是 Java 11 才有的方法，Java 8 里没有。
+- **空串不等于空白串**。`""` 是空串，`" "`、`"\t\n"` 不是，`isEmpty()` 对它们返回 `false`。要判断"是不是全空白"，Java 8 上写 `s.trim().isEmpty()`；`isBlank()` 是 Java 11 才有的方法，Java 8 里没有。
 - **不能对 `null` 调用**。"没传值"和"传了空串"是两件事，`s == null` 要先判，否则 `isEmpty()` 会抛 `NullPointerException`。常见写法是 `s == null || s.isEmpty()`。
 - **返回值是布尔，不是长度**。想知道具体长度用 {{Jref java.lang.String#length}}。
 - **`String.isEmpty()` 与集合的 `isEmpty()` 同名同义**，但二者没有继承关系，只是约定一致。
@@ -59,6 +59,10 @@ System.out.println("空白串.equals(\"\")  -> " + blank.equals("") + "（也不
 // => 空白串.equals("")  -> false（也不是空串）
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.String#isEmpty}}
 
 ## 参见
 

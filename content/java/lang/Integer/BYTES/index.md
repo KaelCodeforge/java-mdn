@@ -19,3 +19,7 @@ System.out.println("一个 int 占 " + Integer.BYTES + " 字节，正好是 SIZE
 // => 一个 int 占 4 字节，正好是 SIZE / 8
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#BYTES}}

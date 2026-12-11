@@ -81,6 +81,10 @@ System.out.println("\"Hello\".equalsIgnoreCase(\"HELLO\") -> "
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#equals}}
+
 ## 参见
 
 - {{Jref java.lang.String#equalsIgnoreCase}} —— 不区分大小写的版本

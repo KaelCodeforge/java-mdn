@@ -37,3 +37,7 @@ System.out.println("decode(\"-0x10\") = " + Integer.decode("-0x10"));
 <!-- /doctest -->
 
 **参见**：[parseInt()](../parseInt/) —— 只认纯数字（可带符号），进制由参数显式给
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#decode}}

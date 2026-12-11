@@ -21,3 +21,7 @@ System.out.println("MAX_VALUE 的二进制正好 31 位：" + Integer.toBinarySt
 // => MAX_VALUE 的二进制正好 31 位：31
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#SIZE}}

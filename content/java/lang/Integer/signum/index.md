@@ -27,3 +27,7 @@ System.out.println("signum(9) = " + Integer.signum(9));
 // => signum(9) = 1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#signum}}

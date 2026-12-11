@@ -138,6 +138,10 @@ System.out.println("abc.startsWith(\"abc\", 100) -> " + s4.startsWith("abc", 100
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#startsWith-String, java.lang.String#startsWith-String-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#endsWith}} —— 判断后缀，本质是带上 `length() - suffix.length()` 的调用

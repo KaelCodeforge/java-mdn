@@ -106,6 +106,10 @@ try {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#copyValueOf-char, java.lang.String#copyValueOf-char-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#valueOf-char}} —— 完全等价的现行写法

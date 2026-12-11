@@ -75,6 +75,10 @@ System.out.println("codePointBefore(1) -> " + pair.codePointBefore(1) + "（'a'�
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#codePointBefore}}
+
 ## 参见
 
 - {{Jref java.lang.String#codePointAt}} —— 正向取码点，合法范围是 `0 .. length() - 1`

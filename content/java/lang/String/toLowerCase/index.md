@@ -180,6 +180,10 @@ System.out.println("'İ'.toLowerCase(tr-TR) -> 长度 " + trLower.length() + "�
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#toLowerCase, java.lang.String#toLowerCase-Locale}}
+
 ## 参见
 
 - {{Jref java.lang.String#toUpperCase}} —— 对称的大写转换，`ß` 变 `SS` 同样会变长

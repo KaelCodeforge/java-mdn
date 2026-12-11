@@ -68,6 +68,10 @@ System.out.println("全角空格 U+3000：length " + full.length() + " -> " + fu
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#strip}}
+
 ## 参见
 
 - {{Jref java.lang.String#trim}} —— Java 1.0 的去空白方法，判定范围与 `strip()` 不同

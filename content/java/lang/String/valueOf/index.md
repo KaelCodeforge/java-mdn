@@ -241,6 +241,10 @@ try { String.valueOf((char[]) null, 0, 1); } catch (NullPointerException e) {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#valueOf-Object, java.lang.String#valueOf-boolean, java.lang.String#valueOf-char, java.lang.String#valueOf-char-int-int}}
+
 ## 参见
 
 - {{Jref java.lang.String#copyValueOf-char}} —— 与 `valueOf(char[])` 完全等价的老名字

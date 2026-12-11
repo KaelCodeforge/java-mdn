@@ -27,3 +27,7 @@ System.out.println("-1 截成 byte：" + Integer.valueOf(-1).byteValue());
 <!-- /doctest -->
 
 **参见**：[shortValue()](../shortValue/) / [intValue()](../intValue/) —— 同族窄化，位数不同
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#byteValue}}

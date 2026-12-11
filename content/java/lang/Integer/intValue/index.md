@@ -24,3 +24,7 @@ System.out.println("intValue() 原样返回：" + v.intValue());
 // => intValue() 原样返回：-7
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#intValue}}

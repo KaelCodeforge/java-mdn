@@ -26,3 +26,7 @@ System.out.println("Integer.valueOf(42) 也是 Object：" + (Integer.valueOf(42)
 // => Integer.valueOf(42) 也是 Object：true
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Object#Object}}

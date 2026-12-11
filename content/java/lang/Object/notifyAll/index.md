@@ -48,6 +48,10 @@ System.out.println("醒过来的线程数：" + woke.get());
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.Object#notifyAll}}
+
 ## 参见
 
 - [notify](../notify/) —— 只唤醒一个的版本，选择权交给 JVM

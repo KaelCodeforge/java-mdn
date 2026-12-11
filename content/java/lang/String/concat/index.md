@@ -79,6 +79,10 @@ System.out.println("p.concat(new StringBuilder(\"cd\").toString()) -> " + p.conc
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#concat}}
+
 ## 参见
 
 - {{Jref java.lang.String#join-CharSequence-CharSequence}} —— 用分隔符拼多个元素

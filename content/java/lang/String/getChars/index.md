@@ -82,6 +82,10 @@ try { s4.getChars(0, 99, ok, 0); } catch (StringIndexOutOfBoundsException e) {
 ```
 <!-- /doctest -->
 
+## 版本兼容性
+
+{{Compat java.lang.String#getChars}}
+
 ## 参见
 
 - {{Jref java.lang.String#toCharArray}} —— 复制整串，返回新数组

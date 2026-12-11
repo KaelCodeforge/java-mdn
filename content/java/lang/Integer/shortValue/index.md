@@ -25,3 +25,7 @@ System.out.println("65537 截成 short：" + Integer.valueOf(65537).shortValue()
 // => 65537 截成 short：1
 ```
 <!-- /doctest -->
+
+## 版本兼容性
+
+{{Compat java.lang.Integer#shortValue}}
