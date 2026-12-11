@@ -32,7 +32,7 @@ Java 11 起才有这个方法，Java 8 里没有它；那时一般写 `String.jo
 
 字符串不可变，原字符串不受影响。实测 `count == 1` 时返回的就是原对象——这是实现细节，别把它写成依赖。
 
-相邻方法对照：{{Jref java.lang.String#concat}} 只追加一次；{{Jref java.lang.String#join-CharSequence-CharSequence}} 是把多个元素用分隔符连起来；做定宽填充时 `" ".repeat(n)` 比手写循环清楚。
+要拼的片段数量本身不固定时（逐次追加、多元素加分隔符），`repeat` 顶不上，见 {{Jref java.lang.String#concat}}、{{Jref java.lang.String#join-CharSequence-CharSequence}}。
 
 ## 示例
 

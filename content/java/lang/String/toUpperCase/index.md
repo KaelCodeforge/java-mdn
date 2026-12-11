@@ -46,11 +46,7 @@ public String toUpperCase(Locale locale)
 
 **不是 case folding**
 
-大小写转换和"忽略大小写比较"不是一回事：
-
-- {{Jref java.lang.String#equalsIgnoreCase}}、{{Jref java.lang.String#compareToIgnoreCase}} 用的都是**逐字符的简单映射**。`"ß".equalsIgnoreCase("SS")` 是 `false`（长度都不一样），而 `"ß".toUpperCase(Locale.ROOT).equals("SS")` 是 `true`。
-- 想比较就先把两边转到同一方向再 `equals`，别指望 `equalsIgnoreCase` 等价于"转大写后相等"。
-- 转换也不可逆：`İ` 转小写是 `i` 加结合上加点，再转大写得到 `I` 加结合上加点，已经不是原来的单个 `İ`。
+大小写转换不等于"忽略大小写比较"：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆：`İ` 转小写是 `i` 加结合上加点，再转大写得到 `I` 加结合上加点，已经不是原来的单个 `İ`。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toUpperCase().equals(t.toUpperCase())` 代替——映射规则不同，结论就可能不同。
 
 **无变化时返回原对象（实现细节）**
 

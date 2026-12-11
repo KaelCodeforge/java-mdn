@@ -5,7 +5,7 @@ compat: java.lang.String#contains
 
 # contains()
 
-`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它是"能不能找到"的布尔版本，内部就是 `indexOf(s.toString()) >= 0`。
+`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答"能不能找到"，不返回位置。
 
 ```java
 public boolean contains(CharSequence s)
@@ -22,7 +22,7 @@ public boolean contains(CharSequence s)
 
 找到返回 `true`，找不到返回 `false`。找不到不是异常——只有参数为 `null` 时才抛 `NullPointerException`。
 
-`contains` 做的事和 {{Jref java.lang.String#indexOf-String}} 完全一样，只是把"下标"压成了"布尔"：JDK 里的实现就是 `return indexOf(s.toString()) > -1;`。需要知道命中位置时用 `indexOf`，只想知道"有没有"时用 `contains`，意图更清楚。
+`contains` 只回答"有没有"，不告诉你命中在哪儿；要位置见 {{Jref java.lang.String#indexOf-String}}。
 
 几个容易忽略的点：
 

@@ -45,11 +45,7 @@ public String toLowerCase(Locale locale)
 
 **不是 case folding**
 
-大小写转换和"忽略大小写比较"不是一回事：
-
-- {{Jref java.lang.String#equalsIgnoreCase}}、{{Jref java.lang.String#compareToIgnoreCase}} 和 `Character.toLowerCase(char)` 用的都是**逐字符的简单映射**，一个字符只换一个字符。`"ß".equalsIgnoreCase("SS")` 是 `false`，而 `"ß".toUpperCase(Locale.ROOT)` 恰好等于 `"SS"`——两个方法对同一个字符的结论不同。
-- 想比较就先把两边转到同一方向的大小写再 `equals`，别指望 `equalsIgnoreCase` 等价于"转小写后相等"。
-- 真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现。
+大小写转换不等于"忽略大小写比较"：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toLowerCase().equals(t.toLowerCase())` 代替——映射规则不同，结论就可能不同。
 
 **无变化时返回原对象（实现细节）**
 

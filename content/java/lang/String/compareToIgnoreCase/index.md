@@ -31,7 +31,7 @@ public int compareToIgnoreCase(String str)
 - 返回值的具体数值不要依赖。它是"折叠后字符"的差，方向可能和 `compareTo` 完全相反：`"a".compareTo("B")` 是 `31`，`"a".compareToIgnoreCase("B")` 是 `-1`（`'A' - 'B'`）。
 - 只关心符号：`compareToIgnoreCase(x) < 0`。
 - 与 `equalsIgnoreCase` 的关系：`compareToIgnoreCase(x) == 0` 与 `equalsIgnoreCase(x)` 一致，前者多了大小关系。
-- 与 `Collator` 的区别：它只折叠大小写，不处理重音、变体、语言习惯（比如德语 `ß` 与 `ss`、中文拼音序）。需要语言相关排序时用 `java.text.Collator`，并把 strength 设成 `PRIMARY` 之类。
+- 它只折叠大小写，不处理重音、变体、语言习惯（比如德语 `ß` 与 `ss`、中文拼音序）。需要语言相关排序时用 `java.text.Collator`。
 - 静态字段 {{Jref java.lang.String#CASE_INSENSITIVE_ORDER}} 就是基于这个语义的 `Comparator<String>`，给 `TreeMap`、`Collections.sort` 直接复用。
 
 ## 示例

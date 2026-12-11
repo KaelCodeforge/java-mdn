@@ -26,7 +26,7 @@ Java 12 起才有这个方法，Java 8 里没有它。
 
 它是 `ConstantDesc` 接口的方法：给定查找上下文，把这个"常量描述"变成实际能用的值。`String` 不需要链接也不需要在类里查什么，`this` 已经是最终值，所以方法体等于 `return this`。
 
-和 {{Jref java.lang.String#describeConstable}} 的关系是互逆的：`describeConstable()` 得到 `Optional<String>`（描述），再对里面的值调 `resolveConstantDesc(lookup)` 又能拿回同一个对象。对 `String` 来说这一来一回没有任何变换，纯粹是让 `String` 满足常量 API 的接口约定。
+与 {{Jref java.lang.String#describeConstable}} 互逆：那边给出描述，这边把描述还原成值。对 `String` 来说这一来一回没有任何变换，纯粹是让 `String` 满足常量 API 的接口约定。
 
 普通业务代码用不到它；需要它的地方是字节码工具、`invokedynamic` 引导方法、动态常量（condy）相关代码。
 

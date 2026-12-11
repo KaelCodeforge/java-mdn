@@ -17,7 +17,7 @@ public Optional<String> describeConstable()
 
 Java 12 起才有这个方法，Java 8 里没有它。
 
-它是 `Constable` / `ConstantDesc` 这套常量 API 的一半：`describeConstable()` 回答"这个值能不能用常量描述、描述是什么"，{{Jref java.lang.String#resolveConstantDesc}} 回答"把描述解析成实际值"。`String` 在字节码里对应 `CONSTANT_String`，是天然的可加载常量，所以描述符不需要包装、也不需要查找，直接就是 `this`。
+它是 `Constable` 这套常量 API 的一半，回答"这个值能不能用常量描述、描述是什么"；把描述解析回值的那一半见 {{Jref java.lang.String#resolveConstantDesc}}。`String` 在字节码里对应 `CONSTANT_String`，是天然的可加载常量，所以描述符不需要包装、也不需要查找，直接就是 `this`。
 
 普通业务代码几乎用不到它。会碰到它的场景基本只有三类：写字节码生成/修改工具、处理 `invokedynamic` 与动态常量（condy）、自己实现 `Constable`。日常的字符串拼接、比较、拆分完全不需要。
 

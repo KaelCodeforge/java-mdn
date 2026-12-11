@@ -37,7 +37,7 @@ public boolean startsWith(String prefix, int toffset)
 
 **只认字面，不认正则**
 
-`startsWith` 里的每个字符都是普通字符，不认正则。按字面前缀判断和 {{Jref java.lang.String#matches}} 的正则判断要分清；要判断"以任意数字开头"这类模式，得自己写 `Pattern`。
+`startsWith` 里的每个字符都是普通字符，不认正则。要按模式判断，见 {{Jref java.lang.String#matches}}。
 
 **和相邻方法的分工**
 

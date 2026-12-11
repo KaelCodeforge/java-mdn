@@ -38,7 +38,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
 
 **找不到是 -1，不是异常**
 
-6 个重载里，查找目标不存在一律平静地返回 `-1`：字符不存在、子串比本字符串长、`fromIndex` 越界（负数、等于或超过 `length()`），全都只是 `-1`。这是它和 {{Jref java.lang.String#charAt}} 最大的区别——`charAt` 越界会抛 `IndexOutOfBoundsException`，`indexOf` 不会。
+6 个重载里，查找目标不存在一律平静地返回 `-1`：字符不存在、子串比本字符串长、`fromIndex` 越界（负数、等于或超过 `length()`），全都只是 `-1`，不抛异常。
 
 唯一的例外是 Java 21 的两个范围重载：**范围本身**非法（`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`）会抛 `StringIndexOutOfBoundsException`；范围合法但目标不在里面，仍然返回 `-1`。
 
@@ -51,13 +51,13 @@ public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
 
 想找第二次、第三次出现，就用上一次的结果加一继续调：`int i = s.indexOf(c); while (i >= 0) { ... i = s.indexOf(c, i + 1); }`。
 
-**和 lastIndexOf 方向相反**
+**fromIndex 是往右找的起点**
 
-`indexOf` 从起点往**右**扫，`lastIndexOf` 从起点往**左**扫，两边的 `fromIndex` 语义正好相反：这边的 `fromIndex` 是最早允许的起点，那边是最晚允许的位置。同一个 `fromIndex = 4`，`"banana".indexOf('a', 4)` 是 `5`（从 4 往右找到 5），`"banana".lastIndexOf('a', 4)` 是 `3`（从 4 往左找到 3）。这是最容易记混的一对，详见 {{Jref java.lang.String#lastIndexOf-String}}。
+`fromIndex` 只对本方向有意义：它是允许命中的**最早**位置，搜索窗口是 `[fromIndex, length())`。要找最后一次出现（窗口朝反方向），见 {{Jref java.lang.String#lastIndexOf-String}}。
 
-**空串的返回值不对称**
+**空串的返回值**
 
-空串在任何位置都算匹配，所以取哪个位置由方向决定：`indexOf("")` 返回 `0`（最左），`"abc".lastIndexOf("")` 返回 `3`（最右，等于 `length()`）。注意两者**不对称**。另外空串上找字符永远返回 `-1`，因为没有下标可指。
+空串在任何位置都算匹配，`indexOf("")` 取最左，返回 `0`；空串上找字符则永远返回 `-1`，因为没有下标可指。
 
 **indexOf(int) 按码点找，返回代理对起点**
 
@@ -65,7 +65,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
 
 **只认字面，不认正则**
 
-`indexOf` 里的每个字符都是普通字符：`"axb".indexOf("a.b")` 是 `-1`，点号只匹配点号；而 `"axb".matches("a.b")` 是 `true`，因为 {{Jref java.lang.String#matches}} 用的是正则。想用正则找位置，得走 `Pattern.compile(regex).matcher(s).find()` 再取 `start()`。
+`indexOf` 里的每个字符都是普通字符：`"axb".indexOf("a.b")` 是 `-1`，点号只匹配点号。按模式匹配不在它的能力范围内，那件事见 {{Jref java.lang.String#matches}}。
 
 #### 按子串查找
 
@@ -187,7 +187,7 @@ Java 21 起才有这个重载，Java 8 里没有它。它在 `[beginIndex, endIn
 
 空子串直接返回 `beginIndex`：`indexOf("", 2, 3)` 返回 `2`。范围非法抛 `StringIndexOutOfBoundsException`，消息形如 `Range [0, 7) out of bounds for length 6`。
 
-与 {{Jref java.lang.String#indexOf-String-int}} 的差别：那个重载没有右边界，要写"只在这一段里找"得拿到结果后再判一次 `i + str.length() > endIndex`，很容易漏；这个重载把边界检查放进库里，子串不允许横跨 `endIndex`。
+与 {{Jref java.lang.String#indexOf-String-int}} 的差别是：那个重载只有左边界，命中可以一直延伸到串尾；这个重载要求整个子串落进 `[beginIndex, endIndex)`，放不下就返回 `-1`。
 
 <!-- doctest java/lang/String/NewTextApi.java#indexOf-String-range -->
 ```java
@@ -349,7 +349,7 @@ Java 21 起才有这个重载，Java 8 里没有它。范围左闭右开：`"abc
 
 `ch` 是 code point，代理对必须**整个**落在范围内才算命中：`"a😀b"` 的 `indexOf(0x1F600, 0, 2)` 是 `-1`（范围只到高代理），`indexOf(0x1F600, 0, 3)` 才是 `1`。
 
-范围非法抛 `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类），消息形如 `Range [-1, 3) out of bounds for length 6`——这一点与 {{Jref java.lang.String#indexOf-int-int}} 的"越界返回 `-1`"截然不同。那个重载只有左边界，要限定右边界得自己补一句：`int i = s.indexOf(ch, from); return (i < 0 || i >= end) ? -1 : i;`，写成 `i > end` 就会把落在 `endIndex` 上的命中误判成有效；这个重载把边界检查收进了库里。
+范围非法抛 `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类），消息形如 `Range [-1, 3) out of bounds for length 6`。这一点与 {{Jref java.lang.String#indexOf-int-int}} 的"越界返回 `-1`"不同：那个重载只有左边界，越界只是找不到；这个重载把右边界检查收进了库里，范围本身不合法就直接报错。
 
 <!-- doctest java/lang/String/NewTextApi.java#indexOf-int-range -->
 ```java

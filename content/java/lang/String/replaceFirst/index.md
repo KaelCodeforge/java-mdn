@@ -36,9 +36,9 @@ public String replaceFirst(String regex, String replacement)
 
 正则的坑在这页同样存在：`"a.b.c".replaceFirst(".", "-")` 会把**第一个字符**换成 `-`（`.` 匹配任意字符），得到 `-.b.c`；要换第一个句号得写 `"\\."`。替换串里的 `$` 依然是组引用，写 `"$"` 单独一个字符会报 `Illegal group reference`。
 
-`^` 这类零宽位置在 `replaceFirst` 下很实用：`"hello".replaceFirst("^", "#")` 只是加前缀。而空匹配的正则（如 `x*`）在 `replaceFirst` 里只会命中一次，`"abc".replaceFirst("x*", "-")` 得到 `-abc`，这点和 `replaceAll` 的 `-a-b-c-` 正好构成对照。
+`^` 这类零宽位置在 `replaceFirst` 下很实用：`"hello".replaceFirst("^", "#")` 只是加前缀。而空匹配的正则（如 `x*`）只会命中一次，`"abc".replaceFirst("x*", "-")` 得到 `-abc`。
 
-和 `replaceAll` 一样，这个方法每次调用都重新编译正则，没有缓存。
+每次调用都重新编译正则，没有缓存。
 
 ## 示例
 

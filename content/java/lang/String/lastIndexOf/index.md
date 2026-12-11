@@ -34,28 +34,24 @@ public int lastIndexOf(int ch, int fromIndex)
 
 **找不到是 -1，不是异常**
 
-4 个重载一律如此：目标不存在、子串比本字符串长、`fromIndex` 越界（正数过大或为负），全都只是 `-1`，不抛任何异常。这和 {{Jref java.lang.String#charAt}} 的"越界即炸"形成对照。
+4 个重载一律如此：目标不存在、子串比本字符串长、`fromIndex` 越界（正数过大或为负），全都只是 `-1`，不抛任何异常。
 
 **fromIndex 的语义与回退**
 
-`lastIndexOf` 的 `fromIndex` 是**一个下标**，不是"往左数几次"，而且与 `indexOf` 的同名参数方向相反：那边是最早允许的起点，这边是**最晚**允许的位置，搜索窗口是闭区间 `[0, fromIndex]`（子串版本限制的是匹配起点，见 {{Jref java.lang.String#lastIndexOf-String-int}}）。
+`lastIndexOf` 的 `fromIndex` 是**一个下标**，不是"往左数几次"：它允许命中的是**最晚**位置，搜索窗口是闭区间 `[0, fromIndex]`（子串版本限制的是匹配起点，见 {{Jref java.lang.String#lastIndexOf-String-int}}）。
 
-越界回退也和 `indexOf` 相反：
+越界回退有两条：
 
 - 负数**不**按 0 处理，而是没有任何可搜的位置，直接返回 `-1`；
 - 大于上界时被**夹回**上界：字符版本的上界是 `length() - 1`，子串版本是 `length() - str.length()`——所以 `lastIndexOf('a', 99)` 等价于 `lastIndexOf('a')`，不报错也不返回 `-1`。
 
-**和 indexOf 方向相反**
+**空串的返回值**
 
-同一个 `fromIndex = 4`，`"banana".indexOf('a', 4)` 是 `5`（从 4 往右找到 5），`"banana".lastIndexOf('a', 4)` 是 `3`（从 4 往左找到 3）。这是最容易记混的一对；正向版本见 {{Jref java.lang.String#indexOf-String}}。
-
-**空串的返回值不对称**
-
-空串在任何位置都算匹配，`lastIndexOf` 取最右：`"abc".lastIndexOf("")` 返回 `3`，即 `length()`。这和 `indexOf("")` 返回 `0` **不对称**，因为两个方向各自取端点。空串上找字符则永远 `-1`。
+空串在任何位置都算匹配，`lastIndexOf` 取最右：`"abc".lastIndexOf("")` 返回 `3`，即 `length()`。空串上找字符则永远 `-1`。
 
 **只认字面，不认正则**
 
-`lastIndexOf` 里的每个字符都是普通字符，不认正则；要用正则找位置，得走 `Pattern.compile(regex).matcher(s).find()` 再取 `start()`。
+`lastIndexOf` 里的每个字符都是普通字符，不认正则；按模式找位置见 {{Jref java.lang.String#matches}}。
 
 #### 按子串查找
 
@@ -73,7 +69,7 @@ public int lastIndexOf(String str)
 
 - **空串返回 `length()`，不是 `0`**。空串在末尾也算匹配，而"最后一次"就是最靠右的那个位置。
 - 子串比本字符串长返回 `-1`，不抛异常；`null` 抛 `NullPointerException`。
-- 返回值是**起点**下标，不是终点。判断"后缀"更直接的是 {{Jref java.lang.String#endsWith}}：`lastIndexOf(suffix) + suffix.length() == length()` 成立时，`endsWith` 就是 `true`。
+- 返回值是**起点**下标，不是终点。
 
 常用于取最后一段路径、最后一个扩展名。取子串时别忘了起点要加上子串长度：`s.substring(s.lastIndexOf("/") + 1)`。
 

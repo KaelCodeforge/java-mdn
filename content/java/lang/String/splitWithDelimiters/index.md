@@ -17,7 +17,7 @@ public String[] splitWithDelimiters(String regex, int limit)
 <dt><code>regex</code></dt>
 <dd>分隔符正则。不能为 <code>null</code>，写错（如 <code>"["</code>）抛 <code>PatternSyntaxException</code>。</dd>
 <dt><code>limit</code></dt>
-<dd>与 {{Jref java.lang.String#split-String-int}} 一致：正数限制片段数，<code>0</code> 丢弃尾部空片段，负数保留尾部空片段。</dd>
+<dd>正数限制片段数，<code>0</code> 丢弃尾部空片段，负数保留尾部空片段——与 <code>split</code> 相同的约定。</dd>
 </dl>
 
 ## 返回值

@@ -36,7 +36,7 @@ Java 12 起才有这个方法，Java 8 里没有它。实现上先把字符串�
 - **不删行尾空白**。想顺手清掉 trailing space，先 {{Jref java.lang.String#stripTrailing}} 或在处理完后自己 `strip`。
 - **空串进、空串出**。`"".indent(2)` 是 `""`，不会变成 `"\n"`；`Integer.MIN_VALUE` 是特例（`-n` 溢出），实现改成对每行 `stripLeading()`。
 
-与 {{Jref java.lang.String#stripIndent}} 的区别：`indent` 用你给的固定数量，`stripIndent` 自己算出最小公共缩进。前者适合"再多缩两格"，后者适合"把一整块文本的缩进抹平"。
+想抹平一段文本已有的缩进（而不是加固定数量）见 {{Jref java.lang.String#stripIndent}}。
 
 ## 示例
 
