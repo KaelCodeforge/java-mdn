@@ -62,29 +62,41 @@ def anchor_of(m: dict) -> str:
 
 
 def sections(text: str):
-    """切出类页里的成员小节：[(锚点, 正文行列表)]"""
+    """切出类页里的成员小节：[(锚点, 标题, 正文行列表)]"""
     out = []
     cur = None
     for line in text.split('\n'):
         m = SECTION_RE.match(line)
         if m:
-            cur = (m.group(1), [])
+            title = line[4:].split('{#')[0].strip()
+            cur = (m.group(1), title, [])
             out.append(cur)
             continue
         if line.startswith('## ') or line.startswith('### '):
             cur = None
             continue
         if cur is not None:
-            cur[1].append(line)
+            cur[2].append(line)
     return out
 
 
-def check_section(rel, anchor, body, issues):
-    """一个成员小节：要有定义段，也要有真实跑过的示例"""
+def check_section(rel, anchor, title, body, issues):
+    """一个成员小节：要有定义段、真实跑过的示例，还要把返回值说清楚"""
     text = '\n'.join(body)
     prose = [ln for ln in body if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
     if not prose:
         issues.append((f'{rel}#{anchor}', 'error', '成员小节没有定义段'))
+    # 返回值口径：方法是「返回值」，字段是「字段值」——两套词不能串用
+    sig = re.search(r'```java\n(.*?)\n```', text, re.S)
+    sig = sig.group(1) if sig else ''
+    is_ctor = '...' in title
+    is_field = '(' not in title and not is_ctor
+    has_ret = '**返回值**' in text or '**返回' in text
+    is_void = bool(re.search(r'\bvoid\s+\w+\s*\(', sig))
+    if is_field and '**返回值**' in text:
+        issues.append((f'{rel}#{anchor}', 'error', '字段没有返回值：这段要写「字段值」或直接描述，别用「返回值」'))
+    elif not is_field and not is_ctor and not is_void and sig and not has_ret:
+        issues.append((f'{rel}#{anchor}', 'error', '方法小节没写返回值：加一段「**返回值**：…」，把边界和是否返回原对象说清楚'))
     if '<!-- doctest' not in text:
         issues.append((f'{rel}#{anchor}', 'error', '成员小节没有 doctest 代码块'))
     elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
@@ -112,14 +124,14 @@ def check_class_page(rel, text, stub, cls, issues):
 
     # 成员小节：锚点必须是 compat.json 里的成员，每条都要有定义段和示例
     valid = {anchor_of(m) for m in COMPAT[cls]['members'].values()}
-    for anchor, body in sections(text):
+    for anchor, title, body in sections(text):
         if anchor.startswith(GROUP_PREFIX):
             continue
         if anchor not in valid:
             issues.append((f'{rel}#{anchor}', 'error',
                            '孤儿锚点：compat.json 里没有这个成员，左栏和正文都链不到它'))
             continue
-        check_section(rel, anchor, body, issues)
+        check_section(rel, anchor, title, body, issues)
 
 
 def check_orphans(issues):
@@ -185,7 +197,7 @@ def main() -> int:
         (stub if is_stub else hand).append(key)
         check_class_page(rel, text, is_stub, key, issues)
         # 覆盖按成员算：合并页的多个重载共用一个锚点，锚点在就等于这一组写完了
-        anchors = {a for a, _ in sections(text) if not a.startswith(GROUP_PREFIX)}
+        anchors = {a for a, _, _ in sections(text) if not a.startswith(GROUP_PREFIX)}
         covered = sum(1 for m in COMPAT[key]['members'].values() if anchor_of(m) in anchors)
         written[key] = (covered, len(COMPAT[key]['members']))
 

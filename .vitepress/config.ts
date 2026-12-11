@@ -41,7 +41,7 @@ function memberGroups(cls: string) {
       .map(({ primary }) => ({ text: label(primary, cls), link: memberUrl(cls, primary) }))
     groups.push(
       items.length
-        ? { text, collapsed: true, items }
+        ? { text, items }
         : { text: `${text}（${all.length}）`, link: `${base}#${indexAnchor(id)}` }
     )
   }

@@ -176,27 +176,68 @@ def render(ref_file: str, name: str) -> str:
     return '```java\n' + inline_output(code, out) + '\n```\n'
 
 
+def strip_literals(line: str) -> str:
+    """去掉字符串 / 字符字面量和行注释，只留下括号结构（字符串里可能有 `(` `)`）。"""
+    out, i, n = [], 0, len(line)
+    while i < n:
+        c = line[i]
+        if c == '/' and i + 1 < n and line[i + 1] == '/':
+            break
+        if c in '"\'':
+            quote = c
+            i += 1
+            while i < n and line[i] != quote:
+                i += 2 if line[i] == '\\' else 1
+            i += 1
+            out.append('""')
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def statement_end(lines: list, start: int) -> int:
+    """从 start 行开始找这条语句的最后一行：括号配平且以 `;` 收尾。"""
+    depth = 0
+    for j in range(start, len(lines)):
+        s = strip_literals(lines[j])
+        depth += s.count('(') - s.count(')')
+        if depth <= 0 and s.rstrip().endswith(';'):
+            return j
+    return start
+
+
 def inline_output(code: str, out: str) -> str:
-    """把输出写成打印语句下一行的注释；一次打印多行的（循环、流）继续往下排。"""
+    """把输出写成打印语句下一行的注释；一次打印多行的（循环、流）继续往下排。
+
+    注释必须落在**整条语句之后**：`println` 的参数经常跨行，写在起始行后面会把
+    代码劈成两半（`// =>` 夹在字符串拼接中间，既不能读也不能复制粘贴）。
+    """
     outs = out.split('\n') if out else []
     if not outs:
         return code
 
-    lines, oi, last = [], 0, None
-    for line in code.split('\n'):
-        lines.append(line)
-        if PRINT.search(line) and oi < len(outs):
-            lines.append('// => ' + outs[oi] if outs[oi] else '//')
-            last = len(lines) - 1
+    lines, rendered, oi, last = code.split('\n'), [], 0, None
+    i = 0
+    while i < len(lines):
+        rendered.append(lines[i])
+        if PRINT.search(lines[i]) and oi < len(outs):
+            end = statement_end(lines, i)
+            rendered.extend(lines[i + 1:end + 1])
+            rendered.append('// => ' + outs[oi] if outs[oi] else '//')
+            last = len(rendered) - 1
             oi += 1
+            i = end + 1
+            continue
+        i += 1
 
     rest = ['// => ' + x if x else '//' for x in outs[oi:]]
     if rest:
         if last is None:
-            lines += [''] + rest
+            rendered += [''] + rest
         else:
-            lines[last + 1:last + 1] = rest
-    return '\n'.join(lines)
+            rendered[last + 1:last + 1] = rest
+    return '\n'.join(rendered)
 
 
 def main() -> int:

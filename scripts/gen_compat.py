@@ -14,6 +14,8 @@ import re
 SRC = 'data/km-members.json'
 SRC_NEW = 'data/members-jdk12plus.json'
 SRC_OBJECT = 'data/object-members.json'
+SRC_INTEGER = 'data/integer-members.json'
+SRC_COMPARABLE = 'data/comparable-members.json'
 LANG = 'data/lang-types.json'
 OUT = 'data/compat.json'
 
@@ -90,7 +92,10 @@ JAVA8_OVERRIDE = {}
 def derive_java8(since):
     if since is None:
         return True   # since 待核的先按能用处理，flaws.py 会报出来
-    return since.startswith('1.') and float(since) <= 1.8
+    # 版本号可能是 1.0.2 这种三段式，只比 主.次
+    parts = since.split('.')
+    version = float('%s.%s' % (parts[0], parts[1] if len(parts) > 1 else '0'))
+    return since.startswith('1.') and version <= 1.8
 
 
 
@@ -226,6 +231,16 @@ def main():
     tables['java.lang.Object'] = object_table
     out['java.lang.Object'] = {
         'title': 'Object', 'kind': 'class', 'since': '1.0', 'java8': True, 'members': object_table}
+
+    integer_table = build_table(json.load(open(SRC_INTEGER, encoding='utf-8')), 'Integer')
+    tables['java.lang.Integer'] = integer_table
+    out['java.lang.Integer'] = {
+        'title': 'Integer', 'kind': 'class', 'since': '1.0', 'java8': True, 'members': integer_table}
+
+    comparable_table = build_table(json.load(open(SRC_COMPARABLE, encoding='utf-8')), 'Comparable')
+    tables['java.lang.Comparable'] = comparable_table
+    out['java.lang.Comparable'] = {
+        'title': 'Comparable', 'kind': 'interface', 'since': '1.2', 'java8': True, 'members': comparable_table}
 
     # java.lang 其余类型：结构来自 data/lang-types.json（JDK 反射 + javadoc @since），
     # 成员的中文说明与逐成员版本还没核对，先留空，由页面显示「待写 / ?」

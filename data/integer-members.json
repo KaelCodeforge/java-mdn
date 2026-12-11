@@ -1,0 +1,382 @@
+[
+  {
+    "title": "BYTES",
+    "kind": "field",
+    "since": "1.8",
+    "java8": true,
+    "summary": "一个 int 占的字节数，固定为 4。"
+  },
+  {
+    "title": "MAX_VALUE",
+    "kind": "field",
+    "since": "1.0",
+    "java8": true,
+    "summary": "int 能表示的最大值 2^31−1，即 2147483647。"
+  },
+  {
+    "title": "MIN_VALUE",
+    "kind": "field",
+    "since": "1.0",
+    "java8": true,
+    "summary": "int 能表示的最小值 −2^31，即 -2147483648（补码里比最大值多一个负数）。"
+  },
+  {
+    "title": "SIZE",
+    "kind": "field",
+    "since": "1.5",
+    "java8": true,
+    "summary": "一个 int 占的二进制位数，固定为 32。"
+  },
+  {
+    "title": "TYPE",
+    "kind": "field",
+    "since": "1.1",
+    "java8": true,
+    "summary": "基本类型 int 的 Class 对象，即 int.class。"
+  },
+  {
+    "title": "Integer(String)",
+    "kind": "constructor",
+    "since": "1.0",
+    "java8": true,
+    "summary": "解析十进制字符串并装箱；等价于 new Integer(parseInt(s))，格式非法抛 NumberFormatException。",
+    "deprecated": true
+  },
+  {
+    "title": "Integer(int)",
+    "kind": "constructor",
+    "since": "1.0",
+    "java8": true,
+    "summary": "包装一个 int 值，总是新建对象——需要缓存复用就用 valueOf。",
+    "deprecated": true
+  },
+  {
+    "title": "bitCount(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "数出补码里 1 的位数，负数按 32 位补码算。"
+  },
+  {
+    "title": "byteValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "截断成 byte，只保留低 8 位，可能变负。"
+  },
+  {
+    "title": "compare(int, int)",
+    "kind": "method",
+    "since": "1.7",
+    "java8": true,
+    "summary": "静态比较，返回负 / 零 / 正；不直接做减法，避免溢出。"
+  },
+  {
+    "title": "compareTo(Integer)",
+    "kind": "method",
+    "since": "1.2",
+    "java8": true,
+    "summary": "按数值比较两个 Integer，等价于 compare(intValue(), 另一个的值)。"
+  },
+  {
+    "title": "compareUnsigned(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "把两个 int 当无符号数比较，所以负数反而排在正数后面。"
+  },
+  {
+    "title": "decode(String)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "解析带进制前缀的字符串：0x / 0X / # 是十六进制，前导 0 是八进制，其余按十进制。"
+  },
+  {
+    "title": "divideUnsigned(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "按无符号语义做除法，商仍以 int 位模式返回。"
+  },
+  {
+    "title": "doubleValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "转成 double，超出 2^53 的数值会丢低位精度。"
+  },
+  {
+    "title": "equals(Object)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "按数值比较；参数不是 Integer 时返回 false，不会抛异常。"
+  },
+  {
+    "title": "floatValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "转成 float，只有 24 位有效数字，大整数会明显失真。"
+  },
+  {
+    "title": "getInteger(String)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "读系统属性并解析成 Integer；属性缺失或格式非法都返回 null。"
+  },
+  {
+    "title": "getInteger(String, Integer)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "同上，第二个参数是默认值（Integer 对象）。"
+  },
+  {
+    "title": "getInteger(String, int)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "同上，第二个参数是 int 默认值（会装箱返回）。"
+  },
+  {
+    "title": "hashCode",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "直接返回所包装的 int 值，所以 42 的哈希码就是 42。"
+  },
+  {
+    "title": "hashCode(int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "静态版本，等价于 hashCode(Integer.valueOf(value))，也就是 value 本身。"
+  },
+  {
+    "title": "highestOneBit(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "保留最高位的那个 1、其余清零；输入 0 返回 0。"
+  },
+  {
+    "title": "intValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "返回原始的 int 值，原样不动。"
+  },
+  {
+    "title": "longValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "符号扩展成 long，负数保持负。"
+  },
+  {
+    "title": "lowestOneBit(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "保留最低位的那个 1、其余清零；输入 0 返回 0。"
+  },
+  {
+    "title": "max(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "返回两个 int 中较大的那个。"
+  },
+  {
+    "title": "min(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "返回两个 int 中较小的那个。"
+  },
+  {
+    "title": "numberOfLeadingZeros(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "二进制表示里最高位起连续 0 的个数；输入 0 返回 32。"
+  },
+  {
+    "title": "numberOfTrailingZeros(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "二进制表示里最低位起连续 0 的个数；输入 0 返回 32。"
+  },
+  {
+    "title": "parseInt(String)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "按十进制解析成 int，等价于 parseInt(s, 10)。"
+  },
+  {
+    "title": "parseInt(String, int)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "按指定进制（2~36）解析成 int；非法字符、空串、超出 int 范围都抛 NumberFormatException。"
+  },
+  {
+    "title": "parseUnsignedInt(String)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "按十进制无符号语义解析，能接受 2147483648~4294967295 这类超过 MAX_VALUE 的输入。"
+  },
+  {
+    "title": "parseUnsignedInt(String, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "无符号版本，可指定进制。"
+  },
+  {
+    "title": "remainderUnsigned(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "按无符号语义取余。"
+  },
+  {
+    "title": "reverse(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "把 32 位整体按位反转，最高位与最低位互换。"
+  },
+  {
+    "title": "reverseBytes(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "按字节反转，用来在大端与小端表示之间切换。"
+  },
+  {
+    "title": "rotateLeft(int, int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "循环左移，移出的高位从低位补回来，与 << 不同，不丢位。"
+  },
+  {
+    "title": "rotateRight(int, int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "循环右移，移出的低位从高位补回来。"
+  },
+  {
+    "title": "shortValue",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "截断成 short，只保留低 16 位。"
+  },
+  {
+    "title": "signum(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "取符号：负数返回 -1，零返回 0，正数返回 1。"
+  },
+  {
+    "title": "sum(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "返回 a + b；溢出时按 int 回绕，结果可能变负。"
+  },
+  {
+    "title": "toBinaryString(int)",
+    "kind": "method",
+    "since": "1.0.2",
+    "java8": true,
+    "summary": "二进制无符号字符串，负数是 32 位的补码形式，不带前导 0。"
+  },
+  {
+    "title": "toHexString(int)",
+    "kind": "method",
+    "since": "1.0.2",
+    "java8": true,
+    "summary": "十六进制无符号字符串，负数得到 8 位全宽结果，不带 0x 前缀。"
+  },
+  {
+    "title": "toOctalString(int)",
+    "kind": "method",
+    "since": "1.0.2",
+    "java8": true,
+    "summary": "八进制无符号字符串，负数同样按 32 位补码输出。"
+  },
+  {
+    "title": "toString",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "返回所包装值的十进制字符串，等价于 toString(intValue())。"
+  },
+  {
+    "title": "toString(int)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "把 int 转成十进制字符串，负数带负号。"
+  },
+  {
+    "title": "toString(int, int)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "按指定进制（2~36）转换，负数带负号而不是补码。"
+  },
+  {
+    "title": "toUnsignedLong(int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "零扩展成 long，负数会变成 2147483648~4294967295 的正数。"
+  },
+  {
+    "title": "toUnsignedString(int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "把 int 当无符号数转成十进制字符串。"
+  },
+  {
+    "title": "toUnsignedString(int, int)",
+    "kind": "method",
+    "since": "1.8",
+    "java8": true,
+    "summary": "无符号版本，可指定进制。"
+  },
+  {
+    "title": "valueOf(String)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "十进制解析后装箱，等价于 valueOf(s, 10)。"
+  },
+  {
+    "title": "valueOf(String, int)",
+    "kind": "method",
+    "since": "1.0",
+    "java8": true,
+    "summary": "按指定进制解析后装箱，优先于 new Integer(String)。"
+  },
+  {
+    "title": "valueOf(int)",
+    "kind": "method",
+    "since": "1.5",
+    "java8": true,
+    "summary": "装箱；-128~127 直接返回缓存对象，所以这段范围内 == 可能为 true。"
+  }
+]

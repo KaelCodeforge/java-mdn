@@ -4143,7 +4143,7 @@
         "params": "T",
         "since": "1.2",
         "slug": "compareTo",
-        "summary": "",
+        "summary": "按自然顺序比较：本对象排在 other 之前返回负数、两者顺序相同返回 0、排在之后返回正数。实现必须保证 sgn(x.compareTo(y)) == -sgn(y.compareTo(x))、可传递，并强烈建议与 equals 保持一致。",
         "title": "compareTo(T)"
       }
     },
@@ -6077,37 +6077,37 @@
         "kind": "field",
         "name": "BYTES",
         "params": "",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "BYTES",
-        "summary": "",
+        "summary": "一个 int 占的字节数，固定为 4。",
         "title": "BYTES"
       },
       "Integer-String": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "constructor",
         "name": "Integer",
         "page": "constructors",
-        "pageSummary": "",
+        "pageSummary": "包装一个 int 值，总是新建对象——需要缓存复用就用 valueOf。",
         "pageTitle": "Integer 构造器",
         "params": "String",
         "since": "1.0",
         "slug": "Integer-String",
-        "summary": "",
+        "summary": "解析十进制字符串并装箱；等价于 new Integer(parseInt(s))，格式非法抛 NumberFormatException。",
         "title": "Integer(String)"
       },
       "Integer-int": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "constructor",
         "name": "Integer",
         "page": "constructors",
-        "pageSummary": "",
+        "pageSummary": "包装一个 int 值，总是新建对象——需要缓存复用就用 valueOf。",
         "pageTitle": "Integer 构造器",
         "params": "int",
         "since": "1.0",
         "slug": "Integer-int",
-        "summary": "",
+        "summary": "包装一个 int 值，总是新建对象——需要缓存复用就用 valueOf。",
         "title": "Integer(int)"
       },
       "MAX_VALUE": {
@@ -6118,7 +6118,7 @@
         "params": "",
         "since": "1.0",
         "slug": "MAX_VALUE",
-        "summary": "",
+        "summary": "int 能表示的最大值 2^31−1，即 2147483647。",
         "title": "MAX_VALUE"
       },
       "MIN_VALUE": {
@@ -6129,7 +6129,7 @@
         "params": "",
         "since": "1.0",
         "slug": "MIN_VALUE",
-        "summary": "",
+        "summary": "int 能表示的最小值 −2^31，即 -2147483648（补码里比最大值多一个负数）。",
         "title": "MIN_VALUE"
       },
       "SIZE": {
@@ -6138,9 +6138,9 @@
         "kind": "field",
         "name": "SIZE",
         "params": "",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "SIZE",
-        "summary": "",
+        "summary": "一个 int 占的二进制位数，固定为 32。",
         "title": "SIZE"
       },
       "TYPE": {
@@ -6149,9 +6149,9 @@
         "kind": "field",
         "name": "TYPE",
         "params": "",
-        "since": "1.0",
+        "since": "1.1",
         "slug": "TYPE",
-        "summary": "",
+        "summary": "基本类型 int 的 Class 对象，即 int.class。",
         "title": "TYPE"
       },
       "bitCount": {
@@ -6160,9 +6160,9 @@
         "kind": "method",
         "name": "bitCount",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "bitCount",
-        "summary": "",
+        "summary": "数出补码里 1 的位数，负数按 32 位补码算。",
         "title": "bitCount(int)"
       },
       "byteValue": {
@@ -6173,7 +6173,7 @@
         "params": "",
         "since": "1.0",
         "slug": "byteValue",
-        "summary": "",
+        "summary": "截断成 byte，只保留低 8 位，可能变负。",
         "title": "byteValue"
       },
       "compare": {
@@ -6182,9 +6182,9 @@
         "kind": "method",
         "name": "compare",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.7",
         "slug": "compare",
-        "summary": "",
+        "summary": "静态比较，返回负 / 零 / 正；不直接做减法，避免溢出。",
         "title": "compare(int, int)"
       },
       "compareTo": {
@@ -6193,9 +6193,9 @@
         "kind": "method",
         "name": "compareTo",
         "params": "Integer",
-        "since": "1.0",
+        "since": "1.2",
         "slug": "compareTo",
-        "summary": "",
+        "summary": "按数值比较两个 Integer，等价于 compare(intValue(), 另一个的值)。",
         "title": "compareTo(Integer)"
       },
       "compareUnsigned": {
@@ -6204,9 +6204,9 @@
         "kind": "method",
         "name": "compareUnsigned",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "compareUnsigned",
-        "summary": "",
+        "summary": "把两个 int 当无符号数比较，所以负数反而排在正数后面。",
         "title": "compareUnsigned(int, int)"
       },
       "decode": {
@@ -6217,7 +6217,7 @@
         "params": "String",
         "since": "1.0",
         "slug": "decode",
-        "summary": "",
+        "summary": "解析带进制前缀的字符串：0x / 0X / # 是十六进制，前导 0 是八进制，其余按十进制。",
         "title": "decode(String)"
       },
       "divideUnsigned": {
@@ -6226,9 +6226,9 @@
         "kind": "method",
         "name": "divideUnsigned",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "divideUnsigned",
-        "summary": "",
+        "summary": "按无符号语义做除法，商仍以 int 位模式返回。",
         "title": "divideUnsigned(int, int)"
       },
       "doubleValue": {
@@ -6239,7 +6239,7 @@
         "params": "",
         "since": "1.0",
         "slug": "doubleValue",
-        "summary": "",
+        "summary": "转成 double，超出 2^53 的数值会丢低位精度。",
         "title": "doubleValue"
       },
       "equals": {
@@ -6250,7 +6250,7 @@
         "params": "Object",
         "since": "1.0",
         "slug": "equals",
-        "summary": "",
+        "summary": "按数值比较；参数不是 Integer 时返回 false，不会抛异常。",
         "title": "equals(Object)"
       },
       "floatValue": {
@@ -6261,7 +6261,7 @@
         "params": "",
         "since": "1.0",
         "slug": "floatValue",
-        "summary": "",
+        "summary": "转成 float，只有 24 位有效数字，大整数会明显失真。",
         "title": "floatValue"
       },
       "getInteger-String": {
@@ -6270,12 +6270,12 @@
         "kind": "method",
         "name": "getInteger",
         "page": "getInteger",
-        "pageSummary": "",
+        "pageSummary": "读系统属性并解析成 Integer；属性缺失或格式非法都返回 null。",
         "pageTitle": "getInteger()",
         "params": "String",
         "since": "1.0",
         "slug": "getInteger-String",
-        "summary": "",
+        "summary": "读系统属性并解析成 Integer；属性缺失或格式非法都返回 null。",
         "title": "getInteger(String)"
       },
       "getInteger-String-Integer": {
@@ -6284,12 +6284,12 @@
         "kind": "method",
         "name": "getInteger",
         "page": "getInteger",
-        "pageSummary": "",
+        "pageSummary": "读系统属性并解析成 Integer；属性缺失或格式非法都返回 null。",
         "pageTitle": "getInteger()",
         "params": "String, Integer",
         "since": "1.0",
         "slug": "getInteger-String-Integer",
-        "summary": "",
+        "summary": "同上，第二个参数是默认值（Integer 对象）。",
         "title": "getInteger(String, Integer)"
       },
       "getInteger-String-int": {
@@ -6298,12 +6298,12 @@
         "kind": "method",
         "name": "getInteger",
         "page": "getInteger",
-        "pageSummary": "",
+        "pageSummary": "读系统属性并解析成 Integer；属性缺失或格式非法都返回 null。",
         "pageTitle": "getInteger()",
         "params": "String, int",
         "since": "1.0",
         "slug": "getInteger-String-int",
-        "summary": "",
+        "summary": "同上，第二个参数是 int 默认值（会装箱返回）。",
         "title": "getInteger(String, int)"
       },
       "hashCode": {
@@ -6312,12 +6312,12 @@
         "kind": "method",
         "name": "hashCode",
         "page": "hashCode",
-        "pageSummary": "",
+        "pageSummary": "直接返回所包装的 int 值，所以 42 的哈希码就是 42。",
         "pageTitle": "hashCode()",
         "params": "",
         "since": "1.0",
         "slug": "hashCode",
-        "summary": "",
+        "summary": "直接返回所包装的 int 值，所以 42 的哈希码就是 42。",
         "title": "hashCode"
       },
       "hashCode-int": {
@@ -6326,12 +6326,12 @@
         "kind": "method",
         "name": "hashCode",
         "page": "hashCode",
-        "pageSummary": "",
+        "pageSummary": "直接返回所包装的 int 值，所以 42 的哈希码就是 42。",
         "pageTitle": "hashCode()",
         "params": "int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "hashCode-int",
-        "summary": "",
+        "summary": "静态版本，等价于 hashCode(Integer.valueOf(value))，也就是 value 本身。",
         "title": "hashCode(int)"
       },
       "highestOneBit": {
@@ -6340,9 +6340,9 @@
         "kind": "method",
         "name": "highestOneBit",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "highestOneBit",
-        "summary": "",
+        "summary": "保留最高位的那个 1、其余清零；输入 0 返回 0。",
         "title": "highestOneBit(int)"
       },
       "intValue": {
@@ -6353,7 +6353,7 @@
         "params": "",
         "since": "1.0",
         "slug": "intValue",
-        "summary": "",
+        "summary": "返回原始的 int 值，原样不动。",
         "title": "intValue"
       },
       "longValue": {
@@ -6364,7 +6364,7 @@
         "params": "",
         "since": "1.0",
         "slug": "longValue",
-        "summary": "",
+        "summary": "符号扩展成 long，负数保持负。",
         "title": "longValue"
       },
       "lowestOneBit": {
@@ -6373,9 +6373,9 @@
         "kind": "method",
         "name": "lowestOneBit",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "lowestOneBit",
-        "summary": "",
+        "summary": "保留最低位的那个 1、其余清零；输入 0 返回 0。",
         "title": "lowestOneBit(int)"
       },
       "max": {
@@ -6384,9 +6384,9 @@
         "kind": "method",
         "name": "max",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "max",
-        "summary": "",
+        "summary": "返回两个 int 中较大的那个。",
         "title": "max(int, int)"
       },
       "min": {
@@ -6395,9 +6395,9 @@
         "kind": "method",
         "name": "min",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "min",
-        "summary": "",
+        "summary": "返回两个 int 中较小的那个。",
         "title": "min(int, int)"
       },
       "numberOfLeadingZeros": {
@@ -6406,9 +6406,9 @@
         "kind": "method",
         "name": "numberOfLeadingZeros",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "numberOfLeadingZeros",
-        "summary": "",
+        "summary": "二进制表示里最高位起连续 0 的个数；输入 0 返回 32。",
         "title": "numberOfLeadingZeros(int)"
       },
       "numberOfTrailingZeros": {
@@ -6417,9 +6417,9 @@
         "kind": "method",
         "name": "numberOfTrailingZeros",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "numberOfTrailingZeros",
-        "summary": "",
+        "summary": "二进制表示里最低位起连续 0 的个数；输入 0 返回 32。",
         "title": "numberOfTrailingZeros(int)"
       },
       "parseInt-String": {
@@ -6428,12 +6428,12 @@
         "kind": "method",
         "name": "parseInt",
         "page": "parseInt",
-        "pageSummary": "",
+        "pageSummary": "按十进制解析成 int，等价于 parseInt(s, 10)。",
         "pageTitle": "parseInt()",
         "params": "String",
         "since": "1.0",
         "slug": "parseInt-String",
-        "summary": "",
+        "summary": "按十进制解析成 int，等价于 parseInt(s, 10)。",
         "title": "parseInt(String)"
       },
       "parseInt-String-int": {
@@ -6442,12 +6442,12 @@
         "kind": "method",
         "name": "parseInt",
         "page": "parseInt",
-        "pageSummary": "",
+        "pageSummary": "按十进制解析成 int，等价于 parseInt(s, 10)。",
         "pageTitle": "parseInt()",
         "params": "String, int",
         "since": "1.0",
         "slug": "parseInt-String-int",
-        "summary": "",
+        "summary": "按指定进制（2~36）解析成 int；非法字符、空串、超出 int 范围都抛 NumberFormatException。",
         "title": "parseInt(String, int)"
       },
       "parseUnsignedInt-String": {
@@ -6456,12 +6456,12 @@
         "kind": "method",
         "name": "parseUnsignedInt",
         "page": "parseUnsignedInt",
-        "pageSummary": "",
+        "pageSummary": "按十进制无符号语义解析，能接受 2147483648~4294967295 这类超过 MAX_VALUE 的输入。",
         "pageTitle": "parseUnsignedInt()",
         "params": "String",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "parseUnsignedInt-String",
-        "summary": "",
+        "summary": "按十进制无符号语义解析，能接受 2147483648~4294967295 这类超过 MAX_VALUE 的输入。",
         "title": "parseUnsignedInt(String)"
       },
       "parseUnsignedInt-String-int": {
@@ -6470,12 +6470,12 @@
         "kind": "method",
         "name": "parseUnsignedInt",
         "page": "parseUnsignedInt",
-        "pageSummary": "",
+        "pageSummary": "按十进制无符号语义解析，能接受 2147483648~4294967295 这类超过 MAX_VALUE 的输入。",
         "pageTitle": "parseUnsignedInt()",
         "params": "String, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "parseUnsignedInt-String-int",
-        "summary": "",
+        "summary": "无符号版本，可指定进制。",
         "title": "parseUnsignedInt(String, int)"
       },
       "remainderUnsigned": {
@@ -6484,9 +6484,9 @@
         "kind": "method",
         "name": "remainderUnsigned",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "remainderUnsigned",
-        "summary": "",
+        "summary": "按无符号语义取余。",
         "title": "remainderUnsigned(int, int)"
       },
       "reverse": {
@@ -6495,9 +6495,9 @@
         "kind": "method",
         "name": "reverse",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "reverse",
-        "summary": "",
+        "summary": "把 32 位整体按位反转，最高位与最低位互换。",
         "title": "reverse(int)"
       },
       "reverseBytes": {
@@ -6506,9 +6506,9 @@
         "kind": "method",
         "name": "reverseBytes",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "reverseBytes",
-        "summary": "",
+        "summary": "按字节反转，用来在大端与小端表示之间切换。",
         "title": "reverseBytes(int)"
       },
       "rotateLeft": {
@@ -6517,9 +6517,9 @@
         "kind": "method",
         "name": "rotateLeft",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "rotateLeft",
-        "summary": "",
+        "summary": "循环左移，移出的高位从低位补回来，与 << 不同，不丢位。",
         "title": "rotateLeft(int, int)"
       },
       "rotateRight": {
@@ -6528,9 +6528,9 @@
         "kind": "method",
         "name": "rotateRight",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "rotateRight",
-        "summary": "",
+        "summary": "循环右移，移出的低位从高位补回来。",
         "title": "rotateRight(int, int)"
       },
       "shortValue": {
@@ -6541,7 +6541,7 @@
         "params": "",
         "since": "1.0",
         "slug": "shortValue",
-        "summary": "",
+        "summary": "截断成 short，只保留低 16 位。",
         "title": "shortValue"
       },
       "signum": {
@@ -6550,9 +6550,9 @@
         "kind": "method",
         "name": "signum",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "signum",
-        "summary": "",
+        "summary": "取符号：负数返回 -1，零返回 0，正数返回 1。",
         "title": "signum(int)"
       },
       "sum": {
@@ -6561,9 +6561,9 @@
         "kind": "method",
         "name": "sum",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "sum",
-        "summary": "",
+        "summary": "返回 a + b；溢出时按 int 回绕，结果可能变负。",
         "title": "sum(int, int)"
       },
       "toBinaryString": {
@@ -6572,9 +6572,9 @@
         "kind": "method",
         "name": "toBinaryString",
         "params": "int",
-        "since": "1.0",
+        "since": "1.0.2",
         "slug": "toBinaryString",
-        "summary": "",
+        "summary": "二进制无符号字符串，负数是 32 位的补码形式，不带前导 0。",
         "title": "toBinaryString(int)"
       },
       "toHexString": {
@@ -6583,9 +6583,9 @@
         "kind": "method",
         "name": "toHexString",
         "params": "int",
-        "since": "1.0",
+        "since": "1.0.2",
         "slug": "toHexString",
-        "summary": "",
+        "summary": "十六进制无符号字符串，负数得到 8 位全宽结果，不带 0x 前缀。",
         "title": "toHexString(int)"
       },
       "toOctalString": {
@@ -6594,9 +6594,9 @@
         "kind": "method",
         "name": "toOctalString",
         "params": "int",
-        "since": "1.0",
+        "since": "1.0.2",
         "slug": "toOctalString",
-        "summary": "",
+        "summary": "八进制无符号字符串，负数同样按 32 位补码输出。",
         "title": "toOctalString(int)"
       },
       "toString": {
@@ -6605,12 +6605,12 @@
         "kind": "method",
         "name": "toString",
         "page": "toString",
-        "pageSummary": "",
+        "pageSummary": "返回所包装值的十进制字符串，等价于 toString(intValue())。",
         "pageTitle": "toString()",
         "params": "",
         "since": "1.0",
         "slug": "toString",
-        "summary": "",
+        "summary": "返回所包装值的十进制字符串，等价于 toString(intValue())。",
         "title": "toString"
       },
       "toString-int": {
@@ -6619,12 +6619,12 @@
         "kind": "method",
         "name": "toString",
         "page": "toString",
-        "pageSummary": "",
+        "pageSummary": "返回所包装值的十进制字符串，等价于 toString(intValue())。",
         "pageTitle": "toString()",
         "params": "int",
         "since": "1.0",
         "slug": "toString-int",
-        "summary": "",
+        "summary": "把 int 转成十进制字符串，负数带负号。",
         "title": "toString(int)"
       },
       "toString-int-int": {
@@ -6633,12 +6633,12 @@
         "kind": "method",
         "name": "toString",
         "page": "toString",
-        "pageSummary": "",
+        "pageSummary": "返回所包装值的十进制字符串，等价于 toString(intValue())。",
         "pageTitle": "toString()",
         "params": "int, int",
         "since": "1.0",
         "slug": "toString-int-int",
-        "summary": "",
+        "summary": "按指定进制（2~36）转换，负数带负号而不是补码。",
         "title": "toString(int, int)"
       },
       "toUnsignedLong": {
@@ -6647,9 +6647,9 @@
         "kind": "method",
         "name": "toUnsignedLong",
         "params": "int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "toUnsignedLong",
-        "summary": "",
+        "summary": "零扩展成 long，负数会变成 2147483648~4294967295 的正数。",
         "title": "toUnsignedLong(int)"
       },
       "toUnsignedString-int": {
@@ -6658,12 +6658,12 @@
         "kind": "method",
         "name": "toUnsignedString",
         "page": "toUnsignedString",
-        "pageSummary": "",
+        "pageSummary": "把 int 当无符号数转成十进制字符串。",
         "pageTitle": "toUnsignedString()",
         "params": "int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "toUnsignedString-int",
-        "summary": "",
+        "summary": "把 int 当无符号数转成十进制字符串。",
         "title": "toUnsignedString(int)"
       },
       "toUnsignedString-int-int": {
@@ -6672,12 +6672,12 @@
         "kind": "method",
         "name": "toUnsignedString",
         "page": "toUnsignedString",
-        "pageSummary": "",
+        "pageSummary": "把 int 当无符号数转成十进制字符串。",
         "pageTitle": "toUnsignedString()",
         "params": "int, int",
-        "since": "1.0",
+        "since": "1.8",
         "slug": "toUnsignedString-int-int",
-        "summary": "",
+        "summary": "无符号版本，可指定进制。",
         "title": "toUnsignedString(int, int)"
       },
       "valueOf-String": {
@@ -6686,12 +6686,12 @@
         "kind": "method",
         "name": "valueOf",
         "page": "valueOf",
-        "pageSummary": "",
+        "pageSummary": "装箱；-128~127 直接返回缓存对象，所以这段范围内 == 可能为 true。",
         "pageTitle": "valueOf()",
         "params": "String",
         "since": "1.0",
         "slug": "valueOf-String",
-        "summary": "",
+        "summary": "十进制解析后装箱，等价于 valueOf(s, 10)。",
         "title": "valueOf(String)"
       },
       "valueOf-String-int": {
@@ -6700,12 +6700,12 @@
         "kind": "method",
         "name": "valueOf",
         "page": "valueOf",
-        "pageSummary": "",
+        "pageSummary": "装箱；-128~127 直接返回缓存对象，所以这段范围内 == 可能为 true。",
         "pageTitle": "valueOf()",
         "params": "String, int",
         "since": "1.0",
         "slug": "valueOf-String-int",
-        "summary": "",
+        "summary": "按指定进制解析后装箱，优先于 new Integer(String)。",
         "title": "valueOf(String, int)"
       },
       "valueOf-int": {
@@ -6714,12 +6714,12 @@
         "kind": "method",
         "name": "valueOf",
         "page": "valueOf",
-        "pageSummary": "",
+        "pageSummary": "装箱；-128~127 直接返回缓存对象，所以这段范围内 == 可能为 true。",
         "pageTitle": "valueOf()",
         "params": "int",
-        "since": "1.0",
+        "since": "1.5",
         "slug": "valueOf-int",
-        "summary": "",
+        "summary": "装箱；-128~127 直接返回缓存对象，所以这段范围内 == 可能为 true。",
         "title": "valueOf(int)"
       }
     },

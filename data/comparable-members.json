@@ -1,0 +1,9 @@
+[
+  {
+    "title": "compareTo(T)",
+    "kind": "method",
+    "since": "1.2",
+    "java8": true,
+    "summary": "按自然顺序比较：本对象排在 other 之前返回负数、两者顺序相同返回 0、排在之后返回正数。实现必须保证 sgn(x.compareTo(y)) == -sgn(y.compareTo(x))、可传递，并强烈建议与 equals 保持一致。"
+  }
+]

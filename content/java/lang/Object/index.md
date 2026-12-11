@@ -78,6 +78,8 @@ System.out.println("Integer.valueOf(42) 也是 Object：" + (Integer.valueOf(42)
 protected Object clone() throws CloneNotSupportedException
 ```
 
+**返回值**：拷贝出来的新对象，与 `this` 不是同一个引用；字段是浅复制。类没实现 `Cloneable` 时抛 `CloneNotSupportedException`。
+
 **protected：默认只能在类内部用**
 
 `Object.clone` 的访问级别是 `protected`，外部代码调不了 `obj.clone()`。想对外提供克隆的类必须自己覆写、放开成 `public`，并实现标记接口 `Cloneable`——没实现它，`super.clone()` 直接抛 `CloneNotSupportedException`。这套机制比构造器复制脆弱得多（不经过构造器、浅拷贝坑、`Cloneable` 与 `clone` 分离），现代代码更多用"复制构造器"或静态工厂替代。
@@ -145,6 +147,8 @@ System.out.println("没实现 Cloneable，super.clone() 抛 CloneNotSupportedExc
 public boolean equals(Object obj)
 ```
 
+**返回值**：`boolean`。默认实现下只有 `this == obj` 时为 `true`，`obj` 为 `null` 也是 `false`；覆写后由类的"相等"定义决定。
+
 **默认实现比的是身份**
 
 两个 `new` 出来的 `Object` 互不相等，哪怕字段全一样；`String` 覆写后变成内容比较：
@@ -160,8 +164,8 @@ System.out.println("同一个对象 equals 自己 -> " + a.equals(a));
 String s1 = new String("hi");
 String s2 = new String("hi");
 System.out.println("内容相同的两个 String equals -> " + s1.equals(s2)
-// => 内容相同的两个 String equals -> true（String 覆写了 equals，比的是内容）
         + "（String 覆写了 equals，比的是内容）");
+// => 内容相同的两个 String equals -> true（String 覆写了 equals，比的是内容）
 ```
 <!-- /doctest -->
 
@@ -235,6 +239,8 @@ System.out.println("访问级别是 protected：" + Modifier.isProtected(fin.get
 public final native Class<?> getClass()
 ```
 
+**返回值**：对象运行时类型的 `Class` 对象，永不为 `null`；同一个类的所有实例拿到的是同一个 `Class`。
+
 声明类型是 `Object` 也不影响它返回真实类型；`getClass()` 返回的 `Class` 和类字面量（`String.class`）是同一个实例：
 
 <!-- doctest java/lang/Object/ObjectBasics.java#getclass -->
@@ -267,6 +273,8 @@ System.out.println("getClass() 是 final，覆写不了：" + Modifier.isFinal(g
 ```java
 public native int hashCode()
 ```
+
+**返回值**：`int` 哈希值，默认实现基于对象身份。同一对象在同一次运行中多次调用必须返回同一个值，但**不保证跨进程稳定**。
 
 默认实现是**身份哈希**（基于对象地址，每次运行都不一样），所以 `Object` 默认语义下"相等的对象"就是同一个对象，契约自然成立。覆写 `equals` 之后就必须跟着覆写 `hashCode`，否则破坏契约：
 
@@ -406,6 +414,8 @@ System.out.println("醒过来的线程数：" + woke.get());
 public String toString()
 ```
 
+**返回值**：非 `null` 的字符串，默认格式是 `类名@十六进制身份哈希`；原始 `Object.toString()` 从不抛异常。
+
 `println` 与字符串拼接遇到对象会自动调它，所以覆写一次到处受益：
 
 <!-- doctest java/lang/Object/ObjectBasics.java#tostring -->
@@ -492,8 +502,8 @@ Method w2 = Object.class.getDeclaredMethod("wait", long.class, int.class);
 System.out.println(w0.toGenericString());
 // => public final void java.lang.Object.wait() throws java.lang.InterruptedException
 System.out.println("wait(long) 的参数：" + w1.getParameterTypes()[0].getSimpleName()
-// => wait(long) 的参数：long（毫秒），final 修饰：true
         + "（毫秒），final 修饰：" + Modifier.isFinal(w1.getModifiers()));
+// => wait(long) 的参数：long（毫秒），final 修饰：true
 System.out.println(w2.toGenericString());
 // => public final void java.lang.Object.wait(long,int) throws java.lang.InterruptedException
 ```

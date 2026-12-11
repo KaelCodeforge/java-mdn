@@ -194,8 +194,9 @@ public class Constructors {
         section("collator-vs-ci");
         java.text.Collator collator = java.text.Collator.getInstance(java.util.Locale.ENGLISH);
         collator.setStrength(java.text.Collator.PRIMARY);
-        System.out.println("Collator(PRIMARY) compare(a, á)      = " + collator.compare("a", "\u00E1"));
-        System.out.println("CASE_INSENSITIVE_ORDER compare(a, á) = "
-                + String.CASE_INSENSITIVE_ORDER.compare("a", "\u00E1"));
+        System.out.println("Collator(PRIMARY) compare(a, á)        = " + collator.compare("a", "\u00E1") + "（视为相等）");
+        System.out.println("CASE_INSENSITIVE_ORDER compare(a, á)   = "
+                + Integer.signum(String.CASE_INSENSITIVE_ORDER.compare("a", "\u00E1"))
+                + "（只保证符号：a 排在前）");
     }
 }

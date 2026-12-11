@@ -319,14 +319,14 @@ public String(byte[] bytes, int offset, int length, Charset charset)
 ```java
 byte[] cnBytes = "中文测试".getBytes(java.nio.charset.StandardCharsets.UTF_8);
 System.out.println("new String(bytes, 0, 3, UTF_8) = "
-// => new String(bytes, 0, 3, UTF_8) = 中
         + new String(cnBytes, 0, 3, java.nio.charset.StandardCharsets.UTF_8));
+// => new String(bytes, 0, 3, UTF_8) = 中
 System.out.println("new String(bytes, 3, 3, UTF_8) = "
-// => new String(bytes, 3, 3, UTF_8) = 文
         + new String(cnBytes, 3, 3, java.nio.charset.StandardCharsets.UTF_8));
+// => new String(bytes, 3, 3, UTF_8) = 文
 System.out.println(String.format("切在第 4 个字节处，第 2 个字符变成 U+%04X",
-// => 切在第 4 个字节处，第 2 个字符变成 U+FFFD
         (int) new String(cnBytes, 0, 4, java.nio.charset.StandardCharsets.UTF_8).charAt(1)));
+// => 切在第 4 个字节处，第 2 个字符变成 U+FFFD
 ```
 <!-- /doctest -->
 
@@ -378,11 +378,11 @@ byte[] asciiHibyte = { 'A', (byte) 0xFF };
 String hibyteZero = new String(asciiHibyte, 0);
 String hibyteOne = new String(asciiHibyte, 1);
 System.out.println(String.format("hibyte = 0 -> U+%04X U+%04X",
-// => hibyte = 0 -> U+0041 U+00FF
         (int) hibyteZero.charAt(0), (int) hibyteZero.charAt(1)));
+// => hibyte = 0 -> U+0041 U+00FF
 System.out.println(String.format("hibyte = 1 -> U+%04X U+%04X",
-// => hibyte = 1 -> U+0141 U+01FF
         (int) hibyteOne.charAt(0), (int) hibyteOne.charAt(1)));
+// => hibyte = 1 -> U+0141 U+01FF
 ```
 <!-- /doctest -->
 
@@ -402,8 +402,8 @@ public String(byte[] ascii, int hibyte, int offset, int count)
 byte[] asciiHibyte4 = { 'A', 'B', (byte) 0xFF };
 String picked = new String(asciiHibyte4, 1, 1, 2);
 System.out.println(String.format("hibyte = 1, offset = 1, count = 2 -> U+%04X U+%04X",
-// => hibyte = 1, offset = 1, count = 2 -> U+0142 U+01FF
         (int) picked.charAt(0), (int) picked.charAt(1)));
+// => hibyte = 1, offset = 1, count = 2 -> U+0142 U+01FF
 System.out.println("length() = " + picked.length());
 // => length() = 2
 try {
@@ -494,8 +494,8 @@ String fromCodePoints = new String(codePoints, 0, codePoints.length);
 System.out.println("new String({U+20BB7, U+4E2D}, 0, 2) = " + fromCodePoints);
 // => new String({U+20BB7, U+4E2D}, 0, 2) = 𠮷中
 System.out.println("length() = " + fromCodePoints.length()
-// => length() = 3，codePointCount() = 2
         + "，codePointCount() = " + fromCodePoints.codePointCount(0, fromCodePoints.length()));
+// => length() = 3，codePointCount() = 2
 System.out.println("new String(codePoints, 1, 1) = " + new String(codePoints, 1, 1));
 // => new String(codePoints, 1, 1) = 中
 ```
@@ -631,11 +631,15 @@ System.out.println("两者已经分家     = " + !fromBuilder.contentEquals(buil
 public static final Comparator<String> CASE_INSENSITIVE_ORDER
 ```
 
-**返回值**
+**字段值：全 JVM 唯一的那个比较器**
 
 字段的值是一个 `Comparator<String>` 实例，JVM 里只有这一个，可以直接传给排序和有序集合。它无状态，所以线程安全；读取字段不抛异常、也不新建对象。
 
-`compare(a, b)` 等价于 `a.compareToIgnoreCase(b)`：逐字符把两边都转成大写（`Character.toUpperCase`）再比大小，因此 `"apple"` 和 `"APPLE"` 比较结果是 `0`。返回值只表达三者关系（负数 / `0` / 正数），具体数值没有约定。它不考虑 locale，也不忽略重音：`compare("a", "á")` 不是 `0`，要按语言习惯排序用 `java.text.Collator`，见下。
+**`compare(a, b)` 的返回值：只保证符号**
+
+`compare(a, b)` 等价于 `a.compareToIgnoreCase(b)`：逐字符把两边都转成大写（`Character.toUpperCase`）再比码点，因此 `"apple"` 和 `"APPLE"` 比较结果是 `0`。返回值只表达三者的顺序关系——前面为负数、相等为 `0`、后面为正数，**具体数值没有约定**（实现上返回的是码点差值，不要依赖这个值），所以只能判 `> 0` / `== 0` / `< 0`，不能当距离或下标用。
+
+它不考虑 locale，也不忽略重音：`compare("a", "á")` 不是 `0`，要按语言习惯排序用 `java.text.Collator`，见下。
 
 最重要的性质是**与 `equals` 不一致**（inconsistent with equals）：两个字符串 `compare` 为 `0`，`equals` 却可能是 `false`。后果很具体：
 
@@ -692,11 +696,12 @@ System.out.println("内容 = " + map);
 ```java
 java.text.Collator collator = java.text.Collator.getInstance(java.util.Locale.ENGLISH);
 collator.setStrength(java.text.Collator.PRIMARY);
-System.out.println("Collator(PRIMARY) compare(a, á)      = " + collator.compare("a", "\u00E1"));
-// => Collator(PRIMARY) compare(a, á)      = 0
-System.out.println("CASE_INSENSITIVE_ORDER compare(a, á) = "
-// => CASE_INSENSITIVE_ORDER compare(a, á) = -128
-        + String.CASE_INSENSITIVE_ORDER.compare("a", "\u00E1"));
+System.out.println("Collator(PRIMARY) compare(a, á)        = " + collator.compare("a", "\u00E1") + "（视为相等）");
+// => Collator(PRIMARY) compare(a, á)        = 0（视为相等）
+System.out.println("CASE_INSENSITIVE_ORDER compare(a, á)   = "
+        + Integer.signum(String.CASE_INSENSITIVE_ORDER.compare("a", "\u00E1"))
+        + "（只保证符号：a 排在前）");
+// => CASE_INSENSITIVE_ORDER compare(a, á)   = -1（只保证符号：a 排在前）
 ```
 <!-- /doctest -->
 
@@ -1529,6 +1534,8 @@ public boolean contentEquals(CharSequence cs)
 public boolean contentEquals(StringBuffer sb)
 ```
 
+**返回值**：`boolean`：内容完全相同为 `true`。`cs` 为 `null` 抛 `NullPointerException`（不论声明成 `String` 还是 `StringBuilder`，参数为 null 都直接崩）。
+
 `equals` 只能比 `String`：`"abc".equals(stringBuilder)` 永远是 `false`，因为参数不是 `String`。`contentEquals` 补的正是这个缺口——它只看字符内容，不看对方是什么类。
 
 两个重载共有的行为：
@@ -1662,6 +1669,8 @@ System.out.println("\"abcd\".contentEquals(buf) -> " + "abcd".contentEquals(shar
 public static String copyValueOf(char[] data)
 public static String copyValueOf(char[] data, int offset, int count)
 ```
+
+**返回值**：新字符串，内容等于字符数组（或指定区间）的字符；行为与 `valueOf(char[])` 完全一致，空数组返回 `""`，数组为 `null` 抛 `NullPointerException`。
 
 **和 valueOf 是同一份行为**
 
@@ -1948,8 +1957,8 @@ System.out.println("Objects.equals(null, \"x\") -> " + java.util.Objects.equals(
 <!-- doctest java/lang/String/Equals.java#ignore-case -->
 ```java
 System.out.println("\"Hello\".equalsIgnoreCase(\"HELLO\") -> "
-// => "Hello".equalsIgnoreCase("HELLO") -> true
         + "Hello".equalsIgnoreCase("HELLO"));
+// => "Hello".equalsIgnoreCase("HELLO") -> true
 ```
 <!-- /doctest -->
 
@@ -2052,6 +2061,8 @@ System.out.println("代理对：😀 与 😀 -> " + "\uD83D\uDE00".equalsIgnore
 public static String format(String format, Object... args)
 public static String format(Locale l, String format, Object... args)
 ```
+
+**返回值**：拼好的新字符串；格式串里没有说明符时就是它本身的内容。`format` 参数为 `null` 抛 `NullPointerException`，格式串非法抛 `IllegalFormatException`（实际抛的是它的子类，如 `UnknownFormatConversionException`）。
 
 **格式说明符的写法**
 
@@ -3405,6 +3416,8 @@ public static String join(CharSequence delimiter, CharSequence... elements)
 public static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements)
 ```
 
+**返回值**：用 `delimiter` 连起来的新字符串（每次调用都新建）：没有元素时返回空串 `""`，只有一个元素时内容等于那个元素；`null` 元素输出文本 `"null"`。
+
 **分隔符只插在元素之间**
 
 首尾不会出现分隔符。只给分隔符、一个元素都不给时返回 `""`；只有一个元素时结果就是那个元素的内容（但是新对象，`join("-", s) == s` 为 `false`）。
@@ -4144,6 +4157,8 @@ public boolean regionMatches(int toffset, String other, int ooffset, int len)
 public boolean regionMatches(boolean ignoreCase, int toffset, String other, int ooffset, int len)
 ```
 
+**返回值**：`boolean`：两段区间逐字符相同返回 `true`。`len` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。
+
 语义：比较 `this` 从 `toffset` 开始的 `len` 个字符，与 `other` 从 `ooffset` 开始的 `len` 个字符，两个区间都左闭右开。`toffset` 与 `ooffset` 指的是**各自字符串**里的下标，互不相干——本字符串取一段、参数字符串取另一段，两个起点可以完全不同，`len` 是**长度**而不是结束下标。
 
 两个重载共有的行为：
@@ -4350,6 +4365,8 @@ public String replace(char oldChar, char newChar)
 // 子串：长度可变，可删可增（JDK 1.5）
 public String replace(CharSequence target, CharSequence replacement)
 ```
+
+**返回值**：替换后的字符串。**没有可替换内容时返回原对象本身**（`==` 为 `true`），否则必是新对象。
 
 **参数按字面量解释**
 
@@ -4732,6 +4749,8 @@ public String[] split(String regex)
 
 public String[] split(String regex, int limit)
 ```
+
+**返回值**：`String[]`：匹配不上的部分依次入数组；`limit` 为 `0` 时丢弃尾部空串，只匹配到开头时返回空数组，对空字符串调用返回 `[""]`。
 
 **参数是正则，不是字面量**
 
@@ -5304,12 +5323,12 @@ System.out.println("无前导空白：stripLeading() == 原串 -> " + (noLead.st
 // => 无前导空白：stripLeading() == 原串 -> true
 String lead = "  abc";
 System.out.println("只有前导空白时 stripLeading().equals(strip()) -> " + lead.stripLeading().equals(lead.strip())
-// => 只有前导空白时 stripLeading().equals(strip()) -> true，但 == 是 false（各建新串）
         + "，但 == 是 " + (lead.stripLeading() == lead.strip()) + "（各建新串）");
+// => 只有前导空白时 stripLeading().equals(strip()) -> true，但 == 是 false（各建新串）
 String clean2 = "abc";
 System.out.println("首尾都干净：stripLeading() == strip() == 原串 -> "
-// => 首尾都干净：stripLeading() == strip() == 原串 -> true
         + (clean2.stripLeading() == clean2 && clean2.strip() == clean2));
+// => 首尾都干净：stripLeading() == strip() == 原串 -> true
 ```
 <!-- /doctest -->
 
@@ -5378,8 +5397,8 @@ System.out.println("无尾随空白：stripTrailing() == 原串 -> " + (noTrail.
 // => 无尾随空白：stripTrailing() == 原串 -> true
 String tail = "abc  ";
 System.out.println("只有尾随空白时 stripTrailing().equals(strip()) -> " + tail.stripTrailing().equals(tail.strip())
-// => 只有尾随空白时 stripTrailing().equals(strip()) -> true，但 == 是 false（各建新串）
         + "，但 == 是 " + (tail.stripTrailing() == tail.strip()) + "（各建新串）");
+// => 只有尾随空白时 stripTrailing().equals(strip()) -> true，但 == 是 false（各建新串）
 ```
 <!-- /doctest -->
 
@@ -5488,6 +5507,8 @@ public String substring(int beginIndex)
 
 public String substring(int beginIndex, int endIndex)
 ```
+
+**返回值**：截取出的字符串；区间正好覆盖整串（`0` 到 `length()`）时返回原对象本身。`beginIndex < 0`、`endIndex > length()` 或 `beginIndex > endIndex` 抛 `StringIndexOutOfBoundsException`。
 
 **左闭右开**
 
@@ -5721,6 +5742,8 @@ public String toLowerCase()
 public String toLowerCase(Locale locale)
 ```
 
+**返回值**：小写后的字符串；**没有字符需要改时返回原对象本身**（`==` 为 `true`）。个别字符映射后长度会变（`İ` → 两个 `char`）。
+
 **两个重载只差 locale 的来源**
 
 | 重载 | 规则来源 | 结果稳定吗 |
@@ -5796,8 +5819,8 @@ System.out.println("\"I\".toLowerCase(Locale.ROOT) -> " + "I".toLowerCase(java.u
 java.util.Locale old = java.util.Locale.getDefault();
 java.util.Locale.setDefault(tr);
 System.out.println("默认 Locale 为 tr 时 \"I\".toLowerCase() -> " + "I".toLowerCase()
-// => 默认 Locale 为 tr 时 "I".toLowerCase() -> ı（\u0131，无点 ı）
         + "（\\u0131，无点 ı）");
+// => 默认 Locale 为 tr 时 "I".toLowerCase() -> ı（\u0131，无点 ı）
 System.out.println("此时 \"I\".toLowerCase(Locale.ROOT) -> " + "I".toLowerCase(java.util.Locale.ROOT));
 // => 此时 "I".toLowerCase(Locale.ROOT) -> i
 java.util.Locale.setDefault(old);
@@ -5809,8 +5832,8 @@ java.util.Locale.setDefault(old);
 String sigmas = "\u03A3\u03A3";
 String lower = sigmas.toLowerCase();
 System.out.println("\"ΣΣ\".toLowerCase() -> 第一个 \\u" + Integer.toHexString(lower.charAt(0))
-// => "ΣΣ".toLowerCase() -> 第一个 \u3c3（σ），第二个 \u3c2（ς，词尾形）
         + "（σ），第二个 \\u" + Integer.toHexString(lower.charAt(1)) + "（ς，词尾形）");
+// => "ΣΣ".toLowerCase() -> 第一个 \u3c3（σ），第二个 \u3c2（ς，词尾形）
 String word = "\u039F\u03A3 \u0391\u03A3"; // ΟΣ ΑΣ
 System.out.println("\"ΟΣ ΑΣ\".toLowerCase() -> " + word.toLowerCase());
 // => "ΟΣ ΑΣ".toLowerCase() -> ος ας
@@ -5844,8 +5867,8 @@ locale 决定用哪套规则，怎么选：
 ```java
 String key = "ID";
 System.out.println("\"ID\".toLowerCase(tr)    -> [" + key.toLowerCase(tr) + "] 不等于 \"id\"："
-// => "ID".toLowerCase(tr)    -> [ıd] 不等于 "id"：true
         + !key.toLowerCase(tr).equals("id"));
+// => "ID".toLowerCase(tr)    -> [ıd] 不等于 "id"：true
 System.out.println("\"ID\".toLowerCase(Locale.ROOT) -> [" + key.toLowerCase(java.util.Locale.ROOT) + "]");
 // => "ID".toLowerCase(Locale.ROOT) -> [id]
 ```
@@ -5860,8 +5883,8 @@ System.out.println("\"I\".toLowerCase(ROOT)  -> " + boxedI.toLowerCase(java.util
 System.out.println("\"I\".toLowerCase(US)    -> " + boxedI.toLowerCase(java.util.Locale.US));
 // => "I".toLowerCase(US)    -> i
 System.out.println("\"I\".toLowerCase(tr-TR) -> U+"
-// => "I".toLowerCase(tr-TR) -> U+131（不是 i）
         + Integer.toHexString(boxedI.toLowerCase(trTag).charAt(0)) + "（不是 i）");
+// => "I".toLowerCase(tr-TR) -> U+131（不是 i）
 try {
     boxedI.toLowerCase((java.util.Locale) null);
 } catch (NullPointerException e) {
@@ -5877,11 +5900,11 @@ String capDottedI = "\u0130"; // İ
 String rootLower = capDottedI.toLowerCase(java.util.Locale.ROOT);
 String trLower = capDottedI.toLowerCase(java.util.Locale.forLanguageTag("tr-TR"));
 System.out.println("'İ'.toLowerCase(ROOT)  -> 长度 " + rootLower.length() + "，码点 U+"
-// => 'İ'.toLowerCase(ROOT)  -> 长度 2，码点 U+69 U+307
         + Integer.toHexString(rootLower.charAt(0)) + " U+" + Integer.toHexString(rootLower.charAt(1)));
+// => 'İ'.toLowerCase(ROOT)  -> 长度 2，码点 U+69 U+307
 System.out.println("'İ'.toLowerCase(tr-TR) -> 长度 " + trLower.length() + "，码点 U+"
-// => 'İ'.toLowerCase(tr-TR) -> 长度 1，码点 U+69
         + Integer.toHexString(trLower.charAt(0)));
+// => 'İ'.toLowerCase(tr-TR) -> 长度 1，码点 U+69
 
 // ---------- toUpperCase ----------
 ```
@@ -5963,6 +5986,8 @@ public String toUpperCase()
 public String toUpperCase(Locale locale)
 ```
 
+**返回值**：大写后的字符串；**没有字符需要改时返回原对象本身**（`==` 为 `true`）。个别字符映射后长度会变（`ß` → `SS`）。
+
 **两个重载只差 locale 的来源**
 
 | 重载 | 规则来源 | 结果稳定吗 |
@@ -6034,13 +6059,13 @@ System.out.println("\"i\".toUpperCase()          -> " + "i".toUpperCase());
 System.out.println("\"i\".toUpperCase(Locale.ROOT) -> " + "i".toUpperCase(java.util.Locale.ROOT));
 // => "i".toUpperCase(Locale.ROOT) -> I
 System.out.println("\"i\".toUpperCase(tr)         -> " + "i".toUpperCase(tr3)
-// => "i".toUpperCase(tr)         -> İ（\u0130，带点 İ）
         + "（\\u0130，带点 İ）");
+// => "i".toUpperCase(tr)         -> İ（\u0130，带点 İ）
 java.util.Locale old3 = java.util.Locale.getDefault();
 java.util.Locale.setDefault(tr3);
 System.out.println("默认 Locale 为 tr 时 \"i\".toUpperCase() -> " + "i".toUpperCase()
-// => 默认 Locale 为 tr 时 "i".toUpperCase() -> İ，toUpperCase(Locale.ROOT) -> I
         + "，toUpperCase(Locale.ROOT) -> " + "i".toUpperCase(java.util.Locale.ROOT));
+// => 默认 Locale 为 tr 时 "i".toUpperCase() -> İ，toUpperCase(Locale.ROOT) -> I
 java.util.Locale.setDefault(old3);
 
 // ---------- toUpperCase(Locale) ----------
@@ -6073,8 +6098,8 @@ locale 决定用哪套规则，怎么选：
 String str = "Stra\u00DFe";
 String up = str.toUpperCase(java.util.Locale.ROOT);
 System.out.println("\"Straße\".toUpperCase(ROOT) -> [" + up + "] 长度 " + str.length()
-// => "Straße".toUpperCase(ROOT) -> [STRASSE] 长度 6 -> 7（ß 变 SS，变长）
         + " -> " + up.length() + "（ß 变 SS，变长）");
+// => "Straße".toUpperCase(ROOT) -> [STRASSE] 长度 6 -> 7（ß 变 SS，变长）
 ```
 <!-- /doctest -->
 
@@ -6087,8 +6112,8 @@ System.out.println("\"i\".toUpperCase(ROOT)  -> " + smallI.toUpperCase(java.util
 System.out.println("\"i\".toUpperCase(US)    -> " + smallI.toUpperCase(java.util.Locale.US));
 // => "i".toUpperCase(US)    -> I
 System.out.println("\"i\".toUpperCase(tr-TR) -> U+"
-// => "i".toUpperCase(tr-TR) -> U+130（不是 I）
         + Integer.toHexString(smallI.toUpperCase(trTagUpper).charAt(0)) + "（不是 I）");
+// => "i".toUpperCase(tr-TR) -> U+130（不是 I）
 try {
     smallI.toUpperCase((java.util.Locale) null);
 } catch (NullPointerException e) {
