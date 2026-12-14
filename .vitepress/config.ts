@@ -17,7 +17,6 @@ import {
   label,
   memberUrl,
   simpleName,
-  slugify,
 } from './lib/compat'
 
 /** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */
@@ -69,45 +68,39 @@ function packageDirectory(pkg: string) {
   return nodes
 }
 
-/** 索引页（`/java/` 包清单）的左栏：按页面自己的 h2 / h3 生成目录。
- *  锚点必须和 VitePress 渲染出来的一致，所以用 lib/compat.ts 的 slugify（照抄 markdown-it-anchor 的规则）。
- *  `flat` 把那层 h2 壳去掉、h3 直接顶到一层（包索引页要的就是一行一个功能域，不要多一层折叠）；
- *  `skip` 里的小节整条不进菜单（「参见」这种收尾小节不值得占一栏）。 */
-function pageDirectory(
-  file: string,
-  url: string,
-  opts: { flat?: boolean; skip?: string[] } = {}
-) {
-  const src = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8')
-  const nodes: any[] = []
+/** `/java/` 包索引页的左栏：页面「## 包清单」里的每个三级小节就是一个功能域，做成一组，
+ *  组里是这个域的包（表格第一列），包名掐掉 `java.` 前缀——「IO 与文件」下面是 io、nio、nio.file…
+ *  本站已有页面的包带链接，没写页面的只显示名字。页面上的「描述」「参见」这类小节不进菜单。 */
+function packageDomains(file: string, base: string) {
+  const skipSection = new Set(['描述', '示例', '参见'])
+  const menu: any[] = []
   let fence = false
   let group: any = null
-  for (const line of src.split('\n')) {
+  for (const line of fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8').split('\n')) {
     if (/^\s*```/.test(line)) {
       fence = !fence
       continue
     }
     if (fence) continue
     const h = /^(##|###)\s+(.+?)\s*$/.exec(line)
-    if (!h) continue
-    const text = h[2].replace(/`/g, '')
-    const link = `${url}#${slugify(h[2])}`
-    if (h[1] === '##') {
-      group = { text, link, items: [] as any[] }
-      nodes.push(group)
-    } else if (group) {
-      group.items.push({ text, link })
+    if (h) {
+      const text = h[2].replace(/`/g, '')
+      group = h[1] === '###' && !skipSection.has(text) ? { text, collapsed: false, items: [] } : null
+      if (group) menu.push(group)
+      continue
     }
+    // 表格行：| [`java.lang`](./lang/index.md) | … | 或 | `java.io` | … |
+    const row = group ? /^\|\s*(?:\[`([\w.]+)`\]\(([^)]+)\)|`([\w.]+)`)\s*\|/.exec(line) : null
+    if (!row) continue
+    const text = (row[1] || row[3]).replace(/^java\./, '')
+    group.items.push(row[2] ? { text, link: pageUrl(base, row[2]) } : { text })
   }
-  const skip = new Set(opts.skip ?? [])
-  const menu: any[] = []
-  for (const n of nodes) {
-    if (skip.has(n.text)) continue
-    if (!n.items.length) menu.push({ text: n.text, link: n.link })
-    else if (opts.flat) menu.push(...n.items)
-    else menu.push({ text: n.text, collapsed: false, items: n.items })
-  }
-  return menu
+  return menu.filter((g) => g.items.length)
+}
+
+/** 表格里的相对链接（./lang/index.md）换成左栏用的绝对路径（/java/lang/） */
+function pageUrl(base: string, rel: string) {
+  return `${base}${rel.replace(/^\.\//, '').replace(/(^|\/)index\.md$/, '$1')}`
 }
 
 /** 左栏 = 当前面包屑所在那一层的「目录」，不是全站树：
@@ -115,7 +108,7 @@ function pageDirectory(
  *  - 包页（/java/lang/）列这个包的类型，类页（/java/lang/String/）列这个类的成员；
  *  - 首页本身就是入口，不给菜单（没匹配就什么都不渲染）。 */
 const sidebar: Record<string, any[]> = {
-  '/java/': pageDirectory('java/index.md', '/java/', { flat: true, skip: ['参见'] }),
+  '/java/': packageDomains('java/index.md', '/java/'),
   '/java/lang/': packageDirectory('java.lang'),
   '/java/util/': packageDirectory('java.util'),
 }

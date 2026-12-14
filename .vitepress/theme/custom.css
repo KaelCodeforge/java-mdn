@@ -220,6 +220,15 @@ body {
   color: var(--jr-brand);
 }
 
+/* /java/ 包索引里还没写页面的包：只在左栏做结构展示，压暗一档，别让人以为是能点的 */
+.VPSidebarItem.level-1:not(.is-link) > .item > .text {
+  padding: 5px 10px;
+  font-size: 13.5px;
+  font-family: var(--vp-font-family-mono);
+  letter-spacing: -0.01em;
+  color: var(--jr-ink-3);
+}
+
 .VPSidebarItem.is-active > .item {
   background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 92%);
   box-shadow: inset 2px 0 0 var(--jr-brand);

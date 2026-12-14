@@ -163,25 +163,6 @@ export function label(m: CompatEntry, cls: string): string {
   return m.name + '()'
 }
 
-/** VitePress 给标题生成锚点用的是 markdown-it-anchor 的默认 slug 规则，它没有导出，
- *  这里照抄一份（.vitepress/config.ts 给索引页按标题拼左栏目录时要用）：
- *  NFKD 把全角标点拆成半角、去掉组合符与控制符、标点空格折成 -。 */
-const R_COMBINING = /[\u0300-\u036f]/g
-const R_CONTROL = /[\u0000-\u001f]/g
-const R_SPECIAL = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
-
-export function slugify(str: string): string {
-  return str
-    .normalize('NFKD')
-    .replace(R_COMBINING, '')
-    .replace(R_CONTROL, '')
-    .replace(R_SPECIAL, '-')
-    .replace(/-{2,}/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/^(\d)/, '_$1')
-    .toLowerCase()
-}
-
 /** 合并页取「参数最少、标题最短」的那个重载代表整组 */
 export function primaryOf(group: CompatEntry[]): CompatEntry {
   return group
