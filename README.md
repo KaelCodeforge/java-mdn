@@ -56,19 +56,19 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **成员页的内部结构**（`scripts/split_pages.py` 拆分时定下的格式）：`title` / `compat` frontmatter → `# 名字()` → 定义段 → 语法代码块 → `## 参数` / `## 返回值` → 说明 → `## 示例`（doctest）→ `## 版本兼容性`（`{{Compat 类#成员}}`，合并页把该页覆盖的每个重载都列一行）→ `## 参见`。旧类页里挤在一行的写法（`**参数**：… **返回**：…`）会被脚本摊成两个 `##`；示例前面漏写标题的，脚本会在 `<!-- doctest` 前补一个 `## 示例`——所以现在 111 个成员页每页都有可点的目录，一行 h2 都没有的页数为 0。
 
-**版本事实只来自 `compat.json`。** 每个成员页页尾都有自己的兼容表（多项重载共页时逐行列出，单成员时表下再加一句「首次提供：JDK x」），类页底部另有一张 `{{MemberCompat}}` 总览。所以正文里**不许**手写「Java 11 起才有这个方法」「JDK 9 起已废弃」——既和表重复，也最容易写错（`chars` 就曾被写成「Java 8 起才有」，实际是 9）。正文只保留一句修订口径的替代方案：「Java 8 上写 `s.trim().isEmpty()`」「Java 8 上要拆行只能 `split("\n")`」。这条由 `npm run flaws` 强制：成员页缺 `## 版本兼容性`，或正文出现 `Java N 起才有` / `Java 8 里没有这个方法` 都报错。
+**版本事实只有一个出口：`compat.json` → 兼容表。** 每个成员页页尾都有自己的兼容表（多项重载共页时逐行列出，单成员时表下再加一句「首次提供：JDK x」），类页底部另有一张 `{{MemberCompat}}` 总览。正文里**一个版本号都不写**——「Java 11 起才有」「JDK 9 起已废弃」「Java 8 上写 `s.trim().isEmpty()`」这类话术全部不要，也不单独介绍「JDK 8 之后新增了什么」：读者要看版本就去看表，正文只讲这个方法本身怎么用。历史上为此写过 `content/java8.md` 速记页和「JDK 8 之后的变化」小节，已经删掉。这条由 `npm run flaws` 强制：成员页缺 `## 版本兼容性` 报错，**任何页面的正文（代码块以外）出现 `Java N` / `JDK N` 形式的版本话术都报错**（`check_version_prose`）；`java.util.Arrays` 的那几处实现细节（sort 的稳定性表里原有「JDK 8 的实现」一列）也一并删了。
 
 **成员页只讲本语法，不混介绍邻居。** 一页一个成员，读者的注意力在这一个方法/字段上。别的方法可以出现，但只允许两种形态：① 一句指路——「要按字符访问，见 `codePointAt`」配 `{{Jref}}`；② 为说清本方法边界必需的单点对照——「越界只是 `-1`，不抛异常」。**不允许**展开邻居的参数、返回值、实现或使用示例（`charAt` 页曾写过「另外两个常见混淆：`indexOf` 找不到返回 `-1`；`substring(i, i+1)` 得到 `String`，`charAt` 得到 `char`」——那是把另外两页的内容搬过来，已删）。同名重载共处一页时互相比对不受此限，那是同一个语法。类页例外：类页是总览，讨论 `equals` / `Comparator` / `String.compareTo` 这类邻居是它存在的意义。
 
 **返回值的口径不能混**：方法页写 `## 返回值`（说清楚类型、边界、异常，以及“是不是返回原对象本身”——`s.trim() == s` 这类身份断言要明说）；字段没有返回值，写「字段值」或直接描述，绝不能挂「返回值」标题（`CASE_INSENSITIVE_ORDER` 就踩过这个坑）。`void` 方法与构造器不需要。这条由 `npm run flaws` 强制：方法页缺返回值报错，字段页出现「返回值」也报错。
 
-`scripts/flaws.py` 的门槛：类页要有 `## 描述` / `{{Members` / `{{Compat`；成员页要有 h1、定义段和一个非空 doctest，方法还要有返回值说明；骨架页反过来不允许出现 doctest。四条结构守卫都会真的报错（都实测过）：对不上 `compat.json` 的**孤儿成员页**、类页里又长出来的**成员小节**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验），另有**返回值口径错**（方法漏写返回值，或字段挂上了「返回值」）。输出口径：「类页 107 篇（手写 4 / 骨架 103）| 类型覆盖 107/107 | 成员正文 163/1368（Comparable 1/1、Integer 54/54、Object 12/12、String 96/96）」。
+`scripts/flaws.py` 的门槛：类页要有 `## 描述` / `{{Members` / `{{Compat`；成员页要有 h1、定义段和一个非空 doctest，方法还要有返回值说明；骨架页反过来不允许出现 doctest。四条结构守卫都会真的报错（都实测过）：对不上 `compat.json` 的**孤儿成员页**、类页里又长出来的**成员小节**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验），另有**返回值口径错**（方法漏写返回值，或字段挂上了「返回值」）和**正文版本话术**（正文出现 `Java N` / `JDK N`）。输出口径：「类页 107 篇（手写 4 / 骨架 103）| 类型覆盖 107/107 | 成员正文 163/1368（Comparable 1/1、Integer 54/54、Object 12/12、String 96/96）」。
 
 **地址就是成员页本身**：`/java/lang/String/isBlank/` 是一个真实路由，不再靠 `data/redirects.json` 做重定向（拆页后这个文件已经删了）。目录统一用 `<目录>/index.md`，URL 才带尾斜杠，`cleanUrls` 也不会跟 `#锚点` 撞车。
 
 **面包屑就是目录层级，一级目录一格**：`参考 / java / lang / String / charAt`，对应 `/`、`/java/`、`/java/lang/`、`/java/lang/String/`、`/java/lang/String/charAt/` 五个真实页面，最后一项是当前页。宏按 `content/` 的相对路径逐段生成，**父级目录下有 `index.md` 才做成链接**，没有就退化成纯文本，不会点出 404。
 
-**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`、`/java/util/`）列这个包的类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。页面本身就是索引的（首页、`/java/` 包索引、`java8` 速记）**不给菜单**：VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（107 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
+**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`、`/java/util/`）列这个包的类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。首页本身就是入口，**不给菜单**（VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染）；`/java/` 包索引页的左栏由 `pageDirectory()` 按页面自己的 **h2 / h3 生成目录**（有 h3 的小节展开成一组，锚点用 `lib/compat.ts` 的 `slugify`——VitePress 的标题锚点规则没有导出，那里照抄了一份，两边必须一致）。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（107 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
 
 **重载合并**：同名重载共用一个成员页（标题是 `indexOf()`，目录 `indexOf`），构造器全部归到 `constructors`。`scripts/gen_compat.py` 的 `merge_overloads()` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` / `pageSummary`，**人工词条与反射生成的成员走同一套规则**——骨架页里 `toString` / `toString-int` / `toString-int-int` 也是同一个目录 `toString`，写一页就覆盖三个重载。`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个页面，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
 
@@ -84,9 +84,8 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 | `{{MemberCompat java.lang.String}}` | 整个类的全部成员一行一条的版本总表（类页底部，替成员页省掉重复的版本表） |
 | `{{Members java.lang.Integer}}` | 成员一览：构造函数 / 字段 / 实例方法 / 嵌套类型，按字母序，已有正文的成员链到各自的成员页 |
 | `{{Jref java.lang.String#trim}}` | 行内跳转，该成员还没写时显示「待写」 |
-| `{{Java8Gaps}}` | Java 8 项目写不了的 String 语法总表（只列 `java.lang.String`，其它类型的缺口看各自类页的徽标） |
 
-宏产出的是原始 HTML，VitePress 只会给 markdown 链接补 `base`，所以宏里的 `<a href>` 一律走 `href()` 包一层（`renderJava8Gaps` 用的是 markdown 链接语法，不能再套，否则 `base` 拼两次）。
+宏产出的是原始 HTML，VitePress 只会给 markdown 链接补 `base`，所以宏里自己拼的链接一律走 `href()` 包一层。
 
 ### 示例输出写在代码块里
 
@@ -153,7 +152,6 @@ content/               文档源码（VitePress srcDir）
   java/lang/Object/    Object 类页：12 个成员（含 protected 的 clone / finalize）
   java/lang/Integer/   Integer 类页：54 个成员（重载合并后 43 页）
   java/lang/<Type>/    其余 104 个类型各一篇 index.md（stub: true 骨架页，结构同 String）
-  java8.md             Java 8 里没有的 String 语法速记
 data/
   km-members.json      96 个 String 成员清单（从学城文档整理）
   members-jdk12plus.json  JDK 12/15/21 新增的 10 个 String 方法（对照 JDK 25 源码补齐）
@@ -176,7 +174,7 @@ scripts/
 .vitepress/
   config.ts            左栏目录：packageDirectory(包) / classDirectory(类)，按面包屑只给当前一层
   lib/compat.ts        数据与显示名的唯一入口，config.ts 与 macros.ts 共用
-  plugins/macros.ts    {{Compat}} {{MemberCompat}} {{Members}} {{Jref}} {{Java8Gaps}}
+  plugins/macros.ts    {{Compat}} {{MemberCompat}} {{Members}} {{Jref}}
 .github/workflows/     ci.yml（检查）、deploy.yml（发布到 Pages）
 ```
 
