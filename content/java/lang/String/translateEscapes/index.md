@@ -96,5 +96,5 @@ System.out.println("\\u0041 -> " + q);
 ## 参见
 
 - {{Jref java.lang.String#stripIndent}} —— 文本块的另一个配套方法
-- {{Jref java.lang.String#format-String-Object}} —— 用格式串生成内容，另一个"生成"入口
+- {{Jref java.lang.String#format-String-Object}} —— 用格式串生成内容，另一个「生成」入口
 - {{Jref java.lang.String#lines}} —— 还原出换行之后通常要按行遍历

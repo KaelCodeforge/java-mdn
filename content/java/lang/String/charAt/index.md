@@ -28,9 +28,9 @@ public char charAt(int index)
 |---|---|
 | `index < 0` 或 `index >= length()` | 抛 `StringIndexOutOfBoundsException`，它是 `IndexOutOfBoundsException` 的子类 |
 | 空串 `""` 上取任何下标 | 一定抛异常，因为没有合法下标 |
-| BMP 之外的字符（emoji、部分生僻字） | 只能取到"半个字符"：高代理或低代理，单个 `char` 无法表示 |
+| BMP 之外的字符（emoji、部分生僻字） | 只能取到「半个字符」：高代理或低代理，单个 `char` 无法表示 |
 
-最后一条是本方法最容易踩的坑。`"😀"` 的 `length()` 是 2，`charAt(0)` 和 `charAt(1)` 分别拿到代理对的两半，两个 `char` 拼起来才是完整的字符。要按"字符"访问，见 {{Jref java.lang.String#codePointAt}}。
+最后一条是本方法最容易踩的坑。`"😀"` 的 `length()` 是 2，`charAt(0)` 和 `charAt(1)` 分别拿到代理对的两半，两个 `char` 拼起来才是完整的字符。要按「字符」访问，见 {{Jref java.lang.String#codePointAt}}。
 
 ## 示例
 

@@ -6,7 +6,7 @@ stub: true
 
 # Void
 
-"无返回值"的占位类型，`Void.TYPE == void.class`
+「无返回值」的占位类型，`Void.TYPE == void.class`
 
 ## 语法
 

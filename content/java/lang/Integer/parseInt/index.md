@@ -20,7 +20,7 @@ public static int parseInt(String s, int radix) throws NumberFormatException
 
 解析出的 `int`。
 
-**所有非法输入一律 `NumberFormatException`**（运行时异常，不必显式捕获声明）：首尾空白、非法字符、超出 `int` 范围。要"宽松解析"先自己 `trim`：
+**所有非法输入一律 `NumberFormatException`**（运行时异常，不必显式捕获声明）：首尾空白、非法字符、超出 `int` 范围。要「宽松解析」先自己 `trim`：
 
 ## 示例
 

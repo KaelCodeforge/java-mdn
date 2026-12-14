@@ -15,7 +15,7 @@ public Stream<String> lines()
 
 一个惰性求值的 `Stream<String>`，按出现顺序给出每一行。空字符串返回空流，末尾的终止符不会多切出一个空行。方法无参数、不抛异常。
 
-只认三种行终止符：`\n`（LF）、`\r\n`（CRLF）、`\r`（CR）。别的"看起来像换行"的字符——`U+2028`（LINE SEPARATOR）、`U+0085`（NEL）、`\f`、`\u000B`——都不算，会被原样留在行内容里。`"a\u2028b".lines()` 只得到 1 行。
+只认三种行终止符：`\n`（LF）、`\r\n`（CRLF）、`\r`（CR）。别的「看起来像换行」的字符——`U+2028`（LINE SEPARATOR）、`U+0085`（NEL）、`\f`、`\u000B`——都不算，会被原样留在行内容里。`"a\u2028b".lines()` 只得到 1 行。
 
 结尾和空串的处理容易记错，直接列表：
 
@@ -29,7 +29,7 @@ public Stream<String> lines()
 
 `split` 也能拆行，但它按正则、认的终止符更多（`\R` 连 `U+2028`、`U+0085`、`\f` 都算），尾部空串的处理也不同，见 {{Jref java.lang.String#split-String-int}}。
 
-流是惰性的：`lines()` 只准备好"怎么切"，不调用终止操作（`forEach`、`count`、`collect`……）就不会真正扫描字符串。同一个流只能消费一次，第二次用抛 `IllegalStateException`；要再遍历就再调一次 `lines()`。
+流是惰性的：`lines()` 只准备好「怎么切」，不调用终止操作（`forEach`、`count`、`collect`……）就不会真正扫描字符串。同一个流只能消费一次，第二次用抛 `IllegalStateException`；要再遍历就再调一次 `lines()`。
 
 ## 示例
 

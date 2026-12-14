@@ -22,7 +22,7 @@ public boolean matches(String regex)
 
 整串完全匹配返回 `true`，否则 `false`。不匹配只是返回值，不是异常——异常只在正则本身写坏时发生。
 
-关键是"整串"：`matches` 要求正则吃掉**全部**字符，相当于把模式用 `\A` 和 `\z` 包起来（口语上常写成 `^...$`）。`"abc123".matches("\\d+")` 是 `false`，尽管里面确实有数字。
+关键是「整串」：`matches` 要求正则吃掉**全部**字符，相当于把模式用 `\A` 和 `\z` 包起来（口语上常写成 `^...$`）。`"abc123".matches("\\d+")` 是 `false`，尽管里面确实有数字。
 
 和 `Pattern` 的几个方法对照：
 
@@ -32,7 +32,7 @@ public boolean matches(String regex)
 | `matcher.find()` | 任意子串 | `Pattern.compile("\\d+").matcher("abc123").find()` → `true` |
 | `matcher.lookingAt()` | 从头开始匹配，但不必到结尾 | `Pattern.compile("\\d+").matcher("123abc").lookingAt()` → `true` |
 
-所以"字符串里有没有数字"要用 `find()`，或者把模式写成 `".*\\d+.*"` 再 `matches`。`matches()` 每次调用都会**重新编译**正则，循环或高频路径里应当预编译——先 `Pattern.compile(regex)`，再 `p.matcher(s).matches()`；另外注意反斜杠要写两次，Java 字符串里 `\\d` 才是正则的 `\d`。
+所以「字符串里有没有数字」要用 `find()`，或者把模式写成 `".*\\d+.*"` 再 `matches`。`matches()` 每次调用都会**重新编译**正则，循环或高频路径里应当预编译——先 `Pattern.compile(regex)`，再 `p.matcher(s).matches()`；另外注意反斜杠要写两次，Java 字符串里 `\\d` 才是正则的 `\d`。
 
 ## 示例
 

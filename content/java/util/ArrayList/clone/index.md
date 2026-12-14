@@ -17,7 +17,7 @@ public Object clone()
 ArrayList<String> copy = (ArrayList<String>) original.clone();
 ```
 
-更好的写法是 `new ArrayList<>(original)`，编译期就带类型、也不用管 `Cloneable` 那套机制。`clone()` 的价值主要在"我就是想少写点泛型参数"或者继承体系里。
+更好的写法是 `new ArrayList<>(original)`，编译期就带类型、也不用管 `Cloneable` 那套机制。`clone()` 的价值主要在「我就是想少写点泛型参数」或者继承体系里。
 
 ## 返回值
 

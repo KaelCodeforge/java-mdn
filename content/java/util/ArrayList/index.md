@@ -16,7 +16,7 @@ public class ArrayList<E> extends AbstractList<E>
         implements List<E>, RandomAccess, Cloneable, Serializable
 ```
 
-`AbstractList` 白送了 `equals` / `hashCode` / `toString`，`RandomAccess` 是个标记接口（告诉 `Collections` 里的工具方法"我这里下标访问便宜，随便二分"），`Cloneable` 让 `clone()` 能用，`Serializable` 让它能写进文件或网络。
+`AbstractList` 白送了 `equals` / `hashCode` / `toString`，`RandomAccess` 是个标记接口（告诉 `Collections` 里的工具方法「我这里下标访问便宜，随便二分」），`Cloneable` 让 `clone()` 能用，`Serializable` 让它能写进文件或网络。
 
 它内部的全部家当就是一个 `Object[] elementData` 加一个 `int size`：
 
@@ -29,7 +29,7 @@ public class ArrayList<E> extends AbstractList<E>
 
 按用途把成员分成几组：
 
-- **造列表**：{{Jref java.util.ArrayList#ArrayList}} 不传参数就是空列表（第一次 `add` 时才分配长度为 10 的数组），传 `int` 是"我大概要装这么多"，传 `Collection` 是照抄一份（`Arrays.asList(...)` 的结果常这么用）。
+- **造列表**：{{Jref java.util.ArrayList#ArrayList}} 不传参数就是空列表（第一次 `add` 时才分配长度为 10 的数组），传 `int` 是「我大概要装这么多」，传 `Collection` 是照抄一份（`Arrays.asList(...)` 的结果常这么用）。
 - **增**：{{Jref java.util.ArrayList#add}} 追加一个或插到下标处，{{Jref java.util.ArrayList#addAll}} 批量追加 / 批量插入。追加的均摊代价是常数，插到下标 `i` 的代价是 `O(n - i)`。
 - **删**：{{Jref java.util.ArrayList#remove}} 有两个重载——`remove(int)` 按下标删，`remove(Object)` 按值删，`list.remove(1)` 和 `list.remove(Integer.valueOf(1))` 完全不是一回事；批量删用 {{Jref java.util.ArrayList#removeAll}}（删掉对方也有的）、{{Jref java.util.ArrayList#retainAll}}（只留对方也有的）、{{Jref java.util.ArrayList#removeIf}}（按条件删）。
 - **改与查**：{{Jref java.util.ArrayList#get}} / {{Jref java.util.ArrayList#set}} 按下标读写，{{Jref java.util.ArrayList#contains}} / {{Jref java.util.ArrayList#indexOf}} / {{Jref java.util.ArrayList#lastIndexOf}} 按值找位置，全是 `equals` 比较，线性扫描。

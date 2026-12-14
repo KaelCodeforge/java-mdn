@@ -5,7 +5,7 @@ compat: java.lang.String
 
 # String
 
-**`String`** 表示字符序列，是 Java 里唯一的字符串类型：所有字符串字面量（如 `"abc"`）都是它的实例，并且它不可变——任何"修改"都会返回一个新对象。
+**`String`** 表示字符序列，是 Java 里唯一的字符串类型：所有字符串字面量（如 `"abc"`）都是它的实例，并且它不可变——任何「修改」都会返回一个新对象。
 
 ## 描述
 
@@ -73,7 +73,7 @@ System.out.println("w.intern() == x         : " + (w.intern() == x));
 
 ### UTF-16、代码单元与代码点
 
-`String` 内部按下标访问的最小单位是 UTF-16 代码单元（`char`，16 位）。BMP 之外的字符（emoji、部分生僻字）一个字符占**两个**代码单元，于是 `length()` 会比"肉眼字符数"大。按字符处理要用 `codePointCount()` / `codePoints()`：
+`String` 内部按下标访问的最小单位是 UTF-16 代码单元（`char`，16 位）。BMP 之外的字符（emoji、部分生僻字）一个字符占**两个**代码单元，于是 `length()` 会比「肉眼字符数」大。按字符处理要用 `codePointCount()` / `codePoints()`：
 
 <!-- doctest java/lang/String/StringBasics.java#unicode-length -->
 ```java

@@ -5,7 +5,7 @@ compat: java.util.Arrays#sort
 
 # sort()
 
-`Arrays` 的 **`sort`** 把整个数组（或其中一个区间）**就地**排成升序。返回类型是 `void`——排序改的是你传进去的那个数组，不存在"返回一个新排好序的数组"。
+`Arrays` 的 **`sort`** 把整个数组（或其中一个区间）**就地**排成升序。返回类型是 `void`——排序改的是你传进去的那个数组，不存在「返回一个新排好序的数组」。
 
 ```java
 public static void sort(int[] a)
@@ -24,7 +24,7 @@ public static void sort(T[] a, int fromIndex, int toIndex, Comparator<? super T>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>排序范围，半开区间 <code>[fromIndex, toIndex)</code>：含 <code>fromIndex</code>，不含 <code>toIndex</code>。区间外的元素一动不动。</dd>
 <dt><code>c</code></dt>
-<dd>比较器，决定"谁在前"。传 <code>null</code> 表示按元素的自然顺序（元素必须实现 <code>Comparable</code>）。</dd>
+<dd>比较器，决定「谁在前」。传 <code>null</code> 表示按元素的自然顺序（元素必须实现 <code>Comparable</code>）。</dd>
 </dl>
 
 ## 返回值
@@ -38,7 +38,7 @@ public static void sort(T[] a, int fromIndex, int toIndex, Comparator<? super T>
 | 基本类型（`int[]`、`double[]`…） | 数值升序；`char` 按码点；`boolean` 先 `false` 后 `true` | **不稳定**：相等元素之间不保证顺序 |
 | `Object[]` / `T[]` | 自然顺序，或由 `c` 指定 | **稳定**：相等元素保持原来的相对顺序 |
 
-"稳定"只在多关键字排序里才看得出价值：先按次要关键字排一遍，再按主要关键字排，稳定排序能保住次要关键字的次序。
+「稳定」只在多关键字排序里才看得出价值：先按次要关键字排一遍，再按主要关键字排，稳定排序能保住次要关键字的次序。
 
 以下情况都抛异常，不会静默返回：
 

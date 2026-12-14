@@ -38,7 +38,7 @@ public int lastIndexOf(int ch, int fromIndex)
 
 **fromIndex 的语义与回退**
 
-`lastIndexOf` 的 `fromIndex` 是**一个下标**，不是"往左数几次"：它允许命中的是**最晚**位置，搜索窗口是闭区间 `[0, fromIndex]`（子串版本限制的是匹配起点，见 {{Jref java.lang.String#lastIndexOf-String-int}}）。
+`lastIndexOf` 的 `fromIndex` 是**一个下标**，不是「往左数几次」：它允许命中的是**最晚**位置，搜索窗口是闭区间 `[0, fromIndex]`（子串版本限制的是匹配起点，见 {{Jref java.lang.String#lastIndexOf-String-int}}）。
 
 越界回退有两条：
 
@@ -63,11 +63,11 @@ public int lastIndexOf(int ch, int fromIndex)
 public int lastIndexOf(String str)
 ```
 
-从右往左扫，返回最后一个能让子串"贴上去"的位置。等价于 `lastIndexOf(str, length())`——允许命中的最晚起点就是 `length() - str.length()`。
+从右往左扫，返回最后一个能让子串「贴上去」的位置。等价于 `lastIndexOf(str, length())`——允许命中的最晚起点就是 `length() - str.length()`。
 
 三个容易踩的边界：
 
-- **空串返回 `length()`，不是 `0`**。空串在末尾也算匹配，而"最后一次"就是最靠右的那个位置。
+- **空串返回 `length()`，不是 `0`**。空串在末尾也算匹配，而「最后一次」就是最靠右的那个位置。
 - 子串比本字符串长返回 `-1`，不抛异常；`null` 抛 `NullPointerException`。
 - 返回值是**起点**下标，不是终点。
 
@@ -271,4 +271,4 @@ System.out.println("s15.lastIndexOf(0x1F600, 2) -> " + s15.lastIndexOf(0x1F600, 
 - {{Jref java.lang.String#indexOf-String}} —— 正方向：找第一次出现
 - {{Jref java.lang.String#endsWith}} —— 只判断后缀，不需要下标
 - {{Jref java.lang.String#substring-int}} —— 用找到的下标切出尾部
-- {{Jref java.lang.String#contains}} —— 只关心"有没有"，不需要下标
+- {{Jref java.lang.String#contains}} —— 只关心「有没有」，不需要下标

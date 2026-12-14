@@ -27,7 +27,7 @@ public boolean startsWith(String prefix, int toffset)
 
 **不匹配是 false，不是异常**
 
-返回值只有 `true` / `false` 两种，没有"找不到"这种第三态，也不给位置信息。前缀比本字符串长、`toffset` 越界（负数、加上前缀长度后超出 `length()`），一律返回 `false`，不抛 `StringIndexOutOfBoundsException`——这是它比 `s.substring(0, prefix.length()).equals(prefix)` 这种朴素写法省心的地方：不创建子串，越界也不炸。
+返回值只有 `true` / `false` 两种，没有「找不到」这种第三态，也不给位置信息。前缀比本字符串长、`toffset` 越界（负数、加上前缀长度后超出 `length()`），一律返回 `false`，不抛 `StringIndexOutOfBoundsException`——这是它比 `s.substring(0, prefix.length()).equals(prefix)` 这种朴素写法省心的地方：不创建子串，越界也不炸。
 
 想知道前缀之后还有什么、或者从第几个字符开始不同，得用 {{Jref java.lang.String#indexOf-String}} 或 `regionMatches` 自己去比。
 
@@ -49,7 +49,7 @@ public boolean startsWith(String prefix, int toffset)
 | {{Jref java.lang.String#contains}} | 任意位置 | `"a.pdf".contains("pdf")` → `true` |
 | {{Jref java.lang.String#regionMatches-int-String-int-int}} | 任意位置的一段 | 需要给定两边的起点和长度 |
 
-`endsWith(suffix)` 等于 `startsWith(suffix, length() - suffix.length())`——JDK 里 `endsWith` 的实现正是这一行，后缀比本串长时 `toffset` 为负，于是自然返回 `false`。
+`endsWith(suffix)` 等于 `startsWith(suffix, length() - suffix.length())`，JDK 里 `endsWith` 的实现正是这一行，后缀比本串长时 `toffset` 为负，于是自然返回 `false`。
 
 #### 重载
 
@@ -145,6 +145,6 @@ System.out.println("abc.startsWith(\"abc\", 100) -> " + s4.startsWith("abc", 100
 ## 参见
 
 - {{Jref java.lang.String#endsWith}} —— 判断后缀，本质是带上 `length() - suffix.length()` 的调用
-- {{Jref java.lang.String#contains}} —— 不关心位置，只要"有没有"
+- {{Jref java.lang.String#contains}} —— 不关心位置，只要「有没有」
 - {{Jref java.lang.String#regionMatches-boolean-int-String-int-int}} —— 可忽略大小写的一段比较
 - {{Jref java.lang.String#indexOf-String-int}} —— 找子串的位置，而不是判断某处是否匹配

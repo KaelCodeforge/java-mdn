@@ -47,7 +47,7 @@ public void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin)
 
 **装不下的字符会丢**
 
-`US_ASCII`、`ISO_8859_1` 装不下中文，每个不可映射的字符变成 `0x3F`（`?`），解码回来也救不回去。要事先判断能否无损，用 `charset.newEncoder().canEncode(s)`——注意不是无参的 `charset.canEncode()`，那个只回答"这个字符集支不支持编码"。
+`US_ASCII`、`ISO_8859_1` 装不下中文，每个不可映射的字符变成 `0x3F`（`?`），解码回来也救不回去。要事先判断能否无损，用 `charset.newEncoder().canEncode(s)`——注意不是无参的 `charset.canEncode()`，那个只回答「这个字符集支不支持编码」。
 
 **与 getChars、toCharArray 的分工**
 

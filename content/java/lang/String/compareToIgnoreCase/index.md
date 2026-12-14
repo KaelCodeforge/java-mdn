@@ -28,7 +28,7 @@ public int compareToIgnoreCase(String str)
 
 几个要点：
 
-- 返回值的具体数值不要依赖。它是"折叠后字符"的差，方向可能和 `compareTo` 完全相反：`"a".compareTo("B")` 是 `31`，`"a".compareToIgnoreCase("B")` 是 `-1`（`'A' - 'B'`）。
+- 返回值的具体数值不要依赖。它是「折叠后字符」的差，方向可能和 `compareTo` 完全相反：`"a".compareTo("B")` 是 `31`，`"a".compareToIgnoreCase("B")` 是 `-1`（`'A' - 'B'`）。
 - 只关心符号：`compareToIgnoreCase(x) < 0`。
 - 与 `equalsIgnoreCase` 的关系：`compareToIgnoreCase(x) == 0` 与 `equalsIgnoreCase(x)` 一致，前者多了大小关系。
 - 它只折叠大小写，不处理重音、变体、语言习惯（比如德语 `ß` 与 `ss`、中文拼音序）。需要语言相关排序时用 `java.text.Collator`。

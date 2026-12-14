@@ -11,7 +11,7 @@ compat: java.lang.Object#notify
 public final native void notify()
 ```
 
-`notify` 只负责"发信号"，被唤醒的线程要**重新竞争锁**才能从 `wait` 返回。下面的握手展示了完整顺序：`wait` 释放锁 → 主线程拿到锁 `notify` → 醒来的线程重新拿到锁：
+`notify` 只负责「发信号」，被唤醒的线程要**重新竞争锁**才能从 `wait` 返回。下面的握手展示了完整顺序：`wait` 释放锁 → 主线程拿到锁 `notify` → 醒来的线程重新拿到锁：
 
 ## 示例
 
@@ -44,7 +44,7 @@ for (String line : log) {
 ```
 <!-- /doctest -->
 
-`notify` 是 `notifyAll` 的"优化"，但省下的只是唤醒开销——醒了的线程照样要竞争锁，抢不到照样回去等。**拿不准就用 [notifyAll](../notifyAll/)**。
+`notify` 是 `notifyAll` 的「优化」，但省下的只是唤醒开销——醒了的线程照样要竞争锁，抢不到照样回去等。**拿不准就用 [notifyAll](../notifyAll/)**。
 
 ## 版本兼容性
 

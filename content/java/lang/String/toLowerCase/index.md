@@ -39,13 +39,13 @@ public String toLowerCase(Locale locale)
 大小写映射不是一一对应的，输出可能比输入长：
 
 - `İ`（U+0130，带点大写 I）在 `Locale.ROOT` 下变成 `i`（U+0069）加结合上加点（U+0307）：1 个 `char` 变 2 个，`length()` 从 1 变 2。土耳其语 locale 下只变成一个 `i`。
-- 希腊语 `Σ`（capital sigma）有两个小写形：词中是 `σ`（U+03C3），词尾是 `ς`（U+03C2）。长度不变，但**结果取决于字符在词里的位置**，所以映射也不是"逐字符查表"那么简单。
+- 希腊语 `Σ`（capital sigma）有两个小写形：词中是 `σ`（U+03C3），词尾是 `ς`（U+03C2）。长度不变，但**结果取决于字符在词里的位置**，所以映射也不是「逐字符查表」那么简单。
 
 按 `charAt` 遍历、按 `length()` 预分配数组、定长字段存库的代码，都别假设转换前后长度相同。
 
 **不是 case folding**
 
-大小写转换不等于"忽略大小写比较"：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toLowerCase().equals(t.toLowerCase())` 代替——映射规则不同，结论就可能不同。
+大小写转换不等于「忽略大小写比较」：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toLowerCase().equals(t.toLowerCase())` 代替——映射规则不同，结论就可能不同。
 
 **无变化时返回原对象（实现细节）**
 
@@ -127,7 +127,7 @@ locale 决定用哪套规则，怎么选：
 | 传什么 | 什么时候用 |
 |---|---|
 | `Locale.ROOT` | **默认答案**。语言中立，任何机器结果一致；机器消费场景一律用它 |
-| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当"更具体的 ROOT"没有额外好处 |
+| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当「更具体的 ROOT」没有额外好处 |
 | `Locale.forLanguageTag("tr-TR")` | 语言/地区来自配置、`Accept-Language`、BCP 47 标签时，它直接接受 `tr-TR` 这种写法 |
 | `new Locale("tr", "TR")` | 老写法，与上一行等价；新代码用 `forLanguageTag` 更省事 |
 

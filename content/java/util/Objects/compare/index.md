@@ -67,7 +67,7 @@ try {
 ```
 <!-- /doctest -->
 
-`"aa"` 有 2 个字符、`"b"` 只有 1 个，所以第一个调用给 `1`（`aa` 排在后面），参数反过来给 `-1`，长度相同给 `0`。最后一个调用传了 `null`，直接抛 `NullPointerException`——`Objects.compare` 不会替你跳过 `null`。
+`"aa"` 有 2 个字符、`"b"` 只有 1 个，所以第一个调用给 `1`（`aa` 排在后面），参数反过来给 `-1`，长度相同给 `0`。最后一个调用传了 `null`，直接抛 `NullPointerException`；`Objects.compare` 不会替你跳过 `null`。
 
 **在 lambda 里复用比较器**
 

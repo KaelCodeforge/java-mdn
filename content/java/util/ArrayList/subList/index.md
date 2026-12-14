@@ -11,7 +11,7 @@ compat: java.util.ArrayList#subList
 public List<E> subList(int, int)
 ```
 
-这是最容易出事的地方："视图"意味着改子列表就是改原列表，原列表变化子列表也跟着变。要一份独立快照，得自己复制：`new ArrayList<>(list.subList(a, b))`。
+这是最容易出事的地方：「视图」意味着改子列表就是改原列表，原列表变化子列表也跟着变。要一份独立快照，得自己复制：`new ArrayList<>(list.subList(a, b))`。
 
 ## 参数
 
@@ -69,7 +69,7 @@ System.out.println("清空视图 = 删掉原 list 这一段: " + all);
 list.subList(1, 3).clear();    // 删掉下标 1、2
 ```
 
-比"倒着循环 remove"干净得多。
+比「倒着循环 remove」干净得多。
 
 **要大写、要快照、要可序列化**
 

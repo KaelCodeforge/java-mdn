@@ -15,7 +15,7 @@ public String trim()
 
 去掉首尾"码点 `<= ' '`"的字符后的字符串。首尾没有可删字符时返回原对象本身（`s.trim() == s` 为 `true`）；整个字符串都是可删字符时返回 `""`。方法无参数、不抛异常。
 
-`trim()` 的判定条件是一个**数值比较**：`c <= ' '`（即 `U+0020` 及以下），不是"这个字符是不是空白"。所以：
+`trim()` 的判定条件是一个**数值比较**：`c <= ' '`（即 `U+0020` 及以下），不是「这个字符是不是空白」。所以：
 
 | 字符 | 码点 | `c <= ' '` | `trim()` 会删吗 |
 |---|---|---|---|
@@ -24,7 +24,7 @@ public String trim()
 | 全角空格 `U+3000`、EM SPACE `U+2003` | 高于空格 | `false` | ❌ |
 | 不换行空格 NBSP `U+00A0` | 高于空格 | `false` | ❌ |
 
-也就是说，"看起来是空白"的中文全角空格、NBSP **都不会被删**。要按 Unicode 空白判定，用 {{Jref java.lang.String#strip}}（按 `Character.isWhitespace()` 判定，两者差异详见该页）。
+也就是说，「看起来是空白」的中文全角空格、NBSP **都不会被删**。要按 Unicode 空白判定，用 {{Jref java.lang.String#strip}}（按 `Character.isWhitespace()` 判定，两者差异详见该页）。
 
 引用语义实测：无可删时 `trim()` 返回原对象；全空白串（如 `"   "`）的 `trim()` 结果 `equals("")` 为 `true`，但它和字面量 `""` 是否同一个对象取决于 JDK 的具体构建（不同构建结果不同），别依赖这个。它只删首尾，不碰中间；`String` 不可变，原字符串不受影响。
 
@@ -83,4 +83,4 @@ System.out.println("全空白 trim 后 isEmpty()：" + r.isEmpty() + "，equals(
 
 - {{Jref java.lang.String#strip}} —— 按 Unicode 空白判定，全角空格也能删
 - {{Jref java.lang.String#stripLeading}} / {{Jref java.lang.String#stripTrailing}} —— 只删一侧
-- {{Jref java.lang.String#isBlank}} —— 只判断"是不是全空白"，不返回新字符串
+- {{Jref java.lang.String#isBlank}} —— 只判断「是不是全空白」，不返回新字符串

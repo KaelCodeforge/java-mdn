@@ -17,7 +17,7 @@ public boolean equals(Object obj)
 
 ## 返回值
 
-`obj` 是 `Integer` 且数值相等时 `true`。`Integer.valueOf(42).equals(42L)` 是 `false`——`Long` 不是 `Integer`。
+`obj` 是 `Integer` 且数值相等时 `true`。`Integer.valueOf(42).equals(42L)` 是 `false`，因为 `Long` 不是 `Integer`。
 
 ## 示例
 

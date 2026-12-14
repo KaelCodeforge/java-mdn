@@ -244,7 +244,20 @@ def check_page(path, rel, is_draft, issues, stats):
         else:
             issues.append((rel, 'error', f'还没写完就发布了：{", ".join(left)}'))
 
-    # 8) 示例要跟本页方法有关：一整段既没调本页方法、也没出现本类名的代码，
+    # 8) 破折号不能夹在两个标识符中间：`Object[]`——`int[][]` 会被读成"或"
+    prose = FENCE_RE.sub('', text)
+    for dash in re.finditer('——', prose):
+        left = prose[dash.start() - 1] if dash.start() else ' '
+        right = prose[dash.end()] if dash.end() < len(prose) else ' '
+        left_code = left in '`]>):' or (left.isascii() and left.isalnum())
+        right_code = right == '`' or right in '[<(' or (right.isascii() and right.isalnum())
+        if left_code and right_code:
+            line = prose[:dash.start()].count('\n') + 1
+            issues.append((rel, 'error',
+                           f'第 {line} 行的破折号夹在两个标识符中间，会被读成"或"：'
+                           '换成冒号、逗号或句号断句'))
+
+    # 9) 示例要跟本页方法有关：一整段既没调本页方法、也没出现本类名的代码，
     #    多半是从别的页面搬过来的（曾经有过：copyOfRange 页里讲 System.arraycopy 删元素）
     member_name = entry['members'][slugs[0]]['name']
     simple = cls.rsplit('.', 1)[-1]

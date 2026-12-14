@@ -13,7 +13,7 @@ compat: java.lang.Integer
 
 - **装箱与拆箱**：`valueOf` / `intValue` 系列撑起自动装箱，`equals` / `compareTo` / `hashCode` 让 `Integer` 能进集合。**两个构造器已废弃**，装箱永远走 `valueOf`。
 - **解析与转换**：`parseInt` 把文本变成 `int`，`decode` 认 `0x` / `#` / 前导 `0` 三种进制记号，`toString(int, radix)` 与 `toHexString` 一族反着走；数值转换由继承自 `Number` 的 `byteValue` ~ `doubleValue` 承担。
-- **位运算工具箱**：`bitCount`、`highestOneBit`、`rotateLeft`、`reverse`、`signum`……这些静态方法就是 `int` 的 32 个比特位的"操作面板"，JDK 里的 `HashMap`、`Arrays.sort` 都靠它们。
+- **位运算工具箱**：`bitCount`、`highestOneBit`、`rotateLeft`、`reverse`、`signum`……这些静态方法就是 `int` 的 32 个比特位的「操作面板」，JDK 里的 `HashMap`、`Arrays.sort` 都靠它们。
 - **无符号算术**：`int` 本身没有无符号类型，`compareUnsigned` / `divideUnsigned` / `toUnsignedLong` 这一组把 `int` 的 32 位**当无符号数**解释。
 
 ### 装箱缓存：-128 ~ 127

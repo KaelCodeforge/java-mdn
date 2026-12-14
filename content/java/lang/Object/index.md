@@ -9,15 +9,15 @@ compat: java.lang.Object
 
 ## 描述
 
-`Object` 的成员不多，但每一个都是"所有 Java 对象共享的约定"。理解它们分三层：
+`Object` 的成员不多，但每一个都是「所有 Java 对象共享的约定」。理解它们分三层：
 
-- **身份与相等**：`equals` / `hashCode` / `toString` 默认实现都基于"对象身份"（是不是同一个对象），需要"按内容比较"的类自己覆写——覆写就必须三个一起考虑，这是全 Java 最重要的一条约定。
+- **身份与相等**：`equals` / `hashCode` / `toString` 默认实现都基于「对象身份」（是不是同一个对象），需要「按内容比较」的类自己覆写——覆写就必须三个一起考虑，这是全 Java 最重要的一条约定。
 - **类型与复制**：`getClass()` 告诉你对象运行时的真实类型，`clone()` 提供按位复制的浅拷贝，两者都是 `final` / `protected`，后者几乎只给框架用。
 - **线程协作**：`wait` / `notify` / `notifyAll` 是监视器模型的底层原语，必须在 `synchronized` 里调用；日常代码应该优先用 `java.util.concurrent` 里的工具。
 
 ### 通用约定：equals / hashCode / toString 一起覆写
 
-下面这个 `Point` 类是"标准姿势"：`equals` 按内容比较，`hashCode` 用同一个字段算（保证相等的对象哈希相等），`toString` 给出可读形式。后面三个小节都会用它：
+下面这个 `Point` 类是「标准姿势」：`equals` 按内容比较，`hashCode` 用同一个字段算（保证相等的对象哈希相等），`toString` 给出可读形式。后面三个小节都会用它：
 
 <!-- doctest java/lang/Object/ObjectBasics.java#point -->
 ```java

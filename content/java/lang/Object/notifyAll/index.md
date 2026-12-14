@@ -11,7 +11,7 @@ compat: java.lang.Object#notifyAll
 public final native void notifyAll()
 ```
 
-多个等待者时，`notifyAll` 让它们全部醒来重新竞争，不会漏掉任何"本该被选中"的线程：
+多个等待者时，`notifyAll` 让它们全部醒来重新竞争，不会漏掉任何「本该被选中」的线程：
 
 ## 示例
 

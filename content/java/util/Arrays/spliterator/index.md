@@ -27,7 +27,7 @@ public static <T> Spliterator<T> spliterator(T[] array, int startInclusive, int 
 
 ## 返回值
 
-一个 `Spliterator`。数组版带三个"白送的"特征，可以靠 `hasCharacteristics` 查到：
+一个 `Spliterator`。数组版带三个「白送的」特征，可以靠 `hasCharacteristics` 查到：
 
 | 特征 | 含义 |
 |---|---|
@@ -35,9 +35,9 @@ public static <T> Spliterator<T> spliterator(T[] array, int startInclusive, int 
 | `SIZED` / `SUBSIZED` | 知道自己的元素总数（`estimateSize()` 精确），切分后子块也知道 |
 | `IMMUTABLE` / `NONNULL`（部分版本） | 源数组不会经由它修改 / 数组里保证没有 `null`（按各自重载而定） |
 
-`spliterator` 与 `stream` 的关系：`stream` 返回的每个流底层就是一个 `spliterator`。并行流能切任务，靠的正是 `trySplit()`。所以这一页更常出现在面试题里，而不是业务代码里——但知道"流为什么能并行"对理解 `parallelSort` / `parallelSetAll` 那一族很有帮助。
+`spliterator` 与 `stream` 的关系：`stream` 返回的每个流底层就是一个 `spliterator`。并行流能切任务，靠的正是 `trySplit()`。所以这一页更常出现在面试题里，而不是业务代码里——但知道「流为什么能并行」对理解 `parallelSort` / `parallelSetAll` 那一族很有帮助。
 
-对比 `Iterator`：`Iterator` 是"问一个拿一个"，`Spliterator` 是"先问还剩多少，再成批拿、甚至切一半出去"。`tryAdvance` 对应单个拿，`forEachRemaining` 批量处理，`trySplit` 独有。
+对比 `Iterator`：`Iterator` 是「问一个拿一个」，`Spliterator` 是「先问还剩多少，再成批拿、甚至切一半出去」。`tryAdvance` 对应单个拿，`forEachRemaining` 批量处理，`trySplit` 独有。
 
 ## 示例
 

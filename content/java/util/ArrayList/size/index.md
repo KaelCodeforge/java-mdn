@@ -11,7 +11,7 @@ compat: java.util.ArrayList#size
 public int size()
 ```
 
-**`size()` 不是容量。** 底层数组可以长 10、`size()` 是 0；也可以长 1000、`size()` 是 2。容量是"预留了多少格子"，`size()` 是"真正用了几格"。唯一的例外是列表"满了"的时候，此时两者相等。
+**`size()` 不是容量。** 底层数组可以长 10、`size()` 是 0；也可以长 1000、`size()` 是 2。容量是「预留了多少格子」，`size()` 是「真正用了几格」。唯一的例外是列表「满了」的时候，此时两者相等。
 
 ## 返回值
 
@@ -60,6 +60,6 @@ System.out.println("删一个: size=" + letters.size());
 
 ## 参见
 
-- {{Jref java.util.ArrayList#isEmpty}} —— 只关心"空不空"时更清楚
+- {{Jref java.util.ArrayList#isEmpty}} —— 只关心「空不空」时更清楚
 - {{Jref java.util.ArrayList#get}} —— 上界来自 `size()`
 - {{Jref java.util.ArrayList#ensureCapacity}} —— 想动的是容量，不是 `size`

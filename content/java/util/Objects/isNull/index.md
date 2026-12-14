@@ -59,5 +59,5 @@ long nulls = stream.filter(Objects::isNull).count();
 ## 参见
 
 - {{Jref java.util.Objects#nonNull}} —— 反向判断
-- {{Jref java.util.Objects#requireNonNull}} —— 不是判断，而是"为 null 就抛"
+- {{Jref java.util.Objects#requireNonNull}} —— 不是判断，而是「为 null 就抛」
 - {{Jref java.util.Objects#toString}} —— 处理 `null` 的另一种方式：给个默认字符串

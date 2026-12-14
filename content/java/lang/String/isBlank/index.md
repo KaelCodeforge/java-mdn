@@ -15,7 +15,7 @@ public boolean isBlank()
 
 字符串为空（`""`）或每个字符都是 `Character.isWhitespace()` 认可的空白时返回 `true`；只要有一个非空白字符就返回 `false`。
 
-`isBlank()` 回答的问题是"**有没有实际内容**"，比 {{Jref java.lang.String#isEmpty}} 更贴近校验场景：
+`isBlank()` 回答的问题是「**有没有实际内容**」，比 {{Jref java.lang.String#isEmpty}} 更贴近校验场景：
 
 | 字符串 | `isEmpty()` | `isBlank()` |
 |---|---|---|
@@ -23,7 +23,7 @@ public boolean isBlank()
 | `"  "`（只有空格） | `false` | `true` |
 | `" a "` | `false` | `false` |
 
-判定用 `Character.isWhitespace()`，和 {{Jref java.lang.String#strip}} 同一套口径：`\t`、`\n`、全角空格 `U+3000` 都算空白；**NBSP `U+00A0` 不算**——`"\u00A0".isBlank()` 是 `false`，"肉眼看着是空白"和"算法认的空白"不是一回事。完整判定表见 [strip() 页](../strip/)。
+判定用 `Character.isWhitespace()`，和 {{Jref java.lang.String#strip}} 同一套口径：`\t`、`\n`、全角空格 `U+3000` 都算空白；**NBSP `U+00A0` 不算**——`"\u00A0".isBlank()` 是 `false`，「肉眼看着是空白」和「算法认的空白」不是一回事。完整判定表见 [strip() 页](../strip/)。
 
 接收器为 `null` 时抛 `NullPointerException`——它是个实例方法，`null` 上调不了。校验外部输入（HTTP 参数、表单字段）时先判 `null`：
 

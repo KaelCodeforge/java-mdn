@@ -31,7 +31,7 @@ public int codePointAt(int index)
 | `codePointAt(0)` | `128512`，即完整的 U+1F600 |
 | `codePointAt(1)` | `56832`，低代理本身——**不是**一个合法码点 |
 
-只有"高代理 + 低代理"才算完整字符，所以遍历要看串里有没有 BMP 之外的字符：只有 BMP 字符（纯中文、ASCII）时，`for (int i = 0; i < s.length(); i++) s.charAt(i)` 就够；可能有 emoji 或生僻字时按码点走，用 `i += Character.charCount(s.codePointAt(i))` 推进，或者直接用 {{Jref java.lang.String#codePoints}}。
+只有「高代理 + 低代理」才算完整字符，所以遍历要看串里有没有 BMP 之外的字符：只有 BMP 字符（纯中文、ASCII）时，`for (int i = 0; i < s.length(); i++) s.charAt(i)` 就够；可能有 emoji 或生僻字时按码点走，用 `i += Character.charCount(s.codePointAt(i))` 推进，或者直接用 {{Jref java.lang.String#codePoints}}。
 
 ## 示例
 

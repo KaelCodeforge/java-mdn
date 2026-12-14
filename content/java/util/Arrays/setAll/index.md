@@ -5,7 +5,7 @@ compat: java.util.Arrays#setAll
 
 # setAll()
 
-`Arrays` 的 **`setAll`** 按下标批量生成数组的每个元素：你给一个"下标 → 值"的函数，它把函数结果依次填进数组。{{Jref java.util.Arrays#fill}} 只能填同一个值，`setAll` 每个位置都可以不同。
+`Arrays` 的 **`setAll`** 按下标批量生成数组的每个元素：你给一个「下标 → 值」的函数，它把函数结果依次填进数组。{{Jref java.util.Arrays#fill}} 只能填同一个值，`setAll` 每个位置都可以不同。
 
 ```java
 public static void setAll(int[] array, IntUnaryOperator generator)
@@ -27,7 +27,7 @@ public static <T> void setAll(T[] array, IntFunction<? extends T> generator)
 
 ## 返回值
 
-没有返回值，改的是传入的数组。填的顺序按 `IntStream.range` 语义是 0、1、2 递增（但不保证实际执行顺序，所以 generator 必须只依赖下标、不能依赖"上一个元素"）。
+没有返回值，改的是传入的数组。填的顺序按 `IntStream.range` 语义是 0、1、2 递增（但不保证实际执行顺序，所以 generator 必须只依赖下标、不能依赖「上一个元素」）。
 
 它等价于一行循环：
 
@@ -37,9 +37,9 @@ for (int i = 0; i < array.length; i++) {
 }
 ```
 
-差别在表达力：`i -> i * i` 比三行循环直接。但注意 `setAll` 不是流——它是**写**操作，返回 `void`；要"读数组算出新值"用 {{Jref java.util.Arrays#stream}}。
+差别在表达力：`i -> i * i` 比三行循环直接。但注意 `setAll` 不是流——它是**写**操作，返回 `void`；要「读数组算出新值」用 {{Jref java.util.Arrays#stream}}。
 
-generator 只拿到**下标**这一个输入，拿不到数组里已有的值。需要"基于旧值更新"的场合（比如每个元素乘 2），`setAll` 帮不上，得自己写循环或用流重新生成整个数组。
+generator 只拿到**下标**这一个输入，拿不到数组里已有的值。需要「基于旧值更新」的场合（比如每个元素乘 2），`setAll` 帮不上，得自己写循环或用流重新生成整个数组。
 
 ## 示例
 

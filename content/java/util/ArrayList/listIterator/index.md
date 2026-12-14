@@ -12,7 +12,7 @@ public ListIterator<E> listIterator()
 public ListIterator<E> listIterator(int)
 ```
 
-无参版本从下标 0 开始；带 `int` 的版本从指定位置开始，这样"从后往前"只需要 `listIterator(size())` 再一路 `hasPrevious()`。
+无参版本从下标 0 开始；带 `int` 的版本从指定位置开始，这样「从后往前」只需要 `listIterator(size())` 再一路 `hasPrevious()`。
 
 ## 参数
 

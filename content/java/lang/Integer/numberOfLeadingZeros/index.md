@@ -5,7 +5,7 @@ compat: java.lang.Integer#numberOfLeadingZeros
 
 # numberOfLeadingZeros()
 
-静态位工具：数**最高位 1 前面**有几个 0（`1` 得 31）。`HashMap` 用它把哈希值折算成桶下标，`32 - numberOfLeadingZeros(x - 1)` 就是"向上取整到 2 的幂"的经典写法。`0` 得 32。
+静态位工具：数**最高位 1 前面**有几个 0（`1` 得 31）。`HashMap` 用它把哈希值折算成桶下标，`32 - numberOfLeadingZeros(x - 1)` 就是「向上取整到 2 的幂」的经典写法。`0` 得 32。
 
 ```java
 public static int numberOfLeadingZeros(int i)

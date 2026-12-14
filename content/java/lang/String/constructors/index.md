@@ -57,7 +57,7 @@ public String(StringBuilder builder)
 
 **解码不检查字符边界**
 
-按字节切片时，如果切点落在一个多字节字符中间，解码器**不抛异常**，而是给出替换字符 `U+FFFD`。按字节偏移取数据时，偏移应当来自协议里"整字符"的边界，或者解码后检查有没有 `\uFFFD`。
+按字节切片时，如果切点落在一个多字节字符中间，解码器**不抛异常**，而是给出替换字符 `U+FFFD`。按字节偏移取数据时，偏移应当来自协议里「整字符」的边界，或者解码后检查有没有 `\uFFFD`。
 
 #### 从字节数组构造
 
@@ -203,7 +203,7 @@ try {
 public String(byte[] bytes, int offset, int length, Charset charset)
 ```
 
-从字节流里"抠一段再解码"最可控的写法：范围自己定，字符集也自己定，没有受检异常。协议解析、读二进制文件、处理网络包帧都用它。
+从字节流里「抠一段再解码」最可控的写法：范围自己定，字符集也自己定，没有受检异常。协议解析、读二进制文件、处理网络包帧都用它。
 
 <!-- doctest java/lang/String/Constructors.java#byte-offset-length-charset -->
 ```java
@@ -229,7 +229,7 @@ public String(byte[] bytes, int offset, int length, String charsetName)
         throws UnsupportedEncodingException
 ```
 
-四个字节重载里最"全"也最啰嗦的一个：既要算范围，又要用名字表达字符集，还要处理受检异常。参数顺序与 `Charset` 版本一致，字符集在最后。
+四个字节重载里最「全」也最啰嗦的一个：既要算范围，又要用名字表达字符集，还要处理受检异常。参数顺序与 `Charset` 版本一致，字符集在最后。
 
 <!-- doctest java/lang/String/Constructors.java#byte-offset-length-name -->
 ```java

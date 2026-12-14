@@ -5,7 +5,7 @@ compat: java.util.Arrays#binarySearch
 
 # binarySearch()
 
-`Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出"应该插在哪儿"。
+`Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出「应该插在哪儿」。
 
 ```java
 public static int binarySearch(int[] a, int key)
@@ -33,7 +33,7 @@ public static int binarySearch(T[] a, int fromIndex, int toIndex, T key, Compara
 
 找到时返回该元素的下标（`int`，非负）；找不到时返回 `-(插入点) - 1`。这里的**插入点**是"第一个大于 `key` 的元素的下标"，如果所有元素都小于 `key`，插入点就是 `a.length`。
 
-为什么不用 `-1` 表示找不到？因为 `-1` 会和"找到了，下标是 -1"混淆——下标本来非负，但用 `-1` 就浪费了负数区间的信息。现在的编码让返回值满足一条铁律：
+为什么不用 `-1` 表示找不到？因为 `-1` 会和「找到了，下标是 -1」混淆——下标本来非负，但用 `-1` 就浪费了负数区间的信息。现在的编码让返回值满足一条铁律：
 
 > 返回值 `>= 0` 当且仅当找到了。
 
@@ -97,7 +97,7 @@ System.out.println("对无序数组查找 4 -> " + Arrays.binarySearch(notSorted
 ```
 <!-- /doctest -->
 
-这个返回值不是"找不到"的正确编码，只是二分走到某一步的产物。用 `binarySearch` 前一定要先 `sort`。
+这个返回值不是「找不到」的正确编码，只是二分走到某一步的产物。用 `binarySearch` 前一定要先 `sort`。
 
 ## 版本兼容性
 
@@ -106,5 +106,5 @@ System.out.println("对无序数组查找 4 -> " + Arrays.binarySearch(notSorted
 ## 参见
 
 - {{Jref java.util.Arrays#sort}} —— 查找之前先排序
-- {{Jref java.util.Arrays#equals}} —— 判断"是否包含某值"而不需要下标时，逐个比较也行
+- {{Jref java.util.Arrays#equals}} —— 判断「是否包含某值」而不需要下标时，逐个比较也行
 - {{Jref java.util.Arrays#asList}} —— 转成 `List` 后可以用 `contains` / `indexOf`，但那是线性扫描

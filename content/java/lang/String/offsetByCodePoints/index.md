@@ -24,14 +24,14 @@ public int offsetByCodePoints(int index, int codePointOffset)
 
 走完 `codePointOffset` 个码点后的下标，范围 `0` 到 `length()`。`index` 越界，或走的过程中跑出字符串两端，抛 `IndexOutOfBoundsException`。
 
-这是"码点坐标"和"代码单元下标"之间的换算器：用来给 `charAt`、`substring` 这类按代码单元索引的方法算参数。跨越代理对时它一次跳过两个代码单元，所以结果不是简单的 `index + codePointOffset`。
+这是「码点坐标」和「代码单元下标」之间的换算器：用来给 `charAt`、`substring` 这类按代码单元索引的方法算参数。跨越代理对时它一次跳过两个代码单元，所以结果不是简单的 `index + codePointOffset`。
 
 以 `"a😀b"`（`length()` 是 4，码点是 3）为例：从下标 0 走 1 个码点得到 `1`（`'a'` 之后），走 2 个码点得到 `3`（emoji 之后，跳过了两个代码单元），走 3 个码点得到 `4`（末尾）。
 
 两点容易翻车：
 
-- **它可以返回 `length()`**，因为这个方法是给"下一个字符的起点"用的，末尾是合法位置；但拿这个结果去调 `charAt` 就会抛异常，需要改用 `codePointAt` 或先判断。
-- **走过头不"夹到边界"，而是抛异常**。`"a😀".offsetByCodePoints(0, 3)` 抛 `IndexOutOfBoundsException`，负方向同理。
+- **它可以返回 `length()`**，因为这个方法是给「下一个字符的起点」用的，末尾是合法位置；但拿这个结果去调 `charAt` 就会抛异常，需要改用 `codePointAt` 或先判断。
+- **走过头不「夹到边界」，而是抛异常**。`"a😀".offsetByCodePoints(0, 3)` 抛 `IndexOutOfBoundsException`，负方向同理。
 
 按字符安全截取就是先换算再 `substring`：`s.substring(s.offsetByCodePoints(0, 1), s.offsetByCodePoints(0, 3))`。码点总数先用 {{Jref java.lang.String#codePointCount}} 算出来，可以避免越界。
 

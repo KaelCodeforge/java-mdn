@@ -5,7 +5,7 @@ compat: java.lang.Integer#parseUnsignedInt
 
 # parseUnsignedInt()
 
-把字符串**当 32 位无符号数**解析，两个重载。文本范围因此扩到 `4294967295`，返回值仍是普通 `int`——4294967295 的位模式就是 `-1`。超出无符号范围抛 `NumberFormatException`。
+把字符串**当 32 位无符号数**解析，两个重载。文本范围因此扩到 `4294967295`，返回值仍是普通 `int`；`4294967295` 的位模式正好就是 `-1`。超出无符号范围抛 `NumberFormatException`。
 
 ```java
 public static int parseUnsignedInt(String s) throws NumberFormatException
@@ -35,7 +35,7 @@ try {
 ```
 <!-- /doctest -->
 
-**参见**：[toUnsignedLong()](../toUnsignedLong/) —— 要"看到"真正的无符号值，先转 `long`
+**参见**：[toUnsignedLong()](../toUnsignedLong/) —— 要「看到」真正的无符号值，先转 `long`
 
 ## 版本兼容性
 

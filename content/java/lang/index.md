@@ -10,11 +10,11 @@ title: java.lang
 
 `String s = "abc";`、`System.out.println(...)`、`Math.abs(-7)` 这些不写 import 就能编译，原因就在这里。这些类型都属于 `java.base` 模块，任何 Java 程序都隐式依赖它。
 
-本页列出**直接位于 `java.lang` 下的全部公开类型**，一共 107 个。每个类型名都链到自己的类页，页面骨架一致——不做"挑几个代表"式的介绍。
+本页列出**直接位于 `java.lang` 下的全部公开类型**，一共 107 个。每个类型名都链到自己的类页，页面骨架一致——不做「挑几个代表」式的介绍。
 
 范围说明：`java.lang.annotation`、`java.lang.reflect`、`java.lang.invoke`、`java.lang.ref`、`java.lang.management`、`java.lang.constant`、`java.lang.foreign`、`java.lang.runtime` 都是 `java.lang` 的**子包**，各算一个包，不在本页范围内。
 
-一个常见的误会：`StringBuilder`、`StringBuffer` 在 `java.lang` 里，不在 `java.util`；而 `Arrays`、`Collections`、`Objects` 这些"工具类"反而在 `java.util`。包的划分看"谁用它"而不是"它做什么"——`StringBuilder` 是字符串类型的一员，`Arrays` 是集合工具箱的一格。
+一个常见的误会：`StringBuilder`、`StringBuffer` 在 `java.lang` 里，不在 `java.util`；而 `Arrays`、`Collections`、`Objects` 这些「工具类」反而在 `java.util`。包的划分看「谁用它」而不是「它做什么」——`StringBuilder` 是字符串类型的一员，`Arrays` 是集合工具箱的一格。
 
 ## 类型清单
 
@@ -26,7 +26,7 @@ title: java.lang
 | [`Class`](./Class/index.md) | 运行期的类型对象，反射的入口：`getName`、`getMethods`、`getConstructor` |
 | [`Package`](./Package/index.md) | 包的元信息：名称、版本、是否密封 |
 | [`Enum`](./Enum/index.md) | 所有枚举的父类，提供 `name`、`ordinal`、`compareTo` |
-| [`Void`](./Void/index.md) | "无返回值"的占位类型，`Void.TYPE == void.class` |
+| [`Void`](./Void/index.md) | 「无返回值」的占位类型，`Void.TYPE == void.class` |
 | [`ClassLoader`](./ClassLoader/index.md) | 类加载器，双亲委派模型的实现者 |
 | [`ClassValue`](./ClassValue/index.md) | 按 `Class` 缓存一份计算值的弱引用映射，给框架做元数据缓存 |
 | [`Record`](./Record/index.md) | 所有 `record` 的父类，`equals`/`hashCode`/`toString` 由它派生 |
@@ -176,11 +176,11 @@ title: java.lang
 
 | 类型 | 说明 |
 |---|---|
-| [`Override`](./Override/index.md) | 声明"这是重写"，写错签名编译器直接报错 |
+| [`Override`](./Override/index.md) | 声明「这是重写」，写错签名编译器直接报错 |
 | [`Deprecated`](./Deprecated/index.md) | 标记已废弃，工具会给出告警 |
 | [`SuppressWarnings`](./SuppressWarnings/index.md) | 压制指定的编译告警 |
 | [`SafeVarargs`](./SafeVarargs/index.md) | 声明泛型可变参数方法是安全的，消除调用点告警 |
-| [`FunctionalInterface`](./FunctionalInterface/index.md) | 声明"这是函数式接口"，多于一个抽象方法就报错 |
+| [`FunctionalInterface`](./FunctionalInterface/index.md) | 声明「这是函数式接口」，多于一个抽象方法就报错 |
 
 ## 本包已收录
 

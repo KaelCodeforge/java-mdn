@@ -36,7 +36,7 @@ public static String copyValueOf(char[] data, int offset, int count) {
 
 **名字里的 copy 不构成区别**
 
-`valueOf(char[])` 同样复制数组，不存在"一个拷贝、一个不拷贝"的版本。`copy` 强调的是**拷贝语义**：返回值和数组不共享内存，调用之后改数组不影响结果。这一点两者一致，选哪个只看可读性。
+`valueOf(char[])` 同样复制数组，不存在「一个拷贝、一个不拷贝」的版本。`copy` 强调的是**拷贝语义**：返回值和数组不共享内存，调用之后改数组不影响结果。这一点两者一致，选哪个只看可读性。
 
 - 新代码写 `valueOf`：字短，也不会让人误会存在非拷贝版本。
 - 见到别人的代码写 `copyValueOf` 不必改造，行为一致，可以混用。
@@ -88,7 +88,7 @@ System.out.println("与 valueOf 等价   -> " + copied.equals(String.valueOf("he
 public static String copyValueOf(char[] data, int offset, int count)
 ```
 
-取数组的一段，`count` 是长度。和 `substring(begin, end)` 的"起点 + 终点"相反，写惯了 `substring` 容易多拿一个字符——而且只要不越界就不会报错。
+取数组的一段，`count` 是长度。和 `substring(begin, end)` 的「起点 + 终点」相反，写惯了 `substring` 容易多拿一个字符——而且只要不越界就不会报错。
 
 <!-- doctest java/lang/String/StaticFactory.java#copyValueOf-range -->
 ```java

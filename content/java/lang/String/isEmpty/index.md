@@ -15,12 +15,12 @@ public boolean isEmpty()
 
 长度为 0 返回 `true`，否则返回 `false`。语义严格等于 `length() == 0`；无参数，不抛异常。
 
-这是最省事的"有没有内容"判空方式，比 `s.length() == 0` 更表意，性能一样（都是一次长度比较）。
+这是最省事的「有没有内容」判空方式，比 `s.length() == 0` 更表意，性能一样（都是一次长度比较）。
 
 几处容易混的地方：
 
-- **空串不等于空白串**。`""` 是空串，`" "`、`"\t\n"` 不是，`isEmpty()` 对它们返回 `false`。要判断"是不是全空白"，用 `s.trim().isEmpty()`，或直接用 {{Jref java.lang.String#isBlank}}。
-- **不能对 `null` 调用**。"没传值"和"传了空串"是两件事，`s == null` 要先判，否则 `isEmpty()` 会抛 `NullPointerException`。常见写法是 `s == null || s.isEmpty()`。
+- **空串不等于空白串**。`""` 是空串，`" "`、`"\t\n"` 不是，`isEmpty()` 对它们返回 `false`。要判断「是不是全空白」，用 `s.trim().isEmpty()`，或直接用 {{Jref java.lang.String#isBlank}}。
+- **不能对 `null` 调用**。「没传值」和「传了空串」是两件事，`s == null` 要先判，否则 `isEmpty()` 会抛 `NullPointerException`。常见写法是 `s == null || s.isEmpty()`。
 - **返回值是布尔，不是长度**。想知道具体长度用 {{Jref java.lang.String#length}}。
 - **`String.isEmpty()` 与集合的 `isEmpty()` 同名同义**，但二者没有继承关系，只是约定一致。
 
@@ -68,4 +68,4 @@ System.out.println("空白串.equals(\"\")  -> " + blank.equals("") + "（也不
 
 - {{Jref java.lang.String#length}} —— 返回代码单元个数，`isEmpty()` 等价于它为 0
 - {{Jref java.lang.String#trim}} —— 去掉首尾空白后再判空
-- {{Jref java.lang.String#isBlank}} —— 直接判断"是否全空白"
+- {{Jref java.lang.String#isBlank}} —— 直接判断「是否全空白」

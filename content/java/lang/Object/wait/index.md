@@ -99,7 +99,7 @@ public final void wait() throws InterruptedException
 public final void wait(long timeoutMillis) throws InterruptedException
 ```
 
-最多等 `timeoutMillis` 毫秒，没人唤醒也会自己回来——所以醒来**必须**重新检查条件，不能默认"醒了就是被通知了"：
+最多等 `timeoutMillis` 毫秒，没人唤醒也会自己回来——所以醒来**必须**重新检查条件，不能默认「醒了就是被通知了」：
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-timeout -->
 ```java

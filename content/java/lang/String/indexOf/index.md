@@ -29,7 +29,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)
 <dt><code>fromIndex</code></dt>
 <dd>搜索起点下标，<strong>含</strong>该位置。负数按 0 处理；不小于 <code>length()</code> 时返回 <code>-1</code>（空子串例外，返回 <code>length()</code>）。</dd>
 <dt><code>beginIndex</code> / <code>endIndex</code></dt>
-<dd>查找范围 <code>[beginIndex, endIndex)</code>，左闭右开，只有两个范围重载带这两个参数。范围本身非法时抛 <code>StringIndexOutOfBoundsException</code>，与 <code>fromIndex</code> 的"返回 <code>-1</code>"不同。</dd>
+<dd>查找范围 <code>[beginIndex, endIndex)</code>，左闭右开，只有两个范围重载带这两个参数。范围本身非法时抛 <code>StringIndexOutOfBoundsException</code>，与 <code>fromIndex</code> 的「返回 <code>-1</code>」不同。</dd>
 </dl>
 
 ## 返回值
@@ -42,7 +42,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)
 
 唯一的例外是两个范围重载：**范围本身**非法（`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`）会抛 `StringIndexOutOfBoundsException`；范围合法但目标不在里面，仍然返回 `-1`。
 
-**fromIndex 是起点下标，不是"跳过的次数"**
+**fromIndex 是起点下标，不是「跳过的次数」**
 
 `fromIndex` 是**含头**的窗口左边界：从这一位开始往右找，该位本身参与匹配；返回值依然是整串里的绝对下标。越界的回退规则只有两条：
 
@@ -61,7 +61,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)
 
 **indexOf(int) 按码点找，返回代理对起点**
 
-返回的下标一律是 UTF-16 **代码单元**下标。BMP 字符的"第几个字符"和"第几个代码单元"一致；增补字符（emoji、部分生僻字）占两个代码单元，`indexOf(int)` 不需要你先拆代理对——传完整 code point 就能找到，返回值是**高位代理**所在的下标，也就是这个字符真正开始的位置。反过来，`fromIndex` 落在代理对中间时，整个码点就找不到了。
+返回的下标一律是 UTF-16 **代码单元**下标。BMP 字符的「第几个字符」和「第几个代码单元」一致；增补字符（emoji、部分生僻字）占两个代码单元，`indexOf(int)` 不需要你先拆代理对——传完整 code point 就能找到，返回值是**高位代理**所在的下标，也就是这个字符真正开始的位置。反过来，`fromIndex` 落在代理对中间时，整个码点就找不到了。
 
 **只认字面，不认正则**
 
@@ -396,6 +396,6 @@ try {
 ## 参见
 
 - {{Jref java.lang.String#lastIndexOf-String}} —— 反方向：找最后一次出现
-- {{Jref java.lang.String#contains}} —— 只关心"有没有"，不需要下标
+- {{Jref java.lang.String#contains}} —— 只关心「有没有」，不需要下标
 - {{Jref java.lang.String#matches}} —— 用正则判断整串是否匹配
 - {{Jref java.lang.String#substring-int-int}} —— 先截出一段再查找，会新建对象

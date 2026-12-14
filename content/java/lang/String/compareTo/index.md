@@ -28,7 +28,7 @@ public int compareTo(String anotherString)
 
 - **只关心符号，别关心具体数值**。判断大小用 `compareTo(x) < 0`、`> 0`，不要写 `== -1`。
 - **前缀相同的字符串按长度定序**，短的在前；空串比任何非空串都小。
-- **和 `equals` 的关系**：对 `String` 来说 `compareTo(other) == 0` 与 `equals(other)` 完全等价——两者都要求逐字符一致。但 `Comparable` 约定只是"强烈建议"保持这个一致，并不强制：`new BigDecimal("1.0").compareTo(new BigDecimal("1.00"))` 是 `0`，而 `equals` 是 `false`，所以把它们放进 `TreeSet` 只会剩下一个。
+- **和 `equals` 的关系**：对 `String` 来说 `compareTo(other) == 0` 与 `equals(other)` 完全等价——两者都要求逐字符一致。但 `Comparable` 约定只是「强烈建议」保持这个一致，并不强制：`new BigDecimal("1.0").compareTo(new BigDecimal("1.00"))` 是 `0`，而 `equals` 是 `false`，所以把它们放进 `TreeSet` 只会剩下一个。
 - **它是 code unit 序，不是语言序**。`'Z'`（90）排在 `'a'`（97）前面，中文按 Unicode 码点排而不是拼音。要按语言习惯排序（忽略重音、按拼音/字母表），用 `java.text.Collator`。
 
 `compareTo` 与 `equals` 都是最坏 O(n) 的逐位比较，性能上不存在谁明显更快，决定用哪个的是语义：要相等性用 `equals`，要先后顺序才用 `compareTo`。

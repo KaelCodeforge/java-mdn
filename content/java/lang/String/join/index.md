@@ -7,7 +7,7 @@ compat: java.lang.String#join
 
 `String` 的 **`join()`** 用一个分隔符把若干元素连成一串，是静态方法。两个重载只差元素从哪来：可变参数，还是 `Iterable`（`List`、`Set`、队列）。
 
-它解决的是"拼接时最后一个元素后面不要多一个分隔符"这个老问题，替掉手写 `StringBuilder` 加 `if (first)` 的模板代码。
+它解决的是「拼接时最后一个元素后面不要多一个分隔符」这个老问题，替掉手写 `StringBuilder` 加 `if (first)` 的模板代码。
 
 ```java
 public static String join(CharSequence delimiter, CharSequence... elements)
@@ -22,7 +22,7 @@ public static String join(CharSequence delimiter, Iterable<? extends CharSequenc
 
 首尾不会出现分隔符。只给分隔符、一个元素都不给时返回 `""`；只有一个元素时结果就是那个元素的内容（但是新对象，`join("-", s) == s` 为 `false`）。
 
-空串是**元素**，不是"没有元素"，所以会产生连续分隔符：`join("-", "a", "", "b")` → `a--b`。
+空串是**元素**，不是「没有元素」，所以会产生连续分隔符：`join("-", "a", "", "b")` → `a--b`。
 
 **null 元素变成字符串 `"null"`**
 

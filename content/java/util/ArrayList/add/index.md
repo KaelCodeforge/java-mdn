@@ -18,7 +18,7 @@ public void add(int, E)
 
 <dl class="api-list">
 <dt><code>e</code></dt>
-<dd>要追加到末尾的元素。可以是 <code>null</code>——<code>ArrayList</code> 允许存 <code>null</code>。</dd>
+<dd>要追加到末尾的元素。可以是 <code>null</code>，<code>ArrayList</code> 允许存 <code>null</code>。</dd>
 <dt><code>index</code></dt>
 <dd>插入位置，取值 <code>0..size()</code>。等于 <code>size()</code> 就是追加到末尾；等于 0 就是插到最前面。</dd>
 <dt><code>element</code></dt>
@@ -37,7 +37,7 @@ public void add(int, E)
 - 追加（`add(e)`）：**均摊常数**。数组满了会扩容到原来的 1.5 倍并把老元素拷过去，但这次昂贵操作被摊到每次 `add` 上，平均下来是常数。
 - 中间插入（`add(i, e)`）：**`O(n - i)`**。插在 0 号位要把所有元素整体后移，插在末尾则什么都不用搬。
 
-所以"每次都往 0 号位插"是典型的性能陷阱，那种需求应该反过来攒完再 `Collections.reverse`，或者换成 `LinkedList` / `Deque`。
+所以「每次都往 0 号位插」是典型的性能陷阱，那种需求应该反过来攒完再 `Collections.reverse`，或者换成 `LinkedList` / `Deque`。
 
 ## 异常
 

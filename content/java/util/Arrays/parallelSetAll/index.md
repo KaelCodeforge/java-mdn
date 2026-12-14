@@ -5,7 +5,7 @@ compat: java.util.Arrays#parallelSetAll
 
 # parallelSetAll()
 
-`Arrays` 的 **`parallelSetAll`** 是 {{Jref java.util.Arrays#setAll}} 的并行版本：同样的"下标 → 值"函数，多个线程分块同时填。数组小看不出差别，大数组（百万级）能快几倍。
+`Arrays` 的 **`parallelSetAll`** 是 {{Jref java.util.Arrays#setAll}} 的并行版本：同样的「下标 → 值」函数，多个线程分块同时填。数组小看不出差别，大数组（百万级）能快几倍。
 
 ```java
 public static void parallelSetAll(int[] array, IntUnaryOperator generator)
@@ -62,5 +62,5 @@ System.out.println("并行生成结果一样: " + Arrays.toString(parallel));
 ## 参见
 
 - {{Jref java.util.Arrays#setAll}} —— 串行版本，小数组用它
-- {{Jref java.util.Arrays#parallelPrefix}} —— 不是每个位置独立填，而是要"累积"时用
+- {{Jref java.util.Arrays#parallelPrefix}} —— 不是每个位置独立填，而是要「累积」时用
 - {{Jref java.util.Arrays#parallelSort}} —— 同一拨并行批量操作

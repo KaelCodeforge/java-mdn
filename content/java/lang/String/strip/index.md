@@ -5,7 +5,7 @@ compat: java.lang.String#strip
 
 # strip()
 
-`String` 的 **`strip()`** 方法去掉字符串首尾的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，所以全角空格这类"看起来是空格"的字符也能去掉。
+`String` 的 **`strip()`** 方法去掉字符串首尾的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，所以全角空格这类「看起来是空格」的字符也能去掉。
 
 ```java
 public String strip()
@@ -76,5 +76,5 @@ System.out.println("全角空格 U+3000：length " + full.length() + " -> " + fu
 
 - {{Jref java.lang.String#trim}} —— 老的去空白方法，判定范围与 `strip()` 不同
 - {{Jref java.lang.String#stripLeading}} / {{Jref java.lang.String#stripTrailing}} —— 只去一侧
-- {{Jref java.lang.String#isBlank}} —— 只判断"是不是全空白"，不返回新字符串
+- {{Jref java.lang.String#isBlank}} —— 只判断「是不是全空白」，不返回新字符串
 - {{Jref java.lang.String#replace}} —— 去掉字符串内部的空白

@@ -46,7 +46,7 @@ public String toUpperCase(Locale locale)
 
 **不是 case folding**
 
-大小写转换不等于"忽略大小写比较"：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆：`İ` 转小写是 `i` 加结合上加点，再转大写得到 `I` 加结合上加点，已经不是原来的单个 `İ`。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toUpperCase().equals(t.toUpperCase())` 代替——映射规则不同，结论就可能不同。
+大小写转换不等于「忽略大小写比较」：真正意义上的 case folding（`ß` ↔ `ss` 双向等价）这里没有实现，映射也不保证可逆：`İ` 转小写是 `i` 加结合上加点，再转大写得到 `I` 加结合上加点，已经不是原来的单个 `İ`。要判断两个字符串忽略大小写是否相等，用 {{Jref java.lang.String#equalsIgnoreCase}} / {{Jref java.lang.String#compareToIgnoreCase}}，别拿 `s.toUpperCase().equals(t.toUpperCase())` 代替——映射规则不同，结论就可能不同。
 
 **无变化时返回原对象（实现细节）**
 
@@ -113,7 +113,7 @@ locale 决定用哪套规则，怎么选：
 | 传什么 | 什么时候用 |
 |---|---|
 | `Locale.ROOT` | **默认答案**。语言中立，任何机器结果一致；机器消费场景一律用它 |
-| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当"更具体的 ROOT"没有额外好处 |
+| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当「更具体的 ROOT」没有额外好处 |
 | `Locale.forLanguageTag("tr-TR")` | 语言/地区来自配置、`Accept-Language`、BCP 47 标签时，它直接接受 `tr-TR` 这种写法 |
 | `new Locale("tr", "TR")` | 老写法，与上一行等价；新代码用 `forLanguageTag` 更省事 |
 

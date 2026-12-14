@@ -21,7 +21,7 @@ public char[] toCharArray()
 "ab".toCharArray() == "ab".toCharArray()   // false
 ```
 
-所以"改字符串"的正确姿势是先转数组、改完再用 `new String(arr)` 换回来；直接改数组和原字符串没有任何关系。这也是 `String` 不可变的边界——数组是可变的，字符串不是。
+所以「改字符串」的正确姿势是先转数组、改完再用 `new String(arr)` 换回来；直接改数组和原字符串没有任何关系。这也是 `String` 不可变的边界——数组是可变的，字符串不是。
 
 几个容易混淆的点：
 

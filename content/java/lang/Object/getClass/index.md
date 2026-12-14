@@ -5,7 +5,7 @@ compat: java.lang.Object#getClass
 
 # getClass()
 
-返回对象**运行时**的 `Class` 对象——`Object` 上是 `final` 的，谁也覆写不了，所以拿它判断类型不会被"骗"，而 `instanceof` 会被子类命中。
+返回对象**运行时**的 `Class` 对象——`Object` 上是 `final` 的，谁也覆写不了，所以拿它判断类型不会被「骗」，而 `instanceof` 会被子类命中。
 
 ```java
 public final native Class<?> getClass()

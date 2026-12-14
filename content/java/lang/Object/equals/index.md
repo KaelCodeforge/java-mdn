@@ -5,7 +5,7 @@ compat: java.lang.Object#equals
 
 # equals()
 
-判断本对象与 `obj` 是否"相等"。`Object` 的默认实现就是 `==`：**同一个对象才相等**；需要按内容比较的类（`String`、`Integer`……）自己覆写。
+判断本对象与 `obj` 是否「相等」。`Object` 的默认实现就是 `==`：**同一个对象才相等**；需要按内容比较的类（`String`、`Integer`……）自己覆写。
 
 ```java
 public boolean equals(Object obj)
@@ -13,7 +13,7 @@ public boolean equals(Object obj)
 
 ## 返回值
 
-`boolean`。默认实现下只有 `this == obj` 时为 `true`，`obj` 为 `null` 也是 `false`；覆写后由类的"相等"定义决定。
+`boolean`。默认实现下只有 `this == obj` 时为 `true`，`obj` 为 `null` 也是 `false`；覆写后由类的「相等」定义决定。
 
 **默认实现比的是身份**
 
@@ -45,7 +45,7 @@ System.out.println("内容相同的两个 String equals -> " + s1.equals(s2)
 - **一致**：参与比较的字段没变，反复调用的结果就不能变。
 - **不认 `null`**：`x.equals(null)` 永远是 `false`，而不是抛异常。
 
-覆写 `equals` 时，`instanceof` 一次就同时挡掉"类型不对"和 `null`；先判 `this == other` 是廉价的快速路径：
+覆写 `equals` 时，`instanceof` 一次就同时挡掉「类型不对」和 `null`；先判 `this == other` 是廉价的快速路径：
 
 <!-- doctest java/lang/Object/ObjectBasics.java#equals-contract -->
 ```java

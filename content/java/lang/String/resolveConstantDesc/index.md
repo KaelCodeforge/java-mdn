@@ -22,7 +22,7 @@ public String resolveConstantDesc(MethodHandles.Lookup lookup)
 
 接收者本身，同一个对象引用，不抛异常。
 
-它是 `ConstantDesc` 接口的方法：给定查找上下文，把这个"常量描述"变成实际能用的值。`String` 不需要链接也不需要在类里查什么，`this` 已经是最终值，所以方法体等于 `return this`。
+它是 `ConstantDesc` 接口的方法：给定查找上下文，把这个「常量描述」变成实际能用的值。`String` 不需要链接也不需要在类里查什么，`this` 已经是最终值，所以方法体等于 `return this`。
 
 与 {{Jref java.lang.String#describeConstable}} 互逆：那边给出描述，这边把描述还原成值。对 `String` 来说这一来一回没有任何变换，纯粹是让 `String` 满足常量 API 的接口约定。
 
@@ -55,4 +55,4 @@ System.out.println("实现了 ConstantDesc   -> " + (target instanceof java.lang
 ## 参见
 
 - {{Jref java.lang.String#describeConstable}} —— 反方向：拿到 `Optional` 形式的常量描述
-- {{Jref java.lang.String#intern}} —— 与"常量语义"相关的字符串池
+- {{Jref java.lang.String#intern}} —— 与「常量语义」相关的字符串池

@@ -30,7 +30,7 @@ public boolean addAll(int, java.util.Collection<? extends E>)
 | `c` 里至少有一个元素 | `true` |
 | `c` 是空集合 | `false`——列表没变 |
 
-返回 `false` 不代表失败，只代表"什么都没变"。
+返回 `false` 不代表失败，只代表「什么都没变」。
 
 ## 异常
 
@@ -39,7 +39,7 @@ public boolean addAll(int, java.util.Collection<? extends E>)
 | `c` 为 `null` | `NullPointerException` |
 | `index < 0` 或 `index > size()` | `IndexOutOfBoundsException` |
 
-还有一个隐蔽的情况：`list.addAll(list)` 是**合法**的，会把列表复制一份接在自己后面（`addAll(Collection)` 版）。带下标的 `list.addAll(1, list)` 也会按"先取快照再插入"的方式工作，结果是把一段副本插进自己中间、长度翻倍——能跑，但基本没人想要这个效果。
+还有一个隐蔽的情况：`list.addAll(list)` 是**合法**的，会把列表复制一份接在自己后面（`addAll(Collection)` 版）。带下标的 `list.addAll(1, list)` 也会按「先取快照再插入」的方式工作，结果是把一段副本插进自己中间、长度翻倍——能跑，但基本没人想要这个效果。
 
 ## 示例
 
@@ -56,7 +56,7 @@ System.out.println("传空集合也返回: " + target.addAll(new ArrayList<Strin
 ```
 <!-- /doctest -->
 
-返回值是"有没有变"：塞了元素给 `true`，塞空集合给 `false`。
+返回值是「有没有变」：塞了元素给 `true`，塞空集合给 `false`。
 
 **插到中间**
 

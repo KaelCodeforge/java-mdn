@@ -5,7 +5,7 @@ compat: java.lang.String#length
 
 # length()
 
-`String` 的 **`length()`** 方法返回字符串的长度，单位是 UTF-16 **代码单元**（`char`）的个数，而不是"肉眼看到的字符数"。
+`String` 的 **`length()`** 方法返回字符串的长度，单位是 UTF-16 **代码单元**（`char`）的个数，而不是「肉眼看到的字符数」。
 
 ```java
 public int length()
@@ -26,7 +26,7 @@ public int length()
 | `😀` | U+1F600 | 2 | 需要代理对（surrogate pair） |
 | `𠮷` | U+20BB7 | 2 | 同上，部分生僻汉字在 BMP 之外 |
 
-所以 `length()` 数的是"下标上限"，不是"字符数"：
+所以 `length()` 数的是「下标上限」，不是「字符数」：
 
 - 只关心有没有内容，用 {{Jref java.lang.String#isEmpty}}，它等价于 `length() == 0`。
 - 要按真正的字符计数，用 {{Jref java.lang.String#codePointCount}}：`s.codePointCount(0, s.length())`。

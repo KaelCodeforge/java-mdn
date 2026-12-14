@@ -20,7 +20,7 @@ public static String toString(Object, String)
 <dt><code>o</code></dt>
 <dd>要转成字符串的对象，可以为 <code>null</code>。</dd>
 <dt><code>nullDefault</code></dt>
-<dd><code>o</code> 为 <code>null</code> 时返回的替代文本，比如 <code>"(未知)"</code>、<code>"-"</code>、<code>""</code>。</dd>
+<dd><code>o</code> 为 <code>null</code> 时返回的替代文本，比如 <code>「(未知)」</code>、<code>"-"</code>、<code>""</code>。</dd>
 </dl>
 
 ## 返回值

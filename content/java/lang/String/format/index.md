@@ -62,9 +62,9 @@ public static String format(Locale l, String format, Object... args)
 | `format(Locale.US, fmt, args)` | 你给的那个，与机器无关 |
 | `format((Locale) null, fmt, args)` | **不做本地化**，实测与 `Locale.ROOT` 一致，不跟随默认 |
 
-第三行是最容易搞错的一条：`null` 不等于"用默认 Locale"。javadoc 的原话是 *no localization is applied*，示例里把默认 Locale 改成 `Locale.GERMANY` 再对比，`null` 的结果依然是 `1,234.50` 而不是 `1.234,50`。
+第三行是最容易搞错的一条：`null` 不等于「用默认 Locale」。javadoc 的原话是 *no localization is applied*，示例里把默认 Locale 改成 `Locale.GERMANY` 再对比，`null` 的结果依然是 `1,234.50` 而不是 `1.234,50`。
 
-另外，`null` 必须转型：`String.format(null, "%s", "x")` **编译不过**，两个重载都匹配，报"对 format 的引用不明确"。
+另外，`null` 必须转型：`String.format(null, "%s", "x")` **编译不过**，两个重载都匹配，报「对 format 的引用不明确」。
 
 **输出要稳定的地方一律显式传 `Locale`**：协议报文、CSV、文件名、日志解析、单元测试断言。`Locale.ROOT` 或 `Locale.US` 都行，关键是别依赖机器；只给人看的控制台提示可以跟随默认。
 
@@ -130,7 +130,7 @@ System.out.println("多余参数被忽略 -> " + String.format("%s", "a", "b"));
 public static String format(Locale l, String format, Object... args)
 ```
 
-参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`l` 传 `(Locale) null` 得到的是"不做本地化"的结果，不是默认 Locale 的结果。
+参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`l` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。
 
 <!-- doctest java/lang/String/StaticFactory.java#format-locale -->
 ```java
@@ -172,6 +172,6 @@ System.out.println("索引参数       -> " + String.format("%1$s-%1$s-%2$s", "a
 ## 参见
 
 - {{Jref java.lang.String#formatted}} —— 实例方法版，输出与 `format` 相同
-- {{Jref java.lang.String#valueOf-Object}} —— 只要"最短的正确表示"、不要格式控制时用它
+- {{Jref java.lang.String#valueOf-Object}} —— 只要「最短的正确表示」、不要格式控制时用它
 - {{Jref java.lang.String#toUpperCase-Locale}} —— 大小写转换同样受 `Locale` 影响
 - {{Jref java.lang.String#join-CharSequence-CharSequence}} —— 纯拼接不需要格式串，它更直接

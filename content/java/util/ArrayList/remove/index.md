@@ -28,7 +28,7 @@ public E remove(int)
 | 重载 | 返回值 | 没成功时 |
 |---|---|---|
 | `remove(Object)` | 是否真的删掉了（`boolean`） | 返回 `false`，不抛异常 |
-| `remove(int)` | **被删掉的那个元素**（`E`） | 越界直接抛异常，没有"返回 null 表示失败" |
+| `remove(int)` | **被删掉的那个元素**（`E`） | 越界直接抛异常，没有「返回 null 表示失败」 |
 
 `remove(int)` 返回旧值这点很实用：可以一边删一边用。
 
@@ -98,7 +98,7 @@ System.out.println("改用 iterator().remove() 才安全: " + unsafe);
 ```
 <!-- /doctest -->
 
-增强 `for` 循环背后是迭代器，列表被"绕过迭代器"改动后，迭代器下一次取元素就抛 `ConcurrentModificationException`。正确做法是用迭代器自己的 `remove()`，或者干脆用 {{Jref java.util.ArrayList#removeIf}}。
+增强 `for` 循环背后是迭代器，列表被「绕过迭代器」改动后，迭代器下一次取元素就抛 `ConcurrentModificationException`。正确做法是用迭代器自己的 `remove()`，或者干脆用 {{Jref java.util.ArrayList#removeIf}}。
 
 **`Integer` 列表的重载陷阱**
 

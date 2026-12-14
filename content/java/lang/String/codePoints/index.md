@@ -15,7 +15,7 @@ public IntStream codePoints()
 
 `java.util.stream.IntStream`，元素个数等于 `codePointCount(0, length())`。无参数，不抛异常；流延迟计算，只能消费一次。
 
-`codePoints()` 是处理"字符"而不是"代码单元"的流式入口：代理对在流里只出现一次，值就是完整码点。同一个 emoji 在三个 API 上的表现：
+`codePoints()` 是处理「字符」而不是「代码单元」的流式入口：代理对在流里只出现一次，值就是完整码点。同一个 emoji 在三个 API 上的表现：
 
 | 调用 | `"a😀"` |
 |---|---|

@@ -5,7 +5,7 @@ compat: java.util.ArrayList#constructors
 
 # ArrayList(...)
 
-`ArrayList` 的 **三个构造器** 决定"起步时的容量从哪来"。它们都只准备一个空壳，一个元素都不放。
+`ArrayList` 的 **三个构造器** 决定「起步时的容量从哪来」。它们都只准备一个空壳，一个元素都不放。
 
 ```java
 public ArrayList()
@@ -30,7 +30,7 @@ public ArrayList(int)
 | `new ArrayList<>(16)` | 立刻分配长度 16 的数组 | 已经知道个大概数量，尤其要装几万个元素 |
 | `new ArrayList<>(other)` | 长度 `other.size()` 的数组，元素直接拷进来 | 把长度固定的列表变成可变的 |
 
-`new ArrayList<>(16)` 之后 `size()` 是 **0** 而不是 16——容量只是"预留了这么多格子"。
+`new ArrayList<>(16)` 之后 `size()` 是 **0** 而不是 16——容量只是「预留了这么多格子」。
 
 ## 异常
 

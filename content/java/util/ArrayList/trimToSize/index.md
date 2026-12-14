@@ -11,7 +11,7 @@ compat: java.util.ArrayList#trimToSize
 public void trimToSize()
 ```
 
-它只动容量，不动内容：`size()` 和元素顺序完全不变，只是"还能再放几个而不扩容"变成 0。下一次 `add` 会重新触发扩容。
+它只动容量，不动内容：`size()` 和元素顺序完全不变，只是「还能再放几个而不扩容」变成 0。下一次 `add` 会重新触发扩容。
 
 ## 什么时候用
 

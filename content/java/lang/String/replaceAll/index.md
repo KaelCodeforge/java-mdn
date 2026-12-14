@@ -24,15 +24,15 @@ public String replaceAll(String regex, String replacement)
 
 替换后的字符串。没有任何匹配时返回**原对象本身**。正则语法错误抛 `PatternSyntaxException`；替换串里的组引用非法时抛 `IllegalArgumentException` 或 `IndexOutOfBoundsException`。
 
-**第一个坑是双反斜杠。** Java 字符串字面量里的 `\\` 是一个反斜杠，而正则里要写 `\.` 才能表示"字面的句号"。两层转义叠起来：源码里的 `"\\."` 是运行时的正则 `\.`（字面的句号），源码里的 `"\\\\"` 是运行时的正则 `\\`（字面的反斜杠）。
+**第一个坑是双反斜杠。** Java 字符串字面量里的 `\\` 是一个反斜杠，而正则里要写 `\.` 才能表示「字面的句号」。两层转义叠起来：源码里的 `"\\."` 是运行时的正则 `\.`（字面的句号），源码里的 `"\\\\"` 是运行时的正则 `\\`（字面的反斜杠）。
 
-所以 `"a.b.c".replaceAll(".", "-")` 得到 `-----`——`.` 匹配任意字符，每个字符都被换掉；`"a.b.c".replaceAll("\\.", "-")` 才是 `a-b-c`。懒得数反斜杠时用 `Pattern.quote(s)`，它把任意字符串包成字面量正则，例如 `replaceAll(Pattern.quote("."), "-")`。只想做字面量替换，直接用 {{Jref java.lang.String#replace-CharSequence-CharSequence}}，压根不用管转义。
+所以 `"a.b.c".replaceAll(".", "-")` 得到 `-----`：`.` 匹配任意字符，每个字符都被换掉；`"a.b.c".replaceAll("\\.", "-")` 才是 `a-b-c`。懒得数反斜杠时用 `Pattern.quote(s)`，它把任意字符串包成字面量正则，例如 `replaceAll(Pattern.quote("."), "-")`。只想做字面量替换，直接用 {{Jref java.lang.String#replace-CharSequence-CharSequence}}，压根不用管转义。
 
 **第二个坑是替换串里的 `$` 和 `\`。** 它们不是普通字符：`$1` 取第 1 个组，`\` 让下一个字符失去特殊含义。
 
 - `$` 后面没跟合法组号 → `IllegalArgumentException: Illegal group reference`
 - 组号超出范围（正则里只有 1 个组，却写 `$2`）→ `IndexOutOfBoundsException: No group 2`
-- `\1` 不是"第 1 组"，它表示转义字符 `1`，结果就是字面的 `1`
+- `\1` 不是「第 1 组」，它表示转义字符 `1`，结果就是字面的 `1`
 - 想输出字面的 `$` 或 `\`，写 `\$`、`\\`，或用 `Matcher.quoteReplacement(s)`
 
 **性能。** 每次调用都会 `Pattern.compile(regex)` 再匹配一次，没有任何缓存。循环里对同一模式反复替换时，先在循环外 `Pattern.compile` 一次、再用 `matcher(...).replaceAll(...)`，能省掉重复编译。（`String.split`、`String.matches` 也是同样情况。）

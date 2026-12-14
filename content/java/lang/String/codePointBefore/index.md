@@ -5,7 +5,7 @@ compat: java.lang.String#codePointBefore
 
 # codePointBefore()
 
-`String` 的 **`codePointBefore(int)`** 方法返回指定下标**之前**那个字符的 Unicode 码点。下标指向字符的"后面"，所以最小合法值是 `1` 而不是 `0`。
+`String` 的 **`codePointBefore(int)`** 方法返回指定下标**之前**那个字符的 Unicode 码点。下标指向字符的「后面」，所以最小合法值是 `1` 而不是 `0`。
 
 ```java
 public int codePointBefore(int index)
@@ -15,7 +15,7 @@ public int codePointBefore(int index)
 
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>代码单元下标，合法范围 <code>1</code> 到 <code>length()</code>。它表示"光标位置"，返回的是光标左边那个字符。传 <code>0</code> 或大于 <code>length()</code> 抛 <code>StringIndexOutOfBoundsException</code>。</dd>
+<dd>代码单元下标，合法范围 <code>1</code> 到 <code>length()</code>。它表示「光标位置」，返回的是光标左边那个字符。传 <code>0</code> 或大于 <code>length()</code> 抛 <code>StringIndexOutOfBoundsException</code>。</dd>
 </dl>
 
 ## 返回值
@@ -31,11 +31,11 @@ public int codePointBefore(int index)
 
 所以 `s.codePointBefore(s.length())` 是取最后一个字符，这种方式很常用；而 `s.codePointBefore(0)` 一定抛异常，因为 `0` 之前没有字符。
 
-代理对的判定是"回头看"：如果 `index - 1` 是低代理并且 `index - 2` 是高代理，两个代码单元合成一个码点返回；否则只返回 `index - 1` 那一个 `char`。于是 `"a😀"` 上 `codePointBefore(3)` 得到完整的 U+1F600，而 `codePointBefore(2)` 只得到高代理 `0xD83D`——半截不是合法码点。
+代理对的判定是「回头看」：如果 `index - 1` 是低代理并且 `index - 2` 是高代理，两个代码单元合成一个码点返回；否则只返回 `index - 1` 那一个 `char`。于是 `"a😀"` 上 `codePointBefore(3)` 得到完整的 U+1F600，而 `codePointBefore(2)` 只得到高代理 `0xD83D`——半截不是合法码点。
 
 逆序遍历整个字符串就是 `for (int i = s.length(); i > 0; i -= Character.charCount(s.codePointBefore(i)))`。
 
-顺带提醒：`String` 没有 `codePointBefore` 对应的"从末尾数第 n 个"方法，要拿某个码点下标用 {{Jref java.lang.String#offsetByCodePoints}}。
+顺带提醒：`String` 没有 `codePointBefore` 对应的「从末尾数第 n 个」方法，要拿某个码点下标用 {{Jref java.lang.String#offsetByCodePoints}}。
 
 ## 示例
 

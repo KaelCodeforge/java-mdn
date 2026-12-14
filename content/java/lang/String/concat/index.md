@@ -38,7 +38,7 @@ public String concat(String str)
 
 - **`null` 的处理不一样**。`s.concat(null)` 抛 `NullPointerException`，而 `s + null` 得到 `"snull"`（`+` 会把 `null` 转成字符串 `"null"`）。参数可能为空时，`+` 更省事。
 - **循环里不要用**。每次调用都要分配「当前长度 + 新长度」的数组并复制，n 次拼接累计是 O(n²) 的复制量。拼多段用 `StringBuilder`，或者一次性的 {{Jref java.lang.String#join-CharSequence-CharSequence}}。
-- **只接受 `String`**。想要"拼任意对象"的效果，先 `String.valueOf(obj)`，注意 `null` 会变成 `"null"`。
+- **只接受 `String`**。想要「拼任意对象」的效果，先 `String.valueOf(obj)`，注意 `null` 会变成 `"null"`。
 
 ## 示例
 

@@ -5,7 +5,7 @@ compat: java.util.Arrays#deepToString
 
 # deepToString()
 
-`Arrays` 的 **`deepToString`** 递归打印**任意层数**的数组：`int[][]` 变成 `[[1, 2], [3, 4]]`。它只有一个签名，接受 `Object[]`——`int[][]` 的元素是 `int[]`，可以装进 `Object[]`；而一维 `int[]` 不是 `Object[]`，根本传不进来。
+`Arrays` 的 **`deepToString`** 递归打印**任意层数**的数组：`int[][]` 变成 `[[1, 2], [3, 4]]`。它只有一个签名，只接受 `Object[]`。`int[][]` 的元素是 `int[]`，能装进 `Object[]`；而一维 `int[]` 不是 `Object[]`，根本传不进来。
 
 ```java
 public static String deepToString(Object[] a)
@@ -29,7 +29,7 @@ public static String deepToString(Object[] a)
 | `Object[]` 套 `String[]` | 内层打印成地址 | 全部展开 |
 | 自引用数组（`a[0] = a`） | 无限递归 / 栈溢出 | 输出 `[...]` 停住 |
 
-自引用的处理是这个方法独有的：实现里维护一个"已见过"的数组清单，再次遇到同一个数组时输出 `[...]`，而不是无限递归。这也是 Javadoc 明确保证的行为。
+自引用的处理是这个方法独有的：实现里维护一个「已见过」的数组清单，再次遇到同一个数组时输出 `[...]`，而不是无限递归。这也是 Javadoc 明确保证的行为。
 
 一维基本类型数组用它纯属碰壁：`deepToString(int[])` 直接编译失败。一维数组的打印永远是 {{Jref java.util.Arrays#toString}} 的活儿，两者不要混。
 
@@ -60,7 +60,7 @@ System.out.println("自引用 -> " + Arrays.deepToString(self));
 ```
 <!-- /doctest -->
 
-`self[0] = self` 让数组"包含自己"。`deepToString` 识别出循环，用 `[...]` 收尾；这个场景交给 `Arrays.toString` 就没有输出了。
+`self[0] = self` 让数组「包含自己」。`deepToString` 识别出循环，用 `[...]` 收尾；这个场景交给 `Arrays.toString` 就没有输出了。
 
 ## 版本兼容性
 

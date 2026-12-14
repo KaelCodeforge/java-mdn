@@ -30,7 +30,7 @@ JDK 里 `endsWith` 的实现只有一行：`return startsWith(suffix, value.leng
 | 后缀比本串长 | `false` | `toffset` 算出来是负数，`startsWith` 对负偏移直接返回 `false` |
 | 后缀为 `null` | 抛 `NullPointerException` | 先求 `suffix.length()` 就炸了 |
 
-后缀必须贴着字符串末尾，不是"最后一个完整单词"：`"report.final.pdf".endsWith("report")` 是 `false`。按扩展名判断时也别忘了点号，`endsWith("pdf")` 会把 `"notpdf"` 也算命中。它不忽略大小写：`"IMG.JPG".endsWith(".jpg")` 是 `false`，需要先把两边 `toLowerCase()`。
+后缀必须贴着字符串末尾，不是「最后一个完整单词」：`"report.final.pdf".endsWith("report")` 是 `false`。按扩展名判断时也别忘了点号，`endsWith("pdf")` 会把 `"notpdf"` 也算命中。它不忽略大小写：`"IMG.JPG".endsWith(".jpg")` 是 `false`，需要先把两边 `toLowerCase()`。
 
 ## 示例
 
@@ -81,4 +81,4 @@ System.out.println("\"abc\".startsWith(\"abcd\")       -> " + "abc".startsWith("
 - {{Jref java.lang.String#startsWith-String}} —— 判断开头
 - {{Jref java.lang.String#startsWith-String-int}} —— `endsWith` 内部调用的就是它
 - {{Jref java.lang.String#lastIndexOf-String}} —— 需要结尾那一段的下标时用它
-- {{Jref java.lang.String#contains}} —— 判断"出现在任意位置"
+- {{Jref java.lang.String#contains}} —— 判断「出现在任意位置」

@@ -25,7 +25,7 @@ public static final Comparator<String> CASE_INSENSITIVE_ORDER
 
 - 排序、分组、忽略大小写的去重：正确且高效。
 - 当 `TreeMap` / `TreeSet` 的比较器：`"apple"` 和 `"APPLE"` 会被当成**同一个键**，后写入的值覆盖前一个。这通常不是想要的，用之前先想清楚。
-- 判断两个字符串是否"相等"：仍然用 {{Jref java.lang.String#equalsIgnoreCase}}，别用 `compare(...) == 0` 代替。
+- 判断两个字符串是否「相等」：仍然用 {{Jref java.lang.String#equalsIgnoreCase}}，别用 `compare(...) == 0` 代替。
 
 常见用法：`Arrays.sort(words, String.CASE_INSENSITIVE_ORDER)`、`Collections.sort(list, ...)`、`stream.sorted(String.CASE_INSENSITIVE_ORDER)`、`new TreeMap<>(String.CASE_INSENSITIVE_ORDER)`。`Arrays.sort(Object[])` 是稳定排序，`compare` 为 `0` 的元素保留输入顺序。它**不处理 `null`**：`compare(null, "a")` 抛 `NullPointerException`，要让 `null` 排在前面得包一层 `Comparator.nullsFirst(...)`。
 

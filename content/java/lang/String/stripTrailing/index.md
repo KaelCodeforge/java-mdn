@@ -75,4 +75,4 @@ System.out.println("abc\\u00A0：stripTrailing 长度 " + "abc\u00A0".stripTrail
 - {{Jref java.lang.String#strip}} —— 两端都删，空白判定口径相同
 - {{Jref java.lang.String#stripLeading}} —— 对称的另一侧
 - {{Jref java.lang.String#trim}} —— 老方法，判定范围更窄
-- {{Jref java.lang.String#isBlank}} —— 判断"是不是全空白"
+- {{Jref java.lang.String#isBlank}} —— 判断「是不是全空白」

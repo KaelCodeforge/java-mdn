@@ -53,7 +53,7 @@ System.out.println("转字符串: " + Arrays.stream(arr).mapToObj(String::valueO
 ```
 <!-- /doctest -->
 
-`sum()` 是 `IntStream` 专属的终端操作，对象流的 `Stream` 上没有它。第二行演示"数值 → 字符串"的走法：`mapToObj` 把 `int` 装箱映射成 `String`，再 `collect(Collectors.joining())` 拼接。
+`sum()` 是 `IntStream` 专属的终端操作，对象流的 `Stream` 上没有它。第二行演示「数值 → 字符串」的走法：`mapToObj` 把 `int` 装箱映射成 `String`，再 `collect(Collectors.joining())` 拼接。
 
 **只取一段**
 

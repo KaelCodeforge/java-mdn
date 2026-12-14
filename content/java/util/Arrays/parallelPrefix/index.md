@@ -5,7 +5,7 @@ compat: java.util.Arrays#parallelPrefix
 
 # parallelPrefix()
 
-`Arrays` 的 **`parallelPrefix`** 对数组做**原地前缀累积**：填完后每个位置是"从头到这里的累积值"。求前缀和是最典型的用法——`{1, 2, 3, 4}` 变成 `{1, 3, 6, 10}`。
+`Arrays` 的 **`parallelPrefix`** 对数组做**原地前缀累积**：填完后每个位置是「从头到这里的累积值」。求前缀和是最典型的用法——`{1, 2, 3, 4}` 变成 `{1, 3, 6, 10}`。
 
 ```java
 public static void parallelPrefix(int[] array, IntBinaryOperator op)
@@ -37,9 +37,9 @@ public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryO
 | `{1, 2, 3, 4}` | `*` | `{1, 2, 6, 24}` |
 | `{1, 2, 3, 4, 5}`，区间 `[1, 4)` | `*` | `{1, 1, 2, 6, 5}` |
 
-为什么要并行？前缀和看起来是纯串行的：`a[1] += a[0]`，`a[2] += a[1]`……但存在分块算法：先把每块内部各算一遍，再把"块间累积"一次性加到右侧块上。两个步骤各自可并行，所以 `parallelPrefix` 对大数组的收益是真实的——前提是 `op` 满足结合律，否则分块算法算出的结果就是错的。
+为什么要并行？前缀和看起来是纯串行的：`a[1] += a[0]`，`a[2] += a[1]`……但存在分块算法：先把每块内部各算一遍，再把「块间累积」一次性加到右侧块上。两个步骤各自可并行，所以 `parallelPrefix` 对大数组的收益是真实的——前提是 `op` 满足结合律，否则分块算法算出的结果就是错的。
 
-**`op` 的求值方向**：Javadoc 保证 `left` 是"更靠前的累积"，`right` 是"更靠后的元素"。所以 `(left, right) -> left - right` 的减法虽然有严格的结果定义，但减法不满足结合律，并行下结果不可信——不要用。
+**`op` 的求值方向**：Javadoc 保证 `left` 是「更靠前的累积」，`right` 是「更靠后的元素」。所以 `(left, right) -> left - right` 的减法虽然有严格的结果定义，但减法不满足结合律，并行下结果不可信——不要用。
 
 对象数组版注意：运算会改变元素吗？`BinaryOperator<String>` 做 `(a, b) -> a + b` 生成新 `String`，安全；但拿可变对象做原地修改型运算，多线程下就是在裸奔。
 

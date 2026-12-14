@@ -17,7 +17,7 @@ public void sort(java.util.Comparator<? super E>)
 
 <dl class="api-list">
 <dt><code>c</code></dt>
-<dd>比较器，返回负数表示"第一个排前面"。传 <code>null</code> 就用元素的自然顺序。比较器得讲规矩：自己和自己比要给 0，a 排在 b 前、b 排在 c 前时 a 也必须排在 c 前。不满足时排序结果不可预测，甚至抛 <code>IllegalArgumentException</code>。</dd>
+<dd>比较器，返回负数表示「第一个排前面」。传 <code>null</code> 就用元素的自然顺序。比较器得讲规矩：自己和自己比要给 0，a 排在 b 前、b 排在 c 前时 a 也必须排在 c 前。不满足时排序结果不可预测，甚至抛 <code>IllegalArgumentException</code>。</dd>
 </dl>
 
 ## 返回值

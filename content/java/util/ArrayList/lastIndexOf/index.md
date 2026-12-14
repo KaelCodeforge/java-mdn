@@ -28,7 +28,7 @@ public int lastIndexOf(Object)
 | 没找到 | `-1` |
 | 只有一个匹配 | 和 `indexOf` 相同 |
 
-`indexOf(o) == lastIndexOf(o)` 是"这个元素只出现一次"的简便判据（都为 `-1` 时说明一次都没出现）。
+`indexOf(o) == lastIndexOf(o)` 是「这个元素只出现一次」的简便判据（都为 `-1` 时说明一次都没出现）。
 
 ## 示例
 

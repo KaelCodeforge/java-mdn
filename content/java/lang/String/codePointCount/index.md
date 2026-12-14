@@ -5,7 +5,7 @@ compat: java.lang.String#codePointCount
 
 # codePointCount()
 
-`String` 的 **`codePointCount(int, int)`** 方法数出一个下标区间里有几个 Unicode 码点，也就是"肉眼看到几个字符"。
+`String` 的 **`codePointCount(int, int)`** 方法数出一个下标区间里有几个 Unicode 码点，也就是「肉眼看到几个字符」。
 
 ```java
 public int codePointCount(int beginIndex, int endIndex)
@@ -31,7 +31,7 @@ public int codePointCount(int beginIndex, int endIndex)
 几个边界值得实测记住：
 
 - **空区间返回 0**：`codePointCount(2, 2)` 是 `0`，不抛异常。
-- **区间切在代理对中间，两半各算 1 个**。`"a😀b"` 的 `codePointCount(1, 2)` 只覆盖高代理、`codePointCount(2, 3)` 只覆盖低代理，两次都返回 `1`——它数的是"区间里有多少个码点"，不是"完整的字符"。
+- **区间切在代理对中间，两半各算 1 个**。`"a😀b"` 的 `codePointCount(1, 2)` 只覆盖高代理、`codePointCount(2, 3)` 只覆盖低代理，两次都返回 `1`——它数的是「区间里有多少个码点」，不是「完整的字符」。
 - **抛的是父类异常**：参数非法时抛 `IndexOutOfBoundsException`，而不是 `StringIndexOutOfBoundsException`（`substring` 这类按单下标工作的方法抛的是后者）。
 - **开销是 O(n)**。别在循环里反复调用它来计算长度，提前算一次存起来。
 

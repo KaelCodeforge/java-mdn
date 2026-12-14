@@ -5,7 +5,7 @@ compat: java.lang.Object#finalize
 
 # finalize()
 
-GC 决定回收对象前调用一次的"清理钩子"。**已废弃**，任何正确性都不该建立在它身上。
+GC 决定回收对象前调用一次的「清理钩子」。**已废弃**，任何正确性都不该建立在它身上。
 
 ```java
 protected void finalize() throws Throwable
@@ -40,4 +40,4 @@ System.out.println("访问级别是 protected：" + Modifier.isProtected(fin.get
 
 ## 参见
 
-- [clone](../clone/) —— 同为 `protected` 约定，同样属于"看得见但不建议碰"的部分
+- [clone](../clone/) —— 同为 `protected` 约定，同样属于「看得见但不建议碰」的部分

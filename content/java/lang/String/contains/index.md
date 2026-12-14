@@ -5,7 +5,7 @@ compat: java.lang.String#contains
 
 # contains()
 
-`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答"能不能找到"，不返回位置。
+`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答「能不能找到」，不返回位置。
 
 ```java
 public boolean contains(CharSequence s)
@@ -22,7 +22,7 @@ public boolean contains(CharSequence s)
 
 找到返回 `true`，找不到返回 `false`。找不到不是异常——只有参数为 `null` 时才抛 `NullPointerException`。
 
-`contains` 只回答"有没有"，不告诉你命中在哪儿；要位置见 {{Jref java.lang.String#indexOf-String}}。
+`contains` 只回答「有没有」，不告诉你命中在哪儿；要位置见 {{Jref java.lang.String#indexOf-String}}。
 
 几个容易忽略的点：
 

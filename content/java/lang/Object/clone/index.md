@@ -5,7 +5,7 @@ compat: java.lang.Object#clone
 
 # clone()
 
-创建并返回本对象的一份拷贝。字段是**按位复制**的"浅拷贝"：字段里的引用（数组、别的对象）只复制引用本身，副本和原对象共享它们。
+创建并返回本对象的一份拷贝。字段是**按位复制**的「浅拷贝」：字段里的引用（数组、别的对象）只复制引用本身，副本和原对象共享它们。
 
 ```java
 protected Object clone() throws CloneNotSupportedException
@@ -17,7 +17,7 @@ protected Object clone() throws CloneNotSupportedException
 
 **protected：默认只能在类内部用**
 
-`Object.clone` 的访问级别是 `protected`，外部代码调不了 `obj.clone()`。想对外提供克隆的类必须自己覆写、放开成 `public`，并实现标记接口 `Cloneable`——没实现它，`super.clone()` 直接抛 `CloneNotSupportedException`。这套机制比构造器复制脆弱得多（不经过构造器、浅拷贝坑、`Cloneable` 与 `clone` 分离），现代代码更多用"复制构造器"或静态工厂替代。
+`Object.clone` 的访问级别是 `protected`，外部代码调不了 `obj.clone()`。想对外提供克隆的类必须自己覆写、放开成 `public`，并实现标记接口 `Cloneable`——没实现它，`super.clone()` 直接抛 `CloneNotSupportedException`。这套机制比构造器复制脆弱得多（不经过构造器、浅拷贝坑、`Cloneable` 与 `clone` 分离），现代代码更多用「复制构造器」或静态工厂替代。
 
 **浅拷贝：引用字段还是同一个**
 

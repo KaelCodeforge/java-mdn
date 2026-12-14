@@ -54,7 +54,7 @@ System.out.println("扩到 5 个: " + Arrays.toString(big));
 ```
 <!-- /doctest -->
 
-这是"数组长度固定"的标准解法：容量不够就 `copyOf` 一个更大的，再把引用指过去。
+这是「数组长度固定」的标准解法：容量不够就 `copyOf` 一个更大的，再把引用指过去。
 
 **缩容：截断，原数组不变**
 
@@ -68,7 +68,7 @@ System.out.println("原数组没变: " + Arrays.toString(small));
 ```
 <!-- /doctest -->
 
-`copyOf` 不修改 `small`，所以"原数组没变"那行输出 `[1, 2, 3]`。
+`copyOf` 不修改 `small`，所以「原数组没变」那行输出 `[1, 2, 3]`。
 
 **换一个数组类型**
 

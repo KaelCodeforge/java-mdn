@@ -17,7 +17,7 @@ public boolean contains(Object)
 
 <dl class="api-list">
 <dt><code>o</code></dt>
-<dd>要找的元素。可以是 <code>null</code>——此时找的是"列表里有没有 <code>null</code> 元素"，结果可能是 <code>true</code>。</dd>
+<dd>要找的元素。可以是 <code>null</code>——此时找的是「列表里有没有 <code>null</code> 元素」，结果可能是 <code>true</code>。</dd>
 </dl>
 
 ## 返回值

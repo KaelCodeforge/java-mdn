@@ -5,7 +5,7 @@ compat: java.util.ArrayList#forEach
 
 # forEach()
 
-`ArrayList` 的 **`forEach`** 把每个元素依次喂给一个 lambda。它是最短的"只读遍历"写法。
+`ArrayList` 的 **`forEach`** 把每个元素依次喂给一个 lambda。它是最短的「只读遍历」写法。
 
 ```java
 public void forEach(java.util.function.Consumer<? super E>)
@@ -55,5 +55,5 @@ list.forEach(this::use);                                      // 最短，不可
 ## 参见
 
 - {{Jref java.util.ArrayList#iterator}} —— 需要中途退出或边遍历边删时用它
-- {{Jref java.util.ArrayList#replaceAll}} —— 遍历的目的如果是"改每个元素"，用它更直接
-- {{Jref java.util.ArrayList#removeIf}} —— 遍历的目的如果是"筛掉一部分"，用它
+- {{Jref java.util.ArrayList#replaceAll}} —— 遍历的目的如果是「改每个元素」，用它更直接
+- {{Jref java.util.ArrayList#removeIf}} —— 遍历的目的如果是「筛掉一部分」，用它

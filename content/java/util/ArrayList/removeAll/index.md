@@ -35,7 +35,7 @@ public boolean removeAll(java.util.Collection<?>)
 |---|---|
 | `c` 为 `null` | `NullPointerException` |
 
-`removeAll(this)` 会清空整个列表（每个元素都在"自己"里）。
+`removeAll(this)` 会清空整个列表（每个元素都在「自己」里）。
 
 ## 示例
 
@@ -59,5 +59,5 @@ System.out.println("批量删掉 b 和 c: " + all);
 ## 参见
 
 - {{Jref java.util.ArrayList#retainAll}} —— 反过来，只留交集
-- {{Jref java.util.ArrayList#removeIf}} —— 条件比"是否在某个集合里"更复杂时用
+- {{Jref java.util.ArrayList#removeIf}} —— 条件比「是否在某个集合里」更复杂时用
 - {{Jref java.util.ArrayList#clear}} —— 全清

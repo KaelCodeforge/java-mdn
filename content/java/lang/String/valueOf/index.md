@@ -54,17 +54,17 @@ public static String valueOf(char[] data, int offset, int count)
 
 **数组不会展开**
 
-`valueOf((Object) arr)` 和字符串拼接 `"x" + arr` 都走 `Object.toString()`，输出 `[I@1b6d3586` 这种「类型 + 哈希」，哈希每次运行都不同。`char[]` 只有在参数的静态类型是 `char[]` 时才被当作字符内容，一转型就退回"打印数组对象"。要看数组内容用 `Arrays.toString(arr)`。
+`valueOf((Object) arr)` 和字符串拼接 `"x" + arr` 都走 `Object.toString()`，输出 `[I@1b6d3586` 这种「类型 + 哈希」，哈希每次运行都不同。`char[]` 只有在参数的静态类型是 `char[]` 时才被当作字符内容，一转型就退回「打印数组对象」。要看数组内容用 `Arrays.toString(arr)`。
 
 **返回的都是新对象**
 
-即便看起来是"现成的"结果也不在字符串池里：`String.valueOf(1) == "1"` 为 `false`，比较一律用 `equals`。`char[]` 版本还会复制数组，调用后改数组不影响已返回的字符串。
+即便看起来是「现成的」结果也不在字符串池里：`String.valueOf(1) == "1"` 为 `false`，比较一律用 `equals`。`char[]` 版本还会复制数组，调用后改数组不影响已返回的字符串。
 
 **与 `+`、`toString()`、`format()` 的分工**
 
 - `"v=" + obj`：转换规则与 `valueOf(Object)` 一致（JLS 15.18.1），实现上会额外建一个 `StringBuilder`。
 - `obj.toString()`：语义相同，少一层 `null` 保护，`obj` 为 `null` 直接崩。
-- `String.format(...)`：需要宽度、精度、千分位、十六进制时用它；`valueOf` 只给"最短的正确表示"，浮点数会出 `1.0E7` 这种科学计数法。
+- `String.format(...)`：需要宽度、精度、千分位、十六进制时用它；`valueOf` 只给「最短的正确表示」，浮点数会出 `1.0E7` 这种科学计数法。
 
 #### 对象与基本类型
 
@@ -76,7 +76,7 @@ public static String valueOf(char[] data, int offset, int count)
 public static String valueOf(Object obj)
 ```
 
-`obj` 为 `null` 时返回字符串 `"null"`；否则返回 `obj.toString()`。日志、错误信息、拼接用户数据这类"不能因为一个 null 就崩"的场合用它，这也是它比 `obj.toString()` 多出来的全部价值。
+`obj` 为 `null` 时返回字符串 `"null"`；否则返回 `obj.toString()`。日志、错误信息、拼接用户数据这类「不能因为一个 null 就崩」的场合用它，这也是它比 `obj.toString()` 多出来的全部价值。
 
 注意别和字面量 `null` 搞混：`valueOf(null)` 选的不是这一版，见通用规则里的 null 表。
 

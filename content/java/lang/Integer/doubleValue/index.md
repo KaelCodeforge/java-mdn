@@ -5,7 +5,7 @@ compat: java.lang.Integer#doubleValue
 
 # doubleValue()
 
-继承自 `Number`：把数值放大成 `double`。`double` 有 53 位尾数，**任何 `int` 都能精确表示**——这是 8 个窄化方法里唯一"无损"的方向。
+继承自 `Number`：把数值放大成 `double`。`double` 有 53 位尾数，**任何 `int` 都能精确表示**——这是 8 个窄化方法里唯一「无损」的方向。
 
 ```java
 public double doubleValue()

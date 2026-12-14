@@ -5,7 +5,7 @@ compat: java.util.Arrays#toString
 
 # toString()
 
-`Arrays` 的 **`toString`** 把数组变成 `[1, 2, 3]` 这样的字符串。它是**一维**数组的打印方法；直接 `System.out.println(array)` 只会输出 `[I@1b6d3586` 这种"类型 + 哈希"，因为数组没覆写 `Object.toString`。
+`Arrays` 的 **`toString`** 把数组变成 `[1, 2, 3]` 这样的字符串。它是**一维**数组的打印方法；直接 `System.out.println(array)` 只会输出 `[I@1b6d3586` 这种「类型 + 哈希」，因为数组没覆写 `Object.toString`。
 
 ```java
 public static String toString(int[] a)
