@@ -71,8 +71,13 @@ function packageDirectory(pkg: string) {
 
 /** 索引页（`/java/` 包清单）的左栏：按页面自己的 h2 / h3 生成目录。
  *  锚点必须和 VitePress 渲染出来的一致，所以用 lib/compat.ts 的 slugify（照抄 markdown-it-anchor 的规则）。
- *  有 h3 的小节展开成一组（子项跳锚点），没有的就一条链接。 */
-function pageDirectory(file: string, url: string) {
+ *  `flat` 把那层 h2 壳去掉、h3 直接顶到一层（包索引页要的就是一行一个功能域，不要多一层折叠）；
+ *  `skip` 里的小节整条不进菜单（「参见」这种收尾小节不值得占一栏）。 */
+function pageDirectory(
+  file: string,
+  url: string,
+  opts: { flat?: boolean; skip?: string[] } = {}
+) {
   const src = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8')
   const nodes: any[] = []
   let fence = false
@@ -94,9 +99,15 @@ function pageDirectory(file: string, url: string) {
       group.items.push({ text, link })
     }
   }
-  return nodes.map((n) =>
-    n.items.length ? { text: n.text, collapsed: false, items: n.items } : { text: n.text, link: n.link }
-  )
+  const skip = new Set(opts.skip ?? [])
+  const menu: any[] = []
+  for (const n of nodes) {
+    if (skip.has(n.text)) continue
+    if (!n.items.length) menu.push({ text: n.text, link: n.link })
+    else if (opts.flat) menu.push(...n.items)
+    else menu.push({ text: n.text, collapsed: false, items: n.items })
+  }
+  return menu
 }
 
 /** 左栏 = 当前面包屑所在那一层的「目录」，不是全站树：
@@ -104,7 +115,7 @@ function pageDirectory(file: string, url: string) {
  *  - 包页（/java/lang/）列这个包的类型，类页（/java/lang/String/）列这个类的成员；
  *  - 首页本身就是入口，不给菜单（没匹配就什么都不渲染）。 */
 const sidebar: Record<string, any[]> = {
-  '/java/': pageDirectory('java/index.md', '/java/'),
+  '/java/': pageDirectory('java/index.md', '/java/', { flat: true, skip: ['参见'] }),
   '/java/lang/': packageDirectory('java.lang'),
   '/java/util/': packageDirectory('java.util'),
 }
