@@ -32,7 +32,7 @@ title: java
 
 | 包 | 内容 |
 |---|---|
-| `java.util` | 集合框架、`Scanner`、`Random`、旧的 `Date`/`Calendar`、`Arrays`/`Collections` |
+| [`java.util`](./util/index.md) | 集合框架、`Scanner`、`Random`、旧的 `Date`/`Calendar`、[`Arrays`](./util/Arrays/index.md)/`Collections` |
 | `java.util.function` | 函数式接口：`Function`、`Supplier`、`Consumer`、`Predicate`（JDK 8） |
 | `java.util.stream` | 流：`Stream`、`Collectors`、`IntStream`（JDK 8） |
 | `java.util.concurrent` | 线程池、`Future`、并发容器、`CountDownLatch` 等同步器 |

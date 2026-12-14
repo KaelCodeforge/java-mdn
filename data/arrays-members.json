@@ -1,0 +1,4461 @@
+{
+  "java.util.Arrays": {
+    "declaration": "public class Arrays extends Object",
+    "simple": "Arrays",
+    "kind": "class",
+    "since": "1.2",
+    "java8": true,
+    "summary": "数组的工具类：排序、查找、复制、填充、比较、转字符串",
+    "members": {
+      "asList": {
+        "name": "asList",
+        "slug": "asList",
+        "params": "T[]",
+        "signature": "public static java.util.List<T> asList(T[])",
+        "returns_type": "java.util.List<T>",
+        "summary": "Returns a fixed-size list backed by the specified array.  (Changes to",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "a",
+            "doc": "the array by which the list will be backed"
+          }
+        ],
+        "returns": "a list view of the specified array",
+        "throws": []
+      },
+      "binarySearch-int-int": {
+        "name": "binarySearch",
+        "slug": "binarySearch-int-int",
+        "params": "int[], int",
+        "signature": "public static int binarySearch(int[], int)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of ints for the specified value using the",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-long-long": {
+        "name": "binarySearch",
+        "slug": "binarySearch-long-long",
+        "params": "long[], long",
+        "signature": "public static int binarySearch(long[], long)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of longs for the specified value using the",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-Object-Object": {
+        "name": "binarySearch",
+        "slug": "binarySearch-Object-Object",
+        "params": "Object[], Object",
+        "signature": "public static int binarySearch(Object[], Object)",
+        "returns_type": "int",
+        "summary": "Searches the specified array for the specified object using the binary",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the search key is not comparable to the elements of the array."
+          }
+        ]
+      },
+      "binarySearch-float-float": {
+        "name": "binarySearch",
+        "slug": "binarySearch-float-float",
+        "params": "float[], float",
+        "signature": "public static int binarySearch(float[], float)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of floats for the specified value using",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>. The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key. Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-short-short": {
+        "name": "binarySearch",
+        "slug": "binarySearch-short-short",
+        "params": "short[], short",
+        "signature": "public static int binarySearch(short[], short)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of shorts for the specified value using",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-char-char": {
+        "name": "binarySearch",
+        "slug": "binarySearch-char-char",
+        "params": "char[], char",
+        "signature": "public static int binarySearch(char[], char)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of chars for the specified value using the",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-double-double": {
+        "name": "binarySearch",
+        "slug": "binarySearch-double-double",
+        "params": "double[], double",
+        "signature": "public static int binarySearch(double[], double)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of doubles for the specified value using",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-byte-byte": {
+        "name": "binarySearch",
+        "slug": "binarySearch-byte-byte",
+        "params": "byte[], byte",
+        "signature": "public static int binarySearch(byte[], byte)",
+        "returns_type": "int",
+        "summary": "Searches the specified array of bytes for the specified value using the",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": []
+      },
+      "binarySearch-T-T-Comparator": {
+        "name": "binarySearch",
+        "slug": "binarySearch-T-T-Comparator",
+        "params": "T[], T, java.util.Comparator<? super T>",
+        "signature": "public static int binarySearch(T[], T, java.util.Comparator<? super T>)",
+        "returns_type": "int",
+        "summary": "Searches the specified array for the specified object using the binary",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          },
+          {
+            "name": "c",
+            "doc": "the comparator by which the array is ordered.  A <tt>null</tt> value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element greater than the key, or <tt>a.length</tt> if all elements in the array are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> using the specified comparator, or the search key is not comparable to the elements of the array using this comparator."
+          }
+        ]
+      },
+      "binarySearch-int-int-int-int": {
+        "name": "binarySearch",
+        "slug": "binarySearch-int-int-int-int",
+        "params": "int[], int, int, int",
+        "signature": "public static int binarySearch(int[], int, int, int)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-long-int-int-long": {
+        "name": "binarySearch",
+        "slug": "binarySearch-long-int-int-long",
+        "params": "long[], int, int, long",
+        "signature": "public static int binarySearch(long[], int, int, long)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-float-int-int-float": {
+        "name": "binarySearch",
+        "slug": "binarySearch-float-int-int-float",
+        "params": "float[], int, int, float",
+        "signature": "public static int binarySearch(float[], int, int, float)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>. The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key. Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-double-int-int-double": {
+        "name": "binarySearch",
+        "slug": "binarySearch-double-int-int-double",
+        "params": "double[], int, int, double",
+        "signature": "public static int binarySearch(double[], int, int, double)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-Object-int-int-Object": {
+        "name": "binarySearch",
+        "slug": "binarySearch-Object-int-int-Object",
+        "params": "Object[], int, int, Object",
+        "signature": "public static int binarySearch(Object[], int, int, Object)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the search key is not comparable to the elements of the array within the specified range."
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-short-int-int-short": {
+        "name": "binarySearch",
+        "slug": "binarySearch-short-int-int-short",
+        "params": "short[], int, int, short",
+        "signature": "public static int binarySearch(short[], int, int, short)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-char-int-int-char": {
+        "name": "binarySearch",
+        "slug": "binarySearch-char-int-int-char",
+        "params": "char[], int, int, char",
+        "signature": "public static int binarySearch(char[], int, int, char)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-byte-int-int-byte": {
+        "name": "binarySearch",
+        "slug": "binarySearch-byte-int-int-byte",
+        "params": "byte[], int, int, byte",
+        "signature": "public static int binarySearch(byte[], int, int, byte)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "binarySearch-T-int-int-T-Comparator": {
+        "name": "binarySearch",
+        "slug": "binarySearch-T-int-int-T-Comparator",
+        "params": "T[], int, int, T, java.util.Comparator<? super T>",
+        "signature": "public static int binarySearch(T[], int, int, T, java.util.Comparator<? super T>)",
+        "returns_type": "int",
+        "summary": "Searches a range of",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be searched"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be searched"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be searched"
+          },
+          {
+            "name": "key",
+            "doc": "the value to be searched for"
+          },
+          {
+            "name": "c",
+            "doc": "the comparator by which the array is ordered.  A <tt>null</tt> value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": "index of the search key, if it is contained in the array within the specified range; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>.  The <i>insertion point</i> is defined as the point at which the key would be inserted into the array: the index of the first element in the range greater than the key, or <tt>toIndex</tt> if all elements in the range are less than the specified key.  Note that this guarantees that the return value will be &gt;= 0 if and only if the key is found.",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the range contains elements that are not <i>mutually comparable</i> using the specified comparator, or the search key is not comparable to the elements in the range using this comparator."
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0 or toIndex > a.length}"
+          }
+        ]
+      },
+      "copyOf-float-int": {
+        "name": "copyOf",
+        "slug": "copyOf-float-int",
+        "params": "float[], int",
+        "signature": "public static float[] copyOf(float[], int)",
+        "returns_type": "float[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-char-int": {
+        "name": "copyOf",
+        "slug": "copyOf-char-int",
+        "params": "char[], int",
+        "signature": "public static char[] copyOf(char[], int)",
+        "returns_type": "char[]",
+        "summary": "Copies the specified array, truncating or padding with null characters (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with null characters to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-long-int": {
+        "name": "copyOf",
+        "slug": "copyOf-long-int",
+        "params": "long[], int",
+        "signature": "public static long[] copyOf(long[], int)",
+        "returns_type": "long[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-double-int": {
+        "name": "copyOf",
+        "slug": "copyOf-double-int",
+        "params": "double[], int",
+        "signature": "public static double[] copyOf(double[], int)",
+        "returns_type": "double[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-boolean-int": {
+        "name": "copyOf",
+        "slug": "copyOf-boolean-int",
+        "params": "boolean[], int",
+        "signature": "public static boolean[] copyOf(boolean[], int)",
+        "returns_type": "boolean[]",
+        "summary": "Copies the specified array, truncating or padding with <tt>false</tt> (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with false elements to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-T-int": {
+        "name": "copyOf",
+        "slug": "copyOf-T-int",
+        "params": "T[], int",
+        "signature": "public static T[] copyOf(T[], int)",
+        "returns_type": "T[]",
+        "summary": "Copies the specified array, truncating or padding with nulls (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with nulls to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-byte-int": {
+        "name": "copyOf",
+        "slug": "copyOf-byte-int",
+        "params": "byte[], int",
+        "signature": "public static byte[] copyOf(byte[], int)",
+        "returns_type": "byte[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-short-int": {
+        "name": "copyOf",
+        "slug": "copyOf-short-int",
+        "params": "short[], int",
+        "signature": "public static short[] copyOf(short[], int)",
+        "returns_type": "short[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-int-int": {
+        "name": "copyOf",
+        "slug": "copyOf-int-int",
+        "params": "int[], int",
+        "signature": "public static int[] copyOf(int[], int)",
+        "returns_type": "int[]",
+        "summary": "Copies the specified array, truncating or padding with zeros (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with zeros to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOf-T-int-Class": {
+        "name": "copyOf",
+        "slug": "copyOf-T-int-Class",
+        "params": "U[], int, Class<? extends T[]>",
+        "signature": "public static T[] copyOf(U[], int, Class<? extends T[]>)",
+        "returns_type": "T[]",
+        "summary": "Copies the specified array, truncating or padding with nulls (if necessary)",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the class of the objects in the original array"
+          },
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the returned array"
+          },
+          {
+            "name": "original",
+            "doc": "the array to be copied"
+          },
+          {
+            "name": "newLength",
+            "doc": "the length of the copy to be returned"
+          },
+          {
+            "name": "newType",
+            "doc": "the class of the copy to be returned"
+          }
+        ],
+        "returns": "a copy of the original array, truncated or padded with nulls to obtain the specified length",
+        "throws": [
+          {
+            "type": "NegativeArraySizeException",
+            "doc": "if <tt>newLength</tt> is negative"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          },
+          {
+            "type": "ArrayStoreException",
+            "doc": "if an element copied from <tt>original</tt> is not of a runtime type that can be stored in an array of class <tt>newType</tt>"
+          }
+        ]
+      },
+      "copyOfRange-byte-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-byte-int-int",
+        "params": "byte[], int, int",
+        "signature": "public static byte[] copyOfRange(byte[], int, int)",
+        "returns_type": "byte[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-short-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-short-int-int",
+        "params": "short[], int, int",
+        "signature": "public static short[] copyOfRange(short[], int, int)",
+        "returns_type": "short[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-T-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-T-int-int",
+        "params": "T[], int, int",
+        "signature": "public static T[] copyOfRange(T[], int, int)",
+        "returns_type": "T[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with nulls to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-boolean-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-boolean-int-int",
+        "params": "boolean[], int, int",
+        "signature": "public static boolean[] copyOfRange(boolean[], int, int)",
+        "returns_type": "boolean[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with false elements to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-double-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-double-int-int",
+        "params": "double[], int, int",
+        "signature": "public static double[] copyOfRange(double[], int, int)",
+        "returns_type": "double[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-float-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-float-int-int",
+        "params": "float[], int, int",
+        "signature": "public static float[] copyOfRange(float[], int, int)",
+        "returns_type": "float[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-int-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public static int[] copyOfRange(int[], int, int)",
+        "returns_type": "int[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-long-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-long-int-int",
+        "params": "long[], int, int",
+        "signature": "public static long[] copyOfRange(long[], int, int)",
+        "returns_type": "long[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with zeros to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-char-int-int": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-char-int-int",
+        "params": "char[], int, int",
+        "signature": "public static char[] copyOfRange(char[], int, int)",
+        "returns_type": "char[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with null characters to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          }
+        ]
+      },
+      "copyOfRange-T-int-int-Class": {
+        "name": "copyOfRange",
+        "slug": "copyOfRange-T-int-int-Class",
+        "params": "U[], int, int, Class<? extends T[]>",
+        "signature": "public static T[] copyOfRange(U[], int, int, Class<? extends T[]>)",
+        "returns_type": "T[]",
+        "summary": "Copies the specified range of the specified array into a new array.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the class of the objects in the original array"
+          },
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the returned array"
+          },
+          {
+            "name": "original",
+            "doc": "the array from which a range is to be copied"
+          },
+          {
+            "name": "from",
+            "doc": "the initial index of the range to be copied, inclusive"
+          },
+          {
+            "name": "to",
+            "doc": "the final index of the range to be copied, exclusive. (This index may lie outside the array.)"
+          },
+          {
+            "name": "newType",
+            "doc": "the class of the copy to be returned"
+          }
+        ],
+        "returns": "a new array containing the specified range from the original array, truncated or padded with nulls to obtain the required length",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code from < 0} or {@code from > original.length}"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>from &gt; to</tt>"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>original</tt> is null"
+          },
+          {
+            "type": "ArrayStoreException",
+            "doc": "if an element copied from <tt>original</tt> is not of a runtime type that can be stored in an array of class <tt>newType</tt>."
+          }
+        ]
+      },
+      "deepEquals": {
+        "name": "deepEquals",
+        "slug": "deepEquals",
+        "params": "Object[], Object[]",
+        "signature": "public static boolean deepEquals(Object[], Object[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays are <i>deeply",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a1",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "deepHashCode": {
+        "name": "deepHashCode",
+        "slug": "deepHashCode",
+        "params": "Object[]",
+        "signature": "public static int deepHashCode(Object[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the \"deep contents\" of the specified",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose deep-content-based hash code to compute"
+          }
+        ],
+        "returns": "a deep-content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "deepToString": {
+        "name": "deepToString",
+        "slug": "deepToString",
+        "params": "Object[]",
+        "signature": "public static String deepToString(Object[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the \"deep contents\" of the specified",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "equals-byte-byte": {
+        "name": "equals",
+        "slug": "equals-byte-byte",
+        "params": "byte[], byte[]",
+        "signature": "public static boolean equals(byte[], byte[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of bytes are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-boolean-boolean": {
+        "name": "equals",
+        "slug": "equals-boolean-boolean",
+        "params": "boolean[], boolean[]",
+        "signature": "public static boolean equals(boolean[], boolean[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of booleans are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-double-double": {
+        "name": "equals",
+        "slug": "equals-double-double",
+        "params": "double[], double[]",
+        "signature": "public static boolean equals(double[], double[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of doubles are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-float-float": {
+        "name": "equals",
+        "slug": "equals-float-float",
+        "params": "float[], float[]",
+        "signature": "public static boolean equals(float[], float[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of floats are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-Object-Object": {
+        "name": "equals",
+        "slug": "equals-Object-Object",
+        "params": "Object[], Object[]",
+        "signature": "public static boolean equals(Object[], Object[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of Objects are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-short-short": {
+        "name": "equals",
+        "slug": "equals-short-short",
+        "params": "short[], short[]",
+        "signature": "public static boolean equals(short[], short[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of longs are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-int-int": {
+        "name": "equals",
+        "slug": "equals-int-int",
+        "params": "int[], int[]",
+        "signature": "public static boolean equals(int[], int[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of ints are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-long-long": {
+        "name": "equals",
+        "slug": "equals-long-long",
+        "params": "long[], long[]",
+        "signature": "public static boolean equals(long[], long[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of shorts are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "equals-char-char": {
+        "name": "equals",
+        "slug": "equals-char-char",
+        "params": "char[], char[]",
+        "signature": "public static boolean equals(char[], char[])",
+        "returns_type": "boolean",
+        "summary": "Returns <tt>true</tt> if the two specified arrays of chars are",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "one array to be tested for equality"
+          },
+          {
+            "name": "a2",
+            "doc": "the other array to be tested for equality"
+          }
+        ],
+        "returns": "<tt>true</tt> if the two arrays are equal",
+        "throws": []
+      },
+      "fill-float-float": {
+        "name": "fill",
+        "slug": "fill-float-float",
+        "params": "float[], float",
+        "signature": "public static void fill(float[], float)",
+        "returns_type": "void",
+        "summary": "Assigns the specified float value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-double-double": {
+        "name": "fill",
+        "slug": "fill-double-double",
+        "params": "double[], double",
+        "signature": "public static void fill(double[], double)",
+        "returns_type": "void",
+        "summary": "Assigns the specified double value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-long-long": {
+        "name": "fill",
+        "slug": "fill-long-long",
+        "params": "long[], long",
+        "signature": "public static void fill(long[], long)",
+        "returns_type": "void",
+        "summary": "Assigns the specified long value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-Object-Object": {
+        "name": "fill",
+        "slug": "fill-Object-Object",
+        "params": "Object[], Object",
+        "signature": "public static void fill(Object[], Object)",
+        "returns_type": "void",
+        "summary": "Assigns the specified Object reference to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ArrayStoreException",
+            "doc": "if the specified value is not of a runtime type that can be stored in the specified array"
+          }
+        ]
+      },
+      "fill-char-char": {
+        "name": "fill",
+        "slug": "fill-char-char",
+        "params": "char[], char",
+        "signature": "public static void fill(char[], char)",
+        "returns_type": "void",
+        "summary": "Assigns the specified char value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-byte-byte": {
+        "name": "fill",
+        "slug": "fill-byte-byte",
+        "params": "byte[], byte",
+        "signature": "public static void fill(byte[], byte)",
+        "returns_type": "void",
+        "summary": "Assigns the specified byte value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-boolean-boolean": {
+        "name": "fill",
+        "slug": "fill-boolean-boolean",
+        "params": "boolean[], boolean",
+        "signature": "public static void fill(boolean[], boolean)",
+        "returns_type": "void",
+        "summary": "Assigns the specified boolean value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-short-short": {
+        "name": "fill",
+        "slug": "fill-short-short",
+        "params": "short[], short",
+        "signature": "public static void fill(short[], short)",
+        "returns_type": "void",
+        "summary": "Assigns the specified short value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-int-int": {
+        "name": "fill",
+        "slug": "fill-int-int",
+        "params": "int[], int",
+        "signature": "public static void fill(int[], int)",
+        "returns_type": "void",
+        "summary": "Assigns the specified int value to each element of the specified array",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "fill-double-int-int-double": {
+        "name": "fill",
+        "slug": "fill-double-int-int-double",
+        "params": "double[], int, int, double",
+        "signature": "public static void fill(double[], int, int, double)",
+        "returns_type": "void",
+        "summary": "Assigns the specified double value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-boolean-int-int-boolean": {
+        "name": "fill",
+        "slug": "fill-boolean-int-int-boolean",
+        "params": "boolean[], int, int, boolean",
+        "signature": "public static void fill(boolean[], int, int, boolean)",
+        "returns_type": "void",
+        "summary": "Assigns the specified boolean value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-Object-int-int-Object": {
+        "name": "fill",
+        "slug": "fill-Object-int-int-Object",
+        "params": "Object[], int, int, Object",
+        "signature": "public static void fill(Object[], int, int, Object)",
+        "returns_type": "void",
+        "summary": "Assigns the specified Object reference to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          },
+          {
+            "type": "ArrayStoreException",
+            "doc": "if the specified value is not of a runtime type that can be stored in the specified array"
+          }
+        ]
+      },
+      "fill-float-int-int-float": {
+        "name": "fill",
+        "slug": "fill-float-int-int-float",
+        "params": "float[], int, int, float",
+        "signature": "public static void fill(float[], int, int, float)",
+        "returns_type": "void",
+        "summary": "Assigns the specified float value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-char-int-int-char": {
+        "name": "fill",
+        "slug": "fill-char-int-int-char",
+        "params": "char[], int, int, char",
+        "signature": "public static void fill(char[], int, int, char)",
+        "returns_type": "void",
+        "summary": "Assigns the specified char value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-byte-int-int-byte": {
+        "name": "fill",
+        "slug": "fill-byte-int-int-byte",
+        "params": "byte[], int, int, byte",
+        "signature": "public static void fill(byte[], int, int, byte)",
+        "returns_type": "void",
+        "summary": "Assigns the specified byte value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-long-int-int-long": {
+        "name": "fill",
+        "slug": "fill-long-int-int-long",
+        "params": "long[], int, int, long",
+        "signature": "public static void fill(long[], int, int, long)",
+        "returns_type": "void",
+        "summary": "Assigns the specified long value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-int-int-int-int": {
+        "name": "fill",
+        "slug": "fill-int-int-int-int",
+        "params": "int[], int, int, int",
+        "signature": "public static void fill(int[], int, int, int)",
+        "returns_type": "void",
+        "summary": "Assigns the specified int value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "fill-short-int-int-short": {
+        "name": "fill",
+        "slug": "fill-short-int-int-short",
+        "params": "short[], int, int, short",
+        "signature": "public static void fill(short[], int, int, short)",
+        "returns_type": "void",
+        "summary": "Assigns the specified short value to each element of the specified",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be filled"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be filled with the specified value"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be filled with the specified value"
+          },
+          {
+            "name": "val",
+            "doc": "the value to be stored in all elements of the array"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>fromIndex &gt; toIndex</tt>"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if <tt>fromIndex &lt; 0</tt> or <tt>toIndex &gt; a.length</tt>"
+          }
+        ]
+      },
+      "hashCode-byte": {
+        "name": "hashCode",
+        "slug": "hashCode-byte",
+        "params": "byte[]",
+        "signature": "public static int hashCode(byte[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-boolean": {
+        "name": "hashCode",
+        "slug": "hashCode-boolean",
+        "params": "boolean[]",
+        "signature": "public static int hashCode(boolean[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-float": {
+        "name": "hashCode",
+        "slug": "hashCode-float",
+        "params": "float[]",
+        "signature": "public static int hashCode(float[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-double": {
+        "name": "hashCode",
+        "slug": "hashCode-double",
+        "params": "double[]",
+        "signature": "public static int hashCode(double[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-long": {
+        "name": "hashCode",
+        "slug": "hashCode-long",
+        "params": "long[]",
+        "signature": "public static int hashCode(long[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-int": {
+        "name": "hashCode",
+        "slug": "hashCode-int",
+        "params": "int[]",
+        "signature": "public static int hashCode(int[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-short": {
+        "name": "hashCode",
+        "slug": "hashCode-short",
+        "params": "short[]",
+        "signature": "public static int hashCode(short[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-char": {
+        "name": "hashCode",
+        "slug": "hashCode-char",
+        "params": "char[]",
+        "signature": "public static int hashCode(char[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose hash value to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "hashCode-Object": {
+        "name": "hashCode",
+        "slug": "hashCode-Object",
+        "params": "Object[]",
+        "signature": "public static int hashCode(Object[])",
+        "returns_type": "int",
+        "summary": "Returns a hash code based on the contents of the specified array.  If",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose content-based hash code to compute"
+          }
+        ],
+        "returns": "a content-based hash code for <tt>a</tt>",
+        "throws": []
+      },
+      "parallelPrefix-double-DoubleBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-double-DoubleBinaryOperator",
+        "params": "double[], java.util.function.DoubleBinaryOperator",
+        "signature": "public static void parallelPrefix(double[], java.util.function.DoubleBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Cumulates, in parallel, each element of the given array in place,",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, which is modified in-place by this method"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-int-IntBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-int-IntBinaryOperator",
+        "params": "int[], java.util.function.IntBinaryOperator",
+        "signature": "public static void parallelPrefix(int[], java.util.function.IntBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Cumulates, in parallel, each element of the given array in place,",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, which is modified in-place by this method"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-long-LongBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-long-LongBinaryOperator",
+        "params": "long[], java.util.function.LongBinaryOperator",
+        "signature": "public static void parallelPrefix(long[], java.util.function.LongBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Cumulates, in parallel, each element of the given array in place,",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, which is modified in-place by this method"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-T-BinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-T-BinaryOperator",
+        "params": "T[], java.util.function.BinaryOperator<T>",
+        "signature": "public static void parallelPrefix(T[], java.util.function.BinaryOperator<T>)",
+        "returns_type": "void",
+        "summary": "Cumulates, in parallel, each element of the given array in place,",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "array",
+            "doc": "the array, which is modified in-place by this method"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-double-int-int-DoubleBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-double-int-int-DoubleBinaryOperator",
+        "params": "double[], int, int, java.util.function.DoubleBinaryOperator",
+        "signature": "public static void parallelPrefix(double[], int, int, java.util.function.DoubleBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Performs {@link #parallelPrefix(double[], DoubleBinaryOperator)}",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > array.length}"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-long-int-int-LongBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-long-int-int-LongBinaryOperator",
+        "params": "long[], int, int, java.util.function.LongBinaryOperator",
+        "signature": "public static void parallelPrefix(long[], int, int, java.util.function.LongBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Performs {@link #parallelPrefix(long[], LongBinaryOperator)}",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > array.length}"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-T-int-int-BinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-T-int-int-BinaryOperator",
+        "params": "T[], int, int, java.util.function.BinaryOperator<T>",
+        "signature": "public static void parallelPrefix(T[], int, int, java.util.function.BinaryOperator<T>)",
+        "returns_type": "void",
+        "summary": "Performs {@link #parallelPrefix(Object[], BinaryOperator)}",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects in the array"
+          },
+          {
+            "name": "array",
+            "doc": "the array"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > array.length}"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelPrefix-int-int-int-IntBinaryOperator": {
+        "name": "parallelPrefix",
+        "slug": "parallelPrefix-int-int-int-IntBinaryOperator",
+        "params": "int[], int, int, java.util.function.IntBinaryOperator",
+        "signature": "public static void parallelPrefix(int[], int, int, java.util.function.IntBinaryOperator)",
+        "returns_type": "void",
+        "summary": "Performs {@link #parallelPrefix(int[], IntBinaryOperator)}",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive"
+          },
+          {
+            "name": "op",
+            "doc": "a side-effect-free, associative function to perform the cumulation"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > array.length}"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified array or function is null"
+          }
+        ]
+      },
+      "parallelSetAll-double-IntToDoubleFunction": {
+        "name": "parallelSetAll",
+        "slug": "parallelSetAll-double-IntToDoubleFunction",
+        "params": "double[], java.util.function.IntToDoubleFunction",
+        "signature": "public static void parallelSetAll(double[], java.util.function.IntToDoubleFunction)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, in parallel, using the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "parallelSetAll-long-IntToLongFunction": {
+        "name": "parallelSetAll",
+        "slug": "parallelSetAll-long-IntToLongFunction",
+        "params": "long[], java.util.function.IntToLongFunction",
+        "signature": "public static void parallelSetAll(long[], java.util.function.IntToLongFunction)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, in parallel, using the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "parallelSetAll-int-IntUnaryOperator": {
+        "name": "parallelSetAll",
+        "slug": "parallelSetAll-int-IntUnaryOperator",
+        "params": "int[], java.util.function.IntUnaryOperator",
+        "signature": "public static void parallelSetAll(int[], java.util.function.IntUnaryOperator)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, in parallel, using the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "parallelSetAll-T-IntFunction": {
+        "name": "parallelSetAll",
+        "slug": "parallelSetAll-T-IntFunction",
+        "params": "T[], java.util.function.IntFunction<? extends T>",
+        "signature": "public static void parallelSetAll(T[], java.util.function.IntFunction<? extends T>)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, in parallel, using the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "type of elements of the array"
+          },
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "parallelSort-long": {
+        "name": "parallelSort",
+        "slug": "parallelSort-long",
+        "params": "long[]",
+        "signature": "public static void parallelSort(long[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-byte": {
+        "name": "parallelSort",
+        "slug": "parallelSort-byte",
+        "params": "byte[]",
+        "signature": "public static void parallelSort(byte[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-float": {
+        "name": "parallelSort",
+        "slug": "parallelSort-float",
+        "params": "float[]",
+        "signature": "public static void parallelSort(float[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-double": {
+        "name": "parallelSort",
+        "slug": "parallelSort-double",
+        "params": "double[]",
+        "signature": "public static void parallelSort(double[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-short": {
+        "name": "parallelSort",
+        "slug": "parallelSort-short",
+        "params": "short[]",
+        "signature": "public static void parallelSort(short[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-char": {
+        "name": "parallelSort",
+        "slug": "parallelSort-char",
+        "params": "char[]",
+        "signature": "public static void parallelSort(char[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-int",
+        "params": "int[]",
+        "signature": "public static void parallelSort(int[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "parallelSort-T": {
+        "name": "parallelSort",
+        "slug": "parallelSort-T",
+        "params": "T[]",
+        "signature": "public static void parallelSort(T[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array of objects into ascending order, according",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> (for example, strings and integers)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(optional) if the natural ordering of the array elements is found to violate the {@link Comparable} contract"
+          }
+        ]
+      },
+      "parallelSort-T-Comparator": {
+        "name": "parallelSort",
+        "slug": "parallelSort-T-Comparator",
+        "params": "T[], java.util.Comparator<? super T>",
+        "signature": "public static void parallelSort(T[], java.util.Comparator<? super T>)",
+        "returns_type": "void",
+        "summary": "Sorts the specified array of objects according to the order induced by",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "cmp",
+            "doc": "the comparator to determine the order of the array.  A {@code null} value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> using the specified comparator"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(optional) if the comparator is found to violate the {@link java.util.Comparator} contract"
+          }
+        ]
+      },
+      "parallelSort-long-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-long-int-int",
+        "params": "long[], int, int",
+        "signature": "public static void parallelSort(long[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-int-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public static void parallelSort(int[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-float-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-float-int-int",
+        "params": "float[], int, int",
+        "signature": "public static void parallelSort(float[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-char-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-char-int-int",
+        "params": "char[], int, int",
+        "signature": "public static void parallelSort(char[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-short-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-short-int-int",
+        "params": "short[], int, int",
+        "signature": "public static void parallelSort(short[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-byte-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-byte-int-int",
+        "params": "byte[], int, int",
+        "signature": "public static void parallelSort(byte[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-T-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-T-int-int",
+        "params": "T[], int, int",
+        "signature": "public static void parallelSort(T[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the specified array of objects into",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex} or (optional) if the natural ordering of the array elements is found to violate the {@link Comparable} contract"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> (for example, strings and integers)."
+          }
+        ]
+      },
+      "parallelSort-double-int-int": {
+        "name": "parallelSort",
+        "slug": "parallelSort-double-int-int",
+        "params": "double[], int, int",
+        "signature": "public static void parallelSort(double[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending numerical order.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "parallelSort-T-int-int-Comparator": {
+        "name": "parallelSort",
+        "slug": "parallelSort-T-int-int-Comparator",
+        "params": "T[], int, int, java.util.Comparator<? super T>",
+        "signature": "public static void parallelSort(T[], int, int, java.util.Comparator<? super T>)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the specified array of objects according",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be sorted"
+          },
+          {
+            "name": "cmp",
+            "doc": "the comparator to determine the order of the array.  A {@code null} value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex} or (optional) if the natural ordering of the array elements is found to violate the {@link Comparable} contract"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> (for example, strings and integers)."
+          }
+        ]
+      },
+      "setAll-double-IntToDoubleFunction": {
+        "name": "setAll",
+        "slug": "setAll-double-IntToDoubleFunction",
+        "params": "double[], java.util.function.IntToDoubleFunction",
+        "signature": "public static void setAll(double[], java.util.function.IntToDoubleFunction)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, using the provided",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "setAll-T-IntFunction": {
+        "name": "setAll",
+        "slug": "setAll-T-IntFunction",
+        "params": "T[], java.util.function.IntFunction<? extends T>",
+        "signature": "public static void setAll(T[], java.util.function.IntFunction<? extends T>)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, using the provided",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "type of elements of the array"
+          },
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "setAll-long-IntToLongFunction": {
+        "name": "setAll",
+        "slug": "setAll-long-IntToLongFunction",
+        "params": "long[], java.util.function.IntToLongFunction",
+        "signature": "public static void setAll(long[], java.util.function.IntToLongFunction)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, using the provided",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "setAll-int-IntUnaryOperator": {
+        "name": "setAll",
+        "slug": "setAll-int-IntUnaryOperator",
+        "params": "int[], java.util.function.IntUnaryOperator",
+        "signature": "public static void setAll(int[], java.util.function.IntUnaryOperator)",
+        "returns_type": "void",
+        "summary": "Set all elements of the specified array, using the provided",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "array to be initialized"
+          },
+          {
+            "name": "generator",
+            "doc": "a function accepting an index and producing the desired value for that position"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the generator is null"
+          }
+        ]
+      },
+      "sort-long": {
+        "name": "sort",
+        "slug": "sort-long",
+        "params": "long[]",
+        "signature": "public static void sort(long[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-float": {
+        "name": "sort",
+        "slug": "sort-float",
+        "params": "float[]",
+        "signature": "public static void sort(float[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-char": {
+        "name": "sort",
+        "slug": "sort-char",
+        "params": "char[]",
+        "signature": "public static void sort(char[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-short": {
+        "name": "sort",
+        "slug": "sort-short",
+        "params": "short[]",
+        "signature": "public static void sort(short[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-byte": {
+        "name": "sort",
+        "slug": "sort-byte",
+        "params": "byte[]",
+        "signature": "public static void sort(byte[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-int": {
+        "name": "sort",
+        "slug": "sort-int",
+        "params": "int[]",
+        "signature": "public static void sort(int[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-Object": {
+        "name": "sort",
+        "slug": "sort-Object",
+        "params": "Object[]",
+        "signature": "public static void sort(Object[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array of objects into ascending order, according",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> (for example, strings and integers)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(optional) if the natural ordering of the array elements is found to violate the {@link Comparable} contract"
+          }
+        ]
+      },
+      "sort-double": {
+        "name": "sort",
+        "slug": "sort-double",
+        "params": "double[]",
+        "signature": "public static void sort(double[])",
+        "returns_type": "void",
+        "summary": "Sorts the specified array into ascending numerical order.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "sort-T-Comparator": {
+        "name": "sort",
+        "slug": "sort-T-Comparator",
+        "params": "T[], java.util.Comparator<? super T>",
+        "signature": "public static void sort(T[], java.util.Comparator<? super T>)",
+        "returns_type": "void",
+        "summary": "Sorts the specified array of objects according to the order induced by",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "c",
+            "doc": "the comparator to determine the order of the array.  A {@code null} value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> using the specified comparator"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(optional) if the comparator is found to violate the {@link Comparator} contract"
+          }
+        ]
+      },
+      "sort-long-int-int": {
+        "name": "sort",
+        "slug": "sort-long-int-int",
+        "params": "long[], int, int",
+        "signature": "public static void sort(long[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-byte-int-int": {
+        "name": "sort",
+        "slug": "sort-byte-int-int",
+        "params": "byte[], int, int",
+        "signature": "public static void sort(byte[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-float-int-int": {
+        "name": "sort",
+        "slug": "sort-float-int-int",
+        "params": "float[], int, int",
+        "signature": "public static void sort(float[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-char-int-int": {
+        "name": "sort",
+        "slug": "sort-char-int-int",
+        "params": "char[], int, int",
+        "signature": "public static void sort(char[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-short-int-int": {
+        "name": "sort",
+        "slug": "sort-short-int-int",
+        "params": "short[], int, int",
+        "signature": "public static void sort(short[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-Object-int-int": {
+        "name": "sort",
+        "slug": "sort-Object-int-int",
+        "params": "Object[], int, int",
+        "signature": "public static void sort(Object[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the specified array of objects into",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex} or (optional) if the natural ordering of the array elements is found to violate the {@link Comparable} contract"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> (for example, strings and integers)."
+          }
+        ]
+      },
+      "sort-double-int-int": {
+        "name": "sort",
+        "slug": "sort-double-int-int",
+        "params": "double[], int, int",
+        "signature": "public static void sort(double[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-int-int-int": {
+        "name": "sort",
+        "slug": "sort-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public static void sort(int[], int, int)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the array into ascending order. The range",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element, inclusive, to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element, exclusive, to be sorted"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex}"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "sort-T-int-int-Comparator": {
+        "name": "sort",
+        "slug": "sort-T-int-int-Comparator",
+        "params": "T[], int, int, java.util.Comparator<? super T>",
+        "signature": "public static void sort(T[], int, int, java.util.Comparator<? super T>)",
+        "returns_type": "void",
+        "summary": "Sorts the specified range of the specified array of objects according",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the class of the objects to be sorted"
+          },
+          {
+            "name": "a",
+            "doc": "the array to be sorted"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index of the first element (inclusive) to be sorted"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the index of the last element (exclusive) to be sorted"
+          },
+          {
+            "name": "c",
+            "doc": "the comparator to determine the order of the array.  A {@code null} value indicates that the elements' {@linkplain Comparable natural ordering} should be used."
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the array contains elements that are not <i>mutually comparable</i> using the specified comparator."
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if {@code fromIndex > toIndex} or (optional) if the comparator is found to violate the {@link Comparator} contract"
+          },
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code fromIndex < 0} or {@code toIndex > a.length}"
+          }
+        ]
+      },
+      "spliterator-long": {
+        "name": "spliterator",
+        "slug": "spliterator-long",
+        "params": "long[]",
+        "signature": "public static java.util.Spliterator$OfLong spliterator(long[])",
+        "returns_type": "java.util.Spliterator$OfLong",
+        "summary": "Returns a {@link Spliterator.OfLong} covering all of the specified array.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "the spliterator for the array elements",
+        "throws": []
+      },
+      "spliterator-double": {
+        "name": "spliterator",
+        "slug": "spliterator-double",
+        "params": "double[]",
+        "signature": "public static java.util.Spliterator$OfDouble spliterator(double[])",
+        "returns_type": "java.util.Spliterator$OfDouble",
+        "summary": "Returns a {@link Spliterator.OfDouble} covering all of the specified",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": []
+      },
+      "spliterator-T": {
+        "name": "spliterator",
+        "slug": "spliterator-T",
+        "params": "T[]",
+        "signature": "public static java.util.Spliterator<T> spliterator(T[])",
+        "returns_type": "java.util.Spliterator<T>",
+        "summary": "Returns a {@link Spliterator} covering all of the specified array.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "type of elements"
+          },
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": []
+      },
+      "spliterator-int": {
+        "name": "spliterator",
+        "slug": "spliterator-int",
+        "params": "int[]",
+        "signature": "public static java.util.Spliterator$OfInt spliterator(int[])",
+        "returns_type": "java.util.Spliterator$OfInt",
+        "summary": "Returns a {@link Spliterator.OfInt} covering all of the specified array.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": []
+      },
+      "spliterator-long-int-int": {
+        "name": "spliterator",
+        "slug": "spliterator-long-int-int",
+        "params": "long[], int, int",
+        "signature": "public static java.util.Spliterator$OfLong spliterator(long[], int, int)",
+        "returns_type": "java.util.Spliterator$OfLong",
+        "summary": "Returns a {@link Spliterator.OfLong} covering the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "spliterator-int-int-int": {
+        "name": "spliterator",
+        "slug": "spliterator-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public static java.util.Spliterator$OfInt spliterator(int[], int, int)",
+        "returns_type": "java.util.Spliterator$OfInt",
+        "summary": "Returns a {@link Spliterator.OfInt} covering the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "spliterator-double-int-int": {
+        "name": "spliterator",
+        "slug": "spliterator-double-int-int",
+        "params": "double[], int, int",
+        "signature": "public static java.util.Spliterator$OfDouble spliterator(double[], int, int)",
+        "returns_type": "java.util.Spliterator$OfDouble",
+        "summary": "Returns a {@link Spliterator.OfDouble} covering the specified range of",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "spliterator-T-int-int": {
+        "name": "spliterator",
+        "slug": "spliterator-T-int-int",
+        "params": "T[], int, int",
+        "signature": "public static java.util.Spliterator<T> spliterator(T[], int, int)",
+        "returns_type": "java.util.Spliterator<T>",
+        "summary": "Returns a {@link Spliterator} covering the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "type of elements"
+          },
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a spliterator for the array elements",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "stream-int": {
+        "name": "stream",
+        "slug": "stream-int",
+        "params": "int[]",
+        "signature": "public static java.util.stream.IntStream stream(int[])",
+        "returns_type": "java.util.stream.IntStream",
+        "summary": "Returns a sequential {@link IntStream} with the specified array as its",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "an {@code IntStream} for the array",
+        "throws": []
+      },
+      "stream-T": {
+        "name": "stream",
+        "slug": "stream-T",
+        "params": "T[]",
+        "signature": "public static java.util.stream.Stream<T> stream(T[])",
+        "returns_type": "java.util.stream.Stream<T>",
+        "summary": "Returns a sequential {@link Stream} with the specified array as its",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "The type of the array elements"
+          },
+          {
+            "name": "array",
+            "doc": "The array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a {@code Stream} for the array",
+        "throws": []
+      },
+      "stream-double": {
+        "name": "stream",
+        "slug": "stream-double",
+        "params": "double[]",
+        "signature": "public static java.util.stream.DoubleStream stream(double[])",
+        "returns_type": "java.util.stream.DoubleStream",
+        "summary": "Returns a sequential {@link DoubleStream} with the specified array as its",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a {@code DoubleStream} for the array",
+        "throws": []
+      },
+      "stream-long": {
+        "name": "stream",
+        "slug": "stream-long",
+        "params": "long[]",
+        "signature": "public static java.util.stream.LongStream stream(long[])",
+        "returns_type": "java.util.stream.LongStream",
+        "summary": "Returns a sequential {@link LongStream} with the specified array as its",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          }
+        ],
+        "returns": "a {@code LongStream} for the array",
+        "throws": []
+      },
+      "stream-T-int-int": {
+        "name": "stream",
+        "slug": "stream-T-int-int",
+        "params": "T[], int, int",
+        "signature": "public static java.util.stream.Stream<T> stream(T[], int, int)",
+        "returns_type": "java.util.stream.Stream<T>",
+        "summary": "Returns a sequential {@link Stream} with the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the array elements"
+          },
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a {@code Stream} for the array range",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "stream-int-int-int": {
+        "name": "stream",
+        "slug": "stream-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public static java.util.stream.IntStream stream(int[], int, int)",
+        "returns_type": "java.util.stream.IntStream",
+        "summary": "Returns a sequential {@link IntStream} with the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "an {@code IntStream} for the array range",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "stream-long-int-int": {
+        "name": "stream",
+        "slug": "stream-long-int-int",
+        "params": "long[], int, int",
+        "signature": "public static java.util.stream.LongStream stream(long[], int, int)",
+        "returns_type": "java.util.stream.LongStream",
+        "summary": "Returns a sequential {@link LongStream} with the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a {@code LongStream} for the array range",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "stream-double-int-int": {
+        "name": "stream",
+        "slug": "stream-double-int-int",
+        "params": "double[], int, int",
+        "signature": "public static java.util.stream.DoubleStream stream(double[], int, int)",
+        "returns_type": "java.util.stream.DoubleStream",
+        "summary": "Returns a sequential {@link DoubleStream} with the specified range of the",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "array",
+            "doc": "the array, assumed to be unmodified during use"
+          },
+          {
+            "name": "startInclusive",
+            "doc": "the first index to cover, inclusive"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "index immediately past the last index to cover"
+          }
+        ],
+        "returns": "a {@code DoubleStream} for the array range",
+        "throws": [
+          {
+            "type": "ArrayIndexOutOfBoundsException",
+            "doc": "if {@code startInclusive} is negative, {@code endExclusive} is less than {@code startInclusive}, or {@code endExclusive} is greater than the array size"
+          }
+        ]
+      },
+      "toString-boolean": {
+        "name": "toString",
+        "slug": "toString-boolean",
+        "params": "boolean[]",
+        "signature": "public static String toString(boolean[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-byte": {
+        "name": "toString",
+        "slug": "toString-byte",
+        "params": "byte[]",
+        "signature": "public static String toString(byte[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-float": {
+        "name": "toString",
+        "slug": "toString-float",
+        "params": "float[]",
+        "signature": "public static String toString(float[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-double": {
+        "name": "toString",
+        "slug": "toString-double",
+        "params": "double[]",
+        "signature": "public static String toString(double[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-long": {
+        "name": "toString",
+        "slug": "toString-long",
+        "params": "long[]",
+        "signature": "public static String toString(long[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-int": {
+        "name": "toString",
+        "slug": "toString-int",
+        "params": "int[]",
+        "signature": "public static String toString(int[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-short": {
+        "name": "toString",
+        "slug": "toString-short",
+        "params": "short[]",
+        "signature": "public static String toString(short[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-char": {
+        "name": "toString",
+        "slug": "toString-char",
+        "params": "char[]",
+        "signature": "public static String toString(char[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      },
+      "toString-Object": {
+        "name": "toString",
+        "slug": "toString-Object",
+        "params": "Object[]",
+        "signature": "public static String toString(Object[])",
+        "returns_type": "String",
+        "summary": "Returns a string representation of the contents of the specified array.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the array whose string representation to return"
+          }
+        ],
+        "returns": "a string representation of <tt>a</tt>",
+        "throws": []
+      }
+    }
+  }
+}

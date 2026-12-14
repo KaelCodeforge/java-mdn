@@ -228,4 +228,4 @@ System.out.println(new java.util.ArrayList<String>());
 ## 参见
 
 - {{Jref java.lang.String#length}} —— 本包最常用的类：`String`
-- 本包 107 个类型都有页面，`String` 之外是骨架页；`java.util`（集合与工具类）还没开写
+- 本包 107 个类型都有页面，`String` 之外是骨架页；[`java.util`](../util/index.md) 已开写：[`Arrays`](../util/Arrays/index.md)（数组工具箱）

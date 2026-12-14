@@ -8,6 +8,7 @@ import {
   groupsOf,
   hasPage,
   indexAnchor,
+  kindLabel,
   klass as compatClass,
   label,
   memberUrl,
@@ -43,7 +44,9 @@ function lookup(key: string): CompatEntry & { cls: string } {
   const klass = compat()[cls]
   if (!klass) throw new Error(`[macro] compat.json 里没有类：${cls}`)
   if (!member) return { ...klass, cls }
-  let m = klass.members[member]
+  // 必须用 hasOwn：成员名叫 toString / constructor 时，普通下标会命中 Object.prototype
+  // 上的同名函数（真值），绕过下面的重载回退，最后 spread 出 slug/page 全空的假条目
+  let m = Object.hasOwn(klass.members, member) ? klass.members[member] : undefined
   if (!m) {
     // 重载方法的键带参数后缀（如 replace-char-char），正文里只写方法名时取第一个可用的重载
     const sameName = (Object.values<CompatEntry>(klass.members) as CompatEntry[]).filter(
@@ -112,9 +115,10 @@ function renderCompat(arg: string) {
  *  分组标题用 h3，右侧「在本页」只到 h2，不会被 96 个成员撞满。 */
 function renderMembers(cls: string) {
   const out: string[] = []
-  for (const [kind, groupLabel, groupId] of KIND_GROUPS) {
+  for (const [kind, , groupId] of KIND_GROUPS) {
     const rows = groupsOf(cls, kind)
     if (!rows.length) continue
+    const groupLabel = kindLabel(cls, kind)
     if (!out.length) out.push('\n<h2 class="api-index" id="api-index">成员一览</h2>')
     out.push(`\n<h3 class="api-group" id="${indexAnchor(groupId)}">${groupLabel}</h3>\n<dl class="api-list">`)
     for (const { group, primary } of rows) {

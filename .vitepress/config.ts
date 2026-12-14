@@ -12,6 +12,7 @@ import {
   groupsOf,
   hasPage,
   indexAnchor,
+  kindLabel,
   klass as compatClass,
   label,
   memberUrl,
@@ -27,9 +28,10 @@ const base = process.env.BASE_PATH || '/'
 function memberGroups(cls: string) {
   const base = classBase(cls)
   const groups: Array<{ text: string; collapsed?: boolean; link?: string; items?: any[] }> = []
-  for (const [kind, text, id] of KIND_GROUPS) {
+  for (const [kind, , id] of KIND_GROUPS) {
     const all = groupsOf(cls, kind)
     if (!all.length) continue
+    const text = kindLabel(cls, kind)
     const items = all
       .filter(({ primary }) => hasPage(cls, primary))
       .map(({ primary }) => ({ text: label(primary, cls), link: memberUrl(cls, primary) }))
@@ -71,6 +73,7 @@ function packageDirectory(pkg: string) {
  *  - 首页、/java/ 包索引页、/java8 速记页本身就是索引，不给菜单（没匹配就什么都不渲染）。 */
 const sidebar: Record<string, any[]> = {
   '/java/lang/': packageDirectory('java.lang'),
+  '/java/util/': packageDirectory('java.util'),
 }
 for (const cls of classNames()) sidebar[classBase(cls)] = classDirectory(cls)
 

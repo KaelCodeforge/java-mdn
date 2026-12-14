@@ -18,6 +18,8 @@ export interface CompatEntry {
   summary: string
   /** 受保护方法：只能被子类调用（Object.clone / Object.finalize） */
   protected?: boolean
+  /** 静态方法（Arrays 这类工具类的全部成员）：不影响分组，只影响分组标题 */
+  static?: boolean
   /** 合并页：多个重载共用一个页面时的目标页面 slug */
   page?: string
   pageTitle?: string
@@ -85,6 +87,14 @@ export function simpleName(cls: string): string {
 /** 类页的站内路径，带尾斜杠：java.lang.String -> /java/lang/String/ */
 export function classBase(cls: string): string {
   return '/' + cls.split('.').join('/') + '/'
+}
+
+/** 分组的显示名：一个类的方法全是静态时叫「静态方法」（java.util.Arrays 就是这样） */
+export function kindLabel(cls: string, kind: string): string {
+  const text = KIND_GROUPS.find(([k]) => k === kind)?.[1] ?? kind
+  if (kind !== 'method') return text
+  const all = membersOf(cls, kind)
+  return all.length && all.every((m) => m.static) ? '静态方法' : text
 }
 
 /** 成员页的站内路径，带尾斜杠：java.lang.String + charAt -> /java/lang/String/charAt/ */

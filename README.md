@@ -2,7 +2,7 @@
 
 MDN 风格的中文 Java 标准库参考站，**以 Java 8 为基线**，纯静态，部署在 GitHub Pages。
 
-覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。目前写完的是 `String`（96 个成员 / 57 页）、`Object`（12 个成员 / 10 页）、`Integer`（54 个成员 / 43 页）和 `Comparable`（1 页）：**每个语法一页**，同名重载共用一页。
+覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。目前写完的是 `String`（96 个成员 / 57 页）、`Object`（12 个成员 / 10 页）、`Integer`（54 个成员 / 43 页）、`Comparable`（1 页），以及 `java.util` 开篇的 `Arrays`（155 个重载 / 18 页）：**每个语法一页**，同名重载共用一页。
 
 ## 快速开始
 
@@ -68,9 +68,11 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **面包屑就是目录层级，一级目录一格**：`参考 / java / lang / String / charAt`，对应 `/`、`/java/`、`/java/lang/`、`/java/lang/String/`、`/java/lang/String/charAt/` 五个真实页面，最后一项是当前页。宏按 `content/` 的相对路径逐段生成，**父级目录下有 `index.md` 才做成链接**，没有就退化成纯文本，不会点出 404。
 
-**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`）列这个包的 107 个类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。页面本身就是索引的（首页、`/java/` 包索引、`java8` 速记）**不给菜单**：VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（107 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
+**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`、`/java/util/`）列这个包的类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。页面本身就是索引的（首页、`/java/` 包索引、`java8` 速记）**不给菜单**：VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（107 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
 
 **重载合并**：同名重载共用一个成员页（标题是 `indexOf()`，目录 `indexOf`），构造器全部归到 `constructors`。`scripts/gen_compat.py` 的 `merge_overloads()` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` / `pageSummary`，**人工词条与反射生成的成员走同一套规则**——骨架页里 `toString` / `toString-int` / `toString-int-int` 也是同一个目录 `toString`，写一页就覆盖三个重载。`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个页面，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
+
+**全静态的类分组标题叫「静态方法」**：`java.util.Arrays` 的 155 个成员全是 `public static`，`kindLabel()` 检查一个类某分组的全部成员都带 `static` 标记时把「实例方法」改叫「静态方法」——kind 与锚点不变（仍是 `method` / `#api-methods`），只改显示文字，左栏与 `{{Members}}` 自动一致。`static` 字段由 `gen_arrays.py` 写入，`gen_compat.py` 对人工词条按反射清单回填。另外取成员时必须 `Object.hasOwn(members, key)`：成员名叫 `toString` 时普通下标会命中 `Object.prototype.toString`（函数、真值），spread 之后 slug / page 全空。
 
 **显示名一律不带参数**：左栏、成员一览、`{{Jref}}` 里方法只显示 `name()`、字段只显示 `name`、构造器显示 `String(...)`——完整签名只出现在成员页开头的语法代码块和兼容表里，用来区分重载。
 
@@ -158,12 +160,14 @@ data/
   lang-types.json      java.lang 全 107 个类型 / 1353 个成员（JDK 8 反射 + 后期类型用最高版本反射）
   integer-members.json 54 条 Integer 成员词条（since 逐条核对 javadoc，构造器标 deprecated）
   object-members.json  12 条 Object 成员词条（含 protected 的 clone / finalize）
-  compat.json          生成的版本兼容数据（BCD 对应物，107 类 / 1368 成员）
+  arrays-members.json  155 条 Arrays 重载词条（gen_arrays.py：JDK 8 反射 + src.zip javadoc）
+  compat.json          生成的版本兼容数据（BCD 对应物，108 类 / 1523 成员）
 examples/              可编译运行的示例源码
 scripts/
   java/DumpLang.java   JDK 反射导出器：类型声明 + 公开成员 + visible（含继承 default 方法的可用性清单）
   gen_lang.py          跑 DumpLang + 从 src.zip 读 javadoc @since -> lang-types.json
-  gen_compat.py        生成 compat.json（String / Object / Integer / Comparable 用人工词条，其余从 lang-types.json 合并）
+  gen_arrays.py        同一套流程导出 java.util.Arrays：JDK 8 反射 + src.zip javadoc -> arrays-members.json
+  gen_compat.py        生成 compat.json（String / Object / Integer / Comparable 用人工词条，Arrays 读 arrays-members.json，其余从 lang-types.json 合并）
   gen_pages.py         给缺页面的类型补骨架页（只补不覆盖）
   split_pages.py       把类页里的成员小节拆成独立成员页（--dry-run 只打印）
   merge_members.py     反方向的旧迁移工具：把独立成员页合并进类页（历史遗留，日常不用）

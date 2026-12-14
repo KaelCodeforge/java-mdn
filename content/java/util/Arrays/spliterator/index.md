@@ -1,0 +1,68 @@
+---
+title: spliterator()
+compat: java.util.Arrays#spliterator
+---
+
+# spliterator()
+
+`Arrays` 的 **`spliterator`** 把数组包成可分割迭代器：既能像 `Iterator` 那样逐个拿元素，还能 `trySplit()` 把自己劈成两半给两个线程。它是并行遍历（`parallelStream` 等）的底层机制，日常手写的场合不多。
+
+```java
+public static Spliterator.OfInt spliterator(int[] array)
+public static Spliterator.OfInt spliterator(int[] array, int startInclusive, int endExclusive)
+public static <T> Spliterator<T> spliterator(T[] array)
+public static <T> Spliterator<T> spliterator(T[] array, int startInclusive, int endExclusive)
+```
+
+共 8 个重载：`int` / `long` / `double` / 对象数组 4 种 × 全数组版 + 区间版。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>array</code></dt>
+<dd>要遍历的数组。遍历期间不要修改（同 {{Jref java.util.Arrays#stream}} 的守则）。</dd>
+<dt><code>startInclusive</code> / <code>endExclusive</code></dt>
+<dd>范围，半开区间 <code>[startInclusive, endExclusive)</code>。</dd>
+</dl>
+
+## 返回值
+
+一个 `Spliterator`。数组版带三个"白送的"特征，可以靠 `hasCharacteristics` 查到：
+
+| 特征 | 含义 |
+|---|---|
+| `ORDERED` | 遇到元素有确定的次序（数组下标顺序） |
+| `SIZED` / `SUBSIZED` | 知道自己的元素总数（`estimateSize()` 精确），切分后子块也知道 |
+| `IMMUTABLE` / `NONNULL`（部分版本） | 源数组不会经由它修改 / 数组里保证没有 `null`（按各自重载而定） |
+
+`spliterator` 与 `stream` 的关系：`stream` 返回的每个流底层就是一个 `spliterator`。并行流能切任务，靠的正是 `trySplit()`。所以这一页更常出现在面试题里，而不是业务代码里——但知道"流为什么能并行"对理解 `parallelSort` / `parallelSetAll` 那一族很有帮助。
+
+对比 `Iterator`：`Iterator` 是"问一个拿一个"，`Spliterator` 是"先问还剩多少，再成批拿、甚至切一半出去"。`tryAdvance` 对应单个拿，`forEachRemaining` 批量处理，`trySplit` 独有。
+
+## 示例
+
+**特征查询与切分**
+
+<!-- doctest java/util/Arrays/Functional.java#spliterator -->
+```java
+Spliterator.OfInt sp = Arrays.spliterator(arr);
+System.out.println("有序: " + sp.hasCharacteristics(Spliterator.ORDERED));
+// => 有序: true
+System.out.println("有大小: " + sp.hasCharacteristics(Spliterator.SIZED));
+// => 有大小: true
+Spliterator.OfInt rest = sp.trySplit();
+System.out.println("切一刀后，前半还有元素: " + (rest != null && rest.estimateSize() > 0));
+// => 切一刀后，前半还有元素: true
+```
+<!-- /doctest -->
+
+`trySplit()` 返回前半部分的新 `Spliterator`，自己继续负责后半部分。返回 `null` 表示已经小得切不动了——切分就是靠这个条件递归终止的。
+
+## 版本兼容性
+
+{{Compat java.util.Arrays#spliterator-T, java.util.Arrays#spliterator-int, java.util.Arrays#spliterator-long, java.util.Arrays#spliterator-double, java.util.Arrays#spliterator-T-int-int, java.util.Arrays#spliterator-int-int-int, java.util.Arrays#spliterator-long-int-int, java.util.Arrays#spliterator-double-int-int}}
+
+## 参见
+
+- {{Jref java.util.Arrays#stream}} —— 拿着 spliterator 做成的流，日常用它就够了
+- {{Jref java.util.Arrays#parallelPrefix}} / {{Jref java.util.Arrays#parallelSetAll}} —— 同期加入的并行批量操作
