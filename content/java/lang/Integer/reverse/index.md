@@ -5,7 +5,7 @@ compat: java.lang.Integer#reverse
 
 # reverse()
 
-静态位工具：把 32 个比特位**整体镜像翻转**——第 0 位换到第 31 位，第 1 位换到第 30 位……JDK 1.5 起。
+静态位工具：把 32 个比特位**整体镜像翻转**——第 0 位换到第 31 位，第 1 位换到第 30 位……
 
 ```java
 public static int reverse(int i)

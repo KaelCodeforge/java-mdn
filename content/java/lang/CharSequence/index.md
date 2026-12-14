@@ -27,4 +27,4 @@ public interface CharSequence
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本接口从 JDK 1.4 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

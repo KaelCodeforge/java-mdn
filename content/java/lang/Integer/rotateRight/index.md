@@ -5,7 +5,7 @@ compat: java.lang.Integer#rotateRight
 
 # rotateRight()
 
-静态位工具：**循环右移**——低位绕回高位。与 [rotateLeft()](../rotateLeft/) 互逆：`rotateRight(rotateLeft(x, d), d) == x`。JDK 1.5 起。
+静态位工具：**循环右移**——低位绕回高位。与 [rotateLeft()](../rotateLeft/) 互逆：`rotateRight(rotateLeft(x, d), d) == x`。
 
 ```java
 public static int rotateRight(int i, int distance)

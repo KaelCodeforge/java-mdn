@@ -115,7 +115,7 @@ System.out.println("equalsIgnoreCase(APPLE) = " + m.equalsIgnoreCase("APPLE"));
 
 ## 版本兼容性
 
-`String` 类从 JDK 1.0 就有，下面的表逐行列出全部 96 个成员的起始版本：
+下面的表逐行列出全部 96 个成员的兼容情况：
 
 {{Compat java.lang.String}}
 

@@ -27,4 +27,4 @@ public final class MatchException extends RuntimeException
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 21 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

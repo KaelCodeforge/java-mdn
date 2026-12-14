@@ -5,7 +5,7 @@ compat: java.lang.Integer#SIZE
 
 # SIZE
 
-常量：`int` 的二进制位数，恒为 `32`。JDK 1.5 起提供，比 `BYTES` 早一个版本。
+常量：`int` 的二进制位数，恒为 `32`。
 
 ```java
 public static final int SIZE

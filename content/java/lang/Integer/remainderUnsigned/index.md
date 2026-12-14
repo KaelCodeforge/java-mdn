@@ -5,7 +5,7 @@ compat: java.lang.Integer#remainderUnsigned
 
 # remainderUnsigned()
 
-把两个 `int` 当 32 位**无符号数**取余。有符号 `-1 % 10` 得 `-1`，无符号解释下 `-1` 是 4294967295，除以 10 余 5。除数为 0 抛 `ArithmeticException`。JDK 1.8 起。
+把两个 `int` 当 32 位**无符号数**取余。有符号 `-1 % 10` 得 `-1`，无符号解释下 `-1` 是 4294967295，除以 10 余 5。除数为 0 抛 `ArithmeticException`。
 
 ```java
 public static int remainderUnsigned(int dividend, int divisor)

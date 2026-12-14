@@ -27,4 +27,4 @@ public abstract class Enum<E> implements Comparable<E>, java.io.Serializable
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 1.5 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

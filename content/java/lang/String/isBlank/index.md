@@ -5,7 +5,7 @@ compat: java.lang.String#isBlank
 
 # isBlank()
 
-`String` 的 **`isBlank()`** 方法判断字符串是否为空，或**只包含空白字符**。空白按 `Character.isWhitespace()` 判定。Java 11 加入。
+`String` 的 **`isBlank()`** 方法判断字符串是否为空，或**只包含空白字符**。空白按 `Character.isWhitespace()` 判定。
 
 ```java
 public boolean isBlank()
@@ -30,8 +30,6 @@ public boolean isBlank()
 ```java
 if (id == null || id.isBlank()) { /* 没填 */ }
 ```
-
-Java 8 上近似写法是 `s.trim().isEmpty()`，但注意 `trim()` 只删码点 `<= U+0020` 的字符，全角空格开头的串会被漏判为"非空白"（更接近的等价是 `s.chars().allMatch(Character::isWhitespace)`）。
 
 ## 示例
 
@@ -88,5 +86,5 @@ try {
 
 - {{Jref java.lang.String#isEmpty}} —— 只看长度是否为 0
 - {{Jref java.lang.String#strip}} —— 删掉首尾空白，判定口径相同
-- {{Jref java.lang.String#trim}} —— Java 1.0 的去空白方法
-- {{Jref java.lang.String#chars}} —— Java 8 手写 isBlank 等价逻辑的原料
+- {{Jref java.lang.String#trim}} —— 只删码点 `<= U+0020` 的字符，口径更窄
+- {{Jref java.lang.String#chars}} —— 手写 isBlank 等价逻辑的原料

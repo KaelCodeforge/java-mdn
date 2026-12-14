@@ -8,9 +8,9 @@ title: java.lang
 
 ## 描述
 
-`String s = "abc";`、`System.out.println(...)`、`Math.abs(-7)` 这些不写 import 就能编译，原因就在这里。JDK 9 起模块化，`java.lang` 属于 `java.base` 模块，任何 Java 程序都隐式依赖它。
+`String s = "abc";`、`System.out.println(...)`、`Math.abs(-7)` 这些不写 import 就能编译，原因就在这里。这些类型都属于 `java.base` 模块，任何 Java 程序都隐式依赖它。
 
-本页列出**直接位于 `java.lang` 下的全部公开类型**：JDK 8 基线 97 个，加上 JDK 9 之后新增的 10 个，一共 107 个。每个类型名都链到自己的类页，页面骨架一致——不做"挑几个代表"式的介绍。
+本页列出**直接位于 `java.lang` 下的全部公开类型**，一共 107 个。每个类型名都链到自己的类页，页面骨架一致——不做"挑几个代表"式的介绍。
 
 范围说明：`java.lang.annotation`、`java.lang.reflect`、`java.lang.invoke`、`java.lang.ref`、`java.lang.management`、`java.lang.constant`、`java.lang.foreign`、`java.lang.runtime` 都是 `java.lang` 的**子包**，各算一个包，不在本页范围内。
 
@@ -29,6 +29,7 @@ title: java.lang
 | [`Void`](./Void/index.md) | "无返回值"的占位类型，`Void.TYPE == void.class` |
 | [`ClassLoader`](./ClassLoader/index.md) | 类加载器，双亲委派模型的实现者 |
 | [`ClassValue`](./ClassValue/index.md) | 按 `Class` 缓存一份计算值的弱引用映射，给框架做元数据缓存 |
+| [`Record`](./Record/index.md) | 所有 `record` 的父类，`equals`/`hashCode`/`toString` 由它派生 |
 
 ### 字符串与字符序列
 
@@ -69,7 +70,7 @@ title: java.lang
 | [`System`](./System/index.md) | 标准输入输出、系统属性、`arraycopy`、`nanoTime`、`exit` |
 | [`Runtime`](./Runtime/index.md) | 当前 JVM 的句柄：内存、GC、退出、执行外部命令 |
 | [`RuntimePermission`](./RuntimePermission/index.md) | 安全管理器检查的运行时权限，如 `exitVM`、`setSecurityManager` |
-| [`SecurityManager`](./SecurityManager/index.md) | 沙箱入口，JDK 17 起废弃，新代码不应再依赖 |
+| [`SecurityManager`](./SecurityManager/index.md) | 沙箱入口，已废弃，新代码不应再依赖 |
 | [`Process`](./Process/index.md) | 外部进程的句柄，`waitFor`、`getInputStream`、`destroy` |
 | [`ProcessBuilder`](./ProcessBuilder/index.md) | 启动外部进程，可改环境变量、工作目录、错误重定向 |
 | [`Thread`](./Thread/index.md) | 线程本体，`start`、`join`、`interrupt`、状态机与优先级 |
@@ -77,6 +78,11 @@ title: java.lang
 | [`ThreadLocal`](./ThreadLocal/index.md) | 每线程独立的变量副本，连接池、格式化器常用 |
 | [`InheritableThreadLocal`](./InheritableThreadLocal/index.md) | 可被子线程继承初值的 `ThreadLocal` |
 | [`StackTraceElement`](./StackTraceElement/index.md) | 一个栈帧：类名、方法名、文件名、行号 |
+| [`StackWalker`](./StackWalker/index.md) | 按需遍历栈帧，可只取前 N 层，比 `getStackTrace` 省 |
+| [`ProcessHandle`](./ProcessHandle/index.md) | 进程句柄：`pid`、`onExit`、`children`、`descendants` |
+| [`Module`](./Module/index.md) | 模块本身：名称、依赖、导出的包 |
+| [`ModuleLayer`](./ModuleLayer/index.md) | 模块层，多个模块的配置与加载边界 |
+| [`ScopedValue`](./ScopedValue/index.md) | 作用域内的不可变值，用来替代 `ThreadLocal`（21–24 为预览） |
 | [`Compiler`](./Compiler/index.md) | 早期预留的 JIT 钩子，一直没有实现，已废弃 |
 
 ### 接口与标记：语言特性靠它们落地
@@ -138,6 +144,8 @@ title: java.lang
 | [`NoSuchFieldException`](./NoSuchFieldException/index.md) | 反射找不到字段 |
 | [`NoSuchMethodException`](./NoSuchMethodException/index.md) | 反射找不到方法 |
 | [`CloneNotSupportedException`](./CloneNotSupportedException/index.md) | 没实现 `Cloneable` 就调 `clone` |
+| [`IllegalCallerException`](./IllegalCallerException/index.md) | 反射或底层 API 的调用者身份检查失败 |
+| [`WrongThreadException`](./WrongThreadException/index.md) | 在不允许的线程里访问对象，如受限的作用域值 |
 | [`InterruptedException`](./InterruptedException/index.md) | 线程在 `sleep`、`wait`、`join` 时被打断，处理中断状态是必修课 |
 
 #### RuntimeException：运行时异常
@@ -148,7 +156,7 @@ title: java.lang
 | [`ArrayStoreException`](./ArrayStoreException/index.md) | 往数组里塞了类型不匹配的元素 |
 | [`ClassCastException`](./ClassCastException/index.md) | 强转失败，泛型擦除后常在这里爆 |
 | [`NegativeArraySizeException`](./NegativeArraySizeException/index.md) | 用负数创建数组 |
-| [`NullPointerException`](./NullPointerException/index.md) | 空引用，JDK 14 起帮助信息会指出具体是谁为 null |
+| [`NullPointerException`](./NullPointerException/index.md) | 空引用 |
 | [`IndexOutOfBoundsException`](./IndexOutOfBoundsException/index.md) | 下标越界的父类 |
 | [`ArrayIndexOutOfBoundsException`](./ArrayIndexOutOfBoundsException/index.md) | 数组下标越界 |
 | [`StringIndexOutOfBoundsException`](./StringIndexOutOfBoundsException/index.md) | `charAt`、`substring` 的边界越界 |
@@ -161,6 +169,8 @@ title: java.lang
 | [`UnsupportedOperationException`](./UnsupportedOperationException/index.md) | 实现不支持该操作，如不可变集合的 `add` |
 | [`EnumConstantNotPresentException`](./EnumConstantNotPresentException/index.md) | 按名字取枚举常量时不存在 |
 | [`TypeNotPresentException`](./TypeNotPresentException/index.md) | 注解里的类型找不到 |
+| [`LayerInstantiationException`](./LayerInstantiationException/index.md) | 模块层创建失败 |
+| [`MatchException`](./MatchException/index.md) | `switch` 的模式分支一个都没匹配上 |
 
 ### 注解类型
 
@@ -171,21 +181,6 @@ title: java.lang
 | [`SuppressWarnings`](./SuppressWarnings/index.md) | 压制指定的编译告警 |
 | [`SafeVarargs`](./SafeVarargs/index.md) | 声明泛型可变参数方法是安全的，消除调用点告警 |
 | [`FunctionalInterface`](./FunctionalInterface/index.md) | 声明"这是函数式接口"，多于一个抽象方法就报错 |
-
-### JDK 9 之后新增的类型
-
-| 类型 | JDK | 说明 |
-|---|---|---|
-| [`Module`](./Module/index.md) | 9 | 模块本身：名称、依赖、导出的包 |
-| [`ModuleLayer`](./ModuleLayer/index.md) | 9 | 模块层，多个模块的配置与加载边界 |
-| [`LayerInstantiationException`](./LayerInstantiationException/index.md) | 9 | 模块层创建失败 |
-| [`ProcessHandle`](./ProcessHandle/index.md) | 9 | 进程句柄：`pid`、`onExit`、`children`、`descendants` |
-| [`StackWalker`](./StackWalker/index.md) | 9 | 按需遍历栈帧，可只取前 N 层，比 `getStackTrace` 省 |
-| [`IllegalCallerException`](./IllegalCallerException/index.md) | 9 | 反射或底层 API 的调用者身份检查失败 |
-| [`WrongThreadException`](./WrongThreadException/index.md) | 14 | 在不允许的线程里访问对象，如受限的作用域值 |
-| [`Record`](./Record/index.md) | 16 | 所有 `record` 的父类，`equals`/`hashCode`/`toString` 由它派生 |
-| [`MatchException`](./MatchException/index.md) | 21 | `switch` 的模式分支一个都没匹配上 |
-| [`ScopedValue`](./ScopedValue/index.md) | 25 | 作用域内的不可变值，用来替代 `ThreadLocal`（21–24 为预览） |
 
 ## 本包已收录
 

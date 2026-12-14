@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Java 参考
   text: 读得懂的 API，信得过的示例
-  tagline: 以 Java 8 为基线 · JDK 1.0 – 25 版本兼容一目了然 · 每个示例都由真实 JDK 编译运行后注入文档
+  tagline: 26 个 JDK 版本的兼容表一目了然 · 每个示例都由真实 JDK 编译运行后注入文档
   image:
     src: /hero-code.svg
     alt: 一段 Java 代码与其真实运行输出
@@ -15,8 +15,8 @@ hero:
 
 features:
   - icon: '01'
-    title: 以 Java 8 为基线
-    details: 每个语法都标明从哪个版本开始可用，版本兼容表里一眼能认出来。
+    title: 版本兼容一目了然
+    details: 每个成员都有逐版本的支持表，从哪个版本开始可用一眼能认出来。
   - icon: '02'
     title: 示例不是手写的
     details: examples/**.java 里的代码由 scripts/doctest.py 用真实 JDK 编译运行，输出原样注入文档，CI 里逐块校验。

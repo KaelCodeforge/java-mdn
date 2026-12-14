@@ -74,7 +74,7 @@ System.out.println("全角空格 U+3000：length " + full.length() + " -> " + fu
 
 ## 参见
 
-- {{Jref java.lang.String#trim}} —— Java 1.0 的去空白方法，判定范围与 `strip()` 不同
+- {{Jref java.lang.String#trim}} —— 老的去空白方法，判定范围与 `strip()` 不同
 - {{Jref java.lang.String#stripLeading}} / {{Jref java.lang.String#stripTrailing}} —— 只去一侧
 - {{Jref java.lang.String#isBlank}} —— 只判断"是不是全空白"，不返回新字符串
 - {{Jref java.lang.String#replace}} —— 去掉字符串内部的空白

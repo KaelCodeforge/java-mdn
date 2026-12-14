@@ -28,7 +28,7 @@ public String[] split(String regex, int limit)
 
 正则元字符一共这些：`. $ | ( ) [ ] { } ^ ? * + \`。其余单字符（逗号、短横、顿号）直接写就行。`regex` 为 `null` 抛 `NullPointerException`，正则语法错误抛 `PatternSyntaxException`。
 
-JDK 8 的实现里，`regex` 是单个非元字符（或 `\` 加一个非字母数字字符）时走 `indexOf` 快速路径、不编译正则，其余情况才进正则引擎。
+`regex` 是单个非元字符（或 `\` 加一个非字母数字字符）时走 `indexOf` 快速路径、不编译正则，其余情况才进正则引擎。
 
 ## 示例
 
@@ -148,6 +148,6 @@ System.out.println("\"a b \".split(\" \", -1) -> " + Arrays.toString("a b ".spli
 
 ## 参见
 
-- {{Jref java.lang.String#splitWithDelimiters}} —— JDK 21 起：分隔符也一起留在结果里
+- {{Jref java.lang.String#splitWithDelimiters}} —— 分隔符也一起留在结果里
 - {{Jref java.lang.String#replaceAll}} —— 只想把分隔符换掉时，比切完再拼省事
 - {{Jref java.lang.String#matches}} —— 只判断整串是否匹配某个正则

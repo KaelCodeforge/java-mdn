@@ -8,10 +8,10 @@ compat: java.lang.String#replace
 `String.replace()` 有两个重载，都做**全量、字面**替换：把字符串里所有出现的待替换内容换成新内容，返回替换后的字符串。`char` 版本换单个字符、长度不变，`CharSequence` 版本换任意长度的子串、长度可以变。两个都不是正则。
 
 ```java
-// 单字符：长度不变（JDK 1.0）
+// 单字符：长度不变
 public String replace(char oldChar, char newChar)
 
-// 子串：长度可变，可删可增（JDK 1.5）
+// 子串：长度可变，可删可增
 public String replace(CharSequence target, CharSequence replacement)
 ```
 
@@ -146,7 +146,7 @@ public String replace(CharSequence target, CharSequence replacement)
 - `target` 或 `replacement` 为 `null` 抛 `NullPointerException`。
 - `target` 与 `replacement` 内容相同不算「无匹配」，仍会生成新对象（与单字符版不同）。
 
-Java 8 的实现是 `Pattern.compile(target, Pattern.LITERAL)` 加 `Matcher.quoteReplacement`：语义是字面量，但仍然过了一次正则引擎，比单字符版慢。热路径上反复替换同一个子串时，自己用 `indexOf` 加 `StringBuilder` 扫更划算。
+实现上走 `Pattern.compile(target, Pattern.LITERAL)` 加 `Matcher.quoteReplacement`：语义是字面量，但仍然过了一次正则引擎，比单字符版慢。热路径上反复替换同一个子串时，自己用 `indexOf` 加 `StringBuilder` 扫更划算。
 
 <!-- doctest java/lang/String/SliceReplace.java#replace-seq-empty -->
 ```java

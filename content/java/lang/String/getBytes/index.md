@@ -5,7 +5,7 @@ compat: java.lang.String#getBytes
 
 # getBytes()
 
-`String` 的 **`getBytes()`** 以字节数组的形式返回字符串的编码结果。前三个重载的差别只在「用哪个字符集」；第四个是 JDK 1.1 之前的老接口，已废弃，而且根本不是编码。
+`String` 的 **`getBytes()`** 以字节数组的形式返回字符串的编码结果。前三个重载的差别只在「用哪个字符集」；第四个是老接口，已废弃，而且根本不是编码。
 
 ```java
 public byte[] getBytes()
@@ -28,7 +28,7 @@ public void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin)
 
 **默认字符集不能假设**
 
-`getBytes()` 等价于 `getBytes(Charset.defaultCharset())`。JDK 8 里默认字符集由 `file.encoding` 决定，而它通常来自操作系统 locale：同一份代码在简体中文 Windows 上常常是 GBK，在多数 Linux / 容器里是 UTF-8。JDK 18 起默认固定为 UTF-8（JEP 400），但 Java 8 代码不能假设这一点。
+`getBytes()` 等价于 `getBytes(Charset.defaultCharset())`。默认字符集由 `file.encoding` 决定，而它通常来自操作系统 locale：同一份代码在简体中文 Windows 上常常是 GBK，在多数 Linux / 容器里是 UTF-8。
 
 所以**落盘、进网络、跨进程之前一律显式指定字符集**，否则同样的字符串在不同机器上会得到不同长度、不同内容的字节数组。
 
@@ -197,7 +197,7 @@ public void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin)
 dst[dstBegin + i] = (byte) charAt(srcBegin + i);
 ```
 
-也就是只留每个 `char` 的低 8 位。这**不是编码**：`中` 是 `U+4E2D`，只剩 `0x2D`，高 8 位的信息直接丢了，所以任何非 ASCII 字符都无法正确表示。JDK 1.1 起就用 `getBytes()` 系列取代了它。
+也就是只留每个 `char` 的低 8 位。这**不是编码**：`中` 是 `U+4E2D`，只剩 `0x2D`，高 8 位的信息直接丢了，所以任何非 ASCII 字符都无法正确表示。已用 `getBytes()` 系列取代它。
 
 区间参数与其它重载不同：`srcBegin` / `srcEnd` 是**字符下标**（起点 + 终点，左闭右开），而每个字符恰好写 1 个字节，所以 `dst` 至少要空出 `srcEnd - srcBegin` 个位置。
 

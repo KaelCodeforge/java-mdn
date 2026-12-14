@@ -24,7 +24,7 @@ public boolean contentEquals(StringBuffer sb)
 - 传 `null` 抛 `NullPointerException`，两个重载都一样。
 - 比较单位是 UTF-16 `char`，与 `equals` 一致：不做归一化，`"é"`（单码点）与 `"é"`（`e` + 组合音标）不相等，emoji 按两个 `char` 比。
 
-JDK 8 里 `String.contentEquals(StringBuffer)` 的实现就是一行 `return contentEquals((CharSequence) sb);`——加不加锁其实按**实参类型**分路，而不是按重载分路：
+`String.contentEquals(StringBuffer)` 的实现就是一行 `return contentEquals((CharSequence) sb);`——加不加锁其实按**实参类型**分路，而不是按重载分路：
 
 | 实参类型 | 做法 | 是否加锁 |
 |---|---|---|

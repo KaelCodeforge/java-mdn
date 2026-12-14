@@ -9,7 +9,7 @@ compat: java.lang.Comparable
 
 自然顺序应当与 `equals` 一致，否则没有显式比较器的有序集合会违反 `Set` 的通用契约。这个要求是建议而非强制，JDK 自身就有例外（`BigDecimal`）。
 
-接口自 JDK 1.2 起提供。JDK 5 起泛型化，`compareTo` 的参数类型从 `Object` 变为 `T`。
+`compareTo` 的参数类型是类型参数 `T`，实现里不用再做 `Object` 强转。
 
 ## 语法
 
@@ -255,7 +255,7 @@ try {
 
 ## 版本兼容性
 
-接口自 **JDK 1.2** 起提供，当时是非泛型的 `compareTo(Object)`。**JDK 5** 起泛型化为 `Comparable<T>`，`compareTo` 的签名随之变为 `compareTo(T)`。老代码中的 `compareTo(Object)` 实现是泛型化之前的写法：
+下表逐行列出接口本身与 `compareTo` 的兼容情况：
 
 {{Compat java.lang.Comparable}}
 

@@ -27,4 +27,4 @@ public interface Cloneable
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本接口从 JDK 1.0 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

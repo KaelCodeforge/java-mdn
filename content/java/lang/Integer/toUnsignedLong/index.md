@@ -5,7 +5,7 @@ compat: java.lang.Integer#toUnsignedLong
 
 # toUnsignedLong()
 
-把 `int` 的 32 位**当无符号数**放大成 `long`（零扩展而不是符号扩展）。`-1` 因此变成 4294967295，`MIN_VALUE` 变成 2147483648——`long` 装得下全部 32 位无符号值。JDK 1.8 起。
+把 `int` 的 32 位**当无符号数**放大成 `long`（零扩展而不是符号扩展）。`-1` 因此变成 4294967295，`MIN_VALUE` 变成 2147483648——`long` 装得下全部 32 位无符号值。
 
 ```java
 public static long toUnsignedLong(int x)

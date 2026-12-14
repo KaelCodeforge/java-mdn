@@ -11,10 +11,10 @@ compat: java.lang.Integer
 
 `Integer` 是 8 个包装类里最常打交道的一个。除了 5 个字段和 2 个构造器，40 多个方法分四类角色：
 
-- **装箱与拆箱**：`valueOf` / `intValue` 系列撑起自动装箱，`equals` / `compareTo` / `hashCode` 让 `Integer` 能进集合。**两个构造器从 JDK 9 起废弃**，装箱永远走 `valueOf`。
+- **装箱与拆箱**：`valueOf` / `intValue` 系列撑起自动装箱，`equals` / `compareTo` / `hashCode` 让 `Integer` 能进集合。**两个构造器已废弃**，装箱永远走 `valueOf`。
 - **解析与转换**：`parseInt` 把文本变成 `int`，`decode` 认 `0x` / `#` / 前导 `0` 三种进制记号，`toString(int, radix)` 与 `toHexString` 一族反着走；数值转换由继承自 `Number` 的 `byteValue` ~ `doubleValue` 承担。
 - **位运算工具箱**：`bitCount`、`highestOneBit`、`rotateLeft`、`reverse`、`signum`……这些静态方法就是 `int` 的 32 个比特位的"操作面板"，JDK 里的 `HashMap`、`Arrays.sort` 都靠它们。
-- **无符号算术**：`int` 本身没有无符号类型，JDK 1.8 起用 `compareUnsigned` / `divideUnsigned` / `toUnsignedLong` 这一组把 `int` 的 32 位**当无符号数**解释。
+- **无符号算术**：`int` 本身没有无符号类型，`compareUnsigned` / `divideUnsigned` / `toUnsignedLong` 这一组把 `int` 的 32 位**当无符号数**解释。
 
 ### 装箱缓存：-128 ~ 127
 
@@ -28,7 +28,7 @@ compat: java.lang.Integer
 
 ## 版本兼容性
 
-`Integer` 从 JDK 1.0 就有，54 个成员里最晚加入的是 JDK 1.8 的无符号算术与 `BYTES` / `sum` / `max` / `min` / `hashCode(int)` 一批；三个进制字符串方法细标为 1.0.2。构造器两个重载自 JDK 9 起废弃：
+下表逐行列出全部 54 个成员的兼容情况，两个构造器重载带废弃标记：
 
 {{Compat java.lang.Integer}}
 

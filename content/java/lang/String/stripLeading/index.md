@@ -5,7 +5,7 @@ compat: java.lang.String#stripLeading
 
 # stripLeading()
 
-`String` 的 **`stripLeading()`** 方法去掉字符串**开头**连续的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，与 {{Jref java.lang.String#strip}} 同一套口径。Java 11 加入。
+`String` 的 **`stripLeading()`** 方法去掉字符串**开头**连续的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，与 {{Jref java.lang.String#strip}} 同一套口径。
 
 ```java
 public String stripLeading()
@@ -19,9 +19,9 @@ public String stripLeading()
 
 空白的边界（全角空格 `U+3000` 算、NBSP `U+00A0` 不算等）和 `strip()` 完全一致，判定表在 [strip() 页](../strip/)，这里不重复。
 
-与 `strip()` 的关系值得实测一下：当字符串**没有尾随空白**时，`stripLeading()` 的结果和 `strip()` 内容相等（`equals` 为 `true`）；但 JDK 17 实测两者 `==` 为 `false`——各自新建了字符串对象，不是同一引用。只有首尾都没有可删空白时，两个方法才都返回原对象。所以别用 `==` 比较它们的返回值。
+与 `strip()` 的关系值得实测一下：当字符串**没有尾随空白**时，`stripLeading()` 的结果和 `strip()` 内容相等（`equals` 为 `true`）；但实测两者 `==` 为 `false`——各自新建了字符串对象，不是同一引用。只有首尾都没有可删空白时，两个方法才都返回原对象。所以别用 `==` 比较它们的返回值。
 
-`String` 不可变，原字符串不受影响。Java 8 上没有它；`trim()` 虽然也删前导，但判定范围不同（见 {{Jref java.lang.String#trim}}），需要精确替代时可用 `replaceFirst("^\\s+", "")`。
+`String` 不可变，原字符串不受影响。`trim()` 虽然也删前导，但判定范围不同（见 {{Jref java.lang.String#trim}}）。
 
 ## 示例
 
@@ -78,5 +78,5 @@ System.out.println("\\u00A0abc：stripLeading 长度 " + "\u00A0abc".stripLeadin
 
 - {{Jref java.lang.String#strip}} —— 两端都删，空白判定口径相同
 - {{Jref java.lang.String#stripTrailing}} —— 对称的另一侧
-- {{Jref java.lang.String#trim}} —— Java 1.0 的老方法，判定范围更窄
+- {{Jref java.lang.String#trim}} —— 老方法，判定范围更窄
 - {{Jref java.lang.String#isBlank}} —— 判断"是不是全空白"

@@ -11,12 +11,12 @@ compat: java.lang.String#indexOf
 // 按子串查找
 public int indexOf(String str)
 public int indexOf(String str, int fromIndex)
-public int indexOf(String str, int beginIndex, int endIndex)   // Java 21
+public int indexOf(String str, int beginIndex, int endIndex)
 
 // 按字符查找（参数按 Unicode code point 解释）
 public int indexOf(int ch)
 public int indexOf(int ch, int fromIndex)
-public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
+public int indexOf(int ch, int beginIndex, int endIndex)
 ```
 
 ## 参数
@@ -29,7 +29,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
 <dt><code>fromIndex</code></dt>
 <dd>搜索起点下标，<strong>含</strong>该位置。负数按 0 处理；不小于 <code>length()</code> 时返回 <code>-1</code>（空子串例外，返回 <code>length()</code>）。</dd>
 <dt><code>beginIndex</code> / <code>endIndex</code></dt>
-<dd>查找范围 <code>[beginIndex, endIndex)</code>，左闭右开，是 Java 21 两个新重载独有的参数。范围本身非法时抛 <code>StringIndexOutOfBoundsException</code>，与 <code>fromIndex</code> 的"返回 <code>-1</code>"不同。</dd>
+<dd>查找范围 <code>[beginIndex, endIndex)</code>，左闭右开，只有两个范围重载带这两个参数。范围本身非法时抛 <code>StringIndexOutOfBoundsException</code>，与 <code>fromIndex</code> 的"返回 <code>-1</code>"不同。</dd>
 </dl>
 
 ## 返回值
@@ -40,7 +40,7 @@ public int indexOf(int ch, int beginIndex, int endIndex)   // Java 21
 
 6 个重载里，查找目标不存在一律平静地返回 `-1`：字符不存在、子串比本字符串长、`fromIndex` 越界（负数、等于或超过 `length()`），全都只是 `-1`，不抛异常。
 
-唯一的例外是 Java 21 的两个范围重载：**范围本身**非法（`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`）会抛 `StringIndexOutOfBoundsException`；范围合法但目标不在里面，仍然返回 `-1`。
+唯一的例外是两个范围重载：**范围本身**非法（`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`）会抛 `StringIndexOutOfBoundsException`；范围合法但目标不在里面，仍然返回 `-1`。
 
 **fromIndex 是起点下标，不是"跳过的次数"**
 

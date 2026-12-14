@@ -40,13 +40,13 @@ System.out.println("Point 定义好了，equals / hashCode / toString 三个小�
 
 ### Object.clone / Object.finalize 是 protected
 
-`clone` 和 `finalize` 不在公开成员里：它们是**写给子类看的契约**——`clone` 要子类实现 `Cloneable` 并自己放开访问级别才能用，`finalize` 只允许子类在回收前做清理（JDK 9 起已废弃）。兼容表里用 `protected` 徽标标出这两条。
+`clone` 和 `finalize` 不在公开成员里：它们是**写给子类看的契约**——`clone` 要子类实现 `Cloneable` 并自己放开访问级别才能用，`finalize` 只允许子类在回收前做清理（已废弃）。兼容表里用 `protected` 徽标标出这两条。
 
 {{Members java.lang.Object}}
 
 ## 版本兼容性
 
-`Object` 从 JDK 1.0 就有（与语言同龄），12 个成员全部从 1.0 起提供：
+下表逐行列出全部 12 个成员的兼容情况：
 
 {{Compat java.lang.Object}}
 

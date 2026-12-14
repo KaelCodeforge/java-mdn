@@ -38,7 +38,7 @@ public class Arrays
 
 ## 版本兼容性
 
-`Arrays` 类本身从 JDK 1.2 就有（`sort`、`binarySearch`、`equals`、`fill`、`asList` 那一批）；`toString`、`hashCode`、`deepToString`、`deepEquals`、`deepHashCode` 是 JDK 1.5 加的；`copyOf`、`copyOfRange` 和各类型的区间版 `binarySearch` 是 JDK 1.6；`stream`、`spliterator`、`setAll`、`parallelSetAll`、`parallelPrefix`、`parallelSort` 是 JDK 1.8 加的。下表逐行列出全部 155 个重载的起始版本：
+下表逐行列出全部 155 个重载的兼容情况：
 
 {{Compat java.util.Arrays}}
 

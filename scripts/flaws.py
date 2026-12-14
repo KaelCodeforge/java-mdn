@@ -71,6 +71,23 @@ def member_dir(cls: str, slug: str) -> Path:
     return class_dir(cls) / slug
 
 
+FENCE_RE = re.compile(r'```.*?```', re.S)
+# 版本事实只有一个出口：{{Compat}} 生成的兼容表。正文一提到「Java 8 里没有」「JDK 21 起」
+# 就会和表重复、迟早对不上（chars 曾写成「Java 8 起才有」），也不再单独介绍版本差异。
+VERSION_PROSE_RE = re.compile(r'(?:Java|JDK)\s*\d+(?:\.\d+)*')
+
+
+def check_version_prose(rel, text, issues):
+    """正文（代码块以外）不许出现版本话术，兼容性交给兼容表表达。"""
+    body = FENCE_RE.sub('', text)
+    hit = VERSION_PROSE_RE.search(body)
+    if hit:
+        line = body[:hit.start()].count('\n') + 1
+        issues.append((rel, 'error',
+                       f'正文别写版本话术（{hit.group(0)}，第 {line} 行）：'
+                       '版本事实只由「## 版本兼容性」的兼容表表达'))
+
+
 def check_section(rel, title, text, issues):
     """一个成员页：要有定义段、真实跑过的示例，还要把返回值说清楚"""
     prose = [ln for ln in text.split('\n')
@@ -95,16 +112,8 @@ def check_section(rel, title, text, issues):
     elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
         issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
 
-    # 版本事实只能来自 compat.json：正文里手写「Java 11 起才有」既会和表对不上，也容易写错
-    # （chars 曾写成「Java 8 起才有」）。修订口径写替代方案就够了：「Java 8 上写 …」。
     if '## 版本兼容性' not in text or '{{Compat' not in text:
         issues.append((rel, 'error', '成员页缺版本表：加一节「## 版本兼容性」+ {{Compat 类#成员}}'))
-    body = text.split('## 版本兼容性')[0]
-    hand = re.search(r'(?:Java|JDK)\s*[\d.]+\s*起(?:才有|已废弃)|Java 8 里没有(?:这个)?方法', body)
-    if hand:
-        issues.append((rel, 'error',
-                       f'正文别手写版本结论（{hand.group(0)}）：交给「## 版本兼容性」，'
-                       '正文只写 Java 8 上的替代做法'))
 
 
 def check_member_page(rel, text, issues):
@@ -116,6 +125,7 @@ def check_member_page(rel, text, issues):
     title = m.group(1).strip()
     if '(' in title and not title.endswith('()') and not title.endswith('(...)'):
         issues.append((rel, 'error', f'h1 不能带参数列表：{title}'))
+    check_version_prose(rel, text[m.end():], issues)
     check_section(rel, title, text[m.end():], issues)
 
 
@@ -128,11 +138,13 @@ def check_class_page(rel, text, stub, cls, issues):
             issues.append((rel, 'error', '骨架页缺少类型声明代码块'))
         if '<!-- doctest' in text:
             issues.append((rel, 'error', '骨架页不该有 doctest：要么补正文并去掉 stub，要么别放示例'))
+        check_version_prose(rel, text, issues)
         return 0
 
     for need in CLASS_REQUIRED:
         if need not in text:
             issues.append((rel, 'error', f'类页缺少「{need}」'))
+    check_version_prose(rel, text, issues)
     # 类页不再强制 doctest：示例跟着成员走，那才是读者真正要抄的代码
     if re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
         issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))

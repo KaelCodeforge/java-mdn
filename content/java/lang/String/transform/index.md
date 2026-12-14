@@ -30,7 +30,7 @@ public <R> R transform(Function<? super String, ? extends R> f)
 
 它不做任何加工，也不包装异常：函数抛什么就抛什么，返回 `null` 就是 `null`。类型参数是 `<R> R`，所以返回类型跟着函数走——`"hello".transform(String::length)` 得到 `Integer`，可以接着当数字用。
 
-Java 8 里直接调函数即可：`f.apply(s)`、`strip(s)` 语义完全一样，`transform` 只省掉一次重新开括号。因为参数类型就是 `Function`，方法引用能用的地方它都能用。
+直接调函数即可：`f.apply(s)`、`strip(s)` 语义完全一样，`transform` 只省掉一次重新开括号。因为参数类型就是 `Function`，方法引用能用的地方它都能用。
 
 一句话结论：不是必需的能力，是写法上的便利；读别人代码时知道它等于 `f.apply(this)` 就够了。
 

@@ -35,7 +35,7 @@ public String replaceAll(String regex, String replacement)
 - `\1` 不是"第 1 组"，它表示转义字符 `1`，结果就是字面的 `1`
 - 想输出字面的 `$` 或 `\`，写 `\$`、`\\`，或用 `Matcher.quoteReplacement(s)`
 
-**性能。** 每次调用都会 `Pattern.compile(regex)` 再匹配一次，Java 8 里没有任何缓存。循环里对同一模式反复替换时，先在循环外 `Pattern.compile` 一次、再用 `matcher(...).replaceAll(...)`，能省掉重复编译。（`String.split`、`String.matches` 也是同样情况。）
+**性能。** 每次调用都会 `Pattern.compile(regex)` 再匹配一次，没有任何缓存。循环里对同一模式反复替换时，先在循环外 `Pattern.compile` 一次、再用 `matcher(...).replaceAll(...)`，能省掉重复编译。（`String.split`、`String.matches` 也是同样情况。）
 
 **空匹配**的行为要留意：`x*` 能匹配空串，`"abc".replaceAll("x*", "-")` 得到 `-a-b-c-`，每个字符位置（含两端）各插一个。想在每行开头加前缀，用 `replaceAll("(?m)^", "> ")` 这类零宽匹配正是它的用途。
 

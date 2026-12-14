@@ -35,7 +35,7 @@ public int codePointCount(int beginIndex, int endIndex)
 - **抛的是父类异常**：参数非法时抛 `IndexOutOfBoundsException`，而不是 `StringIndexOutOfBoundsException`（`substring` 这类按单下标工作的方法抛的是后者）。
 - **开销是 O(n)**。别在循环里反复调用它来计算长度，提前算一次存起来。
 
-Java 8 里也可以用 {{Jref java.lang.String#codePoints}} 数全串：`s.codePoints().count()` 结果是 `long`，语义与 `codePointCount(0, s.length())` 相同，但要多创建一个流对象。
+也可以用 {{Jref java.lang.String#codePoints}} 数全串：`s.codePoints().count()` 结果是 `long`，语义与 `codePointCount(0, s.length())` 相同，但要多创建一个流对象。
 
 ## 示例
 

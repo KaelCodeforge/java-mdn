@@ -5,7 +5,7 @@ compat: java.lang.Integer#lowestOneBit
 
 # lowestOneBit()
 
-静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `i & -i`（补码性质：`-i` 是 `i` 按位取反加一）。`0` 得 `0`。JDK 1.5 起。
+静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `i & -i`（补码性质：`-i` 是 `i` 按位取反加一）。`0` 得 `0`。
 
 ```java
 public static int lowestOneBit(int i)

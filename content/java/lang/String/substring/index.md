@@ -64,7 +64,7 @@ System.out.println("空区间 [2, 2) -> [" + z.substring(2, 2) + "]");
 
 **什么时候直接返回原对象**
 
-`substring(0)` 和 `substring(0, length())` 直接返回 `this`；其余情况都是新对象，且不共享底层字符数组（Java 7u6 起改为复制）——从 10 MB 的字符串里切 3 个字符，不会连带留住那 10 MB。
+`substring(0)` 和 `substring(0, length())` 直接返回 `this`；其余情况都是新对象，且不共享底层字符数组——从 10 MB 的字符串里切 3 个字符，不会连带留住那 10 MB。
 
 #### 逐重载说明
 

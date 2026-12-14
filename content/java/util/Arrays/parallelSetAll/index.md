@@ -63,4 +63,4 @@ System.out.println("并行生成结果一样: " + Arrays.toString(parallel));
 
 - {{Jref java.util.Arrays#setAll}} —— 串行版本，小数组用它
 - {{Jref java.util.Arrays#parallelPrefix}} —— 不是每个位置独立填，而是要"累积"时用
-- {{Jref java.util.Arrays#parallelSort}} —— 同一拨 JDK 1.8 并行批量操作
+- {{Jref java.util.Arrays#parallelSort}} —— 同一拨并行批量操作

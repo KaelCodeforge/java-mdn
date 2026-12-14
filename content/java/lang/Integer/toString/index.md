@@ -21,7 +21,7 @@ public static String toString(int i, int radix)
 
 三个重载都返回 `String`：前两个是十进制、负数带负号；进制版按 `radix` 输出，同样带负号。
 
-**实例版与静态版**（静态版 JDK 1.0 起就有，实例版随类本身）：
+**实例版与静态版**：
 
 ## 示例
 
@@ -46,7 +46,7 @@ System.out.println(Integer.toString(-255));
 ```
 <!-- /doctest -->
 
-**带进制的版本**（JDK 1.0 起）：负数带负号，这是它和 [toHexString()](../toHexString/) 一族的本质差异。**radix 越界不出异常，静默退回十进制**——这是 javadoc 明文写的行为，写错了不会有任何提示：
+**带进制的版本**：负数带负号，这是它和 [toHexString()](../toHexString/) 一族的本质差异。**radix 越界不出异常，静默退回十进制**——这是 javadoc 明文写的行为，写错了不会有任何提示：
 
 <!-- doctest java/lang/Integer/IntegerBasics.java#tostring-radix -->
 ```java

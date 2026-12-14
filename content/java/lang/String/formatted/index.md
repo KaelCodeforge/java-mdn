@@ -22,14 +22,12 @@ public String formatted(Object... args)
 
 格式化后的新字符串。格式串里没有说明符时内容原样返回；空格式串返回 `""`。
 
-Java 8 上写 `String.format("%s 有 %d 个", name, n)`。
-
 它只是把 `String.format` 的参数顺序换了个位置：接收者成了格式串。好处是模板可以先存进变量或常量，再在链上填值：
 
-| 写法 | 起始版本 | 说明 |
-|---|---|---|
-| `"%s-%d".formatted("a", 1)` | Java 15 | 实例方法 |
-| `String.format("%s-%d", "a", 1)` | Java 1.5 | 静态方法，输出完全相同 |
+| 写法 | 说明 |
+|---|---|
+| `"%s-%d".formatted("a", 1)` | 实例方法 |
+| `String.format("%s-%d", "a", 1)` | 静态方法，输出完全相同 |
 
 格式说明符的语法、宽度对齐、`%n`、`%%` 这些细节与 {{Jref java.lang.String#format-String-Object}} 一模一样，用默认 `Locale`，所以千分位和小数点跟着机器区域设置走。
 

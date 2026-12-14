@@ -20,11 +20,11 @@ public boolean regionMatches(boolean ignoreCase, int toffset, String other, int 
 
 两个重载共有的行为：
 
-- **越界不抛异常，只返回 `false`**。触发条件有四种：`toffset < 0`、`ooffset < 0`、`toffset + len > length()`、`ooffset + len > other.length()`。与 `substring` / `charAt` 一越界就抛 `IndexOutOfBoundsException` 不同，这里把「区间不合法」当成「不相等」处理，适合防御式地扫描输入（JDK 8 实测结论）。
+- **越界不抛异常，只返回 `false`**。触发条件有四种：`toffset < 0`、`ooffset < 0`、`toffset + len > length()`、`ooffset + len > other.length()`。与 `substring` / `charAt` 一越界就抛 `IndexOutOfBoundsException` 不同，这里把「区间不合法」当成「不相等」处理，适合防御式地扫描输入。
 - `len == 0` 是例外——空区间永远相等，返回 `true`。
 - `other` 传 `null` 抛 `NullPointerException`，这是唯一的异常来源。
 - 比较单位是 UTF-16 `char`：`len` 按 `char` 计，区间若把代理对切成两半，比的就是半个字符。
-- `len` 传负数属于无效输入，JDK 8 实测返回 `true`（逐字符的循环一次也不执行），不要依赖这个行为。
+- `len` 传负数属于无效输入，实测返回 `true`（逐字符的循环一次也不执行），不要依赖这个行为。
 
 与相近方法的关系：{{Jref java.lang.String#startsWith-String-int}} 相当于 `regionMatches(toffset, prefix, 0, prefix.length())`；需要拿到那段内容再比较时用 `substring` 后 `equals`，代价是新建对象。
 

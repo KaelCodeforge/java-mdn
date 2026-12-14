@@ -1,5 +1,5 @@
 // @require-jdk 11
-// 本组包含 Java 11 的 stripLeading/stripTrailing/isBlank，整体按 JDK 11+ 编译运行
+// 本组用到 stripLeading/stripTrailing/isBlank，需要较高的 JDK 编译
 public class CaseWhitespace {
 
     static void section(String name) {

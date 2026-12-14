@@ -62,7 +62,7 @@ public static String valueOf(char[] data, int offset, int count)
 
 **与 `+`、`toString()`、`format()` 的分工**
 
-- `"v=" + obj`：转换规则与 `valueOf(Object)` 一致（JLS 15.18.1），Java 8 里额外建一个 `StringBuilder`。
+- `"v=" + obj`：转换规则与 `valueOf(Object)` 一致（JLS 15.18.1），实现上会额外建一个 `StringBuilder`。
 - `obj.toString()`：语义相同，少一层 `null` 保护，`obj` 为 `null` 直接崩。
 - `String.format(...)`：需要宽度、精度、千分位、十六进制时用它；`valueOf` 只给"最短的正确表示"，浮点数会出 `1.0E7` 这种科学计数法。
 

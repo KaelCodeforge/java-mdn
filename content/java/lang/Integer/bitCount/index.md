@@ -5,7 +5,7 @@ compat: java.lang.Integer#bitCount
 
 # bitCount()
 
-静态工具：数一个 `int` 二进制补码表示里**有多少个 1**。JDK 1.5 起，内部是位运算巧妙实现（不是逐位循环）。`HashMap` 的 `hash` 扰动、`Arrays.binarySearch` 的分支都受它影响。
+静态工具：数一个 `int` 二进制补码表示里**有多少个 1**。内部是位运算巧妙实现（不是逐位循环）。`HashMap` 的 `hash` 扰动、`Arrays.binarySearch` 的分支都受它影响。
 
 ```java
 public static int bitCount(int i)

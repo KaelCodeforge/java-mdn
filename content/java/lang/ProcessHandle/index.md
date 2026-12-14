@@ -27,4 +27,4 @@ public interface ProcessHandle extends java.lang.Comparable<java.lang.ProcessHan
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本接口从 JDK 9 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

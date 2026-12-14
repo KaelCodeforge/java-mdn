@@ -5,7 +5,7 @@ compat: java.lang.Integer#compare
 
 # compare()
 
-静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。与 `x - y` 的差值不同，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。JDK 1.7 起。
+静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。与 `x - y` 的差值不同，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。
 
 ```java
 public static int compare(int x, int y)

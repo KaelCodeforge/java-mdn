@@ -5,7 +5,7 @@ compat: java.lang.Integer#decode
 
 # decode()
 
-把字符串解码成 `Integer`，比 `parseInt` 多认三种进制**记号**：`0x` / `0X` 前缀是十六进制、`#` 前缀也是十六进制、前导 `0` 是八进制，没记号按十进制。适合解析用户输入的"带前缀"写法（`#1f` 这种常见于配置文件）。JDK 1.0 起。
+把字符串解码成 `Integer`，比 `parseInt` 多认三种进制**记号**：`0x` / `0X` 前缀是十六进制、`#` 前缀也是十六进制、前导 `0` 是八进制，没记号按十进制。适合解析用户输入的"带前缀"写法（`#1f` 这种常见于配置文件）。
 
 ```java
 public static Integer decode(String nm) throws NumberFormatException

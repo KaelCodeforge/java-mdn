@@ -6,7 +6,7 @@ stub: true
 
 # NullPointerException
 
-空引用，JDK 14 起帮助信息会指出具体是谁为 null
+空引用，不少 JVM 的帮助信息会指出具体是哪个引用为 null
 
 ## 语法
 
@@ -27,4 +27,4 @@ public class NullPointerException extends RuntimeException
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 1.0 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

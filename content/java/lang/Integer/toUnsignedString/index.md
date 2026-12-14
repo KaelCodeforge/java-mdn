@@ -5,7 +5,7 @@ compat: java.lang.Integer#toUnsignedString
 
 # toUnsignedString()
 
-两个重载：把 `int` 当无符号数转**十进制**或**指定进制**字符串。与 [toUnsignedLong()](../toUnsignedLong/) 同一套解释规则。JDK 1.8 起。
+两个重载：把 `int` 当无符号数转**十进制**或**指定进制**字符串。与 [toUnsignedLong()](../toUnsignedLong/) 同一套解释规则。
 
 ```java
 public static String toUnsignedString(int i)

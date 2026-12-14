@@ -27,4 +27,4 @@ public @interface FunctionalInterface extends java.lang.annotation.Annotation
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本注解从 JDK 1.8 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

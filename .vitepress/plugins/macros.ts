@@ -23,7 +23,6 @@ import {
  *  - {{MemberCompat cls}} 整个类的全部成员一行一条的版本表（类页上的一屏总览）
  *  - {{Members cls}}      类页的成员一览，MDN 用定义列表（名称 + 一句说明）
  *  - {{Jref key}}         行内跳转到某个成员小节
- *  - {{Java8Gaps}}        Java 8 项目里写不了的语法总表
  *
  * 正文里只有占位符，真实 HTML 在**构建时**生成，产物零运行时依赖。
  * 数据与「显示名规则」都在 .vitepress/lib/compat.ts，和左栏共用同一份。
@@ -165,26 +164,6 @@ function renderMemberCompat(cls: string) {
   return renderCompat(keys.join(','))
 }
 
-function renderJava8Gaps() {
-  // 这张表挂在「Java 8 里没有的 String 语法」页下，只列 String 的成员
-  const klass = compatClass('java.lang.String')
-  const rows: string[] = []
-  for (const m of Object.values<CompatEntry>(klass.members)) {
-    if (m.java8) continue
-    // 链接文本会穿过 markdown 渲染器，尖括号得先转义，否则 <T> 会被当成 HTML 标签
-    const safeTitle = m.title.replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    const link = hasPage('java.lang.String', m)
-      ? `[${safeTitle}](${memberUrl('java.lang.String', m)})`
-      : m.title
-    rows.push(`| \`${m.title}\` | ${link} | Java ${m.since} |`)
-  }
-  return `
-| 语法 | 页面 | 起始版本 |
-|---|---|---|
-${rows.join('\n')}
-`
-}
-
 function renderJref(key: string) {
   const e = lookup(key)
   const shown = label(e, e.cls)
@@ -235,7 +214,7 @@ export function macros(md: MarkdownIt) {
 
   md.core.ruler.before('normalize', 'java_mdn_macros', (state) => {
     state.src = state.src.replace(
-      /\{\{\s*(Compat|MemberCompat|Members|Jref|Java8Gaps)\s*([^}]*?)\s*\}\}/g,
+      /\{\{\s*(Compat|MemberCompat|Members|Jref)\s*([^}]*?)\s*\}\}/g,
       (_all, name: string, arg: string) => {
         switch (name) {
           case 'Compat':
@@ -244,8 +223,6 @@ export function macros(md: MarkdownIt) {
             return '\n' + renderMemberCompat(arg) + '\n'
           case 'Members':
             return '\n' + renderMembers(arg) + '\n'
-          case 'Java8Gaps':
-            return '\n' + renderJava8Gaps() + '\n'
           case 'Jref':
             return renderJref(arg)
           default:

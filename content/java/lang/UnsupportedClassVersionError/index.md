@@ -27,4 +27,4 @@ public class UnsupportedClassVersionError extends ClassFormatError
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 1.2 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

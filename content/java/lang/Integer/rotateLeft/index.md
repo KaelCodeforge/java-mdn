@@ -5,7 +5,7 @@ compat: java.lang.Integer#rotateLeft
 
 # rotateLeft()
 
-静态位工具：**循环左移**——移出的高位从最低位绕回来，不丢位。移位数按 33 取模（`rotateLeft(x, 33) == rotateLeft(x, 1)`），负移位数等于反向旋。对比普通 `<<`：最高位直接丢。JDK 1.5 起。
+静态位工具：**循环左移**——移出的高位从最低位绕回来，不丢位。移位数按 33 取模（`rotateLeft(x, 33) == rotateLeft(x, 1)`），负移位数等于反向旋。对比普通 `<<`：最高位直接丢。
 
 ```java
 public static int rotateLeft(int i, int distance)

@@ -27,4 +27,4 @@ public final class Module implements java.lang.reflect.AnnotatedElement
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 9 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

@@ -5,7 +5,7 @@ compat: java.lang.Integer#numberOfTrailingZeros
 
 # numberOfTrailingZeros()
 
-静态位工具：数**最低位 1 后面**有几个 0（`8 = 1000₂` 得 3），等价于 `Integer.log2(i)` 的整数部分。`0` 得 32。JDK 1.5 起。
+静态位工具：数**最低位 1 后面**有几个 0（`8 = 1000₂` 得 3），等价于 `Integer.log2(i)` 的整数部分。`0` 得 32。
 
 ```java
 public static int numberOfTrailingZeros(int i)

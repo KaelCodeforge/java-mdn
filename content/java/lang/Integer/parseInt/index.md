@@ -5,7 +5,7 @@ compat: java.lang.Integer#parseInt
 
 # parseInt()
 
-把字符串解析成 `int`，两个重载：纯十进制版本和显式进制版本。数字符串解析的**正统入口**，JDK 1.0 起。
+把字符串解析成 `int`，两个重载：纯十进制版本和显式进制版本。数字符串解析的**正统入口**。
 
 ```java
 public static int parseInt(String s) throws NumberFormatException

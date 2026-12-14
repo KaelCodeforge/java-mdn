@@ -5,7 +5,7 @@ compat: java.lang.Integer#divideUnsigned
 
 # divideUnsigned()
 
-把两个 `int` 当 32 位**无符号数**做除法。有符号除法 `-1 / 2` 得 0（往零取整），无符号解释下 `-1` 是 4294967295，除以 2 得 2147483647。除数为 0 抛 `ArithmeticException`。JDK 1.8 起。
+把两个 `int` 当 32 位**无符号数**做除法。有符号除法 `-1 / 2` 得 0（往零取整），无符号解释下 `-1` 是 4294967295，除以 2 得 2147483647。除数为 0 抛 `ArithmeticException`。
 
 ```java
 public static int divideUnsigned(int dividend, int divisor)

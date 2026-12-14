@@ -5,7 +5,7 @@ compat: java.lang.Integer#toBinaryString
 
 # toBinaryString()
 
-静态工具：转**二进制字符串**，不带前缀、不看符号——负数直接是 32 位补码全貌。JDK 1.0.2 起。
+静态工具：转**二进制字符串**，不带前缀、不看符号——负数直接是 32 位补码全貌。
 
 ```java
 public static String toBinaryString(int i)

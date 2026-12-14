@@ -5,7 +5,7 @@ compat: java.lang.String#copyValueOf
 
 # copyValueOf()
 
-`String` 的 **`copyValueOf()`** 有两个重载，都用字符数组（或数组中的一段）构造字符串。它和 `valueOf(char[])`、`valueOf(char[], int, int)` 是同一份行为，名字是 JDK 1.0 留下的，至今没有废弃标记。
+`String` 的 **`copyValueOf()`** 有两个重载，都用字符数组（或数组中的一段）构造字符串。它和 `valueOf(char[])`、`valueOf(char[], int, int)` 是同一份行为，名字是历史遗留，至今没有废弃标记。
 
 新代码直接写 {{Jref java.lang.String#valueOf-char}}；这一页说明两个名字为什么都在，以及 `copy` 到底指什么。
 
@@ -20,7 +20,7 @@ public static String copyValueOf(char[] data, int offset, int count)
 
 **和 valueOf 是同一份行为**
 
-JDK 8 里这两个方法的实现就是转发给构造器：
+这两个方法的实现就是转发给构造器：
 
 ```java
 public static String copyValueOf(char[] data) {
@@ -40,7 +40,7 @@ public static String copyValueOf(char[] data, int offset, int count) {
 
 - 新代码写 `valueOf`：字短，也不会让人误会存在非拷贝版本。
 - 见到别人的代码写 `copyValueOf` 不必改造，行为一致，可以混用。
-- 它还在的唯一理由是向后兼容：JDK 1.0 的公开 API，删掉会破坏已有字节码。
+- 它还在的唯一理由是向后兼容：删掉会破坏已有字节码。
 
 **共同的参数规则**
 

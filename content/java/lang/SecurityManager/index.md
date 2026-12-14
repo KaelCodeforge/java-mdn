@@ -6,7 +6,7 @@ stub: true
 
 # SecurityManager
 
-沙箱入口，JDK 17 起废弃，新代码不应再依赖
+沙箱入口，已废弃，新代码不应再依赖
 
 ## 语法
 
@@ -27,4 +27,4 @@ public class SecurityManager
 
 ## 参见
 
-- [`java.lang`](../index.md) —— 本包全部类型，本类从 JDK 1.0 起提供
+- [`java.lang`](../index.md) —— 本包全部类型

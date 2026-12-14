@@ -22,8 +22,6 @@ public String repeat(int count)
 
 重复 `count` 次的新字符串，长度是 `length() * count`。`count == 0` 返回 `""`；本字符串本来就是空串时，任何 `count` 都返回 `""`。
 
-Java 8 上一般写 `String.join("", Collections.nCopies(n, s))` 或用 `StringBuilder` 循环追加，效果一样。
-
 三个边界：
 
 - **`count == 0` 返回 `""`**，不是返回原串。`"".repeat(5)` 也是 `""`，因为长度 0 乘任何数都是 0。

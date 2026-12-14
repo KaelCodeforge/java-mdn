@@ -8,9 +8,9 @@ title: java
 
 ## 描述
 
-包名就是目录名，层级用点分隔：`java.util.concurrent.atomic` 对应 `java/util/concurrent/atomic/`。JDK 9 模块化之后，这些包被划进 `java.base`、`java.desktop`、`java.sql` 等模块，但包名没变——`import` 语句写的仍然是包名。
+包名就是目录名，层级用点分隔：`java.util.concurrent.atomic` 对应 `java/util/concurrent/atomic/`。模块化之后，这些包被划进 `java.base`、`java.desktop`、`java.sql` 等模块，但包名没变——`import` 语句写的仍然是包名。
 
-本页按功能域列出**全部 `java.*` 包**：JDK 8 基线 65 个（其中 `java.rmi.activation`、`java.security.acl` 已在 JDK 17 移除，所以下表是 63 个），JDK 9 之后新增 9 个。带链接的包在本站已有页面。
+本页按功能域列出**全部 `java.*` 包**，带链接的包在本站已有页面。
 
 不在本页范围的：`javax.*`（扩展 API，如 `javax.crypto`、`javax.xml`）、`jdk.*`（JDK 工具）、`sun.*` 与 `com.sun.*`（内部实现，不保证兼容）。
 
@@ -33,8 +33,8 @@ title: java
 | 包 | 内容 |
 |---|---|
 | [`java.util`](./util/index.md) | 集合框架、`Scanner`、`Random`、旧的 `Date`/`Calendar`、[`Arrays`](./util/Arrays/index.md)/`Collections` |
-| `java.util.function` | 函数式接口：`Function`、`Supplier`、`Consumer`、`Predicate`（JDK 8） |
-| `java.util.stream` | 流：`Stream`、`Collectors`、`IntStream`（JDK 8） |
+| `java.util.function` | 函数式接口：`Function`、`Supplier`、`Consumer`、`Predicate` |
+| `java.util.stream` | 流：`Stream`、`Collectors`、`IntStream` |
 | `java.util.concurrent` | 线程池、`Future`、并发容器、`CountDownLatch` 等同步器 |
 | `java.util.concurrent.atomic` | 原子变量与 `LongAdder`，CAS 的落脚点 |
 | `java.util.concurrent.locks` | `Lock`、`ReadWriteLock`、`Condition`、`StampedLock` |
@@ -55,7 +55,7 @@ title: java
 | `java.nio.charset.spi` | 自定义字符集的服务接口 |
 | `java.nio.channels` | `Channel`、`Selector`、`FileChannel`、`SocketChannel` |
 | `java.nio.channels.spi` | 通道与选择器的提供者接口 |
-| `java.nio.file` | `Path`、`Files`、`FileSystem`（JDK 7） |
+| `java.nio.file` | `Path`、`Files`、`FileSystem` |
 | `java.nio.file.attribute` | 文件属性：权限、所有者、时间戳、ACL |
 | `java.nio.file.spi` | 文件系统提供者接口 |
 
@@ -63,7 +63,7 @@ title: java
 
 | 包 | 内容 |
 |---|---|
-| `java.time` | 新日期时间 API：`LocalDate`、`Instant`、`Duration`、`ZoneId`（JDK 8） |
+| `java.time` | 新日期时间 API：`LocalDate`、`Instant`、`Duration`、`ZoneId` |
 | `java.time.chrono` | 非 ISO 历法：`JapaneseDate`、`HijrahDate`、`ThaiBuddhistDate` |
 | `java.time.format` | 日期时间的解析与格式化：`DateTimeFormatter` |
 | `java.time.temporal` | 时间字段与调节器：`ChronoUnit`、`TemporalAdjusters` |
@@ -119,24 +119,6 @@ title: java
 | `java.beans` | JavaBeans：`PropertyDescriptor`、`Introspector` |
 | `java.beans.beancontext` | Bean 容器与上下文 |
 
-## JDK 8 之后的变化
-
-新增的包：
-
-| 包 | JDK | 内容 |
-|---|---|---|
-| `java.net.http` | 11 | 新一代 HTTP 客户端：`HttpClient`、`HttpRequest`、`HttpResponse` |
-| `java.lang.module` | 9 | 模块描述与解析：`ModuleDescriptor`、`Configuration`、`Resolver` |
-| `java.lang.constant` | 12 | 常量描述符：`MethodTypeDesc`、`ClassDesc`、`DynamicConstantDesc` |
-| `java.lang.runtime` | 16 | `record` 的运行期支撑：`ObjectMethods` |
-| `java.util.random` | 17 | 可插拔随机数生成器：`RandomGenerator`、`RandomGeneratorFactory` |
-| `java.net.spi` | 18 | 网络服务提供者接口：地址解析器 |
-| `java.lang.foreign` | 22 | 外部函数与内存 API：`MemorySegment`、`Arena`、`Linker` |
-| `java.lang.classfile` | 24 | 读写 class 文件：`ClassFile`、`CodeBuilder` |
-| `java.awt.desktop` | 9 | 桌面集成事件：`AppForegroundListener`、`SystemSleepListener` |
-
-移除的包：`java.rmi.activation`（JDK 17 移除）、`java.security.acl`（JDK 17 移除）。
-
 ## 示例
 
 ### 包名就是目录，`import` 写的是包名
@@ -173,5 +155,6 @@ System.out.println(Math.abs(-7));
 
 ## 参见
 
-- [`java.lang`](./lang/index.md) —— 语言核心包，本站目前唯一开写的包
+- [`java.lang`](./lang/index.md) —— 语言核心包，全部 107 个类型都有页面
+- [`java.util`](./util/index.md) —— 工具包，`Arrays` 已开写
 - `javax.*` 与 `jdk.*` 不在本站范围：前者是扩展 API，后者是 JDK 工具

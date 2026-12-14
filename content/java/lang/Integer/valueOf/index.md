@@ -5,7 +5,7 @@ compat: java.lang.Integer#valueOf
 
 # valueOf()
 
-三个重载：`valueOf(int)`（JDK 1.5 起，自动装箱走的就是它）、`valueOf(String)` 与 `valueOf(String, int)`（JDK 1.0 起，解析规则同 `parseInt`）。**装箱永远走它，不走构造器**。
+三个重载：`valueOf(int)`（自动装箱走的就是它）、`valueOf(String)` 与 `valueOf(String, int)`（解析规则同 `parseInt`）。**装箱永远走它，不走构造器**。
 
 ```java
 public static Integer valueOf(int i)

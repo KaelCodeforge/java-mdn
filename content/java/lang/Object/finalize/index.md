@@ -5,7 +5,7 @@ compat: java.lang.Object#finalize
 
 # finalize()
 
-GC 决定回收对象前调用一次的"清理钩子"。**已废弃**，Java 8 基线下它存在，但任何正确性都不该建立在它身上。
+GC 决定回收对象前调用一次的"清理钩子"。**已废弃**，任何正确性都不该建立在它身上。
 
 ```java
 protected void finalize() throws Throwable

@@ -5,7 +5,7 @@ compat: java.lang.Integer#getInteger
 
 # getInteger()
 
-读**系统属性**里的整数值，有三个重载：只有名字、带 `int` 默认值、带 `Integer` 默认值。属性不存在或不是数字时按默认值走（无默认版返回 `null`）。JDK 1.0 起。
+读**系统属性**里的整数值，有三个重载：只有名字、带 `int` 默认值、带 `Integer` 默认值。属性不存在或不是数字时按默认值走（无默认版返回 `null`）。
 
 ```java
 public static Integer getInteger(String nm)

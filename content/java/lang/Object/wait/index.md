@@ -58,7 +58,7 @@ System.out.println("不持锁就调 notify()，同样抛 IllegalMonitorStateExce
 
 **三个重载的真实签名**
 
-无参版和纳秒版直接看签名；毫秒版用稳定事实描述（JDK 21 起 `native` 修饰被移除，签名文本在 JDK 间有差异，这里不打印它）：
+无参版和纳秒版直接看签名；毫秒版用稳定事实描述（`native` 修饰在版本间有差异，这里不打印签名文本）：
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-signature -->
 ```java

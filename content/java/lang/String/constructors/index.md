@@ -42,7 +42,7 @@ public String(StringBuilder builder)
 | `Charset charset` | 无（`null` 抛 NPE） | **推荐**：字符集是常量，编译期查得到 |
 | `String charsetName` | 受检 `UnsupportedEncodingException` | 字符集名字来自配置或协议、运行时才知道 |
 
-默认字符集指 `Charset.defaultCharset()`，JDK 8 里由 `file.encoding` 决定，而它通常来自系统 locale。所以同一份字节在不同机器上可能解出完全不同的字符串：UTF-8 下 `"中文"` 是 6 个字节，GBK 下是 4 个。
+默认字符集指 `Charset.defaultCharset()`，由 `file.encoding` 决定，而它通常来自系统 locale。所以同一份字节在不同机器上可能解出完全不同的字符串：UTF-8 下 `"中文"` 是 6 个字节，GBK 下是 4 个。
 
 **区间参数是「起点 + 长度」**
 
@@ -260,7 +260,7 @@ public String(byte[] ascii, int hibyte)
 char c = (char) ((hibyte << 8) | (byteValue & 0xFF));
 ```
 
-`hibyte` 提供高 8 位，字节无符号铺在低 8 位。这是 JDK 1.0 时代做字符集转换的遗留接口，JDK 1.1 起废弃，用 `String(byte[], Charset)` 代替。
+`hibyte` 提供高 8 位，字节无符号铺在低 8 位。这是早期做字符集转换的遗留接口，已废弃，用 `String(byte[], Charset)` 代替。
 
 <!-- doctest java/lang/String/Constructors.java#hibyte-2arg -->
 ```java
