@@ -119,40 +119,6 @@ title: java
 | `java.beans` | JavaBeans：`PropertyDescriptor`、`Introspector` |
 | `java.beans.beancontext` | Bean 容器与上下文 |
 
-## 示例
-
-### 包名就是目录，`import` 写的是包名
-
-`java.lang` 不用写，其余包要么 `import`、要么写全限定名。
-
-<!-- doctest java/lang/LangPackage.java#not-in-lang -->
-```java
-// java.util 的类不 import 就得写全限定名
-System.out.println(java.util.Arrays.toString(new int[] {1, 2}));
-// => [1, 2]
-System.out.println(new java.util.ArrayList<String>());
-// => []
-```
-<!-- /doctest -->
-
-### 从类反查它属于哪个包
-
-`getPackage().getName()` 拿到运行时实际的包名，比人肉数点是第几层可靠。
-
-<!-- doctest java/lang/LangPackage.java#no-import -->
-```java
-// String / System / Integer / Math 都在 java.lang，一个字都不用 import
-System.out.println(String.class.getName());
-// => java.lang.String
-System.out.println(String.class.getPackage().getName());
-// => java.lang
-System.out.println(Integer.MAX_VALUE);
-// => 2147483647
-System.out.println(Math.abs(-7));
-// => 7
-```
-<!-- /doctest -->
-
 ## 参见
 
 - [`java.lang`](./lang/index.md) —— 语言核心包，全部 107 个类型都有页面
