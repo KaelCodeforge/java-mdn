@@ -25,9 +25,4 @@ features:
     details: 类似 MDN 的 browser-compat-data：data/compat.json 是唯一事实来源，页面用 {{Compat}}、{{Members}} 宏自动生成表格。
 ---
 
-<div class="home-stats">
-  <div><b>107</b><span>类型页面</span></div>
-  <div><b>96</b><span>已写成员</span></div>
-  <div><b>320</b><span>真实运行示例</span></div>
-  <div><b>26</b><span>版本兼容列</span></div>
-</div>
+{{Stats}}

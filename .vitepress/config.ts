@@ -11,6 +11,7 @@ import {
   forgetAnchors,
   groupsOf,
   hasPage,
+  hasClassPage,
   indexAnchor,
   kindLabel,
   klass as compatClass,
@@ -41,6 +42,10 @@ function memberGroups(cls: string) {
         : { text: `${text}（${all.length}）`, link: `${base}#${indexAnchor(id)}` }
     )
   }
+  // 写得多的类（ArrayList 26 个成员族这种）左栏会撑到一屏之外，大分组默认折起来，
+  // 点开才展开；小组（构造器往往只有一页）和小类（String 现在这个样子）保持默认展开
+  const total = groups.reduce((n, g) => n + (g.items?.length || 0), 0)
+  if (total > 20) for (const g of groups) if ((g.items?.length || 0) > 8) g.collapsed = true
   return groups
 }
 
@@ -62,7 +67,10 @@ function packageDirectory(pkg: string) {
   for (const [kind, text] of TYPE_GROUPS) {
     const items = classNames()
       .filter((cls) => cls.startsWith(prefix) && compatClass(cls).kind === kind)
-      .map((cls) => ({ text: simpleName(cls), link: classBase(cls) }))
+      // 数据齐了但页面还没开的类型只显示名字，不做成链接（否则是死链）
+      .map((cls) => (hasClassPage(cls)
+        ? { text: simpleName(cls), link: classBase(cls) }
+        : { text: simpleName(cls) }))
     if (items.length) nodes.push({ text: `${text}（${items.length}）`, collapsed: true, items })
   }
   return nodes

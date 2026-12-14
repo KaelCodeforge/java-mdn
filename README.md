@@ -62,7 +62,7 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **返回值的口径不能混**：方法页写 `## 返回值`（说清楚类型、边界、异常，以及“是不是返回原对象本身”——`s.trim() == s` 这类身份断言要明说）；字段没有返回值，写「字段值」或直接描述，绝不能挂「返回值」标题（`CASE_INSENSITIVE_ORDER` 就踩过这个坑）。`void` 方法与构造器不需要。这条由 `npm run flaws` 强制：方法页缺返回值报错，字段页出现「返回值」也报错。
 
-`scripts/flaws.py` 的门槛：类页要有 `## 描述` / `{{Members` / `{{Compat`；成员页要有 h1、定义段和一个非空 doctest，方法还要有返回值说明；骨架页反过来不允许出现 doctest。四条结构守卫都会真的报错（都实测过）：对不上 `compat.json` 的**孤儿成员页**、类页里又长出来的**成员小节**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验），另有**返回值口径错**（方法漏写返回值，或字段挂上了「返回值」）和**正文版本话术**（正文出现 `Java N` / `JDK N`）。输出口径：「类页 107 篇（手写 4 / 骨架 103）| 类型覆盖 107/107 | 成员正文 163/1368（Comparable 1/1、Integer 54/54、Object 12/12、String 96/96）」。
+`scripts/flaws.py` 的门槛：类页要有 `## 描述` / `{{Members` / `{{Compat`；成员页要有 h1、定义段和一个非空 doctest，方法还要有返回值说明；骨架页反过来不允许出现 doctest。流水线生成的页面（`generated: true`）还没有手写示例，门槛换成「必须有 `<!-- 示例待补 -->`」，其余要求不变——`audit.py` 同一口径。四条结构守卫都会真的报错（都实测过）：对不上 `compat.json` 的**孤儿成员页**、类页里又长出来的**成员小节**、JDK 8 反射有而人工清单缺的**成员缺口**、人工标了 `java8: true` 但 JDK 8 里看不见的**版本标注错**（`String.chars()` 这类接口 default 方法靠 `DumpLang` 的 `visible` 清单校验），另有**返回值口径错**（方法漏写返回值，或字段挂上了「返回值」）和**正文版本话术**（正文出现 `Java N` / `JDK N`）。另有 `scripts/audit.py` 专门把页面里的事实跟数据对一遍（签名结构、参数名、兼容表 slug 是否列全、`{{Jref}}` 能否解析、doctest 是否成对、正文有没有版本话术），`--drafts` 时查草稿。`flaws.py` 只对「已完成包」（`COMPLETE_PACKAGES`，现在是 java.lang / java.util / java.util.function / java.util.stream）要求每个类型都有页面，其余包的数据齐了、页面在排队，只报一条汇总。
 
 **地址就是成员页本身**：`/java/lang/String/isBlank/` 是一个真实路由，不再靠 `data/redirects.json` 做重定向（拆页后这个文件已经删了）。目录统一用 `<目录>/index.md`，URL 才带尾斜杠，`cleanUrls` 也不会跟 `#锚点` 撞车。
 
@@ -72,7 +72,7 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **重载合并**：同名重载共用一个成员页（标题是 `indexOf()`，目录 `indexOf`），构造器全部归到 `constructors`。`scripts/gen_compat.py` 的 `merge_overloads()` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` / `pageSummary`，**人工词条与反射生成的成员走同一套规则**——骨架页里 `toString` / `toString-int` / `toString-int-int` 也是同一个目录 `toString`，写一页就覆盖三个重载。`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个页面，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
 
-**全静态的类分组标题叫「静态方法」**：`java.util.Arrays` 的 155 个成员全是 `public static`，`kindLabel()` 检查一个类某分组的全部成员都带 `static` 标记时把「实例方法」改叫「静态方法」——kind 与锚点不变（仍是 `method` / `#api-methods`），只改显示文字，左栏与 `{{Members}}` 自动一致。`static` 字段由 `gen_arrays.py` 写入，`gen_compat.py` 对人工词条按反射清单回填。另外取成员时必须 `Object.hasOwn(members, key)`：成员名叫 `toString` 时普通下标会命中 `Object.prototype.toString`（函数、真值），spread 之后 slug / page 全空。
+**全静态的类分组标题叫「静态方法」**：`java.util.Arrays` 的 155 个成员全是 `public static`，`kindLabel()` 检查一个类某分组的全部成员都带 `static` 标记时把「实例方法」改叫「静态方法」——kind 与锚点不变（仍是 `method` / `#api-methods`），只改显示文字，左栏与 `{{Members}}` 自动一致。`static` 字段由 `gen_pkg.py` 从 JDK 8 反射写入，`gen_compat.py` 对人工词条按反射清单回填。另外取成员时必须 `Object.hasOwn(members, key)`：成员名叫 `toString` 时普通下标会命中 `Object.prototype.toString`（函数、真值），spread 之后 slug / page 全空。
 
 **显示名一律不带参数**：左栏、成员一览、`{{Jref}}` 里方法只显示 `name()`、字段只显示 `name`、构造器显示 `String(...)`——完整签名只出现在成员页开头的语法代码块和兼容表里，用来区分重载。
 
@@ -158,15 +158,28 @@ data/
   lang-types.json      java.lang 全 107 个类型 / 1353 个成员（JDK 8 反射 + 后期类型用最高版本反射）
   integer-members.json 54 条 Integer 成员词条（since 逐条核对 javadoc，构造器标 deprecated）
   object-members.json  12 条 Object 成员词条（含 protected 的 clone / finalize）
-  arrays-members.json  155 条 Arrays 重载词条（gen_arrays.py：JDK 8 反射 + src.zip javadoc）
-  compat.json          生成的版本兼容数据（BCD 对应物，108 类 / 1523 成员）
+  util-members.json    java.util 105 个类型 / 1733 条重载的结构 + javadoc 事实（gen_pkg.py）
+  function-members.json java.util.function 43 个函数式接口（同上）
+  stream-members.json  java.util.stream 8 个类型（同上）
+  lang-members.json    java.lang 93 个类型 / 1117 个成员族的结构 + javadoc 事实（gen_pkg.py）；
+                       String / Object / Integer / Comparable 仍走上面的人工词条，不覆盖
+  util-zh.json         类与成员的中文说明："全限定类名" / "全限定类名#方法名" -> 一句话（人手写，可缺）
+  compat.json          生成的版本兼容数据（BCD 对应物，263 类 / 3410 成员；页面按批次补齐）
 examples/              可编译运行的示例源码
 scripts/
   java/DumpLang.java   JDK 反射导出器：类型声明 + 公开成员 + visible（含继承 default 方法的可用性清单）
   gen_lang.py          跑 DumpLang + 从 src.zip 读 javadoc @since -> lang-types.json
-  gen_arrays.py        同一套流程导出 java.util.Arrays：JDK 8 反射 + src.zip javadoc -> arrays-members.json
-  gen_compat.py        生成 compat.json（String / Object / Integer / Comparable 用人工词条，Arrays 读 arrays-members.json，其余从 lang-types.json 合并）
-  gen_pages.py         给缺页面的类型补骨架页（只补不覆盖）
+  gen_pkg.py           按包导出成员结构 + javadoc：python3 scripts/gen_pkg.py java.util -> data/util-members.json
+  lib/javadoc.py       gen_pkg.py 的底座：读 src.zip 抽 @param/@return/@throws/@since，签名归一；
+                       重写方法没有 @since 时按 declaredIn 去父类型找（forEach 在 Iterable 上）
+  java/ListTypes.java  扫 rt.jar 列出包内 public 顶层类型（gen_pkg.py 的入口）
+  gen_compat.py        生成 compat.json（String / Object / Integer / Comparable 用人工词条，
+                       data/*-members.json 直接从反射+javadoc 生成，其余从 lang-types.json 合并）
+  gen_pages.py         给一个包里缺页面的类型补骨架页：python3 scripts/gen_pages.py java.util（只补不覆盖）
+  draft_members.py     按成员族生成成员页草稿（签名/参数名/@return/@throws/版本表都是数据生成的） -> drafts/
+  gen_members.py       把 compat 里缺页的成员族批量生成成可发布页面（事实全由数据生成，标 generated: true）；
+                       已有页面一律跳过，--force 只重写 generated 页，手写页永不被覆盖
+  audit.py             把页面里的事实跟数据对一遍：签名、参数名、兼容表 slug、Jref 可解、doctest、版本话术
   split_pages.py       把类页里的成员小节拆成独立成员页（--dry-run 只打印）
   merge_members.py     反方向的旧迁移工具：把独立成员页合并进类页（历史遗留，日常不用）
   doctest.py            编译运行示例并注入 / --check 校验
@@ -174,7 +187,7 @@ scripts/
 .vitepress/
   config.ts            左栏目录：packageDirectory(包) / classDirectory(类)，按面包屑只给当前一层
   lib/compat.ts        数据与显示名的唯一入口，config.ts 与 macros.ts 共用
-  plugins/macros.ts    {{Compat}} {{MemberCompat}} {{Members}} {{Jref}}
+  plugins/macros.ts    {{Compat}} {{MemberCompat}} {{Members}} {{Jref}} {{Stats}}（首页四个数字，构建时数出来）
 .github/workflows/     ci.yml（检查）、deploy.yml（发布到 Pages）
 ```
 

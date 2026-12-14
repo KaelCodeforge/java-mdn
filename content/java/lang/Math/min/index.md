@@ -1,0 +1,53 @@
+---
+title: min()
+compat: java.lang.Math#min
+generated: true
+---
+
+# min()
+
+`Math` 的 `min` 是静态方法，接收 2 个参数，返回 `double`，共 4 个重载。
+
+```java
+public static double min(double, double)
+public static float min(float, float)
+public static int min(int, int)
+public static long min(long, long)
+```
+
+> 规范原文：Returns the smaller of two double values. That is, the result is the value closer to negative infinity. If the arguments have the same value, the result is that same value. If either value is NaN, then the result is NaN. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero. If one argument is positive zero and the other is negativ…
+
+> 其余重载：Returns the smaller of two float values. That is, the result is the value closer to negative infinity. If the arguments have the same value, the result is that same value. If either value is NaN, then the result is NaN. Unlike the numerical comparison operators, this method considers negative zero t…
+
+> 其余重载：Returns the smaller of two int values. That is, the result the argument closer to the value of Integer#MIN_VALUE. If the arguments have the same value, the result is that same value
+
+## 参数
+
+*下面的释义是 javadoc 原文。*
+
+<dl class="api-list">
+<dt><code>a</code></dt>
+<dd>an argument</dd>
+<dt><code>b</code></dt>
+<dd>another argument</dd>
+</dl>
+
+## 返回值
+
+the smaller of a and b
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.lang.Math#min-double-double, java.lang.Math#min-float-float, java.lang.Math#min-int-int, java.lang.Math#min-long-long}}
+
+## 参见
+
+- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- [`Math`](../index.md) —— 这个类型的全部成员

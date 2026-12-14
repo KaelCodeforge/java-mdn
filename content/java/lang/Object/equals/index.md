@@ -37,7 +37,13 @@ System.out.println("内容相同的两个 String equals -> " + s1.equals(s2)
 ```
 <!-- /doctest -->
 
-**契约：自反、对称、传递、一致、`equals(null)` 是 `false`**
+**约定：这五条得守**
+
+- **自反**：`x.equals(x)` 永远是 `true`。
+- **对称**：`a.equals(b)` 是 `true` 时，`b.equals(a)` 也必须是 `true`。
+- **传递**：`a` 等于 `b`、`b` 等于 `c`，那么 `a` 也必须等于 `c`。
+- **一致**：参与比较的字段没变，反复调用的结果就不能变。
+- **不认 `null`**：`x.equals(null)` 永远是 `false`，而不是抛异常。
 
 覆写 `equals` 时，`instanceof` 一次就同时挡掉"类型不对"和 `null`；先判 `this == other` 是廉价的快速路径：
 

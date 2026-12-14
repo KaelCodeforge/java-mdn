@@ -24,6 +24,8 @@ public static <T, U> T[] copyOfRange(U[] original, int from, int to, Class<? ext
 <dd>起始下标，<strong>包含</strong>。必须满足 <code>0 &lt;= from &lt;= original.length</code>，可以等于长度（此时复制出来的全是默认值）。</dd>
 <dt><code>to</code></dt>
 <dd>结束下标，<strong>不包含</strong>。可以大于 <code>original.length</code>，超出部分补默认值。</dd>
+<dt><code>newType</code></dt>
+<dd>只有带 <code>Class</code> 的那个重载有：指定新数组的运行时类型。泛型在运行时被擦掉，想把 <code>U[]</code> 当成 <code>T[]</code> 用就得靠它，例如 <code>Arrays.copyOfRange(old, 0, n, String[].class)</code>。</dd>
 </dl>
 
 ## 返回值
@@ -70,17 +72,7 @@ try {
 
 输出逐条对应上表：`[1, 4)` 正常截取；`(3, 7)` 的后两个位置越过原数组末尾，补 `0`；`from` 正好等于长度 5 时，从空位置开始取，得到两个 `0`；`from` 超过长度就抛 `ArrayIndexOutOfBoundsException`，异常类型用 `getSimpleName()` 打印时只有类名。
 
-**删除中间一个元素**（拼接左右两段）
-
-```java
-int[] all = {10, 20, 30, 40};
-int[] removed = new int[all.length - 1];
-System.arraycopy(all, 0, removed, 0, 2);                    // [10, 20]
-System.arraycopy(all, 3, removed, 2, all.length - 3);       // [40]
-// removed == {10, 20, 40}
-```
-
-要拼接两段 `copyOfRange` 的结果，还得先合到一个新数组里，不如上面这样直接 `System.arraycopy` 两次利落。
+它只做一次复制：想删中间一个元素、把两段粘回一个数组，都得截两次再自己合并，那已经不属于这个方法要解决的问题。
 
 ## 版本兼容性
 

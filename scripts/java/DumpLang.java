@@ -77,22 +77,25 @@ public class DumpLang {
         for (Field f : fields) {
             if (!Modifier.isPublic(f.getModifiers())) continue;
             members.add(member("field", f.getName(), "", Modifier.isStatic(f.getModifiers()),
-                    false, f.isAnnotationPresent(Deprecated.class), false, tidy(f.getGenericType())));
+                    false, f.isAnnotationPresent(Deprecated.class), false, tidy(f.getGenericType()),
+                    Modifier.isFinal(f.getModifiers())));
         }
         Method[] methods = c.getDeclaredMethods();
         Arrays.sort(methods, new Comparator<Method>() {
             public int compare(Method a, Method b) {
+                // 参数个数相同的重载（of(int) 与 of(int[])）必须再有确定的次序，
+                // 否则 slug 的 -2 后缀会在两次运行之间互换，URL 跟着漂
                 int byName = a.getName().compareTo(b.getName());
-                return byName != 0 ? byName
-                        : a.getGenericParameterTypes().length - b.getGenericParameterTypes().length;
+                if (byName != 0) return byName;
+                int byCount = a.getGenericParameterTypes().length - b.getGenericParameterTypes().length;
+                return byCount != 0 ? byCount
+                        : a.toString().compareTo(b.toString());
             }
         });
         for (Method m : methods) {
             if (!Modifier.isPublic(m.getModifiers())) continue;
             if (m.isSynthetic() || m.isBridge()) continue;
-            members.add(member("method", m.getName(), params(m.getGenericParameterTypes()),
-                    Modifier.isStatic(m.getModifiers()), Modifier.isAbstract(m.getModifiers()),
-                    m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), tidy(m.getGenericReturnType())));
+            members.add(methodMember(m, declaredIn(c, m)));
         }
         Class<?>[] inner = c.getDeclaredClasses();
         Arrays.sort(inner, new Comparator<Class<?>>() {
@@ -109,8 +112,51 @@ public class DumpLang {
         return sb.toString();
     }
 
+    /** 这个方法是从哪个父类 / 接口重写来的：javadoc 没写 @since 时靠它去父类型找。
+     *  先爬父类链，再广搜接口；找不到（本类自有方法）返回 null。 */
+    private static String declaredIn(Class<?> c, Method m) {
+        Class<?> sup = c.getSuperclass();
+        while (sup != null) {
+            if (declares(sup, m)) return sup.getName();
+            sup = sup.getSuperclass();
+        }
+        List<Class<?>> queue = new ArrayList<Class<?>>();
+        for (Class<?> i : c.getInterfaces()) queue.add(i);
+        for (int k = 0; k < queue.size(); k++) {
+            Class<?> i = queue.get(k);
+            if (declares(i, m)) return i.getName();
+            for (Class<?> j : i.getInterfaces()) queue.add(j);
+        }
+        return null;
+    }
+
+    private static boolean declares(Class<?> owner, Method m) {
+        try {
+            owner.getDeclaredMethod(m.getName(), m.getParameterTypes());
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
+    }
+
+    /** 方法成员的 JSON：比其它成员多一个 declaredIn（重写来源） */
+    private static String methodMember(Method m, String declaredIn) {
+        String json = member("method", m.getName(), params(m.getGenericParameterTypes()),
+                Modifier.isStatic(m.getModifiers()), Modifier.isAbstract(m.getModifiers()),
+                m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), tidy(m.getGenericReturnType()));
+        if (declaredIn == null) return json;
+        return json.substring(0, json.length() - 1)
+                + ", \"declaredIn\": \"" + esc(declaredIn) + "\"}";
+    }
+
     private static String member(String kind, String name, String params, boolean isStatic,
                                  boolean isAbstract, boolean deprecated, boolean varargs, String returns) {
+        return member(kind, name, params, isStatic, isAbstract, deprecated, varargs, returns, false);
+    }
+
+    private static String member(String kind, String name, String params, boolean isStatic,
+                                 boolean isAbstract, boolean deprecated, boolean varargs, String returns,
+                                 boolean isFinal) {
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"kind\": \"").append(kind).append("\"");
         sb.append(", \"name\": \"").append(esc(name)).append("\"");
@@ -120,6 +166,7 @@ public class DumpLang {
         if (isAbstract) sb.append(", \"abstract\": true");
         if (varargs) sb.append(", \"varargs\": true");
         if (deprecated) sb.append(", \"deprecated\": true");
+        if (isFinal) sb.append(", \"final\": true");
         sb.append("}");
         return sb.toString();
     }

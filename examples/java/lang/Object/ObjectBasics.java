@@ -68,7 +68,7 @@ public class ObjectBasics {
         BadPoint b1 = new BadPoint(1, 2);
         BadPoint b2 = new BadPoint(1, 2);
         System.out.println("BadPoint 只覆写了 equals：" + b1.equals(b2));
-        System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode()) + " —— 违反契约，不能当 HashMap 的键");
+        System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode()) + " —— 破坏了这条规矩，不能当 HashMap 的键");
 
         section("tostring");
         Point t = new Point(3, 4);

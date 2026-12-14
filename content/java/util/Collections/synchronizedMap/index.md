@@ -1,0 +1,33 @@
+---
+title: synchronizedMap()
+compat: java.util.Collections#synchronizedMap
+generated: true
+---
+
+# synchronizedMap()
+
+`Collections` 的 `synchronizedMap` 是静态方法，接收 2 个参数，返回 `Map<K, V>`。
+
+```java
+public static Map<K, V> synchronizedMap(java.util.Map<K, V>)
+```
+
+## 返回值
+
+返回 `Map<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.Collections#synchronizedMap}}
+
+## 参见
+
+- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
+- [`Collections`](../index.md) —— 这个类型的全部成员

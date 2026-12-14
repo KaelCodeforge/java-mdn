@@ -39,5 +39,5 @@ compat: java.lang.Integer
 - [valueOf()](valueOf/) / [equals()](equals/) —— 装箱缓存与 `==` 陷阱
 - [parseInt()](parseInt/) / [decode()](decode/) / [toString()](toString/) —— 文本 ↔ 数值互转
 - {{Jref java.lang.String#format-String-Object}} —— 要宽度、千分位等格式控制时，从 int 到字符串的另一条路
-- [Object](../Object/index.md) —— `equals` / `hashCode` / `toString` 的通用契约
+- [Object](../Object/index.md) —— `equals` / `hashCode` / `toString` 的通用约定
 - [`java.lang`](../index.md) —— 本包全部类型

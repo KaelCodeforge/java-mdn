@@ -5,7 +5,9 @@ compat: java.util.Arrays#deepHashCode
 
 # deepHashCode()
 
-`Arrays` 的 **`deepHashCode`** 按**深层内容**算哈希：元素是数组时递归算下去。它是 {{Jref java.util.Arrays#deepEquals}} 的配套方法——deep 相等 ⇒ deep 哈希也相等，这正是 `hashCode` 契约要求的。
+`Arrays` 的 **`deepHashCode`** 按**深层内容**算哈希：元素还是数组时，就钻进去接着算。
+
+为什么要专门有这么一个方法？因为 {{Jref java.util.Arrays#deepEquals}} 判断两个数组相等时是逐层钻进去比的，而「两个对象相等，哈希值就必须相同」是这个语言里所有哈希容器的前提。一层版 `Arrays.hashCode` 碰到内层数组只看它是不是同一个对象，两个内容一样的数组会算出不同的数，就和 `deepEquals` 的结论打架了。
 
 ```java
 public static int deepHashCode(Object[] a)
@@ -20,15 +22,15 @@ public static int deepHashCode(Object[] a)
 
 ## 返回值
 
-一个 `int`。外层公式与 {{Jref java.util.Arrays#hashCode}} 相同（`31 * result + e`），唯一的区别是元素 `e` 是数组时，贡献的不是 `e` 的 identity 哈希，而是递归算出的**内容哈希**。
+一个 `int`。外层算法与 {{Jref java.util.Arrays#hashCode}} 相同（`31 * result + e`），区别只在元素 `e` 是数组时：一层版拿的是这个内层数组的**身份哈希**（按「是不是同一个对象」算，不看里面装了什么），`deepHashCode` 钻进去按内容算。
 
 | 输入 | 与 `hashCode` 的关系 |
 |---|---|
 | 一维 `Object[]`（元素不是数组） | 完全等价 |
-| 元素是内层数组 | `hashCode` 用内层数组的 identity 哈希，两个内容相同的数组算出不同结果；`deepHashCode` 递归算，结果相同 |
+| 元素是内层数组 | `hashCode` 用内层数组的身份哈希，两个内容相同的数组会算出不同结果；`deepHashCode` 钻进去算，结果相同 |
 | `null` | 返回 `0` |
 
-与 `deepEquals` 一样，**同一个类必须配对使用**：用 `deepEquals` 比较的多维数组，如果哈希却用一层版 `Arrays.hashCode`，就会出现"相等但哈希不同"的破约——放进 `HashSet` / `HashMap` 后按哈希定位不到。
+所以这两个方法要**配对用**：比较用 `deepEquals`、哈希却用一层版 `Arrays.hashCode`，就会出现「明明相等、哈希却不同」的情况。这样的数组放进 `HashSet`、或者当 `HashMap` 的键，放进去之后按内容再也找不回来。
 
 ## 示例
 
@@ -46,7 +48,7 @@ System.out.println("Arrays.hashCode(d1) 与 deepHashCode 不同: "
 ```
 <!-- /doctest -->
 
-`d1` 和 `d2` 的内层是两组新造的 `int[]`，`Arrays.hashCode` 在内层只能拿到 identity 哈希，两个结果几乎必然不同；`deepHashCode` 递归到内容，结果相同。同一批数组上两种哈希算出的值也不同（第二行），说明"一层"和"深层"根本是两种算法。
+`d1` 和 `d2` 的内层是两组新造出来的 `int[]`，内容一样但是四个不同的对象。`Arrays.hashCode` 到内层只能拿到身份哈希，两个结果几乎必然不同；`deepHashCode` 钻进去按内容算，所以相等。第二行还验证了同一批数组上两种算法算出的值本身就不一样——「只看一层」和「看进去」是两套算法。
 
 ## 版本兼容性
 

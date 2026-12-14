@@ -25,6 +25,10 @@ LANG = ROOT / 'data' / 'lang-types.json'
 CLASS_REQUIRED = ['## 描述', '{{Members', '{{Compat']
 STUB_REQUIRED = ['## 语法', '{{Members', '{{Compat']
 
+# 承诺「全部类型都有页面」的包（一个包写完才加进来）：这里的类型缺页就是丢页，报 error；
+# 其余包的数据已经齐了、页面还在排队，只报一条汇总，别把真正的错淹掉。
+COMPLETE_PACKAGES = {'java.lang', 'java.util', 'java.util.function', 'java.util.stream'}
+
 # 成员小节标题：`### isBlank() {#isBlank}`——拆页之后类页里不该再出现
 SECTION_RE = re.compile(r'^### .+? \{#([A-Za-z0-9_\-]+)\}\s*$', re.M)
 # 成员页的 h1
@@ -88,7 +92,7 @@ def check_version_prose(rel, text, issues):
                        '版本事实只由「## 版本兼容性」的兼容表表达'))
 
 
-def check_section(rel, title, text, issues):
+def check_section(rel, title, text, issues, generated=False):
     """一个成员页：要有定义段、真实跑过的示例，还要把返回值说清楚"""
     prose = [ln for ln in text.split('\n')
              if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
@@ -107,8 +111,13 @@ def check_section(rel, title, text, issues):
         issues.append((rel, 'error', '字段没有返回值：这段要写「字段值」或直接描述，别用「返回值」'))
     elif not is_field and not is_ctor and not is_void and sig and not said_ret:
         issues.append((rel, 'error', '方法页没写返回值：加一节「## 返回值」，把边界和是否返回原对象说清楚'))
+    # 流水线生成的页面（generated: true）还没有手写示例，但必须显式标出来；
+    # 手写页照样要求一个真跑过的示例（generated 由调用方从完整 frontmatter 传进来）
     if '<!-- doctest' not in text:
-        issues.append((rel, 'error', '成员页没有 doctest 代码块'))
+        if not generated:
+            issues.append((rel, 'error', '成员页没有 doctest 代码块'))
+        elif '<!-- 示例待补 -->' not in text:
+            issues.append((rel, 'error', '生成的成员页要写 <!-- 示例待补 -->，别让人以为漏了示例'))
     elif re.search(r'<!-- doctest [^>]+-->\s*```(java|text)\s*```', text):
         issues.append((rel, 'error', 'doctest 块是空的，先跑 npm run doctest'))
 
@@ -126,7 +135,8 @@ def check_member_page(rel, text, issues):
     if '(' in title and not title.endswith('()') and not title.endswith('(...)'):
         issues.append((rel, 'error', f'h1 不能带参数列表：{title}'))
     check_version_prose(rel, text[m.end():], issues)
-    check_section(rel, title, text[m.end():], issues)
+    check_section(rel, title, text[m.end():], issues,
+                  frontmatter(text).get('generated') == 'true')
 
 
 def check_class_page(rel, text, stub, cls, issues):
@@ -237,10 +247,17 @@ def main() -> int:
                       if (member_dir(key, anchor_of(m)) / 'index.md').exists())
         written[key] = (covered, len(COMPAT[key]['members']))
 
-    # 类型覆盖：compat.json 里的每个类都得有类页
+    # 类型覆盖：已完成包的类缺页就是丢页；未完成的包按包汇总一句
     types_missing = [cls for cls in COMPAT if not (class_dir(cls) / 'index.md').exists()]
+    pending = {}
     for cls in types_missing:
-        issues.append((cls, 'error', 'compat.json 里有这个类，但没有 content/<类>/index.md'))
+        pkg = cls.rsplit('.', 1)[0]
+        if pkg in COMPLETE_PACKAGES:
+            issues.append((cls, 'error', 'compat.json 里有这个类，但没有 content/<类>/index.md'))
+        else:
+            pending[pkg] = pending.get(pkg, 0) + 1
+    for pkg, n in sorted(pending.items()):
+        warnings.append(f'{pkg}：数据已齐，还差 {n} 个类型的页面')
 
     check_orphans(issues)
     check_reflection(warnings, issues)

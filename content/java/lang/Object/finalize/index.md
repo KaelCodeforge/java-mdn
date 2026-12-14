@@ -40,4 +40,4 @@ System.out.println("访问级别是 protected：" + Modifier.isProtected(fin.get
 
 ## 参见
 
-- [clone](../clone/) —— 同为 `protected` 契约，同样属于"看得见但不建议碰"的部分
+- [clone](../clone/) —— 同为 `protected` 约定，同样属于"看得见但不建议碰"的部分

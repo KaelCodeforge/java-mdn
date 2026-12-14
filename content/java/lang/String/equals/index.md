@@ -29,7 +29,7 @@ public boolean equals(Object anObject)
 - **大小写敏感**。`"abc".equals("ABC")` 是 `false`，忽略大小写用 {{Jref java.lang.String#equalsIgnoreCase}}。
 - **参数类型是 `Object`**。可以拿任意对象来比，非字符串不会抛 `ClassCastException`，直接 `false`。
 - **不要用 `equals` 排序**。需要比大小（放进 `TreeMap`、排序）用 {{Jref java.lang.String#compareTo}}，它返回差值而不是布尔。
-- **和 `hashCode` 的契约**。重写 `equals` 就必须重写 `hashCode`，`String` 是标准示范：内容相同的两个实例哈希值一定相同，所以能安全地当 `HashMap` 的键。
+- **和 `hashCode` 的约定**。重写 `equals` 就必须重写 `hashCode`，`String` 是标准示范：内容相同的两个实例哈希值一定相同，所以能安全地当 `HashMap` 的键。
 
 ## 示例
 

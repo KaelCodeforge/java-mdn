@@ -132,6 +132,22 @@ export function forgetAnchors(cls?: string) {
   }
 }
 
+/** 类页文件：java.util.ArrayList -> content/java/util/ArrayList/index.md */
+export function classFile(cls: string): string {
+  return path.join(CONTENT_DIR, ...cls.split('.'), 'index.md')
+}
+
+const typeCache = new Map<string, boolean>()
+
+/** 这个类是否已经有类页。包页左栏靠它决定做成链接还是只显示名字（死链会让构建失败） */
+export function hasClassPage(cls: string): boolean {
+  const hit = typeCache.get(cls)
+  if (hit !== undefined) return hit
+  const ok = fs.existsSync(classFile(cls))
+  typeCache.set(cls, ok)
+  return ok
+}
+
 /** 这个成员是否已经有正文（对应路径下存在 index.md） */
 export function hasPage(cls: string, m: CompatEntry): boolean {
   const slug = anchorOf(m)

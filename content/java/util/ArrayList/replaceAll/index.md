@@ -1,0 +1,63 @@
+---
+title: replaceAll()
+compat: java.util.ArrayList#replaceAll
+---
+
+# replaceAll()
+
+`ArrayList` 的 **`replaceAll`** 把每个元素都换成一个新值：传一个"旧值变新值"的函数，它就地改完整个列表。
+
+```java
+public void replaceAll(java.util.function.UnaryOperator<E>)
+```
+
+和 `forEach` 的区别是："我想改每个元素"这件事用 `replaceAll` 表达得更准确——它明确承诺把 `apply` 的返回值写回去。长度不变、顺序不变。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>operator</code></dt>
+<dd>映射函数：输入旧元素、输出新元素，类型必须相同（<code>UnaryOperator&lt;E&gt;</code>，不是 <code>Function</code>）。不能修改这个列表本身，否则抛 <code>ConcurrentModificationException</code>。</dd>
+</dl>
+
+## 返回值
+
+没有返回值。列表被就地修改。
+
+**函数返回 `null` 是允许的**——那些位置就变成 `null` 了。
+
+## 示例
+
+**全部转大写**
+
+<!-- doctest java/util/ArrayList/Iterate.java#replace-all -->
+```java
+ArrayList<String> lower = new ArrayList<String>(Arrays.asList("a", "b"));
+lower.replaceAll(s -> s.toUpperCase());
+System.out.println("全部转大写: " + lower);
+// => 全部转大写: [A, B]
+```
+<!-- /doctest -->
+
+lambda 里返回的是新字符串（`String` 不可变），原字符串对象并没有被改动。
+
+**和 for 循环对比**
+
+```java
+for (int i = 0; i < list.size(); i++) {
+    list.set(i, transform(list.get(i)));
+}
+
+// 等价，但意图更清楚
+list.replaceAll(this::transform);
+```
+
+## 版本兼容性
+
+{{Compat java.util.ArrayList#replaceAll}}
+
+## 参见
+
+- {{Jref java.util.ArrayList#set}} —— 只想换某一个位置
+- {{Jref java.util.ArrayList#forEach}} —— 只读遍历，不写回
+- {{Jref java.util.ArrayList#removeIf}} —— 反过来，按条件删

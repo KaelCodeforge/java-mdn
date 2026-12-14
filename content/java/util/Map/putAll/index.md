@@ -1,0 +1,35 @@
+---
+title: putAll()
+compat: java.util.Map#putAll
+generated: true
+---
+
+# putAll()
+
+把另一个 Map 的全部映射拷进来
+
+`Map` 的 `putAll` 是实例方法，接收 2 个参数。
+
+```java
+public abstract void putAll(java.util.Map<? extends K, ? extends V>)
+```
+
+## 返回值
+
+没有返回值（`void`），调用它只为产生副作用。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.Map#putAll}}
+
+## 参见
+
+- {{Jref java.util.Map#clear}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Map#compute}} —— 同类的方法，放在一起看更清楚
+- [`Map`](../index.md) —— 这个类型的全部成员

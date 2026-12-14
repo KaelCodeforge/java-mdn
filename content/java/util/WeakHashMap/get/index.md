@@ -1,0 +1,35 @@
+---
+title: get()
+compat: java.util.WeakHashMap#get
+generated: true
+---
+
+# get()
+
+`WeakHashMap` 的 `get` 是实例方法，接收 1 个参数，返回 `V`。
+
+```java
+public V get(Object)
+```
+
+> 规范原文：Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key. More formally, if this map contains a mapping from a key k to a value v such that (key==null ? k==null : key.equals(k)), then this method returns v; otherwise it returns null. (There can be at most one such mapping.) A return value of null does not necessarily indicate that the map contains…
+
+## 返回值
+
+返回 `V`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.WeakHashMap#get}}
+
+## 参见
+
+- {{Jref java.util.WeakHashMap#clear}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.WeakHashMap#containsKey}} —— 同类的方法，放在一起看更清楚
+- [`WeakHashMap`](../index.md) —— 这个类型的全部成员

@@ -7,7 +7,7 @@ compat: java.lang.Comparable
 
 **`Comparable<T>`** 接口由类实现，用来为该类的对象定义一个全序，称为这个类的**自然顺序**，实现的方法 `compareTo` 称为**自然比较方法**。实现了这个接口的对象组成的列表（和数组）可以被 `Collections.sort`（和 `Arrays.sort`）自动排序，也可以直接用作有序映射的键、有序集合的元素，不需要另外指定 `Comparator`。
 
-自然顺序应当与 `equals` 一致，否则没有显式比较器的有序集合会违反 `Set` 的通用契约。这个要求是建议而非强制，JDK 自身就有例外（`BigDecimal`）。
+自然顺序应当与 `equals` 一致，否则没有显式比较器的有序集合会违反 `Set` 的通用约定。这个要求是建议而非强制，JDK 自身就有例外（`BigDecimal`）。
 
 `compareTo` 的参数类型是类型参数 `T`，实现里不用再做 `Object` 强转。
 
@@ -31,7 +31,7 @@ public interface Comparable<T>
 | 零 | 两者顺序相同 | 位置相邻；在有序集合中视为重复 |
 | 正整数 | 本对象大于参数 | 排在参数之后 |
 
-只有返回值的**符号**有约定，具体数值不作约定。`String.compareTo` 返回首字符的码点差（可能是 25，也可能是 -5），`Integer.compare` 恰好返回 -1 / 0 / 1，两者都符合契约。判断大小应写 `a.compareTo(b) < 0`，不能写 `== -1`。
+只有返回值的**符号**有约定，具体数值不作约定。`String.compareTo` 返回首字符的码点差（可能是 25，也可能是 -5），`Integer.compare` 恰好返回 -1 / 0 / 1，两者都符合约定。判断大小应写 `a.compareTo(b) < 0`，不能写 `== -1`。
 
 ### 与 equals 的一致性
 
@@ -40,7 +40,7 @@ public interface Comparable<T>
 `null` 不是任何类的实例。`e.compareTo(null)` 应当抛 `NullPointerException`，而 `e.equals(null)` 返回 `false`——前者表示无法比较，后者表示不相等。
 
 ::: tip 注意
-建议（但并非要求）自然顺序与 `equals` 一致。原因是没有显式比较器的有序集合和有序映射以 `compareTo` 判断重复，一旦两者不一致，它们就违反了以 `equals` 定义的 `Set`（或 `Map`）契约：向这样的有序集合加入满足 `!a.equals(b) && a.compareTo(b) == 0` 的两个对象，第二次 `add` 返回 `false`，集合大小不增加。
+建议（但并非要求）自然顺序与 `equals` 一致。原因是没有显式比较器的有序集合和有序映射以 `compareTo` 判断重复，一旦两者不一致，它们就违反了以 `equals` 定义的 `Set`（或 `Map`）约定：向这样的有序集合加入满足 `!a.equals(b) && a.compareTo(b) == 0` 的两个对象，第二次 `add` 返回 `false`，集合大小不增加。
 :::
 
 如果确实需要与 `equals` 不一致的自然顺序，应在类的文档中说明，推荐措辞是：
@@ -53,7 +53,7 @@ Note: this class has a natural ordering that is inconsistent with equals.
 
 ### 数学定义
 
-类 `C` 上自然顺序的关系是 `{(x, y) | x.compareTo(y) <= 0}`，这个全序的商集是 `{(x, y) | x.compareTo(y) == 0}`。由 `compareTo` 的契约可推出：商集是 `C` 上的等价关系，自然顺序是 `C` 上的全序。「自然顺序与 equals 一致」的意思是，这个商集恰好等于 `equals(Object)` 定义的等价关系 `{(x, y) | x.equals(y)}`。
+类 `C` 上自然顺序的关系是 `{(x, y) | x.compareTo(y) <= 0}`，这个全序的商集是 `{(x, y) | x.compareTo(y) == 0}`。由 `compareTo` 的约定可推出：商集是 `C` 上的等价关系，自然顺序是 `C` 上的全序。「自然顺序与 equals 一致」的意思是，这个商集恰好等于 `equals(Object)` 定义的等价关系 `{(x, y) | x.equals(y)}`。
 
 ### 实现约束
 

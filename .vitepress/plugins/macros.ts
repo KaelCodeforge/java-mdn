@@ -6,6 +6,7 @@ import {
   KIND_GROUPS,
   compat,
   groupsOf,
+  hasClassPage,
   hasPage,
   indexAnchor,
   kindLabel,
@@ -154,6 +155,44 @@ function renderMembers(cls: string) {
   return out.join('\n')
 }
 
+/** 首页的四个数字：全部按文件数在构建时数出来，省得手写一串会漂的常量。
+ *  「类型页面」= 已有类页的类型数；「已写成员」= 已有成员页的成员族数；
+ *  「真实运行示例」= 正文里的 doctest 块数（每块都是一段编译运行过的代码）。 */
+function renderStats() {
+  let types = 0
+  let written = 0
+  for (const cls of Object.keys(compat())) {
+    if (!hasClassPage(cls)) continue
+    types += 1
+    const seen = new Set<string>()
+    for (const m of Object.values(compat()[cls].members)) {
+      const anchor = m.page || m.slug
+      if (seen.has(anchor)) continue
+      seen.add(anchor)
+      if (hasPage(cls, m)) written += 1
+    }
+  }
+  let snippets = 0
+  const walk = (dir: string) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name)
+      if (e.isDirectory()) walk(full)
+      else if (e.name.endsWith('.md')) {
+        snippets += (fs.readFileSync(full, 'utf8').match(/<!--\s*doctest\s/g) || []).length
+      }
+    }
+  }
+  walk(CONTENT_DIR)
+  return [
+    '<div class="home-stats">',
+    `  <div><b>${types}</b><span>类型页面</span></div>`,
+    `  <div><b>${written}</b><span>已写成员</span></div>`,
+    `  <div><b>${snippets}</b><span>真实运行示例</span></div>`,
+    '  <div><b>26</b><span>版本兼容列</span></div>',
+    '</div>',
+  ].join('\n')
+}
+
 /** 类页的成员版本总表：成员各自成页后每页有自己的 {{Compat}}，这一张是类页上的总览，
  *  一行一个重载，按分组顺序（合并页的多个重载也分行列出） */
 function renderMemberCompat(cls: string) {
@@ -214,7 +253,7 @@ export function macros(md: MarkdownIt) {
 
   md.core.ruler.before('normalize', 'java_mdn_macros', (state) => {
     state.src = state.src.replace(
-      /\{\{\s*(Compat|MemberCompat|Members|Jref)\s*([^}]*?)\s*\}\}/g,
+      /\{\{\s*(Compat|MemberCompat|Members|Jref|Stats)\s*([^}]*?)\s*\}\}/g,
       (_all, name: string, arg: string) => {
         switch (name) {
           case 'Compat':
@@ -225,6 +264,8 @@ export function macros(md: MarkdownIt) {
             return '\n' + renderMembers(arg) + '\n'
           case 'Jref':
             return renderJref(arg)
+          case 'Stats':
+            return '\n' + renderStats() + '\n'
           default:
             return _all
         }

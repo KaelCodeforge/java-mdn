@@ -10,43 +10,45 @@
 """
 import json
 import re
+from pathlib import Path
 
 SRC = 'data/km-members.json'
 SRC_NEW = 'data/members-jdk12plus.json'
 SRC_OBJECT = 'data/object-members.json'
 SRC_INTEGER = 'data/integer-members.json'
 SRC_COMPARABLE = 'data/comparable-members.json'
-SRC_ARRAYS = 'data/arrays-members.json'
 LANG = 'data/lang-types.json'
+PKG = 'data'          # data/*-members.json（scripts/gen_pkg.py 产出）
+ZH = 'data'           # data/*-zh.json（成员中文说明，key: 全限定类名#方法名）
 OUT = 'data/compat.json'
 
-# java.util.Arrays 的方法族中文说明：页面成员一览用一句话说清这组重载干什么。
-# 逐重载的摘要 / @param / @return 在 data/arrays-members.json 里（由 gen_arrays.py 从 javadoc 导出）
+
 def short_params(s: str) -> str:
     """显示名里的类型去掉包名：java.util.Comparator<? super T> -> Comparator<? super T>"""
     return re.sub(r'\b(?:java|javax)\.(?:\w+\.)*', '', s)
 
 
-ARRAYS_SUMMARY = {
-    'asList': '把数组包装成固定长度的 List',
-    'binarySearch': '在有序数组里二分查找，没找到时返回负数插入点',
-    'copyOf': '复制数组，长度可长可短',
-    'copyOfRange': '复制数组的一段到新数组',
-    'deepEquals': '逐层比较两个嵌套数组是否相等',
-    'deepHashCode': '按内容计算嵌套数组的哈希值',
-    'deepToString': '把嵌套数组转成带方括号的字符串',
-    'equals': '比较两个数组长度相同且逐元素相等',
-    'fill': '用同一个值填满数组，或只填其中一段',
-    'hashCode': '按内容计算数组的哈希值',
-    'parallelPrefix': '并行地把每个位置累积成前面所有元素的运算结果',
-    'parallelSetAll': '并行地按索引生成每个元素',
-    'parallelSort': '并行排序，大数组才拆分',
-    'setAll': '按索引逐个生成元素',
-    'sort': '排序，基本类型用双轴快排，对象用稳定的归并',
-    'spliterator': '为数组创建可分片遍历的 Spliterator',
-    'stream': '把数组或其一段转成流',
-    'toString': '把数组转成 [a, b, c] 形式的字符串',
-}
+def load_zh():
+    """所有 data/*-zh.json 合起来：'java.util.Arrays#sort' -> '排序，基本类型用双轴快排…'。
+    类级的 key 就是全限定类名，是页面标题下的一句概述。"""
+    out = {}
+    for p in sorted(Path(ZH).glob('*-zh.json')):
+        out.update(json.load(open(p, encoding='utf-8')))
+    return out
+
+
+def detailed_types():
+    """data/*-members.json：JDK 8 反射结构 + src.zip javadoc 事实，全部核过，没有待填的空。
+    人工词条那几个文件顶层是「成员列表」，形状不同，这里只认 gen_pkg.py 的 {类名: 类} 形状。"""
+    out = {}
+    for p in sorted(Path(PKG).glob('*-members.json')):
+        data = json.load(open(p, encoding='utf-8'))
+        if not isinstance(data, dict):
+            continue            # 人工词条文件是成员列表
+        for fqcn, t in data.items():
+            if isinstance(t, dict) and isinstance(t.get('members'), dict):
+                out.setdefault(fqcn, t)
+    return out
 
 # 已核实的起始版本（javadoc 的 Since: 语义），没把握的一律留空
 SINCE = {
@@ -271,26 +273,31 @@ def main():
     out['java.lang.Comparable'] = {
         'title': 'Comparable', 'kind': 'interface', 'since': '1.2', 'java8': True, 'members': comparable_table}
 
-    # java.util.Arrays：成员清单与 javadoc 来自 scripts/gen_arrays.py（JDK 8 反射 + src.zip），
-    # 所以版本、参数、返回值都是核过的，不留空
-    arr = json.load(open(SRC_ARRAYS, encoding='utf-8'))['java.util.Arrays']
-    arr_members = {}
-    for slug, m in arr['members'].items():
-        arr_members[slug] = {
-            'title': m['name'] + ('(%s)' % short_params(m['params']) if m['params'] else ''),
-            'name': m['name'],
-            'slug': slug,
-            'kind': 'method',
-            'params': m['params'],
-            'since': m['since'],
-            'java8': True,
-            'deprecated': False,
-            'static': True,
-            'summary': ARRAYS_SUMMARY[m['name']],
-        }
-    merge_overloads(arr_members, 'Arrays')
-    out['java.util.Arrays'] = {'title': 'Arrays', 'kind': 'class', 'since': '1.2',
-                               'java8': True, 'members': arr_members}
+    # gen_pkg.py 产出的包（java.util / java.util.function / java.util.stream…）：
+    # 成员清单与 javadoc 来自 JDK 8 反射 + src.zip，版本、参数、返回值都是核过的，不留空。
+    # 成员中文说明在 data/<包>-zh.json，还没写到的先留空，由页面显示「待写」。
+    zh = load_zh()
+    for fqcn, t in detailed_types().items():
+        if fqcn in out:
+            continue            # 人工词条（String / Object / Integer / Comparable）优先
+        members = {}
+        for slug, m in t['members'].items():
+            members[slug] = {
+                'title': m['name'] + ('(%s)' % short_params(m['params']) if m['params'] else ''),
+                'name': m['name'],
+                'slug': slug,
+                'kind': m['kind'],
+                'params': m['params'],
+                'since': m['since'],
+                'java8': derive_java8(m['since']),
+                'deprecated': bool(m.get('deprecated')),
+                'static': bool(m.get('static')),
+                'summary': zh.get('%s#%s' % (fqcn, m['name']), ''),
+            }
+        merge_overloads(members, t['simple'])
+        out[fqcn] = {'title': t['simple'], 'kind': t['kind'], 'since': t['since'],
+                     'java8': derive_java8(t['since']), 'members': members,
+                     'summary': zh.get(fqcn, '')}
 
     # java.lang 其余类型：结构来自 data/lang-types.json（JDK 反射 + javadoc @since），
     # 成员的中文说明与逐成员版本还没核对，先留空，由页面显示「待写 / ?」

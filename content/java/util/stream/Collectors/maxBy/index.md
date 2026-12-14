@@ -1,0 +1,46 @@
+---
+title: maxBy()
+compat: java.util.stream.Collectors#maxBy
+generated: true
+---
+
+# maxBy()
+
+`Collectors` 的 `maxBy` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Optional<T>>`。
+
+```java
+public static Collector<T, ?, Optional<T>> maxBy(java.util.Comparator<? super T>)
+```
+
+> 规范原文：Returns a Collector that produces the maximal element according to a given Comparator, described as an Optional&lt;T&gt;
+
+## 参数
+
+*下面的释义是 javadoc 原文。*
+
+<dl class="api-list">
+<dt><code>&lt;T&gt;</code></dt>
+<dd>the type of the input elements</dd>
+<dt><code>comparator</code></dt>
+<dd>a Comparator for comparing elements</dd>
+</dl>
+
+## 返回值
+
+a Collector that produces the maximal value
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.stream.Collectors#maxBy}}
+
+## 参见
+
+- {{Jref java.util.stream.Collectors#averagingDouble}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.Collectors#averagingInt}} —— 同类的方法，放在一起看更清楚
+- [`Collectors`](../index.md) —— 这个类型的全部成员

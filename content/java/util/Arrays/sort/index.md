@@ -47,7 +47,7 @@ public static void sort(T[] a, int fromIndex, int toIndex, Comparator<? super T>
 | `fromIndex > toIndex` | `IllegalArgumentException` |
 | `fromIndex < 0` 或 `toIndex > a.length` | `ArrayIndexOutOfBoundsException` |
 | 对象元素互相不可比（没实现 `Comparable`，`c` 又没兜住） | `ClassCastException` |
-| `c` 违反比较器契约（比如不满足传递性） | `IllegalArgumentException`（可选行为） |
+| `c` 不守比较器的规矩（比如 a 排 b 前、b 排 c 前，a 却不排 c 前） | `IllegalArgumentException`（可选行为） |
 
 `fromIndex == toIndex` 是合法的空区间，什么都不做；`a` 为 `null` 时抛 `NullPointerException`。
 

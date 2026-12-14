@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""从 JDK 源码注释里抽「事实」，给 gen_pkg / draft_members 这些脚本复用。
+
+这里只负责**能从 JDK 确证的东西**：成员清单（反射）、正文首句、@param / @return / @throws / @since。
+中文说明一律不在这里生成——那是写页的人的事，脚本不编话。
+
+数据来源两条，都可复核：
+1. 结构：scripts/java/DumpLang.java 用真实 JDK 反射；
+2. 文档标签：JDK 自带 src.zip 里对应 .java 的 javadoc 注释。
+"""
+import json
+import re
+import subprocess
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+JDK8_HOME = Path('/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home')
+WORK = ROOT / 'build' / 'dumplang'
+
+DOC_RE = re.compile(r'/\*\*(?:[^*]|\*(?!/))*\*/')
+SIG_RE = re.compile(r'(\w+)\s*\(([^)]*)\)\s*(?:throws [\w,\s.]+)?\s*\{', re.S)
+
+
+def src_zip(home=JDK8_HOME):
+    for p in (Path(home) / 'src.zip', Path(home) / 'lib' / 'src.zip'):
+        if p.exists():
+            return p
+    raise SystemExit(f'{home} 里没有 src.zip')
+
+
+def source_of(fqcn, home=JDK8_HOME):
+    """java.util.Objects -> 这个类型的源码文本"""
+    rel = fqcn.replace('.', '/') + '.java'
+    with zipfile.ZipFile(src_zip(home)) as z:
+        try:
+            return z.read(rel).decode('utf-8', 'replace')
+        except KeyError:
+            return ''
+
+
+def strip_tags(doc):
+    """去掉 /** */ 与每行行首的 *，留下正文与标签"""
+    body = doc[3:-2]
+    lines = [re.sub(r'^\s*\*\s?', '', ln).rstrip() for ln in body.split('\n')]
+    return '\n'.join(lines).strip()
+
+
+def split_tags(text):
+    """把正文与块标签分开：@param / @return / @throws / @since / @see"""
+    main, tags = [], []
+    for line in text.split('\n'):
+        if re.match(r'^@\w+', line.strip()):
+            tags.append(line.strip())
+        elif tags:
+            tags[-1] += ' ' + line.strip()
+        else:
+            main.append(line)
+    return '\n'.join(main).strip(), tags
+
+
+def param_brief(sig_params):
+    """`int[] a, int fromIndex` -> ['int[]', 'int']（去掉变量名；泛型里的逗号不切）"""
+    parts, depth, cur = [], 0, ''
+    for ch in sig_params:
+        if ch == '<':
+            depth += 1
+        elif ch == '>':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur)
+    out = []
+    for p in parts:
+        p = re.sub(r'@\w+(\([^)]*\))?', '', p).strip()
+        p = re.sub(r'\bfinal\b', '', p).strip()
+        p = re.sub(r'\s+\w+$', '', p).strip()
+        p = re.sub(r'\s*\.\.\.\s*', '[]', p)
+        out.append(p)
+    return out
+
+
+def type_key(t):
+    """类型比对用的键：去包名、去泛型、保数组维度，类型变量统一成 T"""
+    t = re.sub(r'<[^<>]*>', '', t).replace(' ', '')
+    dims = ''
+    while t.endswith('[]'):
+        dims += '[]'
+        t = t[:-2]
+    t = t.split('.')[-1]
+    if len(t) == 1 and t.isupper():
+        t = 'T'
+    return t + dims
+
+
+def reflect_key(params):
+    if not params or not params.strip():
+        return []
+    return [type_key(p) for p in params.split(',')]
+
+
+def docs_from_source(text):
+    """[(方法名, [参数类型键], 文档注释)]：源码里每个带 javadoc 的方法"""
+    out = []
+    for m in DOC_RE.finditer(text):
+        tail = text[m.end():m.end() + 800]
+        sig = SIG_RE.search(tail)
+        if not sig:
+            continue
+        name, params = sig.group(1), sig.group(2)
+        if name in ('if', 'for', 'while', 'switch'):
+            continue
+        out.append((name, [type_key(p) for p in param_brief(params)], strip_tags(m.group(0))))
+    return out
+
+
+def class_doc(text):
+    """类级文档注释（源码里第一个 /** */）"""
+    m = DOC_RE.search(text)
+    return m.group(0) if m else ''
+
+
+def _vkey(v):
+    """版本号可比较的键：1.2 -> (1, 2)，9 -> (9, 0)"""
+    parts = [int(x) for x in re.findall(r'\d+', v or '')] or [0]
+    return (parts[0], parts[1] if len(parts) > 1 else 0)
+
+
+def later(a, b):
+    if not a:
+        return b
+    if not b:
+        return a
+    return a if _vkey(a) >= _vkey(b) else b
+
+
+def method_since(fqcn, name, params='', home=JDK8_HOME):
+    """某个类型里同名方法的 @since。重写的方法 javadoc 通常不重复写 @since，
+    真正的引入版本在父类 / 接口那边（ArrayList.forEach 的就在 Iterable 上）。
+    同名重载按参数个数区分（Map 有两个 remove，一个 1.2 一个 1.8）。找不到返回 None。"""
+    text = source_of(fqcn, home)
+    if not text:
+        return None
+    want = reflect_key(params)
+    cands = [(k, body) for n, k, body in docs_from_source(text) if n == name]
+    pick = [b for k, b in cands if k == want] or [b for k, b in cands if len(k) == len(want)]
+    for body in pick:
+        m = re.search(r'@since\s+(?:JDK\s*)?(\d+(?:\.\d+)?)', body)
+        if m:
+            return m.group(1)
+    return None
+
+
+def since_of(text, default=None):
+    """类级 @since，没有就退到第一个带 @since 的成员，再没有就给 default"""
+    doc = class_doc(text)
+    if doc:
+        tags = re.findall(r'@since\s+(?:JDK\s*)?(\d+(?:\.\d+)?)', doc)
+        if tags:
+            return tags[-1]
+    for _name, _key, body in docs_from_source(text):
+        tags = re.findall(r'@since\s+(?:JDK\s*)?(\d+(?:\.\d+)?)', body)
+        if tags:
+            return tags[-1]
+    return default
+
+
+def plain(text):
+    """去掉 javadoc 的行内标签，留下能读的纯文本（{@link X} -> X、{@code X} -> X）"""
+    def link(m):
+        body = m.group(1).strip()
+        return body.split()[-1] if ' ' in body else body
+    t = re.sub(r'\{@(?:link|linkplain)\s+([^}]*)\}', link, text)
+    t = re.sub(r'\{@code\s+([^}]*)\}', r'\1', t)
+    t = re.sub(r'\{@(?:inheritDoc|docRoot|literal|value)\}', '', t)
+    t = re.sub(r'&[a-zA-Z]+;|&#\d+;', ' ', t)
+    return ' '.join(t.split())
+
+
+def summary_en(body):
+    """正文首段压成一行（英文原文，写页时当参考）"""
+    main, _tags = split_tags(body)
+    return plain(main)
+
+
+def slugs(titles):
+    """一族一页的 slug 规则：唯一的名字就是 name，同名重载用 name-参数类型 区分。
+    titles 是 [(name, params)]，返回同序的 slug 列表。"""
+    counts = {}
+    for name, _params in titles:
+        counts[name] = counts.get(name, 0) + 1
+    used, out = set(), []
+    for name, params in titles:
+        if counts[name] == 1:
+            slug = name
+        else:
+            keys = [k.replace('[]', '') for k in reflect_key(params)]
+            slug = '-'.join([name] + keys) if keys else name
+        slug = re.sub(r'[^A-Za-z0-9_\-]', '', slug)
+        base, i = slug, 2
+        while slug in used:
+            slug = '%s-%d' % (base, i)
+            i += 1
+        used.add(slug)
+        out.append(slug)
+    return out
+
+
+def dump_types(names, home=JDK8_HOME):
+    """用指定 JDK 反射出这些类型的成员清单"""
+    WORK.mkdir(parents=True, exist_ok=True)
+    lst = WORK / 'gen.txt'
+    lst.write_text('\n'.join(sorted(names)) + '\n', encoding='utf-8')
+    subprocess.run([str(Path(home) / 'bin' / 'javac'), '-d', str(WORK),
+                    str(ROOT / 'scripts' / 'java' / 'DumpLang.java')],
+                   check=True, capture_output=True, text=True)
+    res = subprocess.run([str(Path(home) / 'bin' / 'java'), '-cp', str(WORK), 'DumpLang', str(lst)],
+                         check=True, capture_output=True, text=True)
+    return json.loads(res.stdout)
+
+
+def list_types(packages, home=JDK8_HOME):
+    """某个（些）包里所有 public 顶层类型，返回全名（java.util.Objects）"""
+    WORK.mkdir(parents=True, exist_ok=True)
+    jar = Path(home) / 'jre' / 'lib' / 'rt.jar'
+    if not jar.exists():
+        raise SystemExit(f'{home} 里没有 rt.jar')
+    subprocess.run([str(Path(home) / 'bin' / 'javac'), '-d', str(WORK),
+                    str(ROOT / 'scripts' / 'java' / 'ListTypes.java')],
+                   check=True, capture_output=True, text=True)
+    res = subprocess.run([str(Path(home) / 'bin' / 'java'), '-cp', str(WORK), 'ListTypes',
+                          str(jar), ','.join(packages)],
+                         check=True, capture_output=True, text=True)
+    return [ln.strip() for ln in res.stdout.split('\n') if ln.strip()]
+
+
+def find_doc(docs, used, name, key):
+    """把反射出来的成员和源码里的文档对上：先比类型键，退一步只比参数个数"""
+    for i, (n, k, doc) in enumerate(docs):
+        if i in used or n != name:
+            continue
+        if k == key:
+            return i, doc
+    for i, (n, k, doc) in enumerate(docs):
+        if i in used or n != name:
+            continue
+        if len(k) == len(key):
+            return i, doc
+    return -1, None
+
+
+def find_field_doc(text, name):
+    """字段的 javadoc：注释后面紧跟 `NAME =` 或 `NAME;`"""
+    pat = re.compile(r'\b%s\s*[=;]' % re.escape(name))
+    for m in DOC_RE.finditer(text):
+        tail = text[m.end():m.end() + 400]
+        if pat.search(tail):
+            return strip_tags(m.group(0))
+    return None
+
+
+def tidy_type(t):
+    """展示用的类型写法：去掉全限定包名（java.util.List<T> -> List<T>），内部类 $ 换成 ."""
+    if not t:
+        return t
+    t = t.replace('$', '.')
+    return re.sub(r'\b(?:java|javax)(?:\.\w+)*?\.(?=[A-Z])', '', t)
+
+
+def signature_of(simple, raw):
+    """一行可读签名：public static List<T> asList(T[])、public Objects()、public static final int SIZE"""
+    params = (raw.get('params') or '').replace('$', '.')
+    kind = raw['kind']
+    if kind == 'constructor':
+        return 'public %s(%s)' % (simple, params)
+    if kind == 'field':
+        parts = ['public', 'static' if raw.get('static') else '', 'final' if raw.get('final') else '',
+                 tidy_type(raw.get('returns')), raw['name']]
+        return ' '.join(p for p in parts if p)
+    parts = ['public', 'static' if raw.get('static') else '',
+             'abstract' if raw.get('abstract') else '',
+             tidy_type(raw.get('returns') or 'void'), raw['name']]
+    return '%s(%s)' % (' '.join(p for p in parts if p), params)
+
+
+def build_members(info, text, class_since):
+    """反射成员 + javadoc 事实 -> 成员表（键是 slug，一族重载共用一条页）"""
+    docs = docs_from_source(text)
+    titles = [(m['name'], m.get('params') or '') for m in info['members']]
+    slug_list = slugs(titles)
+    used = set()
+    members = {}
+    for raw, slug in zip(info['members'], slug_list):
+        name = raw['name']
+        params = raw.get('params') or ''
+        kind = raw['kind']
+        if kind == 'field':
+            doc_text = find_field_doc(text, name)
+        else:
+            i, doc = find_doc(docs, used, name, reflect_key(params))
+            if i >= 0:
+                used.add(i)
+            doc_text = doc
+        body = doc_text or ''
+        entry = {
+            'kind': kind,
+            'name': name,
+            'slug': slug,
+            'params': params.replace('$', '.'),
+            'signature': signature_of(info['simple'], raw),
+            'returns_type': tidy_type(raw.get('returns')),
+            'static': bool(raw.get('static')),
+            'summary_en': summary_en(body) if body else '',
+            'since': None,
+            'since_inherited': False,
+            'param_docs': [],
+            'returns': None,
+            'throws': [],
+        }
+        if raw.get('deprecated'):
+            entry['deprecated'] = True
+        if raw.get('final'):
+            entry['final'] = True
+        if not body:
+            # 连 javadoc 都没有（JDK 的源码里重写方法常常只写 @Override），
+            # 那就只能靠父类型：类版本与父类型版本取更晚的那个
+            sup = raw.get('declaredIn')
+            sup_since = method_since(sup, name, params) if sup else None
+            entry['since'] = later(class_since, sup_since)
+            entry['since_inherited'] = True
+            if sup_since:
+                entry['since_from'] = sup
+            members[slug] = entry
+            continue
+        for tag in split_tags(body)[1]:
+            mm = re.match(r'@param\s+(\S+)\s*(.*)', tag)
+            if mm:
+                entry['param_docs'].append({'name': mm.group(1), 'doc': plain(mm.group(2))})
+                continue
+            mm = re.match(r'@return\s+(.*)', tag)
+            if mm:
+                entry['returns'] = plain(mm.group(1))
+                continue
+            mm = re.match(r'@throws?\s+(\S+)\s*(.*)', tag)
+            if mm:
+                entry['throws'].append({'type': mm.group(1), 'doc': plain(mm.group(2))})
+                continue
+            mm = re.match(r'@since\s+(?:JDK\s*)?([\d.]+)', tag)
+            if mm:
+                entry['since'] = mm.group(1)
+        if entry['since'] is None:
+            # javadoc 的惯例：成员没写 @since 就是随类一起出来的。但重写的方法例外——
+            # ArrayList.forEach 的 @since 写在 Iterable 上，只按类推断会得出「1.2 就有」这种错话。
+            # 所以去父类型找一遍，取「类版本」与「父类型版本」里更晚的那个（成员不可能早于它所在的类）。
+            sup = raw.get('declaredIn')
+            sup_since = method_since(sup, name, params) if sup else None
+            entry['since'] = later(class_since, sup_since)
+            entry['since_inherited'] = True
+            if sup_since:
+                entry['since_from'] = sup
+        members[slug] = entry
+    return members

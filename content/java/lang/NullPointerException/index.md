@@ -6,7 +6,7 @@ stub: true
 
 # NullPointerException
 
-空引用，不少 JVM 的帮助信息会指出具体是哪个引用为 null
+空引用，部分 JVM 的帮助信息会指出具体是哪个引用为 null
 
 ## 语法
 

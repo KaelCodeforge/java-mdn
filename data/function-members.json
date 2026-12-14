@@ -1,0 +1,1785 @@
+{
+  "java.util.function.BiConsumer": {
+    "simple": "BiConsumer",
+    "kind": "interface",
+    "declaration": "public interface BiConsumer<T, U>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts two input arguments and returns no result. This is the two-arity specialization of Consumer. Unlike most other functional interfaces, BiConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "T, U",
+        "signature": "public abstract void accept(T, U)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.BiConsumer<? super T, ? super U>",
+        "signature": "public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U>)",
+        "returns_type": "BiConsumer<T, U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.BiFunction": {
+    "simple": "BiFunction",
+    "kind": "interface",
+    "declaration": "public interface BiFunction<T, U, R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts two arguments and produces a result. This is the two-arity specialization of Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.Function<? super R, ? extends V>",
+        "signature": "public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? extends V>)",
+        "returns_type": "BiFunction<T, U, V>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "apply": {
+        "kind": "method",
+        "name": "apply",
+        "slug": "apply",
+        "params": "T, U",
+        "signature": "public abstract R apply(T, U)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.BiPredicate": {
+    "simple": "BiPredicate",
+    "kind": "interface",
+    "declaration": "public interface BiPredicate<T, U>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a predicate (boolean-valued function) of two arguments. This is the two-arity specialization of Predicate. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "and": {
+        "kind": "method",
+        "name": "and",
+        "slug": "and",
+        "params": "java.util.function.BiPredicate<? super T, ? super U>",
+        "signature": "public BiPredicate<T, U> and(java.util.function.BiPredicate<? super T, ? super U>)",
+        "returns_type": "BiPredicate<T, U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "negate": {
+        "kind": "method",
+        "name": "negate",
+        "slug": "negate",
+        "params": "",
+        "signature": "public BiPredicate<T, U> negate()",
+        "returns_type": "BiPredicate<T, U>",
+        "static": false,
+        "summary_en": "Returns a predicate that represents the logical negation of this predicate.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a predicate that represents the logical negation of this predicate",
+        "throws": []
+      },
+      "or": {
+        "kind": "method",
+        "name": "or",
+        "slug": "or",
+        "params": "java.util.function.BiPredicate<? super T, ? super U>",
+        "signature": "public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>)",
+        "returns_type": "BiPredicate<T, U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "test": {
+        "kind": "method",
+        "name": "test",
+        "slug": "test",
+        "params": "T, U",
+        "signature": "public abstract boolean test(T, U)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.BinaryOperator": {
+    "simple": "BinaryOperator",
+    "kind": "interface",
+    "declaration": "public interface BinaryOperator<T> extends java.util.function.BiFunction<T, T, T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation upon two operands of the same type, producing a result of the same type as the operands. This is a specialization of BiFunction for the case where the operands and the result are all of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "maxBy": {
+        "kind": "method",
+        "name": "maxBy",
+        "slug": "maxBy",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public static BinaryOperator<T> maxBy(java.util.Comparator<? super T>)",
+        "returns_type": "BinaryOperator<T>",
+        "static": true,
+        "summary_en": "Returns a BinaryOperator which returns the greater of two elements according to the specified Comparator.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input arguments of the comparator"
+          },
+          {
+            "name": "comparator",
+            "doc": "a Comparator for comparing the two values"
+          }
+        ],
+        "returns": "a BinaryOperator which returns the greater of its operands, according to the supplied Comparator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null"
+          }
+        ]
+      },
+      "minBy": {
+        "kind": "method",
+        "name": "minBy",
+        "slug": "minBy",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public static BinaryOperator<T> minBy(java.util.Comparator<? super T>)",
+        "returns_type": "BinaryOperator<T>",
+        "static": true,
+        "summary_en": "Represents an operation upon two operands of the same type, producing a result of the same type as the operands. This is a specialization of BiFunction for the case where the operands and the result are all of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the operands and result of the operator"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.BooleanSupplier": {
+    "simple": "BooleanSupplier",
+    "kind": "interface",
+    "declaration": "public interface BooleanSupplier",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a supplier of boolean-valued results. This is the boolean-producing primitive specialization of Supplier. <p>There is no requirement that a new or distinct result be returned each time the supplier is invoked. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #getAsBoolean().",
+    "members": {
+      "getAsBoolean": {
+        "kind": "method",
+        "name": "getAsBoolean",
+        "slug": "getAsBoolean",
+        "params": "",
+        "signature": "public abstract boolean getAsBoolean()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.Consumer": {
+    "simple": "Consumer",
+    "kind": "interface",
+    "declaration": "public interface Consumer<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts a single input argument and returns no result. Unlike most other functional interfaces, Consumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #accept(Object).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "T",
+        "signature": "public abstract void accept(T)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.Consumer<? super T>",
+        "signature": "public Consumer<T> andThen(java.util.function.Consumer<? super T>)",
+        "returns_type": "Consumer<T>",
+        "static": false,
+        "summary_en": "Performs this operation on the given argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleBinaryOperator": {
+    "simple": "DoubleBinaryOperator",
+    "kind": "interface",
+    "declaration": "public interface DoubleBinaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation upon two double-valued operands and producing a double-valued result. This is the primitive type specialization of BinaryOperator for double. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is double).",
+    "members": {
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "double, double",
+        "signature": "public abstract double applyAsDouble(double, double)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleConsumer": {
+    "simple": "DoubleConsumer",
+    "kind": "interface",
+    "declaration": "public interface DoubleConsumer",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts a single double-valued argument and returns no result. This is the primitive type specialization of Consumer for double. Unlike most other functional interfaces, DoubleConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #accept(double).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "double",
+        "signature": "public abstract void accept(double)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.DoubleConsumer",
+        "signature": "public DoubleConsumer andThen(java.util.function.DoubleConsumer)",
+        "returns_type": "DoubleConsumer",
+        "static": false,
+        "summary_en": "Performs this operation on the given argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleFunction": {
+    "simple": "DoubleFunction",
+    "kind": "interface",
+    "declaration": "public interface DoubleFunction<R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a double-valued argument and produces a result. This is the double-consuming primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(double).",
+    "members": {
+      "apply": {
+        "kind": "method",
+        "name": "apply",
+        "slug": "apply",
+        "params": "double",
+        "signature": "public abstract R apply(double)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoublePredicate": {
+    "simple": "DoublePredicate",
+    "kind": "interface",
+    "declaration": "public interface DoublePredicate",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a predicate (boolean-valued function) of one double-valued argument. This is the double-consuming primitive type specialization of Predicate. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #test(double).",
+    "members": {
+      "and": {
+        "kind": "method",
+        "name": "and",
+        "slug": "and",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public DoublePredicate and(java.util.function.DoublePredicate)",
+        "returns_type": "DoublePredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ANDed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "negate": {
+        "kind": "method",
+        "name": "negate",
+        "slug": "negate",
+        "params": "",
+        "signature": "public DoublePredicate negate()",
+        "returns_type": "DoublePredicate",
+        "static": false,
+        "summary_en": "Returns a predicate that represents the logical negation of this predicate.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a predicate that represents the logical negation of this predicate",
+        "throws": []
+      },
+      "or": {
+        "kind": "method",
+        "name": "or",
+        "slug": "or",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public DoublePredicate or(java.util.function.DoublePredicate)",
+        "returns_type": "DoublePredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When evaluating the composed predicate, if this predicate is true, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ORed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical OR of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "test": {
+        "kind": "method",
+        "name": "test",
+        "slug": "test",
+        "params": "double",
+        "signature": "public abstract boolean test(double)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleSupplier": {
+    "simple": "DoubleSupplier",
+    "kind": "interface",
+    "declaration": "public interface DoubleSupplier",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a supplier of double-valued results. This is the double-producing primitive specialization of Supplier. <p>There is no requirement that a distinct result be returned each time the supplier is invoked. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #getAsDouble().",
+    "members": {
+      "getAsDouble": {
+        "kind": "method",
+        "name": "getAsDouble",
+        "slug": "getAsDouble",
+        "params": "",
+        "signature": "public abstract double getAsDouble()",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleToIntFunction": {
+    "simple": "DoubleToIntFunction",
+    "kind": "interface",
+    "declaration": "public interface DoubleToIntFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a double-valued argument and produces an int-valued result. This is the double-to-int primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsInt(double).",
+    "members": {
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "double",
+        "signature": "public abstract int applyAsInt(double)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleToLongFunction": {
+    "simple": "DoubleToLongFunction",
+    "kind": "interface",
+    "declaration": "public interface DoubleToLongFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a double-valued argument and produces a long-valued result. This is the double-to-long primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsLong(double).",
+    "members": {
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "double",
+        "signature": "public abstract long applyAsLong(double)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.DoubleUnaryOperator": {
+    "simple": "DoubleUnaryOperator",
+    "kind": "interface",
+    "declaration": "public interface DoubleUnaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation on a single double-valued operand that produces a double-valued result. This is the primitive type specialization of UnaryOperator for double. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsDouble(double).",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.DoubleUnaryOperator",
+        "signature": "public DoubleUnaryOperator andThen(java.util.function.DoubleUnaryOperator)",
+        "returns_type": "DoubleUnaryOperator",
+        "static": false,
+        "summary_en": "Returns a composed operator that first applies this operator to its input, and then applies the after operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "after",
+            "doc": "the operator to apply after this operator is applied"
+          }
+        ],
+        "returns": "a composed operator that first applies this operator and then applies the after operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
+      },
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "double",
+        "signature": "public abstract double applyAsDouble(double)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "compose": {
+        "kind": "method",
+        "name": "compose",
+        "slug": "compose",
+        "params": "java.util.function.DoubleUnaryOperator",
+        "signature": "public DoubleUnaryOperator compose(java.util.function.DoubleUnaryOperator)",
+        "returns_type": "DoubleUnaryOperator",
+        "static": false,
+        "summary_en": "Applies this operator to the given operand.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
+        "throws": []
+      },
+      "identity": {
+        "kind": "method",
+        "name": "identity",
+        "slug": "identity",
+        "params": "",
+        "signature": "public static DoubleUnaryOperator identity()",
+        "returns_type": "DoubleUnaryOperator",
+        "static": true,
+        "summary_en": "Returns a unary operator that always returns its input argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a unary operator that always returns its input argument",
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.Function": {
+    "simple": "Function",
+    "kind": "interface",
+    "declaration": "public interface Function<T, R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts one argument and produces a result. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(Object).",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.Function<? super R, ? extends V>",
+        "signature": "public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V>)",
+        "returns_type": "Function<T, V>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "apply": {
+        "kind": "method",
+        "name": "apply",
+        "slug": "apply",
+        "params": "T",
+        "signature": "public abstract R apply(T)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "compose": {
+        "kind": "method",
+        "name": "compose",
+        "slug": "compose",
+        "params": "java.util.function.Function<? super V, ? extends T>",
+        "signature": "public Function<V, R> compose(java.util.function.Function<? super V, ? extends T>)",
+        "returns_type": "Function<V, R>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "identity": {
+        "kind": "method",
+        "name": "identity",
+        "slug": "identity",
+        "params": "",
+        "signature": "public static Function<T, T> identity()",
+        "returns_type": "Function<T, T>",
+        "static": true,
+        "summary_en": "Returns a function that always returns its input argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input and output objects to the function"
+          }
+        ],
+        "returns": "a function that always returns its input argument",
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntBinaryOperator": {
+    "simple": "IntBinaryOperator",
+    "kind": "interface",
+    "declaration": "public interface IntBinaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation upon two int-valued operands and producing an int-valued result. This is the primitive type specialization of BinaryOperator for int. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is int).",
+    "members": {
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "int, int",
+        "signature": "public abstract int applyAsInt(int, int)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntConsumer": {
+    "simple": "IntConsumer",
+    "kind": "interface",
+    "declaration": "public interface IntConsumer",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts a single int-valued argument and returns no result. This is the primitive type specialization of Consumer for int. Unlike most other functional interfaces, IntConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #accept(int).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "int",
+        "signature": "public abstract void accept(int)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.IntConsumer",
+        "signature": "public IntConsumer andThen(java.util.function.IntConsumer)",
+        "returns_type": "IntConsumer",
+        "static": false,
+        "summary_en": "Performs this operation on the given argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntFunction": {
+    "simple": "IntFunction",
+    "kind": "interface",
+    "declaration": "public interface IntFunction<R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts an int-valued argument and produces a result. This is the int-consuming primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(int).",
+    "members": {
+      "apply": {
+        "kind": "method",
+        "name": "apply",
+        "slug": "apply",
+        "params": "int",
+        "signature": "public abstract R apply(int)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntPredicate": {
+    "simple": "IntPredicate",
+    "kind": "interface",
+    "declaration": "public interface IntPredicate",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a predicate (boolean-valued function) of one int-valued argument. This is the int-consuming primitive type specialization of Predicate. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #test(int).",
+    "members": {
+      "and": {
+        "kind": "method",
+        "name": "and",
+        "slug": "and",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public IntPredicate and(java.util.function.IntPredicate)",
+        "returns_type": "IntPredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ANDed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "negate": {
+        "kind": "method",
+        "name": "negate",
+        "slug": "negate",
+        "params": "",
+        "signature": "public IntPredicate negate()",
+        "returns_type": "IntPredicate",
+        "static": false,
+        "summary_en": "Returns a predicate that represents the logical negation of this predicate.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a predicate that represents the logical negation of this predicate",
+        "throws": []
+      },
+      "or": {
+        "kind": "method",
+        "name": "or",
+        "slug": "or",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public IntPredicate or(java.util.function.IntPredicate)",
+        "returns_type": "IntPredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When evaluating the composed predicate, if this predicate is true, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ORed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical OR of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "test": {
+        "kind": "method",
+        "name": "test",
+        "slug": "test",
+        "params": "int",
+        "signature": "public abstract boolean test(int)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntSupplier": {
+    "simple": "IntSupplier",
+    "kind": "interface",
+    "declaration": "public interface IntSupplier",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a supplier of int-valued results. This is the int-producing primitive specialization of Supplier. <p>There is no requirement that a distinct result be returned each time the supplier is invoked. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #getAsInt().",
+    "members": {
+      "getAsInt": {
+        "kind": "method",
+        "name": "getAsInt",
+        "slug": "getAsInt",
+        "params": "",
+        "signature": "public abstract int getAsInt()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntToDoubleFunction": {
+    "simple": "IntToDoubleFunction",
+    "kind": "interface",
+    "declaration": "public interface IntToDoubleFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts an int-valued argument and produces a double-valued result. This is the int-to-double primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsDouble(int).",
+    "members": {
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "int",
+        "signature": "public abstract double applyAsDouble(int)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntToLongFunction": {
+    "simple": "IntToLongFunction",
+    "kind": "interface",
+    "declaration": "public interface IntToLongFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts an int-valued argument and produces a long-valued result. This is the int-to-long primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsLong(int).",
+    "members": {
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "int",
+        "signature": "public abstract long applyAsLong(int)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.IntUnaryOperator": {
+    "simple": "IntUnaryOperator",
+    "kind": "interface",
+    "declaration": "public interface IntUnaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation on a single int-valued operand that produces an int-valued result. This is the primitive type specialization of UnaryOperator for int. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsInt(int).",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.IntUnaryOperator",
+        "signature": "public IntUnaryOperator andThen(java.util.function.IntUnaryOperator)",
+        "returns_type": "IntUnaryOperator",
+        "static": false,
+        "summary_en": "Returns a composed operator that first applies this operator to its input, and then applies the after operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "after",
+            "doc": "the operator to apply after this operator is applied"
+          }
+        ],
+        "returns": "a composed operator that first applies this operator and then applies the after operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
+      },
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "int",
+        "signature": "public abstract int applyAsInt(int)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "compose": {
+        "kind": "method",
+        "name": "compose",
+        "slug": "compose",
+        "params": "java.util.function.IntUnaryOperator",
+        "signature": "public IntUnaryOperator compose(java.util.function.IntUnaryOperator)",
+        "returns_type": "IntUnaryOperator",
+        "static": false,
+        "summary_en": "Applies this operator to the given operand.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
+        "throws": []
+      },
+      "identity": {
+        "kind": "method",
+        "name": "identity",
+        "slug": "identity",
+        "params": "",
+        "signature": "public static IntUnaryOperator identity()",
+        "returns_type": "IntUnaryOperator",
+        "static": true,
+        "summary_en": "Returns a unary operator that always returns its input argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a unary operator that always returns its input argument",
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongBinaryOperator": {
+    "simple": "LongBinaryOperator",
+    "kind": "interface",
+    "declaration": "public interface LongBinaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation upon two long-valued operands and producing a long-valued result. This is the primitive type specialization of BinaryOperator for long. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is long).",
+    "members": {
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "long, long",
+        "signature": "public abstract long applyAsLong(long, long)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongConsumer": {
+    "simple": "LongConsumer",
+    "kind": "interface",
+    "declaration": "public interface LongConsumer",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts a single long-valued argument and returns no result. This is the primitive type specialization of Consumer for long. Unlike most other functional interfaces, LongConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #accept(long).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "long",
+        "signature": "public abstract void accept(long)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.LongConsumer",
+        "signature": "public LongConsumer andThen(java.util.function.LongConsumer)",
+        "returns_type": "LongConsumer",
+        "static": false,
+        "summary_en": "Performs this operation on the given argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongFunction": {
+    "simple": "LongFunction",
+    "kind": "interface",
+    "declaration": "public interface LongFunction<R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a long-valued argument and produces a result. This is the long-consuming primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(long).",
+    "members": {
+      "apply": {
+        "kind": "method",
+        "name": "apply",
+        "slug": "apply",
+        "params": "long",
+        "signature": "public abstract R apply(long)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongPredicate": {
+    "simple": "LongPredicate",
+    "kind": "interface",
+    "declaration": "public interface LongPredicate",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a predicate (boolean-valued function) of one long-valued argument. This is the long-consuming primitive type specialization of Predicate. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #test(long).",
+    "members": {
+      "and": {
+        "kind": "method",
+        "name": "and",
+        "slug": "and",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public LongPredicate and(java.util.function.LongPredicate)",
+        "returns_type": "LongPredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ANDed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "negate": {
+        "kind": "method",
+        "name": "negate",
+        "slug": "negate",
+        "params": "",
+        "signature": "public LongPredicate negate()",
+        "returns_type": "LongPredicate",
+        "static": false,
+        "summary_en": "Returns a predicate that represents the logical negation of this predicate.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a predicate that represents the logical negation of this predicate",
+        "throws": []
+      },
+      "or": {
+        "kind": "method",
+        "name": "or",
+        "slug": "or",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public LongPredicate or(java.util.function.LongPredicate)",
+        "returns_type": "LongPredicate",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When evaluating the composed predicate, if this predicate is true, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ORed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical OR of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "test": {
+        "kind": "method",
+        "name": "test",
+        "slug": "test",
+        "params": "long",
+        "signature": "public abstract boolean test(long)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongSupplier": {
+    "simple": "LongSupplier",
+    "kind": "interface",
+    "declaration": "public interface LongSupplier",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a supplier of long-valued results. This is the long-producing primitive specialization of Supplier. <p>There is no requirement that a distinct result be returned each time the supplier is invoked. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #getAsLong().",
+    "members": {
+      "getAsLong": {
+        "kind": "method",
+        "name": "getAsLong",
+        "slug": "getAsLong",
+        "params": "",
+        "signature": "public abstract long getAsLong()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongToDoubleFunction": {
+    "simple": "LongToDoubleFunction",
+    "kind": "interface",
+    "declaration": "public interface LongToDoubleFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a long-valued argument and produces a double-valued result. This is the long-to-double primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsDouble(long).",
+    "members": {
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "long",
+        "signature": "public abstract double applyAsDouble(long)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongToIntFunction": {
+    "simple": "LongToIntFunction",
+    "kind": "interface",
+    "declaration": "public interface LongToIntFunction",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts a long-valued argument and produces an int-valued result. This is the long-to-int primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsInt(long).",
+    "members": {
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "long",
+        "signature": "public abstract int applyAsInt(long)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.LongUnaryOperator": {
+    "simple": "LongUnaryOperator",
+    "kind": "interface",
+    "declaration": "public interface LongUnaryOperator",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation on a single long-valued operand that produces a long-valued result. This is the primitive type specialization of UnaryOperator for long. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsLong(long).",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.function.LongUnaryOperator",
+        "signature": "public LongUnaryOperator andThen(java.util.function.LongUnaryOperator)",
+        "returns_type": "LongUnaryOperator",
+        "static": false,
+        "summary_en": "Returns a composed operator that first applies this operator to its input, and then applies the after operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "after",
+            "doc": "the operator to apply after this operator is applied"
+          }
+        ],
+        "returns": "a composed operator that first applies this operator and then applies the after operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
+      },
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "long",
+        "signature": "public abstract long applyAsLong(long)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "compose": {
+        "kind": "method",
+        "name": "compose",
+        "slug": "compose",
+        "params": "java.util.function.LongUnaryOperator",
+        "signature": "public LongUnaryOperator compose(java.util.function.LongUnaryOperator)",
+        "returns_type": "LongUnaryOperator",
+        "static": false,
+        "summary_en": "Applies this operator to the given operand.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
+        "throws": []
+      },
+      "identity": {
+        "kind": "method",
+        "name": "identity",
+        "slug": "identity",
+        "params": "",
+        "signature": "public static LongUnaryOperator identity()",
+        "returns_type": "LongUnaryOperator",
+        "static": true,
+        "summary_en": "Returns a unary operator that always returns its input argument.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a unary operator that always returns its input argument",
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ObjDoubleConsumer": {
+    "simple": "ObjDoubleConsumer",
+    "kind": "interface",
+    "declaration": "public interface ObjDoubleConsumer<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts an object-valued and a double-valued argument, and returns no result. This is the (reference, double) specialization of BiConsumer. Unlike most other functional interfaces, ObjDoubleConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is double).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "T, double",
+        "signature": "public abstract void accept(T, double)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ObjIntConsumer": {
+    "simple": "ObjIntConsumer",
+    "kind": "interface",
+    "declaration": "public interface ObjIntConsumer<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts an object-valued and a int-valued argument, and returns no result. This is the (reference, int) specialization of BiConsumer. Unlike most other functional interfaces, ObjIntConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is int).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "T, int",
+        "signature": "public abstract void accept(T, int)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ObjLongConsumer": {
+    "simple": "ObjLongConsumer",
+    "kind": "interface",
+    "declaration": "public interface ObjLongConsumer<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation that accepts an object-valued and a long-valued argument, and returns no result. This is the (reference, long) specialization of BiConsumer. Unlike most other functional interfaces, ObjLongConsumer is expected to operate via side-effects. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is long).",
+    "members": {
+      "accept": {
+        "kind": "method",
+        "name": "accept",
+        "slug": "accept",
+        "params": "T, long",
+        "signature": "public abstract void accept(T, long)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.Predicate": {
+    "simple": "Predicate",
+    "kind": "interface",
+    "declaration": "public interface Predicate<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a predicate (boolean-valued function) of one argument. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #test(Object).",
+    "members": {
+      "and": {
+        "kind": "method",
+        "name": "and",
+        "slug": "and",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public Predicate<T> and(java.util.function.Predicate<? super T>)",
+        "returns_type": "Predicate<T>",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ANDed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "isEqual": {
+        "kind": "method",
+        "name": "isEqual",
+        "slug": "isEqual",
+        "params": "Object",
+        "signature": "public static Predicate<T> isEqual(Object)",
+        "returns_type": "Predicate<T>",
+        "static": true,
+        "summary_en": "Returns a predicate that tests if two arguments are equal according to Object).",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of arguments to the predicate"
+          },
+          {
+            "name": "targetRef",
+            "doc": "the object reference with which to compare for equality, which may be null"
+          }
+        ],
+        "returns": "a predicate that tests if two arguments are equal according to Object)",
+        "throws": []
+      },
+      "negate": {
+        "kind": "method",
+        "name": "negate",
+        "slug": "negate",
+        "params": "",
+        "signature": "public Predicate<T> negate()",
+        "returns_type": "Predicate<T>",
+        "static": false,
+        "summary_en": "Returns a predicate that represents the logical negation of this predicate.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a predicate that represents the logical negation of this predicate",
+        "throws": []
+      },
+      "or": {
+        "kind": "method",
+        "name": "or",
+        "slug": "or",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public Predicate<T> or(java.util.function.Predicate<? super T>)",
+        "returns_type": "Predicate<T>",
+        "static": false,
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When evaluating the composed predicate, if this predicate is true, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ORed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical OR of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
+      },
+      "test": {
+        "kind": "method",
+        "name": "test",
+        "slug": "test",
+        "params": "T",
+        "signature": "public abstract boolean test(T)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.Supplier": {
+    "simple": "Supplier",
+    "kind": "interface",
+    "declaration": "public interface Supplier<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a supplier of results. <p>There is no requirement that a new or distinct result be returned each time the supplier is invoked. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #get().",
+    "members": {
+      "get": {
+        "kind": "method",
+        "name": "get",
+        "slug": "get",
+        "params": "",
+        "signature": "public abstract T get()",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToDoubleBiFunction": {
+    "simple": "ToDoubleBiFunction",
+    "kind": "interface",
+    "declaration": "public interface ToDoubleBiFunction<T, U>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts two arguments and produces a double-valued result. This is the double-producing primitive specialization for BiFunction. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "T, U",
+        "signature": "public abstract double applyAsDouble(T, U)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToDoubleFunction": {
+    "simple": "ToDoubleFunction",
+    "kind": "interface",
+    "declaration": "public interface ToDoubleFunction<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that produces a double-valued result. This is the double-producing primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsDouble(Object).",
+    "members": {
+      "applyAsDouble": {
+        "kind": "method",
+        "name": "applyAsDouble",
+        "slug": "applyAsDouble",
+        "params": "T",
+        "signature": "public abstract double applyAsDouble(T)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToIntBiFunction": {
+    "simple": "ToIntBiFunction",
+    "kind": "interface",
+    "declaration": "public interface ToIntBiFunction<T, U>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts two arguments and produces an int-valued result. This is the int-producing primitive specialization for BiFunction. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "T, U",
+        "signature": "public abstract int applyAsInt(T, U)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToIntFunction": {
+    "simple": "ToIntFunction",
+    "kind": "interface",
+    "declaration": "public interface ToIntFunction<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that produces an int-valued result. This is the int-producing primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsInt(Object).",
+    "members": {
+      "applyAsInt": {
+        "kind": "method",
+        "name": "applyAsInt",
+        "slug": "applyAsInt",
+        "params": "T",
+        "signature": "public abstract int applyAsInt(T)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToLongBiFunction": {
+    "simple": "ToLongBiFunction",
+    "kind": "interface",
+    "declaration": "public interface ToLongBiFunction<T, U>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that accepts two arguments and produces a long-valued result. This is the long-producing primitive specialization for BiFunction. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+    "members": {
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "T, U",
+        "signature": "public abstract long applyAsLong(T, U)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.ToLongFunction": {
+    "simple": "ToLongFunction",
+    "kind": "interface",
+    "declaration": "public interface ToLongFunction<T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents a function that produces a long-valued result. This is the long-producing primitive specialization for Function. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #applyAsLong(Object).",
+    "members": {
+      "applyAsLong": {
+        "kind": "method",
+        "name": "applyAsLong",
+        "slug": "applyAsLong",
+        "params": "T",
+        "signature": "public abstract long applyAsLong(T)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.function.UnaryOperator": {
+    "simple": "UnaryOperator",
+    "kind": "interface",
+    "declaration": "public interface UnaryOperator<T> extends java.util.function.Function<T, T>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Represents an operation on a single operand that produces a result of the same type as its operand. This is a specialization of Function for the case where the operand and result are of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(Object).",
+    "members": {
+      "identity": {
+        "kind": "method",
+        "name": "identity",
+        "slug": "identity",
+        "params": "",
+        "signature": "public static UnaryOperator<T> identity()",
+        "returns_type": "UnaryOperator<T>",
+        "static": true,
+        "summary_en": "Represents an operation on a single operand that produces a result of the same type as its operand. This is a specialization of Function for the case where the operand and result are of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(Object).",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the operand and result of the operator"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  }
+}

@@ -1,0 +1,4171 @@
+{
+  "java.util.stream.BaseStream": {
+    "simple": "BaseStream",
+    "kind": "interface",
+    "declaration": "public interface BaseStream<T, S> extends AutoCloseable",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Base interface for streams, which are sequences of elements supporting sequential and parallel aggregate operations. The following example illustrates an aggregate operation using the stream types Stream and IntStream, computing the sum of the weights of the red widgets: <pre>int sum = widgets.stream() .filter(w -> w.getColor() == RED) .mapToInt(w -> w.getWeight()) .sum(); </pre> See the class documentation for Stream and the package documentation for <a href=\"package-summary.html\">java.util.stream</a> for additional specification of streams, stream operations, stream pipelines, and parallelism, which governs the behavior of all stream types.",
+    "members": {
+      "close": {
+        "kind": "method",
+        "name": "close",
+        "slug": "close",
+        "params": "",
+        "signature": "public abstract void close()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "isParallel": {
+        "kind": "method",
+        "name": "isParallel",
+        "slug": "isParallel",
+        "params": "",
+        "signature": "public abstract boolean isParallel()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "iterator": {
+        "kind": "method",
+        "name": "iterator",
+        "slug": "iterator",
+        "params": "",
+        "signature": "public abstract Iterator<T> iterator()",
+        "returns_type": "Iterator<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "onClose": {
+        "kind": "method",
+        "name": "onClose",
+        "slug": "onClose",
+        "params": "Runnable",
+        "signature": "public abstract S onClose(Runnable)",
+        "returns_type": "S",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "parallel": {
+        "kind": "method",
+        "name": "parallel",
+        "slug": "parallel",
+        "params": "",
+        "signature": "public abstract S parallel()",
+        "returns_type": "S",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sequential": {
+        "kind": "method",
+        "name": "sequential",
+        "slug": "sequential",
+        "params": "",
+        "signature": "public abstract S sequential()",
+        "returns_type": "S",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "spliterator": {
+        "kind": "method",
+        "name": "spliterator",
+        "slug": "spliterator",
+        "params": "",
+        "signature": "public abstract Spliterator<T> spliterator()",
+        "returns_type": "Spliterator<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "unordered": {
+        "kind": "method",
+        "name": "unordered",
+        "slug": "unordered",
+        "params": "",
+        "signature": "public abstract S unordered()",
+        "returns_type": "S",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.Collector": {
+    "simple": "Collector",
+    "kind": "interface",
+    "declaration": "public interface Collector<T, A, R>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "A <a href=\"package-summary.html#Reduction\">mutable reduction operation</a> that accumulates input elements into a mutable result container, optionally transforming the accumulated result into a final representation after all input elements have been processed. Reduction operations can be performed either sequentially or in parallel. <p>Examples of mutable reduction operations include: accumulating elements into a Collection; concatenating strings using a StringBuilder; computing summary information about elements such as sum, min, max, or average; computing \"pivot table\" summaries such as \"maximum valued transaction by seller\", etc. The class Collectors provides implementations of many common mutable reductions. <p>A Collector is specified by four functions that work together to accumulate entries into a mutable result container, and optionally perform a final transform on the result. They are: <ul> <li>creation of a new result container (#supplier())</li> <li>incorporating a new data element into a result container (#accumulator())</li> <li>combining two result containers into one (#combiner())</li> <li>performing an optional final transform on the container (#finisher())</li> </ul> <p>Collectors also have a set of characteristics, such as Characteristics#CONCURRENT, that provide hints that can be used by a reduction implementation to provide better performance. <p>A sequential implementation of a reduction using a collector would create a single result container using the supplier function, and invoke the accumulator function once for each input element. A parallel implementation would partition the input, create a result container for each partition, accumulate the contents of each partition into a subresult for that partition, and then use the combiner function to merge the subresults into a combined result. <p>To ensure that sequential and parallel executions produce equivalent results, the collector functions must satisfy an <em>identity</em> and an <a href=\"package-summary.html#Associativity\">associativity</a> constraints. <p>The identity constraint says that for any partially accumulated result, combining it with an empty result container must produce an equivalent result. That is, for a partially accumulated result a that is the result of any series of accumulator and combiner invocations, a must be equivalent to combiner.apply(a, supplier.get()). <p>The associativity constraint says that splitting the computation must produce an equivalent result. That is, for any input elements t1 and t2, the results r1 and r2 in the computation below must be equivalent: <pre>A a1 = supplier.get(); accumulator.accept(a1, t1); accumulator.accept(a1, t2); R r1 = finisher.apply(a1); // result without splitting A a2 = supplier.get(); accumulator.accept(a2, t1); A a3 = supplier.get(); accumulator.accept(a3, t2); R r2 = finisher.apply(combiner.apply(a2, a3)); // result with splitting </pre> <p>For collectors that do not have the UNORDERED characteristic, two accumulated results a1 and a2 are equivalent if finisher.apply(a1).equals(finisher.apply(a2)). For unordered collectors, equivalence is relaxed to allow for non-equality related to differences in order. (For example, an unordered collector that accumulated elements to a List would consider two lists equivalent if they contained the same elements, ignoring order.) <p>Libraries that implement reduction based on Collector, such as Stream#collect(Collector), must adhere to the following constraints: <ul> <li>The first argument passed to the accumulator function, both arguments passed to the combiner function, and the argument passed to the finisher function must be the result of a previous invocation of the result supplier, accumulator, or combiner functions.</li> <li>The implementation should not do anything with the result of any of the result supplier, accumulator, or combiner functions other than to pass them again to the accumulator, combiner, or finisher functions, or return them to the caller of the reduction operation.</li> <li>If a result is passed to the combiner or finisher function, and the same object is not returned from that function, it is never used again.</li> <li>Once a result is passed to the combiner or finisher function, it is never passed to the accumulator function again.</li> <li>For non-concurrent collectors, any result returned from the result supplier, accumulator, or combiner functions must be serially thread-confined. This enables collection to occur in parallel without the Collector needing to implement any additional synchronization. The reduction implementation must manage that the input is properly partitioned, that partitions are processed in isolation, and combining happens only after accumulation is complete.</li> <li>For concurrent collectors, an implementation is free to (but not required to) implement reduction concurrently. A concurrent reduction is one where the accumulator function is called concurrently from multiple threads, using the same concurrently-modifiable result container, rather than keeping the result isolated during accumulation. A concurrent reduction should only be applied if the collector has the Characteristics#UNORDERED characteristics or if the originating data is unordered.</li> </ul> <p>In addition to the predefined implementations in Collectors, the static factory methods Characteristics...) can be used to construct collectors. For example, you could create a collector that accumulates widgets into a TreeSet with: <pre>Collector<Widget, ?, TreeSet<Widget>> intoSet = Collector.of(TreeSet::new, TreeSet::add, (left, right) -> { left.addAll(right); return left; ); }</pre> (This behavior is also implemented by the predefined collector Collectors#toCollection(Supplier)).",
+    "members": {
+      "accumulator": {
+        "kind": "method",
+        "name": "accumulator",
+        "slug": "accumulator",
+        "params": "",
+        "signature": "public abstract BiConsumer<A, T> accumulator()",
+        "returns_type": "BiConsumer<A, T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "characteristics": {
+        "kind": "method",
+        "name": "characteristics",
+        "slug": "characteristics",
+        "params": "",
+        "signature": "public abstract Set<Collector.Characteristics> characteristics()",
+        "returns_type": "Set<Collector.Characteristics>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "combiner": {
+        "kind": "method",
+        "name": "combiner",
+        "slug": "combiner",
+        "params": "",
+        "signature": "public abstract BinaryOperator<A> combiner()",
+        "returns_type": "BinaryOperator<A>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "finisher": {
+        "kind": "method",
+        "name": "finisher",
+        "slug": "finisher",
+        "params": "",
+        "signature": "public abstract Function<A, R> finisher()",
+        "returns_type": "Function<A, R>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "of-Supplier-BiConsumerR-T-BinaryOperator-CollectorCharacteristics": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Supplier-BiConsumerR-T-BinaryOperator-CollectorCharacteristics",
+        "params": "java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics[]",
+        "signature": "public static Collector<T, R, R> of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics[])",
+        "returns_type": "Collector<T, R, R>",
+        "static": true,
+        "summary_en": "Returns a new Collector described by the given supplier, accumulator, combiner, and finisher functions.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "The supplier function for the new collector"
+          },
+          {
+            "name": "accumulator",
+            "doc": "The accumulator function for the new collector"
+          },
+          {
+            "name": "combiner",
+            "doc": "The combiner function for the new collector"
+          },
+          {
+            "name": "finisher",
+            "doc": "The finisher function for the new collector"
+          },
+          {
+            "name": "characteristics",
+            "doc": "The collector characteristics for the new collector"
+          },
+          {
+            "name": "<T>",
+            "doc": "The type of input elements for the new collector"
+          },
+          {
+            "name": "<A>",
+            "doc": "The intermediate accumulation type of the new collector"
+          },
+          {
+            "name": "<R>",
+            "doc": "The final result type of the new collector"
+          }
+        ],
+        "returns": "the new Collector",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics",
+        "params": "java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[]",
+        "signature": "public static Collector<T, A, R> of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[])",
+        "returns_type": "Collector<T, A, R>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "supplier": {
+        "kind": "method",
+        "name": "supplier",
+        "slug": "supplier",
+        "params": "",
+        "signature": "public abstract Supplier<A> supplier()",
+        "returns_type": "Supplier<A>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Characteristics": {
+        "kind": "nested",
+        "name": "Characteristics",
+        "slug": "Characteristics",
+        "params": "",
+        "signature": "public static enum Characteristics()",
+        "returns_type": "enum",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.Collectors": {
+    "simple": "Collectors",
+    "kind": "class",
+    "declaration": "public final class Collectors",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Implementations of Collector that implement various useful reduction operations, such as accumulating elements into collections, summarizing elements according to various criteria, etc. <p>The following are examples of using the predefined collectors to perform common mutable reduction tasks: <pre>// Accumulate names into a List List<String> list = people.stream().map(Person::getName).collect(Collectors.toList()); // Accumulate names into a TreeSet Set<String> set = people.stream().map(Person::getName).collect(Collectors.toCollection(TreeSet::new)); // Convert elements to strings and concatenate them, separated by commas String joined = things.stream() .map(Object::toString) .collect(Collectors.joining(\", \")); // Compute sum of salaries of employee int total = employees.stream() .collect(Collectors.summingInt(Employee::getSalary))); // Group employees by department Map<Department, List<Employee>> byDept = employees.stream() .collect(Collectors.groupingBy(Employee::getDepartment)); // Compute sum of salaries by department Map<Department, Integer> totalByDept = employees.stream() .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.summingInt(Employee::getSalary))); // Partition students into passing and failing Map<Boolean, List<Student>> passingFailing = students.stream() .collect(Collectors.partitioningBy(s -> s.getGrade() >= PASS_THRESHOLD)); </pre>",
+    "members": {
+      "averagingDouble": {
+        "kind": "method",
+        "name": "averagingDouble",
+        "slug": "averagingDouble",
+        "params": "java.util.function.ToDoubleFunction<? super T>",
+        "signature": "public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubleFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Double>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the arithmetic mean of a double-valued function applied to the input elements. If no elements are present, the result is 0. <p>The average returned can vary depending upon the order in which values are recorded, due to accumulated rounding error in addition of values of differing magnitudes. Values sorted by increasing absolute magnitude tend to yield more accurate results. If any recorded value is a NaN or the sum is at any point a NaN then the average will be NaN.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "averagingInt": {
+        "kind": "method",
+        "name": "averagingInt",
+        "slug": "averagingInt",
+        "params": "java.util.function.ToIntFunction<? super T>",
+        "signature": "public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Double>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the arithmetic mean of an integer-valued function applied to the input elements. If no elements are present, the result is 0.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "averagingLong": {
+        "kind": "method",
+        "name": "averagingLong",
+        "slug": "averagingLong",
+        "params": "java.util.function.ToLongFunction<? super T>",
+        "signature": "public static Collector<T, ?, Double> averagingLong(java.util.function.ToLongFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Double>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the arithmetic mean of a long-valued function applied to the input elements. If no elements are present, the result is 0.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "collectingAndThen": {
+        "kind": "method",
+        "name": "collectingAndThen",
+        "slug": "collectingAndThen",
+        "params": "java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>",
+        "signature": "public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>)",
+        "returns_type": "Collector<T, A, RR>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "counting": {
+        "kind": "method",
+        "name": "counting",
+        "slug": "counting",
+        "params": "",
+        "signature": "public static Collector<T, ?, Long> counting()",
+        "returns_type": "Collector<T, ?, Long>",
+        "static": true,
+        "summary_en": "Returns a Collector accepting elements of type T that counts the number of input elements. If no elements are present, the result is 0.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          }
+        ],
+        "returns": "a Collector that counts the input elements",
+        "throws": []
+      },
+      "groupingBy-FunctionsuperT-extendsK": {
+        "kind": "method",
+        "name": "groupingBy",
+        "slug": "groupingBy-FunctionsuperT-extendsK",
+        "params": "java.util.function.Function<? super T, ? extends K>",
+        "signature": "public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K>)",
+        "returns_type": "Collector<T, ?, Map<K, List<T>>>",
+        "static": true,
+        "summary_en": "Returns a Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned. <p>For example, to compute the set of last names of people in each city: <pre>Map<City, Set<String>> namesByCity = people.stream().collect(groupingBy(Person::getCity, mapping(Person::getLastName, toSet()))); </pre>",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<D>",
+            "doc": "the result type of the downstream reduction"
+          },
+          {
+            "name": "classifier",
+            "doc": "a classifier function mapping input elements to keys"
+          },
+          {
+            "name": "downstream",
+            "doc": "a Collector implementing the downstream reduction"
+          }
+        ],
+        "returns": "a Collector implementing the cascaded group-by operation",
+        "throws": []
+      },
+      "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingBy",
+        "slug": "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, Map<K, D>>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "groupingBy-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingBy",
+        "slug": "groupingBy-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, M>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "groupingByConcurrent-FunctionsuperT-extendsK": {
+        "kind": "method",
+        "name": "groupingByConcurrent",
+        "slug": "groupingByConcurrent-FunctionsuperT-extendsK",
+        "params": "java.util.function.Function<? super T, ? extends K>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, List<T>>>",
+        "static": true,
+        "summary_en": "Returns a concurrent Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. <p>This is a concurrent and unordered Collector. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>For example, to compute the set of last names of people in each city, where the city names are sorted: <pre>ConcurrentMap<City, Set<String>> namesByCity = people.stream().collect(groupingByConcurrent(Person::getCity, mapping(Person::getLastName, toSet()))); </pre>",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<D>",
+            "doc": "the result type of the downstream reduction"
+          },
+          {
+            "name": "classifier",
+            "doc": "a classifier function mapping input elements to keys"
+          },
+          {
+            "name": "downstream",
+            "doc": "a Collector implementing the downstream reduction"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector implementing the cascaded group-by operation",
+        "throws": []
+      },
+      "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingByConcurrent",
+        "slug": "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, D>>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "groupingByConcurrent-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingByConcurrent",
+        "slug": "groupingByConcurrent-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, M>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "joining": {
+        "kind": "method",
+        "name": "joining",
+        "slug": "joining",
+        "params": "",
+        "signature": "public static Collector<CharSequence, ?, String> joining()",
+        "returns_type": "Collector<CharSequence, ?, String>",
+        "static": true,
+        "summary_en": "Returns a Collector that concatenates the input elements into a String, in encounter order.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a Collector that concatenates the input elements into a String, in encounter order",
+        "throws": []
+      },
+      "joining-CharSequence": {
+        "kind": "method",
+        "name": "joining",
+        "slug": "joining-CharSequence",
+        "params": "CharSequence",
+        "signature": "public static Collector<CharSequence, ?, String> joining(CharSequence)",
+        "returns_type": "Collector<CharSequence, ?, String>",
+        "static": true,
+        "summary_en": "Returns a Collector that concatenates the input elements, separated by the specified delimiter, in encounter order.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "delimiter",
+            "doc": "the delimiter to be used between each element"
+          }
+        ],
+        "returns": "A Collector which concatenates CharSequence elements, separated by the specified delimiter, in encounter order",
+        "throws": []
+      },
+      "joining-CharSequence-CharSequence-CharSequence": {
+        "kind": "method",
+        "name": "joining",
+        "slug": "joining-CharSequence-CharSequence-CharSequence",
+        "params": "CharSequence, CharSequence, CharSequence",
+        "signature": "public static Collector<CharSequence, ?, String> joining(CharSequence, CharSequence, CharSequence)",
+        "returns_type": "Collector<CharSequence, ?, String>",
+        "static": true,
+        "summary_en": "Returns a Collector that concatenates the input elements, separated by the specified delimiter, with the specified prefix and suffix, in encounter order.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "delimiter",
+            "doc": "the delimiter to be used between each element"
+          },
+          {
+            "name": "prefix",
+            "doc": "the sequence of characters to be used at the beginning of the joined result"
+          },
+          {
+            "name": "suffix",
+            "doc": "the sequence of characters to be used at the end of the joined result"
+          }
+        ],
+        "returns": "A Collector which concatenates CharSequence elements, separated by the specified delimiter, in encounter order",
+        "throws": []
+      },
+      "mapping": {
+        "kind": "method",
+        "name": "mapping",
+        "slug": "mapping",
+        "params": "java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>",
+        "signature": "public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>)",
+        "returns_type": "Collector<T, ?, R>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "maxBy": {
+        "kind": "method",
+        "name": "maxBy",
+        "slug": "maxBy",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public static Collector<T, ?, Optional<T>> maxBy(java.util.Comparator<? super T>)",
+        "returns_type": "Collector<T, ?, Optional<T>>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the maximal element according to a given Comparator, described as an Optional<T>.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "comparator",
+            "doc": "a Comparator for comparing elements"
+          }
+        ],
+        "returns": "a Collector that produces the maximal value",
+        "throws": []
+      },
+      "minBy": {
+        "kind": "method",
+        "name": "minBy",
+        "slug": "minBy",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public static Collector<T, ?, Optional<T>> minBy(java.util.Comparator<? super T>)",
+        "returns_type": "Collector<T, ?, Optional<T>>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the minimal element according to a given Comparator, described as an Optional<T>.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "comparator",
+            "doc": "a Comparator for comparing elements"
+          }
+        ],
+        "returns": "a Collector that produces the minimal value",
+        "throws": []
+      },
+      "partitioningBy-Predicate": {
+        "kind": "method",
+        "name": "partitioningBy",
+        "slug": "partitioningBy-Predicate",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T>)",
+        "returns_type": "Collector<T, ?, Map<Boolean, List<T>>>",
+        "static": true,
+        "summary_en": "Returns a Collector which partitions the input elements according to a Predicate, and organizes them into a Map<Boolean, List<T>>. There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "predicate",
+            "doc": "a predicate used for classifying input elements"
+          }
+        ],
+        "returns": "a Collector implementing the partitioning operation",
+        "throws": []
+      },
+      "partitioningBy-Predicate-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "partitioningBy",
+        "slug": "partitioningBy-Predicate-CollectorsuperT-T-D",
+        "params": "java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, Map<Boolean, D>>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reducing-BinaryOperator": {
+        "kind": "method",
+        "name": "reducing",
+        "slug": "reducing-BinaryOperator",
+        "params": "java.util.function.BinaryOperator<T>",
+        "signature": "public static Collector<T, ?, Optional<T>> reducing(java.util.function.BinaryOperator<T>)",
+        "returns_type": "Collector<T, ?, Optional<T>>",
+        "static": true,
+        "summary_en": "Returns a Collector which performs a reduction of its input elements under a specified BinaryOperator. The result is described as an Optional<T>.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "element type for the input and output of the reduction"
+          },
+          {
+            "name": "op",
+            "doc": "a BinaryOperator<T> used to reduce the input elements"
+          }
+        ],
+        "returns": "a Collector which implements the reduction operation",
+        "throws": []
+      },
+      "reducing-T-BinaryOperator": {
+        "kind": "method",
+        "name": "reducing",
+        "slug": "reducing-T-BinaryOperator",
+        "params": "T, java.util.function.BinaryOperator<T>",
+        "signature": "public static Collector<T, ?, T> reducing(T, java.util.function.BinaryOperator<T>)",
+        "returns_type": "Collector<T, ?, T>",
+        "static": true,
+        "summary_en": "Returns a Collector which performs a reduction of its input elements under a specified BinaryOperator using the provided identity.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "element type for the input and output of the reduction"
+          },
+          {
+            "name": "identity",
+            "doc": "the identity value for the reduction (also, the value that is returned when there are no input elements)"
+          },
+          {
+            "name": "op",
+            "doc": "a BinaryOperator<T> used to reduce the input elements"
+          }
+        ],
+        "returns": "a Collector which implements the reduction operation",
+        "throws": []
+      },
+      "reducing-T-FunctionsuperT-extendsU-BinaryOperator": {
+        "kind": "method",
+        "name": "reducing",
+        "slug": "reducing-T-FunctionsuperT-extendsU-BinaryOperator",
+        "params": "U, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
+        "signature": "public static Collector<T, ?, U> reducing(U, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "Collector<T, ?, U>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "summarizingDouble": {
+        "kind": "method",
+        "name": "summarizingDouble",
+        "slug": "summarizingDouble",
+        "params": "java.util.function.ToDoubleFunction<? super T>",
+        "signature": "public static Collector<T, ?, DoubleSummaryStatistics> summarizingDouble(java.util.function.ToDoubleFunction<? super T>)",
+        "returns_type": "Collector<T, ?, DoubleSummaryStatistics>",
+        "static": true,
+        "summary_en": "Returns a Collector which applies an double-producing mapping function to each input element, and returns summary statistics for the resulting values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a mapping function to apply to each element"
+          }
+        ],
+        "returns": "a Collector implementing the summary-statistics reduction",
+        "throws": []
+      },
+      "summarizingInt": {
+        "kind": "method",
+        "name": "summarizingInt",
+        "slug": "summarizingInt",
+        "params": "java.util.function.ToIntFunction<? super T>",
+        "signature": "public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.function.ToIntFunction<? super T>)",
+        "returns_type": "Collector<T, ?, IntSummaryStatistics>",
+        "static": true,
+        "summary_en": "Returns a Collector which applies an int-producing mapping function to each input element, and returns summary statistics for the resulting values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a mapping function to apply to each element"
+          }
+        ],
+        "returns": "a Collector implementing the summary-statistics reduction",
+        "throws": []
+      },
+      "summarizingLong": {
+        "kind": "method",
+        "name": "summarizingLong",
+        "slug": "summarizingLong",
+        "params": "java.util.function.ToLongFunction<? super T>",
+        "signature": "public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.function.ToLongFunction<? super T>)",
+        "returns_type": "Collector<T, ?, LongSummaryStatistics>",
+        "static": true,
+        "summary_en": "Returns a Collector which applies an long-producing mapping function to each input element, and returns summary statistics for the resulting values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "the mapping function to apply to each element"
+          }
+        ],
+        "returns": "a Collector implementing the summary-statistics reduction",
+        "throws": []
+      },
+      "summingDouble": {
+        "kind": "method",
+        "name": "summingDouble",
+        "slug": "summingDouble",
+        "params": "java.util.function.ToDoubleFunction<? super T>",
+        "signature": "public static Collector<T, ?, Double> summingDouble(java.util.function.ToDoubleFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Double>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the sum of a double-valued function applied to the input elements. If no elements are present, the result is 0. <p>The sum returned can vary depending upon the order in which values are recorded, due to accumulated rounding error in addition of values of differing magnitudes. Values sorted by increasing absolute magnitude tend to yield more accurate results. If any recorded value is a NaN or the sum is at any point a NaN then the sum will be NaN.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "summingInt": {
+        "kind": "method",
+        "name": "summingInt",
+        "slug": "summingInt",
+        "params": "java.util.function.ToIntFunction<? super T>",
+        "signature": "public static Collector<T, ?, Integer> summingInt(java.util.function.ToIntFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Integer>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the sum of a integer-valued function applied to the input elements. If no elements are present, the result is 0.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "summingLong": {
+        "kind": "method",
+        "name": "summingLong",
+        "slug": "summingLong",
+        "params": "java.util.function.ToLongFunction<? super T>",
+        "signature": "public static Collector<T, ?, Long> summingLong(java.util.function.ToLongFunction<? super T>)",
+        "returns_type": "Collector<T, ?, Long>",
+        "static": true,
+        "summary_en": "Returns a Collector that produces the sum of a long-valued function applied to the input elements. If no elements are present, the result is 0.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function extracting the property to be summed"
+          }
+        ],
+        "returns": "a Collector that produces the sum of a derived property",
+        "throws": []
+      },
+      "toCollection": {
+        "kind": "method",
+        "name": "toCollection",
+        "slug": "toCollection",
+        "params": "java.util.function.Supplier<C>",
+        "signature": "public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C>)",
+        "returns_type": "Collector<T, ?, C>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates the input elements into a new Collection, in encounter order. The Collection is created by the provided factory.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<C>",
+            "doc": "the type of the resulting Collection"
+          },
+          {
+            "name": "collectionFactory",
+            "doc": "a Supplier which returns a new, empty Collection of the appropriate type"
+          }
+        ],
+        "returns": "a Collector which collects all the input elements into a Collection, in encounter order",
+        "throws": []
+      },
+      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU": {
+        "kind": "method",
+        "name": "toConcurrentMap",
+        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, U>>",
+        "static": true,
+        "summary_en": "Returns a concurrent Collector that accumulates elements into a ConcurrentMap whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function. The ConcurrentMap is created by a provided supplier function. <p>This is a concurrent and unordered Collector.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "<M>",
+            "doc": "the type of the resulting ConcurrentMap"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "a mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "a mapping function to produce values"
+          },
+          {
+            "name": "mergeFunction",
+            "doc": "a merge function, used to resolve collisions between values associated with the same key, as supplied to BiFunction)"
+          },
+          {
+            "name": "mapSupplier",
+            "doc": "a function which returns a new, empty Map into which the results will be inserted"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector which collects elements into a ConcurrentMap whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
+        "throws": []
+      },
+      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
+        "kind": "method",
+        "name": "toConcurrentMap",
+        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, U>>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
+        "kind": "method",
+        "name": "toConcurrentMap",
+        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
+        "signature": "public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
+        "returns_type": "Collector<T, ?, M>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toList": {
+        "kind": "method",
+        "name": "toList",
+        "slug": "toList",
+        "params": "",
+        "signature": "public static Collector<T, ?, List<T>> toList()",
+        "returns_type": "Collector<T, ?, List<T>>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates the input elements into a new List. There are no guarantees on the type, mutability, serializability, or thread-safety of the List returned; if more control over the returned List is required, use #toCollection(Supplier).",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          }
+        ],
+        "returns": "a Collector which collects all the input elements into a List, in encounter order",
+        "throws": []
+      },
+      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU": {
+        "kind": "method",
+        "name": "toMap",
+        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>",
+        "signature": "public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+        "returns_type": "Collector<T, ?, Map<K, U>>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates elements into a Map whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function. The Map is created by a provided supplier function.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "<M>",
+            "doc": "the type of the resulting Map"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "a mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "a mapping function to produce values"
+          },
+          {
+            "name": "mergeFunction",
+            "doc": "a merge function, used to resolve collisions between values associated with the same key, as supplied to BiFunction)"
+          },
+          {
+            "name": "mapSupplier",
+            "doc": "a function which returns a new, empty Map into which the results will be inserted"
+          }
+        ],
+        "returns": "a Collector which collects elements into a Map whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
+        "throws": []
+      },
+      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
+        "kind": "method",
+        "name": "toMap",
+        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
+        "signature": "public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "Collector<T, ?, Map<K, U>>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
+        "kind": "method",
+        "name": "toMap",
+        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
+        "signature": "public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
+        "returns_type": "Collector<T, ?, M>",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toSet": {
+        "kind": "method",
+        "name": "toSet",
+        "slug": "toSet",
+        "params": "",
+        "signature": "public static Collector<T, ?, Set<T>> toSet()",
+        "returns_type": "Collector<T, ?, Set<T>>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates the input elements into a new Set. There are no guarantees on the type, mutability, serializability, or thread-safety of the Set returned; if more control over the returned Set is required, use #toCollection(Supplier). <p>This is an unordered Collector.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          }
+        ],
+        "returns": "a Collector which collects all the input elements into a Set",
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.DoubleStream": {
+    "simple": "DoubleStream",
+    "kind": "interface",
+    "declaration": "public interface DoubleStream extends java.util.stream.BaseStream<java.lang.Double, java.util.stream.DoubleStream>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "A sequence of primitive double-valued elements supporting sequential and parallel aggregate operations. This is the double primitive specialization of Stream. <p>The following example illustrates an aggregate operation using Stream and DoubleStream, computing the sum of the weights of the red widgets: <pre>double sum = widgets.stream() .filter(w -> w.getColor() == RED) .mapToDouble(w -> w.getWeight()) .sum(); </pre> See the class documentation for Stream and the package documentation for <a href=\"package-summary.html\">java.util.stream</a> for additional specification of streams, stream operations, stream pipelines, and parallelism.",
+    "members": {
+      "allMatch": {
+        "kind": "method",
+        "name": "allMatch",
+        "slug": "allMatch",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public abstract boolean allMatch(java.util.function.DoublePredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "anyMatch": {
+        "kind": "method",
+        "name": "anyMatch",
+        "slug": "anyMatch",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public abstract boolean anyMatch(java.util.function.DoublePredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "average": {
+        "kind": "method",
+        "name": "average",
+        "slug": "average",
+        "params": "",
+        "signature": "public abstract OptionalDouble average()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "boxed": {
+        "kind": "method",
+        "name": "boxed",
+        "slug": "boxed",
+        "params": "",
+        "signature": "public abstract Stream<Double> boxed()",
+        "returns_type": "Stream<Double>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "builder": {
+        "kind": "method",
+        "name": "builder",
+        "slug": "builder",
+        "params": "",
+        "signature": "public static DoubleStream.Builder builder()",
+        "returns_type": "DoubleStream.Builder",
+        "static": true,
+        "summary_en": "Returns an OptionalDouble describing some element of the stream, or an empty OptionalDouble if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "an OptionalDouble describing some element of this stream, or an empty OptionalDouble if the stream is empty",
+        "throws": []
+      },
+      "collect": {
+        "kind": "method",
+        "name": "collect",
+        "slug": "collect",
+        "params": "java.util.function.Supplier<R>, java.util.function.ObjDoubleConsumer<R>, java.util.function.BiConsumer<R, R>",
+        "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjDoubleConsumer<R>, java.util.function.BiConsumer<R, R>)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "concat": {
+        "kind": "method",
+        "name": "concat",
+        "slug": "concat",
+        "params": "java.util.stream.DoubleStream, java.util.stream.DoubleStream",
+        "signature": "public static DoubleStream concat(java.util.stream.DoubleStream, java.util.stream.DoubleStream)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the first stream"
+          },
+          {
+            "name": "b",
+            "doc": "the second stream"
+          }
+        ],
+        "returns": "the concatenation of the two input streams",
+        "throws": []
+      },
+      "count": {
+        "kind": "method",
+        "name": "count",
+        "slug": "count",
+        "params": "",
+        "signature": "public abstract long count()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "distinct": {
+        "kind": "method",
+        "name": "distinct",
+        "slug": "distinct",
+        "params": "",
+        "signature": "public abstract DoubleStream distinct()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "empty": {
+        "kind": "method",
+        "name": "empty",
+        "slug": "empty",
+        "params": "",
+        "signature": "public static DoubleStream empty()",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Returns an empty sequential DoubleStream.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "an empty sequential stream",
+        "throws": []
+      },
+      "filter": {
+        "kind": "method",
+        "name": "filter",
+        "slug": "filter",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public abstract DoubleStream filter(java.util.function.DoublePredicate)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findAny": {
+        "kind": "method",
+        "name": "findAny",
+        "slug": "findAny",
+        "params": "",
+        "signature": "public abstract OptionalDouble findAny()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findFirst": {
+        "kind": "method",
+        "name": "findFirst",
+        "slug": "findFirst",
+        "params": "",
+        "signature": "public abstract OptionalDouble findFirst()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMap": {
+        "kind": "method",
+        "name": "flatMap",
+        "slug": "flatMap",
+        "params": "java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream>",
+        "signature": "public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream>)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEach": {
+        "kind": "method",
+        "name": "forEach",
+        "slug": "forEach",
+        "params": "java.util.function.DoubleConsumer",
+        "signature": "public abstract void forEach(java.util.function.DoubleConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEachOrdered": {
+        "kind": "method",
+        "name": "forEachOrdered",
+        "slug": "forEachOrdered",
+        "params": "java.util.function.DoubleConsumer",
+        "signature": "public abstract void forEachOrdered(java.util.function.DoubleConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "generate": {
+        "kind": "method",
+        "name": "generate",
+        "slug": "generate",
+        "params": "java.util.function.DoubleSupplier",
+        "signature": "public static DoubleStream generate(java.util.function.DoubleSupplier)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential unordered stream where each element is generated by the provided DoubleSupplier. This is suitable for generating constant streams, streams of random elements, etc.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the DoubleSupplier for generated elements"
+          }
+        ],
+        "returns": "a new infinite sequential unordered DoubleStream",
+        "throws": []
+      },
+      "iterate": {
+        "kind": "method",
+        "name": "iterate",
+        "slug": "iterate",
+        "params": "double, java.util.function.DoubleUnaryOperator",
+        "signature": "public static DoubleStream iterate(double, java.util.function.DoubleUnaryOperator)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential ordered DoubleStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. <p>The first element (position 0) in the DoubleStream will be the provided seed. For n > 0, the element at position n, will be the result of applying the function f to the element at position n - 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "seed",
+            "doc": "the initial element"
+          },
+          {
+            "name": "f",
+            "doc": "a function to be applied to to the previous element to produce a new element"
+          }
+        ],
+        "returns": "a new sequential DoubleStream",
+        "throws": []
+      },
+      "iterator": {
+        "kind": "method",
+        "name": "iterator",
+        "slug": "iterator",
+        "params": "",
+        "signature": "public abstract PrimitiveIterator.OfDouble iterator()",
+        "returns_type": "PrimitiveIterator.OfDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "limit": {
+        "kind": "method",
+        "name": "limit",
+        "slug": "limit",
+        "params": "long",
+        "signature": "public abstract DoubleStream limit(long)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "map": {
+        "kind": "method",
+        "name": "map",
+        "slug": "map",
+        "params": "java.util.function.DoubleUnaryOperator",
+        "signature": "public abstract DoubleStream map(java.util.function.DoubleUnaryOperator)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToInt": {
+        "kind": "method",
+        "name": "mapToInt",
+        "slug": "mapToInt",
+        "params": "java.util.function.DoubleToIntFunction",
+        "signature": "public abstract IntStream mapToInt(java.util.function.DoubleToIntFunction)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToLong": {
+        "kind": "method",
+        "name": "mapToLong",
+        "slug": "mapToLong",
+        "params": "java.util.function.DoubleToLongFunction",
+        "signature": "public abstract LongStream mapToLong(java.util.function.DoubleToLongFunction)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToObj": {
+        "kind": "method",
+        "name": "mapToObj",
+        "slug": "mapToObj",
+        "params": "java.util.function.DoubleFunction<? extends U>",
+        "signature": "public abstract Stream<U> mapToObj(java.util.function.DoubleFunction<? extends U>)",
+        "returns_type": "Stream<U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "max": {
+        "kind": "method",
+        "name": "max",
+        "slug": "max",
+        "params": "",
+        "signature": "public abstract OptionalDouble max()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "min": {
+        "kind": "method",
+        "name": "min",
+        "slug": "min",
+        "params": "",
+        "signature": "public abstract OptionalDouble min()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "noneMatch": {
+        "kind": "method",
+        "name": "noneMatch",
+        "slug": "noneMatch",
+        "params": "java.util.function.DoublePredicate",
+        "signature": "public abstract boolean noneMatch(java.util.function.DoublePredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "of-double": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-double",
+        "params": "double",
+        "signature": "public static DoubleStream of(double)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Returns a sequential DoubleStream containing a single element.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the single element"
+          }
+        ],
+        "returns": "a singleton sequential stream",
+        "throws": []
+      },
+      "of-double-2": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-double-2",
+        "params": "double[]",
+        "signature": "public static DoubleStream of(double[])",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered stream whose elements are the specified values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "values",
+            "doc": "the elements of the new stream"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": []
+      },
+      "parallel": {
+        "kind": "method",
+        "name": "parallel",
+        "slug": "parallel",
+        "params": "",
+        "signature": "public abstract DoubleStream parallel()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "peek": {
+        "kind": "method",
+        "name": "peek",
+        "slug": "peek",
+        "params": "java.util.function.DoubleConsumer",
+        "signature": "public abstract DoubleStream peek(java.util.function.DoubleConsumer)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-DoubleBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-DoubleBinaryOperator",
+        "params": "java.util.function.DoubleBinaryOperator",
+        "signature": "public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator)",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-double-DoubleBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-double-DoubleBinaryOperator",
+        "params": "double, java.util.function.DoubleBinaryOperator",
+        "signature": "public abstract double reduce(double, java.util.function.DoubleBinaryOperator)",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sequential": {
+        "kind": "method",
+        "name": "sequential",
+        "slug": "sequential",
+        "params": "",
+        "signature": "public abstract DoubleStream sequential()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "skip": {
+        "kind": "method",
+        "name": "skip",
+        "slug": "skip",
+        "params": "long",
+        "signature": "public abstract DoubleStream skip(long)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sorted": {
+        "kind": "method",
+        "name": "sorted",
+        "slug": "sorted",
+        "params": "",
+        "signature": "public abstract DoubleStream sorted()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "spliterator": {
+        "kind": "method",
+        "name": "spliterator",
+        "slug": "spliterator",
+        "params": "",
+        "signature": "public abstract Spliterator.OfDouble spliterator()",
+        "returns_type": "Spliterator.OfDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sum": {
+        "kind": "method",
+        "name": "sum",
+        "slug": "sum",
+        "params": "",
+        "signature": "public abstract double sum()",
+        "returns_type": "double",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "summaryStatistics": {
+        "kind": "method",
+        "name": "summaryStatistics",
+        "slug": "summaryStatistics",
+        "params": "",
+        "signature": "public abstract DoubleSummaryStatistics summaryStatistics()",
+        "returns_type": "DoubleSummaryStatistics",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toArray": {
+        "kind": "method",
+        "name": "toArray",
+        "slug": "toArray",
+        "params": "",
+        "signature": "public abstract double[] toArray()",
+        "returns_type": "double[]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Builder": {
+        "kind": "nested",
+        "name": "Builder",
+        "slug": "Builder",
+        "params": "",
+        "signature": "public static abstract interface Builder()",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.IntStream": {
+    "simple": "IntStream",
+    "kind": "interface",
+    "declaration": "public interface IntStream extends java.util.stream.BaseStream<java.lang.Integer, java.util.stream.IntStream>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "A sequence of primitive int-valued elements supporting sequential and parallel aggregate operations. This is the int primitive specialization of Stream. <p>The following example illustrates an aggregate operation using Stream and IntStream, computing the sum of the weights of the red widgets: <pre>int sum = widgets.stream() .filter(w -> w.getColor() == RED) .mapToInt(w -> w.getWeight()) .sum(); </pre> See the class documentation for Stream and the package documentation for <a href=\"package-summary.html\">java.util.stream</a> for additional specification of streams, stream operations, stream pipelines, and parallelism.",
+    "members": {
+      "allMatch": {
+        "kind": "method",
+        "name": "allMatch",
+        "slug": "allMatch",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public abstract boolean allMatch(java.util.function.IntPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "anyMatch": {
+        "kind": "method",
+        "name": "anyMatch",
+        "slug": "anyMatch",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public abstract boolean anyMatch(java.util.function.IntPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "asDoubleStream": {
+        "kind": "method",
+        "name": "asDoubleStream",
+        "slug": "asDoubleStream",
+        "params": "",
+        "signature": "public abstract DoubleStream asDoubleStream()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "asLongStream": {
+        "kind": "method",
+        "name": "asLongStream",
+        "slug": "asLongStream",
+        "params": "",
+        "signature": "public abstract LongStream asLongStream()",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "average": {
+        "kind": "method",
+        "name": "average",
+        "slug": "average",
+        "params": "",
+        "signature": "public abstract OptionalDouble average()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "boxed": {
+        "kind": "method",
+        "name": "boxed",
+        "slug": "boxed",
+        "params": "",
+        "signature": "public abstract Stream<Integer> boxed()",
+        "returns_type": "Stream<Integer>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "builder": {
+        "kind": "method",
+        "name": "builder",
+        "slug": "builder",
+        "params": "",
+        "signature": "public static IntStream.Builder builder()",
+        "returns_type": "IntStream.Builder",
+        "static": true,
+        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
+        "throws": []
+      },
+      "collect": {
+        "kind": "method",
+        "name": "collect",
+        "slug": "collect",
+        "params": "java.util.function.Supplier<R>, java.util.function.ObjIntConsumer<R>, java.util.function.BiConsumer<R, R>",
+        "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjIntConsumer<R>, java.util.function.BiConsumer<R, R>)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "concat": {
+        "kind": "method",
+        "name": "concat",
+        "slug": "concat",
+        "params": "java.util.stream.IntStream, java.util.stream.IntStream",
+        "signature": "public static IntStream concat(java.util.stream.IntStream, java.util.stream.IntStream)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the first stream"
+          },
+          {
+            "name": "b",
+            "doc": "the second stream"
+          }
+        ],
+        "returns": "the concatenation of the two input streams",
+        "throws": []
+      },
+      "count": {
+        "kind": "method",
+        "name": "count",
+        "slug": "count",
+        "params": "",
+        "signature": "public abstract long count()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "distinct": {
+        "kind": "method",
+        "name": "distinct",
+        "slug": "distinct",
+        "params": "",
+        "signature": "public abstract IntStream distinct()",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "empty": {
+        "kind": "method",
+        "name": "empty",
+        "slug": "empty",
+        "params": "",
+        "signature": "public static IntStream empty()",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns an empty sequential IntStream.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "an empty sequential stream",
+        "throws": []
+      },
+      "filter": {
+        "kind": "method",
+        "name": "filter",
+        "slug": "filter",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public abstract IntStream filter(java.util.function.IntPredicate)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findAny": {
+        "kind": "method",
+        "name": "findAny",
+        "slug": "findAny",
+        "params": "",
+        "signature": "public abstract OptionalInt findAny()",
+        "returns_type": "OptionalInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findFirst": {
+        "kind": "method",
+        "name": "findFirst",
+        "slug": "findFirst",
+        "params": "",
+        "signature": "public abstract OptionalInt findFirst()",
+        "returns_type": "OptionalInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMap": {
+        "kind": "method",
+        "name": "flatMap",
+        "slug": "flatMap",
+        "params": "java.util.function.IntFunction<? extends java.util.stream.IntStream>",
+        "signature": "public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.util.stream.IntStream>)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEach": {
+        "kind": "method",
+        "name": "forEach",
+        "slug": "forEach",
+        "params": "java.util.function.IntConsumer",
+        "signature": "public abstract void forEach(java.util.function.IntConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEachOrdered": {
+        "kind": "method",
+        "name": "forEachOrdered",
+        "slug": "forEachOrdered",
+        "params": "java.util.function.IntConsumer",
+        "signature": "public abstract void forEachOrdered(java.util.function.IntConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "generate": {
+        "kind": "method",
+        "name": "generate",
+        "slug": "generate",
+        "params": "java.util.function.IntSupplier",
+        "signature": "public static IntStream generate(java.util.function.IntSupplier)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential unordered stream where each element is generated by the provided IntSupplier. This is suitable for generating constant streams, streams of random elements, etc.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the IntSupplier for generated elements"
+          }
+        ],
+        "returns": "a new infinite sequential unordered IntStream",
+        "throws": []
+      },
+      "iterate": {
+        "kind": "method",
+        "name": "iterate",
+        "slug": "iterate",
+        "params": "int, java.util.function.IntUnaryOperator",
+        "signature": "public static IntStream iterate(int, java.util.function.IntUnaryOperator)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential ordered IntStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. <p>The first element (position 0) in the IntStream will be the provided seed. For n > 0, the element at position n, will be the result of applying the function f to the element at position n - 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "seed",
+            "doc": "the initial element"
+          },
+          {
+            "name": "f",
+            "doc": "a function to be applied to to the previous element to produce a new element"
+          }
+        ],
+        "returns": "A new sequential IntStream",
+        "throws": []
+      },
+      "iterator": {
+        "kind": "method",
+        "name": "iterator",
+        "slug": "iterator",
+        "params": "",
+        "signature": "public abstract PrimitiveIterator.OfInt iterator()",
+        "returns_type": "PrimitiveIterator.OfInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "limit": {
+        "kind": "method",
+        "name": "limit",
+        "slug": "limit",
+        "params": "long",
+        "signature": "public abstract IntStream limit(long)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "map": {
+        "kind": "method",
+        "name": "map",
+        "slug": "map",
+        "params": "java.util.function.IntUnaryOperator",
+        "signature": "public abstract IntStream map(java.util.function.IntUnaryOperator)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToDouble": {
+        "kind": "method",
+        "name": "mapToDouble",
+        "slug": "mapToDouble",
+        "params": "java.util.function.IntToDoubleFunction",
+        "signature": "public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToLong": {
+        "kind": "method",
+        "name": "mapToLong",
+        "slug": "mapToLong",
+        "params": "java.util.function.IntToLongFunction",
+        "signature": "public abstract LongStream mapToLong(java.util.function.IntToLongFunction)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToObj": {
+        "kind": "method",
+        "name": "mapToObj",
+        "slug": "mapToObj",
+        "params": "java.util.function.IntFunction<? extends U>",
+        "signature": "public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U>)",
+        "returns_type": "Stream<U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "max": {
+        "kind": "method",
+        "name": "max",
+        "slug": "max",
+        "params": "",
+        "signature": "public abstract OptionalInt max()",
+        "returns_type": "OptionalInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "min": {
+        "kind": "method",
+        "name": "min",
+        "slug": "min",
+        "params": "",
+        "signature": "public abstract OptionalInt min()",
+        "returns_type": "OptionalInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "noneMatch": {
+        "kind": "method",
+        "name": "noneMatch",
+        "slug": "noneMatch",
+        "params": "java.util.function.IntPredicate",
+        "signature": "public abstract boolean noneMatch(java.util.function.IntPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "of-int": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-int",
+        "params": "int",
+        "signature": "public static IntStream of(int)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns a sequential IntStream containing a single element.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the single element"
+          }
+        ],
+        "returns": "a singleton sequential stream",
+        "throws": []
+      },
+      "of-int-2": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-int-2",
+        "params": "int[]",
+        "signature": "public static IntStream of(int[])",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered stream whose elements are the specified values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "values",
+            "doc": "the elements of the new stream"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": []
+      },
+      "parallel": {
+        "kind": "method",
+        "name": "parallel",
+        "slug": "parallel",
+        "params": "",
+        "signature": "public abstract IntStream parallel()",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "peek": {
+        "kind": "method",
+        "name": "peek",
+        "slug": "peek",
+        "params": "java.util.function.IntConsumer",
+        "signature": "public abstract IntStream peek(java.util.function.IntConsumer)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "range": {
+        "kind": "method",
+        "name": "range",
+        "slug": "range",
+        "params": "int, int",
+        "signature": "public static IntStream range(int, int)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered IntStream from startInclusive (inclusive) to endExclusive (exclusive) by an incremental step of 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "startInclusive",
+            "doc": "the (inclusive) initial value"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "the exclusive upper bound"
+          }
+        ],
+        "returns": "a sequential IntStream for the range of int elements",
+        "throws": []
+      },
+      "rangeClosed": {
+        "kind": "method",
+        "name": "rangeClosed",
+        "slug": "rangeClosed",
+        "params": "int, int",
+        "signature": "public static IntStream rangeClosed(int, int)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered IntStream from startInclusive (inclusive) to endInclusive (inclusive) by an incremental step of 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "startInclusive",
+            "doc": "the (inclusive) initial value"
+          },
+          {
+            "name": "endInclusive",
+            "doc": "the inclusive upper bound"
+          }
+        ],
+        "returns": "a sequential IntStream for the range of int elements",
+        "throws": []
+      },
+      "reduce-IntBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-IntBinaryOperator",
+        "params": "java.util.function.IntBinaryOperator",
+        "signature": "public abstract OptionalInt reduce(java.util.function.IntBinaryOperator)",
+        "returns_type": "OptionalInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-int-IntBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-int-IntBinaryOperator",
+        "params": "int, java.util.function.IntBinaryOperator",
+        "signature": "public abstract int reduce(int, java.util.function.IntBinaryOperator)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sequential": {
+        "kind": "method",
+        "name": "sequential",
+        "slug": "sequential",
+        "params": "",
+        "signature": "public abstract IntStream sequential()",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "skip": {
+        "kind": "method",
+        "name": "skip",
+        "slug": "skip",
+        "params": "long",
+        "signature": "public abstract IntStream skip(long)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sorted": {
+        "kind": "method",
+        "name": "sorted",
+        "slug": "sorted",
+        "params": "",
+        "signature": "public abstract IntStream sorted()",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "spliterator": {
+        "kind": "method",
+        "name": "spliterator",
+        "slug": "spliterator",
+        "params": "",
+        "signature": "public abstract Spliterator.OfInt spliterator()",
+        "returns_type": "Spliterator.OfInt",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sum": {
+        "kind": "method",
+        "name": "sum",
+        "slug": "sum",
+        "params": "",
+        "signature": "public abstract int sum()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "summaryStatistics": {
+        "kind": "method",
+        "name": "summaryStatistics",
+        "slug": "summaryStatistics",
+        "params": "",
+        "signature": "public abstract IntSummaryStatistics summaryStatistics()",
+        "returns_type": "IntSummaryStatistics",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toArray": {
+        "kind": "method",
+        "name": "toArray",
+        "slug": "toArray",
+        "params": "",
+        "signature": "public abstract int[] toArray()",
+        "returns_type": "int[]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Builder": {
+        "kind": "nested",
+        "name": "Builder",
+        "slug": "Builder",
+        "params": "",
+        "signature": "public static abstract interface Builder()",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.LongStream": {
+    "simple": "LongStream",
+    "kind": "interface",
+    "declaration": "public interface LongStream extends java.util.stream.BaseStream<java.lang.Long, java.util.stream.LongStream>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "A sequence of primitive long-valued elements supporting sequential and parallel aggregate operations. This is the long primitive specialization of Stream. <p>The following example illustrates an aggregate operation using Stream and LongStream, computing the sum of the weights of the red widgets: <pre>long sum = widgets.stream() .filter(w -> w.getColor() == RED) .mapToLong(w -> w.getWeight()) .sum(); </pre> See the class documentation for Stream and the package documentation for <a href=\"package-summary.html\">java.util.stream</a> for additional specification of streams, stream operations, stream pipelines, and parallelism.",
+    "members": {
+      "allMatch": {
+        "kind": "method",
+        "name": "allMatch",
+        "slug": "allMatch",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public abstract boolean allMatch(java.util.function.LongPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "anyMatch": {
+        "kind": "method",
+        "name": "anyMatch",
+        "slug": "anyMatch",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public abstract boolean anyMatch(java.util.function.LongPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "asDoubleStream": {
+        "kind": "method",
+        "name": "asDoubleStream",
+        "slug": "asDoubleStream",
+        "params": "",
+        "signature": "public abstract DoubleStream asDoubleStream()",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "average": {
+        "kind": "method",
+        "name": "average",
+        "slug": "average",
+        "params": "",
+        "signature": "public abstract OptionalDouble average()",
+        "returns_type": "OptionalDouble",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "boxed": {
+        "kind": "method",
+        "name": "boxed",
+        "slug": "boxed",
+        "params": "",
+        "signature": "public abstract Stream<Long> boxed()",
+        "returns_type": "Stream<Long>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "builder": {
+        "kind": "method",
+        "name": "builder",
+        "slug": "builder",
+        "params": "",
+        "signature": "public static LongStream.Builder builder()",
+        "returns_type": "LongStream.Builder",
+        "static": true,
+        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
+        "throws": []
+      },
+      "collect": {
+        "kind": "method",
+        "name": "collect",
+        "slug": "collect",
+        "params": "java.util.function.Supplier<R>, java.util.function.ObjLongConsumer<R>, java.util.function.BiConsumer<R, R>",
+        "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjLongConsumer<R>, java.util.function.BiConsumer<R, R>)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "concat": {
+        "kind": "method",
+        "name": "concat",
+        "slug": "concat",
+        "params": "java.util.stream.LongStream, java.util.stream.LongStream",
+        "signature": "public static LongStream concat(java.util.stream.LongStream, java.util.stream.LongStream)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the first stream"
+          },
+          {
+            "name": "b",
+            "doc": "the second stream"
+          }
+        ],
+        "returns": "the concatenation of the two input streams",
+        "throws": []
+      },
+      "count": {
+        "kind": "method",
+        "name": "count",
+        "slug": "count",
+        "params": "",
+        "signature": "public abstract long count()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "distinct": {
+        "kind": "method",
+        "name": "distinct",
+        "slug": "distinct",
+        "params": "",
+        "signature": "public abstract LongStream distinct()",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "empty": {
+        "kind": "method",
+        "name": "empty",
+        "slug": "empty",
+        "params": "",
+        "signature": "public static LongStream empty()",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns an empty sequential LongStream.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "an empty sequential stream",
+        "throws": []
+      },
+      "filter": {
+        "kind": "method",
+        "name": "filter",
+        "slug": "filter",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public abstract LongStream filter(java.util.function.LongPredicate)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findAny": {
+        "kind": "method",
+        "name": "findAny",
+        "slug": "findAny",
+        "params": "",
+        "signature": "public abstract OptionalLong findAny()",
+        "returns_type": "OptionalLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findFirst": {
+        "kind": "method",
+        "name": "findFirst",
+        "slug": "findFirst",
+        "params": "",
+        "signature": "public abstract OptionalLong findFirst()",
+        "returns_type": "OptionalLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMap": {
+        "kind": "method",
+        "name": "flatMap",
+        "slug": "flatMap",
+        "params": "java.util.function.LongFunction<? extends java.util.stream.LongStream>",
+        "signature": "public abstract LongStream flatMap(java.util.function.LongFunction<? extends java.util.stream.LongStream>)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEach": {
+        "kind": "method",
+        "name": "forEach",
+        "slug": "forEach",
+        "params": "java.util.function.LongConsumer",
+        "signature": "public abstract void forEach(java.util.function.LongConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEachOrdered": {
+        "kind": "method",
+        "name": "forEachOrdered",
+        "slug": "forEachOrdered",
+        "params": "java.util.function.LongConsumer",
+        "signature": "public abstract void forEachOrdered(java.util.function.LongConsumer)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "generate": {
+        "kind": "method",
+        "name": "generate",
+        "slug": "generate",
+        "params": "java.util.function.LongSupplier",
+        "signature": "public static LongStream generate(java.util.function.LongSupplier)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential unordered stream where each element is generated by the provided LongSupplier. This is suitable for generating constant streams, streams of random elements, etc.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the LongSupplier for generated elements"
+          }
+        ],
+        "returns": "a new infinite sequential unordered LongStream",
+        "throws": []
+      },
+      "iterate": {
+        "kind": "method",
+        "name": "iterate",
+        "slug": "iterate",
+        "params": "long, java.util.function.LongUnaryOperator",
+        "signature": "public static LongStream iterate(long, java.util.function.LongUnaryOperator)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns an infinite sequential ordered LongStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. <p>The first element (position 0) in the LongStream will be the provided seed. For n > 0, the element at position n, will be the result of applying the function f to the element at position n - 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "seed",
+            "doc": "the initial element"
+          },
+          {
+            "name": "f",
+            "doc": "a function to be applied to to the previous element to produce a new element"
+          }
+        ],
+        "returns": "a new sequential LongStream",
+        "throws": []
+      },
+      "iterator": {
+        "kind": "method",
+        "name": "iterator",
+        "slug": "iterator",
+        "params": "",
+        "signature": "public abstract PrimitiveIterator.OfLong iterator()",
+        "returns_type": "PrimitiveIterator.OfLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "limit": {
+        "kind": "method",
+        "name": "limit",
+        "slug": "limit",
+        "params": "long",
+        "signature": "public abstract LongStream limit(long)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "map": {
+        "kind": "method",
+        "name": "map",
+        "slug": "map",
+        "params": "java.util.function.LongUnaryOperator",
+        "signature": "public abstract LongStream map(java.util.function.LongUnaryOperator)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToDouble": {
+        "kind": "method",
+        "name": "mapToDouble",
+        "slug": "mapToDouble",
+        "params": "java.util.function.LongToDoubleFunction",
+        "signature": "public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToInt": {
+        "kind": "method",
+        "name": "mapToInt",
+        "slug": "mapToInt",
+        "params": "java.util.function.LongToIntFunction",
+        "signature": "public abstract IntStream mapToInt(java.util.function.LongToIntFunction)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToObj": {
+        "kind": "method",
+        "name": "mapToObj",
+        "slug": "mapToObj",
+        "params": "java.util.function.LongFunction<? extends U>",
+        "signature": "public abstract Stream<U> mapToObj(java.util.function.LongFunction<? extends U>)",
+        "returns_type": "Stream<U>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "max": {
+        "kind": "method",
+        "name": "max",
+        "slug": "max",
+        "params": "",
+        "signature": "public abstract OptionalLong max()",
+        "returns_type": "OptionalLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "min": {
+        "kind": "method",
+        "name": "min",
+        "slug": "min",
+        "params": "",
+        "signature": "public abstract OptionalLong min()",
+        "returns_type": "OptionalLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "noneMatch": {
+        "kind": "method",
+        "name": "noneMatch",
+        "slug": "noneMatch",
+        "params": "java.util.function.LongPredicate",
+        "signature": "public abstract boolean noneMatch(java.util.function.LongPredicate)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "of-long": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-long",
+        "params": "long",
+        "signature": "public static LongStream of(long)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns a sequential LongStream containing a single element.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the single element"
+          }
+        ],
+        "returns": "a singleton sequential stream",
+        "throws": []
+      },
+      "of-long-2": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-long-2",
+        "params": "long[]",
+        "signature": "public static LongStream of(long[])",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered stream whose elements are the specified values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "values",
+            "doc": "the elements of the new stream"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": []
+      },
+      "parallel": {
+        "kind": "method",
+        "name": "parallel",
+        "slug": "parallel",
+        "params": "",
+        "signature": "public abstract LongStream parallel()",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "peek": {
+        "kind": "method",
+        "name": "peek",
+        "slug": "peek",
+        "params": "java.util.function.LongConsumer",
+        "signature": "public abstract LongStream peek(java.util.function.LongConsumer)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "range": {
+        "kind": "method",
+        "name": "range",
+        "slug": "range",
+        "params": "long, long",
+        "signature": "public static LongStream range(long, long)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered LongStream from startInclusive (inclusive) to endExclusive (exclusive) by an incremental step of 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "startInclusive",
+            "doc": "the (inclusive) initial value"
+          },
+          {
+            "name": "endExclusive",
+            "doc": "the exclusive upper bound"
+          }
+        ],
+        "returns": "a sequential LongStream for the range of long elements",
+        "throws": []
+      },
+      "rangeClosed": {
+        "kind": "method",
+        "name": "rangeClosed",
+        "slug": "rangeClosed",
+        "params": "long, long",
+        "signature": "public static LongStream rangeClosed(long, long)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Returns a sequential ordered LongStream from startInclusive (inclusive) to endInclusive (inclusive) by an incremental step of 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "startInclusive",
+            "doc": "the (inclusive) initial value"
+          },
+          {
+            "name": "endInclusive",
+            "doc": "the inclusive upper bound"
+          }
+        ],
+        "returns": "a sequential LongStream for the range of long elements",
+        "throws": []
+      },
+      "reduce-LongBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-LongBinaryOperator",
+        "params": "java.util.function.LongBinaryOperator",
+        "signature": "public abstract OptionalLong reduce(java.util.function.LongBinaryOperator)",
+        "returns_type": "OptionalLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-long-LongBinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-long-LongBinaryOperator",
+        "params": "long, java.util.function.LongBinaryOperator",
+        "signature": "public abstract long reduce(long, java.util.function.LongBinaryOperator)",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sequential": {
+        "kind": "method",
+        "name": "sequential",
+        "slug": "sequential",
+        "params": "",
+        "signature": "public abstract LongStream sequential()",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "skip": {
+        "kind": "method",
+        "name": "skip",
+        "slug": "skip",
+        "params": "long",
+        "signature": "public abstract LongStream skip(long)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sorted": {
+        "kind": "method",
+        "name": "sorted",
+        "slug": "sorted",
+        "params": "",
+        "signature": "public abstract LongStream sorted()",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "spliterator": {
+        "kind": "method",
+        "name": "spliterator",
+        "slug": "spliterator",
+        "params": "",
+        "signature": "public abstract Spliterator.OfLong spliterator()",
+        "returns_type": "Spliterator.OfLong",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sum": {
+        "kind": "method",
+        "name": "sum",
+        "slug": "sum",
+        "params": "",
+        "signature": "public abstract long sum()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "summaryStatistics": {
+        "kind": "method",
+        "name": "summaryStatistics",
+        "slug": "summaryStatistics",
+        "params": "",
+        "signature": "public abstract LongSummaryStatistics summaryStatistics()",
+        "returns_type": "LongSummaryStatistics",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toArray": {
+        "kind": "method",
+        "name": "toArray",
+        "slug": "toArray",
+        "params": "",
+        "signature": "public abstract long[] toArray()",
+        "returns_type": "long[]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Builder": {
+        "kind": "nested",
+        "name": "Builder",
+        "slug": "Builder",
+        "params": "",
+        "signature": "public static abstract interface Builder()",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.Stream": {
+    "simple": "Stream",
+    "kind": "interface",
+    "declaration": "public interface Stream<T> extends java.util.stream.BaseStream<T, java.util.stream.Stream<T>>",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "A sequence of elements supporting sequential and parallel aggregate operations. The following example illustrates an aggregate operation using Stream and IntStream: <pre>int sum = widgets.stream() .filter(w -> w.getColor() == RED) .mapToInt(w -> w.getWeight()) .sum(); </pre> In this example, widgets is a Collection<Widget>. We create a stream of Widget objects via Collection.stream(), filter it to produce a stream containing only the red widgets, and then transform it into a stream of int values representing the weight of each red widget. Then this stream is summed to produce a total weight. <p>In addition to Stream, which is a stream of object references, there are primitive specializations for IntStream, LongStream, and DoubleStream, all of which are referred to as \"streams\" and conform to the characteristics and restrictions described here. <p>To perform a computation, stream <a href=\"package-summary.html#StreamOps\">operations</a> are composed into a <em>stream pipeline</em>. A stream pipeline consists of a source (which might be an array, a collection, a generator function, an I/O channel, etc), zero or more <em>intermediate operations</em> (which transform a stream into another stream, such as Stream#filter(Predicate)), and a <em>terminal operation</em> (which produces a result or side-effect, such as Stream#count() or Stream#forEach(Consumer)). Streams are lazy; computation on the source data is only performed when the terminal operation is initiated, and source elements are consumed only as needed. <p>Collections and streams, while bearing some superficial similarities, have different goals. Collections are primarily concerned with the efficient management of, and access to, their elements. By contrast, streams do not provide a means to directly access or manipulate their elements, and are instead concerned with declaratively describing their source and the computational operations which will be performed in aggregate on that source. However, if the provided stream operations do not offer the desired functionality, the #iterator() and #spliterator() operations can be used to perform a controlled traversal. <p>A stream pipeline, like the \"widgets\" example above, can be viewed as a <em>query</em> on the stream source. Unless the source was explicitly designed for concurrent modification (such as a ConcurrentHashMap), unpredictable or erroneous behavior may result from modifying the stream source while it is being queried. <p>Most stream operations accept parameters that describe user-specified behavior, such as the lambda expression w -> w.getWeight() passed to mapToInt in the example above. To preserve correct behavior, these <em>behavioral parameters</em>: <ul> <li>must be <a href=\"package-summary.html#NonInterference\">non-interfering</a> (they do not modify the stream source); and</li> <li>in most cases must be <a href=\"package-summary.html#Statelessness\">stateless</a> (their result should not depend on any state that might change during execution of the stream pipeline).</li> </ul> <p>Such parameters are always instances of a <a href=\"../function/package-summary.html\">functional interface</a> such as java.util.function.Function, and are often lambda expressions or method references. Unless otherwise specified these parameters must be <em>non-null</em>. <p>A stream should be operated on (invoking an intermediate or terminal stream operation) only once. This rules out, for example, \"forked\" streams, where the same source feeds two or more pipelines, or multiple traversals of the same stream. A stream implementation may throw IllegalStateException if it detects that the stream is being reused. However, since some stream operations may return their receiver rather than a new stream object, it may not be possible to detect reuse in all cases. <p>Streams have a #close() method and implement AutoCloseable, but nearly all stream instances do not actually need to be closed after use. Generally, only streams whose source is an IO channel (such as those returned by Charset)) will require closing. Most streams are backed by collections, arrays, or generating functions, which require no special resource management. (If a stream does require closing, it can be declared as a resource in a try-with-resources statement.) <p>Stream pipelines may execute either sequentially or in <a href=\"package-summary.html#Parallelism\">parallel</a>. This execution mode is a property of the stream. Streams are created with an initial choice of sequential or parallel execution. (For example, Collection.stream() creates a sequential stream, and Collection.parallelStream() creates a parallel one.) This choice of execution mode may be modified by the #sequential() or #parallel() methods, and may be queried with the #isParallel() method.",
+    "members": {
+      "allMatch": {
+        "kind": "method",
+        "name": "allMatch",
+        "slug": "allMatch",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public abstract boolean allMatch(java.util.function.Predicate<? super T>)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "anyMatch": {
+        "kind": "method",
+        "name": "anyMatch",
+        "slug": "anyMatch",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public abstract boolean anyMatch(java.util.function.Predicate<? super T>)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "builder": {
+        "kind": "method",
+        "name": "builder",
+        "slug": "builder",
+        "params": "",
+        "signature": "public static Stream.Builder<T> builder()",
+        "returns_type": "Stream.Builder<T>",
+        "static": true,
+        "summary_en": "Returns an Optional describing some element of the stream, or an empty Optional if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "an Optional describing some element of this stream, or an empty Optional if the stream is empty",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the element selected is null"
+          }
+        ]
+      },
+      "collect-CollectorsuperT-T-R": {
+        "kind": "method",
+        "name": "collect",
+        "slug": "collect-CollectorsuperT-T-R",
+        "params": "java.util.stream.Collector<? super T, A, R>",
+        "signature": "public abstract R collect(java.util.stream.Collector<? super T, A, R>)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "collect-Supplier-BiConsumerR-superT-BiConsumerR-R": {
+        "kind": "method",
+        "name": "collect",
+        "slug": "collect-Supplier-BiConsumerR-superT-BiConsumerR-R",
+        "params": "java.util.function.Supplier<R>, java.util.function.BiConsumer<R, ? super T>, java.util.function.BiConsumer<R, R>",
+        "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, ? super T>, java.util.function.BiConsumer<R, R>)",
+        "returns_type": "R",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "concat": {
+        "kind": "method",
+        "name": "concat",
+        "slug": "concat",
+        "params": "java.util.stream.Stream<? extends T>, java.util.stream.Stream<? extends T>",
+        "signature": "public static Stream<T> concat(java.util.stream.Stream<? extends T>, java.util.stream.Stream<? extends T>)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "The type of stream elements"
+          },
+          {
+            "name": "a",
+            "doc": "the first stream"
+          },
+          {
+            "name": "b",
+            "doc": "the second stream"
+          }
+        ],
+        "returns": "the concatenation of the two input streams",
+        "throws": []
+      },
+      "count": {
+        "kind": "method",
+        "name": "count",
+        "slug": "count",
+        "params": "",
+        "signature": "public abstract long count()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "distinct": {
+        "kind": "method",
+        "name": "distinct",
+        "slug": "distinct",
+        "params": "",
+        "signature": "public abstract Stream<T> distinct()",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "empty": {
+        "kind": "method",
+        "name": "empty",
+        "slug": "empty",
+        "params": "",
+        "signature": "public static Stream<T> empty()",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Returns an empty sequential Stream.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          }
+        ],
+        "returns": "an empty sequential stream",
+        "throws": []
+      },
+      "filter": {
+        "kind": "method",
+        "name": "filter",
+        "slug": "filter",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public abstract Stream<T> filter(java.util.function.Predicate<? super T>)",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findAny": {
+        "kind": "method",
+        "name": "findAny",
+        "slug": "findAny",
+        "params": "",
+        "signature": "public abstract Optional<T> findAny()",
+        "returns_type": "Optional<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "findFirst": {
+        "kind": "method",
+        "name": "findFirst",
+        "slug": "findFirst",
+        "params": "",
+        "signature": "public abstract Optional<T> findFirst()",
+        "returns_type": "Optional<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMap": {
+        "kind": "method",
+        "name": "flatMap",
+        "slug": "flatMap",
+        "params": "java.util.function.Function<? super T, ? extends java.util.stream.Stream<? extends R>>",
+        "signature": "public abstract Stream<R> flatMap(java.util.function.Function<? super T, ? extends java.util.stream.Stream<? extends R>>)",
+        "returns_type": "Stream<R>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMapToDouble": {
+        "kind": "method",
+        "name": "flatMapToDouble",
+        "slug": "flatMapToDouble",
+        "params": "java.util.function.Function<? super T, ? extends java.util.stream.DoubleStream>",
+        "signature": "public abstract DoubleStream flatMapToDouble(java.util.function.Function<? super T, ? extends java.util.stream.DoubleStream>)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMapToInt": {
+        "kind": "method",
+        "name": "flatMapToInt",
+        "slug": "flatMapToInt",
+        "params": "java.util.function.Function<? super T, ? extends java.util.stream.IntStream>",
+        "signature": "public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream>)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "flatMapToLong": {
+        "kind": "method",
+        "name": "flatMapToLong",
+        "slug": "flatMapToLong",
+        "params": "java.util.function.Function<? super T, ? extends java.util.stream.LongStream>",
+        "signature": "public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream>)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEach": {
+        "kind": "method",
+        "name": "forEach",
+        "slug": "forEach",
+        "params": "java.util.function.Consumer<? super T>",
+        "signature": "public abstract void forEach(java.util.function.Consumer<? super T>)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "forEachOrdered": {
+        "kind": "method",
+        "name": "forEachOrdered",
+        "slug": "forEachOrdered",
+        "params": "java.util.function.Consumer<? super T>",
+        "signature": "public abstract void forEachOrdered(java.util.function.Consumer<? super T>)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "generate": {
+        "kind": "method",
+        "name": "generate",
+        "slug": "generate",
+        "params": "java.util.function.Supplier<T>",
+        "signature": "public static Stream<T> generate(java.util.function.Supplier<T>)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Returns an infinite sequential unordered stream where each element is generated by the provided Supplier. This is suitable for generating constant streams, streams of random elements, etc.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "s",
+            "doc": "the Supplier of generated elements"
+          }
+        ],
+        "returns": "a new infinite sequential unordered Stream",
+        "throws": []
+      },
+      "iterate": {
+        "kind": "method",
+        "name": "iterate",
+        "slug": "iterate",
+        "params": "T, java.util.function.UnaryOperator<T>",
+        "signature": "public static Stream<T> iterate(T, java.util.function.UnaryOperator<T>)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Returns an infinite sequential ordered Stream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. <p>The first element (position 0) in the Stream will be the provided seed. For n > 0, the element at position n, will be the result of applying the function f to the element at position n - 1.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "seed",
+            "doc": "the initial element"
+          },
+          {
+            "name": "f",
+            "doc": "a function to be applied to to the previous element to produce a new element"
+          }
+        ],
+        "returns": "a new sequential Stream",
+        "throws": []
+      },
+      "limit": {
+        "kind": "method",
+        "name": "limit",
+        "slug": "limit",
+        "params": "long",
+        "signature": "public abstract Stream<T> limit(long)",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "map": {
+        "kind": "method",
+        "name": "map",
+        "slug": "map",
+        "params": "java.util.function.Function<? super T, ? extends R>",
+        "signature": "public abstract Stream<R> map(java.util.function.Function<? super T, ? extends R>)",
+        "returns_type": "Stream<R>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToDouble": {
+        "kind": "method",
+        "name": "mapToDouble",
+        "slug": "mapToDouble",
+        "params": "java.util.function.ToDoubleFunction<? super T>",
+        "signature": "public abstract DoubleStream mapToDouble(java.util.function.ToDoubleFunction<? super T>)",
+        "returns_type": "DoubleStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToInt": {
+        "kind": "method",
+        "name": "mapToInt",
+        "slug": "mapToInt",
+        "params": "java.util.function.ToIntFunction<? super T>",
+        "signature": "public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T>)",
+        "returns_type": "IntStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "mapToLong": {
+        "kind": "method",
+        "name": "mapToLong",
+        "slug": "mapToLong",
+        "params": "java.util.function.ToLongFunction<? super T>",
+        "signature": "public abstract LongStream mapToLong(java.util.function.ToLongFunction<? super T>)",
+        "returns_type": "LongStream",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "max": {
+        "kind": "method",
+        "name": "max",
+        "slug": "max",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public abstract Optional<T> max(java.util.Comparator<? super T>)",
+        "returns_type": "Optional<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "min": {
+        "kind": "method",
+        "name": "min",
+        "slug": "min",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public abstract Optional<T> min(java.util.Comparator<? super T>)",
+        "returns_type": "Optional<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "noneMatch": {
+        "kind": "method",
+        "name": "noneMatch",
+        "slug": "noneMatch",
+        "params": "java.util.function.Predicate<? super T>",
+        "signature": "public abstract boolean noneMatch(java.util.function.Predicate<? super T>)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "of-T": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-T",
+        "params": "T",
+        "signature": "public static Stream<T> of(T)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Returns a sequential Stream containing a single element.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the single element"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          }
+        ],
+        "returns": "a singleton sequential stream",
+        "throws": []
+      },
+      "of-T-2": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-T-2",
+        "params": "T[]",
+        "signature": "public static Stream<T> of(T[])",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Returns a sequential ordered stream whose elements are the specified values.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "values",
+            "doc": "the elements of the new stream"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": []
+      },
+      "peek": {
+        "kind": "method",
+        "name": "peek",
+        "slug": "peek",
+        "params": "java.util.function.Consumer<? super T>",
+        "signature": "public abstract Stream<T> peek(java.util.function.Consumer<? super T>)",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-BinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-BinaryOperator",
+        "params": "java.util.function.BinaryOperator<T>",
+        "signature": "public abstract Optional<T> reduce(java.util.function.BinaryOperator<T>)",
+        "returns_type": "Optional<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-T-BinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-T-BinaryOperator",
+        "params": "T, java.util.function.BinaryOperator<T>",
+        "signature": "public abstract T reduce(T, java.util.function.BinaryOperator<T>)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "reduce-T-BiFunctionU-superT-U-BinaryOperator": {
+        "kind": "method",
+        "name": "reduce",
+        "slug": "reduce-T-BiFunctionU-superT-U-BinaryOperator",
+        "params": "U, java.util.function.BiFunction<U, ? super T, U>, java.util.function.BinaryOperator<U>",
+        "signature": "public abstract U reduce(U, java.util.function.BiFunction<U, ? super T, U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "U",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "skip": {
+        "kind": "method",
+        "name": "skip",
+        "slug": "skip",
+        "params": "long",
+        "signature": "public abstract Stream<T> skip(long)",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sorted": {
+        "kind": "method",
+        "name": "sorted",
+        "slug": "sorted",
+        "params": "",
+        "signature": "public abstract Stream<T> sorted()",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "sorted-Comparator": {
+        "kind": "method",
+        "name": "sorted",
+        "slug": "sorted-Comparator",
+        "params": "java.util.Comparator<? super T>",
+        "signature": "public abstract Stream<T> sorted(java.util.Comparator<? super T>)",
+        "returns_type": "Stream<T>",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toArray": {
+        "kind": "method",
+        "name": "toArray",
+        "slug": "toArray",
+        "params": "",
+        "signature": "public abstract Object[] toArray()",
+        "returns_type": "Object[]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "toArray-IntFunction": {
+        "kind": "method",
+        "name": "toArray",
+        "slug": "toArray-IntFunction",
+        "params": "java.util.function.IntFunction<A[]>",
+        "signature": "public abstract A[] toArray(java.util.function.IntFunction<A[]>)",
+        "returns_type": "A[]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Builder": {
+        "kind": "nested",
+        "name": "Builder",
+        "slug": "Builder",
+        "params": "",
+        "signature": "public static abstract interface Builder()",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.util.stream.StreamSupport": {
+    "simple": "StreamSupport",
+    "kind": "class",
+    "declaration": "public final class StreamSupport",
+    "since": "1.8",
+    "java8": true,
+    "summary_en": "Low-level utility methods for creating and manipulating streams. <p>This class is mostly for library writers presenting stream views of data structures; most static stream methods intended for end users are in the various Stream classes.",
+    "members": {
+      "doubleStream-SpliteratorOfDouble-boolean": {
+        "kind": "method",
+        "name": "doubleStream",
+        "slug": "doubleStream-SpliteratorOfDouble-boolean",
+        "params": "java.util.Spliterator.OfDouble, boolean",
+        "signature": "public static DoubleStream doubleStream(java.util.Spliterator.OfDouble, boolean)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel DoubleStream from a Spliterator.OfDouble. <p>The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. <p>It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be <a href=\"../Spliterator.html#binding\">late-binding</a>. Otherwise, boolean) should be used to reduce the scope of potential interference with the source. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "spliterator",
+            "doc": "A Spliterator.OfDouble describing the stream elements"
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel DoubleStream",
+        "throws": []
+      },
+      "doubleStream-Supplier-int-boolean": {
+        "kind": "method",
+        "name": "doubleStream",
+        "slug": "doubleStream-Supplier-int-boolean",
+        "params": "java.util.function.Supplier<? extends java.util.Spliterator.OfDouble>, int, boolean",
+        "signature": "public static DoubleStream doubleStream(java.util.function.Supplier<? extends java.util.Spliterator.OfDouble>, int, boolean)",
+        "returns_type": "DoubleStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel DoubleStream from a Supplier of Spliterator.OfDouble. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "A Supplier of a Spliterator.OfDouble"
+          },
+          {
+            "name": "characteristics",
+            "doc": "Spliterator characteristics of the supplied Spliterator.OfDouble. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel DoubleStream",
+        "throws": []
+      },
+      "intStream-SpliteratorOfInt-boolean": {
+        "kind": "method",
+        "name": "intStream",
+        "slug": "intStream-SpliteratorOfInt-boolean",
+        "params": "java.util.Spliterator.OfInt, boolean",
+        "signature": "public static IntStream intStream(java.util.Spliterator.OfInt, boolean)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel IntStream from a Spliterator.OfInt. <p>The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. <p>It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be <a href=\"../Spliterator.html#binding\">late-binding</a>. Otherwise, boolean) should be used to reduce the scope of potential interference with the source. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "spliterator",
+            "doc": "a Spliterator.OfInt describing the stream elements"
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel IntStream",
+        "throws": []
+      },
+      "intStream-Supplier-int-boolean": {
+        "kind": "method",
+        "name": "intStream",
+        "slug": "intStream-Supplier-int-boolean",
+        "params": "java.util.function.Supplier<? extends java.util.Spliterator.OfInt>, int, boolean",
+        "signature": "public static IntStream intStream(java.util.function.Supplier<? extends java.util.Spliterator.OfInt>, int, boolean)",
+        "returns_type": "IntStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel IntStream from a Supplier of Spliterator.OfInt. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "a Supplier of a Spliterator.OfInt"
+          },
+          {
+            "name": "characteristics",
+            "doc": "Spliterator characteristics of the supplied Spliterator.OfInt. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel IntStream",
+        "throws": []
+      },
+      "longStream-SpliteratorOfLong-boolean": {
+        "kind": "method",
+        "name": "longStream",
+        "slug": "longStream-SpliteratorOfLong-boolean",
+        "params": "java.util.Spliterator.OfLong, boolean",
+        "signature": "public static LongStream longStream(java.util.Spliterator.OfLong, boolean)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel LongStream from a Spliterator.OfLong. <p>The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. <p>It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be <a href=\"../Spliterator.html#binding\">late-binding</a>. Otherwise, boolean) should be used to reduce the scope of potential interference with the source. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "spliterator",
+            "doc": "a Spliterator.OfLong describing the stream elements"
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel LongStream",
+        "throws": []
+      },
+      "longStream-Supplier-int-boolean": {
+        "kind": "method",
+        "name": "longStream",
+        "slug": "longStream-Supplier-int-boolean",
+        "params": "java.util.function.Supplier<? extends java.util.Spliterator.OfLong>, int, boolean",
+        "signature": "public static LongStream longStream(java.util.function.Supplier<? extends java.util.Spliterator.OfLong>, int, boolean)",
+        "returns_type": "LongStream",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel LongStream from a Supplier of Spliterator.OfLong. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "a Supplier of a Spliterator.OfLong"
+          },
+          {
+            "name": "characteristics",
+            "doc": "Spliterator characteristics of the supplied Spliterator.OfLong. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel LongStream",
+        "throws": []
+      },
+      "stream-Spliterator-boolean": {
+        "kind": "method",
+        "name": "stream",
+        "slug": "stream-Spliterator-boolean",
+        "params": "java.util.Spliterator<T>, boolean",
+        "signature": "public static Stream<T> stream(java.util.Spliterator<T>, boolean)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel Stream from a Spliterator. <p>The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. <p>It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be <a href=\"../Spliterator.html#binding\">late-binding</a>. Otherwise, boolean) should be used to reduce the scope of potential interference with the source. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "spliterator",
+            "doc": "a Spliterator describing the stream elements"
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel Stream",
+        "throws": []
+      },
+      "stream-Spliterator-int-boolean": {
+        "kind": "method",
+        "name": "stream",
+        "slug": "stream-Spliterator-int-boolean",
+        "params": "java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean",
+        "signature": "public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean)",
+        "returns_type": "Stream<T>",
+        "static": true,
+        "summary_en": "Creates a new sequential or parallel Stream from a Supplier of Spliterator. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "supplier",
+            "doc": "a Supplier of a Spliterator"
+          },
+          {
+            "name": "characteristics",
+            "doc": "Spliterator characteristics of the supplied Spliterator. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel Stream",
+        "throws": []
+      }
+    }
+  }
+}

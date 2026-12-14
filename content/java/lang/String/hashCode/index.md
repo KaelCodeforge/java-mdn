@@ -27,7 +27,7 @@ h = s[0] * 31^(n-1) + s[1] * 31^(n-2) + ... + s[n-1]
 
 几个必须知道的点：
 
-- **和 `equals` 的契约**：`equals` 为 `true` 的两个字符串，`hashCode()` 必须相同；反过来不成立——`"Aa"` 和 `"BB"` 的哈希都是 2112，但内容不同，这叫哈希碰撞，容器会再比一次 `equals`。
+- **和 `equals` 的约定**：`equals` 为 `true` 的两个字符串，`hashCode()` 必须相同；反过来不成立——`"Aa"` 和 `"BB"` 的哈希都是 2112，但内容不同，这叫哈希碰撞，容器会再比一次 `equals`。
 - **哈希值稳定**：公式是规范的一部分，同内容的字符串在任何 JDK、任何进程里哈希都一样（`Object.hashCode()` 才依赖对象地址）。所以可以把它写进测试断言，但不能当加密散列或唯一 ID 用。
 - **空串是 0**，这一点让"空串"和"null"在哈希容器里表现不同（`null` 的哈希也是 0，但两者不 `equals`）。
 
@@ -91,6 +91,6 @@ System.out.println("h << 5 再减 h     -> " + (times32 - "Aa".hashCode()) + "�
 
 ## 参见
 
-- {{Jref java.lang.String#equals}} —— 与 `hashCode` 配套的契约
+- {{Jref java.lang.String#equals}} —— 与 `hashCode` 配套的约定
 - {{Jref java.lang.String#compareTo}} —— 排序用的字典序比较
 - {{Jref java.lang.String#equalsIgnoreCase}} —— 忽略大小写的比较，注意它和哈希不等价

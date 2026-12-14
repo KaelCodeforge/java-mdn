@@ -5,7 +5,7 @@ compat: java.lang.Object#hashCode
 
 # hashCode()
 
-返回本对象的哈希值。契约：**`equals` 相等的两个对象，`hashCode` 必须相等**；反过来不相等只是"允许"，不是要求。
+返回本对象的哈希值。规矩只有一条，但必须守：**`equals` 判断为相等的两个对象，`hashCode` 必须给出同一个数**。反过来不要求——哈希相同不代表内容相同，两个不同的对象撞上同一个数是允许的。
 
 ```java
 public native int hashCode()
@@ -13,9 +13,9 @@ public native int hashCode()
 
 ## 返回值
 
-`int` 哈希值，默认实现基于对象身份。同一对象在同一次运行中多次调用必须返回同一个值，但**不保证跨进程稳定**。
+`int` 哈希值，默认实现按对象身份算。同一个对象在同一次运行里反复调用，必须返回同一个值；但**不保证下次运行还是这个数**。
 
-默认实现是**身份哈希**（基于对象地址，每次运行都不一样），所以 `Object` 默认语义下"相等的对象"就是同一个对象，契约自然成立。覆写 `equals` 之后就必须跟着覆写 `hashCode`，否则破坏契约：
+默认实现是**身份哈希**：按对象地址算，两个内容相同的对象也是两个不同的数。这也正是默认语义能自洽的原因——默认 `equals` 比的本来就是「是不是同一个对象」。可一旦覆写 `equals`、把「内容相同」当成相等，就必须同时覆写 `hashCode`，否则两者的结论不一致：
 
 ## 示例
 
@@ -41,12 +41,12 @@ BadPoint b1 = new BadPoint(1, 2);
 BadPoint b2 = new BadPoint(1, 2);
 System.out.println("BadPoint 只覆写了 equals：" + b1.equals(b2));
 // => BadPoint 只覆写了 equals：true
-System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode()) + " —— 违反契约，不能当 HashMap 的键");
-// => 但两个哈希不相等：true —— 违反契约，不能当 HashMap 的键
+System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode()) + " —— 破坏了这条规矩，不能当 HashMap 的键");
+// => 但两个哈希不相等：true —— 破坏了这条规矩，不能当 HashMap 的键
 ```
 <!-- /doctest -->
 
-`BadPoint` 这种"只覆写 `equals`"的类放进 `HashMap` 会直接失踪：两个相等的键落在不同哈希桶里，用其中一个存、另一个取，根本查不到。
+`BadPoint` 这种只覆写 `equals` 的类放进 `HashMap` 会直接失踪：两个相等的键被算到不同的哈希桶里，用一个存、用另一个取，根本查不到。
 
 ## 版本兼容性
 
@@ -54,5 +54,5 @@ System.out.println("但两个哈希不相等：" + (b1.hashCode() != b2.hashCode
 
 ## 参见
 
-- [equals](../equals/) —— 契约的另一半，两者成对覆写
+- [equals](../equals/) —— 另一半规矩，两者要成对覆写
 - {{Jref java.lang.String#hashCode}} —— `h = 31 * h + c` 的标准多项式哈希

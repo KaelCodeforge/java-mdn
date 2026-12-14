@@ -1,0 +1,35 @@
+---
+title: get()
+compat: java.util.Map#get
+generated: true
+---
+
+# get()
+
+按键取值，没有映射返回 null——分不清「没这个键」和「值就是 null」
+
+`Map` 的 `get` 是实例方法，接收 1 个参数，返回 `V`。
+
+```java
+public abstract V get(Object)
+```
+
+## 返回值
+
+返回 `V`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.Map#get}}
+
+## 参见
+
+- {{Jref java.util.Map#clear}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Map#compute}} —— 同类的方法，放在一起看更清楚
+- [`Map`](../index.md) —— 这个类型的全部成员

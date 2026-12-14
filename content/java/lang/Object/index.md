@@ -9,13 +9,13 @@ compat: java.lang.Object
 
 ## 描述
 
-`Object` 的成员不多，但每一个都是"所有 Java 对象共享的契约"。理解它们分三层：
+`Object` 的成员不多，但每一个都是"所有 Java 对象共享的约定"。理解它们分三层：
 
-- **身份与相等**：`equals` / `hashCode` / `toString` 默认实现都基于"对象身份"（是不是同一个对象），需要"按内容比较"的类自己覆写——覆写就必须三个一起考虑，这是全 Java 最重要的一条契约。
+- **身份与相等**：`equals` / `hashCode` / `toString` 默认实现都基于"对象身份"（是不是同一个对象），需要"按内容比较"的类自己覆写——覆写就必须三个一起考虑，这是全 Java 最重要的一条约定。
 - **类型与复制**：`getClass()` 告诉你对象运行时的真实类型，`clone()` 提供按位复制的浅拷贝，两者都是 `final` / `protected`，后者几乎只给框架用。
 - **线程协作**：`wait` / `notify` / `notifyAll` 是监视器模型的底层原语，必须在 `synchronized` 里调用；日常代码应该优先用 `java.util.concurrent` 里的工具。
 
-### 通用契约：equals / hashCode / toString 一起覆写
+### 通用约定：equals / hashCode / toString 一起覆写
 
 下面这个 `Point` 类是"标准姿势"：`equals` 按内容比较，`hashCode` 用同一个字段算（保证相等的对象哈希相等），`toString` 给出可读形式。后面三个小节都会用它：
 
@@ -40,7 +40,7 @@ System.out.println("Point 定义好了，equals / hashCode / toString 三个小�
 
 ### Object.clone / Object.finalize 是 protected
 
-`clone` 和 `finalize` 不在公开成员里：它们是**写给子类看的契约**——`clone` 要子类实现 `Cloneable` 并自己放开访问级别才能用，`finalize` 只允许子类在回收前做清理（已废弃）。兼容表里用 `protected` 徽标标出这两条。
+`clone` 和 `finalize` 不在公开成员里：它们是**写给子类看的约定**——`clone` 要子类实现 `Cloneable` 并自己放开访问级别才能用，`finalize` 只允许子类在回收前做清理（已废弃）。兼容表里用 `protected` 徽标标出这两条。
 
 {{Members java.lang.Object}}
 
@@ -54,7 +54,7 @@ System.out.println("Point 定义好了，equals / hashCode / toString 三个小�
 
 ## 参见
 
-- [equals](equals/) / [hashCode](hashCode/) / [toString](toString/) —— 必须一起理解的三个契约
+- [equals](equals/) / [hashCode](hashCode/) / [toString](toString/) —— 必须一起理解的三个约定
 - [wait](wait/) / [notify](notify/) / [notifyAll](notifyAll/) —— 监视器原语，日常优先 `java.util.concurrent`
 - [String](../String/index.md) —— 把 `equals` / `hashCode` / `toString` 全部覆写的标准示范
 - [`java.lang`](../index.md) —— 本包全部类型

@@ -5,7 +5,7 @@ compat: java.util.Arrays#hashCode
 
 # hashCode()
 
-`Arrays` 的 **`hashCode`** 按**内容**算哈希：内容相同的两个数组得到相同的值。数组自己的 `hashCode()` 是从 `Object` 继承的 identity 哈希，同一个内容每次运行都可能不同。
+`Arrays` 的 **`hashCode`** 按**内容**算哈希：内容相同的两个数组得到相同的值。数组自己的 `hashCode()` 是从 `Object` 继承的身份哈希：只认对象本身，同一个内容每次运行都可能不同。
 
 ```java
 public static int hashCode(int[] a)
@@ -33,13 +33,13 @@ result = 31 * 32 + 2 = 994
 result = 31 * 994 + 3 = 30817
 ```
 
-三条契约，与 {{Jref java.util.Arrays#equals}} 严格配套：
+三条规则，都是为了能和 {{Jref java.util.Arrays#equals}} 结对使用：
 
-- `Arrays.equals(a, b)` 为 `true` ⇒ `Arrays.hashCode(a) == Arrays.hashCode(b)`。反过来不成立，哈希相同不代表内容相同。
-- `a` 为 `null` ⇒ 返回 `0`；空数组 ⇒ 返回 `1`（一次循环都没进）。
-- **对象数组只算一层**：元素是数组时用的是元素的 identity 哈希，两个内容相同的内层数组会算出不同的值。要按"深层内容"算，用 {{Jref java.util.Arrays#deepHashCode}}。
+- `Arrays.equals(a, b)` 为 `true` 时，`Arrays.hashCode(a)` 必须等于 `Arrays.hashCode(b)`。反过来不成立：哈希相同不代表内容相同，不同内容碰巧算出同一个数很正常。
+- `null` 返回 `0`；空数组返回 `1`（一次循环都没进）。
+- **对象数组只算一层**：元素是数组时用的是它的身份哈希（只看是不是同一个对象），两个内容相同的内层数组会算出不同的值。要按「里面装了什么」算，用 {{Jref java.util.Arrays#deepHashCode}}。
 
-典型用途是把数组当作 `HashMap` / `HashSet` 的键的一部分。直接 `map.put(arr, v)` 是拿 identity 哈希定位，两个内容相同的数组会落在不同的桶里，取不出来；换成 `Arrays.hashCode` 算出的值当键（或者干脆别用数组当键）才符合预期。
+典型用途是把数组当作 `HashMap` / `HashSet` 的键的一部分。直接 `map.put(arr, v)` 是拿身份哈希定位：两个内容相同的数组是不同对象，会落在不同的桶里，取不出来。换成 `Arrays.hashCode` 算出的值当键（或者干脆别用数组当键）才符合预期。
 
 ## 示例
 

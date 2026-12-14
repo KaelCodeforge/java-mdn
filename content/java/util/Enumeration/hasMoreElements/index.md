@@ -1,0 +1,32 @@
+---
+title: hasMoreElements()
+compat: java.util.Enumeration#hasMoreElements
+generated: true
+---
+
+# hasMoreElements()
+
+`Enumeration` 的 `hasMoreElements` 是实例方法，不接收参数，返回 `boolean`。
+
+```java
+public abstract boolean hasMoreElements()
+```
+
+## 返回值
+
+返回 `boolean`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.util.Enumeration#hasMoreElements}}
+
+## 参见
+
+- {{Jref java.util.Enumeration#nextElement}} —— 同类的方法，放在一起看更清楚
+- [`Enumeration`](../index.md) —— 这个类型的全部成员
