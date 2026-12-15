@@ -6,7 +6,7 @@ generated: true
 
 # replace()
 
-`Hashtable` 的 `replace` 是实例方法，接收 2 个参数，返回 `V`，共 2 个重载。
+`Hashtable` 的 `replace` 是实例方法，共 2 个重载。
 
 ```java
 public V replace(K key, V value)
@@ -30,7 +30,7 @@ public boolean replace(K key, V oldValue, V newValue)
 
 ## 返回值
 
-返回 `V`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `V` 或 `boolean`。
 
 ## 示例
 

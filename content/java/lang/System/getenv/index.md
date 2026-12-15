@@ -6,7 +6,7 @@ generated: true
 
 # getenv()
 
-`System` 的 `getenv` 是静态方法，不接收参数，返回 `Map<String, String>`，共 2 个重载。
+`System` 的 `getenv` 是静态方法，共 2 个重载。
 
 ```java
 public static Map<String, String> getenv()

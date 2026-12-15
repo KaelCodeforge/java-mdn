@@ -6,7 +6,7 @@ generated: true
 
 # toString()
 
-`Double` 的 `toString` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Double` 的 `toString` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String toString()

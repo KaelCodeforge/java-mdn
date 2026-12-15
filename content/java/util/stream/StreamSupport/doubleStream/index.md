@@ -8,7 +8,7 @@ generated: true
 
 把 Spliterator.OfDouble 包成 DoubleStream
 
-`StreamSupport` 的 `doubleStream` 是静态方法，接收 2 个参数，返回 `DoubleStream`，共 2 个重载。
+`StreamSupport` 的 `doubleStream` 是静态方法，返回 `DoubleStream`，共 2 个重载。
 
 ```java
 public static DoubleStream doubleStream(java.util.Spliterator.OfDouble spliterator, boolean parallel)

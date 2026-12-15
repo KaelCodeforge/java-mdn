@@ -23,10 +23,6 @@ public void forEachRemaining(java.util.function.Consumer<? super T> action)
 <dd>The action</dd>
 </dl>
 
-## 返回值
-
-false if no remaining elements existed upon entry to this method, else true
-
 ## 异常
 
 | 情况 | 抛出的异常 |

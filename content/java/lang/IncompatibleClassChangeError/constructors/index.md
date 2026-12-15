@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IncompatibleClassChangeError()
-public IncompatibleClassChangeError(String str)
+public IncompatibleClassChangeError(String string)
 ```
 
 > 规范原文：Thrown when an incompatible class change has occurred to some class definition. The definition of some class, on which the currently executing method depends, has since changed
@@ -22,13 +22,9 @@ public IncompatibleClassChangeError(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

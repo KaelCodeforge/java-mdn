@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `parseBoolean` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean parseBoolean(String str)
+public static boolean parseBoolean(String string)
 ```
 
 > 规范原文：Parses the string argument as a boolean. The boolean returned represents the value true if the string argument is not null and is equal, ignoring case, to the string "true". Example: Boolean.parseBoolean("True") returns true.&lt;br&gt; Example: Boolean.parseBoolean("yes") returns false
@@ -19,7 +19,7 @@ public static boolean parseBoolean(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the String containing the boolean representation to be parsed</dd>
 </dl>
 

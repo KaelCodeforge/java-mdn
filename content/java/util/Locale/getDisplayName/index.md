@@ -6,11 +6,11 @@ generated: true
 
 # getDisplayName()
 
-`Locale` 的 `getDisplayName` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Locale` 的 `getDisplayName` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getDisplayName()
-public String getDisplayName(java.util.Locale inLocale)
+public String getDisplayName(java.util.Locale locale)
 ```
 
 > 规范原文：Returns a name for the locale that is appropriate for display to the user. This will be the values returned by getDisplayLanguage(), getDisplayScript(), getDisplayCountry(), and getDisplayVariant() assembled into a single string. The the non-empty values are used in order, with the second and subsequent names in parentheses. For example: &lt;blockquote&gt; language (script, country, variant)&lt;br…
@@ -22,7 +22,7 @@ public String getDisplayName(java.util.Locale inLocale)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>inLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>The locale for which to retrieve the display name</dd>
 </dl>
 

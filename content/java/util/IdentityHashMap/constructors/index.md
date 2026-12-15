@@ -11,7 +11,7 @@ generated: true
 ```java
 public IdentityHashMap()
 public IdentityHashMap(java.util.Map<? extends K, ? extends V> map)
-public IdentityHashMap(int expectedMaxSize)
+public IdentityHashMap(int expectedMaximumSize)
 ```
 
 > 规范原文：Constructs a new, empty identity hash map with a default expected maximum size (21)
@@ -25,13 +25,9 @@ public IdentityHashMap(int expectedMaxSize)
 <dl class="api-list">
 <dt><code>map</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>expectedMaxSize</code></dt>
+<dt><code>expectedMaximumSize</code></dt>
 <dd>the expected maximum size of the map</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

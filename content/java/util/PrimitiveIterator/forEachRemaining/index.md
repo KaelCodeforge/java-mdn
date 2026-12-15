@@ -23,10 +23,6 @@ public abstract void forEachRemaining(T_CONS action)
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
-## 返回值
-
-the next int element in the iteration
-
 ## 异常
 
 | 情况 | 抛出的异常 |

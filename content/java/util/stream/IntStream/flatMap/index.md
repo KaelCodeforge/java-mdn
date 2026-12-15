@@ -23,7 +23,7 @@ public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.
 
 ## 返回值
 
-返回 `IntStream`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `IntStream`。
 
 ## 示例
 

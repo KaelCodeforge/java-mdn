@@ -25,7 +25,7 @@ public abstract CharSequence subSequence(int start, int end)
 
 ## 返回值
 
-返回 `CharSequence`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `CharSequence`。
 
 ## 示例
 

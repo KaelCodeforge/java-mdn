@@ -8,7 +8,7 @@ generated: true
 
 先用函数取出排序键，再按键比较，最常用的一层
 
-`Comparator` 的 `comparing` 是静态方法，接收 1 个参数，返回 `Comparator<T>`，共 2 个重载。
+`Comparator` 的 `comparing` 是静态方法，返回 `Comparator<T>`，共 2 个重载。
 
 ```java
 public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U> keyExtractor)

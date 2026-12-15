@@ -6,7 +6,7 @@ generated: true
 
 # addAll()
 
-`Vector` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`Vector` 的 `addAll` 是实例方法，返回 `boolean`，共 2 个重载。
 
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)

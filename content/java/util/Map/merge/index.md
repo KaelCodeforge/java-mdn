@@ -29,7 +29,7 @@ public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super 
 
 ## 返回值
 
-返回 `V`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `V`。
 
 ## 示例
 

@@ -6,7 +6,7 @@ generated: true
 
 # hasNext()
 
-`Scanner` 的 `hasNext` 是实例方法，不接收参数，返回 `boolean`，共 3 个重载。
+`Scanner` 的 `hasNext` 是实例方法，返回 `boolean`，共 3 个重载。
 
 ```java
 public boolean hasNext()

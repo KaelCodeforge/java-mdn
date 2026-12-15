@@ -9,7 +9,7 @@ generated: true
 `Byte` 的 `decode` 是静态方法，接收 1 个参数，返回 `Byte`。
 
 ```java
-public static Byte decode(String nm)
+public static Byte decode(String numberString)
 ```
 
 > 规范原文：Decodes a String into a Byte. Accepts decimal, hexadecimal, and octal numbers given by the following grammar: &lt;blockquote&gt; &lt;dl&gt; &lt;dt&gt;DecodableString: &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; DecimalNumeral &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0x HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0X HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; # HexDigits &lt;dd&gt;Sign&l…
@@ -19,7 +19,7 @@ public static Byte decode(String nm)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>nm</code></dt>
+<dt><code>numberString</code></dt>
 <dd>the String to decode</dd>
 </dl>
 

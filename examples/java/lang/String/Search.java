@@ -37,7 +37,7 @@ public class Search {
             System.out.println("url.startsWith(null)       -> NullPointerException");
         }
 
-        section("startsWith-toffset");
+        section("startsWith-offset");
         String s3 = "hello world";
         System.out.println("s3.substring(6)              -> [" + s3.substring(6) + "]");
         System.out.println("s3.startsWith(\"world\", 6)   -> " + s3.startsWith("world", 6));
@@ -46,7 +46,7 @@ public class Search {
         System.out.println("s3.startsWith(\"world\", 5)   -> " + s3.startsWith("world", 5));
         System.out.println("s3.startsWith(\"world\", 7)   -> " + s3.startsWith("world", 7));
 
-        section("startsWith-toffset-edge");
+        section("startsWith-offset-edge");
         String s4 = "abc";
         System.out.println("abc.startsWith(\"ab\", -1)   -> " + s4.startsWith("ab", -1));
         System.out.println("abc.startsWith(\"abc\", 1)   -> " + s4.startsWith("abc", 1));

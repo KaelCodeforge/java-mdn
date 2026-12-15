@@ -5,15 +5,15 @@ compat: java.lang.Object#equals
 
 # equals()
 
-判断本对象与 `obj` 是否「相等」。`Object` 的默认实现就是 `==`：**同一个对象才相等**；需要按内容比较的类（`String`、`Integer`……）自己覆写。
+判断本对象与 `object` 是否「相等」。`Object` 的默认实现就是 `==`：**同一个对象才相等**；需要按内容比较的类（`String`、`Integer`……）自己覆写。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 ## 返回值
 
-`boolean`。默认实现下只有 `this == obj` 时为 `true`，`obj` 为 `null` 也是 `false`；覆写后由类的「相等」定义决定。
+`boolean`。默认实现下只有 `this == object` 时为 `true`，`object` 为 `null` 也是 `false`；覆写后由类的「相等」定义决定。
 
 **默认实现比的是身份**
 

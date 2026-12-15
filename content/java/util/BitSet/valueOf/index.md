@@ -9,8 +9,8 @@ generated: true
 `BitSet` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `BitSet`，共 4 个重载。
 
 ```java
-public static BitSet valueOf(java.nio.ByteBuffer bb)
-public static BitSet valueOf(java.nio.LongBuffer lb)
+public static BitSet valueOf(java.nio.ByteBuffer byteBuffer)
+public static BitSet valueOf(java.nio.LongBuffer longBuffer)
 public static BitSet valueOf(byte[] bytes)
 public static BitSet valueOf(long[] longs)
 ```
@@ -26,9 +26,9 @@ public static BitSet valueOf(long[] longs)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>bb</code></dt>
+<dt><code>byteBuffer</code></dt>
 <dd>a byte buffer containing a little-endian representation of a sequence of bits between its…</dd>
-<dt><code>lb</code></dt>
+<dt><code>longBuffer</code></dt>
 <dd>a long buffer containing a little-endian representation of a sequence of bits between its…</dd>
 <dt><code>bytes</code></dt>
 <dd>a byte array containing a little-endian representation of a sequence of bits to be used as…</dd>

@@ -25,7 +25,7 @@ public Optional<U> flatMap(java.util.function.Function<? super T, java.util.Opti
 
 ## 返回值
 
-返回 `Optional<U>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Optional<U>`。
 
 ## 示例
 

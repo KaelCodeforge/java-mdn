@@ -14,7 +14,7 @@ public StringBuilder reverse()
 
 ## 返回值
 
-返回 `StringBuilder`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `StringBuilder`。
 
 ## 示例
 

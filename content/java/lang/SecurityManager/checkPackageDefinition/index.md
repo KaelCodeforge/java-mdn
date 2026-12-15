@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkPackageDefinition` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkPackageDefinition(String pkg)
+public void checkPackageDefinition(String packageName)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to define classes in the package specified by the argument. This method is used by the loadClass method of some class loaders. This method first gets a list of restricted packages by obtaining a comma-separated list from a call to java.security.Security.getProperty("package.definition"), and checks to see if pkg starts with or equals…
@@ -19,13 +19,9 @@ public void checkPackageDefinition(String pkg)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>pkg</code></dt>
+<dt><code>packageName</code></dt>
 <dd>the package name</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

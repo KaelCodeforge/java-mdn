@@ -9,7 +9,7 @@ generated: true
 `DoubleStream` 的 `iterate` 是静态方法，接收 2 个参数，返回 `DoubleStream`。
 
 ```java
-public static DoubleStream iterate(double seed, java.util.function.DoubleUnaryOperator func)
+public static DoubleStream iterate(double seed, java.util.function.DoubleUnaryOperator function)
 ```
 
 > 规范原文：Returns an infinite sequential ordered DoubleStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. The first element (position 0) in the DoubleStream will be the provided seed. For n &gt; 0, the element at position n, will be the result of applying the function f to the element at position n - 1
@@ -21,7 +21,7 @@ public static DoubleStream iterate(double seed, java.util.function.DoubleUnaryOp
 <dl class="api-list">
 <dt><code>seed</code></dt>
 <dd>the initial element</dd>
-<dt><code>func</code></dt>
+<dt><code>function</code></dt>
 <dd>a function to be applied to to the previous element to produce a new element</dd>
 </dl>
 

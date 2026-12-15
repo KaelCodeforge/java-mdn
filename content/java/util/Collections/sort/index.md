@@ -6,7 +6,7 @@ generated: true
 
 # sort()
 
-`Collections` 的 `sort` 是静态方法，接收 1 个参数，共 2 个重载。
+`Collections` 的 `sort` 是静态方法，共 2 个重载。
 
 ```java
 public static void sort(java.util.List<T> list)
@@ -27,10 +27,6 @@ public static void sort(java.util.List<T> list, java.util.Comparator<? super T> 
 <dt><code>comparator</code></dt>
 <dd>the comparator to determine the order of the list. A null value indicates that the element…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isSurrogate` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isSurrogate(char ch)
+public static boolean isSurrogate(char character)
 ```
 
 > 规范原文：Determines if the given char value is a Unicode surrogate code unit. Such values do not represent characters by themselves, but are used in the representation of &lt;a href="#supplementary"&gt;supplementary characters&lt;/a&gt; in the UTF-16 encoding. A char value is a surrogate code unit if and only if it is either a unit or a unit
@@ -19,7 +19,7 @@ public static boolean isSurrogate(char ch)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the char value to be tested</dd>
 </dl>
 

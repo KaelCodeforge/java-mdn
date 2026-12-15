@@ -25,7 +25,7 @@ public abstract Stream<R> map(java.util.function.Function<? super T, ? extends R
 
 ## 返回值
 
-返回 `Stream<R>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Stream<R>`。
 
 ## 示例
 

@@ -5,16 +5,16 @@ compat: java.lang.String#formatted
 
 # formatted()
 
-`String` 的 **`formatted(Object... args)`** 把本字符串当格式串，用给定参数填占位符，返回新字符串。它与 `String.format(this, args)` 完全等价。
+`String` 的 **`formatted(Object... arguments)`** 把本字符串当格式串，用给定参数填占位符，返回新字符串。它与 `String.format(this, arguments)` 完全等价。
 
 ```java
-public String formatted(Object... args)
+public String formatted(Object... arguments)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>args</code></dt>
+<dt><code>arguments</code></dt>
 <dd>依次对应格式串里说明符的参数，可以是任意对象（基本类型自动装箱）。个数可以少于或多于实际需要。</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `Observer` 的 `update` 是实例方法，接收 2 个参数。
 
 ```java
-public abstract void update(java.util.Observable value, Object arg)
+public abstract void update(java.util.Observable value, Object argument)
 ```
 
 ## 参数
@@ -19,13 +19,9 @@ public abstract void update(java.util.Observable value, Object arg)
 <dl class="api-list">
 <dt><code>value</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>arg</code></dt>
+<dt><code>argument</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

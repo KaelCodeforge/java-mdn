@@ -6,7 +6,7 @@ generated: true
 
 # nextByte()
 
-`Scanner` 的 `nextByte` 是实例方法，不接收参数，返回 `byte`，共 2 个重载。
+`Scanner` 的 `nextByte` 是实例方法，返回 `byte`，共 2 个重载。
 
 ```java
 public byte nextByte()

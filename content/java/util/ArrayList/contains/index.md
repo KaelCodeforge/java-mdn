@@ -8,7 +8,7 @@ compat: java.util.ArrayList#contains
 `ArrayList` 的 **`contains`** 判断列表里有没有某个元素，判断依据是 `equals`，不是引用。
 
 ```java
-public boolean contains(Object obj)
+public boolean contains(Object object)
 ```
 
 实现上就是从下标 0 一路 `equals` 到末尾，**`O(n)`**。所以"每次都 `contains` 再 `add`"来去重的写法是 `O(n²)`，元素多了应该换 `HashSet`。
@@ -16,7 +16,7 @@ public boolean contains(Object obj)
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要找的元素。可以是 <code>null</code>——此时找的是「列表里有没有 <code>null</code> 元素」，结果可能是 <code>true</code>。</dd>
 </dl>
 
@@ -27,7 +27,7 @@ public boolean contains(Object obj)
 | 找到至少一个 `equals` 相等的元素 | `true` |
 | 一个都没有 | `false` |
 | 列表为空 | `false` |
-| `obj` 为 `null` 且列表里有 `null` | `true` |
+| `object` 为 `null` 且列表里有 `null` | `true` |
 
 `String`、`Integer` 这些值对象比较的是内容；自己写的类如果没有重写 `equals`，比的就是引用，两个内容相同的对象会判为不相等。
 

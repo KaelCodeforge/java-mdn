@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isHighSurrogate` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isHighSurrogate(char ch)
+public static boolean isHighSurrogate(char character)
 ```
 
 > 规范原文：Determines if the given char value is a &lt;a href="http://www.unicode.org/glossary/#high_surrogate_code_unit"&gt; Unicode high-surrogate code unit&lt;/a&gt; (also known as leading-surrogate code unit). Such values do not represent characters by themselves, but are used in the representation of &lt;a href="#supplementary"&gt;supplementary characters&lt;/a&gt; in the UTF-16 encoding
@@ -19,7 +19,7 @@ public static boolean isHighSurrogate(char ch)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the char value to be tested</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `compareUnsigned` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compareUnsigned(long x, long y)
+public static int compareUnsigned(long value, long other)
 ```
 
 > 规范原文：Compares two long values numerically treating the values as unsigned
@@ -19,9 +19,9 @@ public static int compareUnsigned(long x, long y)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>the first long to compare</dd>
-<dt><code>y</code></dt>
+<dt><code>other</code></dt>
 <dd>the second long to compare</dd>
 </dl>
 

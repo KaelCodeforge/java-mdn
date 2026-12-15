@@ -6,7 +6,7 @@ generated: true
 
 # spliterator()
 
-`Spliterators` 的 `spliterator` 是静态方法，接收 2 个参数，返回 `Spliterator<T>`，共 13 个重载。
+`Spliterators` 的 `spliterator` 是静态方法，共 13 个重载。
 
 ```java
 public static Spliterator<T> spliterator(java.util.Collection<? extends T> collection, int characteristics)

@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isSpace` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isSpace(char ch)
+public static boolean isSpace(char character)
 ```
 
 > 规范原文：Determines if the specified character is ISO-LATIN-1 white space. This method returns true for the following five characters only: &lt;table summary="truechars"&gt; &lt;tr&gt;&lt;td&gt;'\t'&lt;/td&gt; &lt;td&gt;U+0009&lt;/td&gt; &lt;td&gt;HORIZONTAL TABULATION&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;'\n'&lt;/td&gt; &lt;td&gt;U+000A&lt;/td&gt; &lt;td&gt;NEW LINE&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&l…
@@ -19,7 +19,7 @@ public static boolean isSpace(char ch)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the character to be tested</dd>
 </dl>
 

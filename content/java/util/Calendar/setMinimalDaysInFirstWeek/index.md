@@ -23,10 +23,6 @@ public void setMinimalDaysInFirstWeek(int value)
 <dd>the given minimal days required in the first week of the year</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

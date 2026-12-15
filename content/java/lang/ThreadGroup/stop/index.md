@@ -14,10 +14,6 @@ public void stop()
 
 > 规范原文：Stops all threads in this thread group. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception. This method then calls the stop method on all the threads in this thread group and in all of its subgroups
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

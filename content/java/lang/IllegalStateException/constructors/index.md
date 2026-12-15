@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IllegalStateException()
-public IllegalStateException(String str)
+public IllegalStateException(String string)
 public IllegalStateException(String message, Throwable cause)
 public IllegalStateException(Throwable cause)
 ```
@@ -26,17 +26,13 @@ public IllegalStateException(Throwable cause)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the String that contains a detailed message</dd>
 <dt><code>message</code></dt>
 <dd>the detail message (which is saved for later retrieval by the Throwable#getMessage() metho…</dd>
 <dt><code>cause</code></dt>
 <dd>the cause (which is saved for later retrieval by the Throwable#getCause() method). (A null…</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

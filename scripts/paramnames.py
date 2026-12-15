@@ -3,22 +3,67 @@
 
 JDK 的 javadoc 和反射签名里，参数常是 `a`、`b`、`val`、`o` 这种单字母或缩写。
 页面上直接照抄，读者得从上下文猜它是什么。这里按**参数类型**给出一个能读懂的
-名字：数值一律 `value`、数组 `array`、字符串 `str`、比较器 `comparator`……
-
-保留 `x` / `y`：数学、坐标类方法里这是通用约定（`Math.max(x, y)`），改成
-`first` / `second` 反而难读。
+名字：数值一律 `value`、数组 `array`、字符串 `string`、比较器 `comparator`……
+JDK 源码里常见的缩写（`op`、`len`、`nm`、`obj`、`str`、`src`/`dst` 之类）也展开
+成全称，页面上不出现简写。
 """
 import json
 import re
 from pathlib import Path
 
-# 不改的单字母：数学/坐标里的通用约定
-KEEP = {'x', 'y'}
-
 SHORT_RE = re.compile(r'^[a-z]\d?$')
 
-# 缩写也换成全称（`csq`、`cls` 这种跟单字母一样难读）
-UNREADABLE = {'val', 'cs', 'csq', 'csn', 'cmp', 'cls', 'clazz', 'sb', 'tb', 'sbuf'}
+# 缩写换成全称。占位符指“看类型/文档再决定”的，在 full_name 里处理
+FULL = {
+    'val': 'value', 'obj': 'object', 'str': 'string', 'ch': 'character',
+    'args': 'arguments', 'seq': 'sequence', 'coll': 'collection',
+    'comp': 'comparator', 'cmp': 'comparator',
+    'cs': 'charSequence', 'csq': 'charSequence', 'csn': 'charsetName',
+    'cls': 'type', 'clazz': 'type',
+    'sb': 'stringBuffer', 'sbuf': 'stringBuffer', 'tb': 'stringBuilder',
+    'op': 'operation', 'cmd': 'command', 'len': 'length', 'lng': 'value',
+    'dst': 'destination', 'dest': 'destination',
+    'dstBegin': 'destinationBegin', 'dstIndex': 'destinationIndex',
+    'dstOffset': 'destinationOffset', 'dstSavings': 'daylightSavings',
+    'src': 'source', 'srcBegin': 'sourceBegin', 'srcEnd': 'sourceEnd',
+    'srcPos': 'sourcePosition', 'destPos': 'destinationPosition',
+    'millis': 'milliseconds', 'nanos': 'nanoseconds',
+    'millisSavedDuringDST': 'daylightSavings',
+    'hrs': 'hours', 'min': 'minutes', 'sec': 'seconds',
+    'delim': 'delimiter', 'angdeg': 'angleDegrees', 'angrad': 'angleRadians',
+    'tarray': 'threadArray', 'cmdarray': 'commandArray', 'envp': 'environment',
+    'dir': 'directory', 'ex': 'exception', 'fd': 'fileDescriptor',
+    'cl': 'classLoader', 'eh': 'handler', 'cb': 'buffer',
+    'bb': 'byteBuffer', 'lb': 'longBuffer', 'ps': 'printStream',
+    'os': 'outputStream', 'inStream': 'inputStream', 'in': 'inputStream',
+    'out': 'outputStream', 'err': 'errorStream', 'def': 'defaultValue',
+    'msg': 'message', 'perm': 'permission', 'pkg': 'packageName',
+    'pri': 'priority', 'rnd': 'random', 'lib': 'libraryName',
+    'libname': 'libraryName', 'maddr': 'multicastAddress',
+    'ttl': 'timeToLive', 'zdt': 'zonedDateTime', 'nbits': 'numberOfBits',
+    'oldVal': 'oldValue', 'newVal': 'newValue',
+    'aLocale': 'locale', 'inLocale': 'locale', 'ID': 'zoneId',
+    'mostSigBits': 'mostSignificantBits', 'leastSigBits': 'leastSignificantBits',
+    'numElements': 'initialCapacity', 'minCapacity': 'minimumCapacity',
+    'expectedMaxSize': 'expectedMaximumSize', 'maxSize': 'maximumSize',
+    'toffset': 'offset', 'ooffset': 'otherOffset', 'anObject': 'object', 'anArray': 'array',
+    'props': 'properties',
+    'on': 'enabled', 'up': 'increasing',
+}
+
+# 同名参数在不同场景下要翻成不同全称的
+SPECIAL = {'nm', 'func', 'arg'}
+
+
+def full_name(name, type_str, doc):
+    d = (doc or '').lower()
+    if name == 'nm':
+        return 'propertyName' if 'property' in d else 'numberString'
+    if name == 'func':
+        return 'combiner' if 'combiner' in d else 'function'
+    if name == 'arg':
+        return 'argumentClass' if 'class' in (type_str or '').lower() else 'argument'
+    return FULL[name]
 
 ARRAY_RE = re.compile(r'(\[\])$|\.\.\.$')
 
@@ -30,9 +75,10 @@ BOXED = {'Boolean', 'Byte', 'Short', 'Integer', 'Long', 'Float', 'Double', 'Numb
 
 # 类型名（去掉包名和泛型之后）→ 参数名
 BY_SIMPLE = {
-    'char': 'ch', 'Character': 'ch',
-    'String': 'str', 'CharSequence': 'str', 'StringBuilder': 'str', 'StringBuffer': 'str',
-    'Object': 'obj', 'Class': 'type',
+    'char': 'character', 'Character': 'character',
+    'String': 'string', 'CharSequence': 'charSequence',
+    'StringBuilder': 'stringBuilder', 'StringBuffer': 'stringBuffer',
+    'Object': 'object', 'Class': 'type',
     'Comparator': 'comparator',
     'Locale': 'locale',
     'Thread': 'thread', 'ThreadGroup': 'group',
@@ -46,7 +92,8 @@ BY_SIMPLE = {
     'Deque': 'deque', 'Queue': 'queue', 'Enumeration': 'enumeration',
     'Collector': 'collector',
     'Appendable': 'appendable',
-    'OutputStream': 'out', 'PrintStream': 'out', 'InputStream': 'in',
+    'OutputStream': 'outputStream', 'PrintStream': 'printStream',
+    'InputStream': 'inputStream',
     'File': 'file', 'Charset': 'charset', 'Pattern': 'pattern',
 }
 
@@ -55,16 +102,14 @@ SUFFIX = (
     ('Map', 'map'), ('Set', 'set'), ('List', 'list'), ('Queue', 'queue'), ('Deque', 'deque'),
     ('Collection', 'collection'), ('Comparator', 'comparator'), ('Iterator', 'iterator'),
     ('Iterable', 'iterable'), ('Consumer', 'consumer'), ('Predicate', 'predicate'),
-    ('Supplier', 'supplier'), ('Operator', 'func'), ('Function', 'func'), ('Stream', 'stream'),
+    ('Supplier', 'supplier'), ('Operator', 'function'), ('Function', 'function'), ('Stream', 'stream'),
     ('Builder', 'builder'), ('Buffer', 'buffer'), ('Exception', 'exception'), ('Error', 'error'),
 )
 
 
 def is_short(name):
-    """`a`、`val` 这种需要换掉；`x`/`y` 和 `key`、`index` 这些保留"""
-    if name in UNREADABLE:
-        return True
-    return SHORT_RE.match(name) is not None and name not in KEEP
+    """`a`、`x` 这种单字母需要按类型/文档换掉；`key`、`index` 这些保留"""
+    return SHORT_RE.match(name) is not None
 
 
 def base_name(type_str):
@@ -94,11 +139,13 @@ def hint_name(type_str, doc):
     if not d:
         return None
     for word, name in (
+        ('dividend', 'dividend'), ('divisor', 'divisor'),
+        ('ordinate', 'yCoordinate'), ('abscissa', 'xCoordinate'),
         ('index', 'index'), ('length', 'length'), ('offset', 'offset'),
         ('radix', 'radix'), ('shift', 'shift'), ('count', 'count'),
         ('position', 'index'), ('exponent', 'exponent'), ('copies', 'count'),
     ):
-        if word in d:
+        if re.search(rf'\b{word}\b', d):
             return name
     return None
 
@@ -110,7 +157,9 @@ def readable(types, docs):
     """
     names = []
     for type_str, (name, doc) in zip(types, docs):
-        if name == 'n':                       # JDK 里 n 基本都是「个数」（nCopies、skip）
+        if name in FULL or name in SPECIAL:
+            names.append(full_name(name, type_str, doc))
+        elif name == 'n':                     # JDK 里 n 基本都是「个数」（nCopies、skip）
             names.append('count')
         elif is_short(name):
             names.append(hint_name(type_str, doc) or base_name(type_str))
@@ -124,7 +173,7 @@ def dedupe(names):
     out, used = [], set()
     for i, new in enumerate(names):
         if new in used:
-            if new in ('value', 'obj'):
+            if new in ('value', 'object'):
                 cand = 'other'
             else:
                 cand = 'other' + new[:1].upper() + new[1:]

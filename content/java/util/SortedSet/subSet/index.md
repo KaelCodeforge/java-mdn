@@ -25,7 +25,7 @@ public abstract SortedSet<E> subSet(E fromElement, E toElement)
 
 ## 返回值
 
-返回 `SortedSet<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedSet<E>`。
 
 ## 示例
 

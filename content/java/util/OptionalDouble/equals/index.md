@@ -9,7 +9,7 @@ generated: true
 `OptionalDouble` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 > 规范原文：Indicates whether some other object is "equal to" this OptionalDouble. The other object is considered equal if: &lt;ul&gt; &lt;li&gt;it is also an OptionalDouble and; &lt;li&gt;both instances have no value present or; &lt;li&gt;the present values are "equal to" each other via Double.compare() == 0. &lt;/ul&gt;
@@ -19,7 +19,7 @@ public boolean equals(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>an object to be tested for equality</dd>
 </dl>
 

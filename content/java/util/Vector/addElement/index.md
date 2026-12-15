@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `addElement` 是实例方法，接收 1 个参数。
 
 ```java
-public void addElement(E obj)
+public void addElement(E object)
 ```
 
 > 规范原文：Adds the specified component to the end of this vector, increasing its size by one. The capacity of this vector is increased if its size becomes greater than its capacity. This method is identical in functionality to the add(E) method (which is part of the List interface)
@@ -19,13 +19,9 @@ public void addElement(E obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the component to be added</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

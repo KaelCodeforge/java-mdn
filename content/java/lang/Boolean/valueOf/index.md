@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Boolean`，共 2 个重载。
 
 ```java
-public static Boolean valueOf(String str)
+public static Boolean valueOf(String string)
 public static Boolean valueOf(boolean value)
 ```
 
@@ -22,7 +22,7 @@ public static Boolean valueOf(boolean value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>a string</dd>
 <dt><code>value</code></dt>
 <dd>a boolean value</dd>

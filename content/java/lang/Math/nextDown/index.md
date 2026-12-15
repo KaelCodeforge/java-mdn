@@ -6,7 +6,7 @@ generated: true
 
 # nextDown()
 
-`Math` 的 `nextDown` 是静态方法，接收 1 个参数，返回 `double`，共 2 个重载。
+`Math` 的 `nextDown` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
 public static double nextDown(double value)

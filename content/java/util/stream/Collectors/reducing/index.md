@@ -6,12 +6,12 @@ generated: true
 
 # reducing()
 
-`Collectors` 的 `reducing` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Optional<T>>`，共 3 个重载。
+`Collectors` 的 `reducing` 是静态方法，共 3 个重载。
 
 ```java
-public static Collector<T, ?, Optional<T>> reducing(java.util.function.BinaryOperator<T> op)
-public static Collector<T, ?, T> reducing(T identity, java.util.function.BinaryOperator<T> op)
-public static Collector<T, ?, U> reducing(U identity, java.util.function.Function<? super T, ? extends U> mapper, java.util.function.BinaryOperator<U> op)
+public static Collector<T, ?, Optional<T>> reducing(java.util.function.BinaryOperator<T> operation)
+public static Collector<T, ?, T> reducing(T identity, java.util.function.BinaryOperator<T> operation)
+public static Collector<T, ?, U> reducing(U identity, java.util.function.Function<? super T, ? extends U> mapper, java.util.function.BinaryOperator<U> operation)
 ```
 
 > 规范原文：Returns a Collector which performs a reduction of its input elements under a specified BinaryOperator. The result is described as an Optional&lt;T&gt;
@@ -23,7 +23,7 @@ public static Collector<T, ?, U> reducing(U identity, java.util.function.Functio
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>op</code></dt>
+<dt><code>operation</code></dt>
 <dd>a BinaryOperator&lt;T&gt; used to reduce the input elements</dd>
 <dt><code>identity</code></dt>
 <dd>the identity value for the reduction (also, the value that is returned when there are no i…</dd>

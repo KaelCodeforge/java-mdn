@@ -6,7 +6,7 @@ generated: true
 
 # enumerate()
 
-`ThreadGroup` 的 `enumerate` 是实例方法，接收 1 个参数，返回 `int`，共 4 个重载。
+`ThreadGroup` 的 `enumerate` 是实例方法，返回 `int`，共 4 个重载。
 
 ```java
 public int enumerate(Thread[] list)

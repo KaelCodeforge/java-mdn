@@ -8,32 +8,32 @@ compat: java.lang.String#regionMatches
 `String` 的 **`regionMatches()`** 方法比较**本字符串的一段**与**另一个字符串的一段**是否逐字符相同，共有两个重载：区分大小写的四参版本，和多一个 `ignoreCase` 开关的五参版本。
 
 ```java
-public boolean regionMatches(int toffset, String other, int ooffset, int len)
-public boolean regionMatches(boolean ignoreCase, int toffset, String other, int ooffset, int len)
+public boolean regionMatches(int offset, String other, int otherOffset, int length)
+public boolean regionMatches(boolean ignoreCase, int offset, String other, int otherOffset, int length)
 ```
 
 ## 返回值
 
-`boolean`：两段区间逐字符相同返回 `true`。`len` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。
+`boolean`：两段区间逐字符相同返回 `true`。`length` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。
 
-语义：比较 `this` 从 `toffset` 开始的 `len` 个字符，与 `other` 从 `ooffset` 开始的 `len` 个字符，两个区间都左闭右开。`toffset` 与 `ooffset` 指的是**各自字符串**里的下标，互不相干——本字符串取一段、参数字符串取另一段，两个起点可以完全不同，`len` 是**长度**而不是结束下标。
+语义：比较 `this` 从 `offset` 开始的 `length` 个字符，与 `other` 从 `otherOffset` 开始的 `length` 个字符，两个区间都左闭右开。`offset` 与 `otherOffset` 指的是**各自字符串**里的下标，互不相干——本字符串取一段、参数字符串取另一段，两个起点可以完全不同，`length` 是**长度**而不是结束下标。
 
 两个重载共有的行为：
 
-- **越界不抛异常，只返回 `false`**。触发条件有四种：`toffset < 0`、`ooffset < 0`、`toffset + len > length()`、`ooffset + len > other.length()`。与 `substring` / `charAt` 一越界就抛 `IndexOutOfBoundsException` 不同，这里把「区间不合法」当成「不相等」处理，适合防御式地扫描输入。
-- `len == 0` 是例外——空区间永远相等，返回 `true`。
+- **越界不抛异常，只返回 `false`**。触发条件有四种：`offset < 0`、`otherOffset < 0`、`offset + length > length()`、`otherOffset + length > other.length()`。与 `substring` / `charAt` 一越界就抛 `IndexOutOfBoundsException` 不同，这里把「区间不合法」当成「不相等」处理，适合防御式地扫描输入。
+- `length == 0` 是例外——空区间永远相等，返回 `true`。
 - `other` 传 `null` 抛 `NullPointerException`，这是唯一的异常来源。
-- 比较单位是 UTF-16 `char`：`len` 按 `char` 计，区间若把代理对切成两半，比的就是半个字符。
-- `len` 传负数属于无效输入，实测返回 `true`（逐字符的循环一次也不执行），不要依赖这个行为。
+- 比较单位是 UTF-16 `char`：`length` 按 `char` 计，区间若把代理对切成两半，比的就是半个字符。
+- `length` 传负数属于无效输入，实测返回 `true`（逐字符的循环一次也不执行），不要依赖这个行为。
 
-与相近方法的关系：{{Jref java.lang.String#startsWith-String-int}} 相当于 `regionMatches(toffset, prefix, 0, prefix.length())`；需要拿到那段内容再比较时用 `substring` 后 `equals`，代价是新建对象。
+与相近方法的关系：{{Jref java.lang.String#startsWith-String-int}} 相当于 `regionMatches(offset, prefix, 0, prefix.length())`；需要拿到那段内容再比较时用 `substring` 后 `equals`，代价是新建对象。
 
 **String.regionMatches(int, String, int, int)**
 
 <span id="regionMatches-int-String-int-int"></span>
 
 ```java
-public boolean regionMatches(int toffset, String other, int ooffset, int len)
+public boolean regionMatches(int offset, String other, int otherOffset, int length)
 ```
 
 区分大小写的版本。要区分大小写就写它，别写成 `regionMatches(false, ...)`——选哪个重载是表达意图的问题，不是性能问题。
@@ -88,14 +88,14 @@ System.out.println("s.substring(7).equals(\"World\") -> " + s2.substring(7).equa
 <span id="regionMatches-boolean-int-String-int-int"></span>
 
 ```java
-public boolean regionMatches(boolean ignoreCase, int toffset, String other, int ooffset, int len)
+public boolean regionMatches(boolean ignoreCase, int offset, String other, int otherOffset, int length)
 ```
 
 比四参版本多一个 `ignoreCase` 开关，其余语义完全相同：传 `false` 时与四参版本行为一致。
 
 `ignoreCase` 为 `true` 时逐个字符折叠大小写再比较：每个字符先按 `Character.toUpperCase` 比一次，仍不等再按 `Character.toLowerCase` 比一次——与 {{Jref java.lang.String#equalsIgnoreCase}} 同一套折叠规则。这套规则**不读默认 `Locale`**，所以土耳其语环境下 `"I".regionMatches(true, 0, "i", 0, 1)` 也是 `true`，而 `toLowerCase().equals()` 在那里是 `false`。
 
-范围判断、`len == 0`、`null` 抛 NPE 的行为都与四参版本一致，见通用规则。
+范围判断、`length == 0`、`null` 抛 NPE 的行为都与四参版本一致，见通用规则。
 
 <!-- doctest java/lang/String/Compare.java#rmi-basic -->
 ```java

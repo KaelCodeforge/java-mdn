@@ -6,7 +6,7 @@ generated: true
 
 # tailSet()
 
-`NavigableSet` 的 `tailSet` 是实例方法，接收 1 个参数，返回 `SortedSet<E>`，共 2 个重载。
+`NavigableSet` 的 `tailSet` 是实例方法，共 2 个重载。
 
 ```java
 public abstract SortedSet<E> tailSet(E fromElement)
@@ -26,7 +26,7 @@ public abstract NavigableSet<E> tailSet(E fromElement, boolean inclusive)
 
 ## 返回值
 
-返回 `SortedSet<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedSet<E>` 或 `NavigableSet<E>`。
 
 ## 示例
 

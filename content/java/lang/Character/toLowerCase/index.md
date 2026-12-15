@@ -6,10 +6,10 @@ generated: true
 
 # toLowerCase()
 
-`Character` 的 `toLowerCase` 是静态方法，接收 1 个参数，返回 `char`，共 2 个重载。
+`Character` 的 `toLowerCase` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public static char toLowerCase(char ch)
+public static char toLowerCase(char character)
 public static int toLowerCase(int codePoint)
 ```
 
@@ -22,7 +22,7 @@ public static int toLowerCase(int codePoint)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the character to be converted</dd>
 <dt><code>codePoint</code></dt>
 <dd>the character (Unicode code point) to be converted</dd>

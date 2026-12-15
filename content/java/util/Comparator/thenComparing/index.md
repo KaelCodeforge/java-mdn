@@ -8,7 +8,7 @@ generated: true
 
 前一档比出相等时再用后一档比，多级排序就这么串
 
-`Comparator` 的 `thenComparing` 是实例方法，接收 1 个参数，返回 `Comparator<T>`，共 3 个重载。
+`Comparator` 的 `thenComparing` 是实例方法，返回 `Comparator<T>`，共 3 个重载。
 
 ```java
 public Comparator<T> thenComparing(java.util.Comparator<? super T> other)

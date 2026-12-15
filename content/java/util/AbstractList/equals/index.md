@@ -9,7 +9,7 @@ generated: true
 `AbstractList` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 > 规范原文：Compares the specified object with this list for equality. Returns true if and only if the specified object is also a list, both lists have the same size, and all corresponding pairs of elements in the two lists are equal. (Two elements e1 and e2 are equal if (e1==null ? e2==null : e1.equals(e2)).) In other words, two lists are defined to be equal if they contain the same elements in the same orde…
@@ -19,7 +19,7 @@ public boolean equals(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the object to be compared for equality with this list</dd>
 </dl>
 

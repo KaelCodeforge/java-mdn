@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `cast` 是实例方法，接收 1 个参数，返回 `T`。
 
 ```java
-public T cast(Object obj)
+public T cast(Object object)
 ```
 
 > 规范原文：Casts an object to the class or interface represented by this Class object
@@ -19,7 +19,7 @@ public T cast(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the object to be cast</dd>
 </dl>
 

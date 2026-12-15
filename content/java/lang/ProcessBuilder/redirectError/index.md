@@ -6,7 +6,7 @@ generated: true
 
 # redirectError()
 
-`ProcessBuilder` 的 `redirectError` 是实例方法，不接收参数，返回 `ProcessBuilder.Redirect`，共 3 个重载。
+`ProcessBuilder` 的 `redirectError` 是实例方法，共 3 个重载。
 
 ```java
 public ProcessBuilder.Redirect redirectError()

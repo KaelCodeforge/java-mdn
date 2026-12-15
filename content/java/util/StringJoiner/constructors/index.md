@@ -30,10 +30,6 @@ public StringJoiner(CharSequence delimiter, CharSequence prefix, CharSequence su
 <dd>the sequence of characters to be used at the end</dd>
 </dl>
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

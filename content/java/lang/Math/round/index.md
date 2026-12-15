@@ -6,7 +6,7 @@ generated: true
 
 # round()
 
-`Math` 的 `round` 是静态方法，接收 1 个参数，返回 `long`，共 2 个重载。
+`Math` 的 `round` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
 public static long round(double value)

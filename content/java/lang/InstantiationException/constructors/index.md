@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public InstantiationException()
-public InstantiationException(String str)
+public InstantiationException(String string)
 ```
 
 > 规范原文：Thrown when an application tries to create an instance of a class using the newInstance method in class Class, but the specified class object cannot be instantiated. The instantiation can fail for a variety of reasons including but not limited to: &lt;ul&gt; &lt;li&gt; the class object represents an abstract class, an interface, an array class, a primitive type, or void &lt;li&gt; the class has no…
@@ -22,13 +22,9 @@ public InstantiationException(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

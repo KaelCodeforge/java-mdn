@@ -8,13 +8,13 @@ compat: java.lang.String#compareToIgnoreCase
 `String` 的 **`compareToIgnoreCase()`** 方法按字典序比较两个字符串，但**先把字符折叠成同一大小写再比**，所以 `"apple"` 与 `"APPLE"` 视为相同（返回 `0`）。
 
 ```java
-public int compareToIgnoreCase(String str)
+public int compareToIgnoreCase(String string)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>与此字符串比较的另一个字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
 </dl>
 

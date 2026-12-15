@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `store` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void store(java.io.OutputStream out, String comments)
+public void store(java.io.OutputStream outputStream, String comments)
 public void store(java.io.Writer writer, String comments)
 ```
 
@@ -22,17 +22,13 @@ public void store(java.io.Writer writer, String comments)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>out</code></dt>
+<dt><code>outputStream</code></dt>
 <dd>an output stream</dd>
 <dt><code>comments</code></dt>
 <dd>a description of the property list</dd>
 <dt><code>writer</code></dt>
 <dd>an output character stream writer</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

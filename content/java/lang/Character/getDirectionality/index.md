@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `getDirectionality` 是静态方法，接收 1 个参数，返回 `byte`，共 2 个重载。
 
 ```java
-public static byte getDirectionality(char ch)
+public static byte getDirectionality(char character)
 public static byte getDirectionality(int codePoint)
 ```
 
@@ -22,7 +22,7 @@ public static byte getDirectionality(int codePoint)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>char for which the directionality property is requested</dd>
 <dt><code>codePoint</code></dt>
 <dd>the character (Unicode code point) for which the directionality property is requested</dd>

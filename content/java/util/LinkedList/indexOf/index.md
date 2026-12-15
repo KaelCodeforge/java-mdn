@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int indexOf(Object obj)
+public int indexOf(Object object)
 ```
 
 > 规范原文：Returns the index of the first occurrence of the specified element in this list, or -1 if this list does not contain the element. More formally, returns the lowest index i such that (o==null ? get(i)==null : o.equals(get(i))), or -1 if there is no such index
@@ -19,7 +19,7 @@ public int indexOf(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to search for</dd>
 </dl>
 

@@ -6,11 +6,11 @@ generated: true
 
 # notifyObservers()
 
-`Observable` 的 `notifyObservers` 是实例方法，不接收参数，共 2 个重载。
+`Observable` 的 `notifyObservers` 是实例方法，共 2 个重载。
 
 ```java
 public void notifyObservers()
-public void notifyObservers(Object arg)
+public void notifyObservers(Object argument)
 ```
 
 > 规范原文：If this object has changed, as indicated by the hasChanged method, then notify all of its observers and then call the clearChanged method to indicate that this object has no longer changed. Each observer has its update method called with two arguments: this observable object and null. In other words, this method is equivalent to: &lt;blockquote&gt; notifyObservers(null)&lt;/blockquote&gt;
@@ -22,13 +22,9 @@ public void notifyObservers(Object arg)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>arg</code></dt>
+<dt><code>argument</code></dt>
 <dd>any object</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

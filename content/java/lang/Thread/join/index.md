@@ -6,12 +6,12 @@ generated: true
 
 # join()
 
-`Thread` 的 `join` 是实例方法，不接收参数，共 3 个重载。
+`Thread` 的 `join` 是实例方法，共 3 个重载。
 
 ```java
 public void join()
-public void join(long millis)
-public void join(long millis, int nanos)
+public void join(long milliseconds)
+public void join(long milliseconds, int nanoseconds)
 ```
 
 > 规范原文：Waits for this thread to die. An invocation of this method behaves in exactly the same way as the invocation &lt;blockquote&gt; join(0) &lt;/blockquote&gt;
@@ -25,15 +25,11 @@ public void join(long millis, int nanos)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>millis</code></dt>
+<dt><code>milliseconds</code></dt>
 <dd>the time to wait in milliseconds</dd>
-<dt><code>nanos</code></dt>
+<dt><code>nanoseconds</code></dt>
 <dd>0-999999 additional nanoseconds to wait</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

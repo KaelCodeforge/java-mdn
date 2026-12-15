@@ -14,10 +14,6 @@ public void remove()
 
 > 规范原文：Removes the current thread's value for this thread-local variable. If this thread-local variable is subsequently read by the current thread, its value will be reinitialized by invoking its #initialValue method, unless its value is set by the current thread in the interim. This may result in multiple invocations of the initialValue method in the current thread
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Float`，共 2 个重载。
 
 ```java
-public static Float valueOf(String str)
+public static Float valueOf(String string)
 public static Float valueOf(float value)
 ```
 
@@ -22,7 +22,7 @@ public static Float valueOf(float value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>value</code></dt>
 <dd>a float value</dd>

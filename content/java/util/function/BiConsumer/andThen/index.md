@@ -25,7 +25,7 @@ public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super
 
 ## 返回值
 
-返回 `BiConsumer<T, U>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `BiConsumer<T, U>`。
 
 ## 示例
 

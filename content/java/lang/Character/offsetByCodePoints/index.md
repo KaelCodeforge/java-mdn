@@ -6,10 +6,10 @@ generated: true
 
 # offsetByCodePoints()
 
-`Character` 的 `offsetByCodePoints` 是静态方法，接收 3 个参数，返回 `int`，共 2 个重载。
+`Character` 的 `offsetByCodePoints` 是静态方法，返回 `int`，共 2 个重载。
 
 ```java
-public static int offsetByCodePoints(CharSequence seq, int index, int codePointOffset)
+public static int offsetByCodePoints(CharSequence sequence, int index, int codePointOffset)
 public static int offsetByCodePoints(char[] array, int start, int count, int index, int codePointOffset)
 ```
 
@@ -22,7 +22,7 @@ public static int offsetByCodePoints(char[] array, int start, int count, int ind
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>seq</code></dt>
+<dt><code>sequence</code></dt>
 <dd>the char sequence</dd>
 <dt><code>index</code></dt>
 <dd>the index to be offset</dd>

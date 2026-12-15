@@ -6,11 +6,11 @@ generated: true
 
 # valueOf()
 
-`Long` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Long`，共 3 个重载。
+`Long` 的 `valueOf` 是静态方法，返回 `Long`，共 3 个重载。
 
 ```java
-public static Long valueOf(String str)
-public static Long valueOf(String str, int radix)
+public static Long valueOf(String string)
+public static Long valueOf(String string, int radix)
 public static Long valueOf(long value)
 ```
 
@@ -25,7 +25,7 @@ public static Long valueOf(long value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to be used in interpreting s</dd>

@@ -6,7 +6,7 @@ generated: true
 
 # get()
 
-`BitSet` 的 `get` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`BitSet` 的 `get` 是实例方法，共 2 个重载。
 
 ```java
 public boolean get(int bitIndex)

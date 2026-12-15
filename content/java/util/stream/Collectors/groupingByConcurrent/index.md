@@ -6,7 +6,7 @@ generated: true
 
 # groupingByConcurrent()
 
-`Collectors` 的 `groupingByConcurrent` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, ConcurrentMap<K, List<T>>>`，共 3 个重载。
+`Collectors` 的 `groupingByConcurrent` 是静态方法，共 3 个重载。
 
 ```java
 public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier)

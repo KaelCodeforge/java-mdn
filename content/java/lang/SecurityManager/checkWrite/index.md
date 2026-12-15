@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkWrite` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void checkWrite(java.io.FileDescriptor fd)
+public void checkWrite(java.io.FileDescriptor fileDescriptor)
 public void checkWrite(String file)
 ```
 
@@ -22,15 +22,11 @@ public void checkWrite(String file)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>fd</code></dt>
+<dt><code>fileDescriptor</code></dt>
 <dd>the system-dependent file descriptor</dd>
 <dt><code>file</code></dt>
 <dd>the system-dependent filename</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

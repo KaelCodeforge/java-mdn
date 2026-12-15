@@ -27,7 +27,7 @@ public abstract List<E> subList(int fromIndex, int toIndex)
 
 ## 返回值
 
-返回 `List<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `List<E>`。
 
 ## 示例
 

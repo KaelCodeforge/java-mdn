@@ -6,7 +6,7 @@ generated: true
 
 # toArray()
 
-`PriorityQueue` 的 `toArray` 是实例方法，不接收参数，返回 `Object[]`，共 2 个重载。
+`PriorityQueue` 的 `toArray` 是实例方法，共 2 个重载。
 
 ```java
 public Object[] toArray()

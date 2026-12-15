@@ -9,7 +9,7 @@ generated: true
 `StringBuffer` 的 `replace` 是实例方法，接收 3 个参数，返回 `StringBuffer`。
 
 ```java
-public StringBuffer replace(int start, int end, String str)
+public StringBuffer replace(int start, int end, String string)
 ```
 
 ## 参数
@@ -21,13 +21,13 @@ public StringBuffer replace(int start, int end, String str)
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>end</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `StringBuffer`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `StringBuffer`。
 
 ## 异常
 

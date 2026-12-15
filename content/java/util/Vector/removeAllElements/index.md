@@ -14,10 +14,6 @@ public void removeAllElements()
 
 > 规范原文：Removes all components from this vector and sets its size to zero. This method is identical in functionality to the #clear method (which is part of the List interface)
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

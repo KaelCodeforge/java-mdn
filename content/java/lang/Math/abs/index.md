@@ -6,7 +6,7 @@ generated: true
 
 # abs()
 
-`Math` 的 `abs` 是静态方法，接收 1 个参数，返回 `double`，共 4 个重载。
+`Math` 的 `abs` 是静态方法，接收 1 个参数，共 4 个重载。
 
 ```java
 public static double abs(double value)

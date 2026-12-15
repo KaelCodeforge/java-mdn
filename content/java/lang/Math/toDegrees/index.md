@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `toDegrees` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double toDegrees(double angrad)
+public static double toDegrees(double angleRadians)
 ```
 
 > 规范原文：Converts an angle measured in radians to an approximately equivalent angle measured in degrees. The conversion from radians to degrees is generally inexact; users should not expect cos(toRadians(90.0)) to exactly equal 0.0
@@ -19,7 +19,7 @@ public static double toDegrees(double angrad)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>angrad</code></dt>
+<dt><code>angleRadians</code></dt>
 <dd>an angle, in radians</dd>
 </dl>
 

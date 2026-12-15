@@ -6,13 +6,13 @@ generated: true
 
 # getInstance()
 
-`Calendar` 的 `getInstance` 是静态方法，不接收参数，返回 `Calendar`，共 4 个重载。
+`Calendar` 的 `getInstance` 是静态方法，返回 `Calendar`，共 4 个重载。
 
 ```java
 public static Calendar getInstance()
-public static Calendar getInstance(java.util.Locale aLocale)
+public static Calendar getInstance(java.util.Locale locale)
 public static Calendar getInstance(java.util.TimeZone zone)
-public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale aLocale)
+public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale locale)
 ```
 
 > 规范原文：Gets a calendar using the default time zone and locale. The Calendar returned is based on the current time in the default time zone with the default FORMAT locale
@@ -26,7 +26,7 @@ public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale aLo
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>aLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>the locale for the week data</dd>
 <dt><code>zone</code></dt>
 <dd>the time zone to use</dd>

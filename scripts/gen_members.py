@@ -118,7 +118,6 @@ def params_of(m):
 def structural_sentence(head, kind, slugs, mem, simple):
     """没有中文摘要时的一句中文：只描述签名结构，不猜语义"""
     name = head['name']
-    n = len(params_of(head))
     ret = plain(head.get('returns_type') or '')
     if kind == 'field':
         bits = [f'`{simple}` 的 `{name}` 字段', f'类型 `{ret}`']
@@ -131,9 +130,15 @@ def structural_sentence(head, kind, slugs, mem, simple):
         extra = f'共 {len(slugs)} 个重载' if len(slugs) > 1 else '只有一个重载'
         return f'`{simple}` 的构造器重载组，{extra}，参数形状见下面的签名块。'
     bits = [f'`{simple}` 的 `{name}` 是{"静态" if head.get("static") else "实例"}方法']
-    bits.append('不接收参数' if n == 0 else f'接收 {n} 个参数')
-    if ret and ret != 'void':
-        bits.append(f'返回 `{ret}`')
+    counts = {len(params_of(mem[s])) for s in slugs}
+    if len(counts) == 1:
+        n = counts.pop()
+        bits.append('不接收参数' if n == 0 else f'接收 {n} 个参数')
+    rets = {plain(mem[s].get('returns_type') or '') for s in slugs} - {''}
+    if len(rets) == 1:
+        only = next(iter(rets))
+        if only != 'void':
+            bits.append(f'返回 `{only}`')
     if len(slugs) > 1:
         bits.append(f'共 {len(slugs)} 个重载')
     return '，'.join(bits) + '。'
@@ -170,19 +175,49 @@ def param_block(cls, slugs, mem):
             + '\n'.join(rows) + '\n</dl>\n')
 
 
+def is_void(sig):
+    return re.search(r'\bvoid\s+\w+\s*\(', sig) is not None
+
+
 def returns_block(slugs, mem):
+    """返回值章节：没有返回值（void）就没有这一节。
+
+    混合重载（void + 非 void）逐个签名说清楚，别让「没有返回值」盖住有返回值的那几个。
+    """
+    non_void = [s for s in slugs if not is_void(mem[s]['signature'])]
+    if not non_void:
+        return ''
+    if len(non_void) < len(slugs):
+        bits = []
+        for s in slugs:
+            m = mem[s]
+            types = ', '.join(PN.type_of(p) for p in PN.sig_parts(m['signature']))
+            label = f"`{m['name']}({types})`"
+            r = clean(m.get('returns') or '')
+            if is_void(m['signature']):
+                bits.append(f'{label} 是 `void`')
+            elif r:
+                rt = plain(m.get('returns_type') or '')
+                bits.append(f'{label} 返回 `{rt}`：{shorten(r, 150)}')
+            else:
+                rt = plain(m.get('returns_type') or '')
+                bits.append(f'{label} 返回 `{rt}`')
+        return '## 返回值\n\n' + '；'.join(bits) + '。\n'
     docs = []
-    for s in slugs:
+    for s in non_void:
         r = clean(mem[s].get('returns') or '')
         if r and r not in docs:
             docs.append(r)
-    void = any(re.search(r'\bvoid\s+\w+\s*\(', mem[s]['signature']) for s in slugs)
-    if void and not docs:
-        return '## 返回值\n\n没有返回值（`void`），调用它只为产生副作用。\n'
     if not docs:
-        # javadoc 里没写 @return（老代码很常见），至少把返回类型说清楚
-        ret = plain(mem[slugs[0]].get('returns_type') or '')
-        return (f'## 返回值\n\n返回 `{ret}`。javadoc 没单独写 `@return`，语义见上面的规范原文。\n')
+        # javadoc 没写 @return：只报返回类型，不补废话
+        rets = []
+        for s in non_void:
+            rt = plain(mem[s].get('returns_type') or '')
+            if rt and rt not in rets:
+                rets.append(rt)
+        if not rets:
+            return ''
+        return '## 返回值\n\n返回 ' + ' 或 '.join(f'`{r}`' for r in rets) + '。\n'
     if len(docs) == 1:
         return f'## 返回值\n\n{shorten(docs[0], 300)}\n'
     return ('## 返回值\n\n' + '\n'.join(f'- {shorten(d, 200)}' for d in docs) + '\n')
@@ -240,7 +275,7 @@ def page(cls, simple, a, kind, slugs, mem, zh, fams):
     if kind == 'field':
         body.append('## 字段值\n\n' + (f'类型 `{plain(head.get("returns_type") or "")}`。'
                                      + ('标记为 `final`，赋值后不再改变。' if head.get('final') else '')) + '\n')
-    else:
+    elif kind != 'constructor':
         body.append(returns_block(slugs, mem))
     body.append(throws_block(slugs, mem))
     body.append('## 示例\n\n<!-- 示例待补 -->\n\n这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，'

@@ -32,10 +32,6 @@ public void scheduleAtFixedRate(java.util.TimerTask task, long delay, long perio
 <dd>delay in milliseconds before task is to be executed</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

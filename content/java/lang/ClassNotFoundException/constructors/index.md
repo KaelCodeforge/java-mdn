@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ClassNotFoundException()
-public ClassNotFoundException(String str)
-public ClassNotFoundException(String str, Throwable ex)
+public ClassNotFoundException(String string)
+public ClassNotFoundException(String string, Throwable exception)
 ```
 
 > 规范原文：Thrown when an application tries to load in a class through its string name using: &lt;ul&gt; &lt;li&gt;The forName method in class Class. &lt;li&gt;The findSystemClass method in class ClassLoader . &lt;li&gt;The loadClass method in class ClassLoader. &lt;/ul&gt; but no definition for the class with the specified name could be found. As of release 1.4, this exception has been retrofitted to confor…
@@ -25,15 +25,11 @@ public ClassNotFoundException(String str, Throwable ex)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
-<dt><code>ex</code></dt>
+<dt><code>exception</code></dt>
 <dd>the exception that was raised while loading the class</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

@@ -9,10 +9,10 @@ generated: true
 `SimpleTimeZone` 的构造器重载组，共 4 个重载，参数形状见下面的签名块。
 
 ```java
-public SimpleTimeZone(int rawOffset, String ID)
-public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime)
-public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime, int dstSavings)
-public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int startTimeMode, int endMonth, int endDay, int endDayOfWeek, int endTime, int endTimeMode, int dstSavings)
+public SimpleTimeZone(int rawOffset, String zoneId)
+public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime)
+public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime, int daylightSavings)
+public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int startTimeMode, int endMonth, int endDay, int endDayOfWeek, int endTime, int endTimeMode, int daylightSavings)
 ```
 
 > 规范原文：SimpleTimeZone is a concrete subclass of TimeZone that represents a time zone for use with a Gregorian calendar. The class holds an offset from GMT, called raw offset, and start and end rules for a daylight saving time schedule. Since it only holds single values for each, it cannot handle historical changes in the offset from GMT and the daylight saving schedule, except that the setStartYear metho…
@@ -28,7 +28,7 @@ public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, in
 <dl class="api-list">
 <dt><code>rawOffset</code></dt>
 <dd>The given base time zone offset from GMT</dd>
-<dt><code>ID</code></dt>
+<dt><code>zoneId</code></dt>
 <dd>The time zone ID which is given to this object</dd>
 <dt><code>startMonth</code></dt>
 <dd>The daylight saving time starting month. Month is a MONTH field value (0-based. e.g., 0 fo…</dd>
@@ -46,17 +46,13 @@ public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, in
 <dd>The daylight saving time ending day-of-week. See the class description for the special cas…</dd>
 <dt><code>endTime</code></dt>
 <dd>The daylight saving ending time in local wall clock time, (in milliseconds within the day)…</dd>
-<dt><code>dstSavings</code></dt>
+<dt><code>daylightSavings</code></dt>
 <dd>The amount of time in milliseconds saved during daylight saving time</dd>
 <dt><code>startTimeMode</code></dt>
 <dd>The mode of the start time specified by startTime</dd>
 <dt><code>endTimeMode</code></dt>
 <dd>The mode of the end time specified by endTime</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

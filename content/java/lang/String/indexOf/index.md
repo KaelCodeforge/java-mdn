@@ -9,22 +9,22 @@ compat: java.lang.String#indexOf
 
 ```java
 // 按子串查找
-public int indexOf(String str)
-public int indexOf(String str, int fromIndex)
-public int indexOf(String str, int beginIndex, int endIndex)
+public int indexOf(String string)
+public int indexOf(String string, int fromIndex)
+public int indexOf(String string, int beginIndex, int endIndex)
 
 // 按字符查找（参数按 Unicode code point 解释）
-public int indexOf(int ch)
-public int indexOf(int ch, int fromIndex)
-public int indexOf(int ch, int beginIndex, int endIndex)
+public int indexOf(int character)
+public int indexOf(int character, int fromIndex)
+public int indexOf(int character, int beginIndex, int endIndex)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>要查找的子串，按字面匹配，不认正则。<code>null</code> 抛 <code>NullPointerException</code>。</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>要查找的字符，按 Unicode code point 解释：可以直接传 <code>'a'</code>，也可以传 <code>0x1F600</code> 这种增补平面码点。</dd>
 <dt><code>fromIndex</code></dt>
 <dd>搜索起点下标，<strong>含</strong>该位置。负数按 0 处理；不小于 <code>length()</code> 时返回 <code>-1</code>（空子串例外，返回 <code>length()</code>）。</dd>
@@ -74,12 +74,12 @@ public int indexOf(int ch, int beginIndex, int endIndex)
 <span id="indexOf-String"></span>
 
 ```java
-public int indexOf(String str)
+public int indexOf(String string)
 ```
 
-朴素子串匹配：从下标 0 开始逐个位置尝试，把该位置起的字符与 `str` 一位一位比对，第一处全等就返回那个起始下标。整个过程不涉及正则，也没有任何预处理。
+朴素子串匹配：从下标 0 开始逐个位置尝试，把该位置起的字符与 `string` 一位一位比对，第一处全等就返回那个起始下标。整个过程不涉及正则，也没有任何预处理。
 
-边界情况：`str` 为空串返回 `0`；比本字符串长返回 `-1`；为 `null` 抛 `NullPointerException`。下标按代码单元计，`"你好世界".indexOf("世界")` 是 `2`。
+边界情况：`string` 为空串返回 `0`；比本字符串长返回 `-1`；为 `null` 抛 `NullPointerException`。下标按代码单元计，`"你好世界".indexOf("世界")` 是 `2`。
 
 ## 示例
 
@@ -122,7 +122,7 @@ System.out.println("\"axb\".matches(\"a.b\") -> " + "axb".matches("a.b"));
 <span id="indexOf-String-int"></span>
 
 ```java
-public int indexOf(String str, int fromIndex)
+public int indexOf(String string, int fromIndex)
 ```
 
 约束只加在**起点**上：匹配的第一个字符必须落在 `fromIndex` 或之后，但匹配本身可以一直延伸到字符串末尾。`"ababab".indexOf("bab", 1)` 就是 `1`——起点合规，尽管匹配覆盖了 `1..3`。
@@ -180,10 +180,10 @@ System.out.println("abc.indexOf(\"c\", 10) -> " + s11.indexOf("c", 10));
 <span id="indexOf-String-int-int"></span>
 
 ```java
-public int indexOf(String str, int beginIndex, int endIndex)
+public int indexOf(String string, int beginIndex, int endIndex)
 ```
 
-它在 `[beginIndex, endIndex)` 这段范围里找子串，判断标准是**整个子串得放得下**：命中位置 `i` 满足 `beginIndex <= i` 且 `i + str.length() <= endIndex`。所以 `"abcabc".indexOf("abc", 1, 5)` 是 `-1`——从 1 到 5 只有 `"bcab"`，装不下 3 个字符；把 `endIndex` 放到 6 就得到 `3`。
+它在 `[beginIndex, endIndex)` 这段范围里找子串，判断标准是**整个子串得放得下**：命中位置 `i` 满足 `beginIndex <= i` 且 `i + string.length() <= endIndex`。所以 `"abcabc".indexOf("abc", 1, 5)` 是 `-1`——从 1 到 5 只有 `"bcab"`，装不下 3 个字符；把 `endIndex` 放到 6 就得到 `3`。
 
 空子串直接返回 `beginIndex`：`indexOf("", 2, 3)` 返回 `2`。范围非法抛 `StringIndexOutOfBoundsException`，消息形如 `Range [0, 7) out of bounds for length 6`。
 
@@ -217,8 +217,8 @@ try {
 try {
     hay4.indexOf((String) null, 0, 3);
 } catch (NullPointerException e) {
-    System.out.println("str 为 null   -> NullPointerException");
-// => str 为 null   -> NullPointerException
+    System.out.println("string 为 null   -> NullPointerException");
+// => string 为 null   -> NullPointerException
 }
 System.out.println("只圈最后一个字符 -> " + hay4.indexOf("c", 5, 6));
 // => 只圈最后一个字符 -> 5
@@ -232,7 +232,7 @@ System.out.println("只圈最后一个字符 -> " + hay4.indexOf("c", 5, 6));
 <span id="indexOf-int"></span>
 
 ```java
-public int indexOf(int ch)
+public int indexOf(int character)
 ```
 
 参数写 `int` 是因为它在语义上是一个 Unicode code point。找不到的值（负数、`'z'` 不在串里）返回 `-1`，不抛异常；空串上永远 `-1`。
@@ -287,7 +287,7 @@ System.out.println("s7.indexOf(0xDE00, 2)  -> " + s7.indexOf(0xDE00, 2));
 <span id="indexOf-int-int"></span>
 
 ```java
-public int indexOf(int ch, int fromIndex)
+public int indexOf(int character, int fromIndex)
 ```
 
 `fromIndex` 是含头的窗口左边界，返回绝对下标。以 `"banana"` 查 `'a'` 为例：
@@ -342,12 +342,12 @@ System.out.println("s9.indexOf(0xDE00, 2)  -> " + s9.indexOf(0xDE00, 2));
 <span id="indexOf-int-int-int"></span>
 
 ```java
-public int indexOf(int ch, int beginIndex, int endIndex)
+public int indexOf(int character, int beginIndex, int endIndex)
 ```
 
 范围左闭右开：`"abcabc".indexOf('c', 0, 2)` 是 `-1`（`[0, 2)` 里只有 `'a'`、`'b'`），换成 `indexOf('c', 0, 3)` 才得到 `2`。空区间（`beginIndex == endIndex`）不算越界，直接返回 `-1`。
 
-`ch` 是 code point，代理对必须**整个**落在范围内才算命中：`"a😀b"` 的 `indexOf(0x1F600, 0, 2)` 是 `-1`（范围只到高代理），`indexOf(0x1F600, 0, 3)` 才是 `1`。
+`character` 是 code point，代理对必须**整个**落在范围内才算命中：`"a😀b"` 的 `indexOf(0x1F600, 0, 2)` 是 `-1`（范围只到高代理），`indexOf(0x1F600, 0, 3)` 才是 `1`。
 
 范围非法抛 `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类），消息形如 `Range [-1, 3) out of bounds for length 6`。这一点与 {{Jref java.lang.String#indexOf-int-int}} 的"越界返回 `-1`"不同：那个重载只有左边界，越界只是找不到；这个重载把右边界检查收进了库里，范围本身不合法就直接报错。
 

@@ -6,17 +6,17 @@ generated: true
 
 # insert()
 
-`StringBuffer` 的 `insert` 是实例方法，接收 2 个参数，返回 `StringBuffer`，共 12 个重载。
+`StringBuffer` 的 `insert` 是实例方法，返回 `StringBuffer`，共 12 个重载。
 
 ```java
-public StringBuffer insert(int dstOffset, CharSequence str)
-public StringBuffer insert(int dstOffset, CharSequence str, int start, int end)
-public StringBuffer insert(int offset, Object obj)
-public StringBuffer insert(int offset, String str)
+public StringBuffer insert(int destinationOffset, CharSequence charSequence)
+public StringBuffer insert(int destinationOffset, CharSequence charSequence, int start, int end)
+public StringBuffer insert(int offset, Object object)
+public StringBuffer insert(int offset, String string)
 public StringBuffer insert(int offset, boolean value)
-public StringBuffer insert(int offset, char ch)
-public StringBuffer insert(int offset, char[] str)
-public StringBuffer insert(int index, char[] str, int offset, int len)
+public StringBuffer insert(int offset, char character)
+public StringBuffer insert(int offset, char[] string)
+public StringBuffer insert(int index, char[] string, int offset, int length)
 ```
 
 共 12 个重载，上面列的是前 8 个，其余形状同类。
@@ -26,9 +26,9 @@ public StringBuffer insert(int index, char[] str, int offset, int len)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>dstOffset</code></dt>
+<dt><code>destinationOffset</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>str</code></dt>
+<dt><code>charSequence</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>start</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
@@ -36,21 +36,23 @@ public StringBuffer insert(int index, char[] str, int offset, int len)
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>offset</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>string</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>value</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>index</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>len</code></dt>
+<dt><code>length</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `StringBuffer`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `StringBuffer`。
 
 ## 异常
 

@@ -11,7 +11,7 @@ compat: java.util.ArrayList#replaceAll
 public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
 
-和 `forEach` 的区别是：「我想改每个元素」这件事用 `replaceAll` 表达得更准确——它明确承诺把 `apply` 的返回值写回去。长度不变、顺序不变。
+和 `forEach` 的区别是：「我想改每个元素」这件事用 `replaceAll` 表达得更准确——它明确承诺把 `apply` 的返回值写回去。长度不变、顺序不变；函数返回 `null` 是允许的，那些位置就变成 `null`。
 
 ## 参数
 
@@ -19,12 +19,6 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 <dt><code>operator</code></dt>
 <dd>映射函数：输入旧元素、输出新元素，类型必须相同（<code>UnaryOperator&lt;E&gt;</code>，不是 <code>Function</code>）。不能修改这个列表本身，否则抛 <code>ConcurrentModificationException</code>。</dd>
 </dl>
-
-## 返回值
-
-没有返回值。列表被就地修改。
-
-**函数返回 `null` 是允许的**——那些位置就变成 `null` 了。
 
 ## 示例
 

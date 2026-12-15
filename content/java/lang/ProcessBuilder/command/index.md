@@ -6,7 +6,7 @@ generated: true
 
 # command()
 
-`ProcessBuilder` 的 `command` 是实例方法，不接收参数，返回 `List<String>`，共 3 个重载。
+`ProcessBuilder` 的 `command` 是实例方法，共 3 个重载。
 
 ```java
 public List<String> command()

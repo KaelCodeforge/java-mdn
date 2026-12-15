@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `from` 是静态方法，接收 1 个参数，返回 `GregorianCalendar`。
 
 ```java
-public static GregorianCalendar from(java.time.ZonedDateTime zdt)
+public static GregorianCalendar from(java.time.ZonedDateTime zonedDateTime)
 ```
 
 > 规范原文：Obtains an instance of GregorianCalendar with the default locale from a ZonedDateTime object. Since ZonedDateTime does not support a Julian-Gregorian cutover date and uses ISO calendar system, the return GregorianCalendar is a pure Gregorian calendar and uses ISO 8601 standard for week definitions, which has MONDAY as the Calendar#getFirstDayOfWeek() FirstDayOfWeek and 4 as the value of the Minima…
@@ -19,7 +19,7 @@ public static GregorianCalendar from(java.time.ZonedDateTime zdt)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>zdt</code></dt>
+<dt><code>zonedDateTime</code></dt>
 <dd>the zoned date-time object to convert</dd>
 </dl>
 

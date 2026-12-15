@@ -5,10 +5,10 @@ compat: java.util.Objects#isNull
 
 # isNull()
 
-`Objects` 的 **`isNull`** 判断一个引用是不是 `null`，等价于 `obj == null`，但可以作为方法引用传递。
+`Objects` 的 **`isNull`** 判断一个引用是不是 `null`，等价于 `object == null`，但可以作为方法引用传递。
 
 ```java
-public static boolean isNull(Object obj)
+public static boolean isNull(Object object)
 ```
 
 单独写 `== null` 完全够用；`isNull` 的用处主要在**函数式场景**——`filter(Objects::isNull)`、`removeIf(Objects::isNull)` 这种地方，一个方法引用比 lambda 更短。
@@ -16,7 +16,7 @@ public static boolean isNull(Object obj)
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要检查的引用，可以是任何类型，包括 <code>null</code> 本身。</dd>
 </dl>
 
@@ -24,7 +24,7 @@ public static boolean isNull(Object obj)
 
 | 情况 | 返回值 |
 |---|---|
-| `obj` 是 `null` | `true` |
+| `object` 是 `null` | `true` |
 | 否则 | `false` |
 
 ## 示例
@@ -40,7 +40,7 @@ System.out.println("非 null: " + Objects.isNull("有东西"));
 ```
 <!-- /doctest -->
 
-结果和 `obj == null` 完全一致，它是个语义化包装。
+结果和 `object == null` 完全一致，它是个语义化包装。
 
 **作为方法引用**
 

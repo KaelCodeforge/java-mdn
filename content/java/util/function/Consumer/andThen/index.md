@@ -27,7 +27,7 @@ public Consumer<T> andThen(java.util.function.Consumer<? super T> consumer)
 
 ## 返回值
 
-返回 `Consumer<T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Consumer<T>`。
 
 ## 示例
 

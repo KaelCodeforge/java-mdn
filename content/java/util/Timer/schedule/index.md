@@ -6,7 +6,7 @@ generated: true
 
 # schedule()
 
-`Timer` 的 `schedule` 是实例方法，接收 2 个参数，共 4 个重载。
+`Timer` 的 `schedule` 是实例方法，共 4 个重载。
 
 ```java
 public void schedule(java.util.TimerTask task, java.util.Date time)
@@ -37,10 +37,6 @@ public void schedule(java.util.TimerTask task, long delay, long period)
 <dt><code>delay</code></dt>
 <dd>delay in milliseconds before task is to be executed</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

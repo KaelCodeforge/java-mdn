@@ -6,7 +6,7 @@ generated: true
 
 # subMap()
 
-`TreeMap` 的 `subMap` 是实例方法，接收 2 个参数，返回 `SortedMap<K, V>`，共 2 个重载。
+`TreeMap` 的 `subMap` 是实例方法，共 2 个重载。
 
 ```java
 public SortedMap<K, V> subMap(K fromKey, K toKey)
@@ -30,7 +30,7 @@ public NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, bool
 
 ## 返回值
 
-返回 `SortedMap<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedMap<K, V>` 或 `NavigableMap<K, V>`。
 
 ## 异常
 

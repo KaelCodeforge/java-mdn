@@ -14,10 +14,6 @@ public void checkSetFactory()
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to set the socket factory used by ServerSocket or Socket, or the stream handler factory used by URL. This method calls checkPermission with the RuntimePermission("setFactory") permission. If you override this method, then you should make a call to super.checkSetFactory at the point the overridden method would normally throw an excepti…
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

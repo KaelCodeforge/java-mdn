@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public GregorianCalendar()
-public GregorianCalendar(java.util.Locale aLocale)
+public GregorianCalendar(java.util.Locale locale)
 public GregorianCalendar(java.util.TimeZone zone)
-public GregorianCalendar(java.util.TimeZone zone, java.util.Locale aLocale)
+public GregorianCalendar(java.util.TimeZone zone, java.util.Locale locale)
 public GregorianCalendar(int year, int month, int dayOfMonth)
 public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute)
 public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute, int second)
@@ -29,7 +29,7 @@ public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>aLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>the given locale</dd>
 <dt><code>zone</code></dt>
 <dd>the given time zone</dd>
@@ -46,10 +46,6 @@ public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int
 <dt><code>second</code></dt>
 <dd>the value used to set the SECOND calendar field in the calendar</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

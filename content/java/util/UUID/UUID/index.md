@@ -9,7 +9,7 @@ generated: true
 `UUID` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public UUID(long mostSigBits, long leastSigBits)
+public UUID(long mostSignificantBits, long leastSignificantBits)
 ```
 
 > 规范原文：Constructs a new UUID using the specified data. mostSigBits is used for the most significant 64 bits of the UUID and leastSigBits becomes the least significant 64 bits of the UUID
@@ -19,15 +19,11 @@ public UUID(long mostSigBits, long leastSigBits)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>mostSigBits</code></dt>
+<dt><code>mostSignificantBits</code></dt>
 <dd>The most significant bits of the UUID</dd>
-<dt><code>leastSigBits</code></dt>
+<dt><code>leastSignificantBits</code></dt>
 <dd>The least significant bits of the UUID</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

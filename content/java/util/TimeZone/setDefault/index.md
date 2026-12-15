@@ -23,10 +23,6 @@ public static void setDefault(java.util.TimeZone zone)
 <dd>the new default TimeZone, or null</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

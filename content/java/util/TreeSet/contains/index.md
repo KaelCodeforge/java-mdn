@@ -9,7 +9,7 @@ generated: true
 `TreeSet` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean contains(Object obj)
+public boolean contains(Object object)
 ```
 
 > 规范原文：Returns true if this set contains the specified element. More formally, returns true if and only if this set contains an element e such that (o==null ? e==null : o.equals(e))
@@ -19,7 +19,7 @@ public boolean contains(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>object to be checked for containment in this set</dd>
 </dl>
 

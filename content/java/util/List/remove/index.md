@@ -8,10 +8,10 @@ generated: true
 
 按元素删第一个匹配的，或按下标删并返回被删的元素
 
-`List` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`List` 的 `remove` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public abstract boolean remove(Object obj)
+public abstract boolean remove(Object object)
 public abstract E remove(int index)
 ```
 
@@ -20,7 +20,7 @@ public abstract E remove(int index)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>index</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
@@ -28,7 +28,7 @@ public abstract E remove(int index)
 
 ## 返回值
 
-返回 `boolean`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `boolean` 或 `E`。
 
 ## 示例
 

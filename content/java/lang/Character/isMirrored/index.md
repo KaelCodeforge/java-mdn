@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isMirrored` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isMirrored(char ch)
+public static boolean isMirrored(char character)
 public static boolean isMirrored(int codePoint)
 ```
 
@@ -22,7 +22,7 @@ public static boolean isMirrored(int codePoint)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>char for which the mirrored property is requested</dd>
 <dt><code>codePoint</code></dt>
 <dd>the character (Unicode code point) to be tested</dd>

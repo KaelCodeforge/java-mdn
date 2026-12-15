@@ -9,7 +9,7 @@ generated: true
 `StringBuffer` 的 `getChars` 是实例方法，接收 4 个参数。
 
 ```java
-public void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)
+public void getChars(int sourceBegin, int sourceEnd, char[] destination, int destinationBegin)
 ```
 
 ## 参数
@@ -17,19 +17,15 @@ public void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>srcBegin</code></dt>
+<dt><code>sourceBegin</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>srcEnd</code></dt>
+<dt><code>sourceEnd</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>dst</code></dt>
+<dt><code>destination</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>dstBegin</code></dt>
+<dt><code>destinationBegin</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

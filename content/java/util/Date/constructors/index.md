@@ -10,10 +10,10 @@ generated: true
 
 ```java
 public Date()
-public Date(String str)
+public Date(String string)
 public Date(int year, int month, int date)
-public Date(int year, int month, int date, int hrs, int min)
-public Date(int year, int month, int date, int hrs, int min, int sec)
+public Date(int year, int month, int date, int hours, int minutes)
+public Date(int year, int month, int date, int hours, int minutes, int seconds)
 public Date(long date)
 ```
 
@@ -28,7 +28,7 @@ public Date(long date)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>a string representation of the date</dd>
 <dt><code>year</code></dt>
 <dd>the year minus 1900</dd>
@@ -36,17 +36,13 @@ public Date(long date)
 <dd>the month between 0-11</dd>
 <dt><code>date</code></dt>
 <dd>the day of the month between 1-31</dd>
-<dt><code>hrs</code></dt>
+<dt><code>hours</code></dt>
 <dd>the hours between 0-23</dd>
-<dt><code>min</code></dt>
+<dt><code>minutes</code></dt>
 <dd>the minutes between 0-59</dd>
-<dt><code>sec</code></dt>
+<dt><code>seconds</code></dt>
 <dd>the seconds between 0-59</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

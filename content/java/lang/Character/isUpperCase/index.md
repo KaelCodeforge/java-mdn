@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isUpperCase` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isUpperCase(char ch)
+public static boolean isUpperCase(char character)
 public static boolean isUpperCase(int codePoint)
 ```
 
@@ -22,7 +22,7 @@ public static boolean isUpperCase(int codePoint)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the character to be tested</dd>
 <dt><code>codePoint</code></dt>
 <dd>the character (Unicode code point) to be tested</dd>

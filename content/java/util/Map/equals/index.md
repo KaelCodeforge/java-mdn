@@ -11,7 +11,7 @@ generated: true
 `Map` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public abstract boolean equals(Object obj)
+public abstract boolean equals(Object object)
 ```
 
 ## 参数
@@ -19,13 +19,13 @@ public abstract boolean equals(Object obj)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `boolean`。
 
 ## 示例
 

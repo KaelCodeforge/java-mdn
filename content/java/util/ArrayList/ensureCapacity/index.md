@@ -8,7 +8,7 @@ compat: java.util.ArrayList#ensureCapacity
 `ArrayList` 的 **`ensureCapacity`** 先把底层数组撑到至少这么大，避免后续连续 `add` 时反复扩容。
 
 ```java
-public void ensureCapacity(int minCapacity)
+public void ensureCapacity(int minimumCapacity)
 ```
 
 它的参数是**容量**，不是 `size`，也不会改变 `size()`——撑完还是那么多元素，只是「还有多少空位」变多了。
@@ -26,13 +26,9 @@ public void ensureCapacity(int minCapacity)
 ## 参数
 
 <dl class="api-list">
-<dt><code>minCapacity</code></dt>
+<dt><code>minimumCapacity</code></dt>
 <dd>期望的最小容量。比当前容量小的话什么都不做，也不会缩容（缩容用 {{Jref java.util.ArrayList#trimToSize}}）。传负数等于传 0。</dd>
 </dl>
-
-## 返回值
-
-没有返回值，也不抛异常。
 
 ## 示例
 

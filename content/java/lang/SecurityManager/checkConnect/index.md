@@ -6,7 +6,7 @@ generated: true
 
 # checkConnect()
 
-`SecurityManager` 的 `checkConnect` 是实例方法，接收 2 个参数，共 2 个重载。
+`SecurityManager` 的 `checkConnect` 是实例方法，共 2 个重载。
 
 ```java
 public void checkConnect(String host, int port)
@@ -29,10 +29,6 @@ public void checkConnect(String host, int port, Object context)
 <dt><code>context</code></dt>
 <dd>a system-dependent security context</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

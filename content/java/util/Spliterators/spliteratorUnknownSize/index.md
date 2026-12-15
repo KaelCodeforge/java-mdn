@@ -6,7 +6,7 @@ generated: true
 
 # spliteratorUnknownSize()
 
-`Spliterators` 的 `spliteratorUnknownSize` 是静态方法，接收 2 个参数，返回 `Spliterator<T>`，共 4 个重载。
+`Spliterators` 的 `spliteratorUnknownSize` 是静态方法，接收 2 个参数，共 4 个重载。
 
 ```java
 public static Spliterator<T> spliteratorUnknownSize(java.util.Iterator<? extends T> iterator, int characteristics)

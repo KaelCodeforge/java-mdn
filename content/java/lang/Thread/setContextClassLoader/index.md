@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setContextClassLoader` 是实例方法，接收 1 个参数。
 
 ```java
-public void setContextClassLoader(ClassLoader cl)
+public void setContextClassLoader(ClassLoader classLoader)
 ```
 
 > 规范原文：Sets the context ClassLoader for this Thread. The context ClassLoader can be set when a thread is created, and allows the creator of the thread to provide the appropriate class loader, through getContextClassLoader, to code running in the thread when loading classes and resources. If a security manager is present, its checkPermission method is invoked with a RuntimePermission("setContextClassLoade…
@@ -19,13 +19,9 @@ public void setContextClassLoader(ClassLoader cl)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>cl</code></dt>
+<dt><code>classLoader</code></dt>
 <dd>the context ClassLoader for this Thread, or null indicating the system class loader (or, f…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

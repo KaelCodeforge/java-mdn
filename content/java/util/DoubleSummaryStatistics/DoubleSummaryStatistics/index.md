@@ -14,10 +14,6 @@ public DoubleSummaryStatistics()
 
 > 规范原文：A state object for collecting statistics such as count, min, max, sum, and average. This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of doubles with: &lt;pre&gt; DoubleSummaryStatistics stats = doubleStream.collect(DoubleSummaryStatistics::new, DoubleSummaryStatistics::accept, DoubleSummaryStatistics::combine); &lt;/…
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 示例
 
 <!-- 示例待补 -->

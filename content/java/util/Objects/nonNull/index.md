@@ -5,10 +5,10 @@ compat: java.util.Objects#nonNull
 
 # nonNull()
 
-`Objects` 的 **`nonNull`** 判断一个引用不是 `null`，等价于 `obj != null`。
+`Objects` 的 **`nonNull`** 判断一个引用不是 `null`，等价于 `object != null`。
 
 ```java
-public static boolean nonNull(Object obj)
+public static boolean nonNull(Object object)
 ```
 
 和 {{Jref java.util.Objects#isNull}} 完全对称，主要价值是能写成方法引用：`filter(Objects::nonNull)` 比 `filter(x -> x != null)` 短，而且意思一样清楚。
@@ -16,7 +16,7 @@ public static boolean nonNull(Object obj)
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要检查的引用，可以是任何类型，包括 <code>null</code>。</dd>
 </dl>
 
@@ -24,8 +24,8 @@ public static boolean nonNull(Object obj)
 
 | 情况 | 返回值 |
 |---|---|
-| `obj` 不是 `null` | `true` |
-| `obj` 是 `null` | `false` |
+| `object` 不是 `null` | `true` |
+| `object` 是 `null` | `false` |
 
 ## 示例
 

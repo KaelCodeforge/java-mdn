@@ -6,11 +6,11 @@ generated: true
 
 # remove()
 
-`ArrayDeque` 的 `remove` 是实例方法，不接收参数，返回 `E`，共 2 个重载。
+`ArrayDeque` 的 `remove` 是实例方法，共 2 个重载。
 
 ```java
 public E remove()
-public boolean remove(Object obj)
+public boolean remove(Object object)
 ```
 
 > 规范原文：Retrieves and removes the head of the queue represented by this deque. This method differs from poll only in that it throws an exception if this deque is empty. This method is equivalent to #removeFirst
@@ -22,7 +22,7 @@ public boolean remove(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to be removed from this deque, if present</dd>
 </dl>
 

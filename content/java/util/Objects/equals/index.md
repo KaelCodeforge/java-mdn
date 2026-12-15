@@ -5,26 +5,26 @@ compat: java.util.Objects#equals
 
 # equals()
 
-`Objects` 的 **`equals`** 是「两边都可能是 `null`」的安全版 `equals`：`obj.equals(other)` 在 `obj` 为 `null` 时直接崩，`Objects.equals(obj, other)` 不会。
+`Objects` 的 **`equals`** 是「两边都可能是 `null`」的安全版 `equals`：`object.equals(other)` 在 `object` 为 `null` 时直接崩，`Objects.equals(object, other)` 不会。
 
 ```java
-public static boolean equals(Object obj, Object other)
+public static boolean equals(Object object, Object other)
 ```
 
 它的实现就是两行：
 
 ```java
-public static boolean equals(Object obj, Object other) {
-    return (obj == other) || (obj != null && obj.equals(other));
+public static boolean equals(Object object, Object other) {
+    return (object == other) || (object != null && object.equals(other));
 }
 ```
 
-先比引用（同一个对象省一次 `equals`），再判 `obj` 非空后调 `obj.equals(other)`。所以判断规则完全由 `obj` 的 `equals` 决定。
+先比引用（同一个对象省一次 `equals`），再判 `object` 非空后调 `object.equals(other)`。所以判断规则完全由 `object` 的 `equals` 决定。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>第一个对象，可以为 <code>null</code>。<strong>判定规则用的是它的 <code>equals</code></strong>。</dd>
 <dt><code>other</code></dt>
 <dd>第二个对象，可以为 <code>null</code>。</dd>
@@ -36,10 +36,10 @@ public static boolean equals(Object obj, Object other) {
 |---|---|
 | 两个都是 `null` | `true` |
 | 只有一个是 `null` | `false` |
-| 同一个对象（`obj == other`） | `true` |
-| 否则 | `obj.equals(other)` 的结果 |
+| 同一个对象（`object == other`） | `true` |
+| 否则 | `object.equals(other)` 的结果 |
 
-注意 `equals` 不对称是个真问题：`obj` 的 `equals` 认为相等、`other` 的 `equals` 认为不等时，`Objects.equals(obj, other)` 和 `Objects.equals(other, obj)` 结果会不一样。所以自己写 `equals` 时参数类型要用具体类或接口，别用 `Object` 随便兼容。
+注意 `equals` 不对称是个真问题：`object` 的 `equals` 认为相等、`other` 的 `equals` 认为不等时，`Objects.equals(object, other)` 和 `Objects.equals(other, object)` 结果会不一样。所以自己写 `equals` 时参数类型要用具体类或接口，别用 `Object` 随便兼容。
 
 ## 示例
 
@@ -64,10 +64,10 @@ System.out.println("值对象相同: " + Objects.equals(new Point(1, 2), new Poi
 
 ```java
 @Override
-public boolean equals(Object obj) {
-    if (this == obj) return true;
-    if (!(obj instanceof Point)) return false;
-    Point p = (Point) obj;
+public boolean equals(Object object) {
+    if (this == object) return true;
+    if (!(object instanceof Point)) return false;
+    Point p = (Point) object;
     return x == p.x && Objects.equals(name, p.name);   // name 可能是 null
 }
 ```

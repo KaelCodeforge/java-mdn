@@ -9,13 +9,13 @@ compat: java.lang.Integer#valueOf
 
 ```java
 public static Integer valueOf(int value)
-public static Integer valueOf(String str) throws NumberFormatException
-public static Integer valueOf(String str, int radix) throws NumberFormatException
+public static Integer valueOf(String string) throws NumberFormatException
+public static Integer valueOf(String string, int radix) throws NumberFormatException
 ```
 
 ## 参数
 
-`value` —— 待装箱的值；`str` —— 数字字符串；`radix` —— 解析进制（`valueOf("ff", 16)` 得 255）。
+`value` —— 待装箱的值；`string` —— 数字字符串；`radix` —— 解析进制（`valueOf("ff", 16)` 得 255）。
 
 ## 返回值
 

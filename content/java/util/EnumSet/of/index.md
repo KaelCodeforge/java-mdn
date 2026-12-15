@@ -6,7 +6,7 @@ generated: true
 
 # of()
 
-`EnumSet` 的 `of` 是静态方法，接收 1 个参数，返回 `EnumSet<E>`，共 6 个重载。
+`EnumSet` 的 `of` 是静态方法，返回 `EnumSet<E>`，共 6 个重载。
 
 ```java
 public static EnumSet<E> of(E element)

@@ -6,7 +6,7 @@ generated: true
 
 # getBundle()
 
-`ResourceBundle` 的 `getBundle` 是静态方法，接收 1 个参数，返回 `ResourceBundle`，共 6 个重载。
+`ResourceBundle` 的 `getBundle` 是静态方法，返回 `ResourceBundle`，共 6 个重载。
 
 ```java
 public static ResourceBundle getBundle(String baseName)

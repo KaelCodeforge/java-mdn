@@ -14,10 +14,6 @@ public static void dumpStack()
 
 > 规范原文：Prints a stack trace of the current thread to the standard error stream. This method is used only for debugging
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

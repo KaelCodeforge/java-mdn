@@ -13,7 +13,7 @@ public byte[] getBytes(Charset charset)
 public byte[] getBytes(String charsetName) throws UnsupportedEncodingException
 
 @Deprecated
-public void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin)
+public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)
 ```
 
 **字符集三选一**
@@ -188,29 +188,29 @@ try {
 
 ```java
 @Deprecated
-public void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin)
+public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)
 ```
 
 它做的事是逐字符截断后写进目标数组：
 
 ```java
-dst[dstBegin + i] = (byte) charAt(srcBegin + i);
+destination[destinationBegin + i] = (byte) charAt(sourceBegin + i);
 ```
 
 也就是只留每个 `char` 的低 8 位。这**不是编码**：`中` 是 `U+4E2D`，只剩 `0x2D`，高 8 位的信息直接丢了，所以任何非 ASCII 字符都无法正确表示。已用 `getBytes()` 系列取代它。
 
-区间参数与其它重载不同：`srcBegin` / `srcEnd` 是**字符下标**（起点 + 终点，左闭右开），而每个字符恰好写 1 个字节，所以 `dst` 至少要空出 `srcEnd - srcBegin` 个位置。
+区间参数与其它重载不同：`sourceBegin` / `sourceEnd` 是**字符下标**（起点 + 终点，左闭右开），而每个字符恰好写 1 个字节，所以 `destination` 至少要空出 `sourceEnd - sourceBegin` 个位置。
 
-异常：`srcBegin`、`srcEnd` 越界或 `srcBegin > srcEnd` 抛 `StringIndexOutOfBoundsException`；`dst` 为 `null` 抛 `NullPointerException`；`dst` 空间不够抛 `ArrayIndexOutOfBoundsException`。
+异常：`sourceBegin`、`sourceEnd` 越界或 `sourceBegin > sourceEnd` 抛 `StringIndexOutOfBoundsException`；`destination` 为 `null` 抛 `NullPointerException`；`destination` 空间不够抛 `ArrayIndexOutOfBoundsException`。
 
-同样的活现在这么写：`s.substring(srcBegin, srcEnd).getBytes(StandardCharsets.US_ASCII)`——意图清楚，不必解释位截断。
+同样的活现在这么写：`s.substring(sourceBegin, sourceEnd).getBytes(StandardCharsets.US_ASCII)`——意图清楚，不必解释位截断。
 
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-legacy -->
 ```java
-byte[] dst = new byte[6];
-"hello".getBytes(0, 3, dst, 1);
-System.out.println("dst            -> " + Arrays.toString(dst));
-// => dst            -> [0, 104, 101, 108, 0, 0]
+byte[] destination = new byte[6];
+"hello".getBytes(0, 3, destination, 1);
+System.out.println("destination            -> " + Arrays.toString(destination));
+// => destination            -> [0, 104, 101, 108, 0, 0]
 byte[] one = new byte[2];
 "\u4e2d".getBytes(0, 1, one, 0);
 System.out.println("'中' 被截断成  -> " + Arrays.toString(one));
@@ -218,8 +218,8 @@ System.out.println("'中' 被截断成  -> " + Arrays.toString(one));
 try {
     "hello".getBytes(0, 3, new byte[1], 0);
 } catch (ArrayIndexOutOfBoundsException e) {
-    System.out.println("dst 太短       -> ArrayIndexOutOfBoundsException");
-// => dst 太短       -> ArrayIndexOutOfBoundsException
+    System.out.println("destination 太短       -> ArrayIndexOutOfBoundsException");
+// => destination 太短       -> ArrayIndexOutOfBoundsException
 }
 ```
 <!-- /doctest -->

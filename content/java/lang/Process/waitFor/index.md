@@ -6,7 +6,7 @@ generated: true
 
 # waitFor()
 
-`Process` 的 `waitFor` 是实例方法，不接收参数，返回 `int`，共 2 个重载。
+`Process` 的 `waitFor` 是实例方法，共 2 个重载。
 
 ```java
 public abstract int waitFor()

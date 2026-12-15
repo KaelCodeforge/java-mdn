@@ -10,7 +10,7 @@ compat: java.util.Arrays#fill
 ```java
 public static void fill(int[] array, int value)
 public static void fill(int[] array, int fromIndex, int toIndex, int value)
-public static void fill(Object[] array, Object obj)
+public static void fill(Object[] array, Object object)
 ```
 
 共 18 个重载：9 个类型（8 个基本类型 + `Object[]`）各有一个全数组版和一个区间版。
@@ -21,14 +21,10 @@ public static void fill(Object[] array, Object obj)
 <dt><code>array</code></dt>
 <dd>要填充的数组，就地修改。</dd>
 <dt><code>value</code></dt>
-<dd>填进去的值（<code>char[]</code> 的签名里写作 <code>ch</code>，<code>Object[]</code> 写作 <code>obj</code>，是同一个参数在不同类型版本的叫法）。对象数组里所有位置都指向<strong>同一个</strong>对象。</dd>
+<dd>填进去的值（<code>char[]</code> 的签名里写作 <code>character</code>，<code>Object[]</code> 写作 <code>object</code>，是同一个参数在不同类型版本的叫法）。对象数组里所有位置都指向<strong>同一个</strong>对象。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>填充范围，半开区间 <code>[fromIndex, toIndex)</code>。区间外保持原值。</dd>
 </dl>
-
-## 返回值
-
-没有返回值，改的是传入的数组。
 
 `fill` 最常见的用途是给新数组设初值——`new int[10]` 里全是 `0`，但业务上往往要 `-1`；另一个用途是复用同一个数组前把它清干净（`fill(array, 0)` 或 `fill(array, null)`）。
 

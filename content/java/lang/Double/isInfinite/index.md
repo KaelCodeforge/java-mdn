@@ -6,7 +6,7 @@ generated: true
 
 # isInfinite()
 
-`Double` 的 `isInfinite` 是实例方法，不接收参数，返回 `boolean`，共 2 个重载。
+`Double` 的 `isInfinite` 是实例方法，返回 `boolean`，共 2 个重载。
 
 ```java
 public boolean isInfinite()

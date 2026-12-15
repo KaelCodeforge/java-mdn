@@ -6,7 +6,7 @@ generated: true
 
 # scalb()
 
-`Math` 的 `scalb` 是静态方法，接收 2 个参数，返回 `double`，共 2 个重载。
+`Math` 的 `scalb` 是静态方法，接收 2 个参数，共 2 个重载。
 
 ```java
 public static double scalb(double value, int scaleFactor)

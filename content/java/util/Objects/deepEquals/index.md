@@ -8,15 +8,15 @@ compat: java.util.Objects#deepEquals
 `Objects` 的 **`deepEquals`** 是 `Objects.equals` 的数组感知版本：参数是数组时按**内容**逐层比较，而不是比引用。
 
 ```java
-public static boolean deepEquals(Object obj, Object other)
+public static boolean deepEquals(Object object, Object other)
 ```
 
-`Objects.equals(obj, other)` 内部调的是 `obj.equals(other)`，而数组不重写 `equals`——两个内容相同的 `int[]` 会判为不相等。`deepEquals` 遇到数组就转给 `Arrays.deepEquals`，能把嵌套数组一层层比下去。
+`Objects.equals(object, other)` 内部调的是 `object.equals(other)`，而数组不重写 `equals`——两个内容相同的 `int[]` 会判为不相等。`deepEquals` 遇到数组就转给 `Arrays.deepEquals`，能把嵌套数组一层层比下去。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>第一个对象，可以是数组、普通对象或 <code>null</code>。</dd>
 <dt><code>other</code></dt>
 <dd>第二个对象，可以是数组、普通对象或 <code>null</code>。</dd>

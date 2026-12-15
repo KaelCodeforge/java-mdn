@@ -14,10 +14,6 @@ public Observable()
 
 > 规范原文：This class represents an observable object, or "data" in the model-view paradigm. It can be subclassed to represent an object that the application wants to have observed. An observable object can have one or more observers. An observer may be any object that implements interface Observer. After an observable instance changes, an application calling the Observable's notifyObservers method causes al…
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 示例
 
 <!-- 示例待补 -->

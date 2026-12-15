@@ -228,7 +228,7 @@ public class NewTextApi {
         try {
             hay4.indexOf((String) null, 0, 3);
         } catch (NullPointerException e) {
-            System.out.println("str 为 null   -> NullPointerException");
+            System.out.println("string 为 null   -> NullPointerException");
         }
         System.out.println("只圈最后一个字符 -> " + hay4.indexOf("c", 5, 6));
 

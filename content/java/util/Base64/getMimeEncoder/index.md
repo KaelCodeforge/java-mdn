@@ -6,7 +6,7 @@ generated: true
 
 # getMimeEncoder()
 
-`Base64` 的 `getMimeEncoder` 是静态方法，不接收参数，返回 `Base64.Encoder`，共 2 个重载。
+`Base64` 的 `getMimeEncoder` 是静态方法，返回 `Base64.Encoder`，共 2 个重载。
 
 ```java
 public static Base64.Encoder getMimeEncoder()

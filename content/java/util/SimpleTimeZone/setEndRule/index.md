@@ -6,7 +6,7 @@ generated: true
 
 # setEndRule()
 
-`SimpleTimeZone` 的 `setEndRule` 是实例方法，接收 3 个参数，共 3 个重载。
+`SimpleTimeZone` 的 `setEndRule` 是实例方法，共 3 个重载。
 
 ```java
 public void setEndRule(int endMonth, int endDay, int endTime)
@@ -36,10 +36,6 @@ public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime, 
 <dt><code>after</code></dt>
 <dd>If true, this rule selects the first endDayOfWeek on or after endDay. If false, this rule…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

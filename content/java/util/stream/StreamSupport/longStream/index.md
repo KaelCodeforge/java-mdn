@@ -8,7 +8,7 @@ generated: true
 
 把 Spliterator.OfLong 包成 LongStream
 
-`StreamSupport` 的 `longStream` 是静态方法，接收 2 个参数，返回 `LongStream`，共 2 个重载。
+`StreamSupport` 的 `longStream` 是静态方法，返回 `LongStream`，共 2 个重载。
 
 ```java
 public static LongStream longStream(java.util.Spliterator.OfLong spliterator, boolean parallel)

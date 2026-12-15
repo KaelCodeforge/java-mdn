@@ -6,7 +6,7 @@ generated: true
 
 # nextLong()
 
-`Scanner` 的 `nextLong` 是实例方法，不接收参数，返回 `long`，共 2 个重载。
+`Scanner` 的 `nextLong` 是实例方法，返回 `long`，共 2 个重载。
 
 ```java
 public long nextLong()

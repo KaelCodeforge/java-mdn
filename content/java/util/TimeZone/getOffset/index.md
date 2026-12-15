@@ -6,7 +6,7 @@ generated: true
 
 # getOffset()
 
-`TimeZone` 的 `getOffset` 是实例方法，接收 6 个参数，返回 `int`，共 2 个重载。
+`TimeZone` 的 `getOffset` 是实例方法，返回 `int`，共 2 个重载。
 
 ```java
 public abstract int getOffset(int era, int year, int month, int day, int dayOfWeek, int milliseconds)

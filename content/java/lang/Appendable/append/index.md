@@ -6,12 +6,12 @@ generated: true
 
 # append()
 
-`Appendable` 的 `append` 是实例方法，接收 1 个参数，返回 `Appendable`，共 3 个重载。
+`Appendable` 的 `append` 是实例方法，返回 `Appendable`，共 3 个重载。
 
 ```java
-public abstract Appendable append(CharSequence str)
-public abstract Appendable append(CharSequence str, int start, int end)
-public abstract Appendable append(char ch)
+public abstract Appendable append(CharSequence charSequence)
+public abstract Appendable append(CharSequence charSequence, int start, int end)
+public abstract Appendable append(char character)
 ```
 
 ## 参数
@@ -19,19 +19,19 @@ public abstract Appendable append(char ch)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>charSequence</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>start</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>end</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `Appendable`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Appendable`。
 
 ## 示例
 

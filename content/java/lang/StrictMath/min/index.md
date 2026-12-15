@@ -6,7 +6,7 @@ generated: true
 
 # min()
 
-`StrictMath` 的 `min` 是静态方法，接收 2 个参数，返回 `double`，共 4 个重载。
+`StrictMath` 的 `min` 是静态方法，接收 2 个参数，共 4 个重载。
 
 ```java
 public static double min(double value, double other)

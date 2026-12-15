@@ -6,7 +6,7 @@ generated: true
 
 # binarySearch()
 
-`Collections` 的 `binarySearch` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
+`Collections` 的 `binarySearch` 是静态方法，返回 `int`，共 2 个重载。
 
 ```java
 public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>> list, T key)

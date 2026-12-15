@@ -6,11 +6,11 @@ generated: true
 
 # valueOf()
 
-`Short` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Short`，共 3 个重载。
+`Short` 的 `valueOf` 是静态方法，返回 `Short`，共 3 个重载。
 
 ```java
-public static Short valueOf(String str)
-public static Short valueOf(String str, int radix)
+public static Short valueOf(String string)
+public static Short valueOf(String string, int radix)
 public static Short valueOf(short value)
 ```
 
@@ -25,7 +25,7 @@ public static Short valueOf(short value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to be used in interpreting s</dd>

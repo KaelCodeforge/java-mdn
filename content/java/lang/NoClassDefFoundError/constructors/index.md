@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NoClassDefFoundError()
-public NoClassDefFoundError(String str)
+public NoClassDefFoundError(String string)
 ```
 
 > 规范原文：Thrown if the Java Virtual Machine or a ClassLoader instance tries to load in the definition of a class (as part of a normal method call or as part of creating a new instance using the new expression) and no definition of the class could be found. The searched-for class definition existed when the currently executing class was compiled, but the definition can no longer be found
@@ -22,13 +22,9 @@ public NoClassDefFoundError(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

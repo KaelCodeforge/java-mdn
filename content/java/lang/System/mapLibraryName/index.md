@@ -9,7 +9,7 @@ generated: true
 `System` 的 `mapLibraryName` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String mapLibraryName(String libname)
+public static String mapLibraryName(String libraryName)
 ```
 
 ## 参数
@@ -17,13 +17,13 @@ public static String mapLibraryName(String libname)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>libname</code></dt>
+<dt><code>libraryName</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `String`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `String`。
 
 ## 示例
 

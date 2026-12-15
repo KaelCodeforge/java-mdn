@@ -13,10 +13,10 @@ public Formatter()
 public Formatter(Appendable appendable)
 public Formatter(Appendable appendable, java.util.Locale locale)
 public Formatter(java.io.File file)
-public Formatter(java.io.File file, String str)
-public Formatter(java.io.File file, String str, java.util.Locale locale)
+public Formatter(java.io.File file, String charsetName)
+public Formatter(java.io.File file, String charsetName, java.util.Locale locale)
 public Formatter(java.util.Locale locale)
-public Formatter(java.io.OutputStream os)
+public Formatter(java.io.OutputStream outputStream)
 ```
 
 共 14 个重载，上面列的是前 8 个，其余形状同类。
@@ -38,19 +38,15 @@ public Formatter(java.io.OutputStream os)
 <dd>The locale to apply during formatting. If l is null then no localization is applied</dd>
 <dt><code>file</code></dt>
 <dd>The file to use as the destination of this formatter. If the file exists then it will be t…</dd>
-<dt><code>str</code></dt>
+<dt><code>charsetName</code></dt>
 <dd>The name of a supported charset</dd>
-<dt><code>os</code></dt>
+<dt><code>outputStream</code></dt>
 <dd>The output stream to use as the destination of this formatter. The output will be buffered</dd>
-<dt><code>ps</code></dt>
+<dt><code>printStream</code></dt>
 <dd>The stream to use as the destination of this formatter</dd>
 <dt><code>fileName</code></dt>
 <dd>The name of the file to use as the destination of this formatter. If the file exists then…</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

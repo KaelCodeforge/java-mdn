@@ -6,7 +6,7 @@ generated: true
 
 # incrementExact()
 
-`Math` 的 `incrementExact` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
+`Math` 的 `incrementExact` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
 public static int incrementExact(int value)

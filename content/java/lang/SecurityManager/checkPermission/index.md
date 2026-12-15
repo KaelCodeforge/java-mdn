@@ -6,11 +6,11 @@ generated: true
 
 # checkPermission()
 
-`SecurityManager` 的 `checkPermission` 是实例方法，接收 1 个参数，共 2 个重载。
+`SecurityManager` 的 `checkPermission` 是实例方法，共 2 个重载。
 
 ```java
-public void checkPermission(java.security.Permission perm)
-public void checkPermission(java.security.Permission perm, Object context)
+public void checkPermission(java.security.Permission permission)
+public void checkPermission(java.security.Permission permission, Object context)
 ```
 
 > 规范原文：Throws a SecurityException if the requested access, specified by the given permission, is not permitted based on the security policy currently in effect. This method calls AccessController.checkPermission with the given permission
@@ -22,15 +22,11 @@ public void checkPermission(java.security.Permission perm, Object context)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>perm</code></dt>
+<dt><code>permission</code></dt>
 <dd>the requested permission</dd>
 <dt><code>context</code></dt>
 <dd>a system-dependent security context</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

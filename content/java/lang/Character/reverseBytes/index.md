@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `reverseBytes` 是静态方法，接收 1 个参数，返回 `char`。
 
 ```java
-public static char reverseBytes(char ch)
+public static char reverseBytes(char character)
 ```
 
 > 规范原文：The number of bits used to represent a char value in unsigned binary form, constant 16
@@ -19,13 +19,13 @@ public static char reverseBytes(char ch)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `char`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `char`。
 
 ## 示例
 

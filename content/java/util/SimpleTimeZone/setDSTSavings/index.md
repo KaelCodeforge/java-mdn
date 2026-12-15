@@ -9,7 +9,7 @@ generated: true
 `SimpleTimeZone` 的 `setDSTSavings` 是实例方法，接收 1 个参数。
 
 ```java
-public void setDSTSavings(int millisSavedDuringDST)
+public void setDSTSavings(int daylightSavings)
 ```
 
 > 规范原文：Sets the amount of time in milliseconds that the clock is advanced during daylight saving time
@@ -19,13 +19,9 @@ public void setDSTSavings(int millisSavedDuringDST)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>millisSavedDuringDST</code></dt>
+<dt><code>daylightSavings</code></dt>
 <dd>the number of milliseconds the time is advanced with respect to standard time when the day…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

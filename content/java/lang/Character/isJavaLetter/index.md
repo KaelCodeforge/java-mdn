@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isJavaLetter` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isJavaLetter(char ch)
+public static boolean isJavaLetter(char character)
 ```
 
 > 规范原文：Determines if the specified character is permissible as the first character in a Java identifier. A character may start a Java identifier if and only if one of the following is true: &lt;ul&gt; &lt;li&gt; isLetter(ch) returns true &lt;li&gt; getType(ch) returns LETTER_NUMBER &lt;li&gt; ch is a currency symbol (such as '$') &lt;li&gt; ch is a connecting punctuation character (such as '_'). &lt;/ul&…
@@ -19,7 +19,7 @@ public static boolean isJavaLetter(char ch)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the character to be tested</dd>
 </dl>
 

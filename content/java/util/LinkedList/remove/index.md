@@ -6,11 +6,11 @@ generated: true
 
 # remove()
 
-`LinkedList` 的 `remove` 是实例方法，不接收参数，返回 `E`，共 3 个重载。
+`LinkedList` 的 `remove` 是实例方法，共 3 个重载。
 
 ```java
 public E remove()
-public boolean remove(Object obj)
+public boolean remove(Object object)
 public E remove(int index)
 ```
 
@@ -25,7 +25,7 @@ public E remove(int index)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to be removed from this list, if present</dd>
 <dt><code>index</code></dt>
 <dd>the index of the element to be removed</dd>

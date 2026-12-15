@@ -6,7 +6,7 @@ generated: true
 
 # nextBigInteger()
 
-`Scanner` 的 `nextBigInteger` 是实例方法，不接收参数，返回 `BigInteger`，共 2 个重载。
+`Scanner` 的 `nextBigInteger` 是实例方法，返回 `BigInteger`，共 2 个重载。
 
 ```java
 public BigInteger nextBigInteger()

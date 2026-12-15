@@ -8,7 +8,7 @@ generated: true
 
 键存在才替换值，或旧值匹配才替换
 
-`Map` 的 `replace` 是实例方法，接收 2 个参数，返回 `V`，共 2 个重载。
+`Map` 的 `replace` 是实例方法，共 2 个重载。
 
 ```java
 public V replace(K key, V value)

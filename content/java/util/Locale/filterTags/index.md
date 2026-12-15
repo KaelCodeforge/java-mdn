@@ -6,7 +6,7 @@ generated: true
 
 # filterTags()
 
-`Locale` 的 `filterTags` 是静态方法，接收 2 个参数，返回 `List<String>`，共 2 个重载。
+`Locale` 的 `filterTags` 是静态方法，返回 `List<String>`，共 2 个重载。
 
 ```java
 public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags)

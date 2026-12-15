@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public BitSet()
-public BitSet(int nbits)
+public BitSet(int numberOfBits)
 ```
 
 > 规范原文：Creates a new bit set. All bits are initially false
@@ -22,13 +22,9 @@ public BitSet(int nbits)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>nbits</code></dt>
+<dt><code>numberOfBits</code></dt>
 <dd>the initial size of the bit set</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

@@ -8,12 +8,12 @@ compat: java.lang.Integer#compareUnsigned
 把两个 `int` 的 32 位**当无符号数**比较。`-1` 的位模式按无符号解释是 4294967295，比 1 大。
 
 ```java
-public static int compareUnsigned(int x, int y)
+public static int compareUnsigned(int value, int other)
 ```
 
 ## 返回值
 
-按无符号解释后 `x < y` 为负数、相等为 `0`、`x > y` 为正数。
+按无符号解释后 `value < other` 为负数、相等为 `0`、`value > other` 为正数。
 
 ## 示例
 

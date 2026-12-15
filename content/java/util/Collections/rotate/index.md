@@ -25,10 +25,6 @@ public static void rotate(java.util.List<?> list, int distance)
 <dd>the distance to rotate the list. There are no constraints on this value; it may be zero, n…</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

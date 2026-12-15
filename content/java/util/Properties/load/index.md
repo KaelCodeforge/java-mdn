@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `load` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void load(java.io.InputStream inStream)
+public void load(java.io.InputStream inputStream)
 public void load(java.io.Reader reader)
 ```
 
@@ -22,15 +22,11 @@ public void load(java.io.Reader reader)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>inStream</code></dt>
+<dt><code>inputStream</code></dt>
 <dd>the input stream</dd>
 <dt><code>reader</code></dt>
 <dd>the input character stream</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

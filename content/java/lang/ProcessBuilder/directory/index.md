@@ -6,7 +6,7 @@ generated: true
 
 # directory()
 
-`ProcessBuilder` 的 `directory` 是实例方法，不接收参数，返回 `File`，共 2 个重载。
+`ProcessBuilder` 的 `directory` 是实例方法，共 2 个重载。
 
 ```java
 public File directory()

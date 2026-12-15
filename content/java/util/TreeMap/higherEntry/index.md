@@ -23,7 +23,7 @@ public Map.Entry<K, V> higherEntry(K key)
 
 ## 返回值
 
-返回 `Map.Entry<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Map.Entry<K, V>`。
 
 ## 异常
 

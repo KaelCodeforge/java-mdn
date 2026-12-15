@@ -6,7 +6,7 @@ generated: true
 
 # max()
 
-`StrictMath` 的 `max` 是静态方法，接收 2 个参数，返回 `double`，共 4 个重载。
+`StrictMath` 的 `max` 是静态方法，接收 2 个参数，共 4 个重载。
 
 ```java
 public static double max(double value, double other)

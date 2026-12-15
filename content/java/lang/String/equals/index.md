@@ -8,13 +8,13 @@ compat: java.lang.String#equals
 `String` 的 **`equals()`** 方法比较本字符串与指定对象的**内容**是否完全相同：大小写敏感，逐字符一致才返回 `true`。
 
 ```java
-public boolean equals(Object anObject)
+public boolean equals(Object object)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>anObject</code></dt>
+<dt><code>object</code></dt>
 <dd>与本字符串比较的对象。可以为 <code>null</code>，也可以是任意类型——不是 <code>String</code> 一律返回 <code>false</code>。</dd>
 </dl>
 

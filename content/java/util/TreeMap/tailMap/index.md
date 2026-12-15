@@ -6,7 +6,7 @@ generated: true
 
 # tailMap()
 
-`TreeMap` 的 `tailMap` 是实例方法，接收 1 个参数，返回 `SortedMap<K, V>`，共 2 个重载。
+`TreeMap` 的 `tailMap` 是实例方法，共 2 个重载。
 
 ```java
 public SortedMap<K, V> tailMap(K fromKey)
@@ -26,7 +26,7 @@ public NavigableMap<K, V> tailMap(K fromKey, boolean inclusive)
 
 ## 返回值
 
-返回 `SortedMap<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedMap<K, V>` 或 `NavigableMap<K, V>`。
 
 ## 异常
 

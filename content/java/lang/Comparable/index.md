@@ -166,8 +166,8 @@ class ByName implements Comparable<ByName> {
     }
 
     @Override
-    public int compareTo(ByName o) {
-        return name.compareTo(o.name);
+    public int compareTo(ByName other) {
+        return name.compareTo(other.name);
     }
 
     @Override

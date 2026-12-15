@@ -6,11 +6,11 @@ generated: true
 
 # reduce()
 
-`DoubleStream` 的 `reduce` 是实例方法，接收 1 个参数，返回 `OptionalDouble`，共 2 个重载。
+`DoubleStream` 的 `reduce` 是实例方法，共 2 个重载。
 
 ```java
-public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator op)
-public abstract double reduce(double identity, java.util.function.DoubleBinaryOperator op)
+public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator operation)
+public abstract double reduce(double identity, java.util.function.DoubleBinaryOperator operation)
 ```
 
 ## 参数
@@ -18,7 +18,7 @@ public abstract double reduce(double identity, java.util.function.DoubleBinaryOp
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>op</code></dt>
+<dt><code>operation</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>identity</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
@@ -26,7 +26,7 @@ public abstract double reduce(double identity, java.util.function.DoubleBinaryOp
 
 ## 返回值
 
-返回 `OptionalDouble`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `OptionalDouble` 或 `double`。
 
 ## 示例
 

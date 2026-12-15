@@ -6,11 +6,11 @@ generated: true
 
 # getDisplayVariant()
 
-`Locale` 的 `getDisplayVariant` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Locale` 的 `getDisplayVariant` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getDisplayVariant()
-public String getDisplayVariant(java.util.Locale inLocale)
+public String getDisplayVariant(java.util.Locale locale)
 ```
 
 > 规范原文：Returns a name for the locale's variant code that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. If the locale doesn't specify a variant code, this function returns the empty string
@@ -22,7 +22,7 @@ public String getDisplayVariant(java.util.Locale inLocale)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>inLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>The locale for which to retrieve the display variant code</dd>
 </dl>
 

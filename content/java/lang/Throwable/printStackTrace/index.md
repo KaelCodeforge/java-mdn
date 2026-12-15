@@ -6,11 +6,11 @@ generated: true
 
 # printStackTrace()
 
-`Throwable` 的 `printStackTrace` 是实例方法，不接收参数，共 3 个重载。
+`Throwable` 的 `printStackTrace` 是实例方法，共 3 个重载。
 
 ```java
 public void printStackTrace()
-public void printStackTrace(java.io.PrintStream out)
+public void printStackTrace(java.io.PrintStream printStream)
 public void printStackTrace(java.io.PrintWriter value)
 ```
 
@@ -25,15 +25,11 @@ public void printStackTrace(java.io.PrintWriter value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>out</code></dt>
+<dt><code>printStream</code></dt>
 <dd>PrintStream to use for output</dd>
 <dt><code>value</code></dt>
 <dd>PrintWriter to use for output</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

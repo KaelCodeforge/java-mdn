@@ -5,24 +5,24 @@ compat: java.lang.String#concat
 
 # concat()
 
-`String` 的 **`concat(String str)`** 方法把参数字符串接到本字符串末尾，返回结果。原字符串不变，返回值是拼接后的新串（少数情况返回原对象，见下）。
+`String` 的 **`concat(String string)`** 方法把参数字符串接到本字符串末尾，返回结果。原字符串不变，返回值是拼接后的新串（少数情况返回原对象，见下）。
 
 ```java
-public String concat(String str)
+public String concat(String string)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>要接到末尾的字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>；类型必须是 <code>String</code>，<code>StringBuilder</code> 之类得先 <code>toString()</code>。</dd>
 </dl>
 
 ## 返回值
 
-`this + str` 的内容。参数是空串时**返回原对象本身**（`s.concat("") == s` 为 `true`），不新建对象；否则一定是一个新对象。
+`this + string` 的内容。参数是空串时**返回原对象本身**（`s.concat("") == s` 为 `true`），不新建对象；否则一定是一个新对象。
 
-`concat` 只做一件事：把两段字符拼起来。新串长度是 `length() + str.length()`，内部新开一个字符数组装两份内容。
+`concat` 只做一件事：把两段字符拼起来。新串长度是 `length() + string.length()`，内部新开一个字符数组装两份内容。
 
 和 `+` 的关系值得单独记，因为两者的**引用关系**不同：
 

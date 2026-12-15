@@ -6,11 +6,11 @@ generated: true
 
 # stop()
 
-`Thread` 的 `stop` 是实例方法，不接收参数，共 2 个重载。
+`Thread` 的 `stop` 是实例方法，共 2 个重载。
 
 ```java
 public void stop()
-public void stop(Throwable obj)
+public void stop(Throwable object)
 ```
 
 > 规范原文：Forces the thread to stop executing. If there is a security manager installed, its checkAccess method is called with this as its argument. This may result in a SecurityException being raised (in the current thread). If this thread is different from the current thread (that is, the current thread is trying to stop a thread other than itself), the security manager's checkPermission method (with a Ru…
@@ -22,13 +22,9 @@ public void stop(Throwable obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>ignored</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

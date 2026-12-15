@@ -9,7 +9,7 @@ generated: true
 `StringBuffer` 的 `setCharAt` 是实例方法，接收 2 个参数。
 
 ```java
-public void setCharAt(int index, char ch)
+public void setCharAt(int index, char character)
 ```
 
 ## 参数
@@ -19,13 +19,9 @@ public void setCharAt(int index, char ch)
 <dl class="api-list">
 <dt><code>index</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

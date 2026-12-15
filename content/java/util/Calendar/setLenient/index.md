@@ -23,10 +23,6 @@ public void setLenient(boolean lenient)
 <dd>true for lenient mode; false for non-lenient mode</dd>
 </dl>
 
-## 返回值
-
-this Calendar.Builder
-
 ## 示例
 
 <!-- 示例待补 -->

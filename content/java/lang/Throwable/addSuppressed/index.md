@@ -23,10 +23,6 @@ public void addSuppressed(Throwable exception)
 <dd>the exception to be added to the list of suppressed exceptions</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

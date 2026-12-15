@@ -6,7 +6,7 @@ generated: true
 
 # set()
 
-`Calendar` 的 `set` 是实例方法，接收 2 个参数，共 4 个重载。
+`Calendar` 的 `set` 是实例方法，共 4 个重载。
 
 ```java
 public void set(int field, int value)
@@ -43,10 +43,6 @@ public void set(int year, int month, int date, int hourOfDay, int minute, int se
 <dt><code>second</code></dt>
 <dd>the value used to set the SECOND calendar field</dd>
 </dl>
-
-## 返回值
-
-this Calendar.Builder
 
 ## 异常
 

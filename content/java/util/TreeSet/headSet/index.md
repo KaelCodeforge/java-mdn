@@ -6,7 +6,7 @@ generated: true
 
 # headSet()
 
-`TreeSet` 的 `headSet` 是实例方法，接收 1 个参数，返回 `SortedSet<E>`，共 2 个重载。
+`TreeSet` 的 `headSet` 是实例方法，共 2 个重载。
 
 ```java
 public SortedSet<E> headSet(E toElement)
@@ -26,7 +26,7 @@ public NavigableSet<E> headSet(E toElement, boolean inclusive)
 
 ## 返回值
 
-返回 `SortedSet<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedSet<E>` 或 `NavigableSet<E>`。
 
 ## 异常
 

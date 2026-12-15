@@ -25,10 +25,6 @@ public void sort(java.util.Comparator<? super E> comparator)
 <dd>the Comparator used to compare list elements. A null value indicates that the elements' or…</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

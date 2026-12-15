@@ -6,7 +6,7 @@ generated: true
 
 # substring()
 
-`StringBuffer` 的 `substring` 是实例方法，接收 1 个参数，返回 `String`，共 2 个重载。
+`StringBuffer` 的 `substring` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String substring(int start)
@@ -26,7 +26,7 @@ public String substring(int start, int end)
 
 ## 返回值
 
-返回 `String`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `String`。
 
 ## 异常
 

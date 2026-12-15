@@ -9,7 +9,7 @@ generated: true
 `MissingResourceException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public MissingResourceException(String str, String className, String key)
+public MissingResourceException(String string, String className, String key)
 ```
 
 > 规范原文：Signals that a resource is missing
@@ -19,17 +19,13 @@ public MissingResourceException(String str, String className, String key)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>className</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>key</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `frequency` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int frequency(java.util.Collection<?> collection, Object obj)
+public static int frequency(java.util.Collection<?> collection, Object object)
 ```
 
 > 规范原文：Returns the number of elements in the specified collection equal to the specified object. More formally, returns the number of elements e in the collection such that (o == null ? e == null : o.equals(e))
@@ -21,7 +21,7 @@ public static int frequency(java.util.Collection<?> collection, Object obj)
 <dl class="api-list">
 <dt><code>collection</code></dt>
 <dd>the collection in which to determine the frequency of o</dd>
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the object whose frequency is to be determined</dd>
 </dl>
 

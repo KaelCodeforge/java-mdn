@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `digit` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int digit(char ch, int radix)
+public static int digit(char character, int radix)
 public static int digit(int codePoint, int radix)
 ```
 
@@ -22,7 +22,7 @@ public static int digit(int codePoint, int radix)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the character to be converted</dd>
 <dt><code>radix</code></dt>
 <dd>the radix</dd>

@@ -23,10 +23,6 @@ public static void exit(int status)
 <dd>exit status</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

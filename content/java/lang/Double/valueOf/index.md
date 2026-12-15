@@ -9,7 +9,7 @@ generated: true
 `Double` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Double`，共 2 个重载。
 
 ```java
-public static Double valueOf(String str)
+public static Double valueOf(String string)
 public static Double valueOf(double value)
 ```
 
@@ -22,7 +22,7 @@ public static Double valueOf(double value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>value</code></dt>
 <dd>a double value</dd>

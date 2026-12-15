@@ -26,10 +26,6 @@ public void roll(int field, int amount)
 <dd>the signed amount to add to the calendar field</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

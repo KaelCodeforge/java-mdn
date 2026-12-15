@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `roll` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void roll(int field, boolean up)
+public void roll(int field, boolean increasing)
 public void roll(int field, int amount)
 ```
 
@@ -24,15 +24,11 @@ public void roll(int field, int amount)
 <dl class="api-list">
 <dt><code>field</code></dt>
 <dd>indicates if the value of the specified calendar field is to be rolled up or rolled down.…</dd>
-<dt><code>up</code></dt>
+<dt><code>increasing</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>amount</code></dt>
 <dd>the signed amount to add to field</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

@@ -14,10 +14,6 @@ public void interrupt()
 
 > 规范原文：Interrupts this thread. Unless the current thread is interrupting itself, which is always permitted, the checkAccess method of this thread is invoked, which may cause a SecurityException to be thrown. If this thread is blocked in an invocation of the wait(), wait(long), or int) methods of the Object class, or of the #join(), #join(long), int), #sleep(long), or int), methods of this class, then its…
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

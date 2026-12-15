@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public TooManyListenersException()
-public TooManyListenersException(String str)
+public TooManyListenersException(String string)
 ```
 
 > 规范原文：The TooManyListenersException Exception is used as part of the Java Event model to annotate and implement a unicast special case of a multicast Event Source. The presence of a "throws TooManyListenersException" clause on any given concrete implementation of the normally multicast "void addXyzEventListener" event listener registration pattern is used to annotate that interface as implementing a uni…
@@ -22,13 +22,9 @@ public TooManyListenersException(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

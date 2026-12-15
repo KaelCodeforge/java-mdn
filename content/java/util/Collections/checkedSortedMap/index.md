@@ -27,7 +27,7 @@ public static SortedMap<K, V> checkedSortedMap(java.util.SortedMap<K, V> map, Cl
 
 ## 返回值
 
-返回 `SortedMap<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedMap<K, V>`。
 
 ## 示例
 

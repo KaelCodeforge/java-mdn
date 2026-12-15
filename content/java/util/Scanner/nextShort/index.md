@@ -6,7 +6,7 @@ generated: true
 
 # nextShort()
 
-`Scanner` 的 `nextShort` 是实例方法，不接收参数，返回 `short`，共 2 个重载。
+`Scanner` 的 `nextShort` 是实例方法，返回 `short`，共 2 个重载。
 
 ```java
 public short nextShort()

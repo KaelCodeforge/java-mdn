@@ -27,7 +27,7 @@ public static Map<K, V> checkedMap(java.util.Map<K, V> map, Class<K> keyType, Cl
 
 ## 返回值
 
-返回 `Map<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Map<K, V>`。
 
 ## 示例
 

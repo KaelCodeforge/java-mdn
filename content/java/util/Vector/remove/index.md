@@ -6,10 +6,10 @@ generated: true
 
 # remove()
 
-`Vector` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`Vector` 的 `remove` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public boolean remove(Object obj)
+public boolean remove(Object object)
 public E remove(int index)
 ```
 
@@ -22,7 +22,7 @@ public E remove(int index)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to be removed from this Vector, if present</dd>
 <dt><code>index</code></dt>
 <dd>the index of the element to be removed</dd>

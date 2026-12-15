@@ -32,10 +32,6 @@ public UnsupportedOperationException(Throwable cause)
 <dd>the cause (which is saved for later retrieval by the Throwable#getCause() method). (A null…</dd>
 </dl>
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 示例
 
 <!-- 示例待补 -->

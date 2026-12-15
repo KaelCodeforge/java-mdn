@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 > 规范原文：Compares two Subset objects for equality. This method returns true if and only if this and the argument refer to the same object; since this method is final, this guarantee holds for all subclasses
@@ -19,13 +19,13 @@ public boolean equals(Object obj)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `boolean`。
 
 ## 示例
 

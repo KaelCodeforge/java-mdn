@@ -33,10 +33,6 @@ public Locale(String language, String country, String variant)
 <dd>Any arbitrary value used to indicate a variation of a Locale. See the Locale class descrip…</dd>
 </dl>
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 示例
 
 <!-- 示例待补 -->

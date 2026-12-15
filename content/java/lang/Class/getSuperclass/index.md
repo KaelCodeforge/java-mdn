@@ -14,7 +14,7 @@ public Class<? super T> getSuperclass()
 
 ## 返回值
 
-返回 `Class<? super T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Class<? super T>`。
 
 ## 示例
 

@@ -27,10 +27,6 @@ public static void parallelSort(T[] array, int fromIndex, int toIndex, Comparato
 <dd>比较器；传 <code>null</code> 表示按自然顺序。</dd>
 </dl>
 
-## 返回值
-
-没有返回值，排的是传入的数组本身。
-
 怎么选 `sort` 和 `parallelSort`：
 
 | 情况 | 用哪个 |

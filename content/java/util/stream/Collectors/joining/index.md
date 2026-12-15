@@ -6,7 +6,7 @@ generated: true
 
 # joining()
 
-`Collectors` 的 `joining` 是静态方法，不接收参数，返回 `Collector<CharSequence, ?, String>`，共 3 个重载。
+`Collectors` 的 `joining` 是静态方法，返回 `Collector<CharSequence, ?, String>`，共 3 个重载。
 
 ```java
 public static Collector<CharSequence, ?, String> joining()

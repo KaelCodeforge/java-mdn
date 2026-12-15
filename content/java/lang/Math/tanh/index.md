@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `tanh` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double tanh(double x)
+public static double tanh(double value)
 ```
 
 > 规范原文：Returns the hyperbolic tangent of a double value. The hyperbolic tangent of x is defined to be (e&lt;sup&gt;x&lt;/sup&gt; - e&lt;sup&gt;-x&lt;/sup&gt;)/(e&lt;sup&gt;x&lt;/sup&gt; + e&lt;sup&gt;-x&lt;/sup&gt;), in other words, Math#sinh sinh(x)/cosh(x). Note that the absolute value of the exact tanh is always less than 1. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result i…
@@ -19,7 +19,7 @@ public static double tanh(double x)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>The number whose hyperbolic tangent is to be returned</dd>
 </dl>
 

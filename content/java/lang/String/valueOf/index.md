@@ -7,19 +7,19 @@ compat: java.lang.String#valueOf
 
 `String` 的 **`valueOf()`** 有 9 个签名，按参数分成三组：六种基本类型、任意对象、字符数组。它们做的是同一件事——把参数转成字符串——所以放在一页里。
 
-相对于 `obj.toString()`，它的价值只有两点：`obj` 可以是基本类型（不必自己装箱），`obj` 为 `null` 时不崩（对象版本返回 `"null"`）。要控制宽度、精度、进制，别看它，用 {{Jref java.lang.String#format-String-Object}}。
+相对于 `object.toString()`，它的价值只有两点：`object` 可以是基本类型（不必自己装箱），`object` 为 `null` 时不崩（对象版本返回 `"null"`）。要控制宽度、精度、进制，别看它，用 {{Jref java.lang.String#format-String-Object}}。
 
 ```java
 // 基本类型：每个重载对应一个包装类的 toString
 public static String valueOf(boolean value)
-public static String valueOf(char ch)
+public static String valueOf(char character)
 public static String valueOf(int value)
 public static String valueOf(long value)
 public static String valueOf(float value)
 public static String valueOf(double value)
 
 // 任意对象：null 返回字符串 "null"
-public static String valueOf(Object obj)
+public static String valueOf(Object object)
 
 // 字符数组：整个数组，或其中一段
 public static String valueOf(char[] data)
@@ -50,7 +50,7 @@ public static String valueOf(char[] data, int offset, int count)
 
 原因是重载解析：字面量 `null` 同时匹配 `Object` 和 `char[]`，`char[]` 更具体，编译器选了数组版本。**`String.valueOf(null)` 能编过、会崩**，要 `"null"` 文本必须显式写成 `(Object) null`。这是这一族方法最常踩的坑。
 
-`valueOf(Object)` 里还有一层细节：它返回 `obj.toString()` 的结果，如果某个 `toString()` 自己返回了 `null`，这里也直接返回 `null` 引用，不会替换成 `"null"`。
+`valueOf(Object)` 里还有一层细节：它返回 `object.toString()` 的结果，如果某个 `toString()` 自己返回了 `null`，这里也直接返回 `null` 引用，不会替换成 `"null"`。
 
 **数组不会展开**
 
@@ -62,8 +62,8 @@ public static String valueOf(char[] data, int offset, int count)
 
 **与 `+`、`toString()`、`format()` 的分工**
 
-- `"v=" + obj`：转换规则与 `valueOf(Object)` 一致（JLS 15.18.1），实现上会额外建一个 `StringBuilder`。
-- `obj.toString()`：语义相同，少一层 `null` 保护，`obj` 为 `null` 直接崩。
+- `"v=" + object`：转换规则与 `valueOf(Object)` 一致（JLS 15.18.1），实现上会额外建一个 `StringBuilder`。
+- `object.toString()`：语义相同，少一层 `null` 保护，`object` 为 `null` 直接崩。
 - `String.format(...)`：需要宽度、精度、千分位、十六进制时用它；`valueOf` 只给「最短的正确表示」，浮点数会出 `1.0E7` 这种科学计数法。
 
 #### 对象与基本类型
@@ -73,10 +73,10 @@ public static String valueOf(char[] data, int offset, int count)
 <span id="valueOf-Object"></span>
 
 ```java
-public static String valueOf(Object obj)
+public static String valueOf(Object object)
 ```
 
-`obj` 为 `null` 时返回字符串 `"null"`；否则返回 `obj.toString()`。日志、错误信息、拼接用户数据这类「不能因为一个 null 就崩」的场合用它，这也是它比 `obj.toString()` 多出来的全部价值。
+`object` 为 `null` 时返回字符串 `"null"`；否则返回 `object.toString()`。日志、错误信息、拼接用户数据这类「不能因为一个 null 就崩」的场合用它，这也是它比 `object.toString()` 多出来的全部价值。
 
 注意别和字面量 `null` 搞混：`valueOf(null)` 选的不是这一版，见通用规则里的 null 表。
 
@@ -207,7 +207,7 @@ public static String valueOf(char[] data, int offset, int count)
 
 取 `[offset, offset + count)`。三个参数：`data` 不能为 `null`；`offset` 是起点下标（含）；`count` 是**长度**，不是结束下标。
 
-这个参数形状和 `String` 里最常用的切片写法相反——`substring(begin, end)`、`getChars(srcBegin, srcEnd, ...)` 都是「起点 + 终点」。把 `substring` 的习惯搬过来写 `valueOf(data, 1, 4)` 不会报错（只要不越界），只是多拿一个字符，编译器帮不上忙。
+这个参数形状和 `String` 里最常用的切片写法相反——`substring(begin, end)`、`getChars(sourceBegin, sourceEnd, ...)` 都是「起点 + 终点」。把 `substring` 的习惯搬过来写 `valueOf(data, 1, 4)` 不会报错（只要不越界），只是多拿一个字符，编译器帮不上忙。
 
 `count` 为 0 返回空串。`offset < 0`、`count < 0`、`offset + count > data.length` 抛 `StringIndexOutOfBoundsException`；`data` 为 `null` 抛 `NullPointerException`。
 

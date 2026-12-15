@@ -6,11 +6,11 @@ generated: true
 
 # toChars()
 
-`Character` 的 `toChars` 是静态方法，接收 1 个参数，返回 `char[]`，共 2 个重载。
+`Character` 的 `toChars` 是静态方法，共 2 个重载。
 
 ```java
 public static char[] toChars(int codePoint)
-public static int toChars(int codePoint, char[] dst, int dstIndex)
+public static int toChars(int codePoint, char[] destination, int destinationIndex)
 ```
 
 > 规范原文：Converts the specified character (Unicode code point) to its UTF-16 representation stored in a char array. If the specified code point is a BMP (Basic Multilingual Plane or Plane 0) value, the resulting char array has the same value as codePoint. If the specified code point is a supplementary code point, the resulting char array has the corresponding surrogate pair
@@ -24,9 +24,9 @@ public static int toChars(int codePoint, char[] dst, int dstIndex)
 <dl class="api-list">
 <dt><code>codePoint</code></dt>
 <dd>a Unicode code point</dd>
-<dt><code>dst</code></dt>
+<dt><code>destination</code></dt>
 <dd>an array of char in which the codePoint's UTF-16 value is stored</dd>
-<dt><code>dstIndex</code></dt>
+<dt><code>destinationIndex</code></dt>
 <dd>the start index into the dst array where the converted value is stored</dd>
 </dl>
 

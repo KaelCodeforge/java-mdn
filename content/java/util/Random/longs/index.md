@@ -6,7 +6,7 @@ generated: true
 
 # longs()
 
-`Random` 的 `longs` 是实例方法，不接收参数，返回 `LongStream`，共 4 个重载。
+`Random` 的 `longs` 是实例方法，返回 `LongStream`，共 4 个重载。
 
 ```java
 public LongStream longs()

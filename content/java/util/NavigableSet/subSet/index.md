@@ -6,7 +6,7 @@ generated: true
 
 # subSet()
 
-`NavigableSet` 的 `subSet` 是实例方法，接收 2 个参数，返回 `SortedSet<E>`，共 2 个重载。
+`NavigableSet` 的 `subSet` 是实例方法，共 2 个重载。
 
 ```java
 public abstract SortedSet<E> subSet(E fromElement, E toElement)
@@ -30,7 +30,7 @@ public abstract NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E t
 
 ## 返回值
 
-返回 `SortedSet<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedSet<E>` 或 `NavigableSet<E>`。
 
 ## 示例
 

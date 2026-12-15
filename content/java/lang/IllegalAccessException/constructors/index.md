@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IllegalAccessException()
-public IllegalAccessException(String str)
+public IllegalAccessException(String string)
 ```
 
 > 规范原文：An IllegalAccessException is thrown when an application tries to reflectively create an instance (other than an array), set or get a field, or invoke a method, but the currently executing method does not have access to the definition of the specified class, field, method or constructor
@@ -22,13 +22,9 @@ public IllegalAccessException(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

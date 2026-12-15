@@ -6,7 +6,7 @@ generated: true
 
 # nextUp()
 
-`Math` 的 `nextUp` 是静态方法，接收 1 个参数，返回 `double`，共 2 个重载。
+`Math` 的 `nextUp` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
 public static double nextUp(double value)

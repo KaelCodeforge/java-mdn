@@ -9,9 +9,9 @@ generated: true
 `StringTokenizer` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
 
 ```java
-public StringTokenizer(String str)
-public StringTokenizer(String str, String delim)
-public StringTokenizer(String str, String delim, boolean returnDelims)
+public StringTokenizer(String string)
+public StringTokenizer(String string, String delimiter)
+public StringTokenizer(String string, String delimiter, boolean returnDelims)
 ```
 
 > 规范原文：Constructs a string tokenizer for the specified string. The tokenizer uses the default delimiter set, which is " t n r f": the space character, the tab character, the newline character, the carriage-return character, and the form-feed character. Delimiter characters themselves will not be treated as tokens
@@ -25,17 +25,13 @@ public StringTokenizer(String str, String delim, boolean returnDelims)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>a string to be parsed</dd>
-<dt><code>delim</code></dt>
+<dt><code>delimiter</code></dt>
 <dd>the delimiters</dd>
 <dt><code>returnDelims</code></dt>
 <dd>flag indicating whether to return the delimiters as tokens</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

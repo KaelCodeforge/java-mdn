@@ -6,7 +6,7 @@ generated: true
 
 # setDefault()
 
-`Locale` 的 `setDefault` 是静态方法，接收 1 个参数，共 2 个重载。
+`Locale` 的 `setDefault` 是静态方法，共 2 个重载。
 
 ```java
 public static void setDefault(java.util.Locale newLocale)
@@ -27,10 +27,6 @@ public static void setDefault(java.util.Locale.Category category, java.util.Loca
 <dt><code>category</code></dt>
 <dd>- the specified category to set the default locale</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

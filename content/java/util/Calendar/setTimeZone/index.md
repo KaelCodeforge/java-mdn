@@ -23,10 +23,6 @@ public void setTimeZone(java.util.TimeZone zone)
 <dd>the TimeZone</dd>
 </dl>
 
-## 返回值
-
-this Calendar.Builder
-
 ## 异常
 
 | 情况 | 抛出的异常 |

@@ -11,7 +11,7 @@ generated: true
 `Stream` 的 `limit` 是实例方法，接收 1 个参数，返回 `Stream<T>`。
 
 ```java
-public abstract Stream<T> limit(long maxSize)
+public abstract Stream<T> limit(long maximumSize)
 ```
 
 ## 参数
@@ -19,13 +19,13 @@ public abstract Stream<T> limit(long maxSize)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>maxSize</code></dt>
+<dt><code>maximumSize</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `Stream<T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Stream<T>`。
 
 ## 示例
 

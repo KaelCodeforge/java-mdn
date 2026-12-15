@@ -6,16 +6,16 @@ generated: true
 
 # append()
 
-`StringBuffer` 的 `append` 是实例方法，接收 1 个参数，返回 `StringBuffer`，共 13 个重载。
+`StringBuffer` 的 `append` 是实例方法，返回 `StringBuffer`，共 13 个重载。
 
 ```java
-public StringBuffer append(CharSequence str)
-public StringBuffer append(CharSequence str, int start, int end)
-public StringBuffer append(Object obj)
-public StringBuffer append(String str)
-public StringBuffer append(StringBuffer str)
-public StringBuffer append(boolean value)
-public StringBuffer append(char ch)
+public StringBuffer append(CharSequence charSequence)
+public StringBuffer append(CharSequence charSequence, int start, int end)
+public StringBuffer append(Object object)
+public StringBuffer append(String string)
+public StringBuffer append(StringBuffer stringBuffer)
+public StringBuffer append(boolean stringBuffer)
+public StringBuffer append(char character)
 public StringBuffer append(char[] array)
 ```
 
@@ -30,25 +30,27 @@ public StringBuffer append(char[] array)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>charSequence</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>start</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>end</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>value</code></dt>
+<dt><code>string</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>stringBuffer</code></dt>
 <dd>the StringBuffer to append</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>array</code></dt>
 <dd>the CharSequence to append</dd>
 <dt><code>offset</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>len</code></dt>
+<dt><code>length</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
-<dt><code>lng</code></dt>
+<dt><code>value</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 

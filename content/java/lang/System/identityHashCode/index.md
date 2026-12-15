@@ -9,7 +9,7 @@ generated: true
 `System` 的 `identityHashCode` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int identityHashCode(Object x)
+public static int identityHashCode(Object object)
 ```
 
 ## 参数
@@ -17,13 +17,13 @@ public static int identityHashCode(Object x)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>object</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值
 
-返回 `int`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `int`。
 
 ## 示例
 

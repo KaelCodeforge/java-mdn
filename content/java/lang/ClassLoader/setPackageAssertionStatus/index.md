@@ -25,10 +25,6 @@ public void setPackageAssertionStatus(String packageName, boolean enabled)
 <dd>true if classes loaded by this classloader and belonging to the named package or any of it…</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

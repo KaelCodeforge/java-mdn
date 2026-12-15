@@ -6,7 +6,7 @@ generated: true
 
 # partitioningBy()
 
-`Collectors` 的 `partitioningBy` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Map<Boolean, List<T>>>`，共 2 个重载。
+`Collectors` 的 `partitioningBy` 是静态方法，共 2 个重载。
 
 ```java
 public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T> predicate)

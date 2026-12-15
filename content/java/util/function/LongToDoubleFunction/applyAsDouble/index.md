@@ -25,7 +25,7 @@ public abstract double applyAsDouble(long value)
 
 ## 返回值
 
-返回 `double`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `double`。
 
 ## 示例
 

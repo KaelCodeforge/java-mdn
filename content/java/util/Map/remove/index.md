@@ -8,7 +8,7 @@ generated: true
 
 按键删，或键和值都匹配才删
 
-`Map` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`，共 2 个重载。
+`Map` 的 `remove` 是实例方法，共 2 个重载。
 
 ```java
 public abstract V remove(Object key)

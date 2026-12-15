@@ -8,7 +8,7 @@ generated: true
 
 把另一个集合整体追加到末尾，或插到指定下标
 
-`List` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`List` 的 `addAll` 是实例方法，返回 `boolean`，共 2 个重载。
 
 ```java
 public abstract boolean addAll(java.util.Collection<? extends E> collection)
@@ -28,7 +28,7 @@ public abstract boolean addAll(int index, java.util.Collection<? extends E> coll
 
 ## 返回值
 
-返回 `boolean`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `boolean`。
 
 ## 示例
 

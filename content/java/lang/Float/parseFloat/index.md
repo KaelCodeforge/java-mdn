@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `parseFloat` 是静态方法，接收 1 个参数，返回 `float`。
 
 ```java
-public static float parseFloat(String str)
+public static float parseFloat(String string)
 ```
 
 > 规范原文：Returns a new float initialized to the value represented by the specified String, as performed by the valueOf method of class Float
@@ -19,7 +19,7 @@ public static float parseFloat(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the string to be parsed</dd>
 </dl>
 

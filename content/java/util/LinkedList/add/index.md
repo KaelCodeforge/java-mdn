@@ -6,7 +6,7 @@ generated: true
 
 # add()
 
-`LinkedList` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`LinkedList` 的 `add` 是实例方法，共 2 个重载。
 
 ```java
 public boolean add(E element)
@@ -30,7 +30,7 @@ public void add(int index, E element)
 
 ## 返回值
 
-true (as specified by Collection#add)
+`add(E)` 返回 `boolean`：true (as specified by Collection#add)；`add(int, E)` 是 `void`。
 
 ## 异常
 

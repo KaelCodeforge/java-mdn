@@ -6,7 +6,7 @@ generated: true
 
 # getProperty()
 
-`Properties` 的 `getProperty` 是实例方法，接收 1 个参数，返回 `String`，共 2 个重载。
+`Properties` 的 `getProperty` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getProperty(String key)

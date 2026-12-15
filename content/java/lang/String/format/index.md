@@ -8,8 +8,8 @@ compat: java.lang.String#format
 `String` 的 **`format()`** 按格式串把参数拼成一个新字符串。两个重载只差一件事：`Locale` 是显式传，还是干脆不给——而不给和给 `null` 又是两种不同的行为。
 
 ```java
-public static String format(String format, Object... args)
-public static String format(Locale locale, String format, Object... args)
+public static String format(String format, Object... arguments)
+public static String format(Locale locale, String format, Object... arguments)
 ```
 
 ## 返回值
@@ -58,9 +58,9 @@ public static String format(Locale locale, String format, Object... args)
 
 | 写法 | 实际用的 Locale |
 |---|---|
-| `format(fmt, args)` | `Locale.getDefault()`，跟着机器走 |
-| `format(Locale.US, fmt, args)` | 你给的那个，与机器无关 |
-| `format((Locale) null, fmt, args)` | **不做本地化**，实测与 `Locale.ROOT` 一致，不跟随默认 |
+| `format(fmt, arguments)` | `Locale.getDefault()`，跟着机器走 |
+| `format(Locale.US, fmt, arguments)` | 你给的那个，与机器无关 |
+| `format((Locale) null, fmt, arguments)` | **不做本地化**，实测与 `Locale.ROOT` 一致，不跟随默认 |
 
 第三行是最容易搞错的一条：`null` 不等于「用默认 Locale」。javadoc 的原话是 *no localization is applied*，示例里把默认 Locale 改成 `Locale.GERMANY` 再对比，`null` 的结果依然是 `1,234.50` 而不是 `1.234,50`。
 
@@ -79,10 +79,10 @@ public static String format(Locale locale, String format, Object... args)
 <span id="format-String-Object"></span>
 
 ```java
-public static String format(String format, Object... args)
+public static String format(String format, Object... arguments)
 ```
 
-用 `Locale.getDefault()`。机器换个区域设置，千分位、小数点、月份名都跟着变，所以它不适合产出要跨机器比对的字符串。`format` 不能为 `null`（抛 `NullPointerException`），`args` 可以多给。
+用 `Locale.getDefault()`。机器换个区域设置，千分位、小数点、月份名都跟着变，所以它不适合产出要跨机器比对的字符串。`format` 不能为 `null`（抛 `NullPointerException`），`arguments` 可以多给。
 
 ## 示例
 
@@ -127,7 +127,7 @@ System.out.println("多余参数被忽略 -> " + String.format("%s", "a", "b"));
 <span id="format-Locale-String-Object"></span>
 
 ```java
-public static String format(Locale locale, String format, Object... args)
+public static String format(Locale locale, String format, Object... arguments)
 ```
 
 参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`locale` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。

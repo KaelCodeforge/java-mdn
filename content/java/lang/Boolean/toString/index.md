@@ -6,7 +6,7 @@ generated: true
 
 # toString()
 
-`Boolean` 的 `toString` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Boolean` 的 `toString` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String toString()

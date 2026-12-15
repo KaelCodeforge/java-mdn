@@ -12,13 +12,13 @@ compat: java.lang.Integer#constructors
 public Integer(int value)
 
 @Deprecated(since = "9")
-public Integer(String str) throws NumberFormatException
+public Integer(String string) throws NumberFormatException
 ```
 
 ## 参数
 
 - `value` —— 装箱的数值
-- `str` —— 待解析的十进制字符串，规则与 `parseInt(String)` 一致，非法时抛 `NumberFormatException`
+- `string` —— 待解析的十进制字符串，规则与 `parseInt(String)` 一致，非法时抛 `NumberFormatException`
 
 构造器**不走装箱缓存**：`new Integer(42)` 每次都建新对象，这也是它被废弃的理由之一。两个 `new` 出来的对象即使同值，`==` 也是 `false`：
 

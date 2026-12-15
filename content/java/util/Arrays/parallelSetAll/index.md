@@ -25,9 +25,7 @@ public static <T> void parallelSetAll(T[] array, IntFunction<? extends T> genera
 <dd>下标 → 新值的函数。因为是多线程调用，<strong>必须是纯函数</strong>：只依赖下标、无副作用、线程安全。</dd>
 </dl>
 
-## 返回值
-
-没有返回值，数组被填成 generator 的逐位结果。**并行不改结果，只改速度**——generator 只要满足上面的纯函数要求，`parallelSetAll` 和 `setAll` 产出的数组逐位相同。
+**并行不改结果，只改速度**——generator 只要满足上面的纯函数要求，`parallelSetAll` 和 `setAll` 产出的数组逐位相同。
 
 什么时候用它、什么时候用 `setAll`：
 

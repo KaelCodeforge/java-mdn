@@ -9,7 +9,7 @@ generated: true
 `System` 的 `loadLibrary` 是静态方法，接收 1 个参数。
 
 ```java
-public static void loadLibrary(String libname)
+public static void loadLibrary(String libraryName)
 ```
 
 > 规范原文：Loads the native library specified by the libname argument. The libname argument must not contain any platform specific prefix, file extension or path. If a native library called libname is statically linked with the VM, then the JNI_OnLoad_libname function exported by the library is invoked. See the JNI Specification for more details. Otherwise, the libname argument is loaded from a system librar…
@@ -19,13 +19,9 @@ public static void loadLibrary(String libname)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>libname</code></dt>
+<dt><code>libraryName</code></dt>
 <dd>the name of the library</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

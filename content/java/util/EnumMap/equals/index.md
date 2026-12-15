@@ -9,7 +9,7 @@ generated: true
 `EnumMap` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 > 规范原文：Compares the specified object with this map for equality. Returns true if the given object is also a map and the two maps represent the same mappings, as specified in the Map#equals(Object) contract
@@ -19,7 +19,7 @@ public boolean equals(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the object to be compared for equality with this map</dd>
 </dl>
 

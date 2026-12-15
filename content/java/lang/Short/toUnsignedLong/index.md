@@ -9,7 +9,7 @@ generated: true
 `Short` 的 `toUnsignedLong` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long toUnsignedLong(short x)
+public static long toUnsignedLong(short value)
 ```
 
 > 规范原文：Converts the argument to a long by an unsigned conversion. In an unsigned conversion to a long, the high-order 48 bits of the long are zero and the low-order 16 bits are equal to the bits of the short argument. Consequently, zero and positive short values are mapped to a numerically equal long value and negative short values are mapped to a long value equal to the input plus 2&lt;sup&gt;16&lt;/sup…
@@ -19,7 +19,7 @@ public static long toUnsignedLong(short x)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to convert to an unsigned long</dd>
 </dl>
 

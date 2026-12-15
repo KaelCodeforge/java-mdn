@@ -6,7 +6,7 @@ generated: true
 
 # listIterator()
 
-`AbstractList` 的 `listIterator` 是实例方法，不接收参数，返回 `ListIterator<E>`，共 2 个重载。
+`AbstractList` 的 `listIterator` 是实例方法，返回 `ListIterator<E>`，共 2 个重载。
 
 ```java
 public ListIterator<E> listIterator()
@@ -28,7 +28,7 @@ public ListIterator<E> listIterator(int index)
 
 ## 返回值
 
-返回 `ListIterator<E>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `ListIterator<E>`。
 
 ## 异常
 

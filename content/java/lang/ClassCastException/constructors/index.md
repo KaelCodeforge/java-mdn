@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public ClassCastException()
-public ClassCastException(String str)
+public ClassCastException(String string)
 ```
 
 > 规范原文：Thrown to indicate that the code has attempted to cast an object to a subclass of which it is not an instance. For example, the following code generates a ClassCastException: &lt;blockquote&gt;&lt;pre&gt; Object x = new Integer(0); System.out.println((String)x); &lt;/pre&gt;&lt;/blockquote&gt;
@@ -22,13 +22,9 @@ public ClassCastException(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

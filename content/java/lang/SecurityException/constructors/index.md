@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public SecurityException()
-public SecurityException(String str)
+public SecurityException(String string)
 public SecurityException(String message, Throwable cause)
 public SecurityException(Throwable cause)
 ```
@@ -26,17 +26,13 @@ public SecurityException(Throwable cause)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 <dt><code>message</code></dt>
 <dd>the detail message (which is saved for later retrieval by the #getMessage() method)</dd>
 <dt><code>cause</code></dt>
 <dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

@@ -25,7 +25,7 @@ public Function<V, R> compose(java.util.function.Function<? super V, ? extends T
 
 ## 返回值
 
-返回 `Function<V, R>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Function<V, R>`。
 
 ## 示例
 

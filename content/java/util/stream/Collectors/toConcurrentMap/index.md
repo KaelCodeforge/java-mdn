@@ -6,7 +6,7 @@ generated: true
 
 # toConcurrentMap()
 
-`Collectors` 的 `toConcurrentMap` 是静态方法，接收 2 个参数，返回 `Collector<T, ?, ConcurrentMap<K, U>>`，共 3 个重载。
+`Collectors` 的 `toConcurrentMap` 是静态方法，共 3 个重载。
 
 ```java
 public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper)

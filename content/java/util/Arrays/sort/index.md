@@ -27,9 +27,7 @@ public static void sort(T[] array, int fromIndex, int toIndex, Comparator<? supe
 <dd>比较器，决定「谁在前」。传 <code>null</code> 表示按元素的自然顺序（元素必须实现 <code>Comparable</code>）。</dd>
 </dl>
 
-## 返回值
-
-没有返回值，排的是传入的数组本身。想让原数组保持原样，先用 {{Jref java.util.Arrays#copyOf}} 复制一份再排。
+如果想让原数组保持原样，先用 {{Jref java.util.Arrays#copyOf}} 复制一份再排。
 
 排序顺序与稳定性：
 

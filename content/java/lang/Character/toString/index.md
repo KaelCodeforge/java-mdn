@@ -6,11 +6,11 @@ generated: true
 
 # toString()
 
-`Character` 的 `toString` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Character` 的 `toString` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String toString()
-public static String toString(char ch)
+public static String toString(char character)
 ```
 
 > 规范原文：Returns the name of this subset
@@ -22,7 +22,7 @@ public static String toString(char ch)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>the char to be converted</dd>
 </dl>
 

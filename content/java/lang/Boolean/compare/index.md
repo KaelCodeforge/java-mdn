@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compare(boolean x, boolean y)
+public static int compare(boolean value, boolean other)
 ```
 
 > 规范原文：Compares two boolean values. The value returned is identical to what would be returned by: &lt;pre&gt; Boolean.valueOf(x).compareTo(Boolean.valueOf(y)) &lt;/pre&gt;
@@ -19,9 +19,9 @@ public static int compare(boolean x, boolean y)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>the first boolean to compare</dd>
-<dt><code>y</code></dt>
+<dt><code>other</code></dt>
 <dd>the second boolean to compare</dd>
 </dl>
 

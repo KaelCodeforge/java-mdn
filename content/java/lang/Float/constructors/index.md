@@ -9,7 +9,7 @@ generated: true
 `Float` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
 
 ```java
-public Float(String str)
+public Float(String string)
 public Float(double value)
 public Float(float value)
 ```
@@ -25,15 +25,11 @@ public Float(float value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>a string to be converted to a Float</dd>
 <dt><code>value</code></dt>
 <dd>the value to be represented by the Float</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

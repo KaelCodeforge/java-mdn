@@ -6,11 +6,11 @@ generated: true
 
 # indexOf()
 
-`StringBuilder` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`，共 2 个重载。
+`StringBuilder` 的 `indexOf` 是实例方法，返回 `int`，共 2 个重载。
 
 ```java
-public int indexOf(String str)
-public int indexOf(String str, int fromIndex)
+public int indexOf(String string)
+public int indexOf(String string, int fromIndex)
 ```
 
 ## 参数
@@ -18,7 +18,7 @@ public int indexOf(String str, int fromIndex)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>fromIndex</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
@@ -26,7 +26,7 @@ public int indexOf(String str, int fromIndex)
 
 ## 返回值
 
-返回 `int`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `int`。
 
 ## 示例
 

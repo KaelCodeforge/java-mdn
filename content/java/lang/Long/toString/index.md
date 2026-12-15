@@ -6,7 +6,7 @@ generated: true
 
 # toString()
 
-`Long` 的 `toString` 是实例方法，不接收参数，返回 `String`，共 3 个重载。
+`Long` 的 `toString` 是实例方法，返回 `String`，共 3 个重载。
 
 ```java
 public String toString()

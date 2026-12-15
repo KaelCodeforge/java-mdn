@@ -6,11 +6,11 @@ generated: true
 
 # format()
 
-`Formatter` 的 `format` 是实例方法，接收 3 个参数，返回 `Formatter`，共 2 个重载。
+`Formatter` 的 `format` 是实例方法，返回 `Formatter`，共 2 个重载。
 
 ```java
-public Formatter format(java.util.Locale locale, String format, Object[] args)
-public Formatter format(String format, Object[] args)
+public Formatter format(java.util.Locale locale, String format, Object[] arguments)
+public Formatter format(String format, Object[] arguments)
 ```
 
 > 规范原文：Writes a formatted string to this object's destination using the specified locale, format string, and arguments
@@ -26,7 +26,7 @@ public Formatter format(String format, Object[] args)
 <dd>The locale to apply during formatting. If l is null then no localization is applied. This…</dd>
 <dt><code>format</code></dt>
 <dd>A format string as described in &lt;a href="#syntax"&gt;Format string syntax&lt;/a&gt;</dd>
-<dt><code>args</code></dt>
+<dt><code>arguments</code></dt>
 <dd>Arguments referenced by the format specifiers in the format string. If there are more argu…</dd>
 </dl>
 

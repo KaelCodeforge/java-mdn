@@ -27,7 +27,7 @@ public abstract R collect(java.util.function.Supplier<R> supplier, java.util.fun
 
 ## 返回值
 
-返回 `R`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `R`。
 
 ## 示例
 

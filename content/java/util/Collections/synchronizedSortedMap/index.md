@@ -23,7 +23,7 @@ public static SortedMap<K, V> synchronizedSortedMap(java.util.SortedMap<K, V> ma
 
 ## 返回值
 
-返回 `SortedMap<K, V>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `SortedMap<K, V>`。
 
 ## 示例
 

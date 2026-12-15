@@ -27,10 +27,6 @@ public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 <dd>the day of week value: one of the constants for the DAY_OF_WEEK field: SUNDAY, ..., SATURD…</dd>
 </dl>
 
-## 返回值
-
-this Calendar.Builder
-
 ## 示例
 
 <!-- 示例待补 -->

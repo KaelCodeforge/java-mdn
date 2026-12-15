@@ -8,7 +8,7 @@ generated: true
 
 把元素折叠成一个值：带种子的是累积，不带种子返回 Optional
 
-`Stream` 的 `reduce` 是实例方法，接收 1 个参数，返回 `Optional<T>`，共 3 个重载。
+`Stream` 的 `reduce` 是实例方法，共 3 个重载。
 
 ```java
 public abstract Optional<T> reduce(java.util.function.BinaryOperator<T> accumulator)
@@ -31,7 +31,7 @@ public abstract T reduce(T identity, java.util.function.BinaryOperator<T> accumu
 
 ## 返回值
 
-返回 `Optional<T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Optional<T>` 或 `U` 或 `T`。
 
 ## 示例
 

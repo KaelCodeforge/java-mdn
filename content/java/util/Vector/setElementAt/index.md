@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `setElementAt` 是实例方法，接收 2 个参数。
 
 ```java
-public void setElementAt(E obj, int index)
+public void setElementAt(E object, int index)
 ```
 
 > 规范原文：Sets the component at the specified index of this vector to be the specified object. The previous component at that position is discarded. The index must be a value greater than or equal to 0 and less than the current size of the vector. This method is identical in functionality to the E) method (which is part of the List interface). Note that the set method reverses the order of the parameters, t…
@@ -19,15 +19,11 @@ public void setElementAt(E obj, int index)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>what the component is to be set to</dd>
 <dt><code>index</code></dt>
 <dd>the specified index</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

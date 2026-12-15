@@ -6,7 +6,7 @@ generated: true
 
 # setStartRule()
 
-`SimpleTimeZone` 的 `setStartRule` 是实例方法，接收 3 个参数，共 3 个重载。
+`SimpleTimeZone` 的 `setStartRule` 是实例方法，共 3 个重载。
 
 ```java
 public void setStartRule(int startMonth, int startDay, int startTime)
@@ -36,10 +36,6 @@ public void setStartRule(int startMonth, int startDay, int startDayOfWeek, int s
 <dt><code>after</code></dt>
 <dd>If true, this rule selects the first dayOfWeek on or after dayOfMonth. If false, this rule…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

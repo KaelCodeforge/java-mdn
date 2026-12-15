@@ -6,11 +6,11 @@ generated: true
 
 # max()
 
-`Collections` 的 `max` 是静态方法，接收 1 个参数，返回 `T`，共 2 个重载。
+`Collections` 的 `max` 是静态方法，返回 `T`，共 2 个重载。
 
 ```java
-public static T max(java.util.Collection<? extends T> coll)
-public static T max(java.util.Collection<? extends T> coll, java.util.Comparator<? super T> comp)
+public static T max(java.util.Collection<? extends T> collection)
+public static T max(java.util.Collection<? extends T> collection, java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Returns the maximum element of the given collection, according to the natural ordering of its elements. All elements in the collection must implement the Comparable interface. Furthermore, all elements in the collection must be mutually comparable (that is, e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the collection). This method iterates over the entire colle…
@@ -22,9 +22,9 @@ public static T max(java.util.Collection<? extends T> coll, java.util.Comparator
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>coll</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose maximum element is to be determined</dd>
-<dt><code>comp</code></dt>
+<dt><code>comparator</code></dt>
 <dd>the comparator with which to determine the maximum element. A null value indicates that th…</dd>
 </dl>
 

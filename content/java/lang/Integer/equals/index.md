@@ -8,16 +8,16 @@ compat: java.lang.Integer#equals
 覆写 `Object.equals`：**按数值比较**（拆箱后 `==`），类型不同（哪怕值相等）或 `null` 都返回 `false`。包装类 `==` 比的是对象身份，受装箱缓存影响时真时假，比较一律用 `equals`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 ## 参数
 
-`obj` —— 待比较对象。
+`object` —— 待比较对象。
 
 ## 返回值
 
-`obj` 是 `Integer` 且数值相等时 `true`。`Integer.valueOf(42).equals(42L)` 是 `false`，因为 `Long` 不是 `Integer`。
+`object` 是 `Integer` 且数值相等时 `true`。`Integer.valueOf(42).equals(42L)` 是 `false`，因为 `Long` 不是 `Integer`。
 
 ## 示例
 

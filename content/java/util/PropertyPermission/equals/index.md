@@ -9,7 +9,7 @@ generated: true
 `PropertyPermission` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object obj)
+public boolean equals(Object object)
 ```
 
 > 规范原文：Checks two PropertyPermission objects for equality. Checks that obj is a PropertyPermission, and has the same name and actions as this object. &lt;P&gt;
@@ -19,7 +19,7 @@ public boolean equals(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>the object we are testing for equality with this object</dd>
 </dl>
 

@@ -9,20 +9,20 @@ compat: java.lang.String#lastIndexOf
 
 ```java
 // 按子串查找
-public int lastIndexOf(String str)
-public int lastIndexOf(String str, int fromIndex)
+public int lastIndexOf(String string)
+public int lastIndexOf(String string, int fromIndex)
 
 // 按字符查找（参数按 Unicode code point 解释）
-public int lastIndexOf(int ch)
-public int lastIndexOf(int ch, int fromIndex)
+public int lastIndexOf(int character)
+public int lastIndexOf(int character, int fromIndex)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>要查找的子串，按字面匹配，不认正则。<code>null</code> 抛 <code>NullPointerException</code>。</dd>
-<dt><code>ch</code></dt>
+<dt><code>character</code></dt>
 <dd>要查找的字符，按 Unicode code point 解释，可以直接传 <code>'a'</code>。不存在于本字符串中的值返回 <code>-1</code>，不抛异常。</dd>
 <dt><code>fromIndex</code></dt>
 <dd>搜索的<strong>起点下标</strong>——从这一位开始往回找，该位本身也算。方向与 <code>indexOf</code> 相反：它是允许命中的<strong>最晚</strong>位置（子串版本限制的是匹配的起点）。负数直接返回 <code>-1</code>；超过上界时被夹回上界而不是报错。</dd>
@@ -43,7 +43,7 @@ public int lastIndexOf(int ch, int fromIndex)
 越界回退有两条：
 
 - 负数**不**按 0 处理，而是没有任何可搜的位置，直接返回 `-1`；
-- 大于上界时被**夹回**上界：字符版本的上界是 `length() - 1`，子串版本是 `length() - str.length()`——所以 `lastIndexOf('a', 99)` 等价于 `lastIndexOf('a')`，不报错也不返回 `-1`。
+- 大于上界时被**夹回**上界：字符版本的上界是 `length() - 1`，子串版本是 `length() - string.length()`——所以 `lastIndexOf('a', 99)` 等价于 `lastIndexOf('a')`，不报错也不返回 `-1`。
 
 **空串的返回值**
 
@@ -60,10 +60,10 @@ public int lastIndexOf(int ch, int fromIndex)
 <span id="lastIndexOf-String"></span>
 
 ```java
-public int lastIndexOf(String str)
+public int lastIndexOf(String string)
 ```
 
-从右往左扫，返回最后一个能让子串「贴上去」的位置。等价于 `lastIndexOf(str, length())`——允许命中的最晚起点就是 `length() - str.length()`。
+从右往左扫，返回最后一个能让子串「贴上去」的位置。等价于 `lastIndexOf(string, length())`——允许命中的最晚起点就是 `length() - string.length()`。
 
 三个容易踩的边界：
 
@@ -114,7 +114,7 @@ System.out.println("abc.lastIndexOf(\"\", -1) -> " + s16.lastIndexOf("", -1));
 <span id="lastIndexOf-String-int"></span>
 
 ```java
-public int lastIndexOf(String str, int fromIndex)
+public int lastIndexOf(String string, int fromIndex)
 ```
 
 `fromIndex` 限制的是**匹配的起点**，不是匹配的终点——匹配可以向右伸出 `fromIndex` 之外。所以别把它当成"在 `[0, fromIndex]` 里找完整匹配"：`"ababab".lastIndexOf("ba", 1)` 是 `1`，起点 1 合规，匹配覆盖 `1..2`。
@@ -126,10 +126,10 @@ public int lastIndexOf(String str, int fromIndex)
 | `lastIndexOf("ab")` | `4` | 起点上限被夹到 4 |
 | `lastIndexOf("ab", 3)` | `2` | 4 超界，从 3 往回找 |
 | `lastIndexOf("ab", 0)` | `0` | 只允许起点 0 |
-| `lastIndexOf("ab", 99)` | `4` | 越界被夹到 `length() - str.length()` |
+| `lastIndexOf("ab", 99)` | `4` | 越界被夹到 `length() - string.length()` |
 | `lastIndexOf("ab", -1)` | `-1` | 负起点直接 `-1` |
 
-与无参版本的差别只在起点上限：无参版本等于 `lastIndexOf(str, length())`。**空串**最能体现这个差别——`"abc".lastIndexOf("")` 是 `3`，而 `"abc".lastIndexOf("", 0)` 是 `0`，空串匹配的位置完全由 `fromIndex` 决定（超过长度时又被夹回 `length()`）。
+与无参版本的差别只在起点上限：无参版本等于 `lastIndexOf(string, length())`。**空串**最能体现这个差别——`"abc".lastIndexOf("")` 是 `3`，而 `"abc".lastIndexOf("", 0)` 是 `0`，空串匹配的位置完全由 `fromIndex` 决定（超过长度时又被夹回 `length()`）。
 
 <!-- doctest java/lang/String/Search.java#lastIndexOf-string-from -->
 ```java
@@ -174,10 +174,10 @@ System.out.println("ababab.lastIndexOf(\"\", 3)     -> " + s18.lastIndexOf("", 3
 <span id="lastIndexOf-int"></span>
 
 ```java
-public int lastIndexOf(int ch)
+public int lastIndexOf(int character)
 ```
 
-等价于 `lastIndexOf(ch, length() - 1)`：默认允许命中的最大下标就是最后一个字符的位置。用 `"banana"` 对比两个方向：
+等价于 `lastIndexOf(character, length() - 1)`：默认允许命中的最大下标就是最后一个字符的位置。用 `"banana"` 对比两个方向：
 
 | 调用 | 返回值 |
 |---|---|
@@ -209,7 +209,7 @@ System.out.println("\"\".lastIndexOf('a')     -> " + "".lastIndexOf('a'));
 <span id="lastIndexOf-int-int"></span>
 
 ```java
-public int lastIndexOf(int ch, int fromIndex)
+public int lastIndexOf(int character, int fromIndex)
 ```
 
 搜索窗口是 `[0, fromIndex]`，`fromIndex` 越大搜得越宽；超过 `length() - 1` 时被夹到 `length() - 1`，效果与单参数版本相同。以 `"banana"` 查 `'a'` 为例：

@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setOut` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setOut(java.io.PrintStream out)
+public static void setOut(java.io.PrintStream outputStream)
 ```
 
 > 规范原文：Reassigns the "standard" output stream. First, if there is a security manager, its checkPermission method is called with a RuntimePermission("setIO") permission to see if it's ok to reassign the "standard" output stream
@@ -19,13 +19,9 @@ public static void setOut(java.io.PrintStream out)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>out</code></dt>
+<dt><code>outputStream</code></dt>
 <dd>the new standard output stream</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

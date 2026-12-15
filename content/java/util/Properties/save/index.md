@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `save` 是实例方法，接收 2 个参数。
 
 ```java
-public void save(java.io.OutputStream out, String comments)
+public void save(java.io.OutputStream outputStream, String comments)
 ```
 
 > 规范原文：Calls the store(OutputStream out, String comments) method and suppresses IOExceptions that were thrown
@@ -19,15 +19,11 @@ public void save(java.io.OutputStream out, String comments)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>out</code></dt>
+<dt><code>outputStream</code></dt>
 <dd>an output stream</dd>
 <dt><code>comments</code></dt>
 <dd>a description of the property list</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

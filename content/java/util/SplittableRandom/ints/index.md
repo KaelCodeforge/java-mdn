@@ -6,7 +6,7 @@ generated: true
 
 # ints()
 
-`SplittableRandom` 的 `ints` 是实例方法，不接收参数，返回 `IntStream`，共 4 个重载。
+`SplittableRandom` 的 `ints` 是实例方法，返回 `IntStream`，共 4 个重载。
 
 ```java
 public IntStream ints()

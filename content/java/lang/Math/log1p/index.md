@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `log1p` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double log1p(double x)
+public static double log1p(double value)
 ```
 
 > 规范原文：Returns the natural logarithm of the sum of the argument and 1. Note that for small values x, the result of log1p(x) is much closer to the true result of ln(1 + x) than the floating-point evaluation of log(1.0+x). Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN or less than -1, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity.…
@@ -19,7 +19,7 @@ public static double log1p(double x)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>a value</dd>
 </dl>
 

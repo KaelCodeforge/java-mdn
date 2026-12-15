@@ -23,10 +23,6 @@ public void deleteObserver(java.util.Observer value)
 <dd>the observer to be deleted</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

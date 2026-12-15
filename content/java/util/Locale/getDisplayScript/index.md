@@ -6,11 +6,11 @@ generated: true
 
 # getDisplayScript()
 
-`Locale` 的 `getDisplayScript` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Locale` 的 `getDisplayScript` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getDisplayScript()
-public String getDisplayScript(java.util.Locale inLocale)
+public String getDisplayScript(java.util.Locale locale)
 ```
 
 > 规范原文：Returns a name for the the locale's script that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. Returns the empty string if this locale doesn't specify a script code
@@ -22,7 +22,7 @@ public String getDisplayScript(java.util.Locale inLocale)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>inLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>The locale for which to retrieve the display script</dd>
 </dl>
 

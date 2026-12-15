@@ -6,11 +6,11 @@ generated: true
 
 # shuffle()
 
-`Collections` 的 `shuffle` 是静态方法，接收 1 个参数，共 2 个重载。
+`Collections` 的 `shuffle` 是静态方法，共 2 个重载。
 
 ```java
 public static void shuffle(java.util.List<?> list)
-public static void shuffle(java.util.List<?> list, java.util.Random rnd)
+public static void shuffle(java.util.List<?> list, java.util.Random random)
 ```
 
 > 规范原文：Randomly permutes the specified list using a default source of randomness. All permutations occur with approximately equal likelihood. The hedge "approximately" is used in the foregoing description because default source of randomness is only approximately an unbiased source of independently chosen bits. If it were a perfect source of randomly chosen bits, then the algorithm would choose permutati…
@@ -24,13 +24,9 @@ public static void shuffle(java.util.List<?> list, java.util.Random rnd)
 <dl class="api-list">
 <dt><code>list</code></dt>
 <dd>the list to be shuffled</dd>
-<dt><code>rnd</code></dt>
+<dt><code>random</code></dt>
 <dd>the source of randomness to use to shuffle the list</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

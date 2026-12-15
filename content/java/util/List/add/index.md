@@ -8,7 +8,7 @@ generated: true
 
 追加到末尾，或插到指定下标、把后面的元素往后挤
 
-`List` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`List` 的 `add` 是实例方法，共 2 个重载。
 
 ```java
 public abstract boolean add(E element)
@@ -28,7 +28,7 @@ public abstract void add(int index, E element)
 
 ## 返回值
 
-没有返回值（`void`），调用它只为产生副作用。
+`add(E)` 返回 `boolean`；`add(int, E)` 是 `void`。
 
 ## 示例
 

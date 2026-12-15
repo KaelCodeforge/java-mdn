@@ -6,10 +6,10 @@ generated: true
 
 # codePointBefore()
 
-`Character` 的 `codePointBefore` 是静态方法，接收 2 个参数，返回 `int`，共 3 个重载。
+`Character` 的 `codePointBefore` 是静态方法，返回 `int`，共 3 个重载。
 
 ```java
-public static int codePointBefore(CharSequence seq, int index)
+public static int codePointBefore(CharSequence sequence, int index)
 public static int codePointBefore(char[] array, int index)
 public static int codePointBefore(char[] array, int index, int start)
 ```
@@ -25,7 +25,7 @@ public static int codePointBefore(char[] array, int index, int start)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>seq</code></dt>
+<dt><code>sequence</code></dt>
 <dd>the CharSequence instance</dd>
 <dt><code>index</code></dt>
 <dd>the index following the code point that should be returned</dd>

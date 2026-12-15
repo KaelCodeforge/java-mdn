@@ -6,11 +6,11 @@ generated: true
 
 # multiplyExact()
 
-`Math` 的 `multiplyExact` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
+`Math` 的 `multiplyExact` 是静态方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public static int multiplyExact(int x, int y)
-public static long multiplyExact(long x, long y)
+public static int multiplyExact(int value, int other)
+public static long multiplyExact(long value, long other)
 ```
 
 > 规范原文：Returns the product of the arguments, throwing an exception if the result overflows an int
@@ -22,9 +22,9 @@ public static long multiplyExact(long x, long y)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>value</code></dt>
 <dd>the first value</dd>
-<dt><code>y</code></dt>
+<dt><code>other</code></dt>
 <dd>the second value</dd>
 </dl>
 

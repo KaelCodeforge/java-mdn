@@ -6,10 +6,10 @@ generated: true
 
 # codePointAt()
 
-`Character` 的 `codePointAt` 是静态方法，接收 2 个参数，返回 `int`，共 3 个重载。
+`Character` 的 `codePointAt` 是静态方法，返回 `int`，共 3 个重载。
 
 ```java
-public static int codePointAt(CharSequence seq, int index)
+public static int codePointAt(CharSequence sequence, int index)
 public static int codePointAt(char[] array, int index)
 public static int codePointAt(char[] array, int index, int limit)
 ```
@@ -25,7 +25,7 @@ public static int codePointAt(char[] array, int index, int limit)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>seq</code></dt>
+<dt><code>sequence</code></dt>
 <dd>a sequence of char values (Unicode code units)</dd>
 <dt><code>index</code></dt>
 <dd>the index to the char values (Unicode code units) in seq to be converted</dd>

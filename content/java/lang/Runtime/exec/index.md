@@ -6,15 +6,15 @@ generated: true
 
 # exec()
 
-`Runtime` 的 `exec` 是实例方法，接收 1 个参数，返回 `Process`，共 6 个重载。
+`Runtime` 的 `exec` 是实例方法，返回 `Process`，共 6 个重载。
 
 ```java
 public Process exec(String command)
-public Process exec(String[] cmdarray)
-public Process exec(String command, String[] envp)
-public Process exec(String[] cmdarray, String[] envp)
-public Process exec(String command, String[] envp, java.io.File dir)
-public Process exec(String[] cmdarray, String[] envp, java.io.File dir)
+public Process exec(String[] commandArray)
+public Process exec(String command, String[] environment)
+public Process exec(String[] commandArray, String[] environment)
+public Process exec(String command, String[] environment, java.io.File directory)
+public Process exec(String[] commandArray, String[] environment, java.io.File directory)
 ```
 
 > 规范原文：Executes the specified string command in a separate process. This is a convenience method. An invocation of the form exec(command) behaves in exactly the same way as the invocation exec(command, null, null)
@@ -30,11 +30,11 @@ public Process exec(String[] cmdarray, String[] envp, java.io.File dir)
 <dl class="api-list">
 <dt><code>command</code></dt>
 <dd>a specified system command</dd>
-<dt><code>cmdarray</code></dt>
+<dt><code>commandArray</code></dt>
 <dd>array containing the command to call and its arguments</dd>
-<dt><code>envp</code></dt>
+<dt><code>environment</code></dt>
 <dd>array of strings, each element of which has environment variable settings in the format na…</dd>
-<dt><code>dir</code></dt>
+<dt><code>directory</code></dt>
 <dd>the working directory of the subprocess, or null if the subprocess should inherit the work…</dd>
 </dl>
 

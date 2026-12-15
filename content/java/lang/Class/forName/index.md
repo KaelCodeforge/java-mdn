@@ -6,7 +6,7 @@ generated: true
 
 # forName()
 
-`Class` 的 `forName` 是静态方法，接收 1 个参数，返回 `Class<?>`，共 2 个重载。
+`Class` 的 `forName` 是静态方法，返回 `Class<?>`，共 2 个重载。
 
 ```java
 public static Class<?> forName(String className)

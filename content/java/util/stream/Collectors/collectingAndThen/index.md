@@ -25,7 +25,7 @@ public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T
 
 ## 返回值
 
-返回 `Collector<T, A, RR>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Collector<T, A, RR>`。
 
 ## 示例
 

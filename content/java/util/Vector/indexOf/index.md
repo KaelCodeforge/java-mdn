@@ -6,11 +6,11 @@ generated: true
 
 # indexOf()
 
-`Vector` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`，共 2 个重载。
+`Vector` 的 `indexOf` 是实例方法，返回 `int`，共 2 个重载。
 
 ```java
-public int indexOf(Object obj)
-public int indexOf(Object obj, int index)
+public int indexOf(Object object)
+public int indexOf(Object object, int index)
 ```
 
 > 规范原文：Returns the index of the first occurrence of the specified element in this vector, or -1 if this vector does not contain the element. More formally, returns the lowest index i such that (o==null ? get(i)==null : o.equals(get(i))), or -1 if there is no such index
@@ -22,7 +22,7 @@ public int indexOf(Object obj, int index)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to search for</dd>
 <dt><code>index</code></dt>
 <dd>index to start searching from</dd>

@@ -8,7 +8,7 @@ generated: true
 
 把 Spliterator 包成流，自己造流时才用得上
 
-`StreamSupport` 的 `stream` 是静态方法，接收 2 个参数，返回 `Stream<T>`，共 2 个重载。
+`StreamSupport` 的 `stream` 是静态方法，返回 `Stream<T>`，共 2 个重载。
 
 ```java
 public static Stream<T> stream(java.util.Spliterator<T> spliterator, boolean parallel)

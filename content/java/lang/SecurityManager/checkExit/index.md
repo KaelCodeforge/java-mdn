@@ -23,10 +23,6 @@ public void checkExit(int status)
 <dd>the exit status</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

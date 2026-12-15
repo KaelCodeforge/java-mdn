@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setIn` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setIn(java.io.InputStream in)
+public static void setIn(java.io.InputStream inputStream)
 ```
 
 > 规范原文：Reassigns the "standard" input stream. First, if there is a security manager, its checkPermission method is called with a RuntimePermission("setIO") permission to see if it's ok to reassign the "standard" input stream
@@ -19,13 +19,9 @@ public static void setIn(java.io.InputStream in)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>in</code></dt>
+<dt><code>inputStream</code></dt>
 <dd>the new standard input stream</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

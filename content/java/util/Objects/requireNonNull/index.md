@@ -8,9 +8,9 @@ compat: java.util.Objects#requireNonNull
 `Objects` 的 **`requireNonNull`** 是参数校验的一行写法：不是 `null` 就原样返回，是 `null` 就抛 `NullPointerException`（可以带上自定义消息）。
 
 ```java
-public static T requireNonNull(T obj)
-public static T requireNonNull(T obj, String message)
-public static T requireNonNull(T obj, java.util.function.Supplier<java.lang.String> messageSupplier)
+public static T requireNonNull(T object)
+public static T requireNonNull(T object, String message)
+public static T requireNonNull(T object, java.util.function.Supplier<java.lang.String> messageSupplier)
 ```
 
 它**返回参数本身**这一点是关键，所以能直接嵌进赋值和构造器：
@@ -24,7 +24,7 @@ this.name = Objects.requireNonNull(name, "name 不能为空");
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要检查的对象引用。非 <code>null</code> 时被原样返回。</dd>
 <dt><code>message</code></dt>
 <dd>抛异常时写进异常消息的文本。异常类型仍是 <code>NullPointerException</code>，不走 <code>IllegalArgumentException</code>。</dd>
@@ -34,15 +34,15 @@ this.name = Objects.requireNonNull(name, "name 不能为空");
 
 ## 返回值
 
-返回 `obj` 本身（所以泛型 `<T>` 会原样保留：传 `String` 出来还是 `String`，不用强转）。`obj` 为 `null` 时**不返回**，直接抛。
+返回 `object` 本身（所以泛型 `<T>` 会原样保留：传 `String` 出来还是 `String`，不用强转）。`object` 为 `null` 时**不返回**，直接抛。
 
 ## 异常
 
 | 情况 | 抛出的异常 | 消息 |
 |---|---|---|
-| `obj` 为 `null`（无参消息版） | `NullPointerException` | `null` |
-| `obj` 为 `null` 且给了 `message` | `NullPointerException` | 就是 `message` 的内容 |
-| `obj` 为 `null` 且给了 `messageSupplier` | `NullPointerException` | 调用 supplier 得到的字符串 |
+| `object` 为 `null`（无参消息版） | `NullPointerException` | `null` |
+| `object` 为 `null` 且给了 `message` | `NullPointerException` | 就是 `message` 的内容 |
+| `object` 为 `null` 且给了 `messageSupplier` | `NullPointerException` | 调用 supplier 得到的字符串 |
 
 ## 示例
 

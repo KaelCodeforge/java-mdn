@@ -6,7 +6,7 @@ generated: true
 
 # flip()
 
-`BitSet` 的 `flip` 是实例方法，接收 1 个参数，共 2 个重载。
+`BitSet` 的 `flip` 是实例方法，共 2 个重载。
 
 ```java
 public void flip(int bitIndex)
@@ -29,10 +29,6 @@ public void flip(int fromIndex, int toIndex)
 <dt><code>toIndex</code></dt>
 <dd>index after the last bit to flip</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

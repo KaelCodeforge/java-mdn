@@ -14,10 +14,6 @@ public EmptyStackException()
 
 > 规范原文：Thrown by methods in the Stack class to indicate that the stack is empty
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 示例
 
 <!-- 示例待补 -->

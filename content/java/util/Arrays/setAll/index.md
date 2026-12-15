@@ -25,9 +25,7 @@ public static <T> void setAll(T[] array, IntFunction<? extends T> generator)
 <dd>接受下标、返回该位置新值的函数。为 <code>null</code> 时抛 <code>NullPointerException</code>。</dd>
 </dl>
 
-## 返回值
-
-没有返回值，改的是传入的数组。填的顺序按 `IntStream.range` 语义是 0、1、2 递增（但不保证实际执行顺序，所以 generator 必须只依赖下标、不能依赖「上一个元素」）。
+填的顺序按 `IntStream.range` 语义是 0、1、2 递增（但不保证实际执行顺序，所以 generator 必须只依赖下标、不能依赖「上一个元素」）。
 
 它等价于一行循环：
 

@@ -6,7 +6,7 @@ generated: true
 
 # getDisplayName()
 
-`TimeZone` 的 `getDisplayName` 是实例方法，不接收参数，返回 `String`，共 4 个重载。
+`TimeZone` 的 `getDisplayName` 是实例方法，返回 `String`，共 4 个重载。
 
 ```java
 public String getDisplayName()

@@ -6,11 +6,11 @@ generated: true
 
 # storeToXML()
 
-`Properties` 的 `storeToXML` 是实例方法，接收 2 个参数，共 2 个重载。
+`Properties` 的 `storeToXML` 是实例方法，共 2 个重载。
 
 ```java
-public void storeToXML(java.io.OutputStream os, String comment)
-public void storeToXML(java.io.OutputStream os, String comment, String encoding)
+public void storeToXML(java.io.OutputStream outputStream, String comment)
+public void storeToXML(java.io.OutputStream outputStream, String comment, String encoding)
 ```
 
 > 规范原文：Emits an XML document representing all of the properties contained in this table. An invocation of this method of the form props.storeToXML(os, comment) behaves in exactly the same way as the invocation props.storeToXML(os, comment, "UTF-8");
@@ -22,17 +22,13 @@ public void storeToXML(java.io.OutputStream os, String comment, String encoding)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>os</code></dt>
+<dt><code>outputStream</code></dt>
 <dd>the output stream on which to emit the XML document</dd>
 <dt><code>comment</code></dt>
 <dd>a description of the property list, or null if no comment is desired</dd>
 <dt><code>encoding</code></dt>
 <dd>the name of a supported &lt;a href="../lang/package-summary.html#charenc"&gt; character en…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

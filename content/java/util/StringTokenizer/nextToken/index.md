@@ -6,11 +6,11 @@ generated: true
 
 # nextToken()
 
-`StringTokenizer` 的 `nextToken` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`StringTokenizer` 的 `nextToken` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String nextToken()
-public String nextToken(String delim)
+public String nextToken(String delimiter)
 ```
 
 > 规范原文：Returns the next token from this string tokenizer
@@ -22,7 +22,7 @@ public String nextToken(String delim)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>delim</code></dt>
+<dt><code>delimiter</code></dt>
 <dd>the new delimiters</dd>
 </dl>
 

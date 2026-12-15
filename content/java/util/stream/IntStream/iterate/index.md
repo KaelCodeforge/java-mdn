@@ -9,7 +9,7 @@ generated: true
 `IntStream` 的 `iterate` 是静态方法，接收 2 个参数，返回 `IntStream`。
 
 ```java
-public static IntStream iterate(int seed, java.util.function.IntUnaryOperator func)
+public static IntStream iterate(int seed, java.util.function.IntUnaryOperator function)
 ```
 
 > 规范原文：Returns an infinite sequential ordered IntStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. The first element (position 0) in the IntStream will be the provided seed. For n &gt; 0, the element at position n, will be the result of applying the function f to the element at position n - 1
@@ -21,7 +21,7 @@ public static IntStream iterate(int seed, java.util.function.IntUnaryOperator fu
 <dl class="api-list">
 <dt><code>seed</code></dt>
 <dd>the initial element</dd>
-<dt><code>func</code></dt>
+<dt><code>function</code></dt>
 <dd>a function to be applied to to the previous element to produce a new element</dd>
 </dl>
 

@@ -6,7 +6,7 @@ generated: true
 
 # iterator()
 
-`Spliterators` 的 `iterator` 是静态方法，接收 1 个参数，返回 `Iterator<T>`，共 4 个重载。
+`Spliterators` 的 `iterator` 是静态方法，接收 1 个参数，共 4 个重载。
 
 ```java
 public static Iterator<T> iterator(java.util.Spliterator<? extends T> spliterator)

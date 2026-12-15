@@ -6,7 +6,7 @@ generated: true
 
 # clearCache()
 
-`ResourceBundle` 的 `clearCache` 是静态方法，不接收参数，共 2 个重载。
+`ResourceBundle` 的 `clearCache` 是静态方法，共 2 个重载。
 
 ```java
 public static void clearCache()
@@ -25,10 +25,6 @@ public static void clearCache(ClassLoader loader)
 <dt><code>loader</code></dt>
 <dd>the class loader</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

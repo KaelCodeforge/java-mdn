@@ -8,8 +8,8 @@ compat: java.util.Objects#toString
 `Objects` 的 **`toString`** 是 `null` 安全的 `toString()`：`null` 时返回 `"null"` 或你指定的默认字符串，不会抛 `NullPointerException`。
 
 ```java
-public static String toString(Object obj)
-public static String toString(Object obj, String nullDefault)
+public static String toString(Object object)
+public static String toString(Object object, String nullDefault)
 ```
 
 日志里到处都在拼对象描述，`"user=" + user.getName()` 这种写法一遇到 `null` 就是 `null` 字符串，遇到"没重写 `toString` 的对象"就是 `ClassName@1b6d3586`。这个方法把第一类问题解决掉。
@@ -17,18 +17,18 @@ public static String toString(Object obj, String nullDefault)
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要转成字符串的对象，可以为 <code>null</code>。</dd>
 <dt><code>nullDefault</code></dt>
-<dd><code>obj</code> 为 <code>null</code> 时返回的替代文本，比如 <code>「(未知)」</code>、<code>"-"</code>、<code>""</code>。</dd>
+<dd><code>object</code> 为 <code>null</code> 时返回的替代文本，比如 <code>「(未知)」</code>、<code>"-"</code>、<code>""</code>。</dd>
 </dl>
 
 ## 返回值
 
-| 情况 | `toString(obj)` | `toString(obj, nullDefault)` |
+| 情况 | `toString(object)` | `toString(object, nullDefault)` |
 |---|---|---|
-| `obj` 为 `null` | `"null"`（四字符字符串） | `nullDefault` |
-| `obj` 非 `null` | `obj.toString()` | `obj.toString()` |
+| `object` 为 `null` | `"null"`（四字符字符串） | `nullDefault` |
+| `object` 非 `null` | `object.toString()` | `object.toString()` |
 
 注意第一个重载对 `null` 返回的是**字符串 `"null"`**，不是 `null` 引用——所以接住它的变量永远不为 `null`，可以放心 `.length()`。
 

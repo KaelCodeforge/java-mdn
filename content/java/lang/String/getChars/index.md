@@ -8,29 +8,25 @@ compat: java.lang.String#getChars
 `String` 的 **`getChars()`** 方法把字符串中的一段字符复制到调用方提供的 `char` 数组里，不用为整串分配数组。
 
 ```java
-public void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)
+public void getChars(int sourceBegin, int sourceEnd, char[] destination, int destinationBegin)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>srcBegin</code></dt>
+<dt><code>sourceBegin</code></dt>
 <dd>源字符串起始下标（含），从 0 开始。</dd>
-<dt><code>srcEnd</code></dt>
-<dd>源字符串结束下标（不含），最大值 <code>length()</code>。区间是左闭右开的 <code>[srcBegin, srcEnd)</code>。</dd>
-<dt><code>dst</code></dt>
+<dt><code>sourceEnd</code></dt>
+<dd>源字符串结束下标（不含），最大值 <code>length()</code>。区间是左闭右开的 <code>[sourceBegin, sourceEnd)</code>。</dd>
+<dt><code>destination</code></dt>
 <dd>目标字符数组，不能为 <code>null</code>；已有内容会被覆盖，不会被清空。</dd>
-<dt><code>dstBegin</code></dt>
-<dd>写入 <code>dst</code> 的起始下标；必须满足 <code>dstBegin + (srcEnd - srcBegin) &lt;= dst.length</code>。</dd>
+<dt><code>destinationBegin</code></dt>
+<dd>写入 <code>destination</code> 的起始下标；必须满足 <code>destinationBegin + (sourceEnd - sourceBegin) &lt;= destination.length</code>。</dd>
 </dl>
 
-## 返回值
+结果写在 `destination` 里，复制的元素个数恒为 `sourceEnd - sourceBegin`。`getChars` 按 UTF-16 代码单元逐个搬，不做任何编码转换，也不修改字符串本身（`String` 不可变）。下标和 `length()` 是同一套单位：代理对（emoji、生僻字）占两个元素，从中间切开会得到半个代理对。
 
-无返回值（`void`），结果写在 `dst` 里。复制的元素个数恒为 `srcEnd - srcBegin`。
-
-`getChars` 按 UTF-16 代码单元逐个搬，不做任何编码转换，也不修改字符串本身（`String` 不可变）。下标和 `length()` 是同一套单位：代理对（emoji、生僻字）占两个元素，从中间切开会得到半个代理对。
-
-异常分两类：源端越界（`srcBegin < 0`、`srcEnd > length()`、`srcBegin > srcEnd`）抛 `StringIndexOutOfBoundsException`；目标端放不下（空间不够或 `dstBegin < 0`）抛 `ArrayIndexOutOfBoundsException`。
+异常分两类：源端越界（`sourceBegin < 0`、`sourceEnd > length()`、`sourceBegin > sourceEnd`）抛 `StringIndexOutOfBoundsException`；目标端放不下（空间不够或 `destinationBegin < 0`）抛 `ArrayIndexOutOfBoundsException`。
 
 与相近方法的区别：
 
@@ -56,8 +52,8 @@ System.out.println("全量复制     -> " + Arrays.toString(copy));
 char[] pad = new char[5];
 Arrays.fill(pad, '_');
 s3.getChars(1, 3, pad, 2);
-System.out.println("dstBegin=2   -> " + Arrays.toString(pad));
-// => dstBegin=2   -> [_, _, 文, a, _]
+System.out.println("destinationBegin=2   -> " + Arrays.toString(pad));
+// => destinationBegin=2   -> [_, _, 文, a, _]
 ```
 <!-- /doctest -->
 
@@ -68,16 +64,16 @@ System.out.println("dstBegin=2   -> " + Arrays.toString(pad));
 String s4 = "hello";
 char[] ok = new char[5];
 try { s4.getChars(0, 3, new char[2], 0); } catch (ArrayIndexOutOfBoundsException e) {
-    System.out.println("dst 太短     -> ArrayIndexOutOfBoundsException");
-// => dst 太短     -> ArrayIndexOutOfBoundsException
+    System.out.println("destination 太短     -> ArrayIndexOutOfBoundsException");
+// => destination 太短     -> ArrayIndexOutOfBoundsException
 }
 try { s4.getChars(-1, 3, ok, 0); } catch (StringIndexOutOfBoundsException e) {
-    System.out.println("srcBegin<0   -> StringIndexOutOfBoundsException");
-// => srcBegin<0   -> StringIndexOutOfBoundsException
+    System.out.println("sourceBegin<0   -> StringIndexOutOfBoundsException");
+// => sourceBegin<0   -> StringIndexOutOfBoundsException
 }
 try { s4.getChars(0, 99, ok, 0); } catch (StringIndexOutOfBoundsException e) {
-    System.out.println("srcEnd 越界  -> StringIndexOutOfBoundsException");
-// => srcEnd 越界  -> StringIndexOutOfBoundsException
+    System.out.println("sourceEnd 越界  -> StringIndexOutOfBoundsException");
+// => sourceEnd 越界  -> StringIndexOutOfBoundsException
 }
 ```
 <!-- /doctest -->

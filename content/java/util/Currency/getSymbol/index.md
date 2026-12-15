@@ -6,7 +6,7 @@ generated: true
 
 # getSymbol()
 
-`Currency` 的 `getSymbol` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Currency` 的 `getSymbol` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getSymbol()

@@ -14,10 +14,6 @@ public void clear()
 
 > 规范原文：Removes all of the elements from this Vector. The Vector will be empty after this call returns (unless it throws an exception)
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

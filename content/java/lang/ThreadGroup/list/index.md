@@ -14,10 +14,6 @@ public void list()
 
 > 规范原文：Prints information about this thread group to the standard output. This method is useful only for debugging
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

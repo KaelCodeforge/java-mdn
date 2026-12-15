@@ -6,7 +6,7 @@ generated: true
 
 # set()
 
-`BitSet` 的 `set` 是实例方法，接收 1 个参数，共 4 个重载。
+`BitSet` 的 `set` 是实例方法，共 4 个重载。
 
 ```java
 public void set(int bitIndex)
@@ -35,10 +35,6 @@ public void set(int fromIndex, int toIndex, boolean value)
 <dt><code>toIndex</code></dt>
 <dd>index after the last bit to be set</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

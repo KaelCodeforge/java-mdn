@@ -6,7 +6,7 @@ generated: true
 
 # hasNextInt()
 
-`Scanner` 的 `hasNextInt` 是实例方法，不接收参数，返回 `boolean`，共 2 个重载。
+`Scanner` 的 `hasNextInt` 是实例方法，返回 `boolean`，共 2 个重载。
 
 ```java
 public boolean hasNextInt()

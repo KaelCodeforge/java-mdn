@@ -6,10 +6,10 @@ generated: true
 
 # getOffset()
 
-`SimpleTimeZone` 的 `getOffset` 是实例方法，接收 6 个参数，返回 `int`，共 2 个重载。
+`SimpleTimeZone` 的 `getOffset` 是实例方法，返回 `int`，共 2 个重载。
 
 ```java
-public int getOffset(int era, int year, int month, int day, int dayOfWeek, int millis)
+public int getOffset(int era, int year, int month, int day, int dayOfWeek, int milliseconds)
 public int getOffset(long date)
 ```
 
@@ -32,7 +32,7 @@ public int getOffset(long date)
 <dd>The day-in-month of the given date</dd>
 <dt><code>dayOfWeek</code></dt>
 <dd>The day-of-week of the given date</dd>
-<dt><code>millis</code></dt>
+<dt><code>milliseconds</code></dt>
 <dd>The milliseconds in day in standard local time</dd>
 <dt><code>date</code></dt>
 <dd>the time at which the time zone offset is found</dd>

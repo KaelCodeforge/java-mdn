@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public StringBuilder()
-public StringBuilder(CharSequence seq)
-public StringBuilder(String str)
+public StringBuilder(CharSequence sequence)
+public StringBuilder(String string)
 public StringBuilder(int capacity)
 ```
 
@@ -26,17 +26,13 @@ public StringBuilder(int capacity)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>seq</code></dt>
+<dt><code>sequence</code></dt>
 <dd>the sequence to copy</dd>
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the initial contents of the buffer</dd>
 <dt><code>capacity</code></dt>
 <dd>the initial capacity</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

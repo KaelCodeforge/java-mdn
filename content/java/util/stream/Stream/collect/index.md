@@ -8,7 +8,7 @@ generated: true
 
 把元素收成一个结果，传 Collector 或者三件套
 
-`Stream` 的 `collect` 是实例方法，接收 1 个参数，返回 `R`，共 2 个重载。
+`Stream` 的 `collect` 是实例方法，返回 `R`，共 2 个重载。
 
 ```java
 public abstract R collect(java.util.stream.Collector<? super T, A, R> collector)
@@ -32,7 +32,7 @@ public abstract R collect(java.util.function.Supplier<R> supplier, java.util.fun
 
 ## 返回值
 
-返回 `R`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `R`。
 
 ## 示例
 

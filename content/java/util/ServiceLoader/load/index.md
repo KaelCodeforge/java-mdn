@@ -6,7 +6,7 @@ generated: true
 
 # load()
 
-`ServiceLoader` 的 `load` 是静态方法，接收 1 个参数，返回 `ServiceLoader<S>`，共 2 个重载。
+`ServiceLoader` 的 `load` 是静态方法，返回 `ServiceLoader<S>`，共 2 个重载。
 
 ```java
 public static ServiceLoader<S> load(Class<S> service)

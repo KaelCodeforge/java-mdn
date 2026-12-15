@@ -74,16 +74,16 @@ public class StaticFactory {
         }
 
         section("getBytes-legacy");
-        byte[] dst = new byte[6];
-        "hello".getBytes(0, 3, dst, 1);
-        System.out.println("dst            -> " + Arrays.toString(dst));
+        byte[] destination = new byte[6];
+        "hello".getBytes(0, 3, destination, 1);
+        System.out.println("destination            -> " + Arrays.toString(destination));
         byte[] one = new byte[2];
         "\u4e2d".getBytes(0, 1, one, 0);
         System.out.println("'中' 被截断成  -> " + Arrays.toString(one));
         try {
             "hello".getBytes(0, 3, new byte[1], 0);
         } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("dst 太短       -> ArrayIndexOutOfBoundsException");
+            System.out.println("destination 太短       -> ArrayIndexOutOfBoundsException");
         }
 
         section("getChars-basic");
@@ -94,19 +94,19 @@ public class StaticFactory {
         char[] pad = new char[5];
         Arrays.fill(pad, '_');
         s3.getChars(1, 3, pad, 2);
-        System.out.println("dstBegin=2   -> " + Arrays.toString(pad));
+        System.out.println("destinationBegin=2   -> " + Arrays.toString(pad));
 
         section("getChars-bounds");
         String s4 = "hello";
         char[] ok = new char[5];
         try { s4.getChars(0, 3, new char[2], 0); } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("dst 太短     -> ArrayIndexOutOfBoundsException");
+            System.out.println("destination 太短     -> ArrayIndexOutOfBoundsException");
         }
         try { s4.getChars(-1, 3, ok, 0); } catch (StringIndexOutOfBoundsException e) {
-            System.out.println("srcBegin<0   -> StringIndexOutOfBoundsException");
+            System.out.println("sourceBegin<0   -> StringIndexOutOfBoundsException");
         }
         try { s4.getChars(0, 99, ok, 0); } catch (StringIndexOutOfBoundsException e) {
-            System.out.println("srcEnd 越界  -> StringIndexOutOfBoundsException");
+            System.out.println("sourceEnd 越界  -> StringIndexOutOfBoundsException");
         }
 
         section("toCharArray-basic");

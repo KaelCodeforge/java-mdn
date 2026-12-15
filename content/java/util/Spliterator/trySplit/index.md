@@ -14,7 +14,7 @@ public abstract Spliterator<T> trySplit()
 
 ## 返回值
 
-返回 `Spliterator<T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Spliterator<T>`。
 
 ## 示例
 

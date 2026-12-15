@@ -6,7 +6,7 @@ generated: true
 
 # doubles()
 
-`Random` 的 `doubles` 是实例方法，不接收参数，返回 `DoubleStream`，共 4 个重载。
+`Random` 的 `doubles` 是实例方法，返回 `DoubleStream`，共 4 个重载。
 
 ```java
 public DoubleStream doubles()

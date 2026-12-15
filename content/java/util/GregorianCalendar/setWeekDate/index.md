@@ -27,10 +27,6 @@ public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 <dd>the day of week value: one of the constants for the DAY_OF_WEEK field: SUNDAY, ..., SATURD…</dd>
 </dl>
 
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
-
 ## 示例
 
 <!-- 示例待补 -->

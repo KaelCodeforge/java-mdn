@@ -9,7 +9,7 @@ generated: true
 `Short` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public Short(String str)
+public Short(String string)
 public Short(short value)
 ```
 
@@ -22,15 +22,11 @@ public Short(short value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the String to be converted to a Short</dd>
 <dt><code>value</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 异常
 

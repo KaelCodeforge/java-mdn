@@ -8,7 +8,7 @@ generated: true
 
 排序：不传比较器按自然顺序，传了就按比较器
 
-`Stream` 的 `sorted` 是实例方法，不接收参数，返回 `Stream<T>`，共 2 个重载。
+`Stream` 的 `sorted` 是实例方法，返回 `Stream<T>`，共 2 个重载。
 
 ```java
 public abstract Stream<T> sorted()
@@ -26,7 +26,7 @@ public abstract Stream<T> sorted(java.util.Comparator<? super T> comparator)
 
 ## 返回值
 
-返回 `Stream<T>`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Stream<T>`。
 
 ## 示例
 

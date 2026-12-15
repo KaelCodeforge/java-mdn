@@ -5,19 +5,19 @@ compat: java.lang.Integer#compare
 
 # compare()
 
-静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。与 `x - y` 的差值不同，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。
+静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。直接做减法会溢出，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。
 
 ```java
-public static int compare(int x, int y)
+public static int compare(int value, int other)
 ```
 
 ## 参数
 
-`x`、`y` —— 两个待比较的数。
+`value`、`other` —— 两个待比较的数。
 
 ## 返回值
 
-`x < y` 为负数、相等为 `0`、`x > y` 为正数。
+`value < other` 为负数、相等为 `0`、`value > other` 为正数。
 
 ## 示例
 

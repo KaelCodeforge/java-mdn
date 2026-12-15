@@ -6,7 +6,7 @@ generated: true
 
 # getAvailableIDs()
 
-`TimeZone` 的 `getAvailableIDs` 是静态方法，不接收参数，返回 `String[]`，共 2 个重载。
+`TimeZone` 的 `getAvailableIDs` 是静态方法，返回 `String[]`，共 2 个重载。
 
 ```java
 public static String[] getAvailableIDs()

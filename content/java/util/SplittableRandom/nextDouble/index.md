@@ -6,7 +6,7 @@ generated: true
 
 # nextDouble()
 
-`SplittableRandom` 的 `nextDouble` 是实例方法，不接收参数，返回 `double`，共 3 个重载。
+`SplittableRandom` 的 `nextDouble` 是实例方法，返回 `double`，共 3 个重载。
 
 ```java
 public double nextDouble()

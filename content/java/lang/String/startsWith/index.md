@@ -9,25 +9,25 @@ compat: java.lang.String#startsWith
 
 ```java
 public boolean startsWith(String prefix)
-public boolean startsWith(String prefix, int toffset)
+public boolean startsWith(String prefix, int offset)
 ```
 
 ## 参数
 
 <dl class="api-list">
 <dt><code>prefix</code></dt>
-<dd>要检查的前缀，按字面比对，不认正则。<code>null</code> 抛 <code>NullPointerException</code>；空串 <code>""</code> 永远返回 <code>true</code>（<code>toffset</code> 越界时除外）。</dd>
-<dt><code>toffset</code></dt>
+<dd>要检查的前缀，按字面比对，不认正则。<code>null</code> 抛 <code>NullPointerException</code>；空串 <code>""</code> 永远返回 <code>true</code>（<code>offset</code> 越界时除外）。</dd>
+<dt><code>offset</code></dt>
 <dd>比对在本字符串里的起始下标，从 0 开始。它是<strong>本字符串</strong>的下标，不是 <code>prefix</code> 的下标。越界时返回 <code>false</code>，不抛异常。</dd>
 </dl>
 
 ## 返回值
 
-区间 `[toffset, toffset + prefix.length())` 内的字符与 `prefix` 逐字符相同时返回 `true`，否则返回 `false`。单参数版本就是 `toffset = 0`。
+区间 `[offset, offset + prefix.length())` 内的字符与 `prefix` 逐字符相同时返回 `true`，否则返回 `false`。单参数版本就是 `offset = 0`。
 
 **不匹配是 false，不是异常**
 
-返回值只有 `true` / `false` 两种，没有「找不到」这种第三态，也不给位置信息。前缀比本字符串长、`toffset` 越界（负数、加上前缀长度后超出 `length()`），一律返回 `false`，不抛 `StringIndexOutOfBoundsException`——这是它比 `s.substring(0, prefix.length()).equals(prefix)` 这种朴素写法省心的地方：不创建子串，越界也不炸。
+返回值只有 `true` / `false` 两种，没有「找不到」这种第三态，也不给位置信息。前缀比本字符串长、`offset` 越界（负数、加上前缀长度后超出 `length()`），一律返回 `false`，不抛 `StringIndexOutOfBoundsException`——这是它比 `s.substring(0, prefix.length()).equals(prefix)` 这种朴素写法省心的地方：不创建子串，越界也不炸。
 
 想知道前缀之后还有什么、或者从第几个字符开始不同，得用 {{Jref java.lang.String#indexOf-String}} 或 `regionMatches` 自己去比。
 
@@ -43,13 +43,13 @@ public boolean startsWith(String prefix, int toffset)
 
 | 方法 | 查哪里 | 例子 |
 |---|---|---|
-| `startsWith(prefix)` | 开头（`toffset = 0`） | `"https://a.com".startsWith("https://")` → `true` |
-| `startsWith(prefix, toffset)` | 指定的偏移处 | `"xhttps".startsWith("https", 1)` → `true` |
+| `startsWith(prefix)` | 开头（`offset = 0`） | `"https://a.com".startsWith("https://")` → `true` |
+| `startsWith(prefix, offset)` | 指定的偏移处 | `"xhttps".startsWith("https", 1)` → `true` |
 | {{Jref java.lang.String#endsWith}} | 结尾 | `"a.pdf".endsWith(".pdf")` → `true` |
 | {{Jref java.lang.String#contains}} | 任意位置 | `"a.pdf".contains("pdf")` → `true` |
 | {{Jref java.lang.String#regionMatches-int-String-int-int}} | 任意位置的一段 | 需要给定两边的起点和长度 |
 
-`endsWith(suffix)` 等于 `startsWith(suffix, length() - suffix.length())`，JDK 里 `endsWith` 的实现正是这一行，后缀比本串长时 `toffset` 为负，于是自然返回 `false`。
+`endsWith(suffix)` 等于 `startsWith(suffix, length() - suffix.length())`，JDK 里 `endsWith` 的实现正是这一行，后缀比本串长时 `offset` 为负，于是自然返回 `false`。
 
 #### 重载
 
@@ -92,19 +92,19 @@ try {
 <span id="startsWith-String-int"></span>
 
 ```java
-public boolean startsWith(String prefix, int toffset)
+public boolean startsWith(String prefix, int offset)
 ```
 
-语义上等价于 `s.substring(toffset).startsWith(prefix)`，区别是不创建子串，越界也不抛异常。`toffset` 指的是**本字符串**的下标，不是 `prefix` 的下标，这是最常读错的地方。
+语义上等价于 `s.substring(offset).startsWith(prefix)`，区别是不创建子串，越界也不抛异常。`offset` 指的是**本字符串**的下标，不是 `prefix` 的下标，这是最常读错的地方。
 
 | 情况 | 结果 |
 |---|---|
-| `toffset < 0` | `false` |
-| `toffset + prefix.length() > length()` | `false` |
-| `prefix` 为空串且 `toffset <= length()` | `true` |
-| `prefix` 为空串且 `toffset > length()` | `false` |
+| `offset < 0` | `false` |
+| `offset + prefix.length() > length()` | `false` |
+| `prefix` 为空串且 `offset <= length()` | `true` |
+| `prefix` 为空串且 `offset > length()` | `false` |
 
-<!-- doctest java/lang/String/Search.java#startsWith-toffset -->
+<!-- doctest java/lang/String/Search.java#startsWith-offset -->
 ```java
 String s3 = "hello world";
 System.out.println("s3.substring(6)              -> [" + s3.substring(6) + "]");
@@ -122,7 +122,7 @@ System.out.println("s3.startsWith(\"world\", 7)   -> " + s3.startsWith("world", 
 ```
 <!-- /doctest -->
 
-<!-- doctest java/lang/String/Search.java#startsWith-toffset-edge -->
+<!-- doctest java/lang/String/Search.java#startsWith-offset-edge -->
 ```java
 String s4 = "abc";
 System.out.println("abc.startsWith(\"ab\", -1)   -> " + s4.startsWith("ab", -1));

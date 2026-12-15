@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public InputMismatchException()
-public InputMismatchException(String str)
+public InputMismatchException(String string)
 ```
 
 > 规范原文：Thrown by a Scanner to indicate that the token retrieved does not match the pattern for the expected type, or that the token is out of range for the expected type
@@ -22,13 +22,9 @@ public InputMismatchException(String str)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>the detail message</dd>
 </dl>
-
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
 
 ## 示例
 

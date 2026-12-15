@@ -8,13 +8,13 @@ compat: java.lang.String#contains
 `String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答「能不能找到」，不返回位置。
 
 ```java
-public boolean contains(CharSequence str)
+public boolean contains(CharSequence string)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>str</code></dt>
+<dt><code>string</code></dt>
 <dd>要查找的字符序列。类型是 <code>CharSequence</code>，<code>String</code>、<code>StringBuilder</code>、<code>StringBuffer</code>、<code>CharBuffer</code> 都能直接传；传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
 </dl>
 

@@ -6,7 +6,7 @@ generated: true
 
 # remove()
 
-`HashMap` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`，共 2 个重载。
+`HashMap` 的 `remove` 是实例方法，共 2 个重载。
 
 ```java
 public V remove(Object key)

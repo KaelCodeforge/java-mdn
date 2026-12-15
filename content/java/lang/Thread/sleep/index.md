@@ -6,11 +6,11 @@ generated: true
 
 # sleep()
 
-`Thread` 的 `sleep` 是静态方法，接收 1 个参数，共 2 个重载。
+`Thread` 的 `sleep` 是静态方法，共 2 个重载。
 
 ```java
-public static void sleep(long millis)
-public static void sleep(long millis, int nanos)
+public static void sleep(long milliseconds)
+public static void sleep(long milliseconds, int nanoseconds)
 ```
 
 > 规范原文：Causes the currently executing thread to sleep (temporarily cease execution) for the specified number of milliseconds plus the specified number of nanoseconds, subject to the precision and accuracy of system timers and schedulers. The thread does not lose ownership of any monitors
@@ -20,15 +20,11 @@ public static void sleep(long millis, int nanos)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>millis</code></dt>
+<dt><code>milliseconds</code></dt>
 <dd>the length of time to sleep in milliseconds</dd>
-<dt><code>nanos</code></dt>
+<dt><code>nanoseconds</code></dt>
 <dd>0-999999 additional nanoseconds to sleep</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

@@ -8,15 +8,15 @@ compat: java.util.Objects#hashCode
 `Objects` 的 **`hashCode`** 取一个对象的哈希值，`null` 时返回 `0` 而不是抛 `NullPointerException`。
 
 ```java
-public static int hashCode(Object obj)
+public static int hashCode(Object object)
 ```
 
-它是 `obj == null ? 0 : obj.hashCode()` 的简写。在重写 `equals` / `hashCode` 的场景里非常有用：字段可以是 `null`，不用每处都判一次。
+它是 `object == null ? 0 : object.hashCode()` 的简写。在重写 `equals` / `hashCode` 的场景里非常有用：字段可以是 `null`，不用每处都判一次。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要算哈希的对象，可以为 <code>null</code>。</dd>
 </dl>
 
@@ -24,8 +24,8 @@ public static int hashCode(Object obj)
 
 | 情况 | 返回值 |
 |---|---|
-| `obj` 为 `null` | `0` |
-| 否则 | `obj.hashCode()` |
+| `object` 为 `null` | `0` |
+| 否则 | `object.hashCode()` |
 
 规定"`null` 的哈希是 0"不是随便定的：有了它，含 `null` 字段的对象也能算出一个稳定的哈希，不必给每个字段写一次三元表达式。
 

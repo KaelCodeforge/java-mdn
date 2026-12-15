@@ -6,7 +6,7 @@ generated: true
 
 # nextLong()
 
-`SplittableRandom` 的 `nextLong` 是实例方法，不接收参数，返回 `long`，共 3 个重载。
+`SplittableRandom` 的 `nextLong` 是实例方法，返回 `long`，共 3 个重载。
 
 ```java
 public long nextLong()

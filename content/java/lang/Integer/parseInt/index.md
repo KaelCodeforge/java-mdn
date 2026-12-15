@@ -8,13 +8,13 @@ compat: java.lang.Integer#parseInt
 把字符串解析成 `int`，两个重载：纯十进制版本和显式进制版本。数字符串解析的**正统入口**。
 
 ```java
-public static int parseInt(String str) throws NumberFormatException
-public static int parseInt(String str, int radix) throws NumberFormatException
+public static int parseInt(String string) throws NumberFormatException
+public static int parseInt(String string, int radix) throws NumberFormatException
 ```
 
 ## 参数
 
-`str` —— 待解析字符串，可带正负号，**不允许首尾空白**；`radix` —— 进制，2 ~ 36。
+`string` —— 待解析字符串，可带正负号，**不允许首尾空白**；`radix` —— 进制，2 ~ 36。
 
 ## 返回值
 

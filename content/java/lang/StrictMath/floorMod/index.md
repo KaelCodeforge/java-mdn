@@ -6,11 +6,11 @@ generated: true
 
 # floorMod()
 
-`StrictMath` 的 `floorMod` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
+`StrictMath` 的 `floorMod` 是静态方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public static int floorMod(int x, int y)
-public static long floorMod(long x, long y)
+public static int floorMod(int dividend, int divisor)
+public static long floorMod(long dividend, long divisor)
 ```
 
 > 规范原文：Returns the floor modulus of the int arguments. The floor modulus is x - (floorDiv(x, y) * y), has the same sign as the divisor y, and is in the range of -abs(y) &lt; r &lt; +abs(y). The relationship between floorDiv and floorMod is such that: &lt;ul&gt; &lt;li&gt;floorDiv(x, y) * y + floorMod(x, y) == x &lt;/ul&gt; See Math.floorMod for examples and a comparison to the % operator
@@ -22,9 +22,9 @@ public static long floorMod(long x, long y)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>x</code></dt>
+<dt><code>dividend</code></dt>
 <dd>the dividend</dd>
-<dt><code>y</code></dt>
+<dt><code>divisor</code></dt>
 <dd>the divisor</dd>
 </dl>
 

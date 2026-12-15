@@ -8,7 +8,7 @@ generated: true
 
 把 Spliterator.OfInt 包成 IntStream
 
-`StreamSupport` 的 `intStream` 是静态方法，接收 2 个参数，返回 `IntStream`，共 2 个重载。
+`StreamSupport` 的 `intStream` 是静态方法，返回 `IntStream`，共 2 个重载。
 
 ```java
 public static IntStream intStream(java.util.Spliterator.OfInt spliterator, boolean parallel)

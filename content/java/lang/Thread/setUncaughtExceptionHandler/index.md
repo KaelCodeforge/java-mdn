@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setUncaughtExceptionHandler` 是实例方法，接收 1 个参数。
 
 ```java
-public void setUncaughtExceptionHandler(Thread.UncaughtExceptionHandler eh)
+public void setUncaughtExceptionHandler(Thread.UncaughtExceptionHandler handler)
 ```
 
 > 规范原文：Set the handler invoked when this thread abruptly terminates due to an uncaught exception. A thread can take full control of how it responds to uncaught exceptions by having its uncaught exception handler explicitly set. If no such handler is set then the thread's ThreadGroup object acts as its handler
@@ -19,13 +19,9 @@ public void setUncaughtExceptionHandler(Thread.UncaughtExceptionHandler eh)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>eh</code></dt>
+<dt><code>handler</code></dt>
 <dd>the object to use as this thread's uncaught exception handler. If null then this thread ha…</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 

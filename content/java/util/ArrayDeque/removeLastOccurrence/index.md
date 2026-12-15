@@ -9,7 +9,7 @@ generated: true
 `ArrayDeque` 的 `removeLastOccurrence` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeLastOccurrence(Object obj)
+public boolean removeLastOccurrence(Object object)
 ```
 
 > 规范原文：Removes the last occurrence of the specified element in this deque (when traversing the deque from head to tail). If the deque does not contain the element, it is unchanged. More formally, removes the last element e such that o.equals(e) (if such an element exists). Returns true if this deque contained the specified element (or equivalently, if this deque changed as a result of the call)
@@ -19,7 +19,7 @@ public boolean removeLastOccurrence(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to be removed from this deque, if present</dd>
 </dl>
 

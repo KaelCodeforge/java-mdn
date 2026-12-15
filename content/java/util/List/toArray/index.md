@@ -8,7 +8,7 @@ generated: true
 
 转成数组，按顺序排
 
-`List` 的 `toArray` 是实例方法，不接收参数，返回 `Object[]`，共 2 个重载。
+`List` 的 `toArray` 是实例方法，共 2 个重载。
 
 ```java
 public abstract Object[] toArray()
@@ -26,7 +26,7 @@ public abstract T[] toArray(T[] array)
 
 ## 返回值
 
-返回 `Object[]`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `Object[]` 或 `T[]`。
 
 ## 示例
 

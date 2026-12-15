@@ -14,7 +14,7 @@ public static enum UnicodeScript()
 
 ## 返回值
 
-返回 `enum`。javadoc 没单独写 `@return`，语义见上面的规范原文。
+返回 `enum`。
 
 ## 示例
 

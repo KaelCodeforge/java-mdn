@@ -6,7 +6,7 @@ generated: true
 
 # reverseOrder()
 
-`Collections` 的 `reverseOrder` 是静态方法，不接收参数，返回 `Comparator<T>`，共 2 个重载。
+`Collections` 的 `reverseOrder` 是静态方法，返回 `Comparator<T>`，共 2 个重载。
 
 ```java
 public static Comparator<T> reverseOrder()

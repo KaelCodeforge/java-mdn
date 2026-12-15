@@ -6,7 +6,7 @@ generated: true
 
 # clear()
 
-`Calendar` 的 `clear` 是实例方法，不接收参数，共 2 个重载。
+`Calendar` 的 `clear` 是实例方法，共 2 个重载。
 
 ```java
 public void clear()
@@ -25,10 +25,6 @@ public void clear(int field)
 <dt><code>field</code></dt>
 <dd>the calendar field to be cleared</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 示例
 

@@ -6,11 +6,11 @@ generated: true
 
 # getDisplayLanguage()
 
-`Locale` 的 `getDisplayLanguage` 是实例方法，不接收参数，返回 `String`，共 2 个重载。
+`Locale` 的 `getDisplayLanguage` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
 public String getDisplayLanguage()
-public String getDisplayLanguage(java.util.Locale inLocale)
+public String getDisplayLanguage(java.util.Locale locale)
 ```
 
 > 规范原文：Returns a name for the locale's language that is appropriate for display to the user. If possible, the name returned will be localized for the default DISPLAY locale. For example, if the locale is fr_FR and the default DISPLAY locale is en_US, getDisplayLanguage() will return "French"; if the locale is en_US and the default DISPLAY locale is fr_FR, getDisplayLanguage() will return "anglais". If th…
@@ -22,7 +22,7 @@ public String getDisplayLanguage(java.util.Locale inLocale)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>inLocale</code></dt>
+<dt><code>locale</code></dt>
 <dd>The locale for which to retrieve the display language</dd>
 </dl>
 

@@ -6,7 +6,7 @@ generated: true
 
 # redirectErrorStream()
 
-`ProcessBuilder` 的 `redirectErrorStream` 是实例方法，不接收参数，返回 `boolean`，共 2 个重载。
+`ProcessBuilder` 的 `redirectErrorStream` 是实例方法，共 2 个重载。
 
 ```java
 public boolean redirectErrorStream()

@@ -8,15 +8,15 @@ compat: java.util.ArrayList#indexOf
 `ArrayList` 的 **`indexOf`** 从头开始找某个元素第一次出现的位置，找不到返回 `-1`。
 
 ```java
-public int indexOf(Object obj)
+public int indexOf(Object object)
 ```
 
-它是 `contains` 的加强版：`contains(obj)` 本质上就是 `indexOf(obj) >= 0`。同样是 `equals` 比较、同样 `O(n)`。
+它是 `contains` 的加强版：`contains(object)` 本质上就是 `indexOf(object) >= 0`。同样是 `equals` 比较、同样 `O(n)`。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>要找的元素，可以是 <code>null</code>。</dd>
 </dl>
 

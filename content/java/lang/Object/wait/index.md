@@ -12,7 +12,7 @@ public final void wait() throws InterruptedException
 
 public final void wait(long timeoutMillis) throws InterruptedException
 
-public final void wait(long timeoutMillis, int nanos) throws InterruptedException
+public final void wait(long timeoutMillis, int nanoseconds) throws InterruptedException
 ```
 
 **通用规则**
@@ -116,15 +116,15 @@ System.out.println("等满了吗（40ms <= 实际耗时 < 5000ms）：" + (elaps
 
 `timeoutMillis` 为 `0` 表示无限期；负数抛 `IllegalArgumentException`。
 
-**Object.wait(long timeoutMillis, int nanos)**
+**Object.wait(long timeoutMillis, int nanoseconds)**
 
 <span id="wait-long-int"></span>
 
 ```java
-public final void wait(long timeoutMillis, int nanos) throws InterruptedException
+public final void wait(long timeoutMillis, int nanoseconds) throws InterruptedException
 ```
 
-带纳秒补充的超时：实际等待时间约为 `timeoutMillis + nanos`（`nanos` 在 `[0, 999999]` 之外抛 `IllegalArgumentException`）。粒度上很少有系统能精确到纳秒，JVM 只保证**至少**等满要求的时间。
+带纳秒补充的超时：实际等待时间约为 `timeoutMillis + nanoseconds`（`nanoseconds` 在 `[0, 999999]` 之外抛 `IllegalArgumentException`）。粒度上很少有系统能精确到纳秒，JVM 只保证**至少**等满要求的时间。
 
 ## 版本兼容性
 

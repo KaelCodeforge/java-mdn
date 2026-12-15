@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `removeFirstOccurrence` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeFirstOccurrence(Object obj)
+public boolean removeFirstOccurrence(Object object)
 ```
 
 > 规范原文：Removes the first occurrence of the specified element in this list (when traversing the list from head to tail). If the list does not contain the element, it is unchanged
@@ -19,7 +19,7 @@ public boolean removeFirstOccurrence(Object obj)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>obj</code></dt>
+<dt><code>object</code></dt>
 <dd>element to be removed from this list, if present</dd>
 </dl>
 

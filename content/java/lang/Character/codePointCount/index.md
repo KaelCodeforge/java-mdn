@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `codePointCount` 是静态方法，接收 3 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int codePointCount(CharSequence seq, int beginIndex, int endIndex)
+public static int codePointCount(CharSequence sequence, int beginIndex, int endIndex)
 public static int codePointCount(char[] array, int offset, int count)
 ```
 
@@ -22,7 +22,7 @@ public static int codePointCount(char[] array, int offset, int count)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>seq</code></dt>
+<dt><code>sequence</code></dt>
 <dd>the char sequence</dd>
 <dt><code>beginIndex</code></dt>
 <dd>the index to the first char of the text range</dd>

@@ -6,7 +6,7 @@ generated: true
 
 # filter()
 
-`Locale` 的 `filter` 是静态方法，接收 2 个参数，返回 `List<Locale>`，共 2 个重载。
+`Locale` 的 `filter` 是静态方法，返回 `List<Locale>`，共 2 个重载。
 
 ```java
 public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales)

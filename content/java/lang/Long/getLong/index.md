@@ -6,12 +6,12 @@ generated: true
 
 # getLong()
 
-`Long` 的 `getLong` 是静态方法，接收 1 个参数，返回 `Long`，共 3 个重载。
+`Long` 的 `getLong` 是静态方法，返回 `Long`，共 3 个重载。
 
 ```java
-public static Long getLong(String nm)
-public static Long getLong(String nm, Long value)
-public static Long getLong(String nm, long value)
+public static Long getLong(String propertyName)
+public static Long getLong(String propertyName, Long value)
+public static Long getLong(String propertyName, long value)
 ```
 
 > 规范原文：Determines the long value of the system property with the specified name. The first argument is treated as the name of a system property. System properties are accessible through the java.lang.System#getProperty(java.lang.String) method. The string value of this property is then interpreted as a long value using the grammar supported by decode and a Long object representing this value is returned.…
@@ -25,7 +25,7 @@ public static Long getLong(String nm, long value)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>nm</code></dt>
+<dt><code>propertyName</code></dt>
 <dd>property name</dd>
 <dt><code>value</code></dt>
 <dd>default value</dd>

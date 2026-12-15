@@ -41,10 +41,6 @@ public PriorityQueue(int initialCapacity, java.util.Comparator<? super E> compar
 <dd>the initial capacity for this priority queue</dd>
 </dl>
 
-## 返回值
-
-返回 ``。javadoc 没单独写 `@return`，语义见上面的规范原文。
-
 ## 异常
 
 | 情况 | 抛出的异常 |

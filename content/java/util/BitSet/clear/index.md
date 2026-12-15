@@ -6,7 +6,7 @@ generated: true
 
 # clear()
 
-`BitSet` 的 `clear` 是实例方法，不接收参数，共 3 个重载。
+`BitSet` 的 `clear` 是实例方法，共 3 个重载。
 
 ```java
 public void clear()
@@ -32,10 +32,6 @@ public void clear(int fromIndex, int toIndex)
 <dt><code>toIndex</code></dt>
 <dd>index after the last bit to be cleared</dd>
 </dl>
-
-## 返回值
-
-没有返回值（`void`），调用它只为产生副作用。
 
 ## 异常
 
