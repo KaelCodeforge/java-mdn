@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkSecurityAccess` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkSecurityAccess(String)
+public void checkSecurityAccess(String target)
 ```
 
 > 规范原文：Determines whether the permission with the specified permission target name should be granted or denied. If the requested permission is allowed, this method returns quietly. If denied, a SecurityException is raised. This method creates a SecurityPermission object for the given permission target name and calls checkPermission with it. See the documentation for java.security.SecurityPermission for a…

@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public String next()
-public String next(java.util.regex.Pattern)
-public String next(String)
+public String next(java.util.regex.Pattern pattern)
+public String next(String pattern)
 ```
 
 > 规范原文：Finds and returns the next complete token from this scanner. A complete token is preceded and followed by input that matches the delimiter pattern. This method may block while waiting for input to scan, even if a previous invocation of #hasNext returned true

@@ -9,7 +9,7 @@ generated: true
 `OptionalDouble` 的 `of` 是静态方法，接收 1 个参数，返回 `OptionalDouble`。
 
 ```java
-public static OptionalDouble of(double)
+public static OptionalDouble of(double value)
 ```
 
 > 规范原文：Return an OptionalDouble with the specified value present

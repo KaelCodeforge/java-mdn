@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `load` 是实例方法，接收 1 个参数。
 
 ```java
-public void load(String)
+public void load(String filename)
 ```
 
 > 规范原文：Loads the native library specified by the filename argument. The filename argument must be an absolute path name. (for example Runtime.getRuntime().load("/home/avh/lib/libX11.so");). If the filename argument, when stripped of any platform-specific library prefix, path, and file extension, indicates a library whose name is, for example, L, and a native library called L is statically linked with the…

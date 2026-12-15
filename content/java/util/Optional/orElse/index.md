@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `orElse` 是实例方法，接收 1 个参数，返回 `T`。
 
 ```java
-public T orElse(T)
+public T orElse(T other)
 ```
 
 > 规范原文：Return the value if present, otherwise return other

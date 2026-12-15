@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `singletonList` 是静态方法，接收 1 个参数，返回 `List<T>`。
 
 ```java
-public static List<T> singletonList(T)
+public static List<T> singletonList(T value)
 ```
 
 > 规范原文：Returns an immutable list containing only the specified object. The returned list is serializable
@@ -19,9 +19,7 @@ public static List<T> singletonList(T)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
-<dt><code>o</code></dt>
+<dt><code>value</code></dt>
 <dd>the sole object to be stored in the returned list</dd>
 </dl>
 

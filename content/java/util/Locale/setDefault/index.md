@@ -9,8 +9,8 @@ generated: true
 `Locale` 的 `setDefault` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public static void setDefault(java.util.Locale)
-public static void setDefault(java.util.Locale.Category, java.util.Locale)
+public static void setDefault(java.util.Locale newLocale)
+public static void setDefault(java.util.Locale.Category category, java.util.Locale newLocale)
 ```
 
 > 规范原文：Sets the default locale for this instance of the Java Virtual Machine. This does not affect the host locale. If there is a security manager, its checkPermission method is called with a PropertyPermission("user.language", "write") permission before the default locale is changed. The Java Virtual Machine sets the default locale during startup based on the host environment. It is used by many locale-…

@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `sinh` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double sinh(double)
+public static double sinh(double x)
 ```
 
 > 规范原文：Returns the hyperbolic sine of a double value. The hyperbolic sine of x is defined to be (e&lt;sup&gt;x&lt;/sup&gt; - e&lt;sup&gt;-x&lt;/sup&gt;)/2 where e is number. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is an infinity with the same sign as the argument. &lt;li&gt;If the argument is zero, then the…

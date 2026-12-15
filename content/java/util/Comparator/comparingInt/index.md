@@ -11,7 +11,7 @@ generated: true
 `Comparator` 的 `comparingInt` 是静态方法，接收 1 个参数，返回 `Comparator<T>`。
 
 ```java
-public static Comparator<T> comparingInt(java.util.function.ToIntFunction<? super T>)
+public static Comparator<T> comparingInt(java.util.function.ToIntFunction<? super T> keyExtractor)
 ```
 
 > 规范原文：Accepts a function that extracts an int sort key from a type T, and returns a Comparator&lt;T&gt; that compares by that sort key. The returned comparator is serializable if the specified function is also serializable
@@ -21,8 +21,6 @@ public static Comparator<T> comparingInt(java.util.function.ToIntFunction<? supe
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of element to be compared</dd>
 <dt><code>keyExtractor</code></dt>
 <dd>the function used to extract the integer sort key</dd>
 </dl>

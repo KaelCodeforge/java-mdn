@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public StringBuffer()
-public StringBuffer(CharSequence)
-public StringBuffer(String)
-public StringBuffer(int)
+public StringBuffer(CharSequence seq)
+public StringBuffer(String str)
+public StringBuffer(int capacity)
 ```
 
 > 规范原文：A thread-safe, mutable sequence of characters. A string buffer is like a String, but can be modified. At any point in time it contains some particular sequence of characters, but the length and content of the sequence can be changed through certain method calls. String buffers are safe for use by multiple threads. The methods are synchronized where necessary so that all the operations on any parti…

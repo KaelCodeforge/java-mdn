@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isSurrogatePair` 是静态方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public static boolean isSurrogatePair(char, char)
+public static boolean isSurrogatePair(char high, char low)
 ```
 
 > 规范原文：Determines whether the specified pair of char values is a valid &lt;a href="http://www.unicode.org/glossary/#surrogate_pair"&gt; Unicode surrogate pair&lt;/a&gt;. This method is equivalent to the expression: &lt;blockquote&gt;&lt;pre&gt;isHighSurrogate(high) && isLowSurrogate(low) &lt;/pre&gt;&lt;/blockquote&gt;

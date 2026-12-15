@@ -11,7 +11,7 @@ generated: true
 `Predicate` 的 `isEqual` 是静态方法，接收 1 个参数，返回 `Predicate<T>`。
 
 ```java
-public static Predicate<T> isEqual(Object)
+public static Predicate<T> isEqual(Object targetRef)
 ```
 
 > 规范原文：Returns a predicate that tests if two arguments are equal according to Object)
@@ -21,8 +21,6 @@ public static Predicate<T> isEqual(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of arguments to the predicate</dd>
 <dt><code>targetRef</code></dt>
 <dd>the object reference with which to compare for equality, which may be null</dd>
 </dl>

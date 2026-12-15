@@ -9,8 +9,8 @@ generated: true
 `PropertyResourceBundle` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public PropertyResourceBundle(java.io.InputStream)
-public PropertyResourceBundle(java.io.Reader)
+public PropertyResourceBundle(java.io.InputStream stream)
+public PropertyResourceBundle(java.io.Reader reader)
 ```
 
 > 规范原文：PropertyResourceBundle is a concrete subclass of ResourceBundle that manages resources for a locale using a set of static strings from a property file. See ResourceBundle for more information about resource bundles. Unlike other types of resource bundle, you don't subclass PropertyResourceBundle. Instead, you supply properties files containing the resource data. ResourceBundle.getBundle will autom…
@@ -22,6 +22,8 @@ public PropertyResourceBundle(java.io.Reader)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>stream</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>reader</code></dt>
 <dd>a Reader that represents a property file to read from</dd>
 </dl>

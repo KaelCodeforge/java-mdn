@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `lookup` 是静态方法，接收 2 个参数，返回 `Locale`。
 
 ```java
-public static Locale lookup(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.util.Locale>)
+public static Locale lookup(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales)
 ```
 
 > 规范原文：Returns a Locale instance for the best-matching language tag using the lookup mechanism defined in RFC 4647

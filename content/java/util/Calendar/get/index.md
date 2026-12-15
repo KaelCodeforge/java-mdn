@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `get` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int get(int)
+public int get(int field)
 ```
 
 > 规范原文：Returns the value of the given calendar field. In lenient mode, all calendar fields are normalized. In non-lenient mode, all calendar fields are validated and this method throws an exception if any calendar fields have out-of-range values. The normalization and validation are handled by the #complete() method, which process is calendar system dependent

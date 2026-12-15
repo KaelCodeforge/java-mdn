@@ -9,8 +9,19 @@ generated: true
 `StringBuffer` 的 `offsetByCodePoints` 是实例方法，接收 2 个参数，返回 `int`。
 
 ```java
-public int offsetByCodePoints(int, int)
+public int offsetByCodePoints(int index, int codePointOffset)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>codePointOffset</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

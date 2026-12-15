@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `getType` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int getType(char)
-public static int getType(int)
+public static int getType(char ch)
+public static int getType(int codePoint)
 ```
 
 > 规范原文：Returns a value indicating a character's general category. Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, including supplementary characters, use the #getType(int) method

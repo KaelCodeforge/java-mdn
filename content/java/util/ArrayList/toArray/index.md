@@ -9,7 +9,7 @@ compat: java.util.ArrayList#toArray
 
 ```java
 public Object[] toArray()
-public T[] toArray(T[])
+public T[] toArray(T[] array)
 ```
 
 在泛型里写 `String[] arr = list.toArray();` 编译不过，就是因为无参版本返回 `Object[]`。别写 `(String[]) list.toArray()` 强转——运行时它对每个元素做类型检查，但这属于绕开类型系统的危险做法，正确写法是 `list.toArray(new String[0])`。
@@ -17,8 +17,8 @@ public T[] toArray(T[])
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
-<dd>目标数组。容量够（<code>a.length &gt;= size()</code>）就直接装进它并返回它；不够就按它的<strong>运行时类型</strong>新分配一个正好大小的数组。传 <code>new T[0]</code> 是现在的主流写法（新的 JVM 上分配零长数组几乎免费）。</dd>
+<dt><code>array</code></dt>
+<dd>目标数组。容量够（<code>array.length &gt;= size()</code>）就直接装进它并返回它；不够就按它的<strong>运行时类型</strong>新分配一个正好大小的数组。传 <code>new T[0]</code> 是现在的主流写法（新的 JVM 上分配零长数组几乎免费）。</dd>
 </dl>
 
 ## 返回值
@@ -35,8 +35,8 @@ public T[] toArray(T[])
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `a` 为 `null` | `NullPointerException` |
-| 元素类型与 `a` 的运行时不兼容 | `ArrayStoreException` |
+| `array` 为 `null` | `NullPointerException` |
+| 元素类型与 `array` 的运行时不兼容 | `ArrayStoreException` |
 
 ## 示例
 

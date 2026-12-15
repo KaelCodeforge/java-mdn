@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getField` 是实例方法，接收 1 个参数，返回 `Field`。
 
 ```java
-public Field getField(String)
+public Field getField(String name)
 ```
 
 > 规范原文：Returns a Field object that reflects the specified public member field of the class or interface represented by this Class object. The name parameter is a String specifying the simple name of the desired field. The field to be reflected is determined by the algorithm that follows. Let C be the class or interface represented by this object: &lt;OL&gt; &lt;LI&gt; If C declares a public field with th…

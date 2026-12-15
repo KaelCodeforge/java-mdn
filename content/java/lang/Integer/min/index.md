@@ -8,12 +8,12 @@ compat: java.lang.Integer#min
 静态工具：返回两者中较小的。语义与 `Math.min(int, int)` 一致。
 
 ```java
-public static int min(int a, int b)
+public static int min(int value, int other)
 ```
 
 ## 返回值
 
-两者中较小的 `int`；相等时返回第一个参数 `a`。
+两者中较小的 `int`；相等时返回第一个参数 `value`。
 
 ## 示例
 

@@ -9,8 +9,8 @@ generated: true
 `Collections` 的 `shuffle` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public static void shuffle(java.util.List<?>)
-public static void shuffle(java.util.List<?>, java.util.Random)
+public static void shuffle(java.util.List<?> list)
+public static void shuffle(java.util.List<?> list, java.util.Random rnd)
 ```
 
 > 规范原文：Randomly permutes the specified list using a default source of randomness. All permutations occur with approximately equal likelihood. The hedge "approximately" is used in the foregoing description because default source of randomness is only approximately an unbiased source of independently chosen bits. If it were a perfect source of randomly chosen bits, then the algorithm would choose permutati…

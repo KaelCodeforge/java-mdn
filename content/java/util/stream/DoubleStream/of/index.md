@@ -9,8 +9,8 @@ generated: true
 `DoubleStream` 的 `of` 是静态方法，接收 1 个参数，返回 `DoubleStream`，共 2 个重载。
 
 ```java
-public static DoubleStream of(double)
-public static DoubleStream of(double[])
+public static DoubleStream of(double value)
+public static DoubleStream of(double[] values)
 ```
 
 > 规范原文：Returns a sequential DoubleStream containing a single element
@@ -22,7 +22,7 @@ public static DoubleStream of(double[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>t</code></dt>
+<dt><code>value</code></dt>
 <dd>the single element</dd>
 <dt><code>values</code></dt>
 <dd>the elements of the new stream</dd>

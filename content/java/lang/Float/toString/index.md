@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(float)
+public static String toString(float value)
 ```
 
 > 规范原文：Returns a string representation of this Float object. The primitive float value represented by this object is converted to a String exactly as if by the method toString of one argument
@@ -22,7 +22,7 @@ public static String toString(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>the float to be converted</dd>
 </dl>
 

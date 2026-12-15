@@ -9,7 +9,7 @@ generated: true
 `OptionalDouble` 的 `orElseThrow` 是实例方法，接收 1 个参数，返回 `double`。
 
 ```java
-public double orElseThrow(java.util.function.Supplier<X>)
+public double orElseThrow(java.util.function.Supplier<X> exceptionSupplier)
 ```
 
 > 规范原文：Return the contained value, if present, otherwise throw an exception to be created by the provided supplier
@@ -19,8 +19,6 @@ public double orElseThrow(java.util.function.Supplier<X>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;X&gt;</code></dt>
-<dd>Type of the exception to be thrown</dd>
 <dt><code>exceptionSupplier</code></dt>
 <dd>The supplier which will return the exception to be thrown</dd>
 </dl>

@@ -9,9 +9,20 @@ generated: true
 `IntStream` 的 `reduce` 是实例方法，接收 1 个参数，返回 `OptionalInt`，共 2 个重载。
 
 ```java
-public abstract OptionalInt reduce(java.util.function.IntBinaryOperator)
-public abstract int reduce(int, java.util.function.IntBinaryOperator)
+public abstract OptionalInt reduce(java.util.function.IntBinaryOperator op)
+public abstract int reduce(int identity, java.util.function.IntBinaryOperator op)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>op</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>identity</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

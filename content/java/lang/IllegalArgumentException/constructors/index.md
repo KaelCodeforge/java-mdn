@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public IllegalArgumentException()
-public IllegalArgumentException(String)
-public IllegalArgumentException(String, Throwable)
-public IllegalArgumentException(Throwable)
+public IllegalArgumentException(String str)
+public IllegalArgumentException(String message, Throwable cause)
+public IllegalArgumentException(Throwable cause)
 ```
 
 > 规范原文：Thrown to indicate that a method has been passed an illegal or inappropriate argument
@@ -26,7 +26,7 @@ public IllegalArgumentException(Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>message</code></dt>
 <dd>the detail message (which is saved for later retrieval by the Throwable#getMessage() metho…</dd>

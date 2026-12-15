@@ -9,8 +9,8 @@ generated: true
 `Collections` 的 `binarySearch` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>>, T)
-public static int binarySearch(java.util.List<? extends T>, T, java.util.Comparator<? super T>)
+public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>> list, T key)
+public static int binarySearch(java.util.List<? extends T> list, T key, java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Searches the specified list for the specified object using the binary search algorithm. The list must be sorted into ascending order according to the ordering of its elements (as by the #sort(List) method) prior to making this call. If it is not sorted, the results are undefined. If the list contains multiple elements equal to the specified object, there is no guarantee which one will be found. Th…
@@ -22,13 +22,11 @@ public static int binarySearch(java.util.List<? extends T>, T, java.util.Compara
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list to be searched</dd>
 <dt><code>key</code></dt>
 <dd>the key to be searched for</dd>
-<dt><code>c</code></dt>
+<dt><code>comparator</code></dt>
 <dd>the comparator by which the list is ordered. A null value indicates that the elements' ord…</dd>
 </dl>
 

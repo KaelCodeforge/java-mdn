@@ -9,8 +9,8 @@ generated: true
 `BitSet` 的 `flip` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void flip(int)
-public void flip(int, int)
+public void flip(int bitIndex)
+public void flip(int fromIndex, int toIndex)
 ```
 
 > 规范原文：Sets the bit at the specified index to the complement of its current value

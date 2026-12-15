@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getDisplayName()
-public String getDisplayName(java.util.Locale)
+public String getDisplayName(java.util.Locale inLocale)
 ```
 
 > 规范原文：Returns a name for the locale that is appropriate for display to the user. This will be the values returned by getDisplayLanguage(), getDisplayScript(), getDisplayCountry(), and getDisplayVariant() assembled into a single string. The the non-empty values are used in order, with the second and subsequent names in parentheses. For example: &lt;blockquote&gt; language (script, country, variant)&lt;br…

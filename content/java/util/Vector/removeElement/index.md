@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `removeElement` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeElement(Object)
+public boolean removeElement(Object obj)
 ```
 
 > 规范原文：Removes the first (lowest-indexed) occurrence of the argument from this vector. If the object is found in this vector, each component in the vector with an index greater or equal to the object's index is shifted downward to have an index one smaller than the value it had previously. This method is identical in functionality to the #remove(Object) method (which is part of the List interface)

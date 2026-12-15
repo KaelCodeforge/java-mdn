@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NullPointerException()
-public NullPointerException(String)
+public NullPointerException(String str)
 ```
 
 > 规范原文：Thrown when an application attempts to use null in a case where an object is required. These include: &lt;ul&gt; &lt;li&gt;Calling the instance method of a null object. &lt;li&gt;Accessing or modifying the field of a null object. &lt;li&gt;Taking the length of null as if it were an array. &lt;li&gt;Accessing or modifying the slots of null as if it were an array. &lt;li&gt;Throwing null as if it we…
@@ -22,7 +22,7 @@ public NullPointerException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

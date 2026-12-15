@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(boolean)
+public static int hashCode(boolean value)
 ```
 
 > 规范原文：Returns a hash code for this Boolean object

@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `forDigit` 是静态方法，接收 2 个参数，返回 `char`。
 
 ```java
-public static char forDigit(int, int)
+public static char forDigit(int digit, int radix)
 ```
 
 > 规范原文：Determines the character representation for a specific digit in the specified radix. If the value of radix is not a valid radix, or the value of digit is not a valid digit in the specified radix, the null character ('\u005Cu0000') is returned. The radix argument is valid if it is greater than or equal to MIN_RADIX and less than or equal to MAX_RADIX. The digit argument is valid if 0 &lt;= digit &l…

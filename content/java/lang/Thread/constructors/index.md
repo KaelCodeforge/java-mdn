@@ -10,13 +10,13 @@ generated: true
 
 ```java
 public Thread()
-public Thread(Runnable)
-public Thread(Runnable, String)
-public Thread(String)
-public Thread(ThreadGroup, Runnable)
-public Thread(ThreadGroup, Runnable, String)
-public Thread(ThreadGroup, Runnable, String, long)
-public Thread(ThreadGroup, String)
+public Thread(Runnable target)
+public Thread(Runnable target, String name)
+public Thread(String name)
+public Thread(ThreadGroup group, Runnable target)
+public Thread(ThreadGroup group, Runnable target, String name)
+public Thread(ThreadGroup group, Runnable target, String name, long stackSize)
+public Thread(ThreadGroup group, String name)
 ```
 
 > 规范原文：Allocates a new Thread object. This constructor has the same effect as Thread (null, null, gname), where gname is a newly generated name. Automatically generated names are of the form "Thread-"+n, where n is an integer

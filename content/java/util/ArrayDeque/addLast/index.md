@@ -9,7 +9,7 @@ generated: true
 `ArrayDeque` 的 `addLast` 是实例方法，接收 1 个参数。
 
 ```java
-public void addLast(E)
+public void addLast(E element)
 ```
 
 > 规范原文：Inserts the specified element at the end of this deque. This method is equivalent to #add
@@ -19,7 +19,7 @@ public void addLast(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

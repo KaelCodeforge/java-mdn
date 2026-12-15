@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public E remove()
-public boolean remove(Object)
-public E remove(int)
+public boolean remove(Object obj)
+public E remove(int index)
 ```
 
 > 规范原文：Retrieves and removes the head (first element) of this list
@@ -25,7 +25,7 @@ public E remove(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>element to be removed from this list, if present</dd>
 <dt><code>index</code></dt>
 <dd>the index of the element to be removed</dd>

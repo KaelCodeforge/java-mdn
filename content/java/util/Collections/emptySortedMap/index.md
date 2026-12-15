@@ -14,17 +14,6 @@ public static SortedMap<K, V> emptySortedMap()
 
 > 规范原文：Returns an empty sorted map (immutable). This map is serializable. This example illustrates the type-safe way to obtain an empty map: &lt;pre&gt; SortedMap&lt;String, Date&gt; s = Collections.emptySortedMap(); &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;K&gt;</code></dt>
-<dd>the class of the map keys</dd>
-<dt><code>&lt;V&gt;</code></dt>
-<dd>the class of the map values</dd>
-</dl>
-
 ## 返回值
 
 an empty sorted map

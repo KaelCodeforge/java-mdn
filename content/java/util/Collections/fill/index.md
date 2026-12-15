@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `fill` 是静态方法，接收 2 个参数。
 
 ```java
-public static void fill(java.util.List<? super T>, T)
+public static void fill(java.util.List<? super T> list, T obj)
 ```
 
 > 规范原文：Replaces all of the elements of the specified list with the specified element. This method runs in linear time
@@ -19,8 +19,6 @@ public static void fill(java.util.List<? super T>, T)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list to be filled with the specified element</dd>
 <dt><code>obj</code></dt>

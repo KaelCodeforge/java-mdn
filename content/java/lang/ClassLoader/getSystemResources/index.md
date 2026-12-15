@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getSystemResources` 是静态方法，接收 1 个参数，返回 `Enumeration<URL>`。
 
 ```java
-public static Enumeration<URL> getSystemResources(String)
+public static Enumeration<URL> getSystemResources(String name)
 ```
 
 > 规范原文：Finds all resources of the specified name from the search path used to load classes. The resources thus found are returned as an Enumeration of URL objects. The search order is described in the documentation for #getSystemResource(String)

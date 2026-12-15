@@ -9,7 +9,7 @@ generated: true
 `Double` 的 `doubleToLongBits` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long doubleToLongBits(double)
+public static long doubleToLongBits(double value)
 ```
 
 > 规范原文：Returns a representation of the specified floating-point value according to the IEEE 754 floating-point "double format" bit layout. Bit 63 (the bit that is selected by the mask 0x8000000000000000L) represents the sign of the floating-point number. Bits 62-52 (the bits that are selected by the mask 0x7ff0000000000000L) represent the exponent. Bits 51-0 (the bits that are selected by the mask 0x000f…

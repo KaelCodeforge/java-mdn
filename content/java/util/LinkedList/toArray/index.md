@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public Object[] toArray()
-public T[] toArray(T[])
+public T[] toArray(T[] array)
 ```
 
 > 规范原文：Returns an array containing all of the elements in this list in proper sequence (from first to last element). The returned array will be "safe" in that no references to it are maintained by this list. (In other words, this method must allocate a new array). The caller is thus free to modify the returned array. This method acts as bridge between array-based and collection-based APIs
@@ -22,7 +22,7 @@ public T[] toArray(T[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>the array into which the elements of the list are to be stored, if it is big enough; other…</dd>
 </dl>
 

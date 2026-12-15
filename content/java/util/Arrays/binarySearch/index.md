@@ -8,10 +8,10 @@ compat: java.util.Arrays#binarySearch
 `Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出「应该插在哪儿」。
 
 ```java
-public static int binarySearch(int[] a, int key)
-public static int binarySearch(int[] a, int fromIndex, int toIndex, int key)
-public static int binarySearch(T[] a, T key, Comparator<? super T> c)
-public static int binarySearch(T[] a, int fromIndex, int toIndex, T key, Comparator<? super T> c)
+public static int binarySearch(int[] array, int key)
+public static int binarySearch(int[] array, int fromIndex, int toIndex, int key)
+public static int binarySearch(T[] array, T key, Comparator<? super T> comparator)
+public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Comparator<? super T> comparator)
 ```
 
 共 18 个重载：7 个基本类型 + `Object[]` 的「全数组版 / 区间版」，泛型 `Comparator` 版 2 个，都是 18 个签名里的一员。
@@ -19,13 +19,13 @@ public static int binarySearch(T[] a, int fromIndex, int toIndex, T key, Compara
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要查找的数组。<strong>必须已经按升序排好</strong>，否则返回值没有意义。</dd>
 <dt><code>key</code></dt>
 <dd>要找的值。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>查找范围，半开区间 <code>[fromIndex, toIndex)</code>，区间外的元素不参与比较。</dd>
-<dt><code>c</code></dt>
+<dt><code>comparator</code></dt>
 <dd>比较器，必须和排序时用的是同一个顺序；传 <code>null</code> 表示自然顺序。</dd>
 </dl>
 

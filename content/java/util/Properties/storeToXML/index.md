@@ -9,8 +9,8 @@ generated: true
 `Properties` 的 `storeToXML` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void storeToXML(java.io.OutputStream, String)
-public void storeToXML(java.io.OutputStream, String, String)
+public void storeToXML(java.io.OutputStream os, String comment)
+public void storeToXML(java.io.OutputStream os, String comment, String encoding)
 ```
 
 > 规范原文：Emits an XML document representing all of the properties contained in this table. An invocation of this method of the form props.storeToXML(os, comment) behaves in exactly the same way as the invocation props.storeToXML(os, comment, "UTF-8");

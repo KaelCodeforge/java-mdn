@@ -11,7 +11,7 @@ generated: true
 `BinaryOperator` 的 `maxBy` 是静态方法，接收 1 个参数，返回 `BinaryOperator<T>`。
 
 ```java
-public static BinaryOperator<T> maxBy(java.util.Comparator<? super T>)
+public static BinaryOperator<T> maxBy(java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Returns a BinaryOperator which returns the greater of two elements according to the specified Comparator
@@ -21,8 +21,6 @@ public static BinaryOperator<T> maxBy(java.util.Comparator<? super T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input arguments of the comparator</dd>
 <dt><code>comparator</code></dt>
 <dd>a Comparator for comparing the two values</dd>
 </dl>

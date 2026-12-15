@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean hasNextInt()
-public boolean hasNextInt(int)
+public boolean hasNextInt(int radix)
 ```
 
 > 规范原文：Returns true if the next token in this scanner's input can be interpreted as an int value in the default radix using the #nextInt method. The scanner does not advance past any input

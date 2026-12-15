@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NoSuchElementException()
-public NoSuchElementException(String)
+public NoSuchElementException(String str)
 ```
 
 > 规范原文：Thrown by various accessor methods to indicate that the element being requested does not exist
@@ -22,7 +22,7 @@ public NoSuchElementException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

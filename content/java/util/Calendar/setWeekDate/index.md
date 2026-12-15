@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setWeekDate` 是实例方法，接收 3 个参数。
 
 ```java
-public void setWeekDate(int, int, int)
+public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 ```
 
 > 规范原文：Sets the week-based date parameters to the values with the given date specifiers - week year, week of year, and day of week. If the specified calendar doesn't support week dates, the build method will throw an IllegalArgumentException

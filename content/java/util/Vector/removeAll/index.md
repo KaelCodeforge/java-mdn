@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `removeAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeAll(java.util.Collection<?>)
+public boolean removeAll(java.util.Collection<?> collection)
 ```
 
 > 规范原文：Removes from this Vector all of its elements that are contained in the specified Collection
@@ -19,7 +19,7 @@ public boolean removeAll(java.util.Collection<?>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>a collection of elements to be removed from the Vector</dd>
 </dl>
 

@@ -9,8 +9,25 @@ generated: true
 `System` 的 `arraycopy` 是静态方法，接收 5 个参数。
 
 ```java
-public static void arraycopy(Object, int, Object, int, int)
+public static void arraycopy(Object src, int srcPos, Object dest, int destPos, int length)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>src</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>srcPos</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>dest</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>destPos</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>length</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

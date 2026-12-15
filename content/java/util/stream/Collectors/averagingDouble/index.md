@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `averagingDouble` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Double>`。
 
 ```java
-public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubleFunction<? super T>)
+public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubleFunction<? super T> mapper)
 ```
 
 > 规范原文：Returns a Collector that produces the arithmetic mean of a double-valued function applied to the input elements. If no elements are present, the result is 0. The average returned can vary depending upon the order in which values are recorded, due to accumulated rounding error in addition of values of differing magnitudes. Values sorted by increasing absolute magnitude tend to yield more accurate r…
@@ -19,8 +19,6 @@ public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubl
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>mapper</code></dt>
 <dd>a function extracting the property to be summed</dd>
 </dl>

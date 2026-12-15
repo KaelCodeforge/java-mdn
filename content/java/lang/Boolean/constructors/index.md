@@ -9,8 +9,8 @@ generated: true
 `Boolean` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public Boolean(String)
-public Boolean(boolean)
+public Boolean(String str)
+public Boolean(boolean value)
 ```
 
 > 规范原文：Allocates a Boolean object representing the value true if the string argument is not null and is equal, ignoring case, to the string "true". Otherwise, allocate a Boolean object representing the value false. Examples: new Boolean("True") produces a Boolean object that represents true.&lt;br&gt; new Boolean("yes") produces a Boolean object that represents false
@@ -22,8 +22,10 @@ public Boolean(boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be converted to a Boolean</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

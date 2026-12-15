@@ -9,8 +9,8 @@ generated: true
 `StringJoiner` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public StringJoiner(CharSequence)
-public StringJoiner(CharSequence, CharSequence, CharSequence)
+public StringJoiner(CharSequence delimiter)
+public StringJoiner(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
 ```
 
 > 规范原文：Constructs a StringJoiner with no characters in it, with no prefix or suffix, and a copy of the supplied delimiter. If no characters are added to the StringJoiner and methods accessing the value of it are invoked, it will not return a prefix or suffix (or properties thereof) in the result, unless setEmptyValue has first been called

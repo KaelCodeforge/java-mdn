@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `getLeastMaximum` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int getLeastMaximum(int)
+public int getLeastMaximum(int field)
 ```
 
 > 规范原文：Returns the lowest maximum value for the given calendar field of this GregorianCalendar instance. The lowest maximum value is defined as the smallest value returned by #getActualMaximum(int) for any possible time value, taking into consideration the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods

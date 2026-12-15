@@ -16,15 +16,6 @@ public static Comparator<T> naturalOrder()
 
 > 规范原文：Returns a comparator that compares Comparable objects in natural order. The returned comparator is serializable and throws NullPointerException when comparing null
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the Comparable type of element to be compared</dd>
-</dl>
-
 ## 返回值
 
 a comparator that imposes the natural ordering on Comparable objects

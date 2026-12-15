@@ -9,7 +9,7 @@ generated: true
 `UUID` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(java.util.UUID)
+public int compareTo(java.util.UUID value)
 ```
 
 > 规范原文：Compares this UUID with the specified UUID. The first of two UUIDs is greater than the second if the most significant field in which the UUIDs differ is greater for the first UUID
@@ -19,7 +19,7 @@ public int compareTo(java.util.UUID)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>val</code></dt>
+<dt><code>value</code></dt>
 <dd>UUID to which this UUID is to be compared</dd>
 </dl>
 

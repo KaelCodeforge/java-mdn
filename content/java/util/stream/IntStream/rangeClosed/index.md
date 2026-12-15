@@ -9,7 +9,7 @@ generated: true
 `IntStream` 的 `rangeClosed` 是静态方法，接收 2 个参数，返回 `IntStream`。
 
 ```java
-public static IntStream rangeClosed(int, int)
+public static IntStream rangeClosed(int startInclusive, int endInclusive)
 ```
 
 > 规范原文：Returns a sequential ordered IntStream from startInclusive (inclusive) to endInclusive (inclusive) by an incremental step of 1

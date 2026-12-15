@@ -9,8 +9,8 @@ generated: true
 `Vector` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public boolean add(E)
-public void add(int, E)
+public boolean add(E element)
+public void add(int index, E element)
 ```
 
 > 规范原文：Appends the specified element to the end of this Vector
@@ -22,12 +22,10 @@ public void add(int, E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>element to be appended to this Vector</dd>
 <dt><code>index</code></dt>
 <dd>index at which the specified element is to be inserted</dd>
-<dt><code>element</code></dt>
-<dd>element to be inserted</dd>
 </dl>
 
 ## 返回值

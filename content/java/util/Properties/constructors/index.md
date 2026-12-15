@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public Properties()
-public Properties(java.util.Properties)
+public Properties(java.util.Properties defaults)
 ```
 
 > 规范原文：The Properties class represents a persistent set of properties. The Properties can be saved to a stream or loaded from a stream. Each key and its corresponding value in the property list is a string. A property list can contain another property list as its "defaults"; this second property list is searched if the property key is not found in the original property list. Because Properties inherits f…

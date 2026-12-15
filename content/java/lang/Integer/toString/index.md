@@ -9,13 +9,13 @@ compat: java.lang.Integer#toString
 
 ```java
 public String toString()
-public static String toString(int i)
-public static String toString(int i, int radix)
+public static String toString(int value)
+public static String toString(int value, int radix)
 ```
 
 ## 参数
 
-`i` —— 待转换的数；`radix` —— 目标进制，2 ~ 36。
+`value` —— 待转换的数；`radix` —— 目标进制，2 ~ 36。
 
 ## 返回值
 

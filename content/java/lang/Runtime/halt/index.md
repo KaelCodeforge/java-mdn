@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `halt` 是实例方法，接收 1 个参数。
 
 ```java
-public void halt(int)
+public void halt(int status)
 ```
 
 > 规范原文：Forcibly terminates the currently running Java virtual machine. This method never returns normally. This method should be used with extreme caution. Unlike the exit method, this method does not cause shutdown hooks to be started and does not run uninvoked finalizers if finalization-on-exit has been enabled. If the shutdown sequence has already been initiated then this method does not wait for any…

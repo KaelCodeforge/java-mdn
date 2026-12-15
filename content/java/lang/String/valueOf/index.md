@@ -11,12 +11,12 @@ compat: java.lang.String#valueOf
 
 ```java
 // 基本类型：每个重载对应一个包装类的 toString
-public static String valueOf(boolean b)
-public static String valueOf(char c)
-public static String valueOf(int i)
-public static String valueOf(long l)
-public static String valueOf(float f)
-public static String valueOf(double d)
+public static String valueOf(boolean value)
+public static String valueOf(char ch)
+public static String valueOf(int value)
+public static String valueOf(long value)
+public static String valueOf(float value)
+public static String valueOf(double value)
 
 // 任意对象：null 返回字符串 "null"
 public static String valueOf(Object obj)
@@ -115,7 +115,7 @@ System.out.println("String.valueOf((Object) null) -> " + String.valueOf((Object)
 <span id="valueOf-boolean"></span>
 
 ```java
-public static String valueOf(boolean b)
+public static String valueOf(boolean value)
 ```
 
 这一节代表六个基本类型重载，其余五种（`char`、`int`、`long`、`float`、`double`）同理：签名只差类型，实现各自委托对应的包装类 `Boolean.toString`、`Character.toString`、`Integer.toString` 等，没有字符集、没有格式化。

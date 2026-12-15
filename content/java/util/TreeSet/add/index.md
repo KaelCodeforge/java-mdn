@@ -9,7 +9,7 @@ generated: true
 `TreeSet` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean add(E)
+public boolean add(E element)
 ```
 
 > 规范原文：Adds the specified element to this set if it is not already present. More formally, adds the specified element e to this set if the set contains no element e2 such that (e==null ? e2==null : e.equals(e2)). If this set already contains the element, the call leaves the set unchanged and returns false
@@ -19,7 +19,7 @@ public boolean add(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>element to be added to this set</dd>
 </dl>
 

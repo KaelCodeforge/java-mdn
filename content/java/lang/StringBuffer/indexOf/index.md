@@ -9,9 +9,20 @@ generated: true
 `StringBuffer` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public int indexOf(String)
-public int indexOf(String, int)
+public int indexOf(String str)
+public int indexOf(String str, int fromIndex)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>fromIndex</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

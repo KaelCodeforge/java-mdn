@@ -9,8 +9,8 @@ generated: true
 `Collections` 的 `sort` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public static void sort(java.util.List<T>)
-public static void sort(java.util.List<T>, java.util.Comparator<? super T>)
+public static void sort(java.util.List<T> list)
+public static void sort(java.util.List<T> list, java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Sorts the specified list into ascending order, according to the ordering of its elements. All elements in the list must implement the Comparable interface. Furthermore, all elements in the list must be mutually comparable (that is, e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the list). This sort is guaranteed to be stable: equal elements will not be reordered…
@@ -22,11 +22,9 @@ public static void sort(java.util.List<T>, java.util.Comparator<? super T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list to be sorted</dd>
-<dt><code>c</code></dt>
+<dt><code>comparator</code></dt>
 <dd>the comparator to determine the order of the list. A null value indicates that the element…</dd>
 </dl>
 

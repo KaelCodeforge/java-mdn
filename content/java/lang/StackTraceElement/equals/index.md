@@ -9,7 +9,7 @@ generated: true
 `StackTraceElement` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Returns true if the specified object is another StackTraceElement instance representing the same execution point as this instance. Two stack trace elements a and b are equal if and only if: &lt;pre&gt;equals(a.getFileName(), b.getFileName()) && a.getLineNumber() == b.getLineNumber()) && equals(a.getClassName(), b.getClassName()) && equals(a.getMethodName(), b.getMethodName()) &lt;/pre&gt; where eq…

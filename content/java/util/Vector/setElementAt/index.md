@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `setElementAt` 是实例方法，接收 2 个参数。
 
 ```java
-public void setElementAt(E, int)
+public void setElementAt(E obj, int index)
 ```
 
 > 规范原文：Sets the component at the specified index of this vector to be the specified object. The previous component at that position is discarded. The index must be a value greater than or equal to 0 and less than the current size of the vector. This method is identical in functionality to the E) method (which is part of the List interface). Note that the set method reverses the order of the parameters, t…

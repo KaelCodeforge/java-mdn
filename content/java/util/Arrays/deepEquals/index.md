@@ -8,13 +8,13 @@ compat: java.util.Arrays#deepEquals
 `Arrays` 的 **`deepEquals`** 递归比较两个 `Object[]`：元素本身又是数组时，继续往里比，直到每层都是「真值」为止。{{Jref java.util.Arrays#equals}} 只比一层，遇到二维数组就会给出「错误」的 `false`。
 
 ```java
-public static boolean deepEquals(Object[] a1, Object[] a2)
+public static boolean deepEquals(Object[] array, Object[] otherArray)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>a1</code> / <code>a2</code></dt>
+<dt><code>array</code> / <code>otherArray</code></dt>
 <dd>要比较的两个数组，只接受 <code>Object[]</code>（<code>int[]</code> 编译不过，<code>int[][]</code> 可以）。允许为 <code>null</code>。</dd>
 </dl>
 

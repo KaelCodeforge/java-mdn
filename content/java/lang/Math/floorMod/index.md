@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `floorMod` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int floorMod(int, int)
-public static long floorMod(long, long)
+public static int floorMod(int x, int y)
+public static long floorMod(long x, long y)
 ```
 
 > 规范原文：Returns the floor modulus of the int arguments. The floor modulus is x - (floorDiv(x, y) * y), has the same sign as the divisor y, and is in the range of -abs(y) &lt; r &lt; +abs(y). The relationship between floorDiv and floorMod is such that: &lt;ul&gt; &lt;li&gt;floorDiv(x, y) * y + floorMod(x, y) == x &lt;/ul&gt; The difference in values between floorMod and the % operator is due to the differe…

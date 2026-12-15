@@ -9,7 +9,7 @@ generated: true
 `Double` 的 `sum` 是静态方法，接收 2 个参数，返回 `double`。
 
 ```java
-public static double sum(double, double)
+public static double sum(double value, double other)
 ```
 
 > 规范原文：Adds two double values together as per the + operator
@@ -19,9 +19,9 @@ public static double sum(double, double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the first operand</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>the second operand</dd>
 </dl>
 

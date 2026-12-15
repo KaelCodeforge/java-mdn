@@ -9,7 +9,7 @@ generated: true
 `Scanner` 的 `useRadix` 是实例方法，接收 1 个参数，返回 `Scanner`。
 
 ```java
-public Scanner useRadix(int)
+public Scanner useRadix(int radix)
 ```
 
 > 规范原文：Sets this scanner's default radix to the specified radix. A scanner's radix affects elements of its default number matching regular expressions; see &lt;a href= "#localized-numbers"&gt;localized numbers&lt;/a&gt; above. If the radix is less than Character.MIN_RADIX or greater than Character.MAX_RADIX, then an IllegalArgumentException is thrown. Invoking the #reset method will set the scanner's rad…

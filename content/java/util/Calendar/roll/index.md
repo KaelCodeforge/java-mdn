@@ -9,8 +9,8 @@ generated: true
 `Calendar` 的 `roll` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public abstract void roll(int, boolean)
-public void roll(int, int)
+public abstract void roll(int field, boolean amount)
+public void roll(int field, int amount)
 ```
 
 > 规范原文：Adds the specified (signed) amount to the specified calendar field without changing larger fields. A negative amount means to roll down. NOTE: This default implementation on Calendar just repeatedly calls the version of roll() that rolls by one unit. This may not always do the right thing. For example, if the DAY_OF_MONTH field is 31, rolling through February will leave it set to 28. The Gregorian…

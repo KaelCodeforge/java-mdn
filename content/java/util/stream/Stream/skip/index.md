@@ -11,8 +11,17 @@ generated: true
 `Stream` 的 `skip` 是实例方法，接收 1 个参数，返回 `Stream<T>`。
 
 ```java
-public abstract Stream<T> skip(long)
+public abstract Stream<T> skip(long count)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>count</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

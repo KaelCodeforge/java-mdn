@@ -9,7 +9,7 @@ generated: true
 `AbstractSet` 的 `removeAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeAll(java.util.Collection<?>)
+public boolean removeAll(java.util.Collection<?> collection)
 ```
 
 > 规范原文：Removes from this set all of its elements that are contained in the specified collection (optional operation). If the specified collection is also a set, this operation effectively modifies this set so that its value is the asymmetric set difference of the two sets. This implementation determines which is the smaller of this set and the specified collection, by invoking the size method on each. If…
@@ -19,7 +19,7 @@ public boolean removeAll(java.util.Collection<?>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>collection containing elements to be removed from this set</dd>
 </dl>
 

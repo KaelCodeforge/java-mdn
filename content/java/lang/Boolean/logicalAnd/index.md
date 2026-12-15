@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `logicalAnd` 是静态方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public static boolean logicalAnd(boolean, boolean)
+public static boolean logicalAnd(boolean value, boolean other)
 ```
 
 > 规范原文：Returns the result of applying the logical AND operator to the specified boolean operands
@@ -19,9 +19,9 @@ public static boolean logicalAnd(boolean, boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the first operand</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>the second operand</dd>
 </dl>
 

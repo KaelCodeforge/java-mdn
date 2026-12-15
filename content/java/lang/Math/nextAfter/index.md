@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `nextAfter` 是静态方法，接收 2 个参数，返回 `double`，共 2 个重载。
 
 ```java
-public static double nextAfter(double, double)
-public static float nextAfter(float, double)
+public static double nextAfter(double start, double direction)
+public static float nextAfter(float start, double direction)
 ```
 
 > 规范原文：Returns the floating-point number adjacent to the first argument in the direction of the second argument. If both arguments compare as equal the second argument is returned. Special cases: &lt;ul&gt; &lt;li&gt; If either argument is a NaN, then NaN is returned. &lt;li&gt; If both arguments are signed zeros, direction is returned unchanged (as implied by the requirement of returning the second argu…

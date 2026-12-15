@@ -14,15 +14,6 @@ public static Collector<T, ?, Long> counting()
 
 > 规范原文：Returns a Collector accepting elements of type T that counts the number of input elements. If no elements are present, the result is 0
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
-</dl>
-
 ## 返回值
 
 a Collector that counts the input elements

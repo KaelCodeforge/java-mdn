@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getDisplayScript()
-public String getDisplayScript(java.util.Locale)
+public String getDisplayScript(java.util.Locale inLocale)
 ```
 
 > 规范原文：Returns a name for the the locale's script that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. Returns the empty string if this locale doesn't specify a script code

@@ -9,8 +9,8 @@ generated: true
 `Boolean` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Boolean`，共 2 个重载。
 
 ```java
-public static Boolean valueOf(String)
-public static Boolean valueOf(boolean)
+public static Boolean valueOf(String str)
+public static Boolean valueOf(boolean value)
 ```
 
 > 规范原文：Returns a Boolean with a value represented by the specified string. The Boolean returned represents a true value if the string argument is not null and is equal, ignoring case, to the string "true"
@@ -22,9 +22,9 @@ public static Boolean valueOf(boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>a string</dd>
-<dt><code>b</code></dt>
+<dt><code>value</code></dt>
 <dd>a boolean value</dd>
 </dl>
 

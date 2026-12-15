@@ -8,7 +8,7 @@ compat: java.util.ArrayList#ensureCapacity
 `ArrayList` 的 **`ensureCapacity`** 先把底层数组撑到至少这么大，避免后续连续 `add` 时反复扩容。
 
 ```java
-public void ensureCapacity(int)
+public void ensureCapacity(int minCapacity)
 ```
 
 它的参数是**容量**，不是 `size`，也不会改变 `size()`——撑完还是那么多元素，只是「还有多少空位」变多了。

@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getConstructor` 是实例方法，接收 1 个参数，返回 `Constructor<T>`。
 
 ```java
-public Constructor<T> getConstructor(Class<?>[])
+public Constructor<T> getConstructor(Class<?>[] parameterTypes)
 ```
 
 > 规范原文：Returns a Constructor object that reflects the specified public constructor of the class represented by this Class object. The parameterTypes parameter is an array of Class objects that identify the constructor's formal parameter types, in declared order. If this Class object represents an inner class declared in a non-static context, the formal parameter types include the explicit enclosing insta…

@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public UnsupportedOperationException()
-public UnsupportedOperationException(String)
-public UnsupportedOperationException(String, Throwable)
-public UnsupportedOperationException(Throwable)
+public UnsupportedOperationException(String message)
+public UnsupportedOperationException(String message, Throwable cause)
+public UnsupportedOperationException(Throwable cause)
 ```
 
 > 规范原文：Thrown to indicate that the requested operation is not supported. This class is a member of the &lt;a href="/../technotes/guides/collections/index.html"&gt; Java Collections Framework&lt;/a&gt;

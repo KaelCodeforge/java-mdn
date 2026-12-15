@@ -11,7 +11,7 @@ generated: true
 `Comparator` 的 `thenComparingLong` 是实例方法，接收 1 个参数，返回 `Comparator<T>`。
 
 ```java
-public Comparator<T> thenComparingLong(java.util.function.ToLongFunction<? super T>)
+public Comparator<T> thenComparingLong(java.util.function.ToLongFunction<? super T> keyExtractor)
 ```
 
 > 规范原文：Returns a lexicographic-order comparator with a function that extracts a long sort key

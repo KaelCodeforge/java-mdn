@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setMinutes` 是实例方法，接收 1 个参数。
 
 ```java
-public void setMinutes(int)
+public void setMinutes(int minutes)
 ```
 
 > 规范原文：Sets the minutes of this Date object to the specified value. This Date object is modified so that it represents a point in time within the specified minute of the hour, with the year, month, date, hour, and second the same as before, as interpreted in the local time zone

@@ -9,7 +9,7 @@ generated: true
 `Throwable` 的 `initCause` 是实例方法，接收 1 个参数，返回 `Throwable`。
 
 ```java
-public Throwable initCause(Throwable)
+public Throwable initCause(Throwable cause)
 ```
 
 > 规范原文：Initializes the cause of this throwable to the specified value. (The cause is the throwable that caused this throwable to get thrown.) This method can be called at most once. It is generally called from within the constructor, or immediately after creating the throwable. If this throwable was created with #Throwable(Throwable) or #Throwable(String,Throwable), this method cannot be called even once…

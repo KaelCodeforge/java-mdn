@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Returns true if and only if the argument is not null and is a Boolean object that represents the same boolean value as this object

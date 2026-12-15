@@ -9,8 +9,8 @@ generated: true
 `Collectors` 的 `partitioningBy` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Map<Boolean, List<T>>>`，共 2 个重载。
 
 ```java
-public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T>)
-public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>)
+public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T> predicate)
+public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T> predicate, java.util.stream.Collector<? super T, A, D> downstream)
 ```
 
 > 规范原文：Returns a Collector which partitions the input elements according to a Predicate, and organizes them into a Map&lt;Boolean, List&lt;T&gt;&gt;. There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned
@@ -20,10 +20,10 @@ public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>predicate</code></dt>
 <dd>a predicate used for classifying input elements</dd>
+<dt><code>downstream</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

@@ -9,8 +9,8 @@ generated: true
 `RuntimePermission` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public RuntimePermission(String)
-public RuntimePermission(String, String)
+public RuntimePermission(String name)
+public RuntimePermission(String name, String actions)
 ```
 
 > 规范原文：This class is for runtime permissions. A RuntimePermission contains a name (also referred to as a "target name") but no actions list; you either have the named permission or you don't. &lt;P&gt; The target name is the name of the runtime permission (see below). The naming convention follows the hierarchical property naming convention. Also, an asterisk may appear at the end of the name, following…

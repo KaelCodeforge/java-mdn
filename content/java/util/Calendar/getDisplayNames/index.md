@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `getDisplayNames` 是实例方法，接收 3 个参数，返回 `Map<String, Integer>`。
 
 ```java
-public Map<String, Integer> getDisplayNames(int, int, java.util.Locale)
+public Map<String, Integer> getDisplayNames(int field, int style, java.util.Locale locale)
 ```
 
 > 规范原文：Returns a Map containing all names of the calendar field in the given style and locale and their corresponding field values. For example, if this Calendar is a GregorianCalendar, the returned map would contain "Jan" to #JANUARY, "Feb" to #FEBRUARY, and so on, in the short style in an English locale. Narrow names may not be unique due to use of single characters, such as "S" for Sunday and Saturday…

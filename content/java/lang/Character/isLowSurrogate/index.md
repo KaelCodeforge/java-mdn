@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isLowSurrogate` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isLowSurrogate(char)
+public static boolean isLowSurrogate(char ch)
 ```
 
 > 规范原文：Determines if the given char value is a &lt;a href="http://www.unicode.org/glossary/#low_surrogate_code_unit"&gt; Unicode low-surrogate code unit&lt;/a&gt; (also known as trailing-surrogate code unit). Such values do not represent characters by themselves, but are used in the representation of &lt;a href="#supplementary"&gt;supplementary characters&lt;/a&gt; in the UTF-16 encoding

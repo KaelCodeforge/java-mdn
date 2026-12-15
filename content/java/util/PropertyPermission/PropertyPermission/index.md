@@ -9,7 +9,7 @@ generated: true
 `PropertyPermission` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public PropertyPermission(String, String)
+public PropertyPermission(String name, String actions)
 ```
 
 > 规范原文：Creates a new PropertyPermission object with the specified name. The name is the name of the system property, and actions contains a comma-separated list of the desired actions granted on the property. Possible actions are "read" and "write"

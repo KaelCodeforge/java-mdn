@@ -9,10 +9,10 @@ generated: true
 `BitSet` 的 `set` 是实例方法，接收 1 个参数，共 4 个重载。
 
 ```java
-public void set(int)
-public void set(int, boolean)
-public void set(int, int)
-public void set(int, int, boolean)
+public void set(int bitIndex)
+public void set(int bitIndex, boolean value)
+public void set(int fromIndex, int toIndex)
+public void set(int fromIndex, int toIndex, boolean value)
 ```
 
 > 规范原文：Sets the bit at the specified index to true

@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `cosh` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double cosh(double)
+public static double cosh(double x)
 ```
 
 > 规范原文：Returns the hyperbolic cosine of a double value. The hyperbolic cosine of x is defined to be (e&lt;sup&gt;x&lt;/sup&gt; + e&lt;sup&gt;-x&lt;/sup&gt;)/2 where e is number. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is positive infinity. &lt;li&gt;If the argument is zero, then the result is 1.0. &lt;/ul&g…

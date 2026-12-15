@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `loadClass` 是实例方法，接收 1 个参数，返回 `Class<?>`。
 
 ```java
-public Class<?> loadClass(String)
+public Class<?> loadClass(String name)
 ```
 
 > 规范原文：Loads the class with the specified &lt;a href="#name"&gt;binary name&lt;/a&gt;. This method searches for classes in the same manner as the boolean) method. It is invoked by the Java virtual machine to resolve class references. Invoking this method is equivalent to invoking false)

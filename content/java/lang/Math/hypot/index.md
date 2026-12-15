@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `hypot` 是静态方法，接收 2 个参数，返回 `double`。
 
 ```java
-public static double hypot(double, double)
+public static double hypot(double x, double y)
 ```
 
 > 规范原文：Returns sqrt(x&lt;sup&gt;2&lt;/sup&gt; +y&lt;sup&gt;2&lt;/sup&gt;) without intermediate overflow or underflow. Special cases: &lt;ul&gt; &lt;li&gt; If either argument is infinite, then the result is positive infinity. &lt;li&gt; If either argument is NaN and neither argument is infinite, then the result is NaN. &lt;/ul&gt; The computed result must be within 1 ulp of the exact result. If one parame…

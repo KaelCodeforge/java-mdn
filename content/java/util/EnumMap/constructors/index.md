@@ -9,9 +9,9 @@ generated: true
 `EnumMap` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
 
 ```java
-public EnumMap(Class<K>)
-public EnumMap(java.util.EnumMap<K, ? extends V>)
-public EnumMap(java.util.Map<K, ? extends V>)
+public EnumMap(Class<K> keyType)
+public EnumMap(java.util.EnumMap<K, ? extends V> map)
+public EnumMap(java.util.Map<K, ? extends V> map)
 ```
 
 > 规范原文：Creates an empty enum map with the specified key type
@@ -23,6 +23,8 @@ public EnumMap(java.util.Map<K, ? extends V>)
 <dl class="api-list">
 <dt><code>keyType</code></dt>
 <dd>the class object of the key type for this enum map</dd>
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

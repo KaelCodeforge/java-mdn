@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `parse` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long parse(String)
+public static long parse(String str)
 ```
 
 > 规范原文：Attempts to interpret the string s as a representation of a date and time. If the attempt is successful, the time indicated is returned represented as the distance, measured in milliseconds, of that time from the epoch (00:00:00 GMT on January 1, 1970). If the attempt fails, an IllegalArgumentException is thrown. It accepts many syntaxes; in particular, it recognizes the IETF standard date syntax:…
@@ -19,7 +19,7 @@ public static long parse(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>a string to be parsed as a date</dd>
 </dl>
 

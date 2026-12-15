@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `copyInto` 是实例方法，接收 1 个参数。
 
 ```java
-public void copyInto(Object[])
+public void copyInto(Object[] anArray)
 ```
 
 > 规范原文：Copies the components of this vector into the specified array. The item at index k in this vector is copied into component k of anArray

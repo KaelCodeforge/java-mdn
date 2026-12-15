@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `setClassAssertionStatus` 是实例方法，接收 2 个参数。
 
 ```java
-public void setClassAssertionStatus(String, boolean)
+public void setClassAssertionStatus(String className, boolean enabled)
 ```
 
 > 规范原文：Sets the desired assertion status for the named top-level class in this class loader and any nested classes contained therein. This setting takes precedence over the class loader's default assertion status, and over any applicable per-package default. This method has no effect if the named class has already been initialized. (Once a class is initialized, its assertion status cannot change.) If the…

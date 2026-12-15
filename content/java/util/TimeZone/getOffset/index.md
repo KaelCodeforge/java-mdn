@@ -9,8 +9,8 @@ generated: true
 `TimeZone` 的 `getOffset` 是实例方法，接收 6 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public abstract int getOffset(int, int, int, int, int, int)
-public int getOffset(long)
+public abstract int getOffset(int era, int year, int month, int day, int dayOfWeek, int milliseconds)
+public int getOffset(long date)
 ```
 
 > 规范原文：Returns the offset of this time zone from UTC at the specified date. If Daylight Saving Time is in effect at the specified date, the offset value is adjusted with the amount of daylight saving. This method returns a historically correct offset value if an underlying TimeZone implementation subclass supports historical Daylight Saving Time schedule and GMT offset changes
@@ -20,6 +20,18 @@ public int getOffset(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>era</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>year</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>month</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>day</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>dayOfWeek</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>milliseconds</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>date</code></dt>
 <dd>the date represented in milliseconds since January 1, 1970 00:00:00 GMT</dd>
 </dl>

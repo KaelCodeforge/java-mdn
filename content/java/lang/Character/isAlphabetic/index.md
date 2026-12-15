@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isAlphabetic` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isAlphabetic(int)
+public static boolean isAlphabetic(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character (Unicode code point) is an alphabet. A character is considered to be alphabetic if its general category type, provided by getType(codePoint), is any of the following: &lt;ul&gt; &lt;li&gt; UPPERCASE_LETTER &lt;li&gt; LOWERCASE_LETTER &lt;li&gt; TITLECASE_LETTER &lt;li&gt; MODIFIER_LETTER &lt;li&gt; OTHER_LETTER &lt;li&gt; LETTER_NUMBER &lt;/ul&gt; or it has co…

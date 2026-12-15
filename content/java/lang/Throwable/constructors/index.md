@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Throwable()
-public Throwable(String)
-public Throwable(String, Throwable)
-public Throwable(Throwable)
+public Throwable(String message)
+public Throwable(String message, Throwable cause)
+public Throwable(Throwable cause)
 ```
 
 > 规范原文：Message for trying to suppress oneself

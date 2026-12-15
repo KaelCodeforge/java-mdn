@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public void notifyObservers()
-public void notifyObservers(Object)
+public void notifyObservers(Object arg)
 ```
 
 > 规范原文：If this object has changed, as indicated by the hasChanged method, then notify all of its observers and then call the clearChanged method to indicate that this object has no longer changed. Each observer has its update method called with two arguments: this observable object and null. In other words, this method is equivalent to: &lt;blockquote&gt; notifyObservers(null)&lt;/blockquote&gt;

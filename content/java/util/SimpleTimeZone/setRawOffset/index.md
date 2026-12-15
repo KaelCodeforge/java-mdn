@@ -9,10 +9,19 @@ generated: true
 `SimpleTimeZone` 的 `setRawOffset` 是实例方法，接收 1 个参数。
 
 ```java
-public void setRawOffset(int)
+public void setRawOffset(int offsetMillis)
 ```
 
 > 规范原文：Sets the base time zone offset to GMT. This is the offset to add to UTC to get local time
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>offsetMillis</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

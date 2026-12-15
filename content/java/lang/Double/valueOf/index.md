@@ -9,8 +9,8 @@ generated: true
 `Double` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Double`，共 2 个重载。
 
 ```java
-public static Double valueOf(String)
-public static Double valueOf(double)
+public static Double valueOf(String str)
+public static Double valueOf(double value)
 ```
 
 > 规范原文：Returns a Double object holding the double value represented by the argument string s. If s is null, then a NullPointerException is thrown. Leading and trailing whitespace characters in s are ignored. Whitespace is removed as if by the String#trim method; that is, both ASCII space and control characters are removed. The rest of s should constitute a FloatValue as described by the lexical syntax ru…
@@ -22,9 +22,9 @@ public static Double valueOf(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be parsed</dd>
-<dt><code>d</code></dt>
+<dt><code>value</code></dt>
 <dd>a double value</dd>
 </dl>
 

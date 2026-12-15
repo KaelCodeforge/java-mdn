@@ -9,8 +9,8 @@ generated: true
 `Byte` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public Byte(String)
-public Byte(byte)
+public Byte(String str)
+public Byte(byte value)
 ```
 
 > 规范原文：Constructs a newly allocated Byte object that represents the byte value indicated by the String parameter. The string is converted to a byte value in exactly the manner used by the parseByte method for radix 10
@@ -22,8 +22,10 @@ public Byte(byte)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the String to be converted to a Byte</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

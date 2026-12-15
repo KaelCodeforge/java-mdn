@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getSystemResourceAsStream` 是静态方法，接收 1 个参数，返回 `InputStream`。
 
 ```java
-public static InputStream getSystemResourceAsStream(String)
+public static InputStream getSystemResourceAsStream(String name)
 ```
 
 > 规范原文：Open for reading, a resource of the specified name from the search path used to load classes. This method locates the resource through the system class loader (see #getSystemClassLoader())

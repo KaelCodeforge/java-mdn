@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `list` 是静态方法，接收 1 个参数，返回 `ArrayList<T>`。
 
 ```java
-public static ArrayList<T> list(java.util.Enumeration<T>)
+public static ArrayList<T> list(java.util.Enumeration<T> enumeration)
 ```
 
 > 规范原文：Returns an array list containing the elements returned by the specified enumeration in the order they are returned by the enumeration. This method provides interoperability between legacy APIs that return enumerations and new APIs that require collections
@@ -19,9 +19,7 @@ public static ArrayList<T> list(java.util.Enumeration<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects returned by the enumeration</dd>
-<dt><code>e</code></dt>
+<dt><code>enumeration</code></dt>
 <dd>enumeration providing elements for the returned array list</dd>
 </dl>
 

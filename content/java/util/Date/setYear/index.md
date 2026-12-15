@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setYear` 是实例方法，接收 1 个参数。
 
 ```java
-public void setYear(int)
+public void setYear(int year)
 ```
 
 > 规范原文：Sets the year of this Date object to be the specified value plus 1900. This Date object is modified so that it represents a point in time within the specified year, with the month, date, hour, minute, and second the same as before, as interpreted in the local time zone. (Of course, if the date was February 29, for example, and the year is set to a non-leap year, then the new date will be treated a…

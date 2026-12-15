@@ -9,10 +9,10 @@ generated: true
 `Spliterators` 的 `iterator` 是静态方法，接收 1 个参数，返回 `Iterator<T>`，共 4 个重载。
 
 ```java
-public static Iterator<T> iterator(java.util.Spliterator<? extends T>)
-public static PrimitiveIterator.OfDouble iterator(java.util.Spliterator.OfDouble)
-public static PrimitiveIterator.OfInt iterator(java.util.Spliterator.OfInt)
-public static PrimitiveIterator.OfLong iterator(java.util.Spliterator.OfLong)
+public static Iterator<T> iterator(java.util.Spliterator<? extends T> spliterator)
+public static PrimitiveIterator.OfDouble iterator(java.util.Spliterator.OfDouble spliterator)
+public static PrimitiveIterator.OfInt iterator(java.util.Spliterator.OfInt spliterator)
+public static PrimitiveIterator.OfLong iterator(java.util.Spliterator.OfLong spliterator)
 ```
 
 > 规范原文：Creates an Iterator from a Spliterator. Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned
@@ -26,8 +26,6 @@ public static PrimitiveIterator.OfLong iterator(java.util.Spliterator.OfLong)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>Type of elements</dd>
 <dt><code>spliterator</code></dt>
 <dd>The spliterator</dd>
 </dl>

@@ -14,15 +14,6 @@ public static SortedSet<E> emptySortedSet()
 
 > 规范原文：Returns an empty sorted set (immutable). This set is serializable. This example illustrates the type-safe way to obtain an empty sorted set: &lt;pre&gt; SortedSet&lt;String&gt; s = Collections.emptySortedSet(); &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>type of elements, if there were any, in the set</dd>
-</dl>
-
 ## 返回值
 
 the empty sorted set

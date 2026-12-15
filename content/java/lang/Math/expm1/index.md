@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `expm1` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double expm1(double)
+public static double expm1(double x)
 ```
 
 > 规范原文：Returns e&lt;sup&gt;x&lt;/sup&gt; -1. Note that for values of x near 0, the exact sum of expm1(x) + 1 is much closer to the true result of e&lt;sup&gt;x&lt;/sup&gt; than exp(x). Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is negative infinity, then the…

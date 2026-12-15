@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `copySign` 是静态方法，接收 2 个参数，返回 `double`，共 2 个重载。
 
 ```java
-public static double copySign(double, double)
-public static float copySign(float, float)
+public static double copySign(double magnitude, double sign)
+public static float copySign(float magnitude, float sign)
 ```
 
 > 规范原文：Returns the first floating-point argument with the sign of the second floating-point argument. Note that unlike the StrictMath.copySign method, this method does not require NaN sign arguments to be treated as positive values; implementations are permitted to treat some NaN arguments as positive and other NaN arguments as negative to allow greater performance

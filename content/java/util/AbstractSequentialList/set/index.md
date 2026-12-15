@@ -9,10 +9,21 @@ generated: true
 `AbstractSequentialList` 的 `set` 是实例方法，接收 2 个参数，返回 `E`。
 
 ```java
-public E set(int, E)
+public E set(int index, E element)
 ```
 
 > 规范原文：Replaces the element at the specified position in this list with the specified element (optional operation). This implementation first gets a list iterator pointing to the indexed element (with listIterator(index)). Then, it gets the current element using ListIterator.next and replaces it with ListIterator.set. Note that this implementation will throw an UnsupportedOperationException if the list i…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>element</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

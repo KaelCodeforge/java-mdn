@@ -9,8 +9,8 @@ generated: true
 `SimpleTimeZone` 的 `getOffset` 是实例方法，接收 6 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public int getOffset(int, int, int, int, int, int)
-public int getOffset(long)
+public int getOffset(int era, int year, int month, int day, int dayOfWeek, int millis)
+public int getOffset(long date)
 ```
 
 > 规范原文：Returns the difference in milliseconds between local time and UTC, taking into account both the raw offset and the effect of daylight saving, for the specified date and time. This method assumes that the start and end month are distinct. It also uses a default GregorianCalendar object as its underlying calendar, such as for determining leap years. Do not use the result of this method with a calend…

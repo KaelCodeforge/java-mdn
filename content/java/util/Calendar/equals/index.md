@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Compares this Calendar to the specified Object. The result is true if and only if the argument is a Calendar object of the same calendar system that represents the same time value (millisecond offset from the &lt;a href="#Epoch"&gt;Epoch&lt;/a&gt;) under the same Calendar parameters as this object. The Calendar parameters are the values represented by the isLenient, getFirstDayOfWeek, getMinimalDa…

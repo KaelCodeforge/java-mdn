@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setFirstDayOfWeek` 是实例方法，接收 1 个参数。
 
 ```java
-public void setFirstDayOfWeek(int)
+public void setFirstDayOfWeek(int value)
 ```
 
 > 规范原文：Sets what the first day of the week is; e.g., SUNDAY in the U.S., MONDAY in France

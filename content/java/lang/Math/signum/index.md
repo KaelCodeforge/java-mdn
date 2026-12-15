@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `signum` 是静态方法，接收 1 个参数，返回 `double`，共 2 个重载。
 
 ```java
-public static double signum(double)
-public static float signum(float)
+public static double signum(double value)
+public static float signum(float value)
 ```
 
 > 规范原文：Returns the signum function of the argument; zero if the argument is zero, 1.0 if the argument is greater than zero, -1.0 if the argument is less than zero. Special Cases: &lt;ul&gt; &lt;li&gt; If the argument is NaN, then the result is NaN. &lt;li&gt; If the argument is positive zero or negative zero, then the result is the same as the argument. &lt;/ul&gt;
@@ -22,9 +22,7 @@ public static float signum(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
-<dd>the floating-point value whose signum is to be returned</dd>
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>the floating-point value whose signum is to be returned</dd>
 </dl>
 

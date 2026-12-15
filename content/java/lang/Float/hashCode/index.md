@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(float)
+public static int hashCode(float value)
 ```
 
 > 规范原文：Returns a hash code for this Float object. The result is the integer bit representation, exactly as produced by the method #floatToIntBits(float), of the primitive float value represented by this Float object

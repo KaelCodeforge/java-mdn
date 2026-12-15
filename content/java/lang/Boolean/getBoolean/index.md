@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `getBoolean` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean getBoolean(String)
+public static boolean getBoolean(String name)
 ```
 
 > 规范原文：Returns true if and only if the system property named by the argument exists and is equal to the string "true". (Beginning with version 1.0.2 of the Java&lt;small&gt;&lt;sup&gt;TM&lt;/sup&gt;&lt;/small&gt; platform, the test of this string is case insensitive.) A system property is accessible through getProperty, a method defined by the System class. If there is no property with the specified name…

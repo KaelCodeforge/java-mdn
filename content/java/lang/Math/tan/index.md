@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `tan` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double tan(double)
+public static double tan(double value)
 ```
 
 > 规范原文：Returns the trigonometric tangent of an angle. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or an infinity, then the result is NaN. &lt;li&gt;If the argument is zero, then the result is a zero with the same sign as the argument.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be semi-monotonic
@@ -19,7 +19,7 @@ public static double tan(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>an angle, in radians</dd>
 </dl>
 

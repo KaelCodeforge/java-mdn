@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `after` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean after(java.util.Date)
+public boolean after(java.util.Date when)
 ```
 
 > 规范原文：Tests if this date is after the specified date

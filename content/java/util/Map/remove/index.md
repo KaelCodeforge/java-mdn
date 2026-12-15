@@ -11,8 +11,8 @@ generated: true
 `Map` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`，共 2 个重载。
 
 ```java
-public abstract V remove(Object)
-public boolean remove(Object, Object)
+public abstract V remove(Object key)
+public boolean remove(Object key, Object value)
 ```
 
 > 规范原文：Removes the entry for the specified key only if it is currently mapped to the specified value

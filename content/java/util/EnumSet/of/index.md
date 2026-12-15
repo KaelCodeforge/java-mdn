@@ -9,12 +9,12 @@ generated: true
 `EnumSet` 的 `of` 是静态方法，接收 1 个参数，返回 `EnumSet<E>`，共 6 个重载。
 
 ```java
-public static EnumSet<E> of(E)
-public static EnumSet<E> of(E, E)
-public static EnumSet<E> of(E, E[])
-public static EnumSet<E> of(E, E, E)
-public static EnumSet<E> of(E, E, E, E)
-public static EnumSet<E> of(E, E, E, E, E)
+public static EnumSet<E> of(E element)
+public static EnumSet<E> of(E element, E otherElement)
+public static EnumSet<E> of(E first, E[] rest)
+public static EnumSet<E> of(E element, E otherElement, E element3)
+public static EnumSet<E> of(E element, E otherElement, E element3, E element4)
+public static EnumSet<E> of(E element, E otherElement, E element3, E element4, E element5)
 ```
 
 > 规范原文：Creates an enum set initially containing the specified element. Overloadings of this method exist to initialize an enum set with one through five elements. A sixth overloading is provided that uses the varargs feature. This overloading may be used to create an enum set initially containing an arbitrary number of elements, but is likely to run slower than the overloadings that do not use varargs
@@ -28,23 +28,19 @@ public static EnumSet<E> of(E, E, E, E, E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>The class of the specified element and of the set</dd>
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element that this set is to contain initially</dd>
-<dt><code>e1</code></dt>
-<dd>an element that this set is to contain initially</dd>
-<dt><code>e2</code></dt>
+<dt><code>otherElement</code></dt>
 <dd>another element that this set is to contain initially</dd>
 <dt><code>first</code></dt>
 <dd>an element that the set is to contain initially</dd>
 <dt><code>rest</code></dt>
 <dd>the remaining elements the set is to contain initially</dd>
-<dt><code>e3</code></dt>
+<dt><code>element3</code></dt>
 <dd>another element that this set is to contain initially</dd>
-<dt><code>e4</code></dt>
+<dt><code>element4</code></dt>
 <dd>another element that this set is to contain initially</dd>
-<dt><code>e5</code></dt>
+<dt><code>element5</code></dt>
 <dd>another element that this set is to contain initially</dd>
 </dl>
 

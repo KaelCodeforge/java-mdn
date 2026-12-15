@@ -9,9 +9,24 @@ generated: true
 `TreeMap` 的 `subMap` 是实例方法，接收 2 个参数，返回 `SortedMap<K, V>`，共 2 个重载。
 
 ```java
-public SortedMap<K, V> subMap(K, K)
-public NavigableMap<K, V> subMap(K, boolean, K, boolean)
+public SortedMap<K, V> subMap(K fromKey, K toKey)
+public NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>fromKey</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>toKey</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>fromInclusive</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>toInclusive</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

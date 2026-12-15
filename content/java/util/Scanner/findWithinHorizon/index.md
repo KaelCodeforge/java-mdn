@@ -9,8 +9,8 @@ generated: true
 `Scanner` 的 `findWithinHorizon` 是实例方法，接收 2 个参数，返回 `String`，共 2 个重载。
 
 ```java
-public String findWithinHorizon(java.util.regex.Pattern, int)
-public String findWithinHorizon(String, int)
+public String findWithinHorizon(java.util.regex.Pattern pattern, int horizon)
+public String findWithinHorizon(String pattern, int horizon)
 ```
 
 > 规范原文：Attempts to find the next occurrence of the specified pattern. This method searches through the input up to the specified search horizon, ignoring delimiters. If the pattern is found the scanner advances past the input that matched and returns the string that matched the pattern. If no such pattern is detected then the null is returned and the scanner's position remains unchanged. This method may…

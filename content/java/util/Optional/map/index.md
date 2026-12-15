@@ -8,11 +8,20 @@ generated: true
 
 有值就映射，映射结果是 null 就变空
 
-`Optional` 的 `map` 是实例方法，接收 2 个参数，返回 `Optional<U>`。
+`Optional` 的 `map` 是实例方法，接收 1 个参数，返回 `Optional<U>`。
 
 ```java
-public Optional<U> map(java.util.function.Function<? super T, ? extends U>)
+public Optional<U> map(java.util.function.Function<? super T, ? extends U> mapper)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>mapper</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

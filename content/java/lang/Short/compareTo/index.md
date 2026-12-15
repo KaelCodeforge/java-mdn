@@ -9,7 +9,7 @@ generated: true
 `Short` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(Short)
+public int compareTo(Short anotherShort)
 ```
 
 > 规范原文：Compares two Short objects numerically

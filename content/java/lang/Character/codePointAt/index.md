@@ -9,9 +9,9 @@ generated: true
 `Character` 的 `codePointAt` 是静态方法，接收 2 个参数，返回 `int`，共 3 个重载。
 
 ```java
-public static int codePointAt(CharSequence, int)
-public static int codePointAt(char[], int)
-public static int codePointAt(char[], int, int)
+public static int codePointAt(CharSequence seq, int index)
+public static int codePointAt(char[] array, int index)
+public static int codePointAt(char[] array, int index, int limit)
 ```
 
 > 规范原文：Returns the code point at the given index of the CharSequence. If the char value at the given index in the CharSequence is in the high-surrogate range, the following index is less than the length of the CharSequence, and the char value at the following index is in the low-surrogate range, then the supplementary code point corresponding to this surrogate pair is returned. Otherwise, the char value…
@@ -29,7 +29,7 @@ public static int codePointAt(char[], int, int)
 <dd>a sequence of char values (Unicode code units)</dd>
 <dt><code>index</code></dt>
 <dd>the index to the char values (Unicode code units) in seq to be converted</dd>
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>the char array</dd>
 <dt><code>limit</code></dt>
 <dd>the index after the last array element that can be used in the char array</dd>

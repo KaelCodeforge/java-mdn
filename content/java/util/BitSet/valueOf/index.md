@@ -9,10 +9,10 @@ generated: true
 `BitSet` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `BitSet`，共 4 个重载。
 
 ```java
-public static BitSet valueOf(java.nio.ByteBuffer)
-public static BitSet valueOf(java.nio.LongBuffer)
-public static BitSet valueOf(byte[])
-public static BitSet valueOf(long[])
+public static BitSet valueOf(java.nio.ByteBuffer bb)
+public static BitSet valueOf(java.nio.LongBuffer lb)
+public static BitSet valueOf(byte[] bytes)
+public static BitSet valueOf(long[] longs)
 ```
 
 > 规范原文：Returns a new bit set containing all the bits in the given byte buffer between its position and limit. More precisely, &lt;br&gt;BitSet.valueOf(bb).get(n) == ((bb.get(bb.position()+n/8) & (1&lt;&lt;(n%8))) != 0) &lt;br&gt;for all n &lt; 8 * bb.remaining(). The byte buffer is not modified by this method, and no reference to the buffer is retained by the bit set

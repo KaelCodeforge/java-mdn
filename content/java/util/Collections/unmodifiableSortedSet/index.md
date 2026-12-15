@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `unmodifiableSortedSet` 是静态方法，接收 1 个参数，返回 `SortedSet<T>`。
 
 ```java
-public static SortedSet<T> unmodifiableSortedSet(java.util.SortedSet<T>)
+public static SortedSet<T> unmodifiableSortedSet(java.util.SortedSet<T> set)
 ```
 
 > 规范原文：Returns an unmodifiable view of the specified sorted set. This method allows modules to provide users with "read-only" access to internal sorted sets. Query operations on the returned sorted set "read through" to the specified sorted set. Attempts to modify the returned sorted set, whether direct, via its iterator, or via its subSet, headSet, or tailSet views, result in an UnsupportedOperationExce…
@@ -19,9 +19,7 @@ public static SortedSet<T> unmodifiableSortedSet(java.util.SortedSet<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-<dt><code>s</code></dt>
+<dt><code>set</code></dt>
 <dd>the sorted set for which an unmodifiable view is to be returned</dd>
 </dl>
 

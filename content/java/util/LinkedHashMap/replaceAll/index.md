@@ -6,11 +6,20 @@ generated: true
 
 # replaceAll()
 
-`LinkedHashMap` 的 `replaceAll` 是实例方法，接收 3 个参数。
+`LinkedHashMap` 的 `replaceAll` 是实例方法，接收 1 个参数。
 
 ```java
-public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)
+public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>function</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `setSize` 是实例方法，接收 1 个参数。
 
 ```java
-public void setSize(int)
+public void setSize(int newSize)
 ```
 
 > 规范原文：Sets the size of this vector. If the new size is greater than the current size, new null items are added to the end of the vector. If the new size is less than the current size, all components at index newSize and greater are discarded

@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `reverse` 是静态方法，接收 1 个参数。
 
 ```java
-public static void reverse(java.util.List<?>)
+public static void reverse(java.util.List<?> list)
 ```
 
 > 规范原文：Reverses the order of the elements in the specified list. This method runs in linear time

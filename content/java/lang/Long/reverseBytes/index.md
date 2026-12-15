@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `reverseBytes` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long reverseBytes(long)
+public static long reverseBytes(long value)
 ```
 
 > 规范原文：Returns the value obtained by reversing the order of the bytes in the two's complement representation of the specified long value
@@ -19,7 +19,7 @@ public static long reverseBytes(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose bytes are to be reversed</dd>
 </dl>
 

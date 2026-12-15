@@ -9,8 +9,8 @@ generated: true
 `InvalidPropertiesFormatException` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public InvalidPropertiesFormatException(String)
-public InvalidPropertiesFormatException(Throwable)
+public InvalidPropertiesFormatException(String message)
+public InvalidPropertiesFormatException(Throwable cause)
 ```
 
 > 规范原文：Constructs an InvalidPropertiesFormatException with the specified detail message
@@ -24,6 +24,8 @@ public InvalidPropertiesFormatException(Throwable)
 <dl class="api-list">
 <dt><code>message</code></dt>
 <dd>the detail message. The detail message is saved for later retrieval by the Throwable#getMe…</dd>
+<dt><code>cause</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

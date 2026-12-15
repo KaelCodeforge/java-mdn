@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public void clear()
-public void clear(int)
+public void clear(int field)
 ```
 
 > 规范原文：Sets all the calendar field values and the time value (millisecond offset from the &lt;a href="#Epoch"&gt;Epoch&lt;/a&gt;) of this Calendar undefined. This means that isSet() will return false for all the calendar fields, and the date and time calculations will treat the fields as if they had never been set. A Calendar implementation class may use its specific default field values for date/time ca…

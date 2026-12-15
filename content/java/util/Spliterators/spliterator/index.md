@@ -9,14 +9,14 @@ generated: true
 `Spliterators` 的 `spliterator` 是静态方法，接收 2 个参数，返回 `Spliterator<T>`，共 13 个重载。
 
 ```java
-public static Spliterator<T> spliterator(java.util.Collection<? extends T>, int)
-public static Spliterator<T> spliterator(java.util.Iterator<? extends T>, long, int)
-public static Spliterator<T> spliterator(Object[], int)
-public static Spliterator<T> spliterator(Object[], int, int, int)
-public static Spliterator.OfDouble spliterator(java.util.PrimitiveIterator.OfDouble, long, int)
-public static Spliterator.OfInt spliterator(java.util.PrimitiveIterator.OfInt, long, int)
-public static Spliterator.OfLong spliterator(java.util.PrimitiveIterator.OfLong, long, int)
-public static Spliterator.OfDouble spliterator(double[], int)
+public static Spliterator<T> spliterator(java.util.Collection<? extends T> collection, int characteristics)
+public static Spliterator<T> spliterator(java.util.Iterator<? extends T> iterator, long size, int characteristics)
+public static Spliterator<T> spliterator(Object[] array, int additionalCharacteristics)
+public static Spliterator<T> spliterator(Object[] array, int fromIndex, int toIndex, int additionalCharacteristics)
+public static Spliterator.OfDouble spliterator(java.util.PrimitiveIterator.OfDouble iterator, long size, int characteristics)
+public static Spliterator.OfInt spliterator(java.util.PrimitiveIterator.OfInt iterator, long size, int characteristics)
+public static Spliterator.OfLong spliterator(java.util.PrimitiveIterator.OfLong iterator, long size, int characteristics)
+public static Spliterator.OfDouble spliterator(double[] array, int additionalCharacteristics)
 ```
 
 共 13 个重载，上面列的是前 8 个，其余形状同类。
@@ -32,9 +32,7 @@ public static Spliterator.OfDouble spliterator(double[], int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>Type of elements</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>The collection</dd>
 <dt><code>characteristics</code></dt>
 <dd>Characteristics of this spliterator's source or elements. The characteristics SIZED and SU…</dd>

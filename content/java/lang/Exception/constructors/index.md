@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Exception()
-public Exception(String)
-public Exception(String, Throwable)
-public Exception(Throwable)
+public Exception(String message)
+public Exception(String message, Throwable cause)
+public Exception(Throwable cause)
 ```
 
 > 规范原文：The class Exception and its subclasses are a form of Throwable that indicates conditions that a reasonable application might want to catch. The class Exception and any subclasses that are not also subclasses of RuntimeException are checked exceptions. Checked exceptions need to be declared in a method or constructor's throws clause if they can be thrown by the execution of the method or constructo…

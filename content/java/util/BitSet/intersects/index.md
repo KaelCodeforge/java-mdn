@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `intersects` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean intersects(java.util.BitSet)
+public boolean intersects(java.util.BitSet set)
 ```
 
 > 规范原文：Returns true if the specified BitSet has any bits set to true that are also set to true in this BitSet

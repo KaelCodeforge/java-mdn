@@ -9,10 +9,21 @@ generated: true
 `TypeNotPresentException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public TypeNotPresentException(String, Throwable)
+public TypeNotPresentException(String typeName, Throwable cause)
 ```
 
 > 规范原文：Thrown when an application tries to access a type using a string representing the type's name, but no definition for the type with the specified name can be found. This exception differs from ClassNotFoundException in that ClassNotFoundException is a checked exception, whereas this exception is unchecked. Note that this exception may be used when undefined type variables are accessed as well as wh…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>typeName</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>cause</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

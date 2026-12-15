@@ -9,7 +9,7 @@ generated: true
 `IntStream` 的 `range` 是静态方法，接收 2 个参数，返回 `IntStream`。
 
 ```java
-public static IntStream range(int, int)
+public static IntStream range(int startInclusive, int endExclusive)
 ```
 
 > 规范原文：Returns a sequential ordered IntStream from startInclusive (inclusive) to endExclusive (exclusive) by an incremental step of 1

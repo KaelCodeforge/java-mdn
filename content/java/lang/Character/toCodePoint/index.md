@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `toCodePoint` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int toCodePoint(char, char)
+public static int toCodePoint(char high, char low)
 ```
 
 > 规范原文：Converts the specified surrogate pair to its supplementary code point value. This method does not validate the specified surrogate pair. The caller must validate it using isSurrogatePair if necessary

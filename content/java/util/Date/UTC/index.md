@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `UTC` 是静态方法，接收 6 个参数，返回 `long`。
 
 ```java
-public static long UTC(int, int, int, int, int, int)
+public static long UTC(int year, int month, int date, int hrs, int min, int sec)
 ```
 
 > 规范原文：Determines the date and time based on the arguments. The arguments are interpreted as a year, month, day of the month, hour of the day, minute within the hour, and second within the minute, exactly as for the Date constructor with six arguments, except that the arguments are interpreted relative to UTC rather than to the local time zone. The time indicated is returned represented as the distance…

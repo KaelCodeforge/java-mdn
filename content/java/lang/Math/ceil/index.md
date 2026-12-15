@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `ceil` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double ceil(double)
+public static double ceil(double value)
 ```
 
 > 规范原文：Returns the smallest (closest to negative infinity) double value that is greater than or equal to the argument and is equal to a mathematical integer. Special cases: &lt;ul&gt;&lt;li&gt;If the argument value is already equal to a mathematical integer, then the result is the same as the argument. &lt;li&gt;If the argument is NaN or an infinity or positive zero or negative zero, then the result is t…
@@ -19,7 +19,7 @@ public static double ceil(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>a value</dd>
 </dl>
 

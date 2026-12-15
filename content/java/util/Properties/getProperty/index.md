@@ -9,8 +9,8 @@ generated: true
 `Properties` 的 `getProperty` 是实例方法，接收 1 个参数，返回 `String`，共 2 个重载。
 
 ```java
-public String getProperty(String)
-public String getProperty(String, String)
+public String getProperty(String key)
+public String getProperty(String key, String defaultValue)
 ```
 
 > 规范原文：Searches for the property with the specified key in this property list. If the key is not found in this property list, the default property list, and its defaults, recursively, are then checked. The method returns null if the property is not found

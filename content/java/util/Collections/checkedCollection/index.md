@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `checkedCollection` 是静态方法，接收 2 个参数，返回 `Collection<E>`。
 
 ```java
-public static Collection<E> checkedCollection(java.util.Collection<E>, Class<E>)
+public static Collection<E> checkedCollection(java.util.Collection<E> collection, Class<E> type)
 ```
 
 > 规范原文：Returns a dynamically typesafe view of the specified collection. Any attempt to insert an element of the wrong type will result in an immediate ClassCastException. Assuming a collection contains no incorrectly typed elements prior to the time a dynamically typesafe view is generated, and that all subsequent access to the collection takes place through the view, it is guaranteed that the collection…
@@ -19,9 +19,7 @@ public static Collection<E> checkedCollection(java.util.Collection<E>, Class<E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>the class of the objects in the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection for which a dynamically typesafe view is to be returned</dd>
 <dt><code>type</code></dt>
 <dd>the type of element that c is permitted to hold</dd>

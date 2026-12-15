@@ -9,9 +9,9 @@ generated: true
 `Locale` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
 
 ```java
-public Locale(String)
-public Locale(String, String)
-public Locale(String, String, String)
+public Locale(String language)
+public Locale(String language, String country)
+public Locale(String language, String country, String variant)
 ```
 
 > 规范原文：Construct a locale from a language code. This constructor normalizes the language value to lowercase. Note: &lt;ul&gt; &lt;li&gt;ISO 639 is not a stable standard; some of the language codes it defines (specifically "iw", "ji", and "in") have changed. This constructor accepts both the old codes ("iw", "ji", and "in") and the new codes ("he", "yi", and "id"), but all other API on Locale will return…

@@ -9,9 +9,20 @@ generated: true
 `NavigableSet` 的 `headSet` 是实例方法，接收 1 个参数，返回 `SortedSet<E>`，共 2 个重载。
 
 ```java
-public abstract SortedSet<E> headSet(E)
-public abstract NavigableSet<E> headSet(E, boolean)
+public abstract SortedSet<E> headSet(E toElement)
+public abstract NavigableSet<E> headSet(E toElement, boolean inclusive)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>toElement</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>inclusive</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

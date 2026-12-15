@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setSecurityManager` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setSecurityManager(SecurityManager)
+public static void setSecurityManager(SecurityManager value)
 ```
 
 > 规范原文：Sets the System security. If there is a security manager already installed, this method first calls the security manager's checkPermission method with a RuntimePermission("setSecurityManager") permission to ensure it's ok to replace the existing security manager. This may result in throwing a SecurityException. Otherwise, the argument is established as the current security manager. If the argument…
@@ -19,7 +19,7 @@ public static void setSecurityManager(SecurityManager)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>value</code></dt>
 <dd>the security manager</dd>
 </dl>
 

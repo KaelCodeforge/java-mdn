@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `toRadians` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double toRadians(double)
+public static double toRadians(double angdeg)
 ```
 
 > 规范原文：Converts an angle measured in degrees to an approximately equivalent angle measured in radians. The conversion from degrees to radians is generally inexact

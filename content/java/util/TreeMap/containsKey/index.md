@@ -9,7 +9,7 @@ generated: true
 `TreeMap` 的 `containsKey` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean containsKey(Object)
+public boolean containsKey(Object key)
 ```
 
 > 规范原文：Returns true if this map contains a mapping for the specified key

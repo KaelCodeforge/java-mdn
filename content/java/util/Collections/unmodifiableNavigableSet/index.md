@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `unmodifiableNavigableSet` 是静态方法，接收 1 个参数，返回 `NavigableSet<T>`。
 
 ```java
-public static NavigableSet<T> unmodifiableNavigableSet(java.util.NavigableSet<T>)
+public static NavigableSet<T> unmodifiableNavigableSet(java.util.NavigableSet<T> set)
 ```
 
 > 规范原文：Returns an unmodifiable view of the specified navigable set. This method allows modules to provide users with "read-only" access to internal navigable sets. Query operations on the returned navigable set "read through" to the specified navigable set. Attempts to modify the returned navigable set, whether direct, via its iterator, or via its subSet, headSet, or tailSet views, result in an Unsupport…
@@ -19,9 +19,7 @@ public static NavigableSet<T> unmodifiableNavigableSet(java.util.NavigableSet<T>
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-<dt><code>s</code></dt>
+<dt><code>set</code></dt>
 <dd>the navigable set for which an unmodifiable view is to be returned</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `Short` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compare(short, short)
+public static int compare(short x, short y)
 ```
 
 > 规范原文：Compares two short values numerically. The value returned is identical to what would be returned by: &lt;pre&gt; Short.valueOf(x).compareTo(Short.valueOf(y)) &lt;/pre&gt;

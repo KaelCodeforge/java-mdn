@@ -9,7 +9,7 @@ generated: true
 `PriorityQueue` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean contains(Object)
+public boolean contains(Object obj)
 ```
 
 > 规范原文：Returns true if this queue contains the specified element. More formally, returns true if and only if this queue contains at least one element e such that o.equals(e)
@@ -19,7 +19,7 @@ public boolean contains(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>object to be checked for containment in this queue</dd>
 </dl>
 

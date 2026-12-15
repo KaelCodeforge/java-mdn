@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public HashMap()
-public HashMap(java.util.Map<? extends K, ? extends V>)
-public HashMap(int)
-public HashMap(int, float)
+public HashMap(java.util.Map<? extends K, ? extends V> map)
+public HashMap(int initialCapacity)
+public HashMap(int initialCapacity, float loadFactor)
 ```
 
 > 规范原文：Constructs an empty HashMap with the default initial capacity (16) and the default load factor (0.75)
@@ -26,10 +26,12 @@ public HashMap(int, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>map</code></dt>
+<dd>the initial capacity</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity</dd>
 <dt><code>loadFactor</code></dt>
-<dd>the load factor</dd>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

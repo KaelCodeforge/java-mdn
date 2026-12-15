@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `synchronizedCollection` 是静态方法，接收 1 个参数，返回 `Collection<T>`。
 
 ```java
-public static Collection<T> synchronizedCollection(java.util.Collection<T>)
+public static Collection<T> synchronizedCollection(java.util.Collection<T> collection)
 ```
 
 > 规范原文：Returns a synchronized (thread-safe) collection backed by the specified collection. In order to guarantee serial access, it is critical that all access to the backing collection is accomplished through the returned collection. It is imperative that the user manually synchronize on the returned collection when traversing it via Iterator, Spliterator or Stream: &lt;pre&gt; Collection c = Collections…
@@ -19,9 +19,7 @@ public static Collection<T> synchronizedCollection(java.util.Collection<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection to be "wrapped" in a synchronized collection</dd>
 </dl>
 

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isTitleCase` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isTitleCase(char)
-public static boolean isTitleCase(int)
+public static boolean isTitleCase(char ch)
+public static boolean isTitleCase(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a titlecase character. A character is a titlecase character if its general category type, provided by Character.getType(ch), is TITLECASE_LETTER. Some characters look like pairs of Latin letters. For example, there is an uppercase letter that looks like "LJ" and has a corresponding lowercase letter that looks like "lj". A third form, which looks like "Lj"…

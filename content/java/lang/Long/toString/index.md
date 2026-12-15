@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(long)
-public static String toString(long, int)
+public static String toString(long value)
+public static String toString(long value, int radix)
 ```
 
 > 规范原文：Returns a String object representing this Long's value. The value is converted to signed decimal representation and returned as a string, exactly as if the long value were given as an argument to the java.lang.Long#toString(long) method
@@ -25,7 +25,7 @@ public static String toString(long, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>a long to be converted</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to use in the string representation</dd>

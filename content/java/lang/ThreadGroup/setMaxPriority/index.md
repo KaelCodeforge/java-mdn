@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `setMaxPriority` 是实例方法，接收 1 个参数。
 
 ```java
-public void setMaxPriority(int)
+public void setMaxPriority(int pri)
 ```
 
 > 规范原文：Sets the maximum priority of the group. Threads in the thread group that already have a higher priority are not affected. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception. If the pri argument is less than Thread#MIN_PRIORITY or greater than Thread#MAX_PRIORITY, the maximum priority of the group remains unchanged. Otherwise, the…

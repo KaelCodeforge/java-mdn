@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `get` 是实例方法，接收 1 个参数，返回 `E`。
 
 ```java
-public E get(int)
+public E get(int index)
 ```
 
 > 规范原文：Returns the element at the specified position in this Vector

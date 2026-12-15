@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ProcessBuilder.Redirect redirectOutput()
-public ProcessBuilder redirectOutput(java.io.File)
-public ProcessBuilder redirectOutput(ProcessBuilder.Redirect)
+public ProcessBuilder redirectOutput(java.io.File file)
+public ProcessBuilder redirectOutput(ProcessBuilder.Redirect destination)
 ```
 
 > 规范原文：Returns this process builder's standard output destination. Subprocesses subsequently started by this object's #start() method redirect their standard output to this destination. The initial value is Redirect.PIPE

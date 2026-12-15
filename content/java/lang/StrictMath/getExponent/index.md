@@ -9,8 +9,8 @@ generated: true
 `StrictMath` 的 `getExponent` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int getExponent(double)
-public static int getExponent(float)
+public static int getExponent(double value)
+public static int getExponent(float value)
 ```
 
 > 规范原文：Returns the unbiased exponent used in the representation of a double. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN or infinite, then the result is Double#MAX_EXPONENT + 1. &lt;li&gt;If the argument is zero or subnormal, then the result is Double#MIN_EXPONENT -1. &lt;/ul&gt;
@@ -22,10 +22,8 @@ public static int getExponent(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
+<dt><code>value</code></dt>
 <dd>a double value</dd>
-<dt><code>f</code></dt>
-<dd>a float value</dd>
 </dl>
 
 ## 返回值

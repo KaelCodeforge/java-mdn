@@ -10,12 +10,21 @@ generated: true
 
 ```java
 public ListIterator<E> listIterator()
-public ListIterator<E> listIterator(int)
+public ListIterator<E> listIterator(int index)
 ```
 
 > 规范原文：Returns a list iterator over the elements in this list (in proper sequence). The returned list iterator is &lt;a href="#fail-fast"&gt;fail-fast&lt;/a&gt;
 
 > 其余重载：Returns a list iterator over the elements in this list (in proper sequence), starting at the specified position in the list. The specified index indicates the first element that would be returned by an initial call to next. An initial call to previous would return the element with the specified inde…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

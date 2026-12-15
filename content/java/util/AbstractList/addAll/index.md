@@ -9,10 +9,21 @@ generated: true
 `AbstractList` 的 `addAll` 是实例方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public boolean addAll(int, java.util.Collection<? extends E>)
+public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：This implementation gets an iterator over the specified collection and iterates over it, inserting the elements obtained from the iterator into this list at the appropriate position, one at a time, using add(int, E). Many implementations will override this method for efficiency. Note that this implementation throws an UnsupportedOperationException unless E) is overridden
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>collection</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compare(char, char)
+public static int compare(char x, char y)
 ```
 
 > 规范原文：Compares two char values numerically. The value returned is identical to what would be returned by: &lt;pre&gt; Character.valueOf(x).compareTo(Character.valueOf(y)) &lt;/pre&gt;

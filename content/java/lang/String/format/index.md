@@ -9,7 +9,7 @@ compat: java.lang.String#format
 
 ```java
 public static String format(String format, Object... args)
-public static String format(Locale l, String format, Object... args)
+public static String format(Locale locale, String format, Object... args)
 ```
 
 ## 返回值
@@ -127,10 +127,10 @@ System.out.println("多余参数被忽略 -> " + String.format("%s", "a", "b"));
 <span id="format-Locale-String-Object"></span>
 
 ```java
-public static String format(Locale l, String format, Object... args)
+public static String format(Locale locale, String format, Object... args)
 ```
 
-参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`l` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。
+参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`locale` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。
 
 <!-- doctest java/lang/String/StaticFactory.java#format-locale -->
 ```java

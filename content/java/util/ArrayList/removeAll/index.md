@@ -8,7 +8,7 @@ compat: java.util.ArrayList#removeAll
 `ArrayList` 的 **`removeAll`** 删掉**所有**出现在另一个集合里的元素，一个不留。
 
 ```java
-public boolean removeAll(java.util.Collection<?>)
+public boolean removeAll(java.util.Collection<?> collection)
 ```
 
 它的方向常被搞反：`a.removeAll(b)` 的意思是"把 `a` 里那些 **`b` 也有的**元素删掉"。想只保留交集，用 {{Jref java.util.ArrayList#retainAll}}。
@@ -18,7 +18,7 @@ public boolean removeAll(java.util.Collection<?>)
 ## 参数
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>要删掉的元素来源集合。参数类型是 <code>Collection&lt;?&gt;</code>，元素类型不必和当前列表相同——<code>List&lt;Object&gt;</code> 里的字符串可以通过传一个 <code>Set&lt;String&gt;</code> 删掉。</dd>
 </dl>
 
@@ -27,13 +27,13 @@ public boolean removeAll(java.util.Collection<?>)
 | 情况 | 返回值 |
 |---|---|
 | 至少删掉了一个 | `true` |
-| 一个都没删掉（`c` 为空，或没有交集） | `false` |
+| 一个都没删掉（`collection` 为空，或没有交集） | `false` |
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `c` 为 `null` | `NullPointerException` |
+| `collection` 为 `null` | `NullPointerException` |
 
 `removeAll(this)` 会清空整个列表（每个元素都在「自己」里）。
 

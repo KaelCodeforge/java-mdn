@@ -12,8 +12,17 @@ generated: true
 
 ```java
 public abstract Stream<T> sorted()
-public abstract Stream<T> sorted(java.util.Comparator<? super T>)
+public abstract Stream<T> sorted(java.util.Comparator<? super T> comparator)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>comparator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

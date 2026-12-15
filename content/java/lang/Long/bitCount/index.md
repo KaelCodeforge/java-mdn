@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `bitCount` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int bitCount(long)
+public static int bitCount(long count)
 ```
 
 > 规范原文：Returns the number of one-bits in the two's complement binary representation of the specified long value. This function is sometimes referred to as the population count
@@ -19,7 +19,7 @@ public static int bitCount(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>count</code></dt>
 <dd>the value whose bits are to be counted</dd>
 </dl>
 

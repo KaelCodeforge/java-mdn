@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `enumeration` 是静态方法，接收 1 个参数，返回 `Enumeration<T>`。
 
 ```java
-public static Enumeration<T> enumeration(java.util.Collection<T>)
+public static Enumeration<T> enumeration(java.util.Collection<T> collection)
 ```
 
 > 规范原文：Returns an enumeration over the specified collection. This provides interoperability with legacy APIs that require an enumeration as input
@@ -19,9 +19,7 @@ public static Enumeration<T> enumeration(java.util.Collection<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection for which an enumeration is to be returned</dd>
 </dl>
 

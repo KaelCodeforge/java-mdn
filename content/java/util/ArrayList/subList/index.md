@@ -8,7 +8,7 @@ compat: java.util.ArrayList#subList
 `ArrayList` 的 **`subList`** 返回 `[fromIndex, toIndex)` 这一段，返回的**不是拷贝，而是视图**——它背后还是同一个列表。
 
 ```java
-public List<E> subList(int, int)
+public List<E> subList(int fromIndex, int toIndex)
 ```
 
 这是最容易出事的地方：「视图」意味着改子列表就是改原列表，原列表变化子列表也跟着变。要一份独立快照，得自己复制：`new ArrayList<>(list.subList(a, b))`。

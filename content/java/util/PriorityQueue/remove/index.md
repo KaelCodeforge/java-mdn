@@ -9,7 +9,7 @@ generated: true
 `PriorityQueue` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean remove(Object)
+public boolean remove(Object obj)
 ```
 
 > 规范原文：Removes a single instance of the specified element from this queue, if it is present. More formally, removes an element e such that o.equals(e), if this queue contains one or more such elements. Returns true if and only if this queue contained the specified element (or equivalently, if this queue changed as a result of the call)
@@ -19,7 +19,7 @@ public boolean remove(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>element to be removed from this queue, if present</dd>
 </dl>
 

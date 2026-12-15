@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object other)
 ```
 
 > 规范原文：Returns true if the specified object is equal to this enum constant

@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NumberFormatException()
-public NumberFormatException(String)
+public NumberFormatException(String str)
 ```
 
 > 规范原文：Thrown to indicate that the application has attempted to convert a string to one of the numeric types, but that the string does not have the appropriate format
@@ -22,7 +22,7 @@ public NumberFormatException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

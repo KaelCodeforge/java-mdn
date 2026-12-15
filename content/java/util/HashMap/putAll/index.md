@@ -6,11 +6,20 @@ generated: true
 
 # putAll()
 
-`HashMap` 的 `putAll` 是实例方法，接收 2 个参数。
+`HashMap` 的 `putAll` 是实例方法，接收 1 个参数。
 
 ```java
-public void putAll(java.util.Map<? extends K, ? extends V>)
+public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

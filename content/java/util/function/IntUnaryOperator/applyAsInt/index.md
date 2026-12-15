@@ -11,8 +11,17 @@ generated: true
 `IntUnaryOperator` 的 `applyAsInt` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public abstract int applyAsInt(int)
+public abstract int applyAsInt(int operand)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>operand</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

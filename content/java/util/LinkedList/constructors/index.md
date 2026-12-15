@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public LinkedList()
-public LinkedList(java.util.Collection<? extends E>)
+public LinkedList(java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：Doubly-linked list implementation of the List and Deque interfaces. Implements all optional list operations, and permits all elements (including null). All of the operations perform as could be expected for a doubly-linked list. Operations that index into the list will traverse the list from the beginning or the end, whichever is closer to the specified index. Note that this implementation is not…
@@ -22,9 +22,7 @@ public LinkedList(java.util.Collection<? extends E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>the type of elements held in this collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose elements are to be placed into this list</dd>
 </dl>
 

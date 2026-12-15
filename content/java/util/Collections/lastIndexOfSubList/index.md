@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `lastIndexOfSubList` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int lastIndexOfSubList(java.util.List<?>, java.util.List<?>)
+public static int lastIndexOfSubList(java.util.List<?> source, java.util.List<?> target)
 ```
 
 > 规范原文：Returns the starting position of the last occurrence of the specified target list within the specified source list, or -1 if there is no such occurrence. More formally, returns the highest index i such that source.subList(i, i+target.size()).equals(target), or -1 if there is no such index. (Returns -1 if target.size() &gt; source.size()) This implementation uses the "brute force" technique of iter…

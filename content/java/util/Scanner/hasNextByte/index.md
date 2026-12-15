@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean hasNextByte()
-public boolean hasNextByte(int)
+public boolean hasNextByte(int radix)
 ```
 
 > 规范原文：Returns true if the next token in this scanner's input can be interpreted as a byte value in the default radix using the #nextByte method. The scanner does not advance past any input

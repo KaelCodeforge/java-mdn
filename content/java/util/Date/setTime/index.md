@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setTime` 是实例方法，接收 1 个参数。
 
 ```java
-public void setTime(long)
+public void setTime(long time)
 ```
 
 > 规范原文：Sets this Date object to represent a point in time that is time milliseconds after January 1, 1970 00:00:00 GMT

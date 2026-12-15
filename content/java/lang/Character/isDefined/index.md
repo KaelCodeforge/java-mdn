@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isDefined` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isDefined(char)
-public static boolean isDefined(int)
+public static boolean isDefined(char ch)
+public static boolean isDefined(int codePoint)
 ```
 
 > 规范原文：Determines if a character is defined in Unicode. A character is defined if at least one of the following is true: &lt;ul&gt; &lt;li&gt;It has an entry in the UnicodeData file. &lt;li&gt;It has a value in a range defined by the UnicodeData file. &lt;/ul&gt; Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, includin…

@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `min` 是静态方法，接收 2 个参数，返回 `long`。
 
 ```java
-public static long min(long, long)
+public static long min(long value, long other)
 ```
 
 > 规范原文：Returns the smaller of two long values as if by calling Math.min
@@ -19,9 +19,9 @@ public static long min(long, long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the first operand</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>the second operand</dd>
 </dl>
 

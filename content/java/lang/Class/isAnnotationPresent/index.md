@@ -9,8 +9,17 @@ generated: true
 `Class` 的 `isAnnotationPresent` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation>)
+public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation> annotationClass)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>annotationClass</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

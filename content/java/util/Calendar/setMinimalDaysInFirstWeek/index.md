@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setMinimalDaysInFirstWeek` 是实例方法，接收 1 个参数。
 
 ```java
-public void setMinimalDaysInFirstWeek(int)
+public void setMinimalDaysInFirstWeek(int value)
 ```
 
 > 规范原文：Sets what the minimal days required in the first week of the year are; For example, if the first week is defined as one that contains the first day of the first month of a year, call this method with value 1. If it must be a full week, use value 7

@@ -8,9 +8,9 @@ compat: java.util.Arrays#fill
 `Arrays` 的 **`fill`** 把整个数组（或其中一段）的每个位置都填成同一个值。返回 `void`，就地修改。
 
 ```java
-public static void fill(int[] a, int val)
-public static void fill(int[] a, int fromIndex, int toIndex, int val)
-public static void fill(Object[] a, Object val)
+public static void fill(int[] array, int value)
+public static void fill(int[] array, int fromIndex, int toIndex, int value)
+public static void fill(Object[] array, Object obj)
 ```
 
 共 18 个重载：9 个类型（8 个基本类型 + `Object[]`）各有一个全数组版和一个区间版。
@@ -18,10 +18,10 @@ public static void fill(Object[] a, Object val)
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要填充的数组，就地修改。</dd>
-<dt><code>val</code></dt>
-<dd>填进去的值。对象数组里所有位置都指向<strong>同一个</strong>对象。</dd>
+<dt><code>value</code></dt>
+<dd>填进去的值（<code>char[]</code> 的签名里写作 <code>ch</code>，<code>Object[]</code> 写作 <code>obj</code>，是同一个参数在不同类型版本的叫法）。对象数组里所有位置都指向<strong>同一个</strong>对象。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>填充范围，半开区间 <code>[fromIndex, toIndex)</code>。区间外保持原值。</dd>
 </dl>
@@ -30,7 +30,7 @@ public static void fill(Object[] a, Object val)
 
 没有返回值，改的是传入的数组。
 
-`fill` 最常见的用途是给新数组设初值——`new int[10]` 里全是 `0`，但业务上往往要 `-1`；另一个用途是复用同一个数组前把它清干净（`fill(a, 0)` 或 `fill(a, null)`）。
+`fill` 最常见的用途是给新数组设初值——`new int[10]` 里全是 `0`，但业务上往往要 `-1`；另一个用途是复用同一个数组前把它清干净（`fill(array, 0)` 或 `fill(array, null)`）。
 
 对象数组有一处必须警惕：`fill` 填的是**引用**，不是副本。`Arrays.fill(list, new StringBuilder())` 会让所有位置指向同一个 `StringBuilder`，改其中一个，全部跟着变。要各自独立，得逐个 `new`：
 
@@ -41,7 +41,7 @@ for (int i = 0; i < arr.length; i++) {
 }
 ```
 
-参数错误分两类：`fromIndex > toIndex` 抛 `IllegalArgumentException`；`fromIndex < 0` 或 `toIndex > a.length` 抛 `ArrayIndexOutOfBoundsException`。`fromIndex == toIndex` 合法，什么都不填。
+参数错误分两类：`fromIndex > toIndex` 抛 `IllegalArgumentException`；`fromIndex < 0` 或 `toIndex > array.length` 抛 `ArrayIndexOutOfBoundsException`。`fromIndex == toIndex` 合法，什么都不填。
 
 ## 示例
 

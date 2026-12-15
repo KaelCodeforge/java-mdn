@@ -9,7 +9,7 @@ generated: true
 `AbstractQueue` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean add(E)
+public boolean add(E element)
 ```
 
 > 规范原文：Inserts the specified element into this queue if it is possible to do so immediately without violating capacity restrictions, returning true upon success and throwing an IllegalStateException if no space is currently available. This implementation returns true if offer succeeds, else throws an IllegalStateException
@@ -19,7 +19,7 @@ public boolean add(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

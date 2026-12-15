@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static String[] getAvailableIDs()
-public static String[] getAvailableIDs(int)
+public static String[] getAvailableIDs(int rawOffset)
 ```
 
 > 规范原文：Gets all the available IDs supported

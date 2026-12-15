@@ -9,10 +9,19 @@ generated: true
 `HashMap` 的 `get` 是实例方法，接收 1 个参数，返回 `V`。
 
 ```java
-public V get(Object)
+public V get(Object key)
 ```
 
 > 规范原文：Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key. More formally, if this map contains a mapping from a key k to a value v such that (key==null ? k==null : key.equals(k)), then this method returns v; otherwise it returns null. (There can be at most one such mapping.) A return value of null does not necessarily indicate that the map contains…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>key</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

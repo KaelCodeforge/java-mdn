@@ -8,7 +8,7 @@ compat: java.util.ArrayList#set
 `ArrayList` 的 **`set`** 替换指定下标的元素，并把**被换掉的那个**还给你。列表长度不变。
 
 ```java
-public E set(int, E)
+public E set(int index, E element)
 ```
 
 和 `add(int, E)` 的区别只有一点，但很容易搞混：`set` 是「占位」，`add` 是「插队」。`set(2, x)` 之后第 3 个元素变成 `x`、后面的元素一动不动；`add(2, x)` 之后所有元素都往后挪了一位、长度 +1。

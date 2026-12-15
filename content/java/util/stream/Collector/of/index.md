@@ -8,11 +8,11 @@ generated: true
 
 用 supplier/accumulator/combiner/finisher 四件套拼一个收集器
 
-`Collector` 的 `of` 是静态方法，接收 7 个参数，返回 `Collector<T, A, R>`，共 2 个重载。
+`Collector` 的 `of` 是静态方法，接收 5 个参数，返回 `Collector<T, A, R>`，共 2 个重载。
 
 ```java
-public static Collector<T, A, R> of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[])
-public static Collector<T, R, R> of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics[])
+public static Collector<T, A, R> of(java.util.function.Supplier<A> supplier, java.util.function.BiConsumer<A, T> consumer, java.util.function.BinaryOperator<A> func, java.util.function.Function<A, R> otherFunc, java.util.stream.Collector.Characteristics[] array)
+public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, T> consumer, java.util.function.BinaryOperator<R> func, java.util.stream.Collector.Characteristics[] array)
 ```
 
 > 规范原文：Returns a new Collector described by the given supplier, accumulator, combiner, and finisher functions
@@ -24,20 +24,14 @@ public static Collector<T, R, R> of(java.util.function.Supplier<R>, java.util.fu
 <dl class="api-list">
 <dt><code>supplier</code></dt>
 <dd>The supplier function for the new collector</dd>
-<dt><code>accumulator</code></dt>
+<dt><code>consumer</code></dt>
 <dd>The accumulator function for the new collector</dd>
-<dt><code>combiner</code></dt>
+<dt><code>func</code></dt>
 <dd>The combiner function for the new collector</dd>
-<dt><code>finisher</code></dt>
+<dt><code>otherFunc</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>array</code></dt>
 <dd>The finisher function for the new collector</dd>
-<dt><code>characteristics</code></dt>
-<dd>The collector characteristics for the new collector</dd>
-<dt><code>&lt;T&gt;</code></dt>
-<dd>The type of input elements for the new collector</dd>
-<dt><code>&lt;A&gt;</code></dt>
-<dd>The intermediate accumulation type of the new collector</dd>
-<dt><code>&lt;R&gt;</code></dt>
-<dd>The final result type of the new collector</dd>
 </dl>
 
 ## 返回值

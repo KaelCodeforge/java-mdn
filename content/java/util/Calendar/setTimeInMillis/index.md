@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setTimeInMillis` 是实例方法，接收 1 个参数。
 
 ```java
-public void setTimeInMillis(long)
+public void setTimeInMillis(long millis)
 ```
 
 > 规范原文：Sets this Calendar's current time from the given long value

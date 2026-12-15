@@ -8,14 +8,14 @@ compat: java.lang.String#indent
 `String` 的 **`indent(int)`** 方法按给定数量调整每一行的缩进，并把行尾统一成 `\n`。
 
 ```java
-public String indent(int n)
+public String indent(int count)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>n</code></dt>
-<dd>缩进调整量。正数在行首补 <code>n</code> 个空格；负数删掉每行行首最多 <code>-n</code> 个空白字符；<code>0</code> 只统一行尾。</dd>
+<dt><code>count</code></dt>
+<dd>缩进调整量。正数在行首补 <code>count</code> 个空格；负数删掉每行行首最多 <code>-count</code> 个空白字符；<code>0</code> 只统一行尾。</dd>
 </dl>
 
 ## 返回值
@@ -27,14 +27,14 @@ public String indent(int n)
 | `n` | 对每一行做什么 |
 |---|---|
 | `n > 0` | 行首插入 `n` 个空格。只有空白的行也照样插，所以原本有 3 个空格的行会变成 `3 + n` 个 |
-| `n < 0` | 从行首删掉最多 `-n` 个空白字符，不够就全删；tab 算 1 个字符，不按显示列展开；行尾空白不动 |
+| `count < 0` | 从行首删掉最多 `-count` 个空白字符，不够就全删；tab 算 1 个字符，不按显示列展开；行尾空白不动 |
 | `n == 0` | 行内容完全不动，只把 `\r\n`、`\r` 统一成 `\n`，并在末尾补齐换行 |
 
 几个容易踩的点：
 
 - **一定补结尾换行**。`"a".indent(0)` 得到 `"a\n"`；`"a\n\n"` 处理完还是 `"a\n\n"`，因为结尾那个空行不会被额外切成两行。
 - **不删行尾空白**。想顺手清掉 trailing space，先 {{Jref java.lang.String#stripTrailing}} 或在处理完后自己 `strip`。
-- **空串进、空串出**。`"".indent(2)` 是 `""`，不会变成 `"\n"`；`Integer.MIN_VALUE` 是特例（`-n` 溢出），实现改成对每行 `stripLeading()`。
+- **空串进、空串出**。`"".indent(2)` 是 `""`，不会变成 `"\n"`；`Integer.MIN_VALUE` 是特例（`-count` 溢出），实现改成对每行 `stripLeading()`。
 
 想抹平一段文本已有的缩进（而不是加固定数量）见 {{Jref java.lang.String#stripIndent}}。
 

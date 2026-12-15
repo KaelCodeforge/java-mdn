@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkPropertyAccess` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkPropertyAccess(String)
+public void checkPropertyAccess(String key)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to access the system property with the specified key name. This method is used by the getProperty method of class System. This method calls checkPermission with the PropertyPermission(key, "read") permission. If you override this method, then you should make a call to super.checkPropertyAccess at the point the overridden method would…

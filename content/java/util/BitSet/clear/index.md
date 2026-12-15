@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public void clear()
-public void clear(int)
-public void clear(int, int)
+public void clear(int bitIndex)
+public void clear(int fromIndex, int toIndex)
 ```
 
 > 规范原文：Sets all of the bits in this BitSet to false

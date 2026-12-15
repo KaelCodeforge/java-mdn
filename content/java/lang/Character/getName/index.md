@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `getName` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String getName(int)
+public static String getName(int codePoint)
 ```
 
 > 规范原文：Returns the Unicode name of the specified character codePoint, or null if the code point is unassigned. Note: if the specified character is not assigned a name by the UnicodeData file (part of the Unicode Character Database maintained by the Unicode Consortium), the returned name is the same as the result of expression. &lt;blockquote&gt;Character.UnicodeBlock.of(codePoint).toString().replace('_'…

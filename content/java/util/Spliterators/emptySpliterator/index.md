@@ -14,15 +14,6 @@ public static Spliterator<T> emptySpliterator()
 
 > 规范原文：Creates an empty Spliterator The empty spliterator reports Spliterator#SIZED and Spliterator#SUBSIZED. Calls to java.util.Spliterator#trySplit() always return null
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>Type of elements</dd>
-</dl>
-
 ## 返回值
 
 An empty spliterator

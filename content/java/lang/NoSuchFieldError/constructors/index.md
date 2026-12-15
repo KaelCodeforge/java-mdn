@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NoSuchFieldError()
-public NoSuchFieldError(String)
+public NoSuchFieldError(String str)
 ```
 
 > 规范原文：Thrown if an application tries to access or modify a specified field of an object, and that object no longer has that field. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed
@@ -22,7 +22,7 @@ public NoSuchFieldError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

@@ -8,7 +8,7 @@ compat: java.util.ArrayList#lastIndexOf
 `ArrayList` 的 **`lastIndexOf`** 从尾部往前找某个元素**最后一次**出现的位置，找不到返回 `-1`。
 
 ```java
-public int lastIndexOf(Object)
+public int lastIndexOf(Object obj)
 ```
 
 和 `indexOf` 是一对反方向的方法。判断逻辑一样（`equals`），一样 `O(n)`，区别只在扫描方向：`lastIndexOf` 从 `size() - 1` 往 0 走，返回的是**下标最大**的那个匹配。
@@ -16,7 +16,7 @@ public int lastIndexOf(Object)
 ## 参数
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>要找的元素，可以是 <code>null</code>。</dd>
 </dl>
 
@@ -28,7 +28,7 @@ public int lastIndexOf(Object)
 | 没找到 | `-1` |
 | 只有一个匹配 | 和 `indexOf` 相同 |
 
-`indexOf(o) == lastIndexOf(o)` 是「这个元素只出现一次」的简便判据（都为 `-1` 时说明一次都没出现）。
+`indexOf(obj) == lastIndexOf(obj)` 是「这个元素只出现一次」的简便判据（都为 `-1` 时说明一次都没出现）。
 
 ## 示例
 

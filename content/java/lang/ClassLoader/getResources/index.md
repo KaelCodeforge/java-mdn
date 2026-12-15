@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getResources` 是实例方法，接收 1 个参数，返回 `Enumeration<URL>`。
 
 ```java
-public Enumeration<URL> getResources(String)
+public Enumeration<URL> getResources(String name)
 ```
 
 > 规范原文：Finds all the resources with the given name. A resource is some data (images, audio, text, etc) that can be accessed by class code in a way that is independent of the location of the code. The name of a resource is a /-separated path name that identifies the resource. The search order is described in the documentation for #getResource(String)

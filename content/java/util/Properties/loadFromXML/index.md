@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `loadFromXML` 是实例方法，接收 1 个参数。
 
 ```java
-public void loadFromXML(java.io.InputStream)
+public void loadFromXML(java.io.InputStream in)
 ```
 
 > 规范原文：Loads all of the properties represented by the XML document on the specified input stream into this properties table. The XML document must have the following DOCTYPE declaration: &lt;pre&gt; !DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd" &lt;/pre&gt; Furthermore, the document must satisfy the properties DTD described above. An implementation is required to read XML documents…

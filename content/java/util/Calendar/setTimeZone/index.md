@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setTimeZone` 是实例方法，接收 1 个参数。
 
 ```java
-public void setTimeZone(java.util.TimeZone)
+public void setTimeZone(java.util.TimeZone zone)
 ```
 
 > 规范原文：Sets the time zone parameter to the given zone. If no time zone parameter is given to this Caledar.Builder, the TimeZone will be used in the build method

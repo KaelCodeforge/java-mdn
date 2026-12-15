@@ -9,7 +9,7 @@ generated: true
 `Double` 的 `parseDouble` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double parseDouble(String)
+public static double parseDouble(String str)
 ```
 
 > 规范原文：Returns a new double initialized to the value represented by the specified String, as performed by the valueOf method of class Double
@@ -19,7 +19,7 @@ public static double parseDouble(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be parsed</dd>
 </dl>
 

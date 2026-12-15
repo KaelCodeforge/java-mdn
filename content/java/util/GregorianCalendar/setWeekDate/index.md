@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `setWeekDate` 是实例方法，接收 3 个参数。
 
 ```java
-public void setWeekDate(int, int, int)
+public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 ```
 
 > 规范原文：Sets this GregorianCalendar to the date given by the date specifiers - &lt;a href="#week_year"&gt;weekYear&lt;/a&gt;, weekOfYear, and dayOfWeek. weekOfYear follows the &lt;a href="#week_and_year"&gt;WEEK_OF_YEAR numbering&lt;/a&gt;. The dayOfWeek value must be one of the DAY_OF_WEEK values: SUNDAY to SATURDAY. Note that the numeric day-of-week representation differs from the ISO 8601 standard, and…

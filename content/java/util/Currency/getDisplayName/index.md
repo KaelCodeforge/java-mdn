@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getDisplayName()
-public String getDisplayName(java.util.Locale)
+public String getDisplayName(java.util.Locale locale)
 ```
 
 > 规范原文：Gets the name that is suitable for displaying this currency for the default DISPLAY locale. If there is no suitable display name found for the default locale, the ISO 4217 currency code is returned. This is equivalent to calling getDisplayName(Locale.getDefault(Locale.Category.DISPLAY))

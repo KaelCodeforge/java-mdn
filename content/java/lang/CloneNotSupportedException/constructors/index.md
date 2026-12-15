@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public CloneNotSupportedException()
-public CloneNotSupportedException(String)
+public CloneNotSupportedException(String str)
 ```
 
 > 规范原文：Thrown to indicate that the clone method in class Object has been called to clone an object, but that the object's class does not implement the Cloneable interface. Applications that override the clone method can also throw this exception to indicate that an object could not or should not be cloned
@@ -22,7 +22,7 @@ public CloneNotSupportedException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

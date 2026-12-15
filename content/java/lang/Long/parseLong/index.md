@@ -9,8 +9,8 @@ generated: true
 `Long` 的 `parseLong` 是静态方法，接收 1 个参数，返回 `long`，共 2 个重载。
 
 ```java
-public static long parseLong(String)
-public static long parseLong(String, int)
+public static long parseLong(String str)
+public static long parseLong(String str, int radix)
 ```
 
 > 规范原文：Parses the string argument as a signed decimal long. The characters in the string must all be decimal digits, except that the first character may be an ASCII minus sign '-' (\u005Cu002D') to indicate a negative value or an ASCII plus sign '+' ('\u005Cu002B') to indicate a positive value. The resulting long value is returned, exactly as if the argument and the radix 10 were given as arguments to th…
@@ -22,7 +22,7 @@ public static long parseLong(String, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>a String containing the long representation to be parsed</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to be used while parsing s</dd>

@@ -9,8 +9,8 @@ generated: true
 `ThreadGroup` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public ThreadGroup(String)
-public ThreadGroup(ThreadGroup, String)
+public ThreadGroup(String name)
+public ThreadGroup(ThreadGroup parent, String name)
 ```
 
 > 规范原文：Constructs a new thread group. The parent of this new group is the thread group of the currently running thread. The checkAccess method of the parent thread group is called with no arguments; this may result in a security exception

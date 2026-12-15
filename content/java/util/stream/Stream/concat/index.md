@@ -11,7 +11,7 @@ generated: true
 `Stream` 的 `concat` 是静态方法，接收 2 个参数，返回 `Stream<T>`。
 
 ```java
-public static Stream<T> concat(java.util.stream.Stream<? extends T>, java.util.stream.Stream<? extends T>)
+public static Stream<T> concat(java.util.stream.Stream<? extends T> stream, java.util.stream.Stream<? extends T> otherStream)
 ```
 
 > 规范原文：Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked
@@ -21,11 +21,9 @@ public static Stream<T> concat(java.util.stream.Stream<? extends T>, java.util.s
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>The type of stream elements</dd>
-<dt><code>a</code></dt>
+<dt><code>stream</code></dt>
 <dd>the first stream</dd>
-<dt><code>b</code></dt>
+<dt><code>otherStream</code></dt>
 <dd>the second stream</dd>
 </dl>
 

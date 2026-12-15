@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `lowestOneBit` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long lowestOneBit(long)
+public static long lowestOneBit(long value)
 ```
 
 > 规范原文：Returns a long value with at most a single one-bit, in the position of the lowest-order ("rightmost") one-bit in the specified long value. Returns zero if the specified value has no one-bits in its two's complement binary representation, that is, if it is equal to zero
@@ -19,7 +19,7 @@ public static long lowestOneBit(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose lowest one bit is to be computed</dd>
 </dl>
 

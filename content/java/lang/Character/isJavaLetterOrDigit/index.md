@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isJavaLetterOrDigit` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isJavaLetterOrDigit(char)
+public static boolean isJavaLetterOrDigit(char ch)
 ```
 
 > 规范原文：Determines if the specified character may be part of a Java identifier as other than the first character. A character may be part of a Java identifier if and only if any of the following are true: &lt;ul&gt; &lt;li&gt; it is a letter &lt;li&gt; it is a currency symbol (such as '$') &lt;li&gt; it is a connecting punctuation character (such as '_') &lt;li&gt; it is a digit &lt;li&gt; it is a numeric…

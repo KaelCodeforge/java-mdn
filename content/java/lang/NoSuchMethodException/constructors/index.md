@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NoSuchMethodException()
-public NoSuchMethodException(String)
+public NoSuchMethodException(String str)
 ```
 
 > 规范原文：Thrown when a particular method cannot be found
@@ -22,7 +22,7 @@ public NoSuchMethodException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

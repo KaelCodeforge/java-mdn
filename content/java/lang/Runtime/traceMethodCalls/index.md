@@ -9,8 +9,17 @@ generated: true
 `Runtime` 的 `traceMethodCalls` 是实例方法，接收 1 个参数。
 
 ```java
-public void traceMethodCalls(boolean)
+public void traceMethodCalls(boolean on)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>on</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

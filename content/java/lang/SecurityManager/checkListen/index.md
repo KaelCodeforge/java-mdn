@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkListen` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkListen(int)
+public void checkListen(int port)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to wait for a connection request on the specified local port number. This method calls checkPermission with the SocketPermission("localhost:"+port,"listen"). If you override this method, then you should make a call to super.checkListen at the point the overridden method would normally throw an exception

@@ -14,15 +14,6 @@ public static Collector<T, ?, Set<T>> toSet()
 
 > 规范原文：Returns a Collector that accumulates the input elements into a new Set. There are no guarantees on the type, mutability, serializability, or thread-safety of the Set returned; if more control over the returned Set is required, use #toCollection(Supplier). This is an unordered Collector
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
-</dl>
-
 ## 返回值
 
 a Collector which collects all the input elements into a Set

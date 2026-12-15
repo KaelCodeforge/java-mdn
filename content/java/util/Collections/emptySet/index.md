@@ -14,15 +14,6 @@ public static Set<T> emptySet()
 
 > 规范原文：Returns an empty set (immutable). This set is serializable. Unlike the like-named field, this method is parameterized. This example illustrates the type-safe way to obtain an empty set: &lt;pre&gt; Set String s = Collections.emptySet(); &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-</dl>
-
 ## 返回值
 
 the empty set

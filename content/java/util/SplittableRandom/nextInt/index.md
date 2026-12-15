@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public int nextInt()
-public int nextInt(int)
-public int nextInt(int, int)
+public int nextInt(int bound)
+public int nextInt(int origin, int bound)
 ```
 
 > 规范原文：Returns a pseudorandom int value

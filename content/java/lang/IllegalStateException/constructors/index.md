@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public IllegalStateException()
-public IllegalStateException(String)
-public IllegalStateException(String, Throwable)
-public IllegalStateException(Throwable)
+public IllegalStateException(String str)
+public IllegalStateException(String message, Throwable cause)
+public IllegalStateException(Throwable cause)
 ```
 
 > 规范原文：Signals that a method has been invoked at an illegal or inappropriate time. In other words, the Java environment or Java application is not in an appropriate state for the requested operation
@@ -26,7 +26,7 @@ public IllegalStateException(Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the String that contains a detailed message</dd>
 <dt><code>message</code></dt>
 <dd>the detail message (which is saved for later retrieval by the Throwable#getMessage() metho…</dd>

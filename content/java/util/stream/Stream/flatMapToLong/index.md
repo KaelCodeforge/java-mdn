@@ -8,11 +8,20 @@ generated: true
 
 摊平成 long 流
 
-`Stream` 的 `flatMapToLong` 是实例方法，接收 2 个参数，返回 `LongStream`。
+`Stream` 的 `flatMapToLong` 是实例方法，接收 1 个参数，返回 `LongStream`。
 
 ```java
-public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream>)
+public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream> mapper)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>mapper</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

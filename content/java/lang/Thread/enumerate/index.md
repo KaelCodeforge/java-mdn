@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `enumerate` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int enumerate(Thread[])
+public static int enumerate(Thread[] tarray)
 ```
 
 > 规范原文：Copies into the specified array every active thread in the current thread's thread group and its subgroups. This method simply invokes the java.lang.ThreadGroup#enumerate(Thread[]) method of the current thread's thread group. An application might use the activeCount method to get an estimate of how big the array should be, however if the array is too short to hold all the threads, the extra thread…

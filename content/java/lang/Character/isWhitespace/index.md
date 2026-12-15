@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isWhitespace` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isWhitespace(char)
-public static boolean isWhitespace(int)
+public static boolean isWhitespace(char ch)
+public static boolean isWhitespace(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is white space according to Java. A character is a Java whitespace character if and only if it satisfies one of the following criteria: &lt;ul&gt; &lt;li&gt; It is a Unicode space character (SPACE_SEPARATOR, LINE_SEPARATOR, or PARAGRAPH_SEPARATOR) but is not also a non-breaking space ('\u005Cu00A0', '\u005Cu2007', '\u005Cu202F'). &lt;li&gt; It is '\u005Ct', U+…

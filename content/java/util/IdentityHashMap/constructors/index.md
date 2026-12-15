@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public IdentityHashMap()
-public IdentityHashMap(java.util.Map<? extends K, ? extends V>)
-public IdentityHashMap(int)
+public IdentityHashMap(java.util.Map<? extends K, ? extends V> map)
+public IdentityHashMap(int expectedMaxSize)
 ```
 
 > 规范原文：Constructs a new, empty identity hash map with a default expected maximum size (21)
@@ -23,6 +23,8 @@ public IdentityHashMap(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>expectedMaxSize</code></dt>
 <dd>the expected maximum size of the map</dd>
 </dl>

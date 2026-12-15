@@ -9,7 +9,7 @@ generated: true
 `OptionalInt` 的 `orElseGet` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int orElseGet(java.util.function.IntSupplier)
+public int orElseGet(java.util.function.IntSupplier other)
 ```
 
 > 规范原文：Return the value if present, otherwise invoke other and return the result of that invocation

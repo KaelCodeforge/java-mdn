@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Error()
-public Error(String)
-public Error(String, Throwable)
-public Error(Throwable)
+public Error(String message)
+public Error(String message, Throwable cause)
+public Error(Throwable cause)
 ```
 
 > 规范原文：An Error is a subclass of Throwable that indicates serious problems that a reasonable application should not try to catch. Most such errors are abnormal conditions. The ThreadDeath error, though a "normal" condition, is also a subclass of Error because most applications should not try to catch it. A method is not required to declare in its throws clause any subclasses of Error that might be thrown…

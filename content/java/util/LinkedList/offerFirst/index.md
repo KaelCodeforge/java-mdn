@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `offerFirst` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean offerFirst(E)
+public boolean offerFirst(E element)
 ```
 
 > 规范原文：Inserts the specified element at the front of this list
@@ -19,7 +19,7 @@ public boolean offerFirst(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to insert</dd>
 </dl>
 

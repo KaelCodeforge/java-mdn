@@ -9,9 +9,20 @@ generated: true
 `LongStream` 的 `reduce` 是实例方法，接收 1 个参数，返回 `OptionalLong`，共 2 个重载。
 
 ```java
-public abstract OptionalLong reduce(java.util.function.LongBinaryOperator)
-public abstract long reduce(long, java.util.function.LongBinaryOperator)
+public abstract OptionalLong reduce(java.util.function.LongBinaryOperator op)
+public abstract long reduce(long identity, java.util.function.LongBinaryOperator op)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>op</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>identity</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

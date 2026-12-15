@@ -10,11 +10,11 @@ generated: true
 
 ```java
 public Date()
-public Date(String)
-public Date(int, int, int)
-public Date(int, int, int, int, int)
-public Date(int, int, int, int, int, int)
-public Date(long)
+public Date(String str)
+public Date(int year, int month, int date)
+public Date(int year, int month, int date, int hrs, int min)
+public Date(int year, int month, int date, int hrs, int min, int sec)
+public Date(long date)
 ```
 
 > 规范原文：Allocates a Date object and initializes it so that it represents the time at which it was allocated, measured to the nearest millisecond
@@ -28,7 +28,7 @@ public Date(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>a string representation of the date</dd>
 <dt><code>year</code></dt>
 <dd>the year minus 1900</dd>

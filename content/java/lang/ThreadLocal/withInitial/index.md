@@ -9,7 +9,7 @@ generated: true
 `ThreadLocal` 的 `withInitial` 是静态方法，接收 1 个参数，返回 `ThreadLocal<S>`。
 
 ```java
-public static ThreadLocal<S> withInitial(java.util.function.Supplier<? extends S>)
+public static ThreadLocal<S> withInitial(java.util.function.Supplier<? extends S> supplier)
 ```
 
 > 规范原文：Creates a thread local variable. The initial value of the variable is determined by invoking the get method on the Supplier
@@ -19,8 +19,6 @@ public static ThreadLocal<S> withInitial(java.util.function.Supplier<? extends S
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;S&gt;</code></dt>
-<dd>the type of the thread local's value</dd>
 <dt><code>supplier</code></dt>
 <dd>the supplier to be used to determine the initial value</dd>
 </dl>

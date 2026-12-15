@@ -9,7 +9,7 @@ generated: true
 `OptionalInt` 的 `of` 是静态方法，接收 1 个参数，返回 `OptionalInt`。
 
 ```java
-public static OptionalInt of(int)
+public static OptionalInt of(int value)
 ```
 
 > 规范原文：Return an OptionalInt with the specified value present

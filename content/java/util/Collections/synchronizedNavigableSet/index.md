@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `synchronizedNavigableSet` 是静态方法，接收 1 个参数，返回 `NavigableSet<T>`。
 
 ```java
-public static NavigableSet<T> synchronizedNavigableSet(java.util.NavigableSet<T>)
+public static NavigableSet<T> synchronizedNavigableSet(java.util.NavigableSet<T> set)
 ```
 
 > 规范原文：Returns a synchronized (thread-safe) navigable set backed by the specified navigable set. In order to guarantee serial access, it is critical that all access to the backing navigable set is accomplished through the returned navigable set (or its views). It is imperative that the user manually synchronize on the returned navigable set when iterating over it or any of its subSet, headSet, or tailSet…
@@ -19,9 +19,7 @@ public static NavigableSet<T> synchronizedNavigableSet(java.util.NavigableSet<T>
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-<dt><code>s</code></dt>
+<dt><code>set</code></dt>
 <dd>the navigable set to be "wrapped" in a synchronized navigable set</dd>
 </dl>
 

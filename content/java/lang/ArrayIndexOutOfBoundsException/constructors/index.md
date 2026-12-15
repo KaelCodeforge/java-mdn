@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ArrayIndexOutOfBoundsException()
-public ArrayIndexOutOfBoundsException(String)
-public ArrayIndexOutOfBoundsException(int)
+public ArrayIndexOutOfBoundsException(String str)
+public ArrayIndexOutOfBoundsException(int index)
 ```
 
 > 规范原文：Thrown to indicate that an array has been accessed with an illegal index. The index is either negative or greater than or equal to the size of the array
@@ -25,7 +25,7 @@ public ArrayIndexOutOfBoundsException(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>index</code></dt>
 <dd>the illegal index</dd>

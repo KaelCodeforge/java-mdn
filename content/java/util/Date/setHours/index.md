@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setHours` 是实例方法，接收 1 个参数。
 
 ```java
-public void setHours(int)
+public void setHours(int hours)
 ```
 
 > 规范原文：Sets the hour of this Date object to the specified value. This Date object is modified so that it represents a point in time within the specified hour of the day, with the year, month, date, minute, and second the same as before, as interpreted in the local time zone

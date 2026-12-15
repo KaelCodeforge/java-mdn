@@ -11,7 +11,7 @@ generated: true
 `Map` 的 `putIfAbsent` 是实例方法，接收 2 个参数，返回 `V`。
 
 ```java
-public V putIfAbsent(K, V)
+public V putIfAbsent(K key, V value)
 ```
 
 > 规范原文：If the specified key is not already associated with a value (or is mapped to null) associates it with the given value and returns null, else returns the current value

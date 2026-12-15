@@ -11,10 +11,23 @@ generated: true
 `Stream` 的 `reduce` 是实例方法，接收 1 个参数，返回 `Optional<T>`，共 3 个重载。
 
 ```java
-public abstract Optional<T> reduce(java.util.function.BinaryOperator<T>)
-public abstract U reduce(U, java.util.function.BiFunction<U, ? super T, U>, java.util.function.BinaryOperator<U>)
-public abstract T reduce(T, java.util.function.BinaryOperator<T>)
+public abstract Optional<T> reduce(java.util.function.BinaryOperator<T> accumulator)
+public abstract U reduce(U identity, java.util.function.BiFunction<U, ? super T, U> accumulator, java.util.function.BinaryOperator<U> combiner)
+public abstract T reduce(T identity, java.util.function.BinaryOperator<T> accumulator)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>accumulator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>identity</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>combiner</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

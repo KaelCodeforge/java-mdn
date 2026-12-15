@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(long)
+public static int hashCode(long value)
 ```
 
 > 规范原文：Returns a hash code for this Long. The result is the exclusive OR of the two halves of the primitive long value held by this Long object. That is, the hashcode is the value of the expression: &lt;blockquote&gt; (int)(this.longValue()^(this.longValue()&gt;&gt;&gt;32)) &lt;/blockquote&gt;

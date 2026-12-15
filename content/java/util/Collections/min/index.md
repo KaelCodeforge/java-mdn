@@ -9,8 +9,8 @@ generated: true
 `Collections` 的 `min` 是静态方法，接收 1 个参数，返回 `T`，共 2 个重载。
 
 ```java
-public static T min(java.util.Collection<? extends T>)
-public static T min(java.util.Collection<? extends T>, java.util.Comparator<? super T>)
+public static T min(java.util.Collection<? extends T> coll)
+public static T min(java.util.Collection<? extends T> coll, java.util.Comparator<? super T> comp)
 ```
 
 > 规范原文：Returns the minimum element of the given collection, according to the natural ordering of its elements. All elements in the collection must implement the Comparable interface. Furthermore, all elements in the collection must be mutually comparable (that is, e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the collection). This method iterates over the entire colle…
@@ -22,8 +22,6 @@ public static T min(java.util.Collection<? extends T>, java.util.Comparator<? su
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the collection</dd>
 <dt><code>coll</code></dt>
 <dd>the collection whose minimum element is to be determined</dd>
 <dt><code>comp</code></dt>

@@ -9,7 +9,7 @@ generated: true
 `TimeZone` 的 `setDefault` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setDefault(java.util.TimeZone)
+public static void setDefault(java.util.TimeZone zone)
 ```
 
 > 规范原文：Sets the TimeZone that is returned by the getDefault method. zone is cached. If zone is null, the cached default TimeZone is cleared. This method doesn't change the value of the user.timezone property

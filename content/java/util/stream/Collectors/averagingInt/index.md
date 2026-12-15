@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `averagingInt` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Double>`。
 
 ```java
-public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunction<? super T>)
+public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
 
 > 规范原文：Returns a Collector that produces the arithmetic mean of an integer-valued function applied to the input elements. If no elements are present, the result is 0
@@ -19,8 +19,6 @@ public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunct
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>mapper</code></dt>
 <dd>a function extracting the property to be summed</dd>
 </dl>

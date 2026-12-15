@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setSeconds` 是实例方法，接收 1 个参数。
 
 ```java
-public void setSeconds(int)
+public void setSeconds(int seconds)
 ```
 
 > 规范原文：Sets the seconds of this Date to the specified value. This Date object is modified so that it represents a point in time within the specified second of the minute, with the year, month, date, hour, and minute the same as before, as interpreted in the local time zone

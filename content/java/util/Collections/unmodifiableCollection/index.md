@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `unmodifiableCollection` 是静态方法，接收 1 个参数，返回 `Collection<T>`。
 
 ```java
-public static Collection<T> unmodifiableCollection(java.util.Collection<? extends T>)
+public static Collection<T> unmodifiableCollection(java.util.Collection<? extends T> collection)
 ```
 
 > 规范原文：Returns an unmodifiable view of the specified collection. This method allows modules to provide users with "read-only" access to internal collections. Query operations on the returned collection "read through" to the specified collection, and attempts to modify the returned collection, whether direct or via its iterator, result in an UnsupportedOperationException. The returned collection does not…
@@ -19,9 +19,7 @@ public static Collection<T> unmodifiableCollection(java.util.Collection<? extend
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection for which an unmodifiable view is to be returned</dd>
 </dl>
 

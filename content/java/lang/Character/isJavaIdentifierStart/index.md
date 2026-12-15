@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isJavaIdentifierStart` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isJavaIdentifierStart(char)
-public static boolean isJavaIdentifierStart(int)
+public static boolean isJavaIdentifierStart(char ch)
+public static boolean isJavaIdentifierStart(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is permissible as the first character in a Java identifier. A character may start a Java identifier if and only if one of the following conditions is true: &lt;ul&gt; &lt;li&gt; isLetter(ch) returns true &lt;li&gt; getType(ch) returns LETTER_NUMBER &lt;li&gt; ch is a currency symbol (such as '$') &lt;li&gt; ch is a connecting punctuation character (such as '_'…

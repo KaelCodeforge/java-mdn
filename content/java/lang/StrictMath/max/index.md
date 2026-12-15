@@ -9,10 +9,10 @@ generated: true
 `StrictMath` 的 `max` 是静态方法，接收 2 个参数，返回 `double`，共 4 个重载。
 
 ```java
-public static double max(double, double)
-public static float max(float, float)
-public static int max(int, int)
-public static long max(long, long)
+public static double max(double value, double other)
+public static float max(float value, float other)
+public static int max(int value, int other)
+public static long max(long value, long other)
 ```
 
 > 规范原文：Returns the greater of two double values. That is, the result is the argument closer to positive infinity. If the arguments have the same value, the result is that same value. If either value is NaN, then the result is NaN. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero. If one argument is positive zero and the other negativ…
@@ -26,9 +26,9 @@ public static long max(long, long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>an argument</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>another argument</dd>
 </dl>
 

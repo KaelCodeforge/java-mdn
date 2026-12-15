@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `getUnicodeLocaleType` 是实例方法，接收 1 个参数，返回 `String`。
 
 ```java
-public String getUnicodeLocaleType(String)
+public String getUnicodeLocaleType(String key)
 ```
 
 > 规范原文：Returns the Unicode locale type associated with the specified Unicode locale key for this locale. Returns the empty string for keys that are defined with no type. Returns null if the key is not defined. Keys are case-insensitive. The key must be two alphanumeric characters ([0-9a-zA-Z]), or an IllegalArgumentException is thrown

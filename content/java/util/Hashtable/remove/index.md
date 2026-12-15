@@ -9,8 +9,8 @@ generated: true
 `Hashtable` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`，共 2 个重载。
 
 ```java
-public V remove(Object)
-public boolean remove(Object, Object)
+public V remove(Object key)
+public boolean remove(Object key, Object value)
 ```
 
 > 规范原文：Removes the key (and its corresponding value) from this hashtable. This method does nothing if the key is not in the hashtable
@@ -22,6 +22,8 @@ public boolean remove(Object, Object)
 <dl class="api-list">
 <dt><code>key</code></dt>
 <dd>the key that needs to be removed</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

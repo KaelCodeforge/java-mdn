@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setLenient` 是实例方法，接收 1 个参数。
 
 ```java
-public void setLenient(boolean)
+public void setLenient(boolean lenient)
 ```
 
 > 规范原文：Sets the lenient mode parameter to the value given by lenient. If no lenient parameter is given to this Calendar.Builder, lenient mode will be used in the build method

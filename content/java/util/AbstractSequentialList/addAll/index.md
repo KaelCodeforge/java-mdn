@@ -9,10 +9,21 @@ generated: true
 `AbstractSequentialList` 的 `addAll` 是实例方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public boolean addAll(int, java.util.Collection<? extends E>)
+public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：Inserts all of the elements in the specified collection into this list at the specified position (optional operation). Shifts the element currently at that position (if any) and any subsequent elements to the right (increases their indices). The new elements will appear in this list in the order that they are returned by the specified collection's iterator. The behavior of this operation is undefi…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>collection</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

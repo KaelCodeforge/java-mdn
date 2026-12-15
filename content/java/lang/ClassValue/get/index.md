@@ -9,7 +9,7 @@ generated: true
 `ClassValue` 的 `get` 是实例方法，接收 1 个参数，返回 `T`。
 
 ```java
-public T get(Class<?>)
+public T get(Class<?> type)
 ```
 
 > 规范原文：Returns the value for the given class. If no value has yet been computed, it is obtained by an invocation of the computeValue method. The actual installation of the value on the class is performed atomically. At that point, if several racing threads have computed values, one is chosen, and returned to all the racing threads. The type parameter is typically a class, but it may be any type, such as…

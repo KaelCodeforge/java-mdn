@@ -5,16 +5,16 @@ compat: java.lang.String#transform
 
 # transform()
 
-`String` 的 **`transform(Function)`** 把本字符串交给给定函数处理，返回函数的结果。语义就是 `f.apply(this)`，价值在于写法能挂在链式调用的中间。
+`String` 的 **`transform(Function)`** 把本字符串交给给定函数处理，返回函数的结果。语义就是 `func.apply(this)`，价值在于写法能挂在链式调用的中间。
 
 ```java
-public <R> R transform(Function<? super String, ? extends R> f)
+public <R> R transform(Function<? super String, ? extends R> func)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>f</code></dt>
+<dt><code>func</code></dt>
 <dd>接收本字符串、返回结果的函数。不能为 <code>null</code>，否则抛 <code>NullPointerException</code>。</dd>
 </dl>
 

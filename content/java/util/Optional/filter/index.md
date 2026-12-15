@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `filter` 是实例方法，接收 1 个参数，返回 `Optional<T>`。
 
 ```java
-public Optional<T> filter(java.util.function.Predicate<? super T>)
+public Optional<T> filter(java.util.function.Predicate<? super T> predicate)
 ```
 
 > 规范原文：If a value is present, and the value matches the given predicate, return an Optional describing the value, otherwise return an empty Optional

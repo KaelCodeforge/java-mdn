@@ -9,7 +9,7 @@ generated: true
 `LongSummaryStatistics` 的 `combine` 是实例方法，接收 1 个参数。
 
 ```java
-public void combine(java.util.LongSummaryStatistics)
+public void combine(java.util.LongSummaryStatistics other)
 ```
 
 > 规范原文：Combines the state of another LongSummaryStatistics into this one

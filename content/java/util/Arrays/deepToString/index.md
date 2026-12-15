@@ -8,13 +8,13 @@ compat: java.util.Arrays#deepToString
 `Arrays` 的 **`deepToString`** 递归打印**任意层数**的数组：`int[][]` 变成 `[[1, 2], [3, 4]]`。它只有一个签名，只接受 `Object[]`。`int[][]` 的元素是 `int[]`，能装进 `Object[]`；而一维 `int[]` 不是 `Object[]`，根本传不进来。
 
 ```java
-public static String deepToString(Object[] a)
+public static String deepToString(Object[] array)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要打印的多维数组，只接受 <code>Object[]</code>。为 <code>null</code> 时返回字符串 <code>"null"</code>。</dd>
 </dl>
 

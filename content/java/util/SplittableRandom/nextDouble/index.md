@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public double nextDouble()
-public double nextDouble(double)
-public double nextDouble(double, double)
+public double nextDouble(double bound)
+public double nextDouble(double origin, double bound)
 ```
 
 > 规范原文：Returns a pseudorandom double value between zero (inclusive) and one (exclusive)

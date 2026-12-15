@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public ArithmeticException()
-public ArithmeticException(String)
+public ArithmeticException(String str)
 ```
 
 > 规范原文：Thrown when an exceptional arithmetic condition has occurred. For example, an integer "divide by zero" throws an instance of this class. ArithmeticException objects may be constructed by the virtual machine as if writable
@@ -22,7 +22,7 @@ public ArithmeticException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

@@ -9,8 +9,8 @@ generated: true
 `StrictMath` 的 `nextUp` 是静态方法，接收 1 个参数，返回 `double`，共 2 个重载。
 
 ```java
-public static double nextUp(double)
-public static float nextUp(float)
+public static double nextUp(double value)
+public static float nextUp(float value)
 ```
 
 > 规范原文：Returns the floating-point value adjacent to d in the direction of positive infinity. This method is semantically equivalent to nextAfter(d, Double.POSITIVE_INFINITY); however, a nextUp implementation may run faster than its equivalent nextAfter call. Special Cases: &lt;ul&gt; &lt;li&gt; If the argument is NaN, the result is NaN. &lt;li&gt; If the argument is positive infinity, the result is posit…
@@ -22,9 +22,7 @@ public static float nextUp(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
-<dd>starting floating-point value</dd>
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>starting floating-point value</dd>
 </dl>
 

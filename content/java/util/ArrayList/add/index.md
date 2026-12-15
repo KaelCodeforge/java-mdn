@@ -8,8 +8,8 @@ compat: java.util.ArrayList#add
 `ArrayList` 的 **`add`** 往列表里放一个元素：不带下标就是追加到末尾，带下标就是插进去、后面的元素依次后移一位。
 
 ```java
-public boolean add(E)
-public void add(int, E)
+public boolean add(E element)
+public void add(int index, E element)
 ```
 
 这是两个**不同签名**的重载，不是同一个方法换了返回值：`add(Object)` 是 `List` 接口要求的（必须返回 `boolean`，方便别的实现拒绝插入），`add(int, Object)` 没有返回值。`ArrayList` 永远允许插入，所以第一个总是返回 `true`。
@@ -17,7 +17,7 @@ public void add(int, E)
 ## 参数
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>要追加到末尾的元素。可以是 <code>null</code>，<code>ArrayList</code> 允许存 <code>null</code>。</dd>
 <dt><code>index</code></dt>
 <dd>插入位置，取值 <code>0..size()</code>。等于 <code>size()</code> 就是追加到末尾；等于 0 就是插到最前面。</dd>

@@ -9,8 +9,19 @@ generated: true
 `StrictMath` 的 `hypot` 是静态方法，接收 2 个参数，返回 `double`。
 
 ```java
-public static double hypot(double, double)
+public static double hypot(double x, double y)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>x</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>y</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

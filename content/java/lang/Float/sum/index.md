@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `sum` 是静态方法，接收 2 个参数，返回 `float`。
 
 ```java
-public static float sum(float, float)
+public static float sum(float value, float other)
 ```
 
 > 规范原文：Adds two float values together as per the + operator
@@ -19,9 +19,9 @@ public static float sum(float, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the first operand</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>the second operand</dd>
 </dl>
 

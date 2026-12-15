@@ -9,7 +9,7 @@ generated: true
 `Iterable` 的 `forEach` 是实例方法，接收 1 个参数。
 
 ```java
-public void forEach(java.util.function.Consumer<? super T>)
+public void forEach(java.util.function.Consumer<? super T> action)
 ```
 
 > 规范原文：Performs the given action for each element of the Iterable until all elements have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of iteration (if an iteration order is specified). Exceptions thrown by the action are relayed to the caller

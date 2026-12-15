@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setProperty` 是静态方法，接收 2 个参数，返回 `String`。
 
 ```java
-public static String setProperty(String, String)
+public static String setProperty(String key, String value)
 ```
 
 > 规范原文：Sets the system property indicated by the specified key. First, if a security manager exists, its SecurityManager.checkPermission method is called with a PropertyPermission(key, "write") permission. This may result in a SecurityException being thrown. If no exception is thrown, the specified property is set to the given value

@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getResource` 是实例方法，接收 1 个参数，返回 `URL`。
 
 ```java
-public URL getResource(String)
+public URL getResource(String name)
 ```
 
 > 规范原文：Finds the resource with the given name. A resource is some data (images, audio, text, etc) that can be accessed by class code in a way that is independent of the location of the code. The name of a resource is a '/'-separated path name that identifies the resource. This method will first search the parent class loader for the resource; if the parent is null the path of the class loader built-in to…

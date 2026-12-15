@@ -11,7 +11,7 @@ generated: true
 `Predicate` 的 `and` 是实例方法，接收 1 个参数，返回 `Predicate<T>`。
 
 ```java
-public Predicate<T> and(java.util.function.Predicate<? super T>)
+public Predicate<T> and(java.util.function.Predicate<? super T> other)
 ```
 
 > 规范原文：Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isISOControl` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isISOControl(char)
-public static boolean isISOControl(int)
+public static boolean isISOControl(char ch)
+public static boolean isISOControl(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is an ISO control character. A character is considered to be an ISO control character if its code is in the range '\u005Cu0000' through '\u005Cu001F' or in the range '\u005Cu007F' through '\u005Cu009F'. Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, including supplementary…

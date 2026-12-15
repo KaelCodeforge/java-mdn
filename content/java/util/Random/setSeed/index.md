@@ -9,7 +9,7 @@ generated: true
 `Random` 的 `setSeed` 是实例方法，接收 1 个参数。
 
 ```java
-public void setSeed(long)
+public void setSeed(long seed)
 ```
 
 > 规范原文：Sets the seed of this random number generator using a single long seed. The general contract of setSeed is that it alters the state of this random number generator object so as to be in exactly the same state as if it had just been created with the argument seed as a seed. The method setSeed is implemented by class Random by atomically updating the seed to &lt;pre&gt;(seed ^ 0x5DEECE66DL) & ((1L &…

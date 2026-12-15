@@ -11,7 +11,7 @@ generated: true
 `Iterator` 的 `forEachRemaining` 是实例方法，接收 1 个参数。
 
 ```java
-public void forEachRemaining(java.util.function.Consumer<? super E>)
+public void forEachRemaining(java.util.function.Consumer<? super E> action)
 ```
 
 > 规范原文：Performs the given action for each remaining element until all elements have been processed or the action throws an exception. Actions are performed in the order of iteration, if that order is specified. Exceptions thrown by the action are relayed to the caller

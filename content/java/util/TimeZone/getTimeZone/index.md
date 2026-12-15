@@ -9,8 +9,8 @@ generated: true
 `TimeZone` 的 `getTimeZone` 是静态方法，接收 1 个参数，返回 `TimeZone`，共 2 个重载。
 
 ```java
-public static TimeZone getTimeZone(String)
-public static TimeZone getTimeZone(java.time.ZoneId)
+public static TimeZone getTimeZone(String date)
+public static TimeZone getTimeZone(java.time.ZoneId zoneId)
 ```
 
 > 规范原文：Queries if the given date is in Daylight Saving Time in this time zone

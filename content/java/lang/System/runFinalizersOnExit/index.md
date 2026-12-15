@@ -9,7 +9,7 @@ generated: true
 `System` 的 `runFinalizersOnExit` 是静态方法，接收 1 个参数。
 
 ```java
-public static void runFinalizersOnExit(boolean)
+public static void runFinalizersOnExit(boolean value)
 ```
 
 > 规范原文：Enable or disable finalization on exit; doing so specifies that the finalizers of all objects that have finalizers that have not yet been automatically invoked are to be run before the Java runtime exits. By default, finalization on exit is disabled. If there is a security manager, its checkExit method is first called with 0 as its argument to ensure the exit is allowed. This could result in a Sec…

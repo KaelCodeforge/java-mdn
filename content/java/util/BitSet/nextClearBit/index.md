@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `nextClearBit` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int nextClearBit(int)
+public int nextClearBit(int fromIndex)
 ```
 
 > 规范原文：Returns the index of the first bit that is set to false that occurs on or after the specified starting index

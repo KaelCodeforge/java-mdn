@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static void clearCache()
-public static void clearCache(ClassLoader)
+public static void clearCache(ClassLoader loader)
 ```
 
 > 规范原文：Removes all resource bundles from the cache that have been loaded using the caller's class loader

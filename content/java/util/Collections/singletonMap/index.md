@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `singletonMap` 是静态方法，接收 2 个参数，返回 `Map<K, V>`。
 
 ```java
-public static Map<K, V> singletonMap(K, V)
+public static Map<K, V> singletonMap(K key, V value)
 ```
 
 > 规范原文：Returns an immutable map, mapping only the specified key to the specified value. The returned map is serializable
@@ -19,10 +19,6 @@ public static Map<K, V> singletonMap(K, V)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;K&gt;</code></dt>
-<dd>the class of the map keys</dd>
-<dt><code>&lt;V&gt;</code></dt>
-<dd>the class of the map values</dd>
 <dt><code>key</code></dt>
 <dd>the sole key to be stored in the returned map</dd>
 <dt><code>value</code></dt>

@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `ensureCapacity` 是实例方法，接收 1 个参数。
 
 ```java
-public void ensureCapacity(int)
+public void ensureCapacity(int minCapacity)
 ```
 
 > 规范原文：Increases the capacity of this vector, if necessary, to ensure that it can hold at least the number of components specified by the minimum capacity argument. If the current capacity of this vector is less than minCapacity, then its capacity is increased by replacing its internal data array, kept in the field elementData, with a larger one. The size of the new data array will be the old size plus c…

@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `allowThreadSuspension` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean allowThreadSuspension(boolean)
+public boolean allowThreadSuspension(boolean value)
 ```
 
 > 规范原文：Used by VM to control lowmem implicit suspension
@@ -19,7 +19,7 @@ public boolean allowThreadSuspension(boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>b</code></dt>
+<dt><code>value</code></dt>
 <dd>boolean to allow or disallow suspension</dd>
 </dl>
 

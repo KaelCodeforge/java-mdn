@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Compares this object against the specified object. The result is true if and only if the argument is not null and is a Float object that represents a float with the same value as the float represented by this object. For this purpose, two float values are considered to be the same if and only if the method #floatToIntBits(float) returns the identical int value when applied to each. Note that in mo…

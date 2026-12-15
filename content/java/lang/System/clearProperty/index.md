@@ -9,7 +9,7 @@ generated: true
 `System` 的 `clearProperty` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String clearProperty(String)
+public static String clearProperty(String key)
 ```
 
 > 规范原文：Removes the system property indicated by the specified key. First, if a security manager exists, its SecurityManager.checkPermission method is called with a PropertyPermission(key, "write") permission. This may result in a SecurityException being thrown. If no exception is thrown, the specified property is removed

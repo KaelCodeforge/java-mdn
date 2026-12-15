@@ -9,7 +9,7 @@ generated: true
 `StringJoiner` 的 `add` 是实例方法，接收 1 个参数，返回 `StringJoiner`。
 
 ```java
-public StringJoiner add(CharSequence)
+public StringJoiner add(CharSequence newElement)
 ```
 
 > 规范原文：Adds a copy of the given CharSequence value as the next element of the StringJoiner value. If newElement is null, then "null" is added

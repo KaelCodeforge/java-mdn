@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `maxBy` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Optional<T>>`。
 
 ```java
-public static Collector<T, ?, Optional<T>> maxBy(java.util.Comparator<? super T>)
+public static Collector<T, ?, Optional<T>> maxBy(java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Returns a Collector that produces the maximal element according to a given Comparator, described as an Optional&lt;T&gt;
@@ -19,8 +19,6 @@ public static Collector<T, ?, Optional<T>> maxBy(java.util.Comparator<? super T>
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>comparator</code></dt>
 <dd>a Comparator for comparing elements</dd>
 </dl>

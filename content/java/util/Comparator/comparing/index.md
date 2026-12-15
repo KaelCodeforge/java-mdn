@@ -8,11 +8,11 @@ generated: true
 
 先用函数取出排序键，再按键比较，最常用的一层
 
-`Comparator` 的 `comparing` 是静态方法，接收 2 个参数，返回 `Comparator<T>`，共 2 个重载。
+`Comparator` 的 `comparing` 是静态方法，接收 1 个参数，返回 `Comparator<T>`，共 2 个重载。
 
 ```java
-public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>)
-public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)
+public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U> keyExtractor)
+public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U> keyExtractor, java.util.Comparator<? super U> keyComparator)
 ```
 
 > 规范原文：Accepts a function that extracts a sort key from a type T, and returns a Comparator&lt;T&gt; that compares by that sort key using the specified Comparator. The returned comparator is serializable if the specified function and comparator are both serializable
@@ -22,14 +22,10 @@ public static Comparator<T> comparing(java.util.function.Function<? super T, ? e
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of element to be compared</dd>
-<dt><code>&lt;U&gt;</code></dt>
-<dd>the type of the sort key</dd>
 <dt><code>keyExtractor</code></dt>
 <dd>the function used to extract the sort key</dd>
 <dt><code>keyComparator</code></dt>
-<dd>the Comparator used to compare the sort key</dd>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

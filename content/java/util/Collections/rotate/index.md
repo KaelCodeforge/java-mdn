@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `rotate` 是静态方法，接收 2 个参数。
 
 ```java
-public static void rotate(java.util.List<?>, int)
+public static void rotate(java.util.List<?> list, int distance)
 ```
 
 > 规范原文：Rotates the elements in the specified list by the specified distance. After calling this method, the element at index i will be the element previously at index (i - distance) mod list.size(), for all values of i between 0 and list.size()-1, inclusive. (This method has no effect on the size of the list.) For example, suppose list comprises [t, a, n, k, s]. After invoking Collections.rotate(list, 1)…

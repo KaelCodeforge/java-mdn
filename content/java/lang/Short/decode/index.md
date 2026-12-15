@@ -9,7 +9,7 @@ generated: true
 `Short` 的 `decode` 是静态方法，接收 1 个参数，返回 `Short`。
 
 ```java
-public static Short decode(String)
+public static Short decode(String nm)
 ```
 
 > 规范原文：Decodes a String into a Short. Accepts decimal, hexadecimal, and octal numbers given by the following grammar: &lt;blockquote&gt; &lt;dl&gt; &lt;dt&gt;DecodableString: &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; DecimalNumeral &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0x HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0X HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; # HexDigits &lt;dd&gt;Sign&…

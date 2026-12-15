@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Hashtable()
-public Hashtable(java.util.Map<? extends K, ? extends V>)
-public Hashtable(int)
-public Hashtable(int, float)
+public Hashtable(java.util.Map<? extends K, ? extends V> map)
+public Hashtable(int initialCapacity)
+public Hashtable(int initialCapacity, float loadFactor)
 ```
 
 > 规范原文：Constructs a new, empty hashtable with a default initial capacity (11) and load factor (0.75)
@@ -26,8 +26,12 @@ public Hashtable(int, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity of the hashtable</dd>
+<dt><code>loadFactor</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

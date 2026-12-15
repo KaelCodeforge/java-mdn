@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(double)
+public static int hashCode(double value)
 ```
 
 > 规范原文：Returns a hash code for this Double object. The result is the exclusive OR of the two halves of the long integer bit representation, exactly as produced by the method #doubleToLongBits(double), of the primitive double value represented by this Double object. That is, the hash code is the value of the expression: &lt;blockquote&gt; (int)(v^(v&gt;&gt;&gt;32)) &lt;/blockquote&gt; where v is defined b…

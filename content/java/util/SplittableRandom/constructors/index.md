@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public SplittableRandom()
-public SplittableRandom(long)
+public SplittableRandom(long seed)
 ```
 
 > 规范原文：Creates a new SplittableRandom instance that is likely to generate sequences of values that are statistically independent of those of any other instances in the current program; and may, and typically does, vary across program invocations

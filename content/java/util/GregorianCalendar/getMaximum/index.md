@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `getMaximum` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int getMaximum(int)
+public int getMaximum(int field)
 ```
 
 > 规范原文：Returns the maximum value for the given calendar field of this GregorianCalendar instance. The maximum value is defined as the largest value returned by the get method for any possible time value, taking into consideration the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods

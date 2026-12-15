@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Timer()
-public Timer(String)
-public Timer(String, boolean)
-public Timer(boolean)
+public Timer(String name)
+public Timer(String name, boolean isDaemon)
+public Timer(boolean isDaemon)
 ```
 
 > 规范原文：Creates a new timer. The associated thread does not daemon

@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `ifPresent` 是实例方法，接收 1 个参数。
 
 ```java
-public void ifPresent(java.util.function.Consumer<? super T>)
+public void ifPresent(java.util.function.Consumer<? super T> consumer)
 ```
 
 > 规范原文：If a value is present, invoke the specified consumer with the value, otherwise do nothing

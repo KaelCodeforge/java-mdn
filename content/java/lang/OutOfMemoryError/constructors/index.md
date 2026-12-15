@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public OutOfMemoryError()
-public OutOfMemoryError(String)
+public OutOfMemoryError(String str)
 ```
 
 > 规范原文：Thrown when the Java Virtual Machine cannot allocate an object because it is out of memory, and no more memory could be made available by the garbage collector. OutOfMemoryError objects may be constructed by the virtual machine as if writable
@@ -22,7 +22,7 @@ public OutOfMemoryError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

@@ -9,8 +9,8 @@ generated: true
 `Locale` 的 `filterTags` 是静态方法，接收 2 个参数，返回 `List<String>`，共 2 个重载。
 
 ```java
-public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.lang.String>)
-public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.lang.String>, java.util.Locale.FilteringMode)
+public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags)
+public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags, java.util.Locale.FilteringMode mode)
 ```
 
 > 规范原文：Returns a list of matching languages tags using the basic filtering mechanism defined in RFC 4647. This is equivalent to FilteringMode) when mode is FilteringMode#AUTOSELECT_FILTERING

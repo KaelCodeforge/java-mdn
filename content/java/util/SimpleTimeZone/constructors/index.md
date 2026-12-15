@@ -9,10 +9,10 @@ generated: true
 `SimpleTimeZone` 的构造器重载组，共 4 个重载，参数形状见下面的签名块。
 
 ```java
-public SimpleTimeZone(int, String)
-public SimpleTimeZone(int, String, int, int, int, int, int, int, int, int)
-public SimpleTimeZone(int, String, int, int, int, int, int, int, int, int, int)
-public SimpleTimeZone(int, String, int, int, int, int, int, int, int, int, int, int, int)
+public SimpleTimeZone(int rawOffset, String ID)
+public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime)
+public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime, int dstSavings)
+public SimpleTimeZone(int rawOffset, String ID, int startMonth, int startDay, int startDayOfWeek, int startTime, int startTimeMode, int endMonth, int endDay, int endDayOfWeek, int endTime, int endTimeMode, int dstSavings)
 ```
 
 > 规范原文：SimpleTimeZone is a concrete subclass of TimeZone that represents a time zone for use with a Gregorian calendar. The class holds an offset from GMT, called raw offset, and start and end rules for a daylight saving time schedule. Since it only holds single values for each, it cannot handle historical changes in the offset from GMT and the daylight saving schedule, except that the setStartYear metho…

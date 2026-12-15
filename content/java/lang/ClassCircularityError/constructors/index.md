@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public ClassCircularityError()
-public ClassCircularityError(String)
+public ClassCircularityError(String str)
 ```
 
 > 规范原文：Thrown when the Java Virtual Machine detects a circularity in the superclass hierarchy of a class being loaded
@@ -22,7 +22,7 @@ public ClassCircularityError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>The detail message</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `andNot` 是实例方法，接收 1 个参数。
 
 ```java
-public void andNot(java.util.BitSet)
+public void andNot(java.util.BitSet set)
 ```
 
 > 规范原文：Clears all of the bits in this BitSet whose corresponding bit is set in the specified BitSet

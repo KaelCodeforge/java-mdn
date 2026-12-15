@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean hasNextLong()
-public boolean hasNextLong(int)
+public boolean hasNextLong(int radix)
 ```
 
 > 规范原文：Returns true if the next token in this scanner's input can be interpreted as a long value in the default radix using the #nextLong method. The scanner does not advance past any input

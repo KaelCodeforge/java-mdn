@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `setPackageAssertionStatus` 是实例方法，接收 2 个参数。
 
 ```java
-public void setPackageAssertionStatus(String, boolean)
+public void setPackageAssertionStatus(String packageName, boolean enabled)
 ```
 
 > 规范原文：Sets the package default assertion status for the named package. The package default assertion status determines the assertion status for classes initialized in the future that belong to the named package or any of its "subpackages". A subpackage of a package named p is any package whose name begins with "p.". For example, javax.swing.text is a subpackage of javax.swing, and both java.util and jav…

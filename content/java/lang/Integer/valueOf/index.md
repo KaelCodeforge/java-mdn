@@ -8,14 +8,14 @@ compat: java.lang.Integer#valueOf
 三个重载：`valueOf(int)`（自动装箱走的就是它）、`valueOf(String)` 与 `valueOf(String, int)`（解析规则同 `parseInt`）。**装箱永远走它，不走构造器**。
 
 ```java
-public static Integer valueOf(int i)
-public static Integer valueOf(String s) throws NumberFormatException
-public static Integer valueOf(String s, int radix) throws NumberFormatException
+public static Integer valueOf(int value)
+public static Integer valueOf(String str) throws NumberFormatException
+public static Integer valueOf(String str, int radix) throws NumberFormatException
 ```
 
 ## 参数
 
-`i` —— 待装箱的值；`s` —— 数字字符串；`radix` —— 解析进制（`valueOf("ff", 16)` 得 255）。
+`value` —— 待装箱的值；`str` —— 数字字符串；`radix` —— 解析进制（`valueOf("ff", 16)` 得 255）。
 
 ## 返回值
 

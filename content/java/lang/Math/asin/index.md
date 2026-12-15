@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `asin` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double asin(double)
+public static double asin(double value)
 ```
 
 > 规范原文：Returns the arc sine of a value; the returned angle is in the range -pi/2 through pi/2. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or its absolute value is greater than 1, then the result is NaN. &lt;li&gt;If the argument is zero, then the result is a zero with the same sign as the argument.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be sem…
@@ -19,7 +19,7 @@ public static double asin(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose arc sine is to be returned</dd>
 </dl>
 

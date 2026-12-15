@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean isSealed()
-public boolean isSealed(java.net.URL)
+public boolean isSealed(java.net.URL url)
 ```
 
 > 规范原文：Returns true if this package is sealed

@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public BootstrapMethodError()
-public BootstrapMethodError(String)
-public BootstrapMethodError(String, Throwable)
-public BootstrapMethodError(Throwable)
+public BootstrapMethodError(String str)
+public BootstrapMethodError(String str, Throwable cause)
+public BootstrapMethodError(Throwable cause)
 ```
 
 > 规范原文：Thrown to indicate that an invokedynamic instruction has failed to find its bootstrap method, or the bootstrap method has failed to provide a site with a target of the correct type
@@ -26,7 +26,7 @@ public BootstrapMethodError(Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>cause</code></dt>
 <dd>the cause, may be null</dd>

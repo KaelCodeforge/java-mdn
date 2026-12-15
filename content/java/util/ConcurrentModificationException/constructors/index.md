@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public ConcurrentModificationException()
-public ConcurrentModificationException(String)
-public ConcurrentModificationException(String, Throwable)
-public ConcurrentModificationException(Throwable)
+public ConcurrentModificationException(String message)
+public ConcurrentModificationException(String message, Throwable cause)
+public ConcurrentModificationException(Throwable cause)
 ```
 
 > 规范原文：This exception may be thrown by methods that have detected concurrent modification of an object when such modification is not permissible. For example, it is not generally permissible for one thread to modify a Collection while another thread is iterating over it. In general, the results of the iteration are undefined under these circumstances. Some Iterator implementations (including those of all…

@@ -9,8 +9,8 @@ generated: true
 `Long` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public Long(String)
-public Long(long)
+public Long(String str)
+public Long(long value)
 ```
 
 > 规范原文：Constructs a newly allocated Long object that represents the long value indicated by the String parameter. The string is converted to a long value in exactly the manner used by the parseLong method for radix 10
@@ -22,8 +22,10 @@ public Long(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the String to be converted to a Long</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

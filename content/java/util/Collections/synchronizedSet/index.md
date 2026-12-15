@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `synchronizedSet` 是静态方法，接收 1 个参数，返回 `Set<T>`。
 
 ```java
-public static Set<T> synchronizedSet(java.util.Set<T>)
+public static Set<T> synchronizedSet(java.util.Set<T> set)
 ```
 
 > 规范原文：Returns a synchronized (thread-safe) set backed by the specified set. In order to guarantee serial access, it is critical that all access to the backing set is accomplished through the returned set. It is imperative that the user manually synchronize on the returned set when iterating over it: &lt;pre&gt; Set s = Collections.synchronizedSet(new HashSet()); ... synchronized (s) { Iterator i = s.ite…
@@ -19,9 +19,7 @@ public static Set<T> synchronizedSet(java.util.Set<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-<dt><code>s</code></dt>
+<dt><code>set</code></dt>
 <dd>the set to be "wrapped" in a synchronized set</dd>
 </dl>
 

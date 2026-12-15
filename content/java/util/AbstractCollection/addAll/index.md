@@ -9,10 +9,19 @@ generated: true
 `AbstractCollection` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean addAll(java.util.Collection<? extends E>)
+public boolean addAll(java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：This implementation iterates over the specified collection, and adds each object returned by the iterator to this collection, in turn. Note that this implementation will throw an UnsupportedOperationException unless add is overridden (assuming the specified collection is non-empty)
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>collection</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

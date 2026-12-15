@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `asLifoQueue` 是静态方法，接收 1 个参数，返回 `Queue<T>`。
 
 ```java
-public static Queue<T> asLifoQueue(java.util.Deque<T>)
+public static Queue<T> asLifoQueue(java.util.Deque<T> deque)
 ```
 
 > 规范原文：Returns a view of a Deque as a Last-in-first-out (Lifo) Queue. Method add is mapped to push, remove is mapped to pop and so on. This view can be useful when you would like to use a method requiring a Queue but you need Lifo ordering. Each method invocation on the queue returned by this method results in exactly one method invocation on the backing deque, with one exception. The addAll method is im…
@@ -19,8 +19,6 @@ public static Queue<T> asLifoQueue(java.util.Deque<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the deque</dd>
 <dt><code>deque</code></dt>
 <dd>the deque</dd>
 </dl>

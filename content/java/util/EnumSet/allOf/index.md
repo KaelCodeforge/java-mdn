@@ -9,7 +9,7 @@ generated: true
 `EnumSet` 的 `allOf` 是静态方法，接收 1 个参数，返回 `EnumSet<E>`。
 
 ```java
-public static EnumSet<E> allOf(Class<E>)
+public static EnumSet<E> allOf(Class<E> elementType)
 ```
 
 > 规范原文：Creates an enum set containing all of the elements in the specified element type
@@ -19,8 +19,6 @@ public static EnumSet<E> allOf(Class<E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>The class of the elements in the set</dd>
 <dt><code>elementType</code></dt>
 <dd>the class object of the element type for this enum set</dd>
 </dl>

@@ -9,7 +9,7 @@ generated: true
 `OptionalLong` 的 `of` 是静态方法，接收 1 个参数，返回 `OptionalLong`。
 
 ```java
-public static OptionalLong of(long)
+public static OptionalLong of(long value)
 ```
 
 > 规范原文：Return an OptionalLong with the specified value present

@@ -11,8 +11,17 @@ generated: true
 `LongFunction` 的 `apply` 是实例方法，接收 1 个参数，返回 `R`。
 
 ```java
-public abstract R apply(long)
+public abstract R apply(long value)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

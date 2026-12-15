@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public Random()
-public Random(long)
+public Random(long seed)
 ```
 
 > 规范原文：The internal state associated with this pseudorandom number generator. (The specs for the methods in this class describe the ongoing computation of this value.)

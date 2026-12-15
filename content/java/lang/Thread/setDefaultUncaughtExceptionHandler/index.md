@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setDefaultUncaughtExceptionHandler` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setDefaultUncaughtExceptionHandler(Thread.UncaughtExceptionHandler)
+public static void setDefaultUncaughtExceptionHandler(Thread.UncaughtExceptionHandler eh)
 ```
 
 > 规范原文：Set the default handler invoked when a thread abruptly terminates due to an uncaught exception, and no other handler has been defined for that thread. Uncaught exception handling is controlled first by the thread, then by the thread's ThreadGroup object and finally by the default uncaught exception handler. If the thread does not have an explicit uncaught exception handler set, and the thread's th…

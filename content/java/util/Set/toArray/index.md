@@ -12,8 +12,17 @@ generated: true
 
 ```java
 public abstract Object[] toArray()
-public abstract T[] toArray(T[])
+public abstract T[] toArray(T[] array)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>array</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

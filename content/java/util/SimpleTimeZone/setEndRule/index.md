@@ -9,9 +9,9 @@ generated: true
 `SimpleTimeZone` 的 `setEndRule` 是实例方法，接收 3 个参数，共 3 个重载。
 
 ```java
-public void setEndRule(int, int, int)
-public void setEndRule(int, int, int, int)
-public void setEndRule(int, int, int, int, boolean)
+public void setEndRule(int endMonth, int endDay, int endTime)
+public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime)
+public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime, boolean after)
 ```
 
 > 规范原文：Sets the daylight saving time end rule to a fixed date within a month. This method is equivalent to: &lt;pre&gt;setEndRule(endMonth, endDay, 0, endTime)&lt;/pre&gt;

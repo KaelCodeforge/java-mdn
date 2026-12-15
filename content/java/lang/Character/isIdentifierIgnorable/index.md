@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isIdentifierIgnorable` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isIdentifierIgnorable(char)
-public static boolean isIdentifierIgnorable(int)
+public static boolean isIdentifierIgnorable(char ch)
+public static boolean isIdentifierIgnorable(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character should be regarded as an ignorable character in a Java identifier or a Unicode identifier. The following Unicode characters are ignorable in a Java identifier or a Unicode identifier: &lt;ul&gt; &lt;li&gt;ISO control characters that are not whitespace &lt;ul&gt; &lt;li&gt;'\u005Cu0000' through '\u005Cu0008' &lt;li&gt;'\u005Cu000E' through '\u005Cu001B' &lt;li&…

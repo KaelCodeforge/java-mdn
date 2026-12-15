@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `acos` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double acos(double)
+public static double acos(double value)
 ```
 
 > 规范原文：Returns the arc cosine of a value; the returned angle is in the range 0.0 through pi. Special case: &lt;ul&gt;&lt;li&gt;If the argument is NaN or its absolute value is greater than 1, then the result is NaN.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be semi-monotonic
@@ -19,7 +19,7 @@ public static double acos(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose arc cosine is to be returned</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `IdentityHashMap` 的 `containsValue` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean containsValue(Object)
+public boolean containsValue(Object value)
 ```
 
 > 规范原文：Tests whether the specified object reference is a value in this identity hash map

@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public AbstractMethodError()
-public AbstractMethodError(String)
+public AbstractMethodError(String str)
 ```
 
 > 规范原文：Thrown when an application tries to call an abstract method. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of some class has incompatibly changed since the currently executing method was last compiled
@@ -22,7 +22,7 @@ public AbstractMethodError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

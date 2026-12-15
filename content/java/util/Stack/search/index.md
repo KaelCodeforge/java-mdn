@@ -9,7 +9,7 @@ generated: true
 `Stack` 的 `search` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int search(Object)
+public int search(Object obj)
 ```
 
 > 规范原文：Returns the 1-based position where an object is on this stack. If the object o occurs as an item in this stack, this method returns the distance from the top of the stack of the occurrence nearest the top of the stack; the topmost item on the stack is considered to be at distance 1. The equals method is used to compare o to the items in this stack
@@ -19,7 +19,7 @@ public int search(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>the desired object</dd>
 </dl>
 

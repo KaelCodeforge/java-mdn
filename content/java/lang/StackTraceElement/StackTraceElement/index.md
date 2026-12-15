@@ -9,7 +9,7 @@ generated: true
 `StackTraceElement` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public StackTraceElement(String, String, String, int)
+public StackTraceElement(String declaringClass, String methodName, String fileName, int lineNumber)
 ```
 
 > 规范原文：Creates a stack trace element representing the specified execution point

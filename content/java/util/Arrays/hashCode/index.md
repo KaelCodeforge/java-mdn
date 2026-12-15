@@ -8,9 +8,9 @@ compat: java.util.Arrays#hashCode
 `Arrays` 的 **`hashCode`** 按**内容**算哈希：内容相同的两个数组得到相同的值。数组自己的 `hashCode()` 是从 `Object` 继承的身份哈希：只认对象本身，同一个内容每次运行都可能不同。
 
 ```java
-public static int hashCode(int[] a)
-public static int hashCode(Object[] a)
-public static int hashCode(boolean[] a)
+public static int hashCode(int[] array)
+public static int hashCode(Object[] array)
+public static int hashCode(boolean[] array)
 ```
 
 共 9 个重载：8 个基本类型 + `Object[]`。
@@ -18,7 +18,7 @@ public static int hashCode(boolean[] a)
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要算哈希的数组。<code>null</code> 返回 <code>0</code>（不是抛异常）。</dd>
 </dl>
 

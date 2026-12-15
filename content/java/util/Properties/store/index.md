@@ -9,8 +9,8 @@ generated: true
 `Properties` 的 `store` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void store(java.io.OutputStream, String)
-public void store(java.io.Writer, String)
+public void store(java.io.OutputStream out, String comments)
+public void store(java.io.Writer writer, String comments)
 ```
 
 > 规范原文：Writes this property list (key and element pairs) in this Properties table to the output stream in a format suitable for loading into a Properties table using the load(InputStream) method. Properties from the defaults table of this Properties table (if any) are not written out by this method. This method outputs the comments, properties keys and values in the same format as specified in store(Writ…

@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkDelete` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkDelete(String)
+public void checkDelete(String file)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to delete the specified file. This method is invoked for the current security manager by the delete method of class File. This method calls checkPermission with the FilePermission(file,"delete") permission. If you override this method, then you should make a call to super.checkDelete at the point the overridden method would normally t…

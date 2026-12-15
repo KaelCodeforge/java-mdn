@@ -9,8 +9,8 @@ generated: true
 `Float` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Float`，共 2 个重载。
 
 ```java
-public static Float valueOf(String)
-public static Float valueOf(float)
+public static Float valueOf(String str)
+public static Float valueOf(float value)
 ```
 
 > 规范原文：Returns a Float object holding the float value represented by the argument string s. If s is null, then a NullPointerException is thrown. Leading and trailing whitespace characters in s are ignored. Whitespace is removed as if by the String#trim method; that is, both ASCII space and control characters are removed. The rest of s should constitute a FloatValue as described by the lexical syntax rule…
@@ -22,9 +22,9 @@ public static Float valueOf(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be parsed</dd>
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>a float value</dd>
 </dl>
 

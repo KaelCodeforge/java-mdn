@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `subtractExact` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int subtractExact(int, int)
-public static long subtractExact(long, long)
+public static int subtractExact(int x, int y)
+public static long subtractExact(long x, long y)
 ```
 
 > 规范原文：Returns the difference of the arguments, throwing an exception if the result overflows an int

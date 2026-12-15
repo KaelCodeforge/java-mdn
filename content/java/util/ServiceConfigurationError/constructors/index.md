@@ -9,8 +9,8 @@ generated: true
 `ServiceConfigurationError` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public ServiceConfigurationError(String)
-public ServiceConfigurationError(String, Throwable)
+public ServiceConfigurationError(String msg)
+public ServiceConfigurationError(String msg, Throwable cause)
 ```
 
 > 规范原文：Error thrown when something goes wrong while loading a service provider. This error will be thrown in the following situations: &lt;ul&gt; &lt;li&gt; The format of a provider-configuration file violates the &lt;a href="ServiceLoader.html#format"&gt;specification&lt;/a&gt;; &lt;/li&gt; &lt;li&gt; An IOException occurs while reading a provider-configuration file; &lt;/li&gt; &lt;li&gt; A concrete pr…

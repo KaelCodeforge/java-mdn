@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isIdeographic` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isIdeographic(int)
+public static boolean isIdeographic(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character (Unicode code point) is a CJKV (Chinese, Japanese, Korean and Vietnamese) ideograph, as defined by the Unicode Standard

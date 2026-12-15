@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `containsAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean containsAll(java.util.Collection<?>)
+public boolean containsAll(java.util.Collection<?> collection)
 ```
 
 > 规范原文：Returns true if this Vector contains all of the elements in the specified Collection
@@ -19,7 +19,7 @@ public boolean containsAll(java.util.Collection<?>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>a collection whose elements will be tested for containment in this Vector</dd>
 </dl>
 

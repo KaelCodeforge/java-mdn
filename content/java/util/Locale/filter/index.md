@@ -9,8 +9,8 @@ generated: true
 `Locale` 的 `filter` 是静态方法，接收 2 个参数，返回 `List<Locale>`，共 2 个重载。
 
 ```java
-public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.util.Locale>)
-public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.util.Locale>, java.util.Locale.FilteringMode)
+public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales)
+public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales, java.util.Locale.FilteringMode mode)
 ```
 
 > 规范原文：Returns a list of matching Locale instances using the filtering mechanism defined in RFC 4647. This is equivalent to FilteringMode) when mode is FilteringMode#AUTOSELECT_FILTERING

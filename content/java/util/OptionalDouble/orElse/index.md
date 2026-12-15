@@ -9,7 +9,7 @@ generated: true
 `OptionalDouble` 的 `orElse` 是实例方法，接收 1 个参数，返回 `double`。
 
 ```java
-public double orElse(double)
+public double orElse(double other)
 ```
 
 > 规范原文：Return the value if present, otherwise return other

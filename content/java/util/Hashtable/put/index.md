@@ -9,7 +9,7 @@ generated: true
 `Hashtable` 的 `put` 是实例方法，接收 2 个参数，返回 `V`。
 
 ```java
-public V put(K, V)
+public V put(K key, V value)
 ```
 
 > 规范原文：Maps the specified key to the specified value in this hashtable. Neither the key nor the value can be null. The value can be retrieved by calling the get method with a key that is equal to the original key

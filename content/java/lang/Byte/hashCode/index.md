@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(byte)
+public static int hashCode(byte value)
 ```
 
 > 规范原文：Returns a hash code for this Byte; equal to the result of invoking intValue()

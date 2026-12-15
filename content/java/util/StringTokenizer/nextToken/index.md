@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String nextToken()
-public String nextToken(String)
+public String nextToken(String delim)
 ```
 
 > 规范原文：Returns the next token from this string tokenizer

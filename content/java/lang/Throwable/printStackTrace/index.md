@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public void printStackTrace()
-public void printStackTrace(java.io.PrintStream)
-public void printStackTrace(java.io.PrintWriter)
+public void printStackTrace(java.io.PrintStream out)
+public void printStackTrace(java.io.PrintWriter value)
 ```
 
 > 规范原文：Prints this throwable and its backtrace to the standard error stream. This method prints a stack trace for this Throwable object on the error output stream that is the value of the field System.err. The first line of output contains the result of the #toString() method for this object. Remaining lines represent data previously recorded by the method #fillInStackTrace(). The format of this informat…
@@ -25,8 +25,10 @@ public void printStackTrace(java.io.PrintWriter)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>out</code></dt>
 <dd>PrintStream to use for output</dd>
+<dt><code>value</code></dt>
+<dd>PrintWriter to use for output</dd>
 </dl>
 
 ## 返回值

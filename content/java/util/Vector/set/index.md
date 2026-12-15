@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `set` 是实例方法，接收 2 个参数，返回 `E`。
 
 ```java
-public E set(int, E)
+public E set(int index, E element)
 ```
 
 > 规范原文：Replaces the element at the specified position in this Vector with the specified element

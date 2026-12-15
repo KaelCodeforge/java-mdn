@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `digit` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int digit(char, int)
-public static int digit(int, int)
+public static int digit(char ch, int radix)
+public static int digit(int codePoint, int radix)
 ```
 
 > 规范原文：Returns the numeric value of the character ch in the specified radix. If the radix is not in the range MIN_RADIX radix MAX_RADIX or if the value of ch is not a valid digit in the specified radix, -1 is returned. A character is a valid digit if at least one of the following is true: &lt;ul&gt; &lt;li&gt;The method isDigit is true of the character and the Unicode decimal digit value of the character…

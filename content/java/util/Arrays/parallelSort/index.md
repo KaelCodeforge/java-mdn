@@ -8,10 +8,10 @@ compat: java.util.Arrays#parallelSort
 `Arrays` 的 **`parallelSort`** 是 {{Jref java.util.Arrays#sort}} 的并行版本：把数组切成若干子数组，各自排好再归并，任务交给 `ForkJoinPool.commonPool()` 执行。签名、参数、排序结果都和 `sort` 一样，区别只在**用几个核**。
 
 ```java
-public static void parallelSort(int[] a)
-public static void parallelSort(int[] a, int fromIndex, int toIndex)
-public static void parallelSort(T[] a, Comparator<? super T> cmp)
-public static void parallelSort(T[] a, int fromIndex, int toIndex, Comparator<? super T> cmp)
+public static void parallelSort(int[] array)
+public static void parallelSort(int[] array, int fromIndex, int toIndex)
+public static void parallelSort(T[] array, Comparator<? super T> comparator)
+public static void parallelSort(T[] array, int fromIndex, int toIndex, Comparator<? super T> comparator)
 ```
 
 共 18 个重载，和 `sort` 一一对应：7 个基本类型 + `Object[]` 的全数组版与区间版，加泛型 `Comparator` 版的 2 个。
@@ -19,12 +19,12 @@ public static void parallelSort(T[] a, int fromIndex, int toIndex, Comparator<? 
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要排序的数组，就地修改。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>排序范围，半开区间 <code>[fromIndex, toIndex)</code>。</dd>
-<dt><code>cmp</code></dt>
-<dd>比较器；传 <code>null</code> 表示按自然顺序。参数名在源码里是 <code>cmp</code>，等价于 <code>sort</code> 的 <code>c</code>。</dd>
+<dt><code>comparator</code></dt>
+<dd>比较器；传 <code>null</code> 表示按自然顺序。</dd>
 </dl>
 
 ## 返回值

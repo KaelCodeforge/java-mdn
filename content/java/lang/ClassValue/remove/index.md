@@ -9,7 +9,7 @@ generated: true
 `ClassValue` 的 `remove` 是实例方法，接收 1 个参数。
 
 ```java
-public void remove(Class<?>)
+public void remove(Class<?> type)
 ```
 
 > 规范原文：Removes the associated value for the given class. If this value is subsequently read for the same class, its value will be reinitialized by invoking its computeValue method. This may result in an additional invocation of the computeValue method for the given class. In order to explain the interaction between get and remove calls, we must model the state transitions of a class value to take into ac…

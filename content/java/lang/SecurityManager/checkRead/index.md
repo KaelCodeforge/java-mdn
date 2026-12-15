@@ -9,9 +9,9 @@ generated: true
 `SecurityManager` 的 `checkRead` 是实例方法，接收 1 个参数，共 3 个重载。
 
 ```java
-public void checkRead(java.io.FileDescriptor)
-public void checkRead(String)
-public void checkRead(String, Object)
+public void checkRead(java.io.FileDescriptor fd)
+public void checkRead(String file)
+public void checkRead(String file, Object context)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to read from the specified file descriptor. This method calls checkPermission with the RuntimePermission("readFileDescriptor") permission. If you override this method, then you should make a call to super.checkRead at the point the overridden method would normally throw an exception

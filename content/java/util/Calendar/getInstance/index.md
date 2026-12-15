@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public static Calendar getInstance()
-public static Calendar getInstance(java.util.Locale)
-public static Calendar getInstance(java.util.TimeZone)
-public static Calendar getInstance(java.util.TimeZone, java.util.Locale)
+public static Calendar getInstance(java.util.Locale aLocale)
+public static Calendar getInstance(java.util.TimeZone zone)
+public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale aLocale)
 ```
 
 > 规范原文：Gets a calendar using the default time zone and locale. The Calendar returned is based on the current time in the default time zone with the default FORMAT locale

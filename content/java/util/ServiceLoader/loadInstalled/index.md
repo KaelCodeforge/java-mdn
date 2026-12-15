@@ -9,7 +9,7 @@ generated: true
 `ServiceLoader` 的 `loadInstalled` 是静态方法，接收 1 个参数，返回 `ServiceLoader<S>`。
 
 ```java
-public static ServiceLoader<S> loadInstalled(Class<S>)
+public static ServiceLoader<S> loadInstalled(Class<S> service)
 ```
 
 > 规范原文：Creates a new service loader for the given service type, using the extension class loader. This convenience method simply locates the extension class loader, call it extClassLoader, and then returns &lt;blockquote&gt;&lt;pre&gt; ServiceLoader.load(service, extClassLoader)&lt;/pre&gt;&lt;/blockquote&gt; If the extension class loader cannot be found then the system class loader is used; if there is…
@@ -19,8 +19,6 @@ public static ServiceLoader<S> loadInstalled(Class<S>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;S&gt;</code></dt>
-<dd>the class of the service type</dd>
 <dt><code>service</code></dt>
 <dd>The interface or abstract class representing the service</dd>
 </dl>

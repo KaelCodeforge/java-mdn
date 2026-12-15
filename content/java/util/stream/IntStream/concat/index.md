@@ -9,7 +9,7 @@ generated: true
 `IntStream` 的 `concat` 是静态方法，接收 2 个参数，返回 `IntStream`。
 
 ```java
-public static IntStream concat(java.util.stream.IntStream, java.util.stream.IntStream)
+public static IntStream concat(java.util.stream.IntStream stream, java.util.stream.IntStream otherStream)
 ```
 
 > 规范原文：Creates a lazily concatenated stream whose elements are all the elements of the first stream followed by all the elements of the second stream. The resulting stream is ordered if both of the input streams are ordered, and parallel if either of the input streams is parallel. When the resulting stream is closed, the close handlers for both input streams are invoked
@@ -19,9 +19,9 @@ public static IntStream concat(java.util.stream.IntStream, java.util.stream.IntS
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>stream</code></dt>
 <dd>the first stream</dd>
-<dt><code>b</code></dt>
+<dt><code>otherStream</code></dt>
 <dd>the second stream</dd>
 </dl>
 

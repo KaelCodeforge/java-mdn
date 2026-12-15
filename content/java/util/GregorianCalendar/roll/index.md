@@ -9,8 +9,8 @@ generated: true
 `GregorianCalendar` 的 `roll` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void roll(int, boolean)
-public void roll(int, int)
+public void roll(int field, boolean up)
+public void roll(int field, int amount)
 ```
 
 > 规范原文：Adds or subtracts (up/down) a single unit of time on the given time field without changing larger fields. Example: Consider a GregorianCalendar originally set to December 31, 1999. Calling true) sets the calendar to January 31, 1999. The YEAR field is unchanged because it is a larger field than MONTH
@@ -22,10 +22,10 @@ public void roll(int, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>up</code></dt>
-<dd>indicates if the value of the specified calendar field is to be rolled up or rolled down.…</dd>
 <dt><code>field</code></dt>
-<dd>the calendar field</dd>
+<dd>indicates if the value of the specified calendar field is to be rolled up or rolled down.…</dd>
+<dt><code>up</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>amount</code></dt>
 <dd>the signed amount to add to field</dd>
 </dl>

@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `lookupTag` 是静态方法，接收 2 个参数，返回 `String`。
 
 ```java
-public static String lookupTag(java.util.List<java.util.Locale.LanguageRange>, java.util.Collection<java.lang.String>)
+public static String lookupTag(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags)
 ```
 
 > 规范原文：Returns the best-matching language tag using the lookup mechanism defined in RFC 4647

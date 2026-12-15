@@ -9,9 +9,9 @@ generated: true
 `Character` 的 `codePointBefore` 是静态方法，接收 2 个参数，返回 `int`，共 3 个重载。
 
 ```java
-public static int codePointBefore(CharSequence, int)
-public static int codePointBefore(char[], int)
-public static int codePointBefore(char[], int, int)
+public static int codePointBefore(CharSequence seq, int index)
+public static int codePointBefore(char[] array, int index)
+public static int codePointBefore(char[] array, int index, int start)
 ```
 
 > 规范原文：Returns the code point preceding the given index of the CharSequence. If the char value at (index - 1) in the CharSequence is in the low-surrogate range, (index - 2) is not negative, and the char value at (index - 2) in the CharSequence is in the high-surrogate range, then the supplementary code point corresponding to this surrogate pair is returned. Otherwise, the char value at (index - 1) is ret…
@@ -29,7 +29,7 @@ public static int codePointBefore(char[], int, int)
 <dd>the CharSequence instance</dd>
 <dt><code>index</code></dt>
 <dd>the index following the code point that should be returned</dd>
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>the char array</dd>
 <dt><code>start</code></dt>
 <dd>the index of the first array element in the char array</dd>

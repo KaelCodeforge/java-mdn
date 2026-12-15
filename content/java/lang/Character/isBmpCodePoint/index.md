@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isBmpCodePoint` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isBmpCodePoint(int)
+public static boolean isBmpCodePoint(int codePoint)
 ```
 
 > 规范原文：Determines whether the specified character (Unicode code point) is in the &lt;a href="#BMP"&gt;Basic Multilingual Plane (BMP)&lt;/a&gt;. Such code points can be represented using a single char

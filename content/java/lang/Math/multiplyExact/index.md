@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `multiplyExact` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int multiplyExact(int, int)
-public static long multiplyExact(long, long)
+public static int multiplyExact(int x, int y)
+public static long multiplyExact(long x, long y)
 ```
 
 > 规范原文：Returns the product of the arguments, throwing an exception if the result overflows an int

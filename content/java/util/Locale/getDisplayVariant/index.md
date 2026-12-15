@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getDisplayVariant()
-public String getDisplayVariant(java.util.Locale)
+public String getDisplayVariant(java.util.Locale inLocale)
 ```
 
 > 规范原文：Returns a name for the locale's variant code that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. If the locale doesn't specify a variant code, this function returns the empty string

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `toTitleCase` 是静态方法，接收 1 个参数，返回 `char`，共 2 个重载。
 
 ```java
-public static char toTitleCase(char)
-public static int toTitleCase(int)
+public static char toTitleCase(char ch)
+public static int toTitleCase(int codePoint)
 ```
 
 > 规范原文：Converts the character argument to titlecase using case mapping information from the UnicodeData file. If a character has no explicit titlecase mapping and is not itself a titlecase char according to UnicodeData, then the uppercase mapping is returned as an equivalent titlecase mapping. If the char argument is already a titlecase char, the same char value will be returned. Note that Character.isTi…

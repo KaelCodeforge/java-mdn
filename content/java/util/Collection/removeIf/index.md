@@ -11,7 +11,7 @@ generated: true
 `Collection` 的 `removeIf` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeIf(java.util.function.Predicate<? super E>)
+public boolean removeIf(java.util.function.Predicate<? super E> filter)
 ```
 
 > 规范原文：Removes all of the elements of this collection that satisfy the given predicate. Errors or runtime exceptions thrown during iteration or by the predicate are relayed to the caller

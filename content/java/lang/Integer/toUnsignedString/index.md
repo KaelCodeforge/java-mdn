@@ -8,8 +8,8 @@ compat: java.lang.Integer#toUnsignedString
 两个重载：把 `int` 当无符号数转**十进制**或**指定进制**字符串。与 [toUnsignedLong()](../toUnsignedLong/) 同一套解释规则。
 
 ```java
-public static String toUnsignedString(int i)
-public static String toUnsignedString(int i, int radix)
+public static String toUnsignedString(int value)
+public static String toUnsignedString(int value, int radix)
 ```
 
 ## 返回值

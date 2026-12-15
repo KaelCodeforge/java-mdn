@@ -9,7 +9,7 @@ generated: true
 `Observable` 的 `deleteObserver` 是实例方法，接收 1 个参数。
 
 ```java
-public void deleteObserver(java.util.Observer)
+public void deleteObserver(java.util.Observer value)
 ```
 
 > 规范原文：Deletes an observer from the set of observers of this object. Passing &lt;CODE&gt;null&lt;/CODE&gt; to this method will have no effect
@@ -19,7 +19,7 @@ public void deleteObserver(java.util.Observer)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>value</code></dt>
 <dd>the observer to be deleted</dd>
 </dl>
 

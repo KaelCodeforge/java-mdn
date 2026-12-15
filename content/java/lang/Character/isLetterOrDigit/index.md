@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isLetterOrDigit` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isLetterOrDigit(char)
-public static boolean isLetterOrDigit(int)
+public static boolean isLetterOrDigit(char ch)
+public static boolean isLetterOrDigit(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a letter or digit. A character is considered to be a letter or digit if either Character.isLetter(char ch) or Character.isDigit(char ch) returns true for the character. Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, including supplementary characters, use the #isLetterOr…

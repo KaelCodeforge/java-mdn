@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int hashCode()
-public static int hashCode(short)
+public static int hashCode(short value)
 ```
 
 > 规范原文：Returns a hash code for this Short; equal to the result of invoking intValue()

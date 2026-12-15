@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public ClassFormatError()
-public ClassFormatError(String)
+public ClassFormatError(String str)
 ```
 
 > 规范原文：Thrown when the Java Virtual Machine attempts to read a class file and determines that the file is malformed or otherwise cannot be interpreted as a class file
@@ -22,7 +22,7 @@ public ClassFormatError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

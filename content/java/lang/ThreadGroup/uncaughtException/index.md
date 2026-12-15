@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `uncaughtException` 是实例方法，接收 2 个参数。
 
 ```java
-public void uncaughtException(Thread, Throwable)
+public void uncaughtException(Thread thread, Throwable cause)
 ```
 
 > 规范原文：Called by the Java Virtual Machine when a thread in this thread group stops because of an uncaught exception, and the thread does not have a specific Thread.UncaughtExceptionHandler installed. The uncaughtException method of ThreadGroup does the following: &lt;ul&gt; &lt;li&gt;If this thread group has a parent thread group, the uncaughtException method of that parent is called with the same two ar…
@@ -19,9 +19,9 @@ public void uncaughtException(Thread, Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>t</code></dt>
+<dt><code>thread</code></dt>
 <dd>the thread that is about to exit</dd>
-<dt><code>e</code></dt>
+<dt><code>cause</code></dt>
 <dd>the uncaught exception</dd>
 </dl>
 

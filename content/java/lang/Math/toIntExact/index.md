@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `toIntExact` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int toIntExact(long)
+public static int toIntExact(long value)
 ```
 
 > 规范原文：Returns the value of the long argument; throwing an exception if the value overflows an int

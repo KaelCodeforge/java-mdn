@@ -9,17 +9,44 @@ generated: true
 `StringBuilder` 的 `insert` 是实例方法，接收 2 个参数，返回 `StringBuilder`，共 12 个重载。
 
 ```java
-public StringBuilder insert(int, CharSequence)
-public StringBuilder insert(int, CharSequence, int, int)
-public StringBuilder insert(int, Object)
-public StringBuilder insert(int, String)
-public StringBuilder insert(int, boolean)
-public StringBuilder insert(int, char)
-public StringBuilder insert(int, char[])
-public StringBuilder insert(int, char[], int, int)
+public StringBuilder insert(int dstOffset, CharSequence str)
+public StringBuilder insert(int dstOffset, CharSequence str, int start, int end)
+public StringBuilder insert(int offset, Object obj)
+public StringBuilder insert(int offset, String str)
+public StringBuilder insert(int offset, boolean value)
+public StringBuilder insert(int offset, char ch)
+public StringBuilder insert(int offset, char[] str)
+public StringBuilder insert(int index, char[] str, int offset, int len)
 ```
 
 共 12 个重载，上面列的是前 8 个，其余形状同类。
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>dstOffset</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>offset</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>ch</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>len</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

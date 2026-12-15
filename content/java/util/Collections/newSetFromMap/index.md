@@ -6,11 +6,20 @@ generated: true
 
 # newSetFromMap()
 
-`Collections` 的 `newSetFromMap` 是静态方法，接收 2 个参数，返回 `Set<E>`。
+`Collections` 的 `newSetFromMap` 是静态方法，接收 1 个参数，返回 `Set<E>`。
 
 ```java
-public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean>)
+public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean> map)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

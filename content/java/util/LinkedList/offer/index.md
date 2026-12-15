@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `offer` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean offer(E)
+public boolean offer(E element)
 ```
 
 > 规范原文：Adds the specified element as the tail (last element) of this list
@@ -19,7 +19,7 @@ public boolean offer(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

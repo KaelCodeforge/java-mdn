@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static Comparator<T> reverseOrder()
-public static Comparator<T> reverseOrder(java.util.Comparator<T>)
+public static Comparator<T> reverseOrder(java.util.Comparator<T> comparator)
 ```
 
 > 规范原文：Returns a comparator that imposes the reverse of the natural ordering on a collection of objects that implement the Comparable interface. (The natural ordering is the ordering imposed by the objects' own compareTo method.) This enables a simple idiom for sorting (or maintaining) collections (or arrays) of objects that implement the Comparable interface in reverse-natural-order. For example, suppos…
@@ -22,9 +22,7 @@ public static Comparator<T> reverseOrder(java.util.Comparator<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects compared by the comparator</dd>
-<dt><code>cmp</code></dt>
+<dt><code>comparator</code></dt>
 <dd>a comparator who's ordering is to be reversed by the returned comparator or null</dd>
 </dl>
 

@@ -9,8 +9,8 @@ generated: true
 `SecurityManager` 的 `checkConnect` 是实例方法，接收 2 个参数，共 2 个重载。
 
 ```java
-public void checkConnect(String, int)
-public void checkConnect(String, int, Object)
+public void checkConnect(String host, int port)
+public void checkConnect(String host, int port, Object context)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to open a socket connection to the specified host and port number. A port number of -1 indicates that the calling method is attempting to determine the IP address of the specified host name. This method calls checkPermission with the SocketPermission(host+":"+port,"connect") permission if the port is not equal to -1. If the port is eq…

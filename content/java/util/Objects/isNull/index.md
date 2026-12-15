@@ -8,7 +8,7 @@ compat: java.util.Objects#isNull
 `Objects` 的 **`isNull`** 判断一个引用是不是 `null`，等价于 `obj == null`，但可以作为方法引用传递。
 
 ```java
-public static boolean isNull(Object)
+public static boolean isNull(Object obj)
 ```
 
 单独写 `== null` 完全够用；`isNull` 的用处主要在**函数式场景**——`filter(Objects::isNull)`、`removeIf(Objects::isNull)` 这种地方，一个方法引用比 lambda 更短。

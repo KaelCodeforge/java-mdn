@@ -9,7 +9,7 @@ generated: true
 `TimeZone` 的 `setID` 是实例方法，接收 1 个参数。
 
 ```java
-public void setID(String)
+public void setID(String ID)
 ```
 
 > 规范原文：Sets the time zone ID. This does not change any other data in the time zone object

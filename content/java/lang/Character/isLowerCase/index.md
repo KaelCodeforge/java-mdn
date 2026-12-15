@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isLowerCase` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isLowerCase(char)
-public static boolean isLowerCase(int)
+public static boolean isLowerCase(char ch)
+public static boolean isLowerCase(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a lowercase character. A character is lowercase if its general category type, provided by Character.getType(ch), is LOWERCASE_LETTER, or it has contributory property Other_Lowercase as defined by the Unicode Standard. The following are examples of lowercase characters: &lt;blockquote&gt;&lt;pre&gt; a b c d e f g h i j k l m n o p q r s t u v w x y z ' u00DF…

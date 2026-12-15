@@ -22,6 +22,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paramnames as PN
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 DRAFTS = ROOT / 'drafts'
@@ -171,15 +174,16 @@ def check_page(path, rel, is_draft, issues, stats):
         if known and key_line not in known:
             issues.append((rel, 'error', f'签名跟数据对不上：{line}（{key_line}）'))
 
-    # 2) 参数表：javadoc 有 @param 的，页面里都得提到（同一行写多个参数也算提到）
+    # 2) 参数表：按 paramnames 规范化的名字查（单字母/val 会换成 value 这种可读名）
     if kind != 'field':
         want = []
         for s in slugs:
-            for p in (mem.get(s, {}).get('param_docs') or []):
-                # javadoc 用 <T> 描述类型参数，不是输入参数，不查它
-                if p['name'].startswith('<') or p['name'] in want:
-                    continue
-                want.append(p['name'])
+            m = mem.get(s)
+            if not m:
+                continue
+            for n in PN.names_for(m, cls):
+                if n not in want:
+                    want.append(n)
         for n in want:
             if f'<code>{n}</code>' not in text:
                 issues.append((rel, 'error', f'参数表漏了参数：{n}'))

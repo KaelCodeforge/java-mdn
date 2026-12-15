@@ -9,7 +9,7 @@ generated: true
 `Scanner` 的 `useLocale` 是实例方法，接收 1 个参数，返回 `Scanner`。
 
 ```java
-public Scanner useLocale(java.util.Locale)
+public Scanner useLocale(java.util.Locale locale)
 ```
 
 > 规范原文：Sets this scanner's locale to the specified locale. A scanner's locale affects many elements of its default primitive matching regular expressions; see &lt;a href= "#localized-numbers"&gt;localized numbers&lt;/a&gt; above. Invoking the #reset method will set the scanner's locale to the &lt;a href= "#initial-locale"&gt;initial locale&lt;/a&gt;

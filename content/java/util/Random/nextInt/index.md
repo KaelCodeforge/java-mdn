@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int nextInt()
-public int nextInt(int)
+public int nextInt(int bound)
 ```
 
 > 规范原文：Returns the next pseudorandom, uniformly distributed int value from this random number generator's sequence. The general contract of nextInt is that one int value is pseudorandomly generated and returned. All 2&lt;sup&gt;32&lt;/sup&gt; possible int values are produced with (approximately) equal probability. The method nextInt is implemented by class Random as if by: &lt;pre&gt; public int nextInt(…

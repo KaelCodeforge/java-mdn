@@ -9,8 +9,21 @@ generated: true
 `StringBuilder` 的 `replace` 是实例方法，接收 3 个参数，返回 `StringBuilder`。
 
 ```java
-public StringBuilder replace(int, int, String)
+public StringBuilder replace(int start, int end, String str)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

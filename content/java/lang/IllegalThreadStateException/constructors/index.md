@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IllegalThreadStateException()
-public IllegalThreadStateException(String)
+public IllegalThreadStateException(String str)
 ```
 
 > 规范原文：Thrown to indicate that a thread is not in an appropriate state for the requested operation. See, for example, the suspend and resume methods in class Thread
@@ -22,7 +22,7 @@ public IllegalThreadStateException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

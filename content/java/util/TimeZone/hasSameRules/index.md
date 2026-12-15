@@ -9,7 +9,7 @@ generated: true
 `TimeZone` 的 `hasSameRules` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean hasSameRules(java.util.TimeZone)
+public boolean hasSameRules(java.util.TimeZone other)
 ```
 
 > 规范原文：Returns true if this zone has the same rule and offset as another zone. That is, if this zone differs only in ID, if at all. Returns false if the other zone is null

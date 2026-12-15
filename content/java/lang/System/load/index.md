@@ -9,7 +9,7 @@ generated: true
 `System` 的 `load` 是静态方法，接收 1 个参数。
 
 ```java
-public static void load(String)
+public static void load(String filename)
 ```
 
 > 规范原文：Loads the native library specified by the filename argument. The filename argument must be an absolute path name. If the filename argument, when stripped of any platform-specific library prefix, path, and file extension, indicates a library whose name is, for example, L, and a native library called L is statically linked with the VM, then the JNI_OnLoad_L function exported by the library is invoke…

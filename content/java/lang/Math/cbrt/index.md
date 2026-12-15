@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `cbrt` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double cbrt(double)
+public static double cbrt(double value)
 ```
 
 > 规范原文：Returns the cube root of a double value. For positive finite x, cbrt(-x) == -cbrt(x); that is, the cube root of a negative value is the negative of the cube root of that value's magnitude. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is an infinity with the same sign as the argument. &lt;li&gt;If the argu…
@@ -19,7 +19,7 @@ public static double cbrt(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>a value</dd>
 </dl>
 

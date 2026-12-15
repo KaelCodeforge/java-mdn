@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `getGreatestMinimum` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int getGreatestMinimum(int)
+public int getGreatestMinimum(int field)
 ```
 
 > 规范原文：Returns the highest minimum value for the given calendar field of this GregorianCalendar instance. The highest minimum value is defined as the largest value returned by #getActualMinimum(int) for any possible time value, taking into consideration the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods

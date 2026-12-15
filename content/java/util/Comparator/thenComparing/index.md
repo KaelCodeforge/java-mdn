@@ -11,9 +11,9 @@ generated: true
 `Comparator` 的 `thenComparing` 是实例方法，接收 1 个参数，返回 `Comparator<T>`，共 3 个重载。
 
 ```java
-public Comparator<T> thenComparing(java.util.Comparator<? super T>)
-public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>)
-public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)
+public Comparator<T> thenComparing(java.util.Comparator<? super T> other)
+public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U> keyExtractor)
+public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U> keyExtractor, java.util.Comparator<? super U> keyComparator)
 ```
 
 > 规范原文：Returns a lexicographic-order comparator with another comparator. If this Comparator considers two elements equal, i.e. compare(a, b) == 0, other is used to determine the order. The returned comparator is serializable if the specified comparator is also serializable
@@ -27,12 +27,10 @@ public Comparator<T> thenComparing(java.util.function.Function<? super T, ? exte
 <dl class="api-list">
 <dt><code>other</code></dt>
 <dd>the other comparator to be used when this comparator compares two objects that are equal</dd>
-<dt><code>&lt;U&gt;</code></dt>
-<dd>the type of the sort key</dd>
 <dt><code>keyExtractor</code></dt>
 <dd>the function used to extract the sort key</dd>
 <dt><code>keyComparator</code></dt>
-<dd>the Comparator used to compare the sort key</dd>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

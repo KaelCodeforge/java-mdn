@@ -6,11 +6,22 @@ generated: true
 
 # collectingAndThen()
 
-`Collectors` 的 `collectingAndThen` 是静态方法，接收 5 个参数，返回 `Collector<T, A, RR>`。
+`Collectors` 的 `collectingAndThen` 是静态方法，接收 2 个参数，返回 `Collector<T, A, RR>`。
 
 ```java
-public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>)
+public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R> downstream, java.util.function.Function<R, RR> finisher)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>downstream</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>finisher</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

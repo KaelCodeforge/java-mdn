@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `setDate` 是实例方法，接收 1 个参数。
 
 ```java
-public void setDate(int)
+public void setDate(int date)
 ```
 
 > 规范原文：Sets the day of the month of this Date object to the specified value. This Date object is modified so that it represents a point in time within the specified day of the month, with the year, month, hour, minute, and second the same as before, as interpreted in the local time zone. If the date was April 30, for example, and the date is set to 31, then it will be treated as if it were on May 1, beca…

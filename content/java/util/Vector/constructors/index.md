@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public Vector()
-public Vector(java.util.Collection<? extends E>)
-public Vector(int)
-public Vector(int, int)
+public Vector(java.util.Collection<? extends E> collection)
+public Vector(int initialCapacity)
+public Vector(int initialCapacity, int capacityIncrement)
 ```
 
 > 规范原文：Constructs an empty vector so that its internal data array has size 10 and its standard capacity increment is zero
@@ -26,10 +26,12 @@ public Vector(int, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose elements are to be placed into this vector</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity of the vector</dd>
+<dt><code>capacityIncrement</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `toLowerCase` 是静态方法，接收 1 个参数，返回 `char`，共 2 个重载。
 
 ```java
-public static char toLowerCase(char)
-public static int toLowerCase(int)
+public static char toLowerCase(char ch)
+public static int toLowerCase(int codePoint)
 ```
 
 > 规范原文：Converts the character argument to lowercase using case mapping information from the UnicodeData file. Note that Character.isLowerCase(Character.toLowerCase(ch)) does not always return true for some ranges of characters, particularly those that are symbols or ideographs. In general, String#toLowerCase() should be used to map characters to lowercase. String case mapping methods have several benefit…

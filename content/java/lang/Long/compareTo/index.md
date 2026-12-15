@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(Long)
+public int compareTo(Long anotherLong)
 ```
 
 > 规范原文：Compares two Long objects numerically

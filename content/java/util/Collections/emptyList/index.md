@@ -14,15 +14,6 @@ public static List<T> emptyList()
 
 > 规范原文：Returns an empty list (immutable). This list is serializable. This example illustrates the type-safe way to obtain an empty list: &lt;pre&gt; List String s = Collections.emptyList(); &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>type of elements, if there were any, in the list</dd>
-</dl>
-
 ## 返回值
 
 an empty immutable list

@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `signum` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int signum(long)
+public static int signum(long value)
 ```
 
 > 规范原文：Returns the signum function of the specified long value. (The return value is -1 if the specified value is negative; 0 if the specified value is zero; and 1 if the specified value is positive.)
@@ -19,7 +19,7 @@ public static int signum(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose signum is to be computed</dd>
 </dl>
 

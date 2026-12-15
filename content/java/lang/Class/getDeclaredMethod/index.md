@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getDeclaredMethod` 是实例方法，接收 2 个参数，返回 `Method`。
 
 ```java
-public Method getDeclaredMethod(String, Class<?>[])
+public Method getDeclaredMethod(String name, Class<?>[] parameterTypes)
 ```
 
 > 规范原文：Returns a Method object that reflects the specified declared method of the class or interface represented by this Class object. The name parameter is a String that specifies the simple name of the desired method, and the parameterTypes parameter is an array of Class objects that identify the method's formal parameter types, in declared order. If more than one method with the same parameter types i…

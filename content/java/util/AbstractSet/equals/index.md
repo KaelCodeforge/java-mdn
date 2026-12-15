@@ -9,7 +9,7 @@ generated: true
 `AbstractSet` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Compares the specified object with this set for equality. Returns true if the given object is also a set, the two sets have the same size, and every member of the given set is contained in this set. This ensures that the equals method works properly across different implementations of the Set interface. This implementation first checks if the specified object is this set; if so it returns true. Th…
@@ -19,7 +19,7 @@ public boolean equals(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>object to be compared for equality with this set</dd>
 </dl>
 

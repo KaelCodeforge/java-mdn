@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `log10` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double log10(double)
+public static double log10(double value)
 ```
 
 > 规范原文：Returns the base 10 logarithm of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or less than zero, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is positive zero or negative zero, then the result is negative infinity. &lt;li&gt; If the argument is equal to 10&lt;sup&gt;n&lt;/sup&gt…
@@ -19,7 +19,7 @@ public static double log10(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>a value</dd>
 </dl>
 

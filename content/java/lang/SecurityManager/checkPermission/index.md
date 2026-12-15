@@ -9,8 +9,8 @@ generated: true
 `SecurityManager` 的 `checkPermission` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void checkPermission(java.security.Permission)
-public void checkPermission(java.security.Permission, Object)
+public void checkPermission(java.security.Permission perm)
+public void checkPermission(java.security.Permission perm, Object context)
 ```
 
 > 规范原文：Throws a SecurityException if the requested access, specified by the given permission, is not permitted based on the security policy currently in effect. This method calls AccessController.checkPermission with the given permission

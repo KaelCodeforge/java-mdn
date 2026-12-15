@@ -10,12 +10,12 @@ generated: true
 
 ```java
 public GregorianCalendar()
-public GregorianCalendar(java.util.Locale)
-public GregorianCalendar(java.util.TimeZone)
-public GregorianCalendar(java.util.TimeZone, java.util.Locale)
-public GregorianCalendar(int, int, int)
-public GregorianCalendar(int, int, int, int, int)
-public GregorianCalendar(int, int, int, int, int, int)
+public GregorianCalendar(java.util.Locale aLocale)
+public GregorianCalendar(java.util.TimeZone zone)
+public GregorianCalendar(java.util.TimeZone zone, java.util.Locale aLocale)
+public GregorianCalendar(int year, int month, int dayOfMonth)
+public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute)
+public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute, int second)
 ```
 
 > 规范原文：The CalendarSystem used to calculate the date in cdate. After calling complete(), this value is guaranteed to be set and consistent with the cdate value

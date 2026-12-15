@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkExec` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkExec(String)
+public void checkExec(String cmd)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to create a subprocess. This method is invoked for the current security manager by the exec methods of class Runtime. This method calls checkPermission with the FilePermission(cmd,"execute") permission if cmd is an absolute path, otherwise it calls checkPermission with FilePermission(" ALL FILES ","execute"). If you override this meth…

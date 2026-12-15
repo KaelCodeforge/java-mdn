@@ -26,6 +26,8 @@ import json
 import re
 from pathlib import Path
 
+import paramnames as PN
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 
@@ -109,7 +111,8 @@ def shorten(s, limit=90):
 
 
 def params_of(m):
-    return [p.strip() for p in (m.get('params') or '').split(',') if p.strip()]
+    """参数个数：按签名括号里切，不能按逗号直接 split——泛型里的逗号会多算"""
+    return PN.sig_parts(m.get('signature') or '')
 
 
 def structural_sentence(head, kind, slugs, mem, simple):
@@ -136,28 +139,34 @@ def structural_sentence(head, kind, slugs, mem, simple):
     return '，'.join(bits) + '。'
 
 
-def signature_block(slugs, mem):
-    sigs = [mem[s]['signature'] for s in slugs]
+def signature_block(cls, slugs, mem):
+    sigs = [PN.with_param_names(mem[s]['signature'], PN.names_for(mem[s], cls)) for s in slugs]
     block = '```java\n' + '\n'.join(sigs[:SIG_LIMIT]) + '\n```'
     if len(sigs) > SIG_LIMIT:
         block += f'\n\n共 {len(sigs)} 个重载，上面列的是前 {SIG_LIMIT} 个，其余形状同类。'
     return block
 
 
-def param_block(slugs, mem):
+def param_block(cls, slugs, mem):
     names, docs = [], {}
     for s in slugs:
-        for p in mem[s].get('param_docs') or []:
-            if p['name'] not in names:
-                names.append(p['name'])
-            if p.get('doc') and p['name'] not in docs:
-                docs[p['name']] = clean(p['doc'])
+        m = mem[s]
+        new_names = PN.names_for(m, cls)
+        old_docs = PN.docs_list(m)
+        for i, new in enumerate(new_names):
+            if new not in names:
+                names.append(new)
+            doc = old_docs[i][1] if i < len(old_docs) else None
+            if doc and new not in docs:
+                docs[new] = clean(doc)
     if not names:
         return ''
     rows = [f'<dt><code>{html.escape(n, quote=False)}</code></dt>\n'
             f'<dd>{shorten(docs[n]) if n in docs else "javadoc 里没有这个参数的说明。"}</dd>'
             for n in names]
-    return ('## 参数\n\n*下面的释义是 javadoc 原文。*\n\n<dl class="api-list">\n'
+    lead = ('*下面的释义是 javadoc 原文。*' if docs
+            else '*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*')
+    return (f'## 参数\n\n{lead}\n\n<dl class="api-list">\n'
             + '\n'.join(rows) + '\n</dl>\n')
 
 
@@ -220,14 +229,14 @@ def page(cls, simple, a, kind, slugs, mem, zh, fams):
         body.append(structural_sentence(head, kind, slugs, mem, simple) + '\n')
     else:
         body.append(intro + '\n')
-    body.append(signature_block(slugs, mem) + '\n')
+    body.append(signature_block(cls, slugs, mem) + '\n')
     en = [clean(mem[s].get('summary_en') or '') for s in slugs]
     en = [x for x in en if x]
     if en:
         body.append('> 规范原文：' + shorten(en[0], 400) + '\n')
         for extra in en[1:3]:
             body.append(f'> 其余重载：{shorten(extra, 300)}\n')
-    body.append(param_block(slugs, mem))
+    body.append(param_block(cls, slugs, mem))
     if kind == 'field':
         body.append('## 字段值\n\n' + (f'类型 `{plain(head.get("returns_type") or "")}`。'
                                      + ('标记为 `final`，赋值后不再改变。' if head.get('final') else '')) + '\n')

@@ -9,10 +9,19 @@ generated: true
 `IllegalFormatWidthException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public IllegalFormatWidthException(int)
+public IllegalFormatWidthException(int value)
 ```
 
 > 规范原文：Unchecked exception thrown when the format width is a negative value other than -1 or is otherwise unsupported
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

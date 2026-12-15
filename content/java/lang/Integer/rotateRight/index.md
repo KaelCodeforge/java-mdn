@@ -8,12 +8,12 @@ compat: java.lang.Integer#rotateRight
 静态位工具：**循环右移**——低位绕回高位。与 [rotateLeft()](../rotateLeft/) 互逆：`rotateRight(rotateLeft(x, d), d) == x`。
 
 ```java
-public static int rotateRight(int i, int distance)
+public static int rotateRight(int value, int distance)
 ```
 
 ## 返回值
 
-循环右移后的 `int`，与 `rotateLeft(i, -distance)` 等价。
+循环右移后的 `int`，与 `rotateLeft(value, -distance)` 等价。
 
 ## 示例
 

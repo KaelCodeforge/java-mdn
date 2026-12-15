@@ -8,11 +8,20 @@ generated: true
 
 先自己消费一次，再把同一对参数交给下一个 BiConsumer
 
-`BiConsumer` 的 `andThen` 是实例方法，接收 2 个参数，返回 `BiConsumer<T, U>`。
+`BiConsumer` 的 `andThen` 是实例方法，接收 1 个参数，返回 `BiConsumer<T, U>`。
 
 ```java
-public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U>)
+public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U> after)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>after</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

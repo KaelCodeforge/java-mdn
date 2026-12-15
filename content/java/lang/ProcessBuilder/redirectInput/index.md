@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ProcessBuilder.Redirect redirectInput()
-public ProcessBuilder redirectInput(java.io.File)
-public ProcessBuilder redirectInput(ProcessBuilder.Redirect)
+public ProcessBuilder redirectInput(java.io.File file)
+public ProcessBuilder redirectInput(ProcessBuilder.Redirect source)
 ```
 
 > 规范原文：Returns this process builder's standard input source. Subprocesses subsequently started by this object's #start() method obtain their standard input from this source. The initial value is Redirect.PIPE

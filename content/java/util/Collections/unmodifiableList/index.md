@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `unmodifiableList` 是静态方法，接收 1 个参数，返回 `List<T>`。
 
 ```java
-public static List<T> unmodifiableList(java.util.List<? extends T>)
+public static List<T> unmodifiableList(java.util.List<? extends T> list)
 ```
 
 > 规范原文：Returns an unmodifiable view of the specified list. This method allows modules to provide users with "read-only" access to internal lists. Query operations on the returned list "read through" to the specified list, and attempts to modify the returned list, whether direct or via its iterator, result in an UnsupportedOperationException. The returned list will be serializable if the specified list is…
@@ -19,8 +19,6 @@ public static List<T> unmodifiableList(java.util.List<? extends T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list for which an unmodifiable view is to be returned</dd>
 </dl>

@@ -11,7 +11,7 @@ generated: true
 `DoubleUnaryOperator` 的 `compose` 是实例方法，接收 1 个参数，返回 `DoubleUnaryOperator`。
 
 ```java
-public DoubleUnaryOperator compose(java.util.function.DoubleUnaryOperator)
+public DoubleUnaryOperator compose(java.util.function.DoubleUnaryOperator operand)
 ```
 
 > 规范原文：Applies this operator to the given operand

@@ -9,9 +9,20 @@ generated: true
 `NavigableMap` 的 `headMap` 是实例方法，接收 1 个参数，返回 `SortedMap<K, V>`，共 2 个重载。
 
 ```java
-public abstract SortedMap<K, V> headMap(K)
-public abstract NavigableMap<K, V> headMap(K, boolean)
+public abstract SortedMap<K, V> headMap(K toKey)
+public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>toKey</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>inclusive</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

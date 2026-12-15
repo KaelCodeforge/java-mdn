@@ -9,10 +9,10 @@ generated: true
 `Math` 的 `abs` 是静态方法，接收 1 个参数，返回 `double`，共 4 个重载。
 
 ```java
-public static double abs(double)
-public static float abs(float)
-public static int abs(int)
-public static long abs(long)
+public static double abs(double value)
+public static float abs(float value)
+public static int abs(int value)
+public static long abs(long value)
 ```
 
 > 规范原文：Returns the absolute value of a double value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is positive zero or negative zero, the result is positive zero. &lt;li&gt;If the argument is infinite, the result is positive infinity. &lt;li&gt;If the argument is NaN, the…
@@ -26,7 +26,7 @@ public static long abs(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the argument whose absolute value is to be determined</dd>
 </dl>
 

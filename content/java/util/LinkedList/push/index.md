@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `push` 是实例方法，接收 1 个参数。
 
 ```java
-public void push(E)
+public void push(E element)
 ```
 
 > 规范原文：Pushes an element onto the stack represented by this list. In other words, inserts the element at the front of this list. This method is equivalent to #addFirst
@@ -19,7 +19,7 @@ public void push(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to push</dd>
 </dl>
 

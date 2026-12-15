@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `add` 是实例方法，接收 2 个参数。
 
 ```java
-public void add(int, int)
+public void add(int field, int amount)
 ```
 
 > 规范原文：Adds the specified (signed) amount of time to the given calendar field, based on the calendar's rules. Add rule 1. The value of field after the call minus the value of field before the call is amount, modulo any overflow that has occurred in field. Overflow occurs when a field value exceeds its range and, as a result, the next larger field is incremented or decremented and the field value is adjus…

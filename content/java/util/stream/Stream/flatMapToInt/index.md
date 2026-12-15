@@ -8,11 +8,20 @@ generated: true
 
 摊平成 int 流
 
-`Stream` 的 `flatMapToInt` 是实例方法，接收 2 个参数，返回 `IntStream`。
+`Stream` 的 `flatMapToInt` 是实例方法，接收 1 个参数，返回 `IntStream`。
 
 ```java
-public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream>)
+public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream> mapper)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>mapper</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -8,7 +8,7 @@ compat: java.lang.Integer#sum
 静态工具：两数相加，等价于 `+`。为函数式 API（`Integer::sum` 当 `BinaryOperator`）而加入，**不做溢出保护**——`sum(MAX_VALUE, 1)` 回绕成负数。要防溢出用 `Math.addExact`。
 
 ```java
-public static int sum(int a, int b)
+public static int sum(int value, int other)
 ```
 
 ## 返回值

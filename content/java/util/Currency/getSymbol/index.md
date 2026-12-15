@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getSymbol()
-public String getSymbol(java.util.Locale)
+public String getSymbol(java.util.Locale locale)
 ```
 
 > 规范原文：Gets the symbol of this currency for the default DISPLAY locale. For example, for the US Dollar, the symbol is "$" if the default locale is the US, while for other locales it may be "US$". If no symbol can be determined, the ISO 4217 currency code is returned. This is equivalent to calling getSymbol(Locale.getDefault(Locale.Category.DISPLAY))

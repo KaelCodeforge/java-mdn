@@ -9,8 +9,8 @@ generated: true
 `EnumSet` 的 `copyOf` 是静态方法，接收 1 个参数，返回 `EnumSet<E>`，共 2 个重载。
 
 ```java
-public static EnumSet<E> copyOf(java.util.Collection<E>)
-public static EnumSet<E> copyOf(java.util.EnumSet<E>)
+public static EnumSet<E> copyOf(java.util.Collection<E> collection)
+public static EnumSet<E> copyOf(java.util.EnumSet<E> set)
 ```
 
 > 规范原文：Creates an enum set initialized from the specified collection. If the specified collection is an EnumSet instance, this static factory method behaves identically to #copyOf(EnumSet). Otherwise, the specified collection must contain at least one element (in order to determine the new enum set's element type)
@@ -22,10 +22,10 @@ public static EnumSet<E> copyOf(java.util.EnumSet<E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>The class of the elements in the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection from which to initialize this enum set</dd>
+<dt><code>set</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

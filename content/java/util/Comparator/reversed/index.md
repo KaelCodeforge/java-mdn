@@ -16,15 +16,6 @@ public Comparator<T> reversed()
 
 > 规范原文：Indicates whether some other object is equal to this comparator. This method must obey the general contract of Object#equals(Object). Additionally, this method can return true only if the specified object is also a comparator and it imposes the same ordering as this comparator. Thus, comp1.equals(comp2) implies that sgn(comp1.compare(o1, o2))==sgn(comp2.compare(o1, o2)) for every object reference…
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>obj</code></dt>
-<dd>the reference object with which to compare</dd>
-</dl>
-
 ## 返回值
 
 true only if the specified object is also a comparator and it imposes the same ordering as this comparator

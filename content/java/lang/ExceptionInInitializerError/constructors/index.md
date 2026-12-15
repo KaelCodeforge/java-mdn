@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ExceptionInInitializerError()
-public ExceptionInInitializerError(String)
-public ExceptionInInitializerError(Throwable)
+public ExceptionInInitializerError(String str)
+public ExceptionInInitializerError(Throwable thrown)
 ```
 
 > 规范原文：Signals that an unexpected exception has occurred in a static initializer. An ExceptionInInitializerError is thrown to indicate that an exception occurred during evaluation of a static initializer or the initializer for a static variable. As of release 1.4, this exception has been retrofitted to conform to the general purpose exception-chaining mechanism. The "saved throwable object" that may be p…
@@ -25,7 +25,7 @@ public ExceptionInInitializerError(Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>thrown</code></dt>
 <dd>The exception thrown</dd>

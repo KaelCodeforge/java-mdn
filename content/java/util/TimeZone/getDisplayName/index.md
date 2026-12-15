@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public String getDisplayName()
-public String getDisplayName(java.util.Locale)
-public String getDisplayName(boolean, int)
-public String getDisplayName(boolean, int, java.util.Locale)
+public String getDisplayName(java.util.Locale locale)
+public String getDisplayName(boolean daylight, int style)
+public String getDisplayName(boolean daylight, int style, java.util.Locale locale)
 ```
 
 > 规范原文：Returns a long standard time name of this TimeZone suitable for presentation to the user in the default locale. This method is equivalent to: &lt;blockquote&gt;&lt;pre&gt; getDisplayName(false, #LONG, Locale.getDefault(Locale.Category#DISPLAY)) &lt;/pre&gt;&lt;/blockquote&gt;

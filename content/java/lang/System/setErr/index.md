@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setErr` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setErr(java.io.PrintStream)
+public static void setErr(java.io.PrintStream err)
 ```
 
 > 规范原文：Reassigns the "standard" error output stream. First, if there is a security manager, its checkPermission method is called with a RuntimePermission("setIO") permission to see if it's ok to reassign the "standard" error output stream

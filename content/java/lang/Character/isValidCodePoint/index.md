@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `isValidCodePoint` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isValidCodePoint(int)
+public static boolean isValidCodePoint(int codePoint)
 ```
 
 > 规范原文：Determines whether the specified code point is a valid &lt;a href="http://www.unicode.org/glossary/#code_point"&gt; Unicode code point value&lt;/a&gt;

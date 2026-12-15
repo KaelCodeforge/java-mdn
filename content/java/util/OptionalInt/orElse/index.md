@@ -9,7 +9,7 @@ generated: true
 `OptionalInt` 的 `orElse` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int orElse(int)
+public int orElse(int other)
 ```
 
 > 规范原文：Return the value if present, otherwise return other

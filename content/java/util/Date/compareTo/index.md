@@ -9,7 +9,7 @@ generated: true
 `Date` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(java.util.Date)
+public int compareTo(java.util.Date anotherDate)
 ```
 
 > 规范原文：Compares two Dates for ordering

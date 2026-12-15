@@ -6,11 +6,22 @@ generated: true
 
 # mapping()
 
-`Collectors` 的 `mapping` 是静态方法，接收 5 个参数，返回 `Collector<T, ?, R>`。
+`Collectors` 的 `mapping` 是静态方法，接收 2 个参数，返回 `Collector<T, ?, R>`。
 
 ```java
-public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>)
+public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U> mapper, java.util.stream.Collector<? super U, A, R> downstream)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>mapper</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>downstream</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

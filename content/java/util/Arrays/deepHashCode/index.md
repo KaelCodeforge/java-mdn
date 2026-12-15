@@ -10,13 +10,13 @@ compat: java.util.Arrays#deepHashCode
 为什么要专门有这么一个方法？因为 {{Jref java.util.Arrays#deepEquals}} 判断两个数组相等时是逐层钻进去比的，而「两个对象相等，哈希值就必须相同」是这个语言里所有哈希容器的前提。一层版 `Arrays.hashCode` 碰到内层数组只看它是不是同一个对象，两个内容一样的数组会算出不同的数，就和 `deepEquals` 的结论打架了。
 
 ```java
-public static int deepHashCode(Object[] a)
+public static int deepHashCode(Object[] array)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要算哈希的数组，只接受 <code>Object[]</code>。为 <code>null</code> 时返回 <code>0</code>。</dd>
 </dl>
 

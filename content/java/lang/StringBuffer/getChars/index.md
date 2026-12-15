@@ -9,8 +9,23 @@ generated: true
 `StringBuffer` 的 `getChars` 是实例方法，接收 4 个参数。
 
 ```java
-public void getChars(int, int, char[], int)
+public void getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>srcBegin</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>srcEnd</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>dst</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>dstBegin</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

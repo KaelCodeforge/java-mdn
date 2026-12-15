@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `before` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean before(Object)
+public boolean before(Object when)
 ```
 
 > 规范原文：Returns whether this Calendar represents a time before the time represented by the specified Object. This method is equivalent to: &lt;pre&gt;compareTo(when) &lt; 0 &lt;/pre&gt; if and only if when is a Calendar instance. Otherwise, the method returns false

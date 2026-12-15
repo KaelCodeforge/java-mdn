@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IllegalMonitorStateException()
-public IllegalMonitorStateException(String)
+public IllegalMonitorStateException(String str)
 ```
 
 > 规范原文：Thrown to indicate that a thread has attempted to wait on an object's monitor or to notify other threads waiting on an object's monitor without owning the specified monitor
@@ -22,7 +22,7 @@ public IllegalMonitorStateException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

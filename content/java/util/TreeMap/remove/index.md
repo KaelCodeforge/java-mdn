@@ -9,7 +9,7 @@ generated: true
 `TreeMap` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`。
 
 ```java
-public V remove(Object)
+public V remove(Object key)
 ```
 
 > 规范原文：Removes the mapping for this key from this TreeMap if present

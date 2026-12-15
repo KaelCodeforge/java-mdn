@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public BigInteger nextBigInteger()
-public BigInteger nextBigInteger(int)
+public BigInteger nextBigInteger(int radix)
 ```
 
 > 规范原文：Scans the next token of the input as a java.math.BigInteger BigInteger. An invocation of this method of the form nextBigInteger() behaves in exactly the same way as the invocation nextBigInteger(radix), where radix is the default radix of this scanner

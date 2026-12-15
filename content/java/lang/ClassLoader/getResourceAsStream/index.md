@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getResourceAsStream` 是实例方法，接收 1 个参数，返回 `InputStream`。
 
 ```java
-public InputStream getResourceAsStream(String)
+public InputStream getResourceAsStream(String name)
 ```
 
 > 规范原文：Returns an input stream for reading the specified resource. The search order is described in the documentation for #getResource(String)

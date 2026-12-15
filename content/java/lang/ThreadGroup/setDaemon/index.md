@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `setDaemon` 是实例方法，接收 1 个参数。
 
 ```java
-public void setDaemon(boolean)
+public void setDaemon(boolean daemon)
 ```
 
 > 规范原文：Changes the daemon status of this thread group. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception. A daemon thread group is automatically destroyed when its last thread is stopped or its last thread group is destroyed

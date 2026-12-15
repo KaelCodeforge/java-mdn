@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `copy` 是静态方法，接收 2 个参数。
 
 ```java
-public static void copy(java.util.List<? super T>, java.util.List<? extends T>)
+public static void copy(java.util.List<? super T> dest, java.util.List<? extends T> src)
 ```
 
 > 规范原文：Copies all of the elements from one list into another. After the operation, the index of each copied element in the destination list will be identical to its index in the source list. The destination list must be at least as long as the source list. If it is longer, the remaining elements in the destination list are unaffected. This method runs in linear time
@@ -19,8 +19,6 @@ public static void copy(java.util.List<? super T>, java.util.List<? extends T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the lists</dd>
 <dt><code>dest</code></dt>
 <dd>The destination list</dd>
 <dt><code>src</code></dt>

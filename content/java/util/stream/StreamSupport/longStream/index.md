@@ -11,8 +11,8 @@ generated: true
 `StreamSupport` 的 `longStream` 是静态方法，接收 2 个参数，返回 `LongStream`，共 2 个重载。
 
 ```java
-public static LongStream longStream(java.util.Spliterator.OfLong, boolean)
-public static LongStream longStream(java.util.function.Supplier<? extends java.util.Spliterator.OfLong>, int, boolean)
+public static LongStream longStream(java.util.Spliterator.OfLong spliterator, boolean parallel)
+public static LongStream longStream(java.util.function.Supplier<? extends java.util.Spliterator.OfLong> supplier, int characteristics, boolean parallel)
 ```
 
 > 规范原文：Creates a new sequential or parallel LongStream from a Spliterator.OfLong. The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be &lt;a href="../Spliterator.html#binding"&gt;late-binding&lt;/a&gt;. Otherwise, boolean) s…

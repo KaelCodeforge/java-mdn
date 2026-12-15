@@ -8,13 +8,13 @@ compat: java.lang.String#contentEquals
 `String` 的 **`contentEquals()`** 方法把本字符串与另一个字符序列（`String`、`StringBuilder`、`StringBuffer`、任何 `CharSequence`）的**内容**逐字符比较，返回是否完全相同，共有两个重载。
 
 ```java
-public boolean contentEquals(CharSequence cs)
-public boolean contentEquals(StringBuffer sb)
+public boolean contentEquals(CharSequence str)
+public boolean contentEquals(StringBuffer str)
 ```
 
 ## 返回值
 
-`boolean`：内容完全相同为 `true`。`cs` 为 `null` 抛 `NullPointerException`（不论声明成 `String` 还是 `StringBuilder`，参数为 null 都直接崩）。
+`boolean`：内容完全相同为 `true`。`str` 为 `null` 抛 `NullPointerException`（不论声明成 `String` 还是 `StringBuilder`，参数为 null 都直接崩）。
 
 `equals` 只能比 `String`：`"abc".equals(stringBuilder)` 永远是 `false`，因为参数不是 `String`。`contentEquals` 补的正是这个缺口——它只看字符内容，不看对方是什么类。
 
@@ -40,7 +40,7 @@ public boolean contentEquals(StringBuffer sb)
 <span id="contentEquals-CharSequence"></span>
 
 ```java
-public boolean contentEquals(CharSequence cs)
+public boolean contentEquals(CharSequence str)
 ```
 
 接受任意 `CharSequence` 实现，是最通用的版本。`StringBuilder`、`CharBuffer` 等都走它；如上表所示，这条路径不对 `StringBuilder` 加锁——如果别的线程正在改这个对象，逐字符读可能读到「一半旧一半新」的混合状态，比较结果没有意义。
@@ -92,18 +92,18 @@ System.out.println("\"\".contentEquals(\"\") -> " + "".contentEquals(""));
 <span id="contentEquals-StringBuffer"></span>
 
 ```java
-public boolean contentEquals(StringBuffer sb)
+public boolean contentEquals(StringBuffer str)
 ```
 
 专为 `StringBuffer` 保留的重载。`StringBuffer` 同时也是 `CharSequence`，两个重载都会对它同步读取、拿到一致的内容快照；把参数声明成具体类型，意义在重载解析和表达意图——也避免在 API 里传 `null` 时纠结选哪个重载（两个都会抛 `NullPointerException`）。
 
 同步的细节：
 
-- 读取过程在 `sb` 上加锁，期间其他线程对这个 buffer 的 `append` / `insert` / `setLength` 会等待，不会出现「前半段旧、后半段新」的撕裂状态。
+- 读取过程在 `str` 上加锁，期间其他线程对这个 buffer 的 `append` / `insert` / `setLength` 会等待，不会出现「前半段旧、后半段新」的撕裂状态。
 - 反过来，如果这个 buffer 是热点共享对象，比较也会短暂阻塞其他写线程。
-- 锁只覆盖比较过程。`contentEquals` 返回之后，`sb` 完全可能已经被改掉——需要「比较 + 后续操作」整体一致的话，锁要自己在外面加。
+- 锁只覆盖比较过程。`contentEquals` 返回之后，`str` 完全可能已经被改掉——需要「比较 + 后续操作」整体一致的话，锁要自己在外面加。
 
-与 `sb.toString().equals(s)` 的区别：`toString()` 会复制一份字符数组（多一次 O(n) 的内存分配），`contentEquals` 直接读 `StringBuffer` 内部的字符数组，不复制。要拿「当时的快照」留着以后用，仍然得 `toString()`。
+与先 `str.toString()` 再 `equals` 的区别：`toString()` 会复制一份字符数组（多一次 O(n) 的内存分配），`contentEquals` 直接读 `StringBuffer` 内部的字符数组，不复制。要拿「当时的快照」留着以后用，仍然得 `toString()`。
 
 <!-- doctest java/lang/String/Compare.java#ce-sb-basic -->
 ```java

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `toUpperCase` 是静态方法，接收 1 个参数，返回 `char`，共 2 个重载。
 
 ```java
-public static char toUpperCase(char)
-public static int toUpperCase(int)
+public static char toUpperCase(char ch)
+public static int toUpperCase(int codePoint)
 ```
 
 > 规范原文：Converts the character argument to uppercase using case mapping information from the UnicodeData file. Note that Character.isUpperCase(Character.toUpperCase(ch)) does not always return true for some ranges of characters, particularly those that are symbols or ideographs. In general, String#toUpperCase() should be used to map characters to uppercase. String case mapping methods have several benefit…

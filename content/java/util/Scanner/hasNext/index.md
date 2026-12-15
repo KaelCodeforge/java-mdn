@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public boolean hasNext()
-public boolean hasNext(java.util.regex.Pattern)
-public boolean hasNext(String)
+public boolean hasNext(java.util.regex.Pattern pattern)
+public boolean hasNext(String pattern)
 ```
 
 > 规范原文：Returns true if this scanner has another token in its input. This method may block while waiting for input to scan. The scanner does not advance past any input

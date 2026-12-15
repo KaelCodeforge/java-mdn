@@ -9,7 +9,7 @@ generated: true
 `Hashtable` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean contains(Object)
+public boolean contains(Object value)
 ```
 
 > 规范原文：Tests if some key maps into the specified value in this hashtable. This operation is more expensive than the #containsKey containsKey method. Note that this method is identical in functionality to containsValue, (which is part of the Map interface in the collections framework)

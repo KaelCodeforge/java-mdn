@@ -11,7 +11,7 @@ generated: true
 `Consumer` 的 `andThen` 是实例方法，接收 1 个参数，返回 `Consumer<T>`。
 
 ```java
-public Consumer<T> andThen(java.util.function.Consumer<? super T>)
+public Consumer<T> andThen(java.util.function.Consumer<? super T> consumer)
 ```
 
 > 规范原文：Performs this operation on the given argument
@@ -21,7 +21,7 @@ public Consumer<T> andThen(java.util.function.Consumer<? super T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>t</code></dt>
+<dt><code>consumer</code></dt>
 <dd>the input argument</dd>
 </dl>
 

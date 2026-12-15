@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public File directory()
-public ProcessBuilder directory(java.io.File)
+public ProcessBuilder directory(java.io.File directory)
 ```
 
 > 规范原文：Returns this process builder's working directory. Subprocesses subsequently started by this object's #start() method will use this as their working directory. The returned value may be null -- this means to use the working directory of the current Java process, usually the directory named by the system property user.dir, as the working directory of the child process

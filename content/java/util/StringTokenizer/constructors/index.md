@@ -9,9 +9,9 @@ generated: true
 `StringTokenizer` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
 
 ```java
-public StringTokenizer(String)
-public StringTokenizer(String, String)
-public StringTokenizer(String, String, boolean)
+public StringTokenizer(String str)
+public StringTokenizer(String str, String delim)
+public StringTokenizer(String str, String delim, boolean returnDelims)
 ```
 
 > 规范原文：Constructs a string tokenizer for the specified string. The tokenizer uses the default delimiter set, which is " t n r f": the space character, the tab character, the newline character, the carriage-return character, and the form-feed character. Delimiter characters themselves will not be treated as tokens

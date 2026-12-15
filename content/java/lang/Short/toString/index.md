@@ -10,12 +10,21 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(short)
+public static String toString(short value)
 ```
 
 > 规范原文：Returns a String object representing this Short's value. The value is converted to signed decimal representation and returned as a string, exactly as if the short value were given as an argument to the java.lang.Short#toString(short) method
 
 > 其余重载：A constant holding the maximum value a short can have, 2&lt;sup&gt;15&lt;/sup&gt;-1
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

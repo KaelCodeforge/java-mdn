@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `exit` 是实例方法，接收 1 个参数。
 
 ```java
-public void exit(int)
+public void exit(int status)
 ```
 
 > 规范原文：Terminates the currently running Java virtual machine by initiating its shutdown sequence. This method never returns normally. The argument serves as a status code; by convention, a nonzero status code indicates abnormal termination. The virtual machine's shutdown sequence consists of two phases. In the first phase all registered hooks, if any, are started in some unspecified order and allowed to…

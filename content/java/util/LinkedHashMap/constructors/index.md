@@ -10,10 +10,10 @@ generated: true
 
 ```java
 public LinkedHashMap()
-public LinkedHashMap(java.util.Map<? extends K, ? extends V>)
-public LinkedHashMap(int)
-public LinkedHashMap(int, float)
-public LinkedHashMap(int, float, boolean)
+public LinkedHashMap(java.util.Map<? extends K, ? extends V> map)
+public LinkedHashMap(int initialCapacity)
+public LinkedHashMap(int initialCapacity, float loadFactor)
+public LinkedHashMap(int initialCapacity, float loadFactor, boolean accessOrder)
 ```
 
 > 规范原文：Constructs an empty insertion-ordered LinkedHashMap instance with the default initial capacity (16) and load factor (0.75)
@@ -27,6 +27,8 @@ public LinkedHashMap(int, float, boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity</dd>
 <dt><code>loadFactor</code></dt>

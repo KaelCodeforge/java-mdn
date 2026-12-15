@@ -9,7 +9,7 @@ generated: true
 `AbstractQueue` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean addAll(java.util.Collection<? extends E>)
+public boolean addAll(java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：Adds all of the elements in the specified collection to this queue. Attempts to addAll of a queue to itself result in IllegalArgumentException. Further, the behavior of this operation is undefined if the specified collection is modified while the operation is in progress. This implementation iterates over the specified collection, and adds each element returned by the iterator to this queue, in tu…
@@ -19,7 +19,7 @@ public boolean addAll(java.util.Collection<? extends E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>collection containing elements to be added to this queue</dd>
 </dl>
 

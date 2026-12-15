@@ -9,7 +9,7 @@ generated: true
 `EnumSet` 的 `range` 是静态方法，接收 2 个参数，返回 `EnumSet<E>`。
 
 ```java
-public static EnumSet<E> range(E, E)
+public static EnumSet<E> range(E from, E to)
 ```
 
 > 规范原文：Creates an enum set initially containing all of the elements in the range defined by the two specified endpoints. The returned set will contain the endpoints themselves, which may be identical but must not be out of order
@@ -19,8 +19,6 @@ public static EnumSet<E> range(E, E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>The class of the parameter elements and of the set</dd>
 <dt><code>from</code></dt>
 <dd>the first element in the range</dd>
 <dt><code>to</code></dt>

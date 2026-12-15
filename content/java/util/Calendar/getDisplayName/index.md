@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `getDisplayName` 是实例方法，接收 3 个参数，返回 `String`。
 
 ```java
-public String getDisplayName(int, int, java.util.Locale)
+public String getDisplayName(int field, int style, java.util.Locale locale)
 ```
 
 > 规范原文：Returns the string representation of the calendar field value in the given style and locale. If no string representation is applicable, null is returned. This method calls get(field) to get the calendar field value if the string representation is applicable to the given calendar field. For example, if this Calendar is a GregorianCalendar and its date is 2005-01-01, then the string representation o…

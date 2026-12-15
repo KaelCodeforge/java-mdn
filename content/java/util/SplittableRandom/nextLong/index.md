@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public long nextLong()
-public long nextLong(long)
-public long nextLong(long, long)
+public long nextLong(long bound)
+public long nextLong(long origin, long bound)
 ```
 
 > 规范原文：Returns a pseudorandom long value

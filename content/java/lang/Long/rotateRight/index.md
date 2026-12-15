@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `rotateRight` 是静态方法，接收 2 个参数，返回 `long`。
 
 ```java
-public static long rotateRight(long, int)
+public static long rotateRight(long value, int distance)
 ```
 
 > 规范原文：Returns the value obtained by rotating the two's complement binary representation of the specified long value right by the specified number of bits. (Bits shifted out of the right hand, or low-order, side reenter on the left, or high-order.) Note that right rotation with a negative distance is equivalent to left rotation: rotateRight(val, -distance) == rotateLeft(val, distance). Note also that rot…
@@ -19,7 +19,7 @@ public static long rotateRight(long, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose bits are to be rotated right</dd>
 <dt><code>distance</code></dt>
 <dd>the number of bit positions to rotate right</dd>

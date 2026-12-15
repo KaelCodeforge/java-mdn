@@ -9,8 +9,17 @@ generated: true
 `System` 的 `mapLibraryName` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String mapLibraryName(String)
+public static String mapLibraryName(String libname)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>libname</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

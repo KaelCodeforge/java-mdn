@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public UnknownError()
-public UnknownError(String)
+public UnknownError(String str)
 ```
 
 > 规范原文：Thrown when an unknown but serious exception has occurred in the Java Virtual Machine
@@ -22,7 +22,7 @@ public UnknownError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

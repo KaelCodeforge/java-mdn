@@ -6,11 +6,24 @@ generated: true
 
 # collect()
 
-`DoubleStream` 的 `collect` 是实例方法，接收 4 个参数，返回 `R`。
+`DoubleStream` 的 `collect` 是实例方法，接收 3 个参数，返回 `R`。
 
 ```java
-public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjDoubleConsumer<R>, java.util.function.BiConsumer<R, R>)
+public abstract R collect(java.util.function.Supplier<R> supplier, java.util.function.ObjDoubleConsumer<R> accumulator, java.util.function.BiConsumer<R, R> combiner)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>supplier</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>accumulator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>combiner</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

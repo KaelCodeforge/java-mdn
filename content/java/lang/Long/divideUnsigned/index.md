@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `divideUnsigned` 是静态方法，接收 2 个参数，返回 `long`。
 
 ```java
-public static long divideUnsigned(long, long)
+public static long divideUnsigned(long dividend, long divisor)
 ```
 
 > 规范原文：Returns the unsigned quotient of dividing the first argument by the second where each argument and the result is interpreted as an unsigned value. Note that in two's complement arithmetic, the three other basic arithmetic operations of add, subtract, and multiply are bit-wise identical if the two operands are regarded as both being signed or both being unsigned. Therefore separate addUnsigned, etc…

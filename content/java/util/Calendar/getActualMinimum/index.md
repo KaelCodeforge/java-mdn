@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `getActualMinimum` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int getActualMinimum(int)
+public int getActualMinimum(int field)
 ```
 
 > 规范原文：Returns the minimum value that the specified calendar field could have, given the time value of this Calendar. The default implementation of this method uses an iterative algorithm to determine the actual minimum value for the calendar field. Subclasses should, if possible, override this with a more efficient implementation - in many cases, they can simply return getMinimum()

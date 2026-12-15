@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public LongStream longs()
-public LongStream longs(long)
-public LongStream longs(long, long)
-public LongStream longs(long, long, long)
+public LongStream longs(long streamSize)
+public LongStream longs(long randomNumberOrigin, long randomNumberBound)
+public LongStream longs(long streamSize, long randomNumberOrigin, long randomNumberBound)
 ```
 
 > 规范原文：Returns an effectively unlimited stream of pseudorandom long values. A pseudorandom long value is generated as if it's the result of calling the method #nextLong()

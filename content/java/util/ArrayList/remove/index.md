@@ -8,8 +8,8 @@ compat: java.util.ArrayList#remove
 `ArrayList` 的 **`remove`** 有两个重载，一个是**按下标删**（返回被删的元素），一个是**按值删**（返回是否删到了）。名字一样、参数类型不同，选错重载是 `ArrayList` 最常见的 bug 来源。
 
 ```java
-public boolean remove(Object)
-public E remove(int)
+public boolean remove(Object obj)
+public E remove(int index)
 ```
 
 在 `List<Integer>` 上写 `list.remove(1)`，删掉的是**下标 1**，不是值为 1 的元素。想按值删必须把 `int` 装成 `Integer`：`list.remove(Integer.valueOf(1))`。
@@ -17,7 +17,7 @@ public E remove(int)
 ## 参数
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>要删的元素值。删的是<strong>第一个</strong> <code>equals</code> 相等的元素；不存在就什么都不做。因为参数类型是 <code>Object</code>，传 <code>null</code> 合法——删的是列表里第一个 <code>null</code>。</dd>
 <dt><code>index</code></dt>
 <dd>要删的位置，取值 <code>0..size() - 1</code>。后面的元素整体前移一位。</dd>

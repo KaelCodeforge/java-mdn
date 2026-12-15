@@ -9,10 +9,21 @@ generated: true
 `AbstractList` 的 `subList` 是实例方法，接收 2 个参数，返回 `List<E>`。
 
 ```java
-public List<E> subList(int, int)
+public List<E> subList(int fromIndex, int toIndex)
 ```
 
 > 规范原文：This implementation returns a list that subclasses AbstractList. The subclass stores, in private fields, the offset of the subList within the backing list, the size of the subList (which can change over its lifetime), and the expected modCount value of the backing list. There are two variants of the subclass, one of which implements RandomAccess. If this list implements RandomAccess the returned l…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>fromIndex</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>toIndex</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

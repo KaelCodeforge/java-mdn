@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public LinkageError()
-public LinkageError(String)
-public LinkageError(String, Throwable)
+public LinkageError(String str)
+public LinkageError(String str, Throwable cause)
 ```
 
 > 规范原文：Subclasses of LinkageError indicate that a class has some dependency on another class; however, the latter class has incompatibly changed after the compilation of the former class
@@ -25,7 +25,7 @@ public LinkageError(String, Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>cause</code></dt>
 <dd>the cause, may be null</dd>

@@ -9,7 +9,7 @@ generated: true
 `LongStream` 的 `rangeClosed` 是静态方法，接收 2 个参数，返回 `LongStream`。
 
 ```java
-public static LongStream rangeClosed(long, long)
+public static LongStream rangeClosed(long startInclusive, long endInclusive)
 ```
 
 > 规范原文：Returns a sequential ordered LongStream from startInclusive (inclusive) to endInclusive (inclusive) by an incremental step of 1

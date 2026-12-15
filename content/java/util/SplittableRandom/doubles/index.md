@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public DoubleStream doubles()
-public DoubleStream doubles(double, double)
-public DoubleStream doubles(long)
-public DoubleStream doubles(long, double, double)
+public DoubleStream doubles(double randomNumberOrigin, double randomNumberBound)
+public DoubleStream doubles(long streamSize)
+public DoubleStream doubles(long streamSize, double randomNumberOrigin, double randomNumberBound)
 ```
 
 > 规范原文：Returns an effectively unlimited stream of pseudorandom double values from this generator and/or one split from it; each value is between zero (inclusive) and one (exclusive)

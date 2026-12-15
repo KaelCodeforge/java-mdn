@@ -9,8 +9,8 @@ generated: true
 `SecurityManager` 的 `checkMulticast` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void checkMulticast(java.net.InetAddress)
-public void checkMulticast(java.net.InetAddress, byte)
+public void checkMulticast(java.net.InetAddress maddr)
+public void checkMulticast(java.net.InetAddress maddr, byte ttl)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to use (join/leave/send/receive) IP multicast. This method calls checkPermission with the java.net.SocketPermission(maddr.getHostAddress(), "accept,connect") permission. If you override this method, then you should make a call to super.checkMulticast at the point the overridden method would normally throw an exception

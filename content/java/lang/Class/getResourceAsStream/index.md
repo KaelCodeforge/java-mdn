@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getResourceAsStream` 是实例方法，接收 1 个参数，返回 `InputStream`。
 
 ```java
-public InputStream getResourceAsStream(String)
+public InputStream getResourceAsStream(String name)
 ```
 
 > 规范原文：Finds a resource with a given name. The rules for searching resources associated with a given class are implemented by the defining loader of the class. This method delegates to this object's class loader. If this object was loaded by the bootstrap class loader, the method delegates to ClassLoader#getSystemResourceAsStream. Before delegation, an absolute resource name is constructed from the given…

@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `highSurrogate` 是静态方法，接收 1 个参数，返回 `char`。
 
 ```java
-public static char highSurrogate(int)
+public static char highSurrogate(int codePoint)
 ```
 
 > 规范原文：Returns the leading surrogate (a &lt;a href="http://www.unicode.org/glossary/#high_surrogate_code_unit"&gt; high surrogate code unit&lt;/a&gt;) of the &lt;a href="http://www.unicode.org/glossary/#surrogate_pair"&gt; surrogate pair&lt;/a&gt; representing the specified supplementary character (Unicode code point) in the UTF-16 encoding. If the specified character is not a &lt;a href="Character.html#…

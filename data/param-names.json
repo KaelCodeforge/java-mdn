@@ -1,0 +1,1923 @@
+{
+ "java.lang.Appendable|public abstract Appendable append(CharSequence)": [
+  "csq"
+ ],
+ "java.lang.Appendable|public abstract Appendable append(CharSequence, int, int)": [
+  "csq",
+  "start",
+  "end"
+ ],
+ "java.lang.Appendable|public abstract Appendable append(char)": [
+  "c"
+ ],
+ "java.lang.Boolean|public Boolean(boolean)": [
+  "value"
+ ],
+ "java.lang.Byte|public Byte(byte)": [
+  "value"
+ ],
+ "java.lang.Byte|public static String toString(byte)": [
+  "b"
+ ],
+ "java.lang.CharSequence|public abstract CharSequence subSequence(int, int)": [
+  "start",
+  "end"
+ ],
+ "java.lang.CharSequence|public abstract char charAt(int)": [
+  "index"
+ ],
+ "java.lang.Character|public Character(char)": [
+  "value"
+ ],
+ "java.lang.Character|public boolean equals(Object)": [
+  "obj"
+ ],
+ "java.lang.Character|public static char reverseBytes(char)": [
+  "ch"
+ ],
+ "java.lang.Class|public A getAnnotation(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Class|public A getDeclaredAnnotation(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Class|public A[] getAnnotationsByType(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Class|public A[] getDeclaredAnnotationsByType(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Class|public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation>)": [
+  "annotationClass"
+ ],
+ "java.lang.Class|public boolean isAssignableFrom(Class<?>)": [
+  "cls"
+ ],
+ "java.lang.Class|public boolean isInstance(Object)": [
+  "obj"
+ ],
+ "java.lang.Compiler|public static Object command(Object)": [
+  "any"
+ ],
+ "java.lang.Compiler|public static boolean compileClass(Class<?>)": [
+  "clazz"
+ ],
+ "java.lang.Compiler|public static boolean compileClasses(String)": [
+  "string"
+ ],
+ "java.lang.Double|public Double(double)": [
+  "value"
+ ],
+ "java.lang.Double|public static double longBitsToDouble(long)": [
+  "bits"
+ ],
+ "java.lang.Double|public static long doubleToRawLongBits(double)": [
+  "value"
+ ],
+ "java.lang.EnumConstantNotPresentException|public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum>, String)": [
+  "enumType",
+  "constantName"
+ ],
+ "java.lang.Enum|public int compareTo(E)": [
+  "o"
+ ],
+ "java.lang.Float|public Float(float)": [
+  "value"
+ ],
+ "java.lang.Float|public static float intBitsToFloat(int)": [
+  "bits"
+ ],
+ "java.lang.Float|public static int floatToRawIntBits(float)": [
+  "value"
+ ],
+ "java.lang.Long|public Long(long)": [
+  "value"
+ ],
+ "java.lang.Long|public static long highestOneBit(long)": [
+  "i"
+ ],
+ "java.lang.Math|public static double sin(double)": [
+  "a"
+ ],
+ "java.lang.Package|public A getAnnotation(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Package|public A getDeclaredAnnotation(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Package|public A[] getAnnotationsByType(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Package|public A[] getDeclaredAnnotationsByType(Class<A>)": [
+  "annotationClass"
+ ],
+ "java.lang.Package|public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation>)": [
+  "annotationClass"
+ ],
+ "java.lang.Readable|public abstract int read(java.nio.CharBuffer)": [
+  "cb"
+ ],
+ "java.lang.RuntimePermission|public RuntimePermission(String)": [
+  "name"
+ ],
+ "java.lang.Runtime|public void traceInstructions(boolean)": [
+  "on"
+ ],
+ "java.lang.Runtime|public void traceMethodCalls(boolean)": [
+  "on"
+ ],
+ "java.lang.Short|public Short(short)": [
+  "value"
+ ],
+ "java.lang.Short|public static String toString(short)": [
+  "s"
+ ],
+ "java.lang.Short|public static short reverseBytes(short)": [
+  "i"
+ ],
+ "java.lang.StrictMath|public static double IEEEremainder(double, double)": [
+  "f1",
+  "f2"
+ ],
+ "java.lang.StrictMath|public static double acos(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double asin(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double atan(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double atan2(double, double)": [
+  "y",
+  "x"
+ ],
+ "java.lang.StrictMath|public static double cbrt(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double copySign(double, double)": [
+  "magnitude",
+  "sign"
+ ],
+ "java.lang.StrictMath|public static double cos(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double cosh(double)": [
+  "x"
+ ],
+ "java.lang.StrictMath|public static double exp(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double expm1(double)": [
+  "x"
+ ],
+ "java.lang.StrictMath|public static double hypot(double, double)": [
+  "x",
+  "y"
+ ],
+ "java.lang.StrictMath|public static double log(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double log10(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double log1p(double)": [
+  "x"
+ ],
+ "java.lang.StrictMath|public static double pow(double, double)": [
+  "a",
+  "b"
+ ],
+ "java.lang.StrictMath|public static double sin(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double sinh(double)": [
+  "x"
+ ],
+ "java.lang.StrictMath|public static double sqrt(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double tan(double)": [
+  "a"
+ ],
+ "java.lang.StrictMath|public static double tanh(double)": [
+  "x"
+ ],
+ "java.lang.StringBuffer|public CharSequence subSequence(int, int)": [
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuffer|public String substring(int)": [
+  "start"
+ ],
+ "java.lang.StringBuffer|public String substring(int, int)": [
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(CharSequence)": [
+  "s"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(CharSequence, int, int)": [
+  "s",
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(Object)": [
+  "obj"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(String)": [
+  "str"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(StringBuffer)": [
+  "sb"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(char)": [
+  "c"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(char[], int, int)": [
+  "str",
+  "offset",
+  "len"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(double)": [
+  "d"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(float)": [
+  "f"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(int)": [
+  "i"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(long)": [
+  "lng"
+ ],
+ "java.lang.StringBuffer|public StringBuffer appendCodePoint(int)": [
+  "codePoint"
+ ],
+ "java.lang.StringBuffer|public StringBuffer delete(int, int)": [
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuffer|public StringBuffer deleteCharAt(int)": [
+  "index"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, CharSequence)": [
+  "dstOffset",
+  "s"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, CharSequence, int, int)": [
+  "dstOffset",
+  "s",
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, Object)": [
+  "offset",
+  "obj"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, String)": [
+  "offset",
+  "str"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, boolean)": [
+  "offset",
+  "b"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, char)": [
+  "offset",
+  "c"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, char[])": [
+  "offset",
+  "str"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, char[], int, int)": [
+  "index",
+  "str",
+  "offset",
+  "len"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, double)": [
+  "offset",
+  "d"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, float)": [
+  "offset",
+  "f"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, int)": [
+  "offset",
+  "i"
+ ],
+ "java.lang.StringBuffer|public StringBuffer insert(int, long)": [
+  "offset",
+  "l"
+ ],
+ "java.lang.StringBuffer|public StringBuffer replace(int, int, String)": [
+  "start",
+  "end",
+  "str"
+ ],
+ "java.lang.StringBuffer|public char charAt(int)": [
+  "index"
+ ],
+ "java.lang.StringBuffer|public int codePointAt(int)": [
+  "index"
+ ],
+ "java.lang.StringBuffer|public int codePointBefore(int)": [
+  "index"
+ ],
+ "java.lang.StringBuffer|public int codePointCount(int, int)": [
+  "beginIndex",
+  "endIndex"
+ ],
+ "java.lang.StringBuffer|public int indexOf(String)": [
+  "str"
+ ],
+ "java.lang.StringBuffer|public int indexOf(String, int)": [
+  "str",
+  "fromIndex"
+ ],
+ "java.lang.StringBuffer|public int lastIndexOf(String)": [
+  "str"
+ ],
+ "java.lang.StringBuffer|public int lastIndexOf(String, int)": [
+  "str",
+  "fromIndex"
+ ],
+ "java.lang.StringBuffer|public int offsetByCodePoints(int, int)": [
+  "index",
+  "codePointOffset"
+ ],
+ "java.lang.StringBuffer|public void ensureCapacity(int)": [
+  "minimumCapacity"
+ ],
+ "java.lang.StringBuffer|public void getChars(int, int, char[], int)": [
+  "srcBegin",
+  "srcEnd",
+  "dst",
+  "dstBegin"
+ ],
+ "java.lang.StringBuffer|public void setCharAt(int, char)": [
+  "index",
+  "ch"
+ ],
+ "java.lang.StringBuffer|public void setLength(int)": [
+  "newLength"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(CharSequence)": [
+  "s"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(CharSequence, int, int)": [
+  "s",
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(Object)": [
+  "obj"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(String)": [
+  "str"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(StringBuffer)": [
+  "sb"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(char)": [
+  "c"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(char[])": [
+  "str"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(char[], int, int)": [
+  "str",
+  "offset",
+  "len"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(double)": [
+  "d"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(float)": [
+  "f"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(int)": [
+  "i"
+ ],
+ "java.lang.StringBuilder|public StringBuilder append(long)": [
+  "lng"
+ ],
+ "java.lang.StringBuilder|public StringBuilder appendCodePoint(int)": [
+  "codePoint"
+ ],
+ "java.lang.StringBuilder|public StringBuilder delete(int, int)": [
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuilder|public StringBuilder deleteCharAt(int)": [
+  "index"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, CharSequence)": [
+  "dstOffset",
+  "s"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, CharSequence, int, int)": [
+  "dstOffset",
+  "s",
+  "start",
+  "end"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, Object)": [
+  "offset",
+  "obj"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, String)": [
+  "offset",
+  "str"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, boolean)": [
+  "offset",
+  "b"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, char)": [
+  "offset",
+  "c"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, char[])": [
+  "offset",
+  "str"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, char[], int, int)": [
+  "index",
+  "str",
+  "offset",
+  "len"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, double)": [
+  "offset",
+  "d"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, float)": [
+  "offset",
+  "f"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, int)": [
+  "offset",
+  "i"
+ ],
+ "java.lang.StringBuilder|public StringBuilder insert(int, long)": [
+  "offset",
+  "l"
+ ],
+ "java.lang.StringBuilder|public StringBuilder replace(int, int, String)": [
+  "start",
+  "end",
+  "str"
+ ],
+ "java.lang.StringBuilder|public int indexOf(String)": [
+  "str"
+ ],
+ "java.lang.StringBuilder|public int indexOf(String, int)": [
+  "str",
+  "fromIndex"
+ ],
+ "java.lang.StringBuilder|public int lastIndexOf(String)": [
+  "str"
+ ],
+ "java.lang.StringBuilder|public int lastIndexOf(String, int)": [
+  "str",
+  "fromIndex"
+ ],
+ "java.lang.System|public static String mapLibraryName(String)": [
+  "libname"
+ ],
+ "java.lang.System|public static int identityHashCode(Object)": [
+  "x"
+ ],
+ "java.lang.System|public static void arraycopy(Object, int, Object, int, int)": [
+  "src",
+  "srcPos",
+  "dest",
+  "destPos",
+  "length"
+ ],
+ "java.lang.Thread|public static boolean holdsLock(Object)": [
+  "obj"
+ ],
+ "java.lang.Thread|public static void sleep(long)": [
+  "millis"
+ ],
+ "java.lang.TypeNotPresentException|public TypeNotPresentException(String, Throwable)": [
+  "typeName",
+  "cause"
+ ],
+ "java.util.AbstractCollection|public T[] toArray(T[])": [
+  "a"
+ ],
+ "java.util.AbstractCollection|public boolean add(E)": [
+  "e"
+ ],
+ "java.util.AbstractCollection|public boolean addAll(java.util.Collection<? extends E>)": [
+  "c"
+ ],
+ "java.util.AbstractCollection|public boolean contains(Object)": [
+  "o"
+ ],
+ "java.util.AbstractCollection|public boolean containsAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.AbstractCollection|public boolean remove(Object)": [
+  "o"
+ ],
+ "java.util.AbstractCollection|public boolean removeAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.AbstractCollection|public boolean retainAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.AbstractList|public E remove(int)": [
+  "index"
+ ],
+ "java.util.AbstractList|public E set(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.AbstractList|public List<E> subList(int, int)": [
+  "fromIndex",
+  "toIndex"
+ ],
+ "java.util.AbstractList|public ListIterator<E> listIterator(int)": [
+  "index"
+ ],
+ "java.util.AbstractList|public abstract E get(int)": [
+  "index"
+ ],
+ "java.util.AbstractList|public boolean addAll(int, java.util.Collection<? extends E>)": [
+  "index",
+  "c"
+ ],
+ "java.util.AbstractList|public int indexOf(Object)": [
+  "o"
+ ],
+ "java.util.AbstractList|public int lastIndexOf(Object)": [
+  "o"
+ ],
+ "java.util.AbstractList|public void add(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.AbstractMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.AbstractMap|public V put(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.AbstractMap|public V remove(Object)": [
+  "key"
+ ],
+ "java.util.AbstractMap|public boolean containsKey(Object)": [
+  "key"
+ ],
+ "java.util.AbstractMap|public boolean containsValue(Object)": [
+  "value"
+ ],
+ "java.util.AbstractMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.AbstractSequentialList|public E get(int)": [
+  "index"
+ ],
+ "java.util.AbstractSequentialList|public E remove(int)": [
+  "index"
+ ],
+ "java.util.AbstractSequentialList|public E set(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.AbstractSequentialList|public abstract ListIterator<E> listIterator(int)": [
+  "index"
+ ],
+ "java.util.AbstractSequentialList|public boolean addAll(int, java.util.Collection<? extends E>)": [
+  "index",
+  "c"
+ ],
+ "java.util.AbstractSequentialList|public void add(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.ArrayList|public ArrayList(int)": [
+  "initialCapacity"
+ ],
+ "java.util.ArrayList|public List<E> subList(int, int)": [
+  "fromIndex",
+  "toIndex"
+ ],
+ "java.util.ArrayList|public ListIterator<E> listIterator(int)": [
+  "index"
+ ],
+ "java.util.ArrayList|public boolean removeIf(java.util.function.Predicate<? super E>)": [
+  "filter"
+ ],
+ "java.util.ArrayList|public int indexOf(Object)": [
+  "o"
+ ],
+ "java.util.ArrayList|public int lastIndexOf(Object)": [
+  "o"
+ ],
+ "java.util.ArrayList|public void forEach(java.util.function.Consumer<? super E>)": [
+  "action"
+ ],
+ "java.util.ArrayList|public void replaceAll(java.util.function.UnaryOperator<E>)": [
+  "operator"
+ ],
+ "java.util.ArrayList|public void sort(java.util.Comparator<? super E>)": [
+  "c"
+ ],
+ "java.util.Calendar|public abstract int getGreatestMinimum(int)": [
+  "field"
+ ],
+ "java.util.Calendar|public abstract int getLeastMaximum(int)": [
+  "field"
+ ],
+ "java.util.Calendar|public abstract int getMaximum(int)": [
+  "field"
+ ],
+ "java.util.Calendar|public abstract int getMinimum(int)": [
+  "field"
+ ],
+ "java.util.Calendar|public abstract void add(int, int)": [
+  "field",
+  "amount"
+ ],
+ "java.util.Calendar|public void roll(int, int)": [
+  "field",
+  "amount"
+ ],
+ "java.util.Collections|public static Map<K, V> checkedMap(java.util.Map<K, V>, Class<K>, Class<V>)": [
+  "m",
+  "keyType",
+  "valueType"
+ ],
+ "java.util.Collections|public static Map<K, V> synchronizedMap(java.util.Map<K, V>)": [
+  "m"
+ ],
+ "java.util.Collections|public static Map<K, V> unmodifiableMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.Collections|public static NavigableMap<K, V> checkedNavigableMap(java.util.NavigableMap<K, V>, Class<K>, Class<V>)": [
+  "m",
+  "keyType",
+  "valueType"
+ ],
+ "java.util.Collections|public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V>)": [
+  "m"
+ ],
+ "java.util.Collections|public static NavigableMap<K, V> unmodifiableNavigableMap(java.util.NavigableMap<K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.Collections|public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean>)": [
+  "map"
+ ],
+ "java.util.Collections|public static SortedMap<K, V> checkedSortedMap(java.util.SortedMap<K, V>, Class<K>, Class<V>)": [
+  "m",
+  "keyType",
+  "valueType"
+ ],
+ "java.util.Collections|public static SortedMap<K, V> synchronizedSortedMap(java.util.SortedMap<K, V>)": [
+  "m"
+ ],
+ "java.util.Collections|public static SortedMap<K, V> unmodifiableSortedMap(java.util.SortedMap<K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.Collection|public abstract T[] toArray(T[])": [
+  "a"
+ ],
+ "java.util.Collection|public abstract boolean add(E)": [
+  "e"
+ ],
+ "java.util.Collection|public abstract boolean addAll(java.util.Collection<? extends E>)": [
+  "c"
+ ],
+ "java.util.Collection|public abstract boolean contains(Object)": [
+  "o"
+ ],
+ "java.util.Collection|public abstract boolean containsAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.Collection|public abstract boolean equals(Object)": [
+  "o"
+ ],
+ "java.util.Collection|public abstract boolean remove(Object)": [
+  "o"
+ ],
+ "java.util.Collection|public abstract boolean removeAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.Collection|public abstract boolean retainAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.Comparator|public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>)": [
+  "keyExtractor"
+ ],
+ "java.util.Comparator|public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)": [
+  "keyExtractor",
+  "keyComparator"
+ ],
+ "java.util.Comparator|public abstract boolean equals(Object)": [
+  "obj"
+ ],
+ "java.util.Comparator|public abstract int compare(T, T)": [
+  "o1",
+  "o2"
+ ],
+ "java.util.Comparator|public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>)": [
+  "keyExtractor"
+ ],
+ "java.util.Comparator|public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)": [
+  "keyExtractor",
+  "keyComparator"
+ ],
+ "java.util.Deque|public abstract boolean add(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract boolean contains(Object)": [
+  "o"
+ ],
+ "java.util.Deque|public abstract boolean offer(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract boolean offerFirst(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract boolean offerLast(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract boolean remove(Object)": [
+  "o"
+ ],
+ "java.util.Deque|public abstract boolean removeFirstOccurrence(Object)": [
+  "o"
+ ],
+ "java.util.Deque|public abstract boolean removeLastOccurrence(Object)": [
+  "o"
+ ],
+ "java.util.Deque|public abstract void addFirst(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract void addLast(E)": [
+  "e"
+ ],
+ "java.util.Deque|public abstract void push(E)": [
+  "e"
+ ],
+ "java.util.Dictionary|public abstract V get(Object)": [
+  "key"
+ ],
+ "java.util.Dictionary|public abstract V put(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.Dictionary|public abstract V remove(Object)": [
+  "key"
+ ],
+ "java.util.DuplicateFormatFlagsException|public DuplicateFormatFlagsException(String)": [
+  "f"
+ ],
+ "java.util.EnumMap|public EnumMap(java.util.EnumMap<K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.EnumMap|public EnumMap(java.util.Map<K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.EnumMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.EnumMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.EnumSet|public static EnumSet<E> copyOf(java.util.EnumSet<E>)": [
+  "s"
+ ],
+ "java.util.EventListenerProxy|public EventListenerProxy(T)": [
+  "listener"
+ ],
+ "java.util.EventObject|public EventObject(Object)": [
+  "source"
+ ],
+ "java.util.FormatFlagsConversionMismatchException|public FormatFlagsConversionMismatchException(String, char)": [
+  "f",
+  "c"
+ ],
+ "java.util.Formattable|public abstract void formatTo(java.util.Formatter, int, int, int)": [
+  "formatter",
+  "flags",
+  "width",
+  "precision"
+ ],
+ "java.util.GregorianCalendar|public void roll(int, boolean)": [
+  "field",
+  "up"
+ ],
+ "java.util.GregorianCalendar|public void setTimeZone(java.util.TimeZone)": [
+  "zone"
+ ],
+ "java.util.HashMap|public HashMap(int, float)": [
+  "initialCapacity",
+  "loadFactor"
+ ],
+ "java.util.HashMap|public HashMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.HashMap|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.HashMap|public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)": [
+  "key",
+  "mappingFunction"
+ ],
+ "java.util.HashMap|public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.HashMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.HashMap|public V getOrDefault(Object, V)": [
+  "key",
+  "defaultValue"
+ ],
+ "java.util.HashMap|public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)": [
+  "key",
+  "value",
+  "remappingFunction"
+ ],
+ "java.util.HashMap|public V putIfAbsent(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.HashMap|public V replace(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.HashMap|public boolean remove(Object, Object)": [
+  "key",
+  "value"
+ ],
+ "java.util.HashMap|public boolean replace(K, V, V)": [
+  "key",
+  "oldValue",
+  "newValue"
+ ],
+ "java.util.HashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.HashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.HashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.Hashtable|public Hashtable(int, float)": [
+  "initialCapacity",
+  "loadFactor"
+ ],
+ "java.util.Hashtable|public Hashtable(java.util.Map<? extends K, ? extends V>)": [
+  "t"
+ ],
+ "java.util.Hashtable|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.Hashtable|public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)": [
+  "key",
+  "mappingFunction"
+ ],
+ "java.util.Hashtable|public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.Hashtable|public V getOrDefault(Object, V)": [
+  "key",
+  "defaultValue"
+ ],
+ "java.util.Hashtable|public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)": [
+  "key",
+  "value",
+  "remappingFunction"
+ ],
+ "java.util.Hashtable|public V putIfAbsent(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.Hashtable|public V replace(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.Hashtable|public boolean remove(Object, Object)": [
+  "key",
+  "value"
+ ],
+ "java.util.Hashtable|public boolean replace(K, V, V)": [
+  "key",
+  "oldValue",
+  "newValue"
+ ],
+ "java.util.Hashtable|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.Hashtable|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "t"
+ ],
+ "java.util.Hashtable|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.IdentityHashMap|public IdentityHashMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.IdentityHashMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.IdentityHashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.IdentityHashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.IdentityHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.IllegalFormatCodePointException|public IllegalFormatCodePointException(int)": [
+  "c"
+ ],
+ "java.util.IllegalFormatConversionException|public IllegalFormatConversionException(char, Class<?>)": [
+  "c",
+  "arg"
+ ],
+ "java.util.IllegalFormatFlagsException|public IllegalFormatFlagsException(String)": [
+  "f"
+ ],
+ "java.util.IllegalFormatPrecisionException|public IllegalFormatPrecisionException(int)": [
+  "p"
+ ],
+ "java.util.IllegalFormatWidthException|public IllegalFormatWidthException(int)": [
+  "w"
+ ],
+ "java.util.InvalidPropertiesFormatException|public InvalidPropertiesFormatException(Throwable)": [
+  "cause"
+ ],
+ "java.util.LinkedHashMap|public LinkedHashMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.LinkedHashMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.LinkedHashMap|public V getOrDefault(Object, V)": [
+  "key",
+  "defaultValue"
+ ],
+ "java.util.LinkedHashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.LinkedHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.LinkedHashSet|public LinkedHashSet(int, float)": [
+  "initialCapacity",
+  "loadFactor"
+ ],
+ "java.util.ListIterator|public abstract void add(E)": [
+  "e"
+ ],
+ "java.util.ListIterator|public abstract void set(E)": [
+  "e"
+ ],
+ "java.util.ListResourceBundle|public Object handleGetObject(String)": [
+  "key"
+ ],
+ "java.util.List|public abstract E get(int)": [
+  "index"
+ ],
+ "java.util.List|public abstract E remove(int)": [
+  "index"
+ ],
+ "java.util.List|public abstract E set(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.List|public abstract List<E> subList(int, int)": [
+  "fromIndex",
+  "toIndex"
+ ],
+ "java.util.List|public abstract ListIterator<E> listIterator(int)": [
+  "index"
+ ],
+ "java.util.List|public abstract T[] toArray(T[])": [
+  "a"
+ ],
+ "java.util.List|public abstract boolean add(E)": [
+  "e"
+ ],
+ "java.util.List|public abstract boolean addAll(int, java.util.Collection<? extends E>)": [
+  "index",
+  "c"
+ ],
+ "java.util.List|public abstract boolean addAll(java.util.Collection<? extends E>)": [
+  "c"
+ ],
+ "java.util.List|public abstract boolean contains(Object)": [
+  "o"
+ ],
+ "java.util.List|public abstract boolean containsAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.List|public abstract boolean equals(Object)": [
+  "o"
+ ],
+ "java.util.List|public abstract boolean remove(Object)": [
+  "o"
+ ],
+ "java.util.List|public abstract boolean removeAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.List|public abstract boolean retainAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.List|public abstract int indexOf(Object)": [
+  "o"
+ ],
+ "java.util.List|public abstract int lastIndexOf(Object)": [
+  "o"
+ ],
+ "java.util.List|public abstract void add(int, E)": [
+  "index",
+  "element"
+ ],
+ "java.util.Locale|public boolean equals(Object)": [
+  "obj"
+ ],
+ "java.util.Map|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.Map|public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)": [
+  "key",
+  "mappingFunction"
+ ],
+ "java.util.Map|public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "key",
+  "remappingFunction"
+ ],
+ "java.util.Map|public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)": [
+  "key",
+  "value",
+  "remappingFunction"
+ ],
+ "java.util.Map|public abstract V get(Object)": [
+  "key"
+ ],
+ "java.util.Map|public abstract V put(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.Map|public abstract V remove(Object)": [
+  "key"
+ ],
+ "java.util.Map|public abstract boolean containsKey(Object)": [
+  "key"
+ ],
+ "java.util.Map|public abstract boolean containsValue(Object)": [
+  "value"
+ ],
+ "java.util.Map|public abstract boolean equals(Object)": [
+  "o"
+ ],
+ "java.util.Map|public abstract void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.Map|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.Map|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.MissingFormatArgumentException|public MissingFormatArgumentException(String)": [
+  "s"
+ ],
+ "java.util.MissingFormatWidthException|public MissingFormatWidthException(String)": [
+  "s"
+ ],
+ "java.util.MissingResourceException|public MissingResourceException(String, String, String)": [
+  "s",
+  "className",
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract K ceilingKey(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract K floorKey(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract K higherKey(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract K lowerKey(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract Map.Entry<K, V> ceilingEntry(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract Map.Entry<K, V> floorEntry(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract Map.Entry<K, V> higherEntry(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract Map.Entry<K, V> lowerEntry(K)": [
+  "key"
+ ],
+ "java.util.NavigableMap|public abstract NavigableMap<K, V> headMap(K, boolean)": [
+  "toKey",
+  "inclusive"
+ ],
+ "java.util.NavigableMap|public abstract NavigableMap<K, V> subMap(K, boolean, K, boolean)": [
+  "fromKey",
+  "fromInclusive",
+  "toKey",
+  "toInclusive"
+ ],
+ "java.util.NavigableMap|public abstract NavigableMap<K, V> tailMap(K, boolean)": [
+  "fromKey",
+  "inclusive"
+ ],
+ "java.util.NavigableMap|public abstract SortedMap<K, V> headMap(K)": [
+  "toKey"
+ ],
+ "java.util.NavigableMap|public abstract SortedMap<K, V> subMap(K, K)": [
+  "fromKey",
+  "toKey"
+ ],
+ "java.util.NavigableMap|public abstract SortedMap<K, V> tailMap(K)": [
+  "fromKey"
+ ],
+ "java.util.NavigableSet|public abstract E ceiling(E)": [
+  "e"
+ ],
+ "java.util.NavigableSet|public abstract E floor(E)": [
+  "e"
+ ],
+ "java.util.NavigableSet|public abstract E higher(E)": [
+  "e"
+ ],
+ "java.util.NavigableSet|public abstract E lower(E)": [
+  "e"
+ ],
+ "java.util.NavigableSet|public abstract NavigableSet<E> headSet(E, boolean)": [
+  "toElement",
+  "inclusive"
+ ],
+ "java.util.NavigableSet|public abstract NavigableSet<E> subSet(E, boolean, E, boolean)": [
+  "fromElement",
+  "fromInclusive",
+  "toElement",
+  "toInclusive"
+ ],
+ "java.util.NavigableSet|public abstract NavigableSet<E> tailSet(E, boolean)": [
+  "fromElement",
+  "inclusive"
+ ],
+ "java.util.NavigableSet|public abstract SortedSet<E> headSet(E)": [
+  "toElement"
+ ],
+ "java.util.NavigableSet|public abstract SortedSet<E> subSet(E, E)": [
+  "fromElement",
+  "toElement"
+ ],
+ "java.util.NavigableSet|public abstract SortedSet<E> tailSet(E)": [
+  "fromElement"
+ ],
+ "java.util.Observer|public abstract void update(java.util.Observable, Object)": [
+  "o",
+  "arg"
+ ],
+ "java.util.Optional|public Optional<U> flatMap(java.util.function.Function<? super T, java.util.Optional<U>>)": [
+  "mapper"
+ ],
+ "java.util.Optional|public Optional<U> map(java.util.function.Function<? super T, ? extends U>)": [
+  "mapper"
+ ],
+ "java.util.PrimitiveIterator|public abstract void forEachRemaining(T_CONS)": [
+  "action"
+ ],
+ "java.util.PriorityQueue|public boolean add(E)": [
+  "e"
+ ],
+ "java.util.PriorityQueue|public boolean offer(E)": [
+  "e"
+ ],
+ "java.util.PropertyResourceBundle|public Object handleGetObject(String)": [
+  "key"
+ ],
+ "java.util.PropertyResourceBundle|public PropertyResourceBundle(java.io.InputStream)": [
+  "stream"
+ ],
+ "java.util.Queue|public abstract boolean add(E)": [
+  "e"
+ ],
+ "java.util.Queue|public abstract boolean offer(E)": [
+  "e"
+ ],
+ "java.util.ResourceBundle|public boolean containsKey(String)": [
+  "key"
+ ],
+ "java.util.ServiceConfigurationError|public ServiceConfigurationError(String)": [
+  "msg"
+ ],
+ "java.util.Set|public abstract T[] toArray(T[])": [
+  "a"
+ ],
+ "java.util.Set|public abstract boolean add(E)": [
+  "e"
+ ],
+ "java.util.Set|public abstract boolean addAll(java.util.Collection<? extends E>)": [
+  "c"
+ ],
+ "java.util.Set|public abstract boolean contains(Object)": [
+  "o"
+ ],
+ "java.util.Set|public abstract boolean containsAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.Set|public abstract boolean equals(Object)": [
+  "o"
+ ],
+ "java.util.Set|public abstract boolean remove(Object)": [
+  "o"
+ ],
+ "java.util.Set|public abstract boolean removeAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.Set|public abstract boolean retainAll(java.util.Collection<?>)": [
+  "c"
+ ],
+ "java.util.SimpleTimeZone|public SimpleTimeZone(int, String)": [
+  "rawOffset",
+  "ID"
+ ],
+ "java.util.SimpleTimeZone|public boolean inDaylightTime(java.util.Date)": [
+  "date"
+ ],
+ "java.util.SimpleTimeZone|public void setRawOffset(int)": [
+  "offsetMillis"
+ ],
+ "java.util.SortedMap|public abstract SortedMap<K, V> headMap(K)": [
+  "toKey"
+ ],
+ "java.util.SortedMap|public abstract SortedMap<K, V> subMap(K, K)": [
+  "fromKey",
+  "toKey"
+ ],
+ "java.util.SortedMap|public abstract SortedMap<K, V> tailMap(K)": [
+  "fromKey"
+ ],
+ "java.util.SortedSet|public abstract SortedSet<E> headSet(E)": [
+  "toElement"
+ ],
+ "java.util.SortedSet|public abstract SortedSet<E> subSet(E, E)": [
+  "fromElement",
+  "toElement"
+ ],
+ "java.util.SortedSet|public abstract SortedSet<E> tailSet(E)": [
+  "fromElement"
+ ],
+ "java.util.Spliterator|public abstract boolean tryAdvance(java.util.function.Consumer<? super T>)": [
+  "action"
+ ],
+ "java.util.Spliterator|public boolean hasCharacteristics(int)": [
+  "characteristics"
+ ],
+ "java.util.TimeZone|public abstract boolean inDaylightTime(java.util.Date)": [
+  "date"
+ ],
+ "java.util.TimeZone|public abstract int getOffset(int, int, int, int, int, int)": [
+  "era",
+  "year",
+  "month",
+  "day",
+  "dayOfWeek",
+  "milliseconds"
+ ],
+ "java.util.TimeZone|public abstract void setRawOffset(int)": [
+  "offsetMillis"
+ ],
+ "java.util.TreeMap|public K ceilingKey(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public K floorKey(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public K higherKey(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public K lowerKey(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public Map.Entry<K, V> ceilingEntry(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public Map.Entry<K, V> floorEntry(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public Map.Entry<K, V> higherEntry(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public Map.Entry<K, V> lowerEntry(K)": [
+  "key"
+ ],
+ "java.util.TreeMap|public NavigableMap<K, V> headMap(K, boolean)": [
+  "toKey",
+  "inclusive"
+ ],
+ "java.util.TreeMap|public NavigableMap<K, V> subMap(K, boolean, K, boolean)": [
+  "fromKey",
+  "fromInclusive",
+  "toKey",
+  "toInclusive"
+ ],
+ "java.util.TreeMap|public NavigableMap<K, V> tailMap(K, boolean)": [
+  "fromKey",
+  "inclusive"
+ ],
+ "java.util.TreeMap|public SortedMap<K, V> headMap(K)": [
+  "toKey"
+ ],
+ "java.util.TreeMap|public SortedMap<K, V> subMap(K, K)": [
+  "fromKey",
+  "toKey"
+ ],
+ "java.util.TreeMap|public SortedMap<K, V> tailMap(K)": [
+  "fromKey"
+ ],
+ "java.util.TreeMap|public TreeMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.TreeMap|public TreeMap(java.util.SortedMap<K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.TreeMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.TreeMap|public V replace(K, V)": [
+  "key",
+  "value"
+ ],
+ "java.util.TreeMap|public boolean replace(K, V, V)": [
+  "key",
+  "oldValue",
+  "newValue"
+ ],
+ "java.util.TreeMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.TreeMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "map"
+ ],
+ "java.util.TreeMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.TreeSet|public E ceiling(E)": [
+  "e"
+ ],
+ "java.util.TreeSet|public E floor(E)": [
+  "e"
+ ],
+ "java.util.TreeSet|public E higher(E)": [
+  "e"
+ ],
+ "java.util.TreeSet|public E lower(E)": [
+  "e"
+ ],
+ "java.util.TreeSet|public NavigableSet<E> headSet(E, boolean)": [
+  "toElement",
+  "inclusive"
+ ],
+ "java.util.TreeSet|public NavigableSet<E> subSet(E, boolean, E, boolean)": [
+  "fromElement",
+  "fromInclusive",
+  "toElement",
+  "toInclusive"
+ ],
+ "java.util.TreeSet|public NavigableSet<E> tailSet(E, boolean)": [
+  "fromElement",
+  "inclusive"
+ ],
+ "java.util.TreeSet|public SortedSet<E> headSet(E)": [
+  "toElement"
+ ],
+ "java.util.TreeSet|public SortedSet<E> subSet(E, E)": [
+  "fromElement",
+  "toElement"
+ ],
+ "java.util.TreeSet|public SortedSet<E> tailSet(E)": [
+  "fromElement"
+ ],
+ "java.util.UnknownFormatConversionException|public UnknownFormatConversionException(String)": [
+  "s"
+ ],
+ "java.util.UnknownFormatFlagsException|public UnknownFormatFlagsException(String)": [
+  "f"
+ ],
+ "java.util.Vector|public ListIterator<E> listIterator(int)": [
+  "index"
+ ],
+ "java.util.Vector|public Vector(int, int)": [
+  "initialCapacity",
+  "capacityIncrement"
+ ],
+ "java.util.Vector|public boolean removeIf(java.util.function.Predicate<? super E>)": [
+  "filter"
+ ],
+ "java.util.Vector|public void forEach(java.util.function.Consumer<? super E>)": [
+  "action"
+ ],
+ "java.util.Vector|public void replaceAll(java.util.function.UnaryOperator<E>)": [
+  "operator"
+ ],
+ "java.util.Vector|public void sort(java.util.Comparator<? super E>)": [
+  "c"
+ ],
+ "java.util.WeakHashMap|public V get(Object)": [
+  "key"
+ ],
+ "java.util.WeakHashMap|public WeakHashMap(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.WeakHashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
+  "action"
+ ],
+ "java.util.WeakHashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
+  "m"
+ ],
+ "java.util.WeakHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
+  "function"
+ ],
+ "java.util.function.BiConsumer|public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U>)": [
+  "after"
+ ],
+ "java.util.function.BiConsumer|public abstract void accept(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.BiFunction|public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? extends V>)": [
+  "after"
+ ],
+ "java.util.function.BiFunction|public abstract R apply(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.BiPredicate|public BiPredicate<T, U> and(java.util.function.BiPredicate<? super T, ? super U>)": [
+  "other"
+ ],
+ "java.util.function.BiPredicate|public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>)": [
+  "other"
+ ],
+ "java.util.function.BiPredicate|public abstract boolean test(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.BinaryOperator|public static BinaryOperator<T> minBy(java.util.Comparator<? super T>)": [
+  "comparator"
+ ],
+ "java.util.function.Consumer|public abstract void accept(T)": [
+  "t"
+ ],
+ "java.util.function.DoubleBinaryOperator|public abstract double applyAsDouble(double, double)": [
+  "left",
+  "right"
+ ],
+ "java.util.function.DoubleConsumer|public abstract void accept(double)": [
+  "value"
+ ],
+ "java.util.function.DoubleFunction|public abstract R apply(double)": [
+  "value"
+ ],
+ "java.util.function.DoublePredicate|public abstract boolean test(double)": [
+  "value"
+ ],
+ "java.util.function.DoubleToIntFunction|public abstract int applyAsInt(double)": [
+  "value"
+ ],
+ "java.util.function.DoubleToLongFunction|public abstract long applyAsLong(double)": [
+  "value"
+ ],
+ "java.util.function.DoubleUnaryOperator|public abstract double applyAsDouble(double)": [
+  "operand"
+ ],
+ "java.util.function.Function|public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V>)": [
+  "after"
+ ],
+ "java.util.function.Function|public Function<V, R> compose(java.util.function.Function<? super V, ? extends T>)": [
+  "before"
+ ],
+ "java.util.function.Function|public abstract R apply(T)": [
+  "t"
+ ],
+ "java.util.function.IntBinaryOperator|public abstract int applyAsInt(int, int)": [
+  "left",
+  "right"
+ ],
+ "java.util.function.IntConsumer|public abstract void accept(int)": [
+  "value"
+ ],
+ "java.util.function.IntFunction|public abstract R apply(int)": [
+  "value"
+ ],
+ "java.util.function.IntPredicate|public abstract boolean test(int)": [
+  "value"
+ ],
+ "java.util.function.IntToDoubleFunction|public abstract double applyAsDouble(int)": [
+  "value"
+ ],
+ "java.util.function.IntToLongFunction|public abstract long applyAsLong(int)": [
+  "value"
+ ],
+ "java.util.function.IntUnaryOperator|public abstract int applyAsInt(int)": [
+  "operand"
+ ],
+ "java.util.function.LongBinaryOperator|public abstract long applyAsLong(long, long)": [
+  "left",
+  "right"
+ ],
+ "java.util.function.LongConsumer|public abstract void accept(long)": [
+  "value"
+ ],
+ "java.util.function.LongFunction|public abstract R apply(long)": [
+  "value"
+ ],
+ "java.util.function.LongPredicate|public abstract boolean test(long)": [
+  "value"
+ ],
+ "java.util.function.LongToDoubleFunction|public abstract double applyAsDouble(long)": [
+  "value"
+ ],
+ "java.util.function.LongToIntFunction|public abstract int applyAsInt(long)": [
+  "value"
+ ],
+ "java.util.function.LongUnaryOperator|public abstract long applyAsLong(long)": [
+  "operand"
+ ],
+ "java.util.function.ObjDoubleConsumer|public abstract void accept(T, double)": [
+  "t",
+  "value"
+ ],
+ "java.util.function.ObjIntConsumer|public abstract void accept(T, int)": [
+  "t",
+  "value"
+ ],
+ "java.util.function.ObjLongConsumer|public abstract void accept(T, long)": [
+  "t",
+  "value"
+ ],
+ "java.util.function.Predicate|public abstract boolean test(T)": [
+  "t"
+ ],
+ "java.util.function.ToDoubleBiFunction|public abstract double applyAsDouble(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.ToDoubleFunction|public abstract double applyAsDouble(T)": [
+  "value"
+ ],
+ "java.util.function.ToIntBiFunction|public abstract int applyAsInt(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.ToIntFunction|public abstract int applyAsInt(T)": [
+  "value"
+ ],
+ "java.util.function.ToLongBiFunction|public abstract long applyAsLong(T, U)": [
+  "t",
+  "u"
+ ],
+ "java.util.function.ToLongFunction|public abstract long applyAsLong(T)": [
+  "value"
+ ],
+ "java.util.stream.BaseStream|public abstract S onClose(Runnable)": [
+  "closeHandler"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)": [
+  "classifier",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>)": [
+  "classifier"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)": [
+  "keyMapper",
+  "valueMapper"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
+  "keyMapper",
+  "valueMapper",
+  "mergeFunction"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)": [
+  "classifier",
+  "mapFactory",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)": [
+  "classifier",
+  "mapFactory",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)": [
+  "keyMapper",
+  "valueMapper",
+  "mergeFunction",
+  "mapSupplier"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)": [
+  "keyMapper",
+  "valueMapper",
+  "mergeFunction",
+  "mapSupplier"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>)": [
+  "predicate",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)": [
+  "classifier",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K>)": [
+  "classifier"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)": [
+  "keyMapper",
+  "valueMapper"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
+  "keyMapper",
+  "valueMapper",
+  "mergeFunction"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>)": [
+  "mapper",
+  "downstream"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, ?, U> reducing(U, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
+  "identity",
+  "mapper",
+  "op"
+ ],
+ "java.util.stream.Collectors|public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>)": [
+  "downstream",
+  "finisher"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream filter(java.util.function.DoublePredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream limit(long)": [
+  "maxSize"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream map(java.util.function.DoubleUnaryOperator)": [
+  "mapper"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream peek(java.util.function.DoubleConsumer)": [
+  "action"
+ ],
+ "java.util.stream.DoubleStream|public abstract DoubleStream skip(long)": [
+  "n"
+ ],
+ "java.util.stream.DoubleStream|public abstract IntStream mapToInt(java.util.function.DoubleToIntFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.DoubleStream|public abstract LongStream mapToLong(java.util.function.DoubleToLongFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.DoubleStream|public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator)": [
+  "op"
+ ],
+ "java.util.stream.DoubleStream|public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjDoubleConsumer<R>, java.util.function.BiConsumer<R, R>)": [
+  "supplier",
+  "accumulator",
+  "combiner"
+ ],
+ "java.util.stream.DoubleStream|public abstract Stream<U> mapToObj(java.util.function.DoubleFunction<? extends U>)": [
+  "mapper"
+ ],
+ "java.util.stream.DoubleStream|public abstract boolean allMatch(java.util.function.DoublePredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.DoubleStream|public abstract boolean anyMatch(java.util.function.DoublePredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.DoubleStream|public abstract boolean noneMatch(java.util.function.DoublePredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.DoubleStream|public abstract double reduce(double, java.util.function.DoubleBinaryOperator)": [
+  "identity",
+  "op"
+ ],
+ "java.util.stream.DoubleStream|public abstract void forEach(java.util.function.DoubleConsumer)": [
+  "action"
+ ],
+ "java.util.stream.DoubleStream|public abstract void forEachOrdered(java.util.function.DoubleConsumer)": [
+  "action"
+ ],
+ "java.util.stream.IntStream|public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream filter(java.util.function.IntPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.util.stream.IntStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream limit(long)": [
+  "maxSize"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream map(java.util.function.IntUnaryOperator)": [
+  "mapper"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream peek(java.util.function.IntConsumer)": [
+  "action"
+ ],
+ "java.util.stream.IntStream|public abstract IntStream skip(long)": [
+  "n"
+ ],
+ "java.util.stream.IntStream|public abstract LongStream mapToLong(java.util.function.IntToLongFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.IntStream|public abstract OptionalInt reduce(java.util.function.IntBinaryOperator)": [
+  "op"
+ ],
+ "java.util.stream.IntStream|public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjIntConsumer<R>, java.util.function.BiConsumer<R, R>)": [
+  "supplier",
+  "accumulator",
+  "combiner"
+ ],
+ "java.util.stream.IntStream|public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U>)": [
+  "mapper"
+ ],
+ "java.util.stream.IntStream|public abstract boolean allMatch(java.util.function.IntPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.IntStream|public abstract boolean anyMatch(java.util.function.IntPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.IntStream|public abstract boolean noneMatch(java.util.function.IntPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.IntStream|public abstract int reduce(int, java.util.function.IntBinaryOperator)": [
+  "identity",
+  "op"
+ ],
+ "java.util.stream.IntStream|public abstract void forEach(java.util.function.IntConsumer)": [
+  "action"
+ ],
+ "java.util.stream.IntStream|public abstract void forEachOrdered(java.util.function.IntConsumer)": [
+  "action"
+ ],
+ "java.util.stream.LongStream|public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.LongStream|public abstract IntStream mapToInt(java.util.function.LongToIntFunction)": [
+  "mapper"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream filter(java.util.function.LongPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream flatMap(java.util.function.LongFunction<? extends java.util.stream.LongStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream limit(long)": [
+  "maxSize"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream map(java.util.function.LongUnaryOperator)": [
+  "mapper"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream peek(java.util.function.LongConsumer)": [
+  "action"
+ ],
+ "java.util.stream.LongStream|public abstract LongStream skip(long)": [
+  "n"
+ ],
+ "java.util.stream.LongStream|public abstract OptionalLong reduce(java.util.function.LongBinaryOperator)": [
+  "op"
+ ],
+ "java.util.stream.LongStream|public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjLongConsumer<R>, java.util.function.BiConsumer<R, R>)": [
+  "supplier",
+  "accumulator",
+  "combiner"
+ ],
+ "java.util.stream.LongStream|public abstract Stream<U> mapToObj(java.util.function.LongFunction<? extends U>)": [
+  "mapper"
+ ],
+ "java.util.stream.LongStream|public abstract boolean allMatch(java.util.function.LongPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.LongStream|public abstract boolean anyMatch(java.util.function.LongPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.LongStream|public abstract boolean noneMatch(java.util.function.LongPredicate)": [
+  "predicate"
+ ],
+ "java.util.stream.LongStream|public abstract long reduce(long, java.util.function.LongBinaryOperator)": [
+  "identity",
+  "op"
+ ],
+ "java.util.stream.LongStream|public abstract void forEach(java.util.function.LongConsumer)": [
+  "action"
+ ],
+ "java.util.stream.LongStream|public abstract void forEachOrdered(java.util.function.LongConsumer)": [
+  "action"
+ ],
+ "java.util.stream.Stream|public abstract A[] toArray(java.util.function.IntFunction<A[]>)": [
+  "generator"
+ ],
+ "java.util.stream.Stream|public abstract DoubleStream flatMapToDouble(java.util.function.Function<? super T, ? extends java.util.stream.DoubleStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract DoubleStream mapToDouble(java.util.function.ToDoubleFunction<? super T>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract LongStream mapToLong(java.util.function.ToLongFunction<? super T>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract Optional<T> max(java.util.Comparator<? super T>)": [
+  "comparator"
+ ],
+ "java.util.stream.Stream|public abstract Optional<T> min(java.util.Comparator<? super T>)": [
+  "comparator"
+ ],
+ "java.util.stream.Stream|public abstract Optional<T> reduce(java.util.function.BinaryOperator<T>)": [
+  "accumulator"
+ ],
+ "java.util.stream.Stream|public abstract R collect(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, ? super T>, java.util.function.BiConsumer<R, R>)": [
+  "supplier",
+  "accumulator",
+  "combiner"
+ ],
+ "java.util.stream.Stream|public abstract R collect(java.util.stream.Collector<? super T, A, R>)": [
+  "collector"
+ ],
+ "java.util.stream.Stream|public abstract Stream<R> flatMap(java.util.function.Function<? super T, ? extends java.util.stream.Stream<? extends R>>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract Stream<R> map(java.util.function.Function<? super T, ? extends R>)": [
+  "mapper"
+ ],
+ "java.util.stream.Stream|public abstract Stream<T> filter(java.util.function.Predicate<? super T>)": [
+  "predicate"
+ ],
+ "java.util.stream.Stream|public abstract Stream<T> limit(long)": [
+  "maxSize"
+ ],
+ "java.util.stream.Stream|public abstract Stream<T> peek(java.util.function.Consumer<? super T>)": [
+  "action"
+ ],
+ "java.util.stream.Stream|public abstract Stream<T> skip(long)": [
+  "n"
+ ],
+ "java.util.stream.Stream|public abstract Stream<T> sorted(java.util.Comparator<? super T>)": [
+  "comparator"
+ ],
+ "java.util.stream.Stream|public abstract T reduce(T, java.util.function.BinaryOperator<T>)": [
+  "identity",
+  "accumulator"
+ ],
+ "java.util.stream.Stream|public abstract U reduce(U, java.util.function.BiFunction<U, ? super T, U>, java.util.function.BinaryOperator<U>)": [
+  "identity",
+  "accumulator",
+  "combiner"
+ ],
+ "java.util.stream.Stream|public abstract boolean allMatch(java.util.function.Predicate<? super T>)": [
+  "predicate"
+ ],
+ "java.util.stream.Stream|public abstract boolean anyMatch(java.util.function.Predicate<? super T>)": [
+  "predicate"
+ ],
+ "java.util.stream.Stream|public abstract boolean noneMatch(java.util.function.Predicate<? super T>)": [
+  "predicate"
+ ],
+ "java.util.stream.Stream|public abstract void forEach(java.util.function.Consumer<? super T>)": [
+  "action"
+ ],
+ "java.util.stream.Stream|public abstract void forEachOrdered(java.util.function.Consumer<? super T>)": [
+  "action"
+ ]
+}

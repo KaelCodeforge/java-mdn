@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IncompatibleClassChangeError()
-public IncompatibleClassChangeError(String)
+public IncompatibleClassChangeError(String str)
 ```
 
 > 规范原文：Thrown when an incompatible class change has occurred to some class definition. The definition of some class, on which the currently executing method depends, has since changed
@@ -22,7 +22,7 @@ public IncompatibleClassChangeError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

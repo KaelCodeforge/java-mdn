@@ -9,8 +9,17 @@ generated: true
 `LongStream` 的 `mapToInt` 是实例方法，接收 1 个参数，返回 `IntStream`。
 
 ```java
-public abstract IntStream mapToInt(java.util.function.LongToIntFunction)
+public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>mapper</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

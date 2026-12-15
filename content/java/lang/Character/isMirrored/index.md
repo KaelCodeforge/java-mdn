@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isMirrored` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isMirrored(char)
-public static boolean isMirrored(int)
+public static boolean isMirrored(char ch)
+public static boolean isMirrored(int codePoint)
 ```
 
 > 规范原文：Determines whether the character is mirrored according to the Unicode specification. Mirrored characters should have their glyphs horizontally mirrored when displayed in text that is right-to-left. For example, '\u005Cu0028' LEFT PARENTHESIS is semantically defined to be an opening parenthesis. This will appear as a "(" in text that is left-to-right but as a ")" in text that is right-to-left. Note…

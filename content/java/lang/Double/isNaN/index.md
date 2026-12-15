@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean isNaN()
-public static boolean isNaN(double)
+public static boolean isNaN(double value)
 ```
 
 > 规范原文：Returns true if this Double value is a Not-a-Number (NaN), false otherwise
@@ -22,7 +22,7 @@ public static boolean isNaN(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>v</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to be tested</dd>
 </dl>
 

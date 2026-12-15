@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `loadLibrary` 是实例方法，接收 1 个参数。
 
 ```java
-public void loadLibrary(String)
+public void loadLibrary(String libname)
 ```
 
 > 规范原文：Loads the native library specified by the libname argument. The libname argument must not contain any platform specific prefix, file extension or path. If a native library called libname is statically linked with the VM, then the JNI_OnLoad_libname function exported by the library is invoked. See the JNI Specification for more details. Otherwise, the libname argument is loaded from a system librar…

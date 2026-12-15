@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `getNumericValue` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int getNumericValue(char)
-public static int getNumericValue(int)
+public static int getNumericValue(char ch)
+public static int getNumericValue(int codePoint)
 ```
 
 > 规范原文：Returns the int value that the specified Unicode character represents. For example, the character '\u005Cu216C' (the roman numeral fifty) will return an int with a value of 50. The letters A-Z in their uppercase ('\u005Cu0041' through '\u005Cu005A'), lowercase ('\u005Cu0061' through '\u005Cu007A'), and full width variant ('\u005CuFF21' through '\u005CuFF3A' and '\u005CuFF41' through '\u005CuFF5A')…

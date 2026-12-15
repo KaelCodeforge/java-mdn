@@ -9,8 +9,8 @@ generated: true
 `StrictMath` 的 `floorDiv` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int floorDiv(int, int)
-public static long floorDiv(long, long)
+public static int floorDiv(int x, int y)
+public static long floorDiv(long x, long y)
 ```
 
 > 规范原文：Returns the largest (closest to positive infinity) int value that is less than or equal to the algebraic quotient. There is one special case, if the dividend is the Integer.MIN_VALUE and the divisor is -1, then integer overflow occurs and the result is equal to the Integer.MIN_VALUE. See Math.floorDiv for examples and a comparison to the integer division / operator

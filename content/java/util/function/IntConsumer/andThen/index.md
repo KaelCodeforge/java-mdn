@@ -11,7 +11,7 @@ generated: true
 `IntConsumer` 的 `andThen` 是实例方法，接收 1 个参数，返回 `IntConsumer`。
 
 ```java
-public IntConsumer andThen(java.util.function.IntConsumer)
+public IntConsumer andThen(java.util.function.IntConsumer value)
 ```
 
 > 规范原文：Performs this operation on the given argument

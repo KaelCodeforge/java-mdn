@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `removeShutdownHook` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeShutdownHook(Thread)
+public boolean removeShutdownHook(Thread hook)
 ```
 
 > 规范原文：De-registers a previously-registered virtual-machine shutdown hook

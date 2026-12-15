@@ -9,14 +9,14 @@ generated: true
 `StringBuilder` 的 `append` 是实例方法，接收 1 个参数，返回 `StringBuilder`，共 13 个重载。
 
 ```java
-public StringBuilder append(CharSequence)
-public StringBuilder append(CharSequence, int, int)
-public StringBuilder append(Object)
-public StringBuilder append(String)
-public StringBuilder append(StringBuffer)
-public StringBuilder append(boolean)
-public StringBuilder append(char)
-public StringBuilder append(char[])
+public StringBuilder append(CharSequence str)
+public StringBuilder append(CharSequence str, int start, int end)
+public StringBuilder append(Object obj)
+public StringBuilder append(String str)
+public StringBuilder append(StringBuffer str)
+public StringBuilder append(boolean value)
+public StringBuilder append(char ch)
+public StringBuilder append(char[] str)
 ```
 
 共 13 个重载，上面列的是前 8 个，其余形状同类。
@@ -28,8 +28,24 @@ public StringBuilder append(char[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>sb</code></dt>
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>value</code></dt>
 <dd>the StringBuffer to append</dd>
+<dt><code>ch</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>offset</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>len</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>lng</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

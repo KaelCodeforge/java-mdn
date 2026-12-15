@@ -9,7 +9,7 @@ generated: true
 `EnumMap` 的 `put` 是实例方法，接收 2 个参数，返回 `V`。
 
 ```java
-public V put(K, V)
+public V put(K key, V value)
 ```
 
 > 规范原文：Associates the specified value with the specified key in this map. If the map previously contained a mapping for this key, the old value is replaced

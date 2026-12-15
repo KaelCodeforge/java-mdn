@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public SecurityException()
-public SecurityException(String)
-public SecurityException(String, Throwable)
-public SecurityException(Throwable)
+public SecurityException(String str)
+public SecurityException(String message, Throwable cause)
+public SecurityException(Throwable cause)
 ```
 
 > 规范原文：Thrown by the security manager to indicate a security violation
@@ -26,7 +26,7 @@ public SecurityException(Throwable)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>message</code></dt>
 <dd>the detail message (which is saved for later retrieval by the #getMessage() method)</dd>

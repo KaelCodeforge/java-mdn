@@ -9,8 +9,8 @@ generated: true
 `Class` 的 `forName` 是静态方法，接收 1 个参数，返回 `Class<?>`，共 2 个重载。
 
 ```java
-public static Class<?> forName(String)
-public static Class<?> forName(String, boolean, ClassLoader)
+public static Class<?> forName(String className)
+public static Class<?> forName(String name, boolean initialize, ClassLoader loader)
 ```
 
 > 规范原文：Returns the Class object associated with the class or interface with the given string name. Invoking this method is equivalent to: &lt;blockquote&gt; Class.forName(className, true, currentLoader) &lt;/blockquote&gt; where currentLoader denotes the defining class loader of the current class. For example, the following code fragment returns the runtime Class descriptor for the class named java.lang.…

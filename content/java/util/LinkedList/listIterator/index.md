@@ -9,7 +9,7 @@ generated: true
 `LinkedList` 的 `listIterator` 是实例方法，接收 1 个参数，返回 `ListIterator<E>`。
 
 ```java
-public ListIterator<E> listIterator(int)
+public ListIterator<E> listIterator(int index)
 ```
 
 > 规范原文：Returns a list-iterator of the elements in this list (in proper sequence), starting at the specified position in the list. Obeys the general contract of List.listIterator(int). The list-iterator is fail-fast: if the list is structurally modified at any time after the Iterator is created, in any way except through the list-iterator's own remove or add methods, the list-iterator will throw a Concurr…

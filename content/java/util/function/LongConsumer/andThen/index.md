@@ -11,7 +11,7 @@ generated: true
 `LongConsumer` 的 `andThen` 是实例方法，接收 1 个参数，返回 `LongConsumer`。
 
 ```java
-public LongConsumer andThen(java.util.function.LongConsumer)
+public LongConsumer andThen(java.util.function.LongConsumer value)
 ```
 
 > 规范原文：Performs this operation on the given argument

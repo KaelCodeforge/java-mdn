@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `offsetByCodePoints` 是静态方法，接收 3 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int offsetByCodePoints(CharSequence, int, int)
-public static int offsetByCodePoints(char[], int, int, int, int)
+public static int offsetByCodePoints(CharSequence seq, int index, int codePointOffset)
+public static int offsetByCodePoints(char[] array, int start, int count, int index, int codePointOffset)
 ```
 
 > 规范原文：Returns the index within the given char sequence that is offset from the given index by codePointOffset code points. Unpaired surrogates within the text range given by index and codePointOffset count as one code point each
@@ -28,7 +28,7 @@ public static int offsetByCodePoints(char[], int, int, int, int)
 <dd>the index to be offset</dd>
 <dt><code>codePointOffset</code></dt>
 <dd>the offset in code points</dd>
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>the char array</dd>
 <dt><code>start</code></dt>
 <dd>the index of the first char of the subarray</dd>

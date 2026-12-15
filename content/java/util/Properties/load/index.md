@@ -9,8 +9,8 @@ generated: true
 `Properties` 的 `load` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void load(java.io.InputStream)
-public void load(java.io.Reader)
+public void load(java.io.InputStream inStream)
+public void load(java.io.Reader reader)
 ```
 
 > 规范原文：Reads a property list (key and element pairs) from the input byte stream. The input stream is in a simple line-oriented format as specified in load(Reader) and is assumed to use the ISO 8859-1 character encoding; that is each byte is one Latin1 character. Characters not in Latin1, and certain special characters, are represented in keys and elements using Unicode escapes as defined in section 3.3 o…

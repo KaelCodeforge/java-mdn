@@ -9,8 +9,8 @@ generated: true
 `HashMap` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`，共 2 个重载。
 
 ```java
-public V remove(Object)
-public boolean remove(Object, Object)
+public V remove(Object key)
+public boolean remove(Object key, Object value)
 ```
 
 > 规范原文：Removes the mapping for the specified key from this map if present
@@ -22,6 +22,8 @@ public boolean remove(Object, Object)
 <dl class="api-list">
 <dt><code>key</code></dt>
 <dd>key whose mapping is to be removed from the map</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

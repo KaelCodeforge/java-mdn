@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkLink` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkLink(String)
+public void checkLink(String lib)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to dynamic link the library code specified by the string argument file. The argument is either a simple library name or a complete filename. This method is invoked for the current security manager by methods load and loadLibrary of class Runtime. This method calls checkPermission with the RuntimePermission("loadLibrary."+lib) permissi…

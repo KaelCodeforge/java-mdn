@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `retainAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean retainAll(java.util.Collection<?>)
+public boolean retainAll(java.util.Collection<?> collection)
 ```
 
 > 规范原文：Retains only the elements in this Vector that are contained in the specified Collection. In other words, removes from this Vector all of its elements that are not contained in the specified Collection
@@ -19,7 +19,7 @@ public boolean retainAll(java.util.Collection<?>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>a collection of elements to be retained in this Vector (all other elements are removed)</dd>
 </dl>
 

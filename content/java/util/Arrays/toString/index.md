@@ -8,9 +8,9 @@ compat: java.util.Arrays#toString
 `Arrays` 的 **`toString`** 把数组变成 `[1, 2, 3]` 这样的字符串。它是**一维**数组的打印方法；直接 `System.out.println(array)` 只会输出 `[I@1b6d3586` 这种「类型 + 哈希」，因为数组没覆写 `Object.toString`。
 
 ```java
-public static String toString(int[] a)
-public static String toString(Object[] a)
-public static String toString(char[] a)
+public static String toString(int[] array)
+public static String toString(Object[] array)
+public static String toString(char[] array)
 ```
 
 共 9 个重载：8 个基本类型 + `Object[]`。
@@ -18,7 +18,7 @@ public static String toString(char[] a)
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要打印的数组。为 <code>null</code> 时返回字符串 <code>"null"</code>，不抛异常。</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `getActualMinimum` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int getActualMinimum(int)
+public int getActualMinimum(int field)
 ```
 
 > 规范原文：Returns the minimum value that this calendar field could have, taking into consideration the given time value and the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods. For example, if the Gregorian change date is January 10, 1970 and the date of this GregorianCalendar is January 20, 1970, the actual minimum value of the DAY_OF_MONTH fie…

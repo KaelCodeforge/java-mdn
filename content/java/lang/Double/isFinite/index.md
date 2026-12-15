@@ -9,7 +9,7 @@ generated: true
 `Double` 的 `isFinite` 是静态方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public static boolean isFinite(double)
+public static boolean isFinite(double value)
 ```
 
 > 规范原文：Returns true if the argument is a finite floating-point value; returns false otherwise (for NaN and infinity arguments)
@@ -19,7 +19,7 @@ public static boolean isFinite(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
+<dt><code>value</code></dt>
 <dd>the double value to be tested</dd>
 </dl>
 

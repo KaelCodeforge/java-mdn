@@ -9,7 +9,7 @@ generated: true
 `UUID` 的 `fromString` 是静态方法，接收 1 个参数，返回 `UUID`。
 
 ```java
-public static UUID fromString(String)
+public static UUID fromString(String name)
 ```
 
 > 规范原文：Creates a UUID from the string standard representation as described in the #toString method

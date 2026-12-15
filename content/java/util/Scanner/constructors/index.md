@@ -9,14 +9,14 @@ generated: true
 `Scanner` 的构造器重载组，共 10 个重载，参数形状见下面的签名块。
 
 ```java
-public Scanner(java.io.File)
-public Scanner(java.io.File, String)
-public Scanner(java.io.InputStream)
-public Scanner(java.io.InputStream, String)
-public Scanner(java.nio.file.Path)
-public Scanner(java.nio.file.Path, String)
-public Scanner(Readable)
-public Scanner(java.nio.channels.ReadableByteChannel)
+public Scanner(java.io.File source)
+public Scanner(java.io.File source, String charsetName)
+public Scanner(java.io.InputStream source)
+public Scanner(java.io.InputStream source, String charsetName)
+public Scanner(java.nio.file.Path source)
+public Scanner(java.nio.file.Path source, String charsetName)
+public Scanner(Readable source)
+public Scanner(java.nio.channels.ReadableByteChannel source)
 ```
 
 共 10 个重载，上面列的是前 8 个，其余形状同类。

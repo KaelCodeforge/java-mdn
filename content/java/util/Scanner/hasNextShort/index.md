@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean hasNextShort()
-public boolean hasNextShort(int)
+public boolean hasNextShort(int radix)
 ```
 
 > 规范原文：Returns true if the next token in this scanner's input can be interpreted as a short value in the default radix using the #nextShort method. The scanner does not advance past any input

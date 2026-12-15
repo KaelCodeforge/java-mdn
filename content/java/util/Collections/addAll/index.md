@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `addAll` 是静态方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public static boolean addAll(java.util.Collection<? super T>, T[])
+public static boolean addAll(java.util.Collection<? super T> collection, T[] elements)
 ```
 
 > 规范原文：Adds all of the specified elements to the specified collection. Elements to be added may be specified individually or as an array. The behavior of this convenience method is identical to that of c.addAll(Arrays.asList(elements)), but this method is likely to run significantly faster under most implementations. When elements are specified individually, this method provides a convenient way to add a…
@@ -19,9 +19,7 @@ public static boolean addAll(java.util.Collection<? super T>, T[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the elements to add and of the collection</dd>
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection into which elements are to be inserted</dd>
 <dt><code>elements</code></dt>
 <dd>the elements to insert into c</dd>

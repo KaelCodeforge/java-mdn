@@ -12,8 +12,17 @@ generated: true
 
 ```java
 public abstract Object[] toArray()
-public abstract A[] toArray(java.util.function.IntFunction<A[]>)
+public abstract A[] toArray(java.util.function.IntFunction<A[]> generator)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>generator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -8,7 +8,7 @@ compat: java.util.Arrays#asList
 `Arrays` 的 **`asList`** 把数组（或一串元素）包装成 `List`——**不复制**：返回的 `List` 背后就是那个数组，`set` 会写回数组，数组的改动也反映到 `List`；但长度固定，`add` / `remove` 一律抛 `UnsupportedOperationException`。
 
 ```java
-public static <T> List<T> asList(T... a)
+public static <T> List<T> asList(T... array)
 ```
 
 参数本身就是可变参数：`Arrays.asList("a", "b")` 和 `Arrays.asList(arr)` 都行。
@@ -16,7 +16,7 @@ public static <T> List<T> asList(T... a)
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>要包装的数组（或一串元素）。<strong>长度</strong>取自它的长度，内容不复制。</dd>
 </dl>
 

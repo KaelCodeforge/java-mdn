@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkTopLevelWindow` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean checkTopLevelWindow(Object)
+public boolean checkTopLevelWindow(Object window)
 ```
 
 > 规范原文：Returns false if the calling thread is not trusted to bring up the top-level window indicated by the window argument. In this case, the caller can still decide to show the window, but the window should include some sort of visual warning. If the method returns true, then the window can be shown without any special restrictions. See class Window for more information on trusted and untrusted windows…

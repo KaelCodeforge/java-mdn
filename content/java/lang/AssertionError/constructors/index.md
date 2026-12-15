@@ -10,13 +10,13 @@ generated: true
 
 ```java
 public AssertionError()
-public AssertionError(Object)
-public AssertionError(String, Throwable)
-public AssertionError(boolean)
-public AssertionError(char)
-public AssertionError(double)
-public AssertionError(float)
-public AssertionError(int)
+public AssertionError(Object detailMessage)
+public AssertionError(String message, Throwable cause)
+public AssertionError(boolean detailMessage)
+public AssertionError(char detailMessage)
+public AssertionError(double detailMessage)
+public AssertionError(float detailMessage)
+public AssertionError(int detailMessage)
 ```
 
 共 9 个重载，上面列的是前 8 个，其余形状同类。

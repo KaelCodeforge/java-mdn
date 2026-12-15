@@ -9,8 +9,8 @@ generated: true
 `Double` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public Double(String)
-public Double(double)
+public Double(String str)
+public Double(double value)
 ```
 
 > 规范原文：Constructs a newly allocated Double object that represents the floating-point value of type double represented by the string. The string is converted to a double value as if by the valueOf method
@@ -22,8 +22,10 @@ public Double(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>a string to be converted to a Double</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

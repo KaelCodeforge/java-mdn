@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public long nextLong()
-public long nextLong(int)
+public long nextLong(int radix)
 ```
 
 > 规范原文：Scans the next token of the input as a long. An invocation of this method of the form nextLong() behaves in exactly the same way as the invocation nextLong(radix), where radix is the default radix of this scanner

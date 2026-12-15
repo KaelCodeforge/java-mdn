@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public short nextShort()
-public short nextShort(int)
+public short nextShort(int radix)
 ```
 
 > 规范原文：Scans the next token of the input as a short. An invocation of this method of the form nextShort() behaves in exactly the same way as the invocation nextShort(radix), where radix is the default radix of this scanner

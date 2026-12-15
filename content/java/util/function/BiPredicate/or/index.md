@@ -8,11 +8,20 @@ generated: true
 
 任一条件成立就算过
 
-`BiPredicate` 的 `or` 是实例方法，接收 2 个参数，返回 `BiPredicate<T, U>`。
+`BiPredicate` 的 `or` 是实例方法，接收 1 个参数，返回 `BiPredicate<T, U>`。
 
 ```java
-public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>)
+public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U> other)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>other</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

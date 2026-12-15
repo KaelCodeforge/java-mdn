@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `nCopies` 是静态方法，接收 2 个参数，返回 `List<T>`。
 
 ```java
-public static List<T> nCopies(int, T)
+public static List<T> nCopies(int count, T value)
 ```
 
 > 规范原文：Returns an immutable list consisting of n copies of the specified object. The newly allocated data object is tiny (it contains a single reference to the data object). This method is useful in combination with the List.addAll method to grow lists. The returned list is serializable
@@ -19,11 +19,9 @@ public static List<T> nCopies(int, T)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the object to copy and of the objects in the returned list</dd>
-<dt><code>n</code></dt>
+<dt><code>count</code></dt>
 <dd>the number of elements in the returned list</dd>
-<dt><code>o</code></dt>
+<dt><code>value</code></dt>
 <dd>the element to appear repeatedly in the returned list</dd>
 </dl>
 

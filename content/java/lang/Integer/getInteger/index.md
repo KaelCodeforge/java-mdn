@@ -8,14 +8,14 @@ compat: java.lang.Integer#getInteger
 读**系统属性**里的整数值，有三个重载：只有名字、带 `int` 默认值、带 `Integer` 默认值。属性不存在或不是数字时按默认值走（无默认版返回 `null`）。
 
 ```java
-public static Integer getInteger(String nm)
-public static Integer getInteger(String nm, int val)
-public static Integer getInteger(String nm, Integer val)
+public static Integer getInteger(String name)
+public static Integer getInteger(String name, int value)
+public static Integer getInteger(String name, Integer value)
 ```
 
 ## 参数
 
-`nm` —— 属性名；`val` —— 属性缺省或解析失败时返回的默认值。
+`name` —— 属性名；`value` —— 属性缺省或解析失败时返回的默认值。
 
 ## 返回值
 

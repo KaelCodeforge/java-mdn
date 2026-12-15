@@ -9,7 +9,7 @@ generated: true
 `Stack` 的 `push` 是实例方法，接收 1 个参数，返回 `E`。
 
 ```java
-public E push(E)
+public E push(E item)
 ```
 
 > 规范原文：Pushes an item onto the top of this stack. This has exactly the same effect as: &lt;blockquote&gt;&lt;pre&gt; addElement(item)&lt;/pre&gt;&lt;/blockquote&gt;

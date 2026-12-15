@@ -9,10 +9,10 @@ generated: true
 `Calendar` 的 `set` 是实例方法，接收 2 个参数，共 4 个重载。
 
 ```java
-public void set(int, int)
-public void set(int, int, int)
-public void set(int, int, int, int, int)
-public void set(int, int, int, int, int, int)
+public void set(int field, int value)
+public void set(int year, int month, int date)
+public void set(int year, int month, int date, int hourOfDay, int minute)
+public void set(int year, int month, int date, int hourOfDay, int minute, int second)
 ```
 
 > 规范原文：Sets the field parameter to the given value. field is an index to the Calendar#fields, such as DAY_OF_MONTH. Field value validation is not performed in this method. Any out of range values are either normalized in lenient mode or detected as an invalid value in non-lenient mode when building a Calendar

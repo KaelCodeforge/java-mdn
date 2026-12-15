@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setDaemon` 是实例方法，接收 1 个参数。
 
 ```java
-public void setDaemon(boolean)
+public void setDaemon(boolean on)
 ```
 
 > 规范原文：Marks this thread as either a daemon thread or a user thread. The Java Virtual Machine exits when the only threads running are all daemon threads. This method must be invoked before the thread is started

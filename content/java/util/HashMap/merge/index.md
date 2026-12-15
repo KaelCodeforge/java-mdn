@@ -6,11 +6,24 @@ generated: true
 
 # merge()
 
-`HashMap` 的 `merge` 是实例方法，接收 5 个参数，返回 `V`。
+`HashMap` 的 `merge` 是实例方法，接收 3 个参数，返回 `V`。
 
 ```java
-public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)
+public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super V, ? extends V> remappingFunction)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>key</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>remappingFunction</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

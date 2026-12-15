@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `sqrt` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double sqrt(double)
+public static double sqrt(double value)
 ```
 
 > 规范原文：Returns the correctly rounded positive square root of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or less than zero, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is positive zero or negative zero, then the result is the same as the argument.&lt;/ul&gt; Otherwise, the result is t…
@@ -19,7 +19,7 @@ public static double sqrt(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>a value</dd>
 </dl>
 

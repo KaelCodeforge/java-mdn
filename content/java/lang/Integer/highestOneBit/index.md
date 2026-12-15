@@ -8,7 +8,7 @@ compat: java.lang.Integer#highestOneBit
 静态位工具：只保留**最高位的 1**，其余位清零（100 = `1100100₂` → 64）。`x == highestOneBit(x) << 1` 恒成立时可判断 x 是 2 的幂。`0` 得 `0`。
 
 ```java
-public static int highestOneBit(int i)
+public static int highestOneBit(int value)
 ```
 
 ## 返回值

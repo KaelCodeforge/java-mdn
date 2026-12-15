@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public List<String> command()
-public ProcessBuilder command(java.util.List<java.lang.String>)
-public ProcessBuilder command(String[])
+public ProcessBuilder command(java.util.List<java.lang.String> command)
+public ProcessBuilder command(String[] command)
 ```
 
 > 规范原文：Returns this process builder's operating system program and arguments. The returned list is not a copy. Subsequent updates to the list will be reflected in the state of this process builder

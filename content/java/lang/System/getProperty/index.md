@@ -9,8 +9,8 @@ generated: true
 `System` 的 `getProperty` 是静态方法，接收 1 个参数，返回 `String`，共 2 个重载。
 
 ```java
-public static String getProperty(String)
-public static String getProperty(String, String)
+public static String getProperty(String key)
+public static String getProperty(String key, String def)
 ```
 
 > 规范原文：Gets the system property indicated by the specified key. First, if there is a security manager, its checkPropertyAccess method is called with the key as its argument. This may result in a SecurityException. If there is no current set of system properties, a set of system properties is first created and initialized in the same manner as for the getProperties method

@@ -9,8 +9,17 @@ generated: true
 `ListIterator` 的 `add` 是实例方法，接收 1 个参数。
 
 ```java
-public abstract void add(E)
+public abstract void add(E element)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>element</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -9,7 +9,7 @@ generated: true
 `Random` 的 `nextBytes` 是实例方法，接收 1 个参数。
 
 ```java
-public void nextBytes(byte[])
+public void nextBytes(byte[] bytes)
 ```
 
 > 规范原文：Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to the length of the byte array. The method nextBytes is implemented by class Random as if by: &lt;pre&gt; public void nextBytes(byte[] bytes) { for (int i = 0; i &lt; bytes.length; ) for (int rnd = nextInt(), n = Math.min(bytes.length - i, 4); n-- &gt; 0; rnd &gt;&gt;= 8) bytes[i++…

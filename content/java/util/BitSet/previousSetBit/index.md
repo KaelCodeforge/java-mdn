@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `previousSetBit` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int previousSetBit(int)
+public int previousSetBit(int fromIndex)
 ```
 
 > 规范原文：Returns the index of the nearest bit that is set to true that occurs on or before the specified starting index. If no such bit exists, or if -1 is given as the starting index, then -1 is returned. To iterate over the true bits in a BitSet, use the following loop: &lt;pre&gt; for (int i = bs.length(); (i = bs.previousSetBit(i-1)) &gt;= 0; ) { // operate on index i here }&lt;/pre&gt;

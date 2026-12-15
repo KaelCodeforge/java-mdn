@@ -11,7 +11,7 @@ generated: true
 `LongUnaryOperator` 的 `compose` 是实例方法，接收 1 个参数，返回 `LongUnaryOperator`。
 
 ```java
-public LongUnaryOperator compose(java.util.function.LongUnaryOperator)
+public LongUnaryOperator compose(java.util.function.LongUnaryOperator operand)
 ```
 
 > 规范原文：Applies this operator to the given operand

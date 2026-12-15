@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `forLanguageTag` 是静态方法，接收 1 个参数，返回 `Locale`。
 
 ```java
-public static Locale forLanguageTag(String)
+public static Locale forLanguageTag(String languageTag)
 ```
 
 > 规范原文：Returns a locale for the specified IETF BCP 47 language tag string. If the specified language tag contains any ill-formed subtags, the first such subtag and all following subtags are ignored. Compare to Locale.Builder#setLanguageTag which throws an exception in this case. The following conversions are performed:&lt;ul&gt; &lt;li&gt;The language code "und" is mapped to language "". &lt;li&gt;The la…

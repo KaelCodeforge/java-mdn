@@ -9,7 +9,7 @@ generated: true
 `UUID` 的 `nameUUIDFromBytes` 是静态方法，接收 1 个参数，返回 `UUID`。
 
 ```java
-public static UUID nameUUIDFromBytes(byte[])
+public static UUID nameUUIDFromBytes(byte[] name)
 ```
 
 > 规范原文：Static factory to retrieve a type 3 (name based) UUID based on the specified byte array

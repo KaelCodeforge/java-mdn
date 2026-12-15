@@ -11,7 +11,7 @@ generated: true
 `DoubleConsumer` 的 `andThen` 是实例方法，接收 1 个参数，返回 `DoubleConsumer`。
 
 ```java
-public DoubleConsumer andThen(java.util.function.DoubleConsumer)
+public DoubleConsumer andThen(java.util.function.DoubleConsumer value)
 ```
 
 > 规范原文：Performs this operation on the given argument

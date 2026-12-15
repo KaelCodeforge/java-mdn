@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(char)
+public static String toString(char ch)
 ```
 
 > 规范原文：Returns the name of this subset
@@ -22,7 +22,7 @@ public static String toString(char)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>ch</code></dt>
 <dd>the char to be converted</dd>
 </dl>
 

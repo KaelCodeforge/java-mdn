@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(java.util.Calendar)
+public int compareTo(java.util.Calendar anotherCalendar)
 ```
 
 > 规范原文：Compares the time values (millisecond offsets from the &lt;a href="#Epoch"&gt;Epoch&lt;/a&gt;) represented by two Calendar objects

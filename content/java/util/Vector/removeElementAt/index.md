@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `removeElementAt` 是实例方法，接收 1 个参数。
 
 ```java
-public void removeElementAt(int)
+public void removeElementAt(int index)
 ```
 
 > 规范原文：Deletes the component at the specified index. Each component in this vector with an index greater or equal to the specified index is shifted downward to have an index one smaller than the value it had previously. The size of this vector is decreased by 1. The index must be a value greater than or equal to 0 and less than the current size of the vector. This method is identical in functionality to…

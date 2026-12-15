@@ -9,8 +9,8 @@ generated: true
 `Long` 的 `toUnsignedString` 是静态方法，接收 1 个参数，返回 `String`，共 2 个重载。
 
 ```java
-public static String toUnsignedString(long)
-public static String toUnsignedString(long, int)
+public static String toUnsignedString(long value)
+public static String toUnsignedString(long value, int radix)
 ```
 
 > 规范原文：Returns a string representation of the argument as an unsigned decimal value. The argument is converted to unsigned decimal representation and returned as a string exactly as if the argument and radix 10 were given as arguments to the #toUnsignedString(long, int) method
@@ -22,7 +22,7 @@ public static String toUnsignedString(long, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>an integer to be converted to an unsigned string</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to use in the string representation</dd>

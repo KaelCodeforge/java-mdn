@@ -9,8 +9,8 @@ generated: true
 `Scanner` 的 `skip` 是实例方法，接收 1 个参数，返回 `Scanner`，共 2 个重载。
 
 ```java
-public Scanner skip(java.util.regex.Pattern)
-public Scanner skip(String)
+public Scanner skip(java.util.regex.Pattern pattern)
+public Scanner skip(String pattern)
 ```
 
 > 规范原文：Skips input that matches the specified pattern, ignoring delimiters. This method will skip input if an anchored match of the specified pattern succeeds. If a match to the specified pattern is not found at the current position, then no input is skipped and a NoSuchElementException is thrown. Since this method seeks to match the specified pattern starting at the scanner's current position, patterns…

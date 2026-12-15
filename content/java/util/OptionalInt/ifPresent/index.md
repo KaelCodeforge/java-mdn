@@ -9,7 +9,7 @@ generated: true
 `OptionalInt` 的 `ifPresent` 是实例方法，接收 1 个参数。
 
 ```java
-public void ifPresent(java.util.function.IntConsumer)
+public void ifPresent(java.util.function.IntConsumer consumer)
 ```
 
 > 规范原文：Have the specified consumer accept the value if a value is present, otherwise do nothing

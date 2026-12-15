@@ -9,7 +9,7 @@ generated: true
 `PropertyPermission` 的 `implies` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean implies(java.security.Permission)
+public boolean implies(java.security.Permission permission)
 ```
 
 > 规范原文：Checks if this PropertyPermission object "implies" the specified permission. &lt;P&gt; More specifically, this method returns true if: &lt;ul&gt; &lt;li&gt; p is an instanceof PropertyPermission, &lt;li&gt; p's actions are a subset of this object's actions, and &lt;li&gt; p's name is implied by this object's name. For example, "java.*" implies "java.home". &lt;/ul&gt;
@@ -19,7 +19,7 @@ public boolean implies(java.security.Permission)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>p</code></dt>
+<dt><code>permission</code></dt>
 <dd>the permission to check against</dd>
 </dl>
 

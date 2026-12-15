@@ -8,20 +8,20 @@ compat: java.util.Objects#compare
 `Objects` 的 **`compare`** 用给定比较器比较两个对象，一个方法搞定「比较器复用 + `null` 检查」。
 
 ```java
-public static int compare(T, T, java.util.Comparator<? super T>)
+public static int compare(T value, T other, java.util.Comparator<? super T> comparator)
 ```
 
-它就是 `c.compare(a, b)` 的包装，唯一多做的事是：**两个参数是同一个引用时直接返回 0**，连比较器都不调。这也是它叫「空指针安全」的地方——`null` 和 `null` 相比得 `0`，不会崩；但一边有值一边是 `null` 时，崩不崩取决于你给的比较器。
+它就是 `comparator.compare(value, other)` 的包装，唯一多做的事是：**两个参数是同一个引用时直接返回 0**，连比较器都不调。这也是它叫「空指针安全」的地方——`null` 和 `null` 相比得 `0`，不会崩；但一边有值一边是 `null` 时，崩不崩取决于你给的比较器。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>第一个对象。</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>第二个对象。</dd>
-<dt><code>c</code></dt>
-<dd>比较器。它<strong>决定 a 和 b 谁在前</strong>，也决定 <code>null</code> 该怎么排（比如 <code>Comparator.nullsFirst(...)</code>）。</dd>
+<dt><code>comparator</code></dt>
+<dd>比较器。它<strong>决定 value 和 other 谁在前</strong>，也决定 <code>null</code> 该怎么排（比如 <code>Comparator.nullsFirst(...)</code>）。</dd>
 </dl>
 
 ## 返回值
@@ -30,9 +30,9 @@ public static int compare(T, T, java.util.Comparator<? super T>)
 
 | 返回值 | 含义 |
 |---|---|
-| 负数 | `a` 排在 `b` 前面 |
+| 负数 | `value` 排在 `other` 前面 |
 | `0` | 二者相等（按比较器的标准） |
-| 正数 | `a` 排在 `b` 后面 |
+| 正数 | `value` 排在 `other` 后面 |
 
 **返回 `0` 不代表 `equals` 为 `true`**——比较器可以只比某个字段，两个不同对象完全可能比较结果为 0。
 
@@ -41,7 +41,7 @@ public static int compare(T, T, java.util.Comparator<? super T>)
 | 情况 | 抛出的异常 |
 |---|---|
 | 只有一个参数为 `null` | `NullPointerException`（比较器接受不了 `null` 时） |
-| `c` 为 `null` | `NullPointerException` |
+| `comparator` 为 `null` | `NullPointerException` |
 
 两个参数**是同一个引用**（包括都为 `null`）时它直接返回 `0`，连比较器都不调。想支持 `null` 元素，就得用能处理 `null` 的比较器，比如 `Comparator.nullsFirst(Comparator.naturalOrder())`。
 

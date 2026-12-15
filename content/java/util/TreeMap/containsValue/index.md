@@ -9,7 +9,7 @@ generated: true
 `TreeMap` 的 `containsValue` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean containsValue(Object)
+public boolean containsValue(Object value)
 ```
 
 > 规范原文：Returns true if this map maps one or more keys to the specified value. More formally, returns true if and only if this map contains at least one mapping to a value v such that (value==null ? v==null : value.equals(v)). This operation will probably require time linear in the map size for most implementations

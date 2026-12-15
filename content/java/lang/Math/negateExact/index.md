@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `negateExact` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int negateExact(int)
-public static long negateExact(long)
+public static int negateExact(int value)
+public static long negateExact(long value)
 ```
 
 > 规范原文：Returns the negation of the argument, throwing an exception if the result overflows an int
@@ -22,7 +22,7 @@ public static long negateExact(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to negate</dd>
 </dl>
 

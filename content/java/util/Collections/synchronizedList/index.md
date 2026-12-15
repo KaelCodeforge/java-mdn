@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `synchronizedList` 是静态方法，接收 1 个参数，返回 `List<T>`。
 
 ```java
-public static List<T> synchronizedList(java.util.List<T>)
+public static List<T> synchronizedList(java.util.List<T> list)
 ```
 
 > 规范原文：Returns a synchronized (thread-safe) list backed by the specified list. In order to guarantee serial access, it is critical that all access to the backing list is accomplished through the returned list. It is imperative that the user manually synchronize on the returned list when iterating over it: &lt;pre&gt; List list = Collections.synchronizedList(new ArrayList()); ... synchronized (list) { Ite…
@@ -19,8 +19,6 @@ public static List<T> synchronizedList(java.util.List<T>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list to be "wrapped" in a synchronized list</dd>
 </dl>

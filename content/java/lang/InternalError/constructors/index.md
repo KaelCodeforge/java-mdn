@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public InternalError()
-public InternalError(String)
-public InternalError(String, Throwable)
-public InternalError(Throwable)
+public InternalError(String message)
+public InternalError(String message, Throwable cause)
+public InternalError(Throwable cause)
 ```
 
 > 规范原文：Thrown to indicate some unexpected internal error has occurred in the Java Virtual Machine

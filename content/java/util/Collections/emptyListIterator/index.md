@@ -14,15 +14,6 @@ public static ListIterator<T> emptyListIterator()
 
 > 规范原文：Returns a list iterator that has no elements. More precisely, &lt;ul&gt; &lt;li&gt;hasNext and hasPrevious always return false.&lt;/li&gt; &lt;li&gt;next and ListIterator#previous previous always throw NoSuchElementException.&lt;/li&gt; &lt;li&gt;remove and ListIterator#set set always throw IllegalStateException.&lt;/li&gt; &lt;li&gt;add always throws UnsupportedOperationException.&lt;/li&gt; &lt…
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>type of elements, if there were any, in the iterator</dd>
-</dl>
-
 ## 返回值
 
 an empty list iterator

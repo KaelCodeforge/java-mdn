@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean hasNextBigInteger()
-public boolean hasNextBigInteger(int)
+public boolean hasNextBigInteger(int radix)
 ```
 
 > 规范原文：Returns true if the next token in this scanner's input can be interpreted as a BigInteger in the default radix using the #nextBigInteger method. The scanner does not advance past any input

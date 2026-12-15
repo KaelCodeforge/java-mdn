@@ -9,10 +9,19 @@ generated: true
 `AbstractCollection` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean remove(Object)
+public boolean remove(Object obj)
 ```
 
 > 规范原文：This implementation iterates over the collection looking for the specified element. If it finds the element, it removes the element from the collection using the iterator's remove method. Note that this implementation throws an UnsupportedOperationException if the iterator returned by this collection's iterator method does not implement the remove method and this collection contains the specified…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

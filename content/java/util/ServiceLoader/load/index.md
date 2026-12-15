@@ -9,8 +9,8 @@ generated: true
 `ServiceLoader` 的 `load` 是静态方法，接收 1 个参数，返回 `ServiceLoader<S>`，共 2 个重载。
 
 ```java
-public static ServiceLoader<S> load(Class<S>)
-public static ServiceLoader<S> load(Class<S>, ClassLoader)
+public static ServiceLoader<S> load(Class<S> service)
+public static ServiceLoader<S> load(Class<S> service, ClassLoader loader)
 ```
 
 > 规范原文：Creates a new service loader for the given service type, using the current thread's loader. An invocation of this convenience method of the form &lt;blockquote&gt;&lt;pre&gt; ServiceLoader.load(service)&lt;/pre&gt;&lt;/blockquote&gt; is equivalent to &lt;blockquote&gt;&lt;pre&gt; ServiceLoader.load(service, Thread.currentThread().getContextClassLoader())&lt;/pre&gt;&lt;/blockquote&gt;
@@ -22,8 +22,6 @@ public static ServiceLoader<S> load(Class<S>, ClassLoader)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;S&gt;</code></dt>
-<dd>the class of the service type</dd>
 <dt><code>service</code></dt>
 <dd>The interface or abstract class representing the service</dd>
 <dt><code>loader</code></dt>

@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static Map<String, String> getenv()
-public static String getenv(String)
+public static String getenv(String name)
 ```
 
 > 规范原文：Returns an unmodifiable string map view of the current system environment. The environment is a system-dependent mapping from names to values which is passed from parent to child processes. If the system does not support environment variables, an empty map is returned. The returned map will never contain null keys or values. Attempting to query the presence of a null key or value will throw a Null…

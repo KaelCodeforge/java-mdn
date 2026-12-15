@@ -9,10 +9,19 @@ generated: true
 `AbstractList` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int indexOf(Object)
+public int indexOf(Object obj)
 ```
 
 > 规范原文：This implementation first gets a list iterator (with listIterator()). Then, it iterates over the list until the specified element is found or the end of the list is reached
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

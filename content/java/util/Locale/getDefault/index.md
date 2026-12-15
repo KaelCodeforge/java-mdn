@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static Locale getDefault()
-public static Locale getDefault(java.util.Locale.Category)
+public static Locale getDefault(java.util.Locale.Category category)
 ```
 
 > 规范原文：Gets the current value of the default locale for this instance of the Java Virtual Machine. The Java Virtual Machine sets the default locale during startup based on the host environment. It is used by many locale-sensitive methods if no locale is explicitly specified. It can be changed using the setDefault method

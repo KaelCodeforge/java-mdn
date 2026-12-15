@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public IllformedLocaleException()
-public IllformedLocaleException(String)
-public IllformedLocaleException(String, int)
+public IllformedLocaleException(String message)
+public IllformedLocaleException(String message, int errorIndex)
 ```
 
 > 规范原文：Thrown by methods in Locale and Locale.Builder to indicate that an argument is not a well-formed BCP 47 tag

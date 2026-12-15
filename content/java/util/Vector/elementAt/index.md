@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `elementAt` 是实例方法，接收 1 个参数，返回 `E`。
 
 ```java
-public E elementAt(int)
+public E elementAt(int index)
 ```
 
 > 规范原文：Returns the component at the specified index. This method is identical in functionality to the #get(int) method (which is part of the List interface)

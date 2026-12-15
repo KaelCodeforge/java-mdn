@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `getExtension` 是实例方法，接收 1 个参数，返回 `String`。
 
 ```java
-public String getExtension(char)
+public String getExtension(char key)
 ```
 
 > 规范原文：Returns the extension (or private use) value associated with the specified key, or null if there is no extension associated with the key. To be well-formed, the key must be one of [0-9A-Za-z]. Keys are case-insensitive, so for example 'z' and 'Z' represent the same extension

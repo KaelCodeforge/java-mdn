@@ -11,7 +11,7 @@ generated: true
 `List` 的 `sort` 是实例方法，接收 1 个参数。
 
 ```java
-public void sort(java.util.Comparator<? super E>)
+public void sort(java.util.Comparator<? super E> comparator)
 ```
 
 > 规范原文：Sorts this list according to the order induced by the specified Comparator. All elements in this list must be mutually comparable using the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the list). If the specified comparator is null then all elements in this list must implement the Comparable interface and the elements' ordering…
@@ -21,7 +21,7 @@ public void sort(java.util.Comparator<? super E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>comparator</code></dt>
 <dd>the Comparator used to compare list elements. A null value indicates that the elements' or…</dd>
 </dl>
 

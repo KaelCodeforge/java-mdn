@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public byte nextByte()
-public byte nextByte(int)
+public byte nextByte(int radix)
 ```
 
 > 规范原文：Scans the next token of the input as a byte. An invocation of this method of the form nextByte() behaves in exactly the same way as the invocation nextByte(radix), where radix is the default radix of this scanner

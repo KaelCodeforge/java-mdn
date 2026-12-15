@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `decrementExact` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int decrementExact(int)
-public static long decrementExact(long)
+public static int decrementExact(int value)
+public static long decrementExact(long value)
 ```
 
 > 规范原文：Returns the argument decremented by one, throwing an exception if the result overflows an int
@@ -22,7 +22,7 @@ public static long decrementExact(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to decrement</dd>
 </dl>
 

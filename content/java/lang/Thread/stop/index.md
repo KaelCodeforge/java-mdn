@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public void stop()
-public void stop(Throwable)
+public void stop(Throwable obj)
 ```
 
 > 规范原文：Forces the thread to stop executing. If there is a security manager installed, its checkAccess method is called with this as its argument. This may result in a SecurityException being raised (in the current thread). If this thread is different from the current thread (that is, the current thread is trying to stop a thread other than itself), the security manager's checkPermission method (with a Ru…

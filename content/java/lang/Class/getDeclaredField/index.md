@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getDeclaredField` 是实例方法，接收 1 个参数，返回 `Field`。
 
 ```java
-public Field getDeclaredField(String)
+public Field getDeclaredField(String name)
 ```
 
 > 规范原文：Returns a Field object that reflects the specified declared field of the class or interface represented by this Class object. The name parameter is a String that specifies the simple name of the desired field. If this Class object represents an array type, then this method does not find the length field of the array type

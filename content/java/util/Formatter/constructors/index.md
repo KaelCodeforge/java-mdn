@@ -10,13 +10,13 @@ generated: true
 
 ```java
 public Formatter()
-public Formatter(Appendable)
-public Formatter(Appendable, java.util.Locale)
-public Formatter(java.io.File)
-public Formatter(java.io.File, String)
-public Formatter(java.io.File, String, java.util.Locale)
-public Formatter(java.util.Locale)
-public Formatter(java.io.OutputStream)
+public Formatter(Appendable appendable)
+public Formatter(Appendable appendable, java.util.Locale locale)
+public Formatter(java.io.File file)
+public Formatter(java.io.File file, String str)
+public Formatter(java.io.File file, String str, java.util.Locale locale)
+public Formatter(java.util.Locale locale)
+public Formatter(java.io.OutputStream os)
 ```
 
 共 14 个重载，上面列的是前 8 个，其余形状同类。
@@ -32,13 +32,13 @@ public Formatter(java.io.OutputStream)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>appendable</code></dt>
 <dd>Destination for the formatted output. If a is null then a StringBuilder will be created</dd>
-<dt><code>l</code></dt>
+<dt><code>locale</code></dt>
 <dd>The locale to apply during formatting. If l is null then no localization is applied</dd>
 <dt><code>file</code></dt>
 <dd>The file to use as the destination of this formatter. If the file exists then it will be t…</dd>
-<dt><code>csn</code></dt>
+<dt><code>str</code></dt>
 <dd>The name of a supported charset</dd>
 <dt><code>os</code></dt>
 <dd>The output stream to use as the destination of this formatter. The output will be buffered</dd>

@@ -9,8 +9,8 @@ generated: true
 `Timer` 的 `scheduleAtFixedRate` 是实例方法，接收 3 个参数，共 2 个重载。
 
 ```java
-public void scheduleAtFixedRate(java.util.TimerTask, java.util.Date, long)
-public void scheduleAtFixedRate(java.util.TimerTask, long, long)
+public void scheduleAtFixedRate(java.util.TimerTask task, java.util.Date firstTime, long period)
+public void scheduleAtFixedRate(java.util.TimerTask task, long delay, long period)
 ```
 
 > 规范原文：Schedules the specified task for repeated fixed-rate execution, beginning at the specified time. Subsequent executions take place at approximately regular intervals, separated by the specified period. In fixed-rate execution, each execution is scheduled relative to the scheduled execution time of the initial execution. If an execution is delayed for any reason (such as garbage collection or other…

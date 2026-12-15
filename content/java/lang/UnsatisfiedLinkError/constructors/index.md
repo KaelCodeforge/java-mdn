@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public UnsatisfiedLinkError()
-public UnsatisfiedLinkError(String)
+public UnsatisfiedLinkError(String str)
 ```
 
 > 规范原文：Thrown if the Java Virtual Machine cannot find an appropriate native-language definition of a method declared native
@@ -22,7 +22,7 @@ public UnsatisfiedLinkError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

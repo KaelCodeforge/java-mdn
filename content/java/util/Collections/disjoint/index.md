@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `disjoint` 是静态方法，接收 2 个参数，返回 `boolean`。
 
 ```java
-public static boolean disjoint(java.util.Collection<?>, java.util.Collection<?>)
+public static boolean disjoint(java.util.Collection<?> collection, java.util.Collection<?> otherCollection)
 ```
 
 > 规范原文：Returns true if the two specified collections have no elements in common. Care must be exercised if this method is used on collections that do not comply with the general contract for Collection. Implementations may elect to iterate over either collection and test for containment in the other collection (or to perform any equivalent computation). If either collection uses a nonstandard equality te…
@@ -19,9 +19,9 @@ public static boolean disjoint(java.util.Collection<?>, java.util.Collection<?>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c1</code></dt>
+<dt><code>collection</code></dt>
 <dd>a collection</dd>
-<dt><code>c2</code></dt>
+<dt><code>otherCollection</code></dt>
 <dd>a collection</dd>
 </dl>
 

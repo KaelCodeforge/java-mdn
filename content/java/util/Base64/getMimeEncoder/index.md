@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public static Base64.Encoder getMimeEncoder()
-public static Base64.Encoder getMimeEncoder(int, byte[])
+public static Base64.Encoder getMimeEncoder(int lineLength, byte[] lineSeparator)
 ```
 
 > 规范原文：Returns a Encoder that encodes using the &lt;a href="#mime"&gt;MIME&lt;/a&gt; type base64 encoding scheme

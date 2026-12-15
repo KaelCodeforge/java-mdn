@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `setDefaultAssertionStatus` 是实例方法，接收 1 个参数。
 
 ```java
-public void setDefaultAssertionStatus(boolean)
+public void setDefaultAssertionStatus(boolean enabled)
 ```
 
 > 规范原文：Sets the default assertion status for this class loader. This setting determines whether classes loaded by this class loader and initialized in the future will have assertions enabled or disabled by default. This setting may be overridden on a per-package or per-class basis by invoking boolean) or boolean)

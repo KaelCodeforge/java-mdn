@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `singleton` 是静态方法，接收 1 个参数，返回 `Set<T>`。
 
 ```java
-public static Set<T> singleton(T)
+public static Set<T> singleton(T value)
 ```
 
 > 规范原文：Returns an immutable set containing only the specified object. The returned set is serializable
@@ -19,9 +19,7 @@ public static Set<T> singleton(T)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the set</dd>
-<dt><code>o</code></dt>
+<dt><code>value</code></dt>
 <dd>the sole object to be stored in the returned set</dd>
 </dl>
 

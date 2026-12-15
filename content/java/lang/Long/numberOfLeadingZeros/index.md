@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `numberOfLeadingZeros` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int numberOfLeadingZeros(long)
+public static int numberOfLeadingZeros(long value)
 ```
 
 > 规范原文：Returns the number of zero bits preceding the highest-order ("leftmost") one-bit in the two's complement binary representation of the specified long value. Returns 64 if the specified value has no one-bits in its two's complement representation, in other words if it is equal to zero. Note that this method is closely related to the logarithm base 2. For all positive long values x: &lt;ul&gt; &lt;li…
@@ -19,7 +19,7 @@ public static int numberOfLeadingZeros(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value whose number of leading zeros is to be computed</dd>
 </dl>
 

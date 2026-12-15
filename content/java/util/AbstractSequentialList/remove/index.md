@@ -9,10 +9,19 @@ generated: true
 `AbstractSequentialList` 的 `remove` 是实例方法，接收 1 个参数，返回 `E`。
 
 ```java
-public E remove(int)
+public E remove(int index)
 ```
 
 > 规范原文：Removes the element at the specified position in this list (optional operation). Shifts any subsequent elements to the left (subtracts one from their indices). Returns the element that was removed from the list. This implementation first gets a list iterator pointing to the indexed element (with listIterator(index)). Then, it removes the element with ListIterator.remove. Note that this implementat…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

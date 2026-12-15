@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `subList` 是实例方法，接收 2 个参数，返回 `List<E>`。
 
 ```java
-public List<E> subList(int, int)
+public List<E> subList(int fromIndex, int toIndex)
 ```
 
 > 规范原文：Returns a view of the portion of this List between fromIndex, inclusive, and toIndex, exclusive. (If fromIndex and toIndex are equal, the returned List is empty.) The returned List is backed by this List, so changes in the returned List are reflected in this List, and vice-versa. The returned List supports all of the optional List operations supported by this List. This method eliminates the need…

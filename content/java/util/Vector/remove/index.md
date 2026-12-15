@@ -9,8 +9,8 @@ generated: true
 `Vector` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public boolean remove(Object)
-public E remove(int)
+public boolean remove(Object obj)
+public E remove(int index)
 ```
 
 > 规范原文：Removes the first occurrence of the specified element in this Vector If the Vector does not contain the element, it is unchanged. More formally, removes the element with the lowest index i such that (o==null ? get(i)==null : o.equals(get(i))) (if such an element exists)
@@ -22,7 +22,7 @@ public E remove(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>element to be removed from this Vector, if present</dd>
 <dt><code>index</code></dt>
 <dd>the index of the element to be removed</dd>

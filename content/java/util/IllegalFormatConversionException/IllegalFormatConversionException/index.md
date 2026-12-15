@@ -9,10 +9,21 @@ generated: true
 `IllegalFormatConversionException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public IllegalFormatConversionException(char, Class<?>)
+public IllegalFormatConversionException(char ch, Class<?> arg)
 ```
 
 > 规范原文：Unchecked exception thrown when the argument corresponding to the format specifier is of an incompatible type. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>ch</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>arg</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

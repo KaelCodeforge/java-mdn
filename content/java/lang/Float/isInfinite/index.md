@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public boolean isInfinite()
-public static boolean isInfinite(float)
+public static boolean isInfinite(float value)
 ```
 
 > 规范原文：Returns true if this Float value is infinitely large in magnitude, false otherwise
@@ -22,7 +22,7 @@ public static boolean isInfinite(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>v</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to be tested</dd>
 </dl>
 

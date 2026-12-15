@@ -9,7 +9,7 @@ generated: true
 `SimpleTimeZone` 的 `setStartYear` 是实例方法，接收 1 个参数。
 
 ```java
-public void setStartYear(int)
+public void setStartYear(int year)
 ```
 
 > 规范原文：Sets the daylight saving time starting year

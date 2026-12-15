@@ -9,8 +9,8 @@ generated: true
 `Scanner` 的 `findInLine` 是实例方法，接收 1 个参数，返回 `String`，共 2 个重载。
 
 ```java
-public String findInLine(java.util.regex.Pattern)
-public String findInLine(String)
+public String findInLine(java.util.regex.Pattern pattern)
+public String findInLine(String pattern)
 ```
 
 > 规范原文：Attempts to find the next occurrence of the specified pattern ignoring delimiters. If the pattern is found before the next line separator, the scanner advances past the input that matched and returns the string that matched the pattern. If no such pattern is detected in the input up to the next line separator, then null is returned and the scanner's position is unchanged. This method may block wai…

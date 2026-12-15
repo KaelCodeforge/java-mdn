@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isLetter` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isLetter(char)
-public static boolean isLetter(int)
+public static boolean isLetter(char ch)
+public static boolean isLetter(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a letter. A character is considered to be a letter if its general category type, provided by Character.getType(ch), is any of the following: &lt;ul&gt; &lt;li&gt; UPPERCASE_LETTER &lt;li&gt; LOWERCASE_LETTER &lt;li&gt; TITLECASE_LETTER &lt;li&gt; MODIFIER_LETTER &lt;li&gt; OTHER_LETTER &lt;/ul&gt; Not all letters have case. Many characters are letters but a…

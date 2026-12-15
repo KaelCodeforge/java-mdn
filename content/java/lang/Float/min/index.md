@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `min` 是静态方法，接收 2 个参数，返回 `float`。
 
 ```java
-public static float min(float, float)
+public static float min(float value, float other)
 ```
 
 > 规范原文：Returns the smaller of two float values as if by calling Math.min
@@ -19,9 +19,9 @@ public static float min(float, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the first operand</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>the second operand</dd>
 </dl>
 

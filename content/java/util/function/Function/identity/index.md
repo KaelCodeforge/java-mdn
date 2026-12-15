@@ -16,15 +16,6 @@ public static Function<T, T> identity()
 
 > 规范原文：Returns a function that always returns its input argument
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input and output objects to the function</dd>
-</dl>
-
 ## 返回值
 
 a function that always returns its input argument

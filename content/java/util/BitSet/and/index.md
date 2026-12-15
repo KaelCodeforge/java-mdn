@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `and` 是实例方法，接收 1 个参数。
 
 ```java
-public void and(java.util.BitSet)
+public void and(java.util.BitSet set)
 ```
 
 > 规范原文：Performs a logical AND of this target bit set with the argument bit set. This bit set is modified so that each bit in it has the value true if and only if it both initially had the value true and the corresponding bit in the bit set argument also had the value true

@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `addExact` 是静态方法，接收 2 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int addExact(int, int)
-public static long addExact(long, long)
+public static int addExact(int x, int y)
+public static long addExact(long x, long y)
 ```
 
 > 规范原文：Returns the sum of its arguments, throwing an exception if the result overflows an int

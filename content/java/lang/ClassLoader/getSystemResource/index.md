@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getSystemResource` 是静态方法，接收 1 个参数，返回 `URL`。
 
 ```java
-public static URL getSystemResource(String)
+public static URL getSystemResource(String name)
 ```
 
 > 规范原文：Find a resource of the specified name from the search path used to load classes. This method locates the resource through the system class loader (see #getSystemClassLoader())

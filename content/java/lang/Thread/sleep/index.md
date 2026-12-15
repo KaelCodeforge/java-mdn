@@ -9,8 +9,8 @@ generated: true
 `Thread` 的 `sleep` 是静态方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public static void sleep(long)
-public static void sleep(long, int)
+public static void sleep(long millis)
+public static void sleep(long millis, int nanos)
 ```
 
 > 规范原文：Causes the currently executing thread to sleep (temporarily cease execution) for the specified number of milliseconds plus the specified number of nanoseconds, subject to the precision and accuracy of system timers and schedulers. The thread does not lose ownership of any monitors

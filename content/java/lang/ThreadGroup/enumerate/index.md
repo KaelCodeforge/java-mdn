@@ -9,10 +9,10 @@ generated: true
 `ThreadGroup` 的 `enumerate` 是实例方法，接收 1 个参数，返回 `int`，共 4 个重载。
 
 ```java
-public int enumerate(Thread[])
-public int enumerate(Thread[], boolean)
-public int enumerate(ThreadGroup[])
-public int enumerate(ThreadGroup[], boolean)
+public int enumerate(Thread[] list)
+public int enumerate(Thread[] list, boolean recurse)
+public int enumerate(ThreadGroup[] list)
+public int enumerate(ThreadGroup[] list, boolean recurse)
 ```
 
 > 规范原文：Copies into the specified array references to every active subgroup in this thread group and its subgroups. An invocation of this method behaves in exactly the same way as the invocation &lt;blockquote&gt; enumerate(list, true) &lt;/blockquote&gt;

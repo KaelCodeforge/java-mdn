@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `codePointCount` 是静态方法，接收 3 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public static int codePointCount(CharSequence, int, int)
-public static int codePointCount(char[], int, int)
+public static int codePointCount(CharSequence seq, int beginIndex, int endIndex)
+public static int codePointCount(char[] array, int offset, int count)
 ```
 
 > 规范原文：Returns the number of Unicode code points in the text range of the specified char sequence. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. Thus the length (in chars) of the text range is endIndex-beginIndex. Unpaired surrogates within the text range count as one code point each
@@ -28,7 +28,7 @@ public static int codePointCount(char[], int, int)
 <dd>the index to the first char of the text range</dd>
 <dt><code>endIndex</code></dt>
 <dd>the index after the last char of the text range</dd>
-<dt><code>a</code></dt>
+<dt><code>array</code></dt>
 <dd>the char array</dd>
 <dt><code>offset</code></dt>
 <dd>the index of the first char in the given char array</dd>

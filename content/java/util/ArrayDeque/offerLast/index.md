@@ -9,7 +9,7 @@ generated: true
 `ArrayDeque` 的 `offerLast` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean offerLast(E)
+public boolean offerLast(E element)
 ```
 
 > 规范原文：Inserts the specified element at the end of this deque
@@ -19,7 +19,7 @@ public boolean offerLast(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

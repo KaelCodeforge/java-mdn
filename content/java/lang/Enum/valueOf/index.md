@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `valueOf` 是静态方法，接收 2 个参数，返回 `T`。
 
 ```java
-public static T valueOf(Class<T>, String)
+public static T valueOf(Class<T> enumType, String name)
 ```
 
 > 规范原文：Returns the enum constant of the specified enum type with the specified name. The name must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.) Note that for a particular enum type T, the implicitly declared public static T valueOf(String) method on that enum may be used instead of this method to map from a name to the co…
@@ -19,8 +19,6 @@ public static T valueOf(Class<T>, String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>The enum type whose constant is to be returned</dd>
 <dt><code>enumType</code></dt>
 <dd>the Class object of the enum type from which to return a constant</dd>
 <dt><code>name</code></dt>

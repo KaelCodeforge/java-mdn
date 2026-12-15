@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public StackOverflowError()
-public StackOverflowError(String)
+public StackOverflowError(String str)
 ```
 
 > 规范原文：Thrown when a stack overflow occurs because an application recurses too deeply
@@ -22,7 +22,7 @@ public StackOverflowError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

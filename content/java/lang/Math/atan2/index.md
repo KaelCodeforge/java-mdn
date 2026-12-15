@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `atan2` 是静态方法，接收 2 个参数，返回 `double`。
 
 ```java
-public static double atan2(double, double)
+public static double atan2(double y, double x)
 ```
 
 > 规范原文：Returns the angle theta from the conversion of rectangular coordinates (x, y) to polar coordinates (r, theta). This method computes the phase theta by computing an arc tangent of y/x in the range of -pi to pi. Special cases: &lt;ul&gt;&lt;li&gt;If either argument is NaN, then the result is NaN. &lt;li&gt;If the first argument is positive zero and the second argument is positive, or the first argum…

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isSpaceChar` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isSpaceChar(char)
-public static boolean isSpaceChar(int)
+public static boolean isSpaceChar(char ch)
+public static boolean isSpaceChar(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a Unicode space character. A character is considered to be a space character if and only if it is specified to be a space character by the Unicode Standard. This method returns true if the character's general category type is any of the following: &lt;ul&gt; &lt;li&gt; SPACE_SEPARATOR &lt;li&gt; LINE_SEPARATOR &lt;li&gt; PARAGRAPH_SEPARATOR &lt;/ul&gt; Note…

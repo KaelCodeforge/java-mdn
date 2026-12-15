@@ -9,8 +9,8 @@ generated: true
 `SecurityManager` 的 `checkWrite` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void checkWrite(java.io.FileDescriptor)
-public void checkWrite(String)
+public void checkWrite(java.io.FileDescriptor fd)
+public void checkWrite(String file)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to write to the specified file descriptor. This method calls checkPermission with the RuntimePermission("writeFileDescriptor") permission. If you override this method, then you should make a call to super.checkWrite at the point the overridden method would normally throw an exception

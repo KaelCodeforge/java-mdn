@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `nextSetBit` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int nextSetBit(int)
+public int nextSetBit(int fromIndex)
 ```
 
 > 规范原文：Returns the index of the first bit that is set to true that occurs on or after the specified starting index. If no such bit exists then -1 is returned. To iterate over the true bits in a BitSet, use the following loop: &lt;pre&gt; for (int i = bs.nextSetBit(0); i &gt;= 0; i = bs.nextSetBit(i+1)) { // operate on index i here if (i == Integer.MAX_VALUE) { break; // or (i+1) would overflow }}&lt;/pre…

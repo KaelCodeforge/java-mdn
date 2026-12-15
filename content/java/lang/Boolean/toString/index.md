@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(boolean)
+public static String toString(boolean value)
 ```
 
 > 规范原文：Returns a String object representing this Boolean's value. If this object represents the value true, a string equal to "true" is returned. Otherwise, a string equal to "false" is returned
@@ -22,7 +22,7 @@ public static String toString(boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>b</code></dt>
+<dt><code>value</code></dt>
 <dd>the boolean to be converted</dd>
 </dl>
 

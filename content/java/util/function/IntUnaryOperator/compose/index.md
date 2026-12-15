@@ -11,7 +11,7 @@ generated: true
 `IntUnaryOperator` 的 `compose` 是实例方法，接收 1 个参数，返回 `IntUnaryOperator`。
 
 ```java
-public IntUnaryOperator compose(java.util.function.IntUnaryOperator)
+public IntUnaryOperator compose(java.util.function.IntUnaryOperator operand)
 ```
 
 > 规范原文：Applies this operator to the given operand

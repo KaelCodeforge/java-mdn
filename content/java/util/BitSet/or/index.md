@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `or` 是实例方法，接收 1 个参数。
 
 ```java
-public void or(java.util.BitSet)
+public void or(java.util.BitSet set)
 ```
 
 > 规范原文：Performs a logical OR of this bit set with the bit set argument. This bit set is modified so that a bit in it has the value true if and only if it either already had the value true or the corresponding bit in the bit set argument has the value true

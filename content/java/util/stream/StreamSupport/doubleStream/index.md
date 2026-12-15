@@ -11,8 +11,8 @@ generated: true
 `StreamSupport` 的 `doubleStream` 是静态方法，接收 2 个参数，返回 `DoubleStream`，共 2 个重载。
 
 ```java
-public static DoubleStream doubleStream(java.util.Spliterator.OfDouble, boolean)
-public static DoubleStream doubleStream(java.util.function.Supplier<? extends java.util.Spliterator.OfDouble>, int, boolean)
+public static DoubleStream doubleStream(java.util.Spliterator.OfDouble spliterator, boolean parallel)
+public static DoubleStream doubleStream(java.util.function.Supplier<? extends java.util.Spliterator.OfDouble> supplier, int characteristics, boolean parallel)
 ```
 
 > 规范原文：Creates a new sequential or parallel DoubleStream from a Spliterator.OfDouble. The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be &lt;a href="../Spliterator.html#binding"&gt;late-binding&lt;/a&gt;. Otherwise, boolea…

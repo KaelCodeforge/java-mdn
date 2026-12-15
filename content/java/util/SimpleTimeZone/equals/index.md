@@ -9,7 +9,7 @@ generated: true
 `SimpleTimeZone` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object)
+public boolean equals(Object obj)
 ```
 
 > 规范原文：Compares the equality of two SimpleTimeZone objects

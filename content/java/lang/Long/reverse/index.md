@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `reverse` 是静态方法，接收 1 个参数，返回 `long`。
 
 ```java
-public static long reverse(long)
+public static long reverse(long value)
 ```
 
 > 规范原文：Returns the value obtained by reversing the order of the bits in the two's complement binary representation of the specified long value
@@ -19,7 +19,7 @@ public static long reverse(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>the value to be reversed</dd>
 </dl>
 

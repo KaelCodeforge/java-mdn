@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String toString()
-public static String toString(double)
+public static String toString(double value)
 ```
 
 > 规范原文：Returns a string representation of this Double object. The primitive double value represented by this object is converted to a string exactly as if by the method toString of one argument
@@ -22,7 +22,7 @@ public static String toString(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
+<dt><code>value</code></dt>
 <dd>the double to be converted</dd>
 </dl>
 

@@ -9,10 +9,10 @@ generated: true
 `Timer` 的 `schedule` 是实例方法，接收 2 个参数，共 4 个重载。
 
 ```java
-public void schedule(java.util.TimerTask, java.util.Date)
-public void schedule(java.util.TimerTask, java.util.Date, long)
-public void schedule(java.util.TimerTask, long)
-public void schedule(java.util.TimerTask, long, long)
+public void schedule(java.util.TimerTask task, java.util.Date time)
+public void schedule(java.util.TimerTask task, java.util.Date firstTime, long period)
+public void schedule(java.util.TimerTask task, long delay)
+public void schedule(java.util.TimerTask task, long delay, long period)
 ```
 
 > 规范原文：Schedules the specified task for execution at the specified time. If the time is in the past, the task is scheduled for immediate execution

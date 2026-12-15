@@ -9,8 +9,17 @@ generated: true
 `IntStream` 的 `anyMatch` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public abstract boolean anyMatch(java.util.function.IntPredicate)
+public abstract boolean anyMatch(java.util.function.IntPredicate predicate)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>predicate</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

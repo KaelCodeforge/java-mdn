@@ -11,7 +11,7 @@ generated: true
 `List` 的 `replaceAll` 是实例方法，接收 1 个参数。
 
 ```java
-public void replaceAll(java.util.function.UnaryOperator<E>)
+public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
 
 > 规范原文：Replaces each element of this list with the result of applying the operator to that element. Errors or runtime exceptions thrown by the operator are relayed to the caller

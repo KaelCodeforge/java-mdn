@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public int nextInt()
-public int nextInt(int)
+public int nextInt(int radix)
 ```
 
 > 规范原文：Scans the next token of the input as an int. An invocation of this method of the form nextInt() behaves in exactly the same way as the invocation nextInt(radix), where radix is the default radix of this scanner

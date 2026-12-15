@@ -9,7 +9,7 @@ generated: true
 `ArrayDeque` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean add(E)
+public boolean add(E element)
 ```
 
 > 规范原文：Inserts the specified element at the end of this deque. This method is equivalent to #addLast
@@ -19,7 +19,7 @@ public boolean add(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

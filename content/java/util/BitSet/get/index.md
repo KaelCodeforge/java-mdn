@@ -9,8 +9,8 @@ generated: true
 `BitSet` 的 `get` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public boolean get(int)
-public BitSet get(int, int)
+public boolean get(int bitIndex)
+public BitSet get(int fromIndex, int toIndex)
 ```
 
 > 规范原文：Returns the value of the bit with the specified index. The value is true if the bit with the index bitIndex is currently set in this BitSet; otherwise, the result is false

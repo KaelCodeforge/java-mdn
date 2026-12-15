@@ -8,7 +8,7 @@ compat: java.lang.Integer#reverseBytes
 静态位工具：把 32 位**按 8 位一组反转**（大端 ↔ 小端）。`0x12345678` → `0x78563412`。读网络字节序、文件二进制格式时的标准操作。
 
 ```java
-public static int reverseBytes(int i)
+public static int reverseBytes(int value)
 ```
 
 ## 返回值

@@ -9,16 +9,16 @@ compat: java.util.ArrayList#constructors
 
 ```java
 public ArrayList()
-public ArrayList(java.util.Collection<? extends E>)
-public ArrayList(int)
+public ArrayList(java.util.Collection<? extends E> collection)
+public ArrayList(int initialCapacity)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>照抄的来源集合。元素按对方迭代器给出的顺序放进新列表，两个列表此后各管各的，改一个不影响另一个。</dd>
-<dt><code>int</code> 型参数</dt>
+<dt><code>initialCapacity</code></dt>
 <dd>初始容量，不是初始长度。它决定底层数组一开始多长，跟 <code>size()</code> 无关。</dd>
 </dl>
 
@@ -36,7 +36,7 @@ public ArrayList(int)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `c` 为 `null` | `NullPointerException` |
+| `collection` 为 `null` | `NullPointerException` |
 | 容量参数为负数 | `IllegalArgumentException` |
 
 ## 示例

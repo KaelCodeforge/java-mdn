@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkExit` 是实例方法，接收 1 个参数。
 
 ```java
-public void checkExit(int)
+public void checkExit(int status)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to cause the Java Virtual Machine to halt with the specified status code. This method is invoked for the current security manager by the exit method of class Runtime. A status of 0 indicates success; other values indicate various errors. This method calls checkPermission with the RuntimePermission("exitVM."+status) permission. If you…

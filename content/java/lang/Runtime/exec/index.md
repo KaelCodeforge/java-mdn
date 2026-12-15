@@ -9,12 +9,12 @@ generated: true
 `Runtime` 的 `exec` 是实例方法，接收 1 个参数，返回 `Process`，共 6 个重载。
 
 ```java
-public Process exec(String)
-public Process exec(String[])
-public Process exec(String, String[])
-public Process exec(String[], String[])
-public Process exec(String, String[], java.io.File)
-public Process exec(String[], String[], java.io.File)
+public Process exec(String command)
+public Process exec(String[] cmdarray)
+public Process exec(String command, String[] envp)
+public Process exec(String[] cmdarray, String[] envp)
+public Process exec(String command, String[] envp, java.io.File dir)
+public Process exec(String[] cmdarray, String[] envp, java.io.File dir)
 ```
 
 > 规范原文：Executes the specified string command in a separate process. This is a convenience method. An invocation of the form exec(command) behaves in exactly the same way as the invocation exec(command, null, null)

@@ -9,7 +9,7 @@ generated: true
 `StringJoiner` 的 `setEmptyValue` 是实例方法，接收 1 个参数，返回 `StringJoiner`。
 
 ```java
-public StringJoiner setEmptyValue(CharSequence)
+public StringJoiner setEmptyValue(CharSequence emptyValue)
 ```
 
 > 规范原文：Sets the sequence of characters to be used when determining the string representation of this StringJoiner and no elements have been added yet, that is, when it is empty. A copy of the emptyValue parameter is made for this purpose. Note that once an add method has been called, the StringJoiner is no longer considered empty, even if the element(s) added correspond to the empty String

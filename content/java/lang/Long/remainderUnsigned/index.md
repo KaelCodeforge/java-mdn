@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `remainderUnsigned` 是静态方法，接收 2 个参数，返回 `long`。
 
 ```java
-public static long remainderUnsigned(long, long)
+public static long remainderUnsigned(long dividend, long divisor)
 ```
 
 > 规范原文：Returns the unsigned remainder from dividing the first argument by the second where each argument and the result is interpreted as an unsigned value

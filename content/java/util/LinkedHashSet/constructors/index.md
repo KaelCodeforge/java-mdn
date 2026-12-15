@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public LinkedHashSet()
-public LinkedHashSet(java.util.Collection<? extends E>)
-public LinkedHashSet(int)
-public LinkedHashSet(int, float)
+public LinkedHashSet(java.util.Collection<? extends E> collection)
+public LinkedHashSet(int initialCapacity)
+public LinkedHashSet(int initialCapacity, float loadFactor)
 ```
 
 > 规范原文：Constructs a new, empty linked hash set with the default initial capacity (16) and load factor (0.75)
@@ -26,12 +26,12 @@ public LinkedHashSet(int, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose elements are to be placed into this set</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity of the LinkedHashSet</dd>
-<dt><code>&lt;E&gt;</code></dt>
-<dd>the type of elements maintained by this set</dd>
+<dt><code>loadFactor</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

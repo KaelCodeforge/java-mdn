@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `previousClearBit` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int previousClearBit(int)
+public int previousClearBit(int fromIndex)
 ```
 
 > 规范原文：Returns the index of the nearest bit that is set to false that occurs on or before the specified starting index. If no such bit exists, or if -1 is given as the starting index, then -1 is returned

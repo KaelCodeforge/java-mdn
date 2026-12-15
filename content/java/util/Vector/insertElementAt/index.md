@@ -9,7 +9,7 @@ generated: true
 `Vector` 的 `insertElementAt` 是实例方法，接收 2 个参数。
 
 ```java
-public void insertElementAt(E, int)
+public void insertElementAt(E obj, int index)
 ```
 
 > 规范原文：Inserts the specified object as a component in this vector at the specified index. Each component in this vector with an index greater or equal to the specified index is shifted upward to have an index one greater than the value it had previously. The index must be a value greater than or equal to 0 and less than or equal to the current size of the vector. (If the index is equal to the current siz…

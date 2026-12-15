@@ -9,8 +9,8 @@ generated: true
 `AbstractList` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public boolean add(E)
-public void add(int, E)
+public boolean add(E element)
+public void add(int index, E element)
 ```
 
 > 规范原文：Appends the specified element to the end of this list (optional operation). Lists that support this operation may place limitations on what elements may be added to this list. In particular, some lists will refuse to add null elements, and others will impose restrictions on the type of elements that may be added. List classes should clearly specify in their documentation any restrictions on what e…
@@ -22,8 +22,10 @@ public void add(int, E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>element to be appended to this list</dd>
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

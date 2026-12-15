@@ -9,7 +9,7 @@ generated: true
 `System` 的 `setProperties` 是静态方法，接收 1 个参数。
 
 ```java
-public static void setProperties(java.util.Properties)
+public static void setProperties(java.util.Properties props)
 ```
 
 > 规范原文：Sets the system properties to the Properties argument. First, if there is a security manager, its checkPropertiesAccess method is called with no arguments. This may result in a security exception. The argument becomes the current set of system properties for use by the #getProperty(String) method. If the argument is null, then the current set of system properties is forgotten

@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public String getDisplayCountry()
-public String getDisplayCountry(java.util.Locale)
+public String getDisplayCountry(java.util.Locale inLocale)
 ```
 
 > 规范原文：Returns a name for the locale's country that is appropriate for display to the user. If possible, the name returned will be localized for the default DISPLAY locale. For example, if the locale is fr_FR and the default DISPLAY locale is en_US, getDisplayCountry() will return "France"; if the locale is en_US and the default DISPLAY locale is fr_FR, getDisplayCountry() will return "Etats-Unis". If th…

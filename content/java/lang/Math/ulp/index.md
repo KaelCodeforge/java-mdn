@@ -9,8 +9,8 @@ generated: true
 `Math` 的 `ulp` 是静态方法，接收 1 个参数，返回 `double`，共 2 个重载。
 
 ```java
-public static double ulp(double)
-public static float ulp(float)
+public static double ulp(double value)
+public static float ulp(float value)
 ```
 
 > 规范原文：Returns the size of an ulp of the argument. An ulp, unit in the last place, of a double value is the positive distance between this floating-point value and the double value next larger in magnitude. Note that for non-NaN x, ulp(-x) == ulp(x). Special Cases: &lt;ul&gt; &lt;li&gt; If the argument is NaN, then the result is NaN. &lt;li&gt; If the argument is positive or negative infinity, then the r…
@@ -22,9 +22,7 @@ public static float ulp(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>d</code></dt>
-<dd>the floating-point value whose ulp is to be returned</dd>
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>the floating-point value whose ulp is to be returned</dd>
 </dl>
 

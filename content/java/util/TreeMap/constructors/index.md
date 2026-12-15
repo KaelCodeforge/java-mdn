@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public TreeMap()
-public TreeMap(java.util.Comparator<? super K>)
-public TreeMap(java.util.Map<? extends K, ? extends V>)
-public TreeMap(java.util.SortedMap<K, ? extends V>)
+public TreeMap(java.util.Comparator<? super K> comparator)
+public TreeMap(java.util.Map<? extends K, ? extends V> map)
+public TreeMap(java.util.SortedMap<K, ? extends V> map)
 ```
 
 > 规范原文：The number of structural modifications to the tree
@@ -26,6 +26,8 @@ public TreeMap(java.util.SortedMap<K, ? extends V>)
 <dl class="api-list">
 <dt><code>comparator</code></dt>
 <dd>the comparator that will be used to order this map. If null, the ordering of the keys will…</dd>
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

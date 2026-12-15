@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `toCollection` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, C>`。
 
 ```java
-public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C>)
+public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C> collectionFactory)
 ```
 
 > 规范原文：Returns a Collector that accumulates the input elements into a new Collection, in encounter order. The Collection is created by the provided factory
@@ -19,10 +19,6 @@ public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
-<dt><code>&lt;C&gt;</code></dt>
-<dd>the type of the resulting Collection</dd>
 <dt><code>collectionFactory</code></dt>
 <dd>a Supplier which returns a new, empty Collection of the appropriate type</dd>
 </dl>

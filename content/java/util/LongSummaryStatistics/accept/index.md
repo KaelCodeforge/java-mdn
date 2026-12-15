@@ -9,8 +9,8 @@ generated: true
 `LongSummaryStatistics` 的 `accept` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void accept(int)
-public void accept(long)
+public void accept(int value)
+public void accept(long value)
 ```
 
 > 规范原文：Records a new int value into the summary information

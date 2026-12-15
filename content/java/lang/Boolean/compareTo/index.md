@@ -9,7 +9,7 @@ generated: true
 `Boolean` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(Boolean)
+public int compareTo(Boolean value)
 ```
 
 > 规范原文：Compares this Boolean instance with another
@@ -19,7 +19,7 @@ public int compareTo(Boolean)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>b</code></dt>
+<dt><code>value</code></dt>
 <dd>the Boolean instance to be compared</dd>
 </dl>
 

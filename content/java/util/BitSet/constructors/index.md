@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public BitSet()
-public BitSet(int)
+public BitSet(int nbits)
 ```
 
 > 规范原文：Creates a new bit set. All bits are initially false

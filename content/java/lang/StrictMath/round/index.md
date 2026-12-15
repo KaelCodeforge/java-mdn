@@ -9,8 +9,8 @@ generated: true
 `StrictMath` 的 `round` 是静态方法，接收 1 个参数，返回 `long`，共 2 个重载。
 
 ```java
-public static long round(double)
-public static int round(float)
+public static long round(double value)
+public static int round(float value)
 ```
 
 > 规范原文：Returns the closest long to the argument, with ties rounding to positive infinity. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN, the result is 0. &lt;li&gt;If the argument is negative infinity or any value less than or equal to the value of Long.MIN_VALUE, the result is equal to the value of Long.MIN_VALUE. &lt;li&gt;If the argument is positive infinity or any value greater than or eq…
@@ -22,7 +22,7 @@ public static int round(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>a floating-point value to be rounded to a long</dd>
 </dl>
 

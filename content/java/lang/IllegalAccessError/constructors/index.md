@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IllegalAccessError()
-public IllegalAccessError(String)
+public IllegalAccessError(String str)
 ```
 
 > 规范原文：Thrown if an application attempts to access or modify a field, or to call a method that it does not have access to. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed
@@ -22,7 +22,7 @@ public IllegalAccessError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

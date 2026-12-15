@@ -9,7 +9,7 @@ generated: true
 `DoubleSummaryStatistics` 的 `accept` 是实例方法，接收 1 个参数。
 
 ```java
-public void accept(double)
+public void accept(double value)
 ```
 
 > 规范原文：Records another value into the summary information

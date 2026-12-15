@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public VerifyError()
-public VerifyError(String)
+public VerifyError(String str)
 ```
 
 > 规范原文：Thrown when the "verifier" detects that a class file, though well formed, contains some sort of internal inconsistency or security problem
@@ -22,7 +22,7 @@ public VerifyError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

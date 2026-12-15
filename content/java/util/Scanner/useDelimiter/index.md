@@ -9,8 +9,8 @@ generated: true
 `Scanner` 的 `useDelimiter` 是实例方法，接收 1 个参数，返回 `Scanner`，共 2 个重载。
 
 ```java
-public Scanner useDelimiter(java.util.regex.Pattern)
-public Scanner useDelimiter(String)
+public Scanner useDelimiter(java.util.regex.Pattern pattern)
+public Scanner useDelimiter(String pattern)
 ```
 
 > 规范原文：Sets this scanner's delimiting pattern to the specified pattern

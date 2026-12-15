@@ -9,9 +9,9 @@ generated: true
 `Short` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Short`，共 3 个重载。
 
 ```java
-public static Short valueOf(String)
-public static Short valueOf(String, int)
-public static Short valueOf(short)
+public static Short valueOf(String str)
+public static Short valueOf(String str, int radix)
+public static Short valueOf(short value)
 ```
 
 > 规范原文：Returns a Short object holding the value given by the specified String. The argument is interpreted as representing a signed decimal short, exactly as if the argument were given to the #parseShort(java.lang.String) method. The result is a Short object that represents the short value specified by the string. In other words, this method returns a Short object equal to the value of: &lt;blockquote&gt…
@@ -25,10 +25,12 @@ public static Short valueOf(short)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to be used in interpreting s</dd>
+<dt><code>value</code></dt>
+<dd>a short value</dd>
 </dl>
 
 ## 返回值

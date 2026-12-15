@@ -9,10 +9,19 @@ generated: true
 `AbstractCollection` 的 `removeAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean removeAll(java.util.Collection<?>)
+public boolean removeAll(java.util.Collection<?> collection)
 ```
 
 > 规范原文：This implementation iterates over this collection, checking each element returned by the iterator in turn to see if it's contained in the specified collection. If it's so contained, it's removed from this collection with the iterator's remove method. Note that this implementation will throw an UnsupportedOperationException if the iterator returned by the iterator method does not implement the remo…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>collection</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

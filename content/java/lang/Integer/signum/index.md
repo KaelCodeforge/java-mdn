@@ -8,7 +8,7 @@ compat: java.lang.Integer#signum
 静态工具：返回参数的**符号**——负数 `-1`、零 `0`、正数 `1`。比 `(x > 0) - (x < 0)` 写起来直观。
 
 ```java
-public static int signum(int i)
+public static int signum(int value)
 ```
 
 ## 返回值

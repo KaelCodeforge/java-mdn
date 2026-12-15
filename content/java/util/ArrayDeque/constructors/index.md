@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ArrayDeque()
-public ArrayDeque(java.util.Collection<? extends E>)
-public ArrayDeque(int)
+public ArrayDeque(java.util.Collection<? extends E> collection)
+public ArrayDeque(int numElements)
 ```
 
 > 规范原文：Constructs an empty array deque with an initial capacity sufficient to hold 16 elements
@@ -25,7 +25,7 @@ public ArrayDeque(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose elements are to be placed into the deque</dd>
 <dt><code>numElements</code></dt>
 <dd>lower bound on initial capacity of the deque</dd>

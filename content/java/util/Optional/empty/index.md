@@ -16,15 +16,6 @@ public static Optional<T> empty()
 
 > 规范原文：Returns an empty Optional instance. No value is present for this Optional
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>Type of the non-existent value</dd>
-</dl>
-
 ## 返回值
 
 an empty Optional

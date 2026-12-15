@@ -9,7 +9,7 @@ generated: true
 `ThreadLocal` 的 `set` 是实例方法，接收 1 个参数。
 
 ```java
-public void set(T)
+public void set(T value)
 ```
 
 > 规范原文：Sets the current thread's copy of this thread-local variable to the specified value. Most subclasses will have no need to override this method, relying solely on the #initialValue method to set the values of thread-locals

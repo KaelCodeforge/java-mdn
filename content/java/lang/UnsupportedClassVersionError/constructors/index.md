@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public UnsupportedClassVersionError()
-public UnsupportedClassVersionError(String)
+public UnsupportedClassVersionError(String str)
 ```
 
 > 规范原文：Thrown when the Java Virtual Machine attempts to read a class file and determines that the major and minor version numbers in the file are not supported
@@ -22,7 +22,7 @@ public UnsupportedClassVersionError(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

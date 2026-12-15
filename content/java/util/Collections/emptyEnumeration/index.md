@@ -14,15 +14,6 @@ public static Enumeration<T> emptyEnumeration()
 
 > 规范原文：Returns an enumeration that has no elements. More precisely, &lt;ul&gt; &lt;li&gt;hasMoreElements always returns false.&lt;/li&gt; &lt;li&gt; nextElement always throws NoSuchElementException.&lt;/li&gt; &lt;/ul&gt; Implementations of this method are permitted, but not required, to return the same object from multiple invocations
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the objects in the enumeration</dd>
-</dl>
-
 ## 返回值
 
 an empty enumeration

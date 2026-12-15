@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public static Collector<CharSequence, ?, String> joining()
-public static Collector<CharSequence, ?, String> joining(CharSequence)
-public static Collector<CharSequence, ?, String> joining(CharSequence, CharSequence, CharSequence)
+public static Collector<CharSequence, ?, String> joining(CharSequence delimiter)
+public static Collector<CharSequence, ?, String> joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
 ```
 
 > 规范原文：Returns a Collector that concatenates the input elements into a String, in encounter order

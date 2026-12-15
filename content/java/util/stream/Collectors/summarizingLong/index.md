@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `summarizingLong` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, LongSummaryStatistics>`。
 
 ```java
-public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.function.ToLongFunction<? super T>)
+public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.function.ToLongFunction<? super T> mapper)
 ```
 
 > 规范原文：Returns a Collector which applies an long-producing mapping function to each input element, and returns summary statistics for the resulting values
@@ -19,8 +19,6 @@ public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.f
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>mapper</code></dt>
 <dd>the mapping function to apply to each element</dd>
 </dl>

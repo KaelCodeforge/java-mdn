@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `asSubclass` 是实例方法，接收 1 个参数，返回 `Class<? extends U>`。
 
 ```java
-public Class<? extends U> asSubclass(Class<U>)
+public Class<? extends U> asSubclass(Class<U> type)
 ```
 
 > 规范原文：Casts this Class object to represent a subclass of the class represented by the specified class object. Checks that the cast is valid, and throws a ClassCastException if it is not. If this method succeeds, it always returns a reference to this class object. This method is useful when a client needs to "narrow" the type of a Class object to pass it to an API that restricts the Class objects that it…
@@ -19,9 +19,7 @@ public Class<? extends U> asSubclass(Class<U>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;U&gt;</code></dt>
-<dd>the type to cast this class object to</dd>
-<dt><code>clazz</code></dt>
+<dt><code>type</code></dt>
 <dd>the class of the type to cast this class object to</dd>
 </dl>
 

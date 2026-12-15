@@ -11,8 +11,17 @@ generated: true
 `List` 的 `indexOf` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public abstract int indexOf(Object)
+public abstract int indexOf(Object obj)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

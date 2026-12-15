@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public StringBuilder()
-public StringBuilder(CharSequence)
-public StringBuilder(String)
-public StringBuilder(int)
+public StringBuilder(CharSequence seq)
+public StringBuilder(String str)
+public StringBuilder(int capacity)
 ```
 
 > 规范原文：A mutable sequence of characters. This class provides an API compatible with StringBuffer, but with no guarantee of synchronization. This class is designed for use as a drop-in replacement for StringBuffer in places where the string buffer was being used by a single thread (as is generally the case). Where possible, it is recommended that this class be used in preference to StringBuffer as it will…

@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public StringIndexOutOfBoundsException()
-public StringIndexOutOfBoundsException(String)
-public StringIndexOutOfBoundsException(int)
+public StringIndexOutOfBoundsException(String str)
+public StringIndexOutOfBoundsException(int index)
 ```
 
 > 规范原文：Thrown by String methods to indicate that an index is either negative or greater than the size of the string. For some methods such as the charAt method, this exception also is thrown when the index is equal to the size of the string
@@ -25,7 +25,7 @@ public StringIndexOutOfBoundsException(int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 <dt><code>index</code></dt>
 <dd>the illegal index</dd>

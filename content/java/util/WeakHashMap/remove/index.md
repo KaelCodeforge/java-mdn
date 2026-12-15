@@ -9,7 +9,7 @@ generated: true
 `WeakHashMap` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`。
 
 ```java
-public V remove(Object)
+public V remove(Object key)
 ```
 
 > 规范原文：Removes the mapping for a key from this weak hash map if it is present. More formally, if this map contains a mapping from key k to value v such that (key==null ? k==null : key.equals(k)), that mapping is removed. (The map can contain at most one such mapping.) Returns the value to which this map previously associated the key, or null if the map contained no mapping for the key. A return value of…

@@ -9,9 +9,9 @@ generated: true
 `Long` 的 `valueOf` 是静态方法，接收 1 个参数，返回 `Long`，共 3 个重载。
 
 ```java
-public static Long valueOf(String)
-public static Long valueOf(String, int)
-public static Long valueOf(long)
+public static Long valueOf(String str)
+public static Long valueOf(String str, int radix)
+public static Long valueOf(long value)
 ```
 
 > 规范原文：Returns a Long object holding the value of the specified String. The argument is interpreted as representing a signed decimal long, exactly as if the argument were given to the #parseLong(java.lang.String) method. The result is a Long object that represents the integer value specified by the string. In other words, this method returns a Long object equal to the value of: &lt;blockquote&gt; new Lon…
@@ -25,11 +25,11 @@ public static Long valueOf(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the string to be parsed</dd>
 <dt><code>radix</code></dt>
 <dd>the radix to be used in interpreting s</dd>
-<dt><code>l</code></dt>
+<dt><code>value</code></dt>
 <dd>a long value</dd>
 </dl>
 

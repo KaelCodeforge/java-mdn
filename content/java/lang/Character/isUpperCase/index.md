@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isUpperCase` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isUpperCase(char)
-public static boolean isUpperCase(int)
+public static boolean isUpperCase(char ch)
+public static boolean isUpperCase(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is an uppercase character. A character is uppercase if its general category type, provided by Character.getType(ch), is UPPERCASE_LETTER. or it has contributory property Other_Uppercase as defined by the Unicode Standard. The following are examples of uppercase characters: &lt;blockquote&gt;&lt;pre&gt; A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ' u00C…

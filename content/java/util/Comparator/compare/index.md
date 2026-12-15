@@ -11,8 +11,19 @@ generated: true
 `Comparator` 的 `compare` 是实例方法，接收 2 个参数，返回 `int`。
 
 ```java
-public abstract int compare(T, T)
+public abstract int compare(T value, T other)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>other</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

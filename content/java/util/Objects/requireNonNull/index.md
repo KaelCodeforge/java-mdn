@@ -8,9 +8,9 @@ compat: java.util.Objects#requireNonNull
 `Objects` 的 **`requireNonNull`** 是参数校验的一行写法：不是 `null` 就原样返回，是 `null` 就抛 `NullPointerException`（可以带上自定义消息）。
 
 ```java
-public static T requireNonNull(T)
-public static T requireNonNull(T, String)
-public static T requireNonNull(T, java.util.function.Supplier<java.lang.String>)
+public static T requireNonNull(T obj)
+public static T requireNonNull(T obj, String message)
+public static T requireNonNull(T obj, java.util.function.Supplier<java.lang.String> messageSupplier)
 ```
 
 它**返回参数本身**这一点是关键，所以能直接嵌进赋值和构造器：

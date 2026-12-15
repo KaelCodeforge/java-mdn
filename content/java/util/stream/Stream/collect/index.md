@@ -8,12 +8,27 @@ generated: true
 
 把元素收成一个结果，传 Collector 或者三件套
 
-`Stream` 的 `collect` 是实例方法，接收 3 个参数，返回 `R`，共 2 个重载。
+`Stream` 的 `collect` 是实例方法，接收 1 个参数，返回 `R`，共 2 个重载。
 
 ```java
-public abstract R collect(java.util.stream.Collector<? super T, A, R>)
-public abstract R collect(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, ? super T>, java.util.function.BiConsumer<R, R>)
+public abstract R collect(java.util.stream.Collector<? super T, A, R> collector)
+public abstract R collect(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, ? super T> accumulator, java.util.function.BiConsumer<R, R> combiner)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>collector</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>supplier</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>accumulator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>combiner</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

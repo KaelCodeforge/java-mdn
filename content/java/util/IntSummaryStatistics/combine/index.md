@@ -9,7 +9,7 @@ generated: true
 `IntSummaryStatistics` 的 `combine` 是实例方法，接收 1 个参数。
 
 ```java
-public void combine(java.util.IntSummaryStatistics)
+public void combine(java.util.IntSummaryStatistics other)
 ```
 
 > 规范原文：Combines the state of another IntSummaryStatistics into this one

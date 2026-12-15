@@ -9,7 +9,7 @@ generated: true
 `OptionalLong` 的 `orElseGet` 是实例方法，接收 1 个参数，返回 `long`。
 
 ```java
-public long orElseGet(java.util.function.LongSupplier)
+public long orElseGet(java.util.function.LongSupplier other)
 ```
 
 > 规范原文：Return the value if present, otherwise invoke other and return the result of that invocation

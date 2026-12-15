@@ -9,7 +9,7 @@ compat: java.util.ArrayList#listIterator
 
 ```java
 public ListIterator<E> listIterator()
-public ListIterator<E> listIterator(int)
+public ListIterator<E> listIterator(int index)
 ```
 
 无参版本从下标 0 开始；带 `int` 的版本从指定位置开始，这样「从后往前」只需要 `listIterator(size())` 再一路 `hasPrevious()`。

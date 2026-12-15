@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `checkedList` 是静态方法，接收 2 个参数，返回 `List<E>`。
 
 ```java
-public static List<E> checkedList(java.util.List<E>, Class<E>)
+public static List<E> checkedList(java.util.List<E> list, Class<E> type)
 ```
 
 > 规范原文：Returns a dynamically typesafe view of the specified list. Any attempt to insert an element of the wrong type will result in an immediate ClassCastException. Assuming a list contains no incorrectly typed elements prior to the time a dynamically typesafe view is generated, and that all subsequent access to the list takes place through the view, it is guaranteed that the list cannot contain an incor…
@@ -19,8 +19,6 @@ public static List<E> checkedList(java.util.List<E>, Class<E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>the class of the objects in the list</dd>
 <dt><code>list</code></dt>
 <dd>the list for which a dynamically typesafe view is to be returned</dd>
 <dt><code>type</code></dt>

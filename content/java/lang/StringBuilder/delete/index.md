@@ -9,8 +9,19 @@ generated: true
 `StringBuilder` 的 `delete` 是实例方法，接收 2 个参数，返回 `StringBuilder`。
 
 ```java
-public StringBuilder delete(int, int)
+public StringBuilder delete(int start, int end)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isUnicodeIdentifierStart` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isUnicodeIdentifierStart(char)
-public static boolean isUnicodeIdentifierStart(int)
+public static boolean isUnicodeIdentifierStart(char ch)
+public static boolean isUnicodeIdentifierStart(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is permissible as the first character in a Unicode identifier. A character may start a Unicode identifier if and only if one of the following conditions is true: &lt;ul&gt; &lt;li&gt; isLetter(ch) returns true &lt;li&gt; getType(ch) returns LETTER_NUMBER. &lt;/ul&gt; Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a…

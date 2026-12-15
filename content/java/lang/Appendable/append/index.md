@@ -9,10 +9,25 @@ generated: true
 `Appendable` 的 `append` 是实例方法，接收 1 个参数，返回 `Appendable`，共 3 个重载。
 
 ```java
-public abstract Appendable append(CharSequence)
-public abstract Appendable append(CharSequence, int, int)
-public abstract Appendable append(char)
+public abstract Appendable append(CharSequence str)
+public abstract Appendable append(CharSequence str, int start, int end)
+public abstract Appendable append(char ch)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>ch</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

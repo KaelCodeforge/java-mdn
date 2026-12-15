@@ -8,12 +8,12 @@ compat: java.lang.Integer#max
 静态工具：返回两者中较大的。语义与 `Math.max(int, int)` 完全一致，为了配合函数式 API（`Integer::max` 直接当 `BinaryOperator` 用）而提供。
 
 ```java
-public static int max(int a, int b)
+public static int max(int value, int other)
 ```
 
 ## 返回值
 
-两者中较大的 `int`；相等时返回第一个参数 `a`。
+两者中较大的 `int`；相等时返回第一个参数 `value`。
 
 ## 示例
 

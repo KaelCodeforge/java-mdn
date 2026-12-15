@@ -9,7 +9,7 @@ generated: true
 `TreeSet` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean remove(Object)
+public boolean remove(Object obj)
 ```
 
 > 规范原文：Removes the specified element from this set if it is present. More formally, removes an element e such that (o==null ? e==null : o.equals(e)), if this set contains such an element. Returns true if this set contained the element (or equivalently, if this set changed as a result of the call). (This set will not contain the element once the call returns.)
@@ -19,7 +19,7 @@ public boolean remove(Object)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>object to be removed from this set, if present</dd>
 </dl>
 

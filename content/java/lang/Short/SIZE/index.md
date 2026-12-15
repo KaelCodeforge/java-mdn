@@ -14,17 +14,6 @@ public static final int SIZE
 
 > 规范原文：Compares two short values numerically. The value returned is identical to what would be returned by: &lt;pre&gt; Short.valueOf(x).compareTo(Short.valueOf(y)) &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>x</code></dt>
-<dd>the first short to compare</dd>
-<dt><code>y</code></dt>
-<dd>the second short to compare</dd>
-</dl>
-
 ## 字段值
 
 类型 `int`。标记为 `final`，赋值后不再改变。

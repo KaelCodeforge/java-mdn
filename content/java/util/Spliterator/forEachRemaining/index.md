@@ -9,7 +9,7 @@ generated: true
 `Spliterator` 的 `forEachRemaining` 是实例方法，接收 1 个参数。
 
 ```java
-public void forEachRemaining(java.util.function.Consumer<? super T>)
+public void forEachRemaining(java.util.function.Consumer<? super T> action)
 ```
 
 > 规范原文：If a remaining element exists, performs the given action on it, returning true; else returns false. If this Spliterator is #ORDERED the action is performed on the next element in encounter order. Exceptions thrown by the action are relayed to the caller

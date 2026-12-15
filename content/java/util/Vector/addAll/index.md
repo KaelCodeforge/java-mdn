@@ -9,8 +9,8 @@ generated: true
 `Vector` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public boolean addAll(java.util.Collection<? extends E>)
-public boolean addAll(int, java.util.Collection<? extends E>)
+public boolean addAll(java.util.Collection<? extends E> collection)
+public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：Appends all of the elements in the specified Collection to the end of this Vector, in the order that they are returned by the specified Collection's Iterator. The behavior of this operation is undefined if the specified Collection is modified while the operation is in progress. (This implies that the behavior of this call is undefined if the specified Collection is this Vector, and this Vector is…
@@ -22,7 +22,7 @@ public boolean addAll(int, java.util.Collection<? extends E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>elements to be inserted into this Vector</dd>
 <dt><code>index</code></dt>
 <dd>index at which to insert the first element from the specified collection</dd>

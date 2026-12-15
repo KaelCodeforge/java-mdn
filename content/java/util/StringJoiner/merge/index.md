@@ -9,7 +9,7 @@ generated: true
 `StringJoiner` 的 `merge` 是实例方法，接收 1 个参数，返回 `StringJoiner`。
 
 ```java
-public StringJoiner merge(java.util.StringJoiner)
+public StringJoiner merge(java.util.StringJoiner other)
 ```
 
 > 规范原文：Adds the contents of the given StringJoiner without prefix and suffix as the next element if it is non-empty. If the given StringJoiner is empty, the call has no effect. A StringJoiner is empty if add() has never been called, and if merge() has never been called with a non-empty StringJoiner argument. If the other StringJoiner is using a different delimiter, then elements from the other StringJoin…

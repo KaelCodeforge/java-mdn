@@ -9,7 +9,7 @@ generated: true
 `IntSummaryStatistics` 的 `accept` 是实例方法，接收 1 个参数。
 
 ```java
-public void accept(int)
+public void accept(int value)
 ```
 
 > 规范原文：Records a new value into the summary information

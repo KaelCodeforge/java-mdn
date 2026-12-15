@@ -9,7 +9,7 @@ generated: true
 `Observable` 的 `addObserver` 是实例方法，接收 1 个参数。
 
 ```java
-public void addObserver(java.util.Observer)
+public void addObserver(java.util.Observer value)
 ```
 
 > 规范原文：Adds an observer to the set of observers for this object, provided that it is not the same as some observer already in the set. The order in which notifications will be delivered to multiple observers is not specified. See the class comment
@@ -19,7 +19,7 @@ public void addObserver(java.util.Observer)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>value</code></dt>
 <dd>an observer to be added</dd>
 </dl>
 

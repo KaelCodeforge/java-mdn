@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NegativeArraySizeException()
-public NegativeArraySizeException(String)
+public NegativeArraySizeException(String str)
 ```
 
 > 规范原文：Thrown if an application tries to create an array with negative size
@@ -22,7 +22,7 @@ public NegativeArraySizeException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

@@ -9,8 +9,8 @@ generated: true
 `Vector` 的 `lastIndexOf` 是实例方法，接收 1 个参数，返回 `int`，共 2 个重载。
 
 ```java
-public int lastIndexOf(Object)
-public int lastIndexOf(Object, int)
+public int lastIndexOf(Object obj)
+public int lastIndexOf(Object obj, int index)
 ```
 
 > 规范原文：Returns the index of the last occurrence of the specified element in this vector, or -1 if this vector does not contain the element. More formally, returns the highest index i such that (o==null ? get(i)==null : o.equals(get(i))), or -1 if there is no such index
@@ -22,7 +22,7 @@ public int lastIndexOf(Object, int)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>o</code></dt>
+<dt><code>obj</code></dt>
 <dd>element to search for</dd>
 <dt><code>index</code></dt>
 <dd>index to start searching backwards from</dd>

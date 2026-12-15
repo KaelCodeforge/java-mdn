@@ -6,11 +6,20 @@ generated: true
 
 # synchronizedNavigableMap()
 
-`Collections` 的 `synchronizedNavigableMap` 是静态方法，接收 2 个参数，返回 `NavigableMap<K, V>`。
+`Collections` 的 `synchronizedNavigableMap` 是静态方法，接收 1 个参数，返回 `NavigableMap<K, V>`。
 
 ```java
-public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V>)
+public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V> map)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

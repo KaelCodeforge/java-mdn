@@ -9,7 +9,7 @@ generated: true
 `System` 的 `exit` 是静态方法，接收 1 个参数。
 
 ```java
-public static void exit(int)
+public static void exit(int status)
 ```
 
 > 规范原文：Terminates the currently running Java Virtual Machine. The argument serves as a status code; by convention, a nonzero status code indicates abnormal termination. This method calls the exit method in class Runtime. This method never returns normally. The call System.exit(n) is effectively equivalent to the call: &lt;blockquote&gt;&lt;pre&gt; Runtime.getRuntime().exit(n) &lt;/pre&gt;&lt;/blockquote&…

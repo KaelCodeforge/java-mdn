@@ -9,7 +9,7 @@ generated: true
 `Byte` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
 
 ```java
-public int compareTo(Byte)
+public int compareTo(Byte anotherByte)
 ```
 
 > 规范原文：Compares two Byte objects numerically

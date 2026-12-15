@@ -9,7 +9,7 @@ generated: true
 `ResourceBundle` 的 `getString` 是实例方法，接收 1 个参数，返回 `String`。
 
 ```java
-public String getString(String)
+public String getString(String key)
 ```
 
 > 规范原文：Gets a string for the given key from this resource bundle or one of its parents. Calling this method is equivalent to calling &lt;blockquote&gt; (String) getObject(key). &lt;/blockquote&gt;

@@ -16,15 +16,6 @@ public static Stream<T> empty()
 
 > 规范原文：Returns an empty sequential Stream
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of stream elements</dd>
-</dl>
-
 ## 返回值
 
 an empty sequential stream

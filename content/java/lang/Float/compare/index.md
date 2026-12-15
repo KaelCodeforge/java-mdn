@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compare(float, float)
+public static int compare(float value, float other)
 ```
 
 > 规范原文：Compares the two specified float values. The sign of the integer value returned is the same as that of the integer that would be returned by the call: &lt;pre&gt; new Float(f1).compareTo(new Float(f2)) &lt;/pre&gt;
@@ -19,9 +19,9 @@ public static int compare(float, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>f1</code></dt>
+<dt><code>value</code></dt>
 <dd>the first float to compare</dd>
-<dt><code>f2</code></dt>
+<dt><code>other</code></dt>
 <dd>the second float to compare</dd>
 </dl>
 

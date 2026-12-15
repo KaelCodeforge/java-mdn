@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `indexOfSubList` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int indexOfSubList(java.util.List<?>, java.util.List<?>)
+public static int indexOfSubList(java.util.List<?> source, java.util.List<?> target)
 ```
 
 > 规范原文：Returns the starting position of the first occurrence of the specified target list within the specified source list, or -1 if there is no such occurrence. More formally, returns the lowest index i such that source.subList(i, i+target.size()).equals(target), or -1 if there is no such index. (Returns -1 if target.size() &gt; source.size()) This implementation uses the "brute force" technique of scan…

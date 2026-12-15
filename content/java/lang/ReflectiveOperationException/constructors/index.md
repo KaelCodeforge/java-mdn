@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public ReflectiveOperationException()
-public ReflectiveOperationException(String)
-public ReflectiveOperationException(String, Throwable)
-public ReflectiveOperationException(Throwable)
+public ReflectiveOperationException(String message)
+public ReflectiveOperationException(String message, Throwable cause)
+public ReflectiveOperationException(Throwable cause)
 ```
 
 > 规范原文：Common superclass of exceptions thrown by reflective operations in core reflection

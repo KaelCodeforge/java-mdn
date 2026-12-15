@@ -9,14 +9,14 @@ generated: true
 `StringBuffer` 的 `append` 是实例方法，接收 1 个参数，返回 `StringBuffer`，共 13 个重载。
 
 ```java
-public StringBuffer append(CharSequence)
-public StringBuffer append(CharSequence, int, int)
-public StringBuffer append(Object)
-public StringBuffer append(String)
-public StringBuffer append(StringBuffer)
-public StringBuffer append(boolean)
-public StringBuffer append(char)
-public StringBuffer append(char[])
+public StringBuffer append(CharSequence str)
+public StringBuffer append(CharSequence str, int start, int end)
+public StringBuffer append(Object obj)
+public StringBuffer append(String str)
+public StringBuffer append(StringBuffer str)
+public StringBuffer append(boolean value)
+public StringBuffer append(char ch)
+public StringBuffer append(char[] array)
 ```
 
 共 13 个重载，上面列的是前 8 个，其余形状同类。
@@ -30,10 +30,26 @@ public StringBuffer append(char[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>sb</code></dt>
+<dt><code>str</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>start</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>end</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>obj</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>value</code></dt>
 <dd>the StringBuffer to append</dd>
-<dt><code>s</code></dt>
+<dt><code>ch</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>array</code></dt>
 <dd>the CharSequence to append</dd>
+<dt><code>offset</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>len</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>lng</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

@@ -9,7 +9,7 @@ generated: true
 `Package` 的 `isCompatibleWith` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean isCompatibleWith(String)
+public boolean isCompatibleWith(String desired)
 ```
 
 > 规范原文：Compare this package's specification version with a desired version. It returns true if this packages specification version number is greater than or equal to the desired version number. Version numbers are compared by sequentially comparing corresponding components of the desired and specification strings. Each component is converted as a decimal integer and the values compared. If the specificat…

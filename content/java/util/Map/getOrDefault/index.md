@@ -11,7 +11,7 @@ generated: true
 `Map` 的 `getOrDefault` 是实例方法，接收 2 个参数，返回 `V`。
 
 ```java
-public V getOrDefault(Object, V)
+public V getOrDefault(Object key, V defaultValue)
 ```
 
 > 规范原文：Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key

@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `orElseGet` 是实例方法，接收 1 个参数，返回 `T`。
 
 ```java
-public T orElseGet(java.util.function.Supplier<? extends T>)
+public T orElseGet(java.util.function.Supplier<? extends T> other)
 ```
 
 > 规范原文：Return the value if present, otherwise invoke other and return the result of that invocation

@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `exp` 是静态方法，接收 1 个参数，返回 `double`。
 
 ```java
-public static double exp(double)
+public static double exp(double exponent)
 ```
 
 > 规范原文：Returns Euler's number e raised to the power of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN, the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is negative infinity, then the result is positive zero.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be s…
@@ -19,7 +19,7 @@ public static double exp(double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>exponent</code></dt>
 <dd>the exponent to raise e to</dd>
 </dl>
 

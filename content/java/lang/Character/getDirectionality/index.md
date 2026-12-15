@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `getDirectionality` 是静态方法，接收 1 个参数，返回 `byte`，共 2 个重载。
 
 ```java
-public static byte getDirectionality(char)
-public static byte getDirectionality(int)
+public static byte getDirectionality(char ch)
+public static byte getDirectionality(int codePoint)
 ```
 
 > 规范原文：Returns the Unicode directionality property for the given character. Character directionality is used to calculate the visual ordering of text. The directionality value of undefined char values is DIRECTIONALITY_UNDEFINED. Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, including supplementary characters, use th…

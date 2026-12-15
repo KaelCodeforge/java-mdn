@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `setProperty` 是实例方法，接收 2 个参数，返回 `Object`。
 
 ```java
-public Object setProperty(String, String)
+public Object setProperty(String key, String value)
 ```
 
 > 规范原文：Calls the Hashtable method put. Provided for parallelism with the getProperty method. Enforces use of strings for property keys and values. The value returned is the result of the Hashtable call to put

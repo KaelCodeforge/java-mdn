@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `ofNullable` 是静态方法，接收 1 个参数，返回 `Optional<T>`。
 
 ```java
-public static Optional<T> ofNullable(T)
+public static Optional<T> ofNullable(T value)
 ```
 
 > 规范原文：Returns an Optional describing the specified value, if non-null, otherwise returns an empty Optional
@@ -21,8 +21,6 @@ public static Optional<T> ofNullable(T)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the class of the value</dd>
 <dt><code>value</code></dt>
 <dd>the possibly-null value to describe</dd>
 </dl>

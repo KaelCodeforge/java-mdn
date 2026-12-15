@@ -9,7 +9,7 @@ generated: true
 `Collectors` 的 `summarizingInt` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, IntSummaryStatistics>`。
 
 ```java
-public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.function.ToIntFunction<? super T>)
+public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
 
 > 规范原文：Returns a Collector which applies an int-producing mapping function to each input element, and returns summary statistics for the resulting values
@@ -19,8 +19,6 @@ public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.fun
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
 <dt><code>mapper</code></dt>
 <dd>a mapping function to apply to each element</dd>
 </dl>

@@ -9,7 +9,7 @@ generated: true
 `Class` 的 `getMethod` 是实例方法，接收 2 个参数，返回 `Method`。
 
 ```java
-public Method getMethod(String, Class<?>[])
+public Method getMethod(String name, Class<?>[] parameterTypes)
 ```
 
 > 规范原文：Returns a Method object that reflects the specified public member method of the class or interface represented by this Class object. The name parameter is a String specifying the simple name of the desired method. The parameterTypes parameter is an array of Class objects that identify the method's formal parameter types, in declared order. If parameterTypes is null, it is treated as if it were an…

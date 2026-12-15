@@ -9,7 +9,7 @@ generated: true
 `ResourceBundle` 的 `getStringArray` 是实例方法，接收 1 个参数，返回 `String[]`。
 
 ```java
-public String[] getStringArray(String)
+public String[] getStringArray(String key)
 ```
 
 > 规范原文：Gets a string array for the given key from this resource bundle or one of its parents. Calling this method is equivalent to calling &lt;blockquote&gt; (String[]) getObject(key). &lt;/blockquote&gt;

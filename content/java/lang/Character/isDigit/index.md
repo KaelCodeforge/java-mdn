@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isDigit` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isDigit(char)
-public static boolean isDigit(int)
+public static boolean isDigit(char ch)
+public static boolean isDigit(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character is a digit. A character is a digit if its general category type, provided by Character.getType(ch), is DECIMAL_DIGIT_NUMBER. Some Unicode character ranges that contain digits: &lt;ul&gt; &lt;li&gt;'\u005Cu0030' through '\u005Cu0039', ISO-LATIN-1 digits ('0' through '9') &lt;li&gt;'\u005Cu0660' through '\u005Cu0669', Arabic-Indic digits &lt;li&gt;'\u005Cu06F0'…

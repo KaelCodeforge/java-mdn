@@ -9,7 +9,7 @@ generated: true
 `Package` 的 `getPackage` 是静态方法，接收 1 个参数，返回 `Package`。
 
 ```java
-public static Package getPackage(String)
+public static Package getPackage(String name)
 ```
 
 > 规范原文：Find a package by name in the callers ClassLoader instance. The callers ClassLoader instance is used to find the package instance corresponding to the named class. If the callers ClassLoader instance is null then the set of packages loaded by the system ClassLoader instance is searched to find the named package. Packages have attributes for versions and specifications only if the class loader crea…

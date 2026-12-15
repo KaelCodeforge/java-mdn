@@ -9,7 +9,7 @@ generated: true
 `Math` 的 `pow` 是静态方法，接收 2 个参数，返回 `double`。
 
 ```java
-public static double pow(double, double)
+public static double pow(double value, double exponent)
 ```
 
 > 规范原文：Returns the value of the first argument raised to the power of the second argument. Special cases: &lt;ul&gt;&lt;li&gt;If the second argument is positive or negative zero, then the result is 1.0. &lt;li&gt;If the second argument is 1.0, then the result is the same as the first argument. &lt;li&gt;If the second argument is NaN, then the result is NaN. &lt;li&gt;If the first argument is NaN and the…
@@ -19,9 +19,9 @@ public static double pow(double, double)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>the base</dd>
-<dt><code>b</code></dt>
+<dt><code>exponent</code></dt>
 <dd>the exponent</dd>
 </dl>
 

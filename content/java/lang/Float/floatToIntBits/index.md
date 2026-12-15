@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `floatToIntBits` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int floatToIntBits(float)
+public static int floatToIntBits(float value)
 ```
 
 > 规范原文：Returns a representation of the specified floating-point value according to the IEEE 754 floating-point "single format" bit layout. Bit 31 (the bit that is selected by the mask 0x80000000) represents the sign of the floating-point number. Bits 30-23 (the bits that are selected by the mask 0x7f800000) represent the exponent. Bits 22-0 (the bits that are selected by the mask 0x007fffff) represent th…

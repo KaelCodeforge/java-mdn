@@ -11,8 +11,8 @@ generated: true
 `StreamSupport` 的 `intStream` 是静态方法，接收 2 个参数，返回 `IntStream`，共 2 个重载。
 
 ```java
-public static IntStream intStream(java.util.Spliterator.OfInt, boolean)
-public static IntStream intStream(java.util.function.Supplier<? extends java.util.Spliterator.OfInt>, int, boolean)
+public static IntStream intStream(java.util.Spliterator.OfInt spliterator, boolean parallel)
+public static IntStream intStream(java.util.function.Supplier<? extends java.util.Spliterator.OfInt> supplier, int characteristics, boolean parallel)
 ```
 
 > 规范原文：Creates a new sequential or parallel IntStream from a Spliterator.OfInt. The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be &lt;a href="../Spliterator.html#binding"&gt;late-binding&lt;/a&gt;. Otherwise, boolean) sho…

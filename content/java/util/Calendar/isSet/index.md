@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `isSet` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean isSet(int)
+public boolean isSet(int field)
 ```
 
 > 规范原文：Determines if the given calendar field has a value set, including cases that the value has been set by internal fields calculations triggered by a get method call

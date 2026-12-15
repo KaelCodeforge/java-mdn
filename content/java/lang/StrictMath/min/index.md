@@ -9,10 +9,10 @@ generated: true
 `StrictMath` 的 `min` 是静态方法，接收 2 个参数，返回 `double`，共 4 个重载。
 
 ```java
-public static double min(double, double)
-public static float min(float, float)
-public static int min(int, int)
-public static long min(long, long)
+public static double min(double value, double other)
+public static float min(float value, float other)
+public static int min(int value, int other)
+public static long min(long value, long other)
 ```
 
 > 规范原文：Returns the smaller of two double values. That is, the result is the value closer to negative infinity. If the arguments have the same value, the result is that same value. If either value is NaN, then the result is NaN. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero. If one argument is positive zero and the other is negativ…
@@ -26,9 +26,9 @@ public static long min(long, long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>a</code></dt>
+<dt><code>value</code></dt>
 <dd>an argument</dd>
-<dt><code>b</code></dt>
+<dt><code>other</code></dt>
 <dd>another argument</dd>
 </dl>
 

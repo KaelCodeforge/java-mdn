@@ -9,7 +9,7 @@ generated: true
 `ArrayDeque` 的 `addFirst` 是实例方法，接收 1 个参数。
 
 ```java
-public void addFirst(E)
+public void addFirst(E element)
 ```
 
 > 规范原文：Inserts the specified element at the front of this deque
@@ -19,7 +19,7 @@ public void addFirst(E)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>e</code></dt>
+<dt><code>element</code></dt>
 <dd>the element to add</dd>
 </dl>
 

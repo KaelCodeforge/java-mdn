@@ -11,7 +11,7 @@ generated: true
 `Comparator` 的 `thenComparingInt` 是实例方法，接收 1 个参数，返回 `Comparator<T>`。
 
 ```java
-public Comparator<T> thenComparingInt(java.util.function.ToIntFunction<? super T>)
+public Comparator<T> thenComparingInt(java.util.function.ToIntFunction<? super T> keyExtractor)
 ```
 
 > 规范原文：Returns a lexicographic-order comparator with a function that extracts a int sort key

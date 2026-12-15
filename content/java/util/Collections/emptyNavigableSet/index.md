@@ -14,15 +14,6 @@ public static NavigableSet<E> emptyNavigableSet()
 
 > 规范原文：Returns an empty navigable set (immutable). This set is serializable. This example illustrates the type-safe way to obtain an empty navigable set: &lt;pre&gt; NavigableSet&lt;String&gt; s = Collections.emptyNavigableSet(); &lt;/pre&gt;
 
-## 参数
-
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>&lt;E&gt;</code></dt>
-<dd>type of elements, if there were any, in the set</dd>
-</dl>
-
 ## 返回值
 
 the empty navigable set

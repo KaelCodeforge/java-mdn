@@ -11,7 +11,7 @@ generated: true
 `Optional` 的 `orElseThrow` 是实例方法，接收 1 个参数，返回 `T`。
 
 ```java
-public T orElseThrow(java.util.function.Supplier<? extends X>)
+public T orElseThrow(java.util.function.Supplier<? extends X> exceptionSupplier)
 ```
 
 > 规范原文：Return the contained value, if present, otherwise throw an exception to be created by the provided supplier
@@ -21,8 +21,6 @@ public T orElseThrow(java.util.function.Supplier<? extends X>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;X&gt;</code></dt>
-<dd>Type of the exception to be thrown</dd>
 <dt><code>exceptionSupplier</code></dt>
 <dd>The supplier which will return the exception to be thrown</dd>
 </dl>

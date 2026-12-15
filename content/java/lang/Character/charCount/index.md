@@ -9,7 +9,7 @@ generated: true
 `Character` 的 `charCount` 是静态方法，接收 1 个参数，返回 `int`。
 
 ```java
-public static int charCount(int)
+public static int charCount(int codePoint)
 ```
 
 > 规范原文：Determines the number of char values needed to represent the specified character (Unicode code point). If the specified character is equal to or greater than 0x10000, then the method returns 2. Otherwise, the method returns 1. This method doesn't validate the specified character to be a valid Unicode code point. The caller must validate the character value using isValidCodePoint if necessary

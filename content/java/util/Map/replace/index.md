@@ -11,8 +11,8 @@ generated: true
 `Map` 的 `replace` 是实例方法，接收 2 个参数，返回 `V`，共 2 个重载。
 
 ```java
-public V replace(K, V)
-public boolean replace(K, V, V)
+public V replace(K key, V value)
+public boolean replace(K key, V oldValue, V newValue)
 ```
 
 > 规范原文：Replaces the entry for the specified key only if it is currently mapped to some value

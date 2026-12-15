@@ -9,7 +9,7 @@ generated: true
 `SecurityManager` 的 `checkAccept` 是实例方法，接收 2 个参数。
 
 ```java
-public void checkAccept(String, int)
+public void checkAccept(String host, int port)
 ```
 
 > 规范原文：Throws a SecurityException if the calling thread is not permitted to accept a socket connection from the specified host and port number. This method is invoked for the current security manager by the accept method of class ServerSocket. This method calls checkPermission with the SocketPermission(host+":"+port,"accept") permission. If you override this method, then you should make a call to super.c…

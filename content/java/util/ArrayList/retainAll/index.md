@@ -8,7 +8,7 @@ compat: java.util.ArrayList#retainAll
 `ArrayList` 的 **`retainAll`** 是 `removeAll` 的反面：**只保留**那些也出现在另一个集合里的元素，其余全删。
 
 ```java
-public boolean retainAll(java.util.Collection<?>)
+public boolean retainAll(java.util.Collection<?> collection)
 ```
 
 换成集合论的说法：`a.retainAll(b)` 让 `a` 变成 `a ∩ b`。它是**就地**修改，不返回新列表。
@@ -16,7 +16,7 @@ public boolean retainAll(java.util.Collection<?>)
 ## 参数
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>要保留的元素来源集合。参数类型是 <code>Collection&lt;?&gt;</code>，元素类型不必相同。</dd>
 </dl>
 
@@ -31,7 +31,7 @@ public boolean retainAll(java.util.Collection<?>)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `c` 为 `null` | `NullPointerException` |
+| `collection` 为 `null` | `NullPointerException` |
 
 给空集合会清空整个列表（`a ∩ ∅ = ∅`）；`retainAll(this)` 什么都不做。
 

@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public IndexOutOfBoundsException()
-public IndexOutOfBoundsException(String)
+public IndexOutOfBoundsException(String str)
 ```
 
 > 规范原文：Thrown to indicate that an index of some sort (such as to an array, to a string, or to a vector) is out of range. Applications can subclass this class to indicate similar exceptions
@@ -22,7 +22,7 @@ public IndexOutOfBoundsException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

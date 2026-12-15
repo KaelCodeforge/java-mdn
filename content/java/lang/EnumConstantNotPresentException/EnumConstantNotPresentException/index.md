@@ -9,10 +9,21 @@ generated: true
 `EnumConstantNotPresentException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
 
 ```java
-public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum>, String)
+public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum> enumType, String constantName)
 ```
 
 > 规范原文：The type of the missing enum constant
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>enumType</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>constantName</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

@@ -9,10 +9,19 @@ generated: true
 `PrimitiveIterator` 的 `forEachRemaining` 是实例方法，接收 1 个参数。
 
 ```java
-public abstract void forEachRemaining(T_CONS)
+public abstract void forEachRemaining(T_CONS action)
 ```
 
 > 规范原文：Returns the next int element in the iteration
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>action</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

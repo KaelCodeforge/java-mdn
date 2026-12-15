@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public ProcessBuilder.Redirect redirectError()
-public ProcessBuilder redirectError(java.io.File)
-public ProcessBuilder redirectError(ProcessBuilder.Redirect)
+public ProcessBuilder redirectError(java.io.File file)
+public ProcessBuilder redirectError(ProcessBuilder.Redirect destination)
 ```
 
 > 规范原文：Returns this process builder's standard error destination. Subprocesses subsequently started by this object's #start() method redirect their standard error to this destination. The initial value is Redirect.PIPE

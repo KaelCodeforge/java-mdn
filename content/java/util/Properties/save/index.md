@@ -9,7 +9,7 @@ generated: true
 `Properties` 的 `save` 是实例方法，接收 2 个参数。
 
 ```java
-public void save(java.io.OutputStream, String)
+public void save(java.io.OutputStream out, String comments)
 ```
 
 > 规范原文：Calls the store(OutputStream out, String comments) method and suppresses IOExceptions that were thrown

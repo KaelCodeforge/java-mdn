@@ -11,7 +11,7 @@ generated: true
 `LongUnaryOperator` 的 `andThen` 是实例方法，接收 1 个参数，返回 `LongUnaryOperator`。
 
 ```java
-public LongUnaryOperator andThen(java.util.function.LongUnaryOperator)
+public LongUnaryOperator andThen(java.util.function.LongUnaryOperator after)
 ```
 
 > 规范原文：Returns a composed operator that first applies this operator to its input, and then applies the after operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator

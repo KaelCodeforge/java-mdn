@@ -9,7 +9,7 @@ generated: true
 `TreeSet` 的 `addAll` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean addAll(java.util.Collection<? extends E>)
+public boolean addAll(java.util.Collection<? extends E> collection)
 ```
 
 > 规范原文：Adds all of the elements in the specified collection to this set
@@ -19,7 +19,7 @@ public boolean addAll(java.util.Collection<? extends E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>collection containing elements to be added to this set</dd>
 </dl>
 

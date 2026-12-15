@@ -8,7 +8,7 @@ compat: java.util.Objects#nonNull
 `Objects` 的 **`nonNull`** 判断一个引用不是 `null`，等价于 `obj != null`。
 
 ```java
-public static boolean nonNull(Object)
+public static boolean nonNull(Object obj)
 ```
 
 和 {{Jref java.util.Objects#isNull}} 完全对称，主要价值是能写成方法引用：`filter(Objects::nonNull)` 比 `filter(x -> x != null)` 短，而且意思一样清楚。

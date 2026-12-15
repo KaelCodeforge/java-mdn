@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `swap` 是静态方法，接收 3 个参数。
 
 ```java
-public static void swap(java.util.List<?>, int, int)
+public static void swap(java.util.List<?> list, int index, int otherIndex)
 ```
 
 > 规范原文：Swaps the elements at the specified positions in the specified list. (If the specified positions are equal, invoking this method leaves the list unchanged.)
@@ -21,9 +21,9 @@ public static void swap(java.util.List<?>, int, int)
 <dl class="api-list">
 <dt><code>list</code></dt>
 <dd>The list in which to swap elements</dd>
-<dt><code>i</code></dt>
+<dt><code>index</code></dt>
 <dd>the index of one element to be swapped</dd>
-<dt><code>j</code></dt>
+<dt><code>otherIndex</code></dt>
 <dd>the index of the other element to be swapped</dd>
 </dl>
 

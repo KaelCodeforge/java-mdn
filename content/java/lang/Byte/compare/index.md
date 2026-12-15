@@ -9,7 +9,7 @@ generated: true
 `Byte` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
 
 ```java
-public static int compare(byte, byte)
+public static int compare(byte x, byte y)
 ```
 
 > 规范原文：Compares two byte values numerically. The value returned is identical to what would be returned by: &lt;pre&gt; Byte.valueOf(x).compareTo(Byte.valueOf(y)) &lt;/pre&gt;

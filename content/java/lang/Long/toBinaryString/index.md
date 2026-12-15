@@ -9,7 +9,7 @@ generated: true
 `Long` 的 `toBinaryString` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String toBinaryString(long)
+public static String toBinaryString(long value)
 ```
 
 > 规范原文：Returns a string representation of the long argument as an unsigned integer in base 2. The unsigned long value is the argument plus 2&lt;sup&gt;64&lt;/sup&gt; if the argument is negative; otherwise, it is equal to the argument. This value is converted to a string of ASCII digits in binary (base 2) with no extra leading 0s. The value of the argument can be recovered from the returned string s by ca…
@@ -19,7 +19,7 @@ public static String toBinaryString(long)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>i</code></dt>
+<dt><code>value</code></dt>
 <dd>a long to be converted to a string</dd>
 </dl>
 

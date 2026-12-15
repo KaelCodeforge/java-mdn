@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isUnicodeIdentifierPart` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isUnicodeIdentifierPart(char)
-public static boolean isUnicodeIdentifierPart(int)
+public static boolean isUnicodeIdentifierPart(char ch)
+public static boolean isUnicodeIdentifierPart(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character may be part of a Unicode identifier as other than the first character. A character may be part of a Unicode identifier if and only if one of the following statements is true: &lt;ul&gt; &lt;li&gt; it is a letter &lt;li&gt; it is a connecting punctuation character (such as '_') &lt;li&gt; it is a digit &lt;li&gt; it is a numeric letter (such as a Roman numeral…

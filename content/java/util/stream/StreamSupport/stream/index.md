@@ -11,8 +11,8 @@ generated: true
 `StreamSupport` 的 `stream` 是静态方法，接收 2 个参数，返回 `Stream<T>`，共 2 个重载。
 
 ```java
-public static Stream<T> stream(java.util.Spliterator<T>, boolean)
-public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean)
+public static Stream<T> stream(java.util.Spliterator<T> spliterator, boolean parallel)
+public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>> supplier, int characteristics, boolean parallel)
 ```
 
 > 规范原文：Creates a new sequential or parallel Stream from a Spliterator. The spliterator is only traversed, split, or queried for estimated size after the terminal operation of the stream pipeline commences. It is strongly recommended the spliterator report a characteristic of IMMUTABLE or CONCURRENT, or be &lt;a href="../Spliterator.html#binding"&gt;late-binding&lt;/a&gt;. Otherwise, boolean) should be us…
@@ -24,8 +24,6 @@ public static Stream<T> stream(java.util.function.Supplier<? extends java.util.S
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of stream elements</dd>
 <dt><code>spliterator</code></dt>
 <dd>a Spliterator describing the stream elements</dd>
 <dt><code>parallel</code></dt>

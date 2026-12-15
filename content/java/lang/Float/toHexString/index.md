@@ -9,7 +9,7 @@ generated: true
 `Float` 的 `toHexString` 是静态方法，接收 1 个参数，返回 `String`。
 
 ```java
-public static String toHexString(float)
+public static String toHexString(float value)
 ```
 
 > 规范原文：Returns a hexadecimal string representation of the float argument. All characters mentioned below are ASCII characters. &lt;ul&gt; &lt;li&gt;If the argument is NaN, the result is the string "NaN". &lt;li&gt;Otherwise, the result is a string that represents the sign and magnitude (absolute value) of the argument. If the sign is negative, the first character of the result is '-' ('\u005Cu002D'); if…
@@ -19,7 +19,7 @@ public static String toHexString(float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>f</code></dt>
+<dt><code>value</code></dt>
 <dd>the float to be converted</dd>
 </dl>
 

@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public IntStream ints()
-public IntStream ints(int, int)
-public IntStream ints(long)
-public IntStream ints(long, int, int)
+public IntStream ints(int randomNumberOrigin, int randomNumberBound)
+public IntStream ints(long streamSize)
+public IntStream ints(long streamSize, int randomNumberOrigin, int randomNumberBound)
 ```
 
 > 规范原文：Returns an effectively unlimited stream of pseudorandom int values from this generator and/or one split from it

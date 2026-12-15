@@ -10,12 +10,21 @@ generated: true
 
 ```java
 public ListIterator<E> listIterator()
-public ListIterator<E> listIterator(int)
+public ListIterator<E> listIterator(int index)
 ```
 
 > 规范原文：This implementation returns listIterator(0)
 
 > 其余重载：This implementation returns a straightforward implementation of the ListIterator interface that extends the implementation of the Iterator interface returned by the iterator() method. The ListIterator implementation relies on the backing list's get(int), set(int, E), add(int, E) and remove(int) meth…
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

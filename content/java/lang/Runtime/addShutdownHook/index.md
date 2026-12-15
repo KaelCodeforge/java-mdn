@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `addShutdownHook` 是实例方法，接收 1 个参数。
 
 ```java
-public void addShutdownHook(Thread)
+public void addShutdownHook(Thread hook)
 ```
 
 > 规范原文：Registers a new virtual-machine shutdown hook. The Java virtual machine shuts down in response to two kinds of events: &lt;ul&gt; &lt;li&gt; The program exits normally, when the last non-daemon thread exits or when the exit (equivalently, System.exit) method is invoked, or &lt;li&gt; The virtual machine is terminated in response to a user interrupt, such as typing ^C, or a system-wide event, such…

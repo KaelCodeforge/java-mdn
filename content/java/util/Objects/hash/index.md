@@ -8,7 +8,7 @@ compat: java.util.Objects#hash
 `Objects` 的 **`hash`** 把一组值合成一个哈希值，专门用来写 `hashCode()`。
 
 ```java
-public static int hash(Object[])
+public static int hash(Object[] values)
 ```
 
 它等价于 `Arrays.hashCode(new Object[]{...})`：从 1 开始，每个值依次 `result = 31 * result + Objects.hashCode(v)`。参数是可变参数，所以 `Objects.hash(a, b, c)` 传几个都行。

@@ -10,8 +10,8 @@ generated: true
 
 ```java
 public void join()
-public void join(long)
-public void join(long, int)
+public void join(long millis)
+public void join(long millis, int nanos)
 ```
 
 > 规范原文：Waits for this thread to die. An invocation of this method behaves in exactly the same way as the invocation &lt;blockquote&gt; join(0) &lt;/blockquote&gt;

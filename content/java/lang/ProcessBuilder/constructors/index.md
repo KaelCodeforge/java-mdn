@@ -9,8 +9,8 @@ generated: true
 `ProcessBuilder` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
 
 ```java
-public ProcessBuilder(java.util.List<java.lang.String>)
-public ProcessBuilder(String[])
+public ProcessBuilder(java.util.List<java.lang.String> command)
+public ProcessBuilder(String[] command)
 ```
 
 > 规范原文：Constructs a process builder with the specified operating system program and arguments. This constructor does not make a copy of the command list. Subsequent updates to the list will be reflected in the state of the process builder. It is not checked whether command corresponds to a valid operating system command

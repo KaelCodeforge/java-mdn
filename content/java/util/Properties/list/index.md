@@ -9,8 +9,8 @@ generated: true
 `Properties` 的 `list` 是实例方法，接收 1 个参数，共 2 个重载。
 
 ```java
-public void list(java.io.PrintStream)
-public void list(java.io.PrintWriter)
+public void list(java.io.PrintStream out)
+public void list(java.io.PrintWriter out)
 ```
 
 > 规范原文：Prints this property list out to the specified output stream. This method is useful for debugging

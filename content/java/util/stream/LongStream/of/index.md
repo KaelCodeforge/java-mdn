@@ -9,8 +9,8 @@ generated: true
 `LongStream` 的 `of` 是静态方法，接收 1 个参数，返回 `LongStream`，共 2 个重载。
 
 ```java
-public static LongStream of(long)
-public static LongStream of(long[])
+public static LongStream of(long value)
+public static LongStream of(long[] values)
 ```
 
 > 规范原文：Returns a sequential LongStream containing a single element
@@ -22,7 +22,7 @@ public static LongStream of(long[])
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>t</code></dt>
+<dt><code>value</code></dt>
 <dd>the single element</dd>
 <dt><code>values</code></dt>
 <dd>the elements of the new stream</dd>

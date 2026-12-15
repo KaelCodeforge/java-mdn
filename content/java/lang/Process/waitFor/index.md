@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public abstract int waitFor()
-public boolean waitFor(long, java.util.concurrent.TimeUnit)
+public boolean waitFor(long timeout, java.util.concurrent.TimeUnit unit)
 ```
 
 > 规范原文：Causes the current thread to wait, if necessary, until the subprocess represented by this Process object has terminated, or the specified waiting time elapses. If the subprocess has already terminated then this method returns immediately with the value true. If the process has not terminated and the timeout value is less than, or equal to, zero, then this method returns immediately with the value…

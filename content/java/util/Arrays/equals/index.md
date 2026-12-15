@@ -8,9 +8,9 @@ compat: java.util.Arrays#equals
 `Arrays` 的 **`equals`** 按**内容**比较两个数组：元素类型、长度、逐位比较都一致才返回 `true`。数组自己的 `equals` 是从 `Object` 继承来的，比的是引用，所以永远别用。
 
 ```java
-public static boolean equals(int[] a, int[] a2)
-public static boolean equals(Object[] a, Object[] a2)
-public static boolean equals(boolean[] a, boolean[] a2)
+public static boolean equals(int[] array, int[] otherArray)
+public static boolean equals(Object[] array, Object[] otherArray)
+public static boolean equals(boolean[] array, boolean[] otherArray)
 ```
 
 共 9 个重载：8 个基本类型 + `Object[]`，一个类型一个方法——因为 `int[]` 不是 `Object[]`，套不进泛型。
@@ -18,7 +18,7 @@ public static boolean equals(boolean[] a, boolean[] a2)
 ## 参数
 
 <dl class="api-list">
-<dt><code>a</code> / <code>a2</code></dt>
+<dt><code>array</code> / <code>otherArray</code></dt>
 <dd>要比较的两个数组。允许为 <code>null</code>：两个都是 <code>null</code> 返回 <code>true</code>，只有一个是 <code>null</code> 返回 <code>false</code>。</dd>
 </dl>
 
@@ -28,7 +28,7 @@ public static boolean equals(boolean[] a, boolean[] a2)
 
 | 情况 | 结果 |
 |---|---|
-| 同一个数组对象（`equals(a, a)`） | `true` |
+| 同一个数组对象（`equals(array, array)`） | `true` |
 | 两者都 `null` | `true` |
 | 只有一个 `null` | `false` |
 | 长度不同 | `false`（不需要比较元素） |

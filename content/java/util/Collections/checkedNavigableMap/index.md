@@ -6,11 +6,24 @@ generated: true
 
 # checkedNavigableMap()
 
-`Collections` 的 `checkedNavigableMap` 是静态方法，接收 4 个参数，返回 `NavigableMap<K, V>`。
+`Collections` 的 `checkedNavigableMap` 是静态方法，接收 3 个参数，返回 `NavigableMap<K, V>`。
 
 ```java
-public static NavigableMap<K, V> checkedNavigableMap(java.util.NavigableMap<K, V>, Class<K>, Class<V>)
+public static NavigableMap<K, V> checkedNavigableMap(java.util.NavigableMap<K, V> map, Class<K> keyType, Class<V> valueType)
 ```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>keyType</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>valueType</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
 
 ## 返回值
 

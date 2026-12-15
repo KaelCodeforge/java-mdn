@@ -11,18 +11,18 @@ generated: true
 `BinaryOperator` 的 `minBy` 是静态方法，接收 1 个参数，返回 `BinaryOperator<T>`。
 
 ```java
-public static BinaryOperator<T> minBy(java.util.Comparator<? super T>)
+public static BinaryOperator<T> minBy(java.util.Comparator<? super T> comparator)
 ```
 
 > 规范原文：Represents an operation upon two operands of the same type, producing a result of the same type as the operands. This is a specialization of BiFunction for the case where the operands and the result are all of the same type. This is a &lt;a href="package-summary.html"&gt;functional interface&lt;/a&gt; whose functional method is Object)
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the operands and result of the operator</dd>
+<dt><code>comparator</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

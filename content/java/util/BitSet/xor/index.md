@@ -9,7 +9,7 @@ generated: true
 `BitSet` 的 `xor` 是实例方法，接收 1 个参数。
 
 ```java
-public void xor(java.util.BitSet)
+public void xor(java.util.BitSet set)
 ```
 
 > 规范原文：Performs a logical XOR of this bit set with the bit set argument. This bit set is modified so that a bit in it has the value true if and only if one of the following statements holds: &lt;ul&gt; &lt;li&gt;The bit initially has the value true, and the corresponding bit in the argument has the value false. &lt;li&gt;The bit initially has the value false, and the corresponding bit in the argument has…

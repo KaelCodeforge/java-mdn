@@ -10,9 +10,9 @@ generated: true
 
 ```java
 public WeakHashMap()
-public WeakHashMap(java.util.Map<? extends K, ? extends V>)
-public WeakHashMap(int)
-public WeakHashMap(int, float)
+public WeakHashMap(java.util.Map<? extends K, ? extends V> map)
+public WeakHashMap(int initialCapacity)
+public WeakHashMap(int initialCapacity, float loadFactor)
 ```
 
 > 规范原文：Constructs a new, empty WeakHashMap with the default initial capacity (16) and load factor (0.75)
@@ -26,6 +26,8 @@ public WeakHashMap(int, float)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
+<dt><code>map</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>The initial capacity of the WeakHashMap</dd>
 <dt><code>loadFactor</code></dt>

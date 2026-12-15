@@ -9,8 +9,8 @@ generated: true
 `Currency` 的 `getInstance` 是静态方法，接收 1 个参数，返回 `Currency`，共 2 个重载。
 
 ```java
-public static Currency getInstance(java.util.Locale)
-public static Currency getInstance(String)
+public static Currency getInstance(java.util.Locale locale)
+public static Currency getInstance(String currencyCode)
 ```
 
 > 规范原文：Returns the Currency instance for the country of the given locale. The language and variant components of the locale are ignored. The result may vary over time, as countries change their currencies. For example, for the original member countries of the European Monetary Union, the method returns the old national currencies until December 31, 2001, and the Euro from January 1, 2002, local time of t…

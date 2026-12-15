@@ -6,12 +6,12 @@ generated: true
 
 # groupingBy()
 
-`Collectors` 的 `groupingBy` 是静态方法，接收 2 个参数，返回 `Collector<T, ?, Map<K, List<T>>>`，共 3 个重载。
+`Collectors` 的 `groupingBy` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Map<K, List<T>>>`，共 3 个重载。
 
 ```java
-public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K>)
-public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)
-public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)
+public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier)
+public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.stream.Collector<? super T, A, D> downstream)
+public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.function.Supplier<M> mapFactory, java.util.stream.Collector<? super T, A, D> downstream)
 ```
 
 > 规范原文：Returns a Collector implementing a cascaded "group by" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. The classification function maps elements to some key type K. The downstream collector operates on elements of type T and…
@@ -21,18 +21,12 @@ public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super 
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>&lt;T&gt;</code></dt>
-<dd>the type of the input elements</dd>
-<dt><code>&lt;K&gt;</code></dt>
-<dd>the type of the keys</dd>
-<dt><code>&lt;A&gt;</code></dt>
-<dd>the intermediate accumulation type of the downstream collector</dd>
-<dt><code>&lt;D&gt;</code></dt>
-<dd>the result type of the downstream reduction</dd>
 <dt><code>classifier</code></dt>
 <dd>a classifier function mapping input elements to keys</dd>
 <dt><code>downstream</code></dt>
-<dd>a Collector implementing the downstream reduction</dd>
+<dd>javadoc 里没有这个参数的说明。</dd>
+<dt><code>mapFactory</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
 ## 返回值

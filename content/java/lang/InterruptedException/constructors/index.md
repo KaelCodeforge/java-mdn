@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public InterruptedException()
-public InterruptedException(String)
+public InterruptedException(String str)
 ```
 
 > 规范原文：Thrown when a thread is waiting, sleeping, or otherwise occupied, and the thread is interrupted, either before or during the activity. Occasionally a method may wish to test whether the current thread has been interrupted, and if so, to immediately throw this exception. The following code can be used to achieve this effect: &lt;pre&gt; if (Thread.interrupted()) // Clears interrupted status! throw…
@@ -22,7 +22,7 @@ public InterruptedException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

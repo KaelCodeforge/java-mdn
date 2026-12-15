@@ -9,8 +9,8 @@ generated: true
 `Character` 的 `isJavaIdentifierPart` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
 
 ```java
-public static boolean isJavaIdentifierPart(char)
-public static boolean isJavaIdentifierPart(int)
+public static boolean isJavaIdentifierPart(char ch)
+public static boolean isJavaIdentifierPart(int codePoint)
 ```
 
 > 规范原文：Determines if the specified character may be part of a Java identifier as other than the first character. A character may be part of a Java identifier if any of the following are true: &lt;ul&gt; &lt;li&gt; it is a letter &lt;li&gt; it is a currency symbol (such as '$') &lt;li&gt; it is a connecting punctuation character (such as '_') &lt;li&gt; it is a digit &lt;li&gt; it is a numeric letter (suc…

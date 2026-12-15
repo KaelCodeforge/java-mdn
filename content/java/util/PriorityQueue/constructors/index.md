@@ -10,12 +10,12 @@ generated: true
 
 ```java
 public PriorityQueue()
-public PriorityQueue(java.util.Collection<? extends E>)
-public PriorityQueue(java.util.Comparator<? super E>)
-public PriorityQueue(java.util.PriorityQueue<? extends E>)
-public PriorityQueue(java.util.SortedSet<? extends E>)
-public PriorityQueue(int)
-public PriorityQueue(int, java.util.Comparator<? super E>)
+public PriorityQueue(java.util.Collection<? extends E> collection)
+public PriorityQueue(java.util.Comparator<? super E> comparator)
+public PriorityQueue(java.util.PriorityQueue<? extends E> queue)
+public PriorityQueue(java.util.SortedSet<? extends E> set)
+public PriorityQueue(int initialCapacity)
+public PriorityQueue(int initialCapacity, java.util.Comparator<? super E> comparator)
 ```
 
 > 规范原文：Priority queue represented as a balanced binary heap: the two children of queue[n] are queue[2*n+1] and queue[2*(n+1)]. The priority queue is ordered by comparator, or by the elements' natural ordering, if comparator is null: For each node n in the heap and each descendant d of n, n &lt;= d. The element with the lowest value is in queue[0], assuming the queue is nonempty
@@ -29,10 +29,14 @@ public PriorityQueue(int, java.util.Comparator<? super E>)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>c</code></dt>
+<dt><code>collection</code></dt>
 <dd>the collection whose elements are to be placed into this priority queue</dd>
 <dt><code>comparator</code></dt>
 <dd>the comparator that will be used to order this priority queue. If null, the ordering of th…</dd>
+<dt><code>queue</code></dt>
+<dd>the priority queue whose elements are to be placed into this priority queue</dd>
+<dt><code>set</code></dt>
+<dd>the sorted set whose elements are to be placed into this priority queue</dd>
 <dt><code>initialCapacity</code></dt>
 <dd>the initial capacity for this priority queue</dd>
 </dl>

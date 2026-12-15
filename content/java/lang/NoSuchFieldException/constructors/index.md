@@ -10,7 +10,7 @@ generated: true
 
 ```java
 public NoSuchFieldException()
-public NoSuchFieldException(String)
+public NoSuchFieldException(String str)
 ```
 
 > 规范原文：Signals that the class doesn't have a field of a specified name
@@ -22,7 +22,7 @@ public NoSuchFieldException(String)
 *下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
-<dt><code>s</code></dt>
+<dt><code>str</code></dt>
 <dd>the detail message</dd>
 </dl>
 

@@ -9,7 +9,7 @@ generated: true
 `Runtime` 的 `getLocalizedOutputStream` 是实例方法，接收 1 个参数，返回 `OutputStream`。
 
 ```java
-public OutputStream getLocalizedOutputStream(java.io.OutputStream)
+public OutputStream getLocalizedOutputStream(java.io.OutputStream out)
 ```
 
 > 规范原文：Creates a localized version of an output stream. This method takes an OutputStream and returns an OutputStream equivalent to the argument in all respects except that it is localized: as Unicode characters are written to the stream, they are automatically converted to the local character set. If the argument is already a localized stream, it may be returned as the result
