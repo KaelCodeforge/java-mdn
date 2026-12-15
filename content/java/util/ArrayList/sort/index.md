@@ -22,6 +22,10 @@ public void sort(java.util.Comparator<? super E> comparator)
 
 排序是**稳定**的（底层是归并排序的变体）：两元素比较相等时保持原来的相对顺序。
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

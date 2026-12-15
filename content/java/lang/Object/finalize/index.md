@@ -13,6 +13,10 @@ protected void finalize() throws Throwable
 
 它不在公开成员里（`protected`，写给子类），用反射看真实签名：
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Object/ObjectBasics.java#finalize-signature -->

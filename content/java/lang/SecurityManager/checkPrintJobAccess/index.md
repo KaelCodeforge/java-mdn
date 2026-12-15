@@ -14,6 +14,10 @@ public void checkPrintJobAccess()
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to initiate a print job request. This method calls checkPermission with the RuntimePermission("queuePrintJob") permission. If you override this method, then you should make a call to super.checkPrintJobAccess at the point the overridden method would normally throw an exception
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

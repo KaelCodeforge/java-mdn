@@ -179,14 +179,16 @@ def is_void(sig):
     return re.search(r'\bvoid\s+\w+\s*\(', sig) is not None
 
 
-def returns_block(slugs, mem):
-    """返回值章节：没有返回值（void）就没有这一节。
+def returns_block(slugs, mem, kind='method'):
+    """返回值章节：没有返回值的成员也保留这一节，只写一句「没有返回值。」。
 
     混合重载（void + 非 void）逐个签名说清楚，别让「没有返回值」盖住有返回值的那几个。
     """
+    if kind == 'constructor':
+        return '## 返回值\n\n没有返回值。\n'
     non_void = [s for s in slugs if not is_void(mem[s]['signature'])]
     if not non_void:
-        return ''
+        return '## 返回值\n\n没有返回值。\n'
     if len(non_void) < len(slugs):
         bits = []
         for s in slugs:
@@ -195,7 +197,7 @@ def returns_block(slugs, mem):
             label = f"`{m['name']}({types})`"
             r = clean(m.get('returns') or '')
             if is_void(m['signature']):
-                bits.append(f'{label} 是 `void`')
+                bits.append(f'{label} 没有返回值')
             elif r:
                 rt = plain(m.get('returns_type') or '')
                 bits.append(f'{label} 返回 `{rt}`：{shorten(r, 150)}')
@@ -275,8 +277,8 @@ def page(cls, simple, a, kind, slugs, mem, zh, fams):
     if kind == 'field':
         body.append('## 字段值\n\n' + (f'类型 `{plain(head.get("returns_type") or "")}`。'
                                      + ('标记为 `final`，赋值后不再改变。' if head.get('final') else '')) + '\n')
-    elif kind != 'constructor':
-        body.append(returns_block(slugs, mem))
+    else:
+        body.append(returns_block(slugs, mem, kind))
     body.append(throws_block(slugs, mem))
     body.append('## 示例\n\n<!-- 示例待补 -->\n\n这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，'
                 '示例等写它的时候补。\n')

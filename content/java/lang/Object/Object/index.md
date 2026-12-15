@@ -13,6 +13,10 @@ public Object()
 
 `new Object()` 本身很少直接出现——它的意义在于**任何类型都能当 `Object` 用**：装进 `Object[]`、接受 `Object` 参数、接受自动装箱后的基本类型。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Object/ObjectBasics.java#construct -->

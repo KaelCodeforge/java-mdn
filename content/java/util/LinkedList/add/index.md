@@ -30,7 +30,7 @@ public void add(int index, E element)
 
 ## 返回值
 
-`add(E)` 返回 `boolean`：true (as specified by Collection#add)；`add(int, E)` 是 `void`。
+`add(E)` 返回 `boolean`：true (as specified by Collection#add)；`add(int, E)` 没有返回值。
 
 ## 异常
 

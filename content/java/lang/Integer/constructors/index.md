@@ -22,6 +22,10 @@ public Integer(String string) throws NumberFormatException
 
 构造器**不走装箱缓存**：`new Integer(42)` 每次都建新对象，这也是它被废弃的理由之一。两个 `new` 出来的对象即使同值，`==` 也是 `false`：
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Integer/IntegerBasics.java#ctor -->

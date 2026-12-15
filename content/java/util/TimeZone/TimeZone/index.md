@@ -14,6 +14,10 @@ public TimeZone()
 
 > 规范原文：TimeZone represents a time zone offset, and also figures out daylight savings. Typically, you get a TimeZone using getDefault which creates a TimeZone based on the time zone where the program is running. For example, for a program running in Japan, getDefault creates a TimeZone object based on Japanese Standard Time. You can also get a TimeZone using getTimeZone along with a time zone ID. For inst…
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

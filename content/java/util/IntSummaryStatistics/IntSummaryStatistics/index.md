@@ -14,6 +14,10 @@ public IntSummaryStatistics()
 
 > 规范原文：A state object for collecting statistics such as count, min, max, sum, and average. This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of ints with: &lt;pre&gt; IntSummaryStatistics stats = intStream.collect(IntSummaryStatistics::new, IntSummaryStatistics::accept, IntSummaryStatistics::combine); &lt;/pre&gt; IntSummary…
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

@@ -14,6 +14,10 @@ public void flush()
 
 > 规范原文：Flushes this formatter. If the destination implements the java.io.Flushable interface, its flush method will be invoked. Flushing a formatter writes any buffered output in the destination to the underlying stream
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

@@ -28,6 +28,10 @@ public static void shuffle(java.util.List<?> list, java.util.Random random)
 <dd>the source of randomness to use to shuffle the list</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

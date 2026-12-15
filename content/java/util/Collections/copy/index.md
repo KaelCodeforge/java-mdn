@@ -25,6 +25,10 @@ public static void copy(java.util.List<? super T> destination, java.util.List<? 
 <dd>The source list</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

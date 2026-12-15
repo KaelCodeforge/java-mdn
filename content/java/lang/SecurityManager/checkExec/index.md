@@ -23,6 +23,10 @@ public void checkExec(String command)
 <dd>the specified system command</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

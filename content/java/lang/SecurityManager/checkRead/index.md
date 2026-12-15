@@ -33,6 +33,10 @@ public void checkRead(String file, Object context)
 <dd>a system-dependent security context</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

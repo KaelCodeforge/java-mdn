@@ -14,6 +14,10 @@ public void destroy()
 
 > 规范原文：Destroys this thread group and all of its subgroups. This thread group must be empty, indicating that all threads that had been in this thread group have since stopped. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

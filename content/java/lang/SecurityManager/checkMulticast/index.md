@@ -28,6 +28,10 @@ public void checkMulticast(java.net.InetAddress multicastAddress, byte timeToLiv
 <dd>value in use, if it is multicast send. Note: this particular implementation does not use t…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

@@ -31,6 +31,10 @@ public IllformedLocaleException(String message, int errorIndex)
 <dd>the index</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

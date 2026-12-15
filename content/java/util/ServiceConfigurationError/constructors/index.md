@@ -28,6 +28,10 @@ public ServiceConfigurationError(String message, Throwable cause)
 <dd>The cause, or null if the cause is nonexistent or unknown</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

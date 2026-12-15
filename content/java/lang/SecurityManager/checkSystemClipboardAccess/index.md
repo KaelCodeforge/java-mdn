@@ -14,6 +14,10 @@ public void checkSystemClipboardAccess()
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to access the system clipboard. This method calls checkPermission with the AWTPermission("accessClipboard") permission. In the case of subset Profiles of Java SE that do not include the java.awt package, checkPermission is instead called to check the permission java.security.AllPermission. If you override this method, then you should…
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

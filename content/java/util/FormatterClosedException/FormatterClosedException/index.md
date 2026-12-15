@@ -14,6 +14,10 @@ public FormatterClosedException()
 
 > 规范原文：Unchecked exception thrown when the formatter has been closed. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

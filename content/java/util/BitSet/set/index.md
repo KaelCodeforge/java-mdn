@@ -36,6 +36,10 @@ public void set(int fromIndex, int toIndex, boolean value)
 <dd>index after the last bit to be set</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

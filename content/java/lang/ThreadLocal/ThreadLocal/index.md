@@ -14,6 +14,10 @@ public ThreadLocal()
 
 > 规范原文：Creates a thread local variable
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

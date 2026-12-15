@@ -28,6 +28,10 @@ public static void setDefault(java.util.Locale.Category category, java.util.Loca
 <dd>- the specified category to set the default locale</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

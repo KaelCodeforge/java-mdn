@@ -26,6 +26,10 @@ public LinkedList(java.util.Collection<? extends E> collection)
 <dd>the collection whose elements are to be placed into this list</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

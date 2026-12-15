@@ -14,6 +14,10 @@ public void clear()
 
 > 规范原文：Clears this hashtable so that it contains no keys
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

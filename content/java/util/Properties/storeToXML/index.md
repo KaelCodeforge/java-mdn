@@ -30,6 +30,10 @@ public void storeToXML(java.io.OutputStream outputStream, String comment, String
 <dd>the name of a supported &lt;a href="../lang/package-summary.html#charenc"&gt; character en…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

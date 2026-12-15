@@ -30,6 +30,10 @@ public void ensureCapacity(int minimumCapacity)
 <dd>期望的最小容量。比当前容量小的话什么都不做，也不会缩容（缩容用 {{Jref java.util.ArrayList#trimToSize}}）。传负数等于传 0。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **先留位再装满**

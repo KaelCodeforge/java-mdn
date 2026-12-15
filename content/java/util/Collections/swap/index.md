@@ -27,6 +27,10 @@ public static void swap(java.util.List<?> list, int index, int otherIndex)
 <dd>the index of the other element to be swapped</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

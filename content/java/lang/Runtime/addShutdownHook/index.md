@@ -23,6 +23,10 @@ public void addShutdownHook(Thread hook)
 <dd>An initialized but unstarted Thread object</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

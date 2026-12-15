@@ -14,6 +14,10 @@ public void destroy()
 
 > 规范原文：Throws NoSuchMethodError
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

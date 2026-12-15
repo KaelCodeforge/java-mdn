@@ -34,6 +34,10 @@ public IllegalArgumentException(Throwable cause)
 <dd>the cause (which is saved for later retrieval by the Throwable#getCause() method). (A null…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

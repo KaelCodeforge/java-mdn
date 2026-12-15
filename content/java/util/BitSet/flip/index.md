@@ -30,6 +30,10 @@ public void flip(int fromIndex, int toIndex)
 <dd>index after the last bit to flip</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

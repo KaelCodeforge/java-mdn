@@ -28,7 +28,7 @@ public abstract void add(int index, E element)
 
 ## 返回值
 
-`add(E)` 返回 `boolean`；`add(int, E)` 是 `void`。
+`add(E)` 返回 `boolean`；`add(int, E)` 没有返回值。
 
 ## 示例
 

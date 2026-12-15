@@ -25,6 +25,10 @@ public void setClassAssertionStatus(String className, boolean enabled)
 <dd>true if the named class is to have assertions enabled when (and if) it is initialized, fal…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

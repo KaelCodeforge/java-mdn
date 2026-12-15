@@ -14,6 +14,10 @@ public void clear()
 
 > 规范原文：Removes all of the mappings from this map. The map will be empty after this call returns
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

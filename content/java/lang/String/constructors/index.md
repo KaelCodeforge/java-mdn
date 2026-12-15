@@ -73,6 +73,10 @@ public String(byte[] bytes)
 
 它省掉了字符集参数，代价是结果依赖运行环境——同一份字节在开发机和服务器上可能不同。跨机器传输的数据不要用它，改造方法见上一节的表。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/String/Constructors.java#default-charset -->

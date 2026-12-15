@@ -34,6 +34,10 @@ public HashSet(int initialCapacity, float loadFactor)
 <dd>the load factor of the hash map</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

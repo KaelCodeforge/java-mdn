@@ -28,6 +28,10 @@ public void checkAccess(ThreadGroup group)
 <dd>the thread group to be checked</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

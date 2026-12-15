@@ -23,6 +23,10 @@ public void setSeconds(int seconds)
 <dd>the seconds value</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

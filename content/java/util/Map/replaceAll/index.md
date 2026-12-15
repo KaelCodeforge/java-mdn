@@ -23,6 +23,10 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

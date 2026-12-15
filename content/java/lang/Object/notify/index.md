@@ -13,6 +13,10 @@ public final native void notify()
 
 `notify` 只负责「发信号」，被唤醒的线程要**重新竞争锁**才能从 `wait` 返回。下面的握手展示了完整顺序：`wait` 释放锁 → 主线程拿到锁 `notify` → 醒来的线程重新拿到锁：
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-notify -->

@@ -23,6 +23,10 @@ public void set(T value)
 <dd>the value to be stored in the current thread's copy of this thread-local</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

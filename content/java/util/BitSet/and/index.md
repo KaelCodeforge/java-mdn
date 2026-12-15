@@ -23,6 +23,10 @@ public void and(java.util.BitSet set)
 <dd>a bit set</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

@@ -23,6 +23,10 @@ public void andNot(java.util.BitSet set)
 <dd>the BitSet with which to mask this BitSet</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

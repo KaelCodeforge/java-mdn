@@ -30,6 +30,10 @@ public StringJoiner(CharSequence delimiter, CharSequence prefix, CharSequence su
 <dd>the sequence of characters to be used at the end</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

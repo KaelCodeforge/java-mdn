@@ -14,6 +14,10 @@ public void checkPropertiesAccess()
 
 > 规范原文：Throws a SecurityException if the calling thread is not allowed to access or modify the system properties. This method is used by the getProperties and setProperties methods of class System. This method calls checkPermission with the PropertyPermission("*", "read,write") permission. If you override this method, then you should make a call to super.checkPropertiesAccess at the point the overridden…
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

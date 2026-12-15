@@ -23,6 +23,10 @@ public void checkSecurityAccess(String target)
 <dd>the target name of the SecurityPermission</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

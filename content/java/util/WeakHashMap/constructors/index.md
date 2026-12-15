@@ -34,6 +34,10 @@ public WeakHashMap(int initialCapacity, float loadFactor)
 <dd>The load factor of the WeakHashMap</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

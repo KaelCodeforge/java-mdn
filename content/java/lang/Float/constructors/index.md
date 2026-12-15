@@ -31,6 +31,10 @@ public Float(float value)
 <dd>the value to be represented by the Float</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

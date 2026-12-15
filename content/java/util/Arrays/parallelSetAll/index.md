@@ -38,6 +38,10 @@ public static <T> void parallelSetAll(T[] array, IntFunction<? extends T> genera
 
 返回值的坑位提醒：这一族方法（`parallelSetAll` / `setAll` / `parallelPrefix`）全都返回 `void`，所以不能写 `int[] a = Arrays.parallelSetAll(...)`——链不起来，结果在原数组里。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **并行的结果和串行一致**

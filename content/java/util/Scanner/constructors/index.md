@@ -38,6 +38,10 @@ public Scanner(java.nio.channels.ReadableByteChannel source)
 <dd>The encoding type used to convert bytes from the file into characters to be scanned</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

@@ -43,6 +43,10 @@ public static void parallelSort(T[] array, int fromIndex, int toIndex, Comparato
 
 异常口径与 `sort` 相同：`fromIndex > toIndex` 抛 `IllegalArgumentException`，越界抛 `ArrayIndexOutOfBoundsException`，元素互相不可比抛 `ClassCastException`。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **1000 个元素并行排序**

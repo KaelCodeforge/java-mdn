@@ -30,6 +30,10 @@ public void store(java.io.Writer writer, String comments)
 <dd>an output character stream writer</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

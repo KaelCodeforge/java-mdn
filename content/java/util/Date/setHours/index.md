@@ -23,6 +23,10 @@ public void setHours(int hours)
 <dd>the hour value</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

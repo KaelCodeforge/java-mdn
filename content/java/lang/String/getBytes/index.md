@@ -65,6 +65,10 @@ public byte[] getBytes()
 
 按默认字符集编码整个字符串，返回新数组；空串返回长度为 0 的数组（不是 `null`），方法不抛受检异常。默认值的来源与风险见通用规则里的「默认字符集不能假设」。
 
+## 返回值
+
+`getBytes()`、`getBytes(Charset)`、`getBytes(String)` 返回 `byte[]`；`getBytes(int, int, byte[], int)` 没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-default -->

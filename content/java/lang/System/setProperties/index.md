@@ -23,6 +23,10 @@ public static void setProperties(java.util.Properties properties)
 <dd>the new system properties</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

@@ -36,6 +36,10 @@ public void getChars(int sourceBegin, int sourceEnd, char[] destination, int des
 | {{Jref java.lang.String#toCharArray}} | 整串 | 是 | 一次性拿到全部字符 |
 | {{Jref java.lang.String#charAt}} | 单个 | 否 | 只取一两个字符 |
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **拷到数组开头与指定偏移**

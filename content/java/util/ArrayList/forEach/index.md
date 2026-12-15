@@ -20,6 +20,10 @@ public void forEach(java.util.function.Consumer<? super E> action)
 <dd>对每个元素执行的动作，参数类型是 <code>Consumer&lt;? super E&gt;</code>。它<strong>不该修改</strong>这个列表：调 <code>add</code> / <code>remove</code> 会抛 <code>ConcurrentModificationException</code>；改元素内部字段则不受限制。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **依次消费**

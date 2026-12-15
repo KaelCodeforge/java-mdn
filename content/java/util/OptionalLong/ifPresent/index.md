@@ -23,6 +23,10 @@ public void ifPresent(java.util.function.LongConsumer consumer)
 <dd>block to be executed if a value is present</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

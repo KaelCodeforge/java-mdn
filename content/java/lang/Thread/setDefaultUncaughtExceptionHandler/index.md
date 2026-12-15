@@ -23,6 +23,10 @@ public static void setDefaultUncaughtExceptionHandler(Thread.UncaughtExceptionHa
 <dd>the object to use as the default uncaught exception handler. If null then there is no defa…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

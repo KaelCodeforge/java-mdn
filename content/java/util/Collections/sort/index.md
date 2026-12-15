@@ -28,6 +28,10 @@ public static void sort(java.util.List<T> list, java.util.Comparator<? super T> 
 <dd>the comparator to determine the order of the list. A null value indicates that the element…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

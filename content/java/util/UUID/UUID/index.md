@@ -25,6 +25,10 @@ public UUID(long mostSignificantBits, long leastSignificantBits)
 <dd>The least significant bits of the UUID</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

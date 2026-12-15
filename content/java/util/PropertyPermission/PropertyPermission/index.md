@@ -25,6 +25,10 @@ public PropertyPermission(String name, String actions)
 <dd>the actions string</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

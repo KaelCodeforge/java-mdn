@@ -23,6 +23,10 @@ public static void setIn(java.io.InputStream inputStream)
 <dd>the new standard input stream</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

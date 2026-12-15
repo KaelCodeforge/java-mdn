@@ -23,6 +23,10 @@ public void addElement(E object)
 <dd>the component to be added</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

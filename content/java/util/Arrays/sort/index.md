@@ -49,6 +49,10 @@ public static void sort(T[] array, int fromIndex, int toIndex, Comparator<? supe
 
 `fromIndex == toIndex` 是合法的空区间，什么都不做；`array` 为 `null` 时抛 `NullPointerException`。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **基本类型与字符串数组**

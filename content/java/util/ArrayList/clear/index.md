@@ -20,6 +20,10 @@ public void clear()
 
 如果这个列表很大又长期不用，`clear()` 之后底层数组还占着内存；真想让内存还回去，`clear()` 完再调一次 {{Jref java.util.ArrayList#trimToSize}}。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **清空后继续用**

@@ -41,6 +41,10 @@ public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryO
 
 对象数组版注意：运算会改变元素吗？`BinaryOperator<String>` 做 `(a, b) -> a + b` 生成新 `String`，安全；但拿可变对象做原地修改型运算，多线程下就是在裸奔。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **前缀和**

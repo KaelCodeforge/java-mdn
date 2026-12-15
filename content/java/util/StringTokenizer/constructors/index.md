@@ -33,6 +33,10 @@ public StringTokenizer(String string, String delimiter, boolean returnDelims)
 <dd>flag indicating whether to return the delimiters as tokens</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

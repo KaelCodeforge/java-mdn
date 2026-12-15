@@ -16,6 +16,10 @@ public void remove()
 
 > 规范原文：Removes from the underlying collection the last element returned by this iterator (optional operation). This method can be called only once per call to #next. The behavior of an iterator is unspecified if the underlying collection is modified while the iteration is in progress in any way other than by calling this method
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

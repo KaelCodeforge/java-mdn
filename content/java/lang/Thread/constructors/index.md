@@ -40,6 +40,10 @@ public Thread(ThreadGroup group, String name)
 <dd>the desired stack size for the new thread, or zero to indicate that this parameter is to b…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

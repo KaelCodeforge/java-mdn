@@ -28,6 +28,10 @@ public void checkWrite(String file)
 <dd>the system-dependent filename</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

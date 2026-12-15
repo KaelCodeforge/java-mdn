@@ -14,6 +14,10 @@ public void remove()
 
 > 规范原文：The remove operation is not supported by this implementation of Iterator
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

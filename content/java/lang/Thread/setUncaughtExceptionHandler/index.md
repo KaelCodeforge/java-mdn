@@ -23,6 +23,10 @@ public void setUncaughtExceptionHandler(Thread.UncaughtExceptionHandler handler)
 <dd>the object to use as this thread's uncaught exception handler. If null then this thread ha…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

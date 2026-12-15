@@ -32,6 +32,10 @@ synchronized (lock) {
 
 **不持锁就调用**
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-illegal-monitor -->

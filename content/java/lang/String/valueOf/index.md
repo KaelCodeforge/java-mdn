@@ -80,6 +80,10 @@ public static String valueOf(Object object)
 
 注意别和字面量 `null` 搞混：`valueOf(null)` 选的不是这一版，见通用规则里的 null 表。
 
+## 返回值
+
+返回参数转换后的 `String`；`object` 为 `null` 时返回 `"null"`，`char[]` 重载返回复制出的字符串。
+
 ## 示例
 
 <!-- doctest java/lang/String/StaticFactory.java#valueOf-object -->

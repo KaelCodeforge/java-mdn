@@ -23,6 +23,10 @@ public void setDefaultAssertionStatus(boolean enabled)
 <dd>true if classes loaded by this class loader will henceforth have assertions enabled by def…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

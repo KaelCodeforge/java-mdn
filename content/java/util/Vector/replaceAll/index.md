@@ -21,6 +21,10 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

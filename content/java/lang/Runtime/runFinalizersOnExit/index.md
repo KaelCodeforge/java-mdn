@@ -23,6 +23,10 @@ public static void runFinalizersOnExit(boolean value)
 <dd>true to enable finalization on exit, false to disable</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

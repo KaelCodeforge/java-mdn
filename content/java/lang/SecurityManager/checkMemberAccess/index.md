@@ -25,6 +25,10 @@ public void checkMemberAccess(Class<?> type, int which)
 <dd>type of access, PUBLIC or DECLARED</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

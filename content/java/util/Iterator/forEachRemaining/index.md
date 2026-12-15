@@ -25,6 +25,10 @@ public void forEachRemaining(java.util.function.Consumer<? super E> action)
 <dd>The action to be performed for each element</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

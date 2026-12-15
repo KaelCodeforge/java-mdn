@@ -31,6 +31,10 @@ public LinkageError(String string, Throwable cause)
 <dd>the cause, may be null</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

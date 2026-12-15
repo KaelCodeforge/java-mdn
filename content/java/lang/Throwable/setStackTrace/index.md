@@ -23,6 +23,10 @@ public void setStackTrace(StackTraceElement[] stackTrace)
 <dd>the stack trace elements to be associated with this Throwable. The specified array is copi…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

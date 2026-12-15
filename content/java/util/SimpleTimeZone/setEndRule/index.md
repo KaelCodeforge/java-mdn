@@ -37,6 +37,10 @@ public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime, 
 <dd>If true, this rule selects the first endDayOfWeek on or after endDay. If false, this rule…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

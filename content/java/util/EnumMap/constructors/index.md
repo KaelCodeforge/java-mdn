@@ -27,6 +27,10 @@ public EnumMap(java.util.Map<K, ? extends V> map)
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

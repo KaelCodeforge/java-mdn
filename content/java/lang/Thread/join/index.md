@@ -31,6 +31,10 @@ public void join(long milliseconds, int nanoseconds)
 <dd>0-999999 additional nanoseconds to wait</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

@@ -39,6 +39,10 @@ for (int i = 0; i < arr.length; i++) {
 
 参数错误分两类：`fromIndex > toIndex` 抛 `IllegalArgumentException`；`fromIndex < 0` 或 `toIndex > array.length` 抛 `ArrayIndexOutOfBoundsException`。`fromIndex == toIndex` 合法，什么都不填。
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **全填同一个值**

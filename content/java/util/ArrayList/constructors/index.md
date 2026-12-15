@@ -32,6 +32,10 @@ public ArrayList(int initialCapacity)
 
 `new ArrayList<>(16)` 之后 `size()` 是 **0** 而不是 16——容量只是「预留了这么多格子」。
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

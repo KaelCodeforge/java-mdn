@@ -48,6 +48,10 @@ public Formatter(java.io.OutputStream outputStream)
 <dd>The name of the file to use as the destination of this formatter. If the file exists then…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 异常
 
 | 情况 | 抛出的异常 |

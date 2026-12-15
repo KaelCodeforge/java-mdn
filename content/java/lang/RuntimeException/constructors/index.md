@@ -32,6 +32,10 @@ public RuntimeException(Throwable cause)
 <dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

@@ -5,7 +5,7 @@
 
 - 签名块里的每一行，必须真的是这一族的某个重载（数据来自 JDK 8 反射）；
 - 参数表的参数名必须来自 javadoc 的 `@param`，漏了某个参数要报；
-- 没有返回值的方法和构造器不该有「## 返回值」章节；
+- 成员页要有「## 返回值」章节；没有返回值的构造器/纯 void 方法只写「没有返回值。」；
 - `{{Compat}}` 引用的 slug 必须存在，而且必须把这一族的所有重载体都列全；
 - `{{Jref}}` 引用的成员必须能解析（与构建期宏同一套规则）；
 - doctest 块必须成对且非空；
@@ -189,16 +189,23 @@ def check_page(path, rel, is_draft, issues, stats):
             if f'<code>{n}</code>' not in text:
                 issues.append((rel, 'error', f'参数表漏了参数：{n}'))
 
-    # 2b) 没有返回值就不写「## 返回值」：构造器、全部重载都是 void 的方法
-    has_returns = re.search(r'^## 返回值\s*$', text, re.M) is not None
-    if kind == 'constructor':
-        if has_returns:
-            issues.append((rel, 'error', '构造器没有返回值，不该有「## 返回值」章节'))
-    elif has_returns:
+    # 2b) 返回值章节：保留标题；构造器和纯 void 方法只写「没有返回值。」
+    if kind != 'field':
+        ret_head = re.search(r'^## 返回值\s*\n(.*?)(?=\n## |\Z)', text, re.M | re.S)
+        ret_body = ret_head.group(1).strip() if ret_head else ''
         ret_sigs = ([mem[s]['signature'] for s in slugs]
                     if mem and all(s in mem for s in slugs) else sig_lines)
-        if ret_sigs and all(re.search(r'\bvoid\s+\w+\s*\(', x) for x in ret_sigs):
-            issues.append((rel, 'error', '这些签名都是 void，不该有「## 返回值」章节'))
+        all_void = bool(ret_sigs) and all(re.search(r'\bvoid\s+\w+\s*\(', x) for x in ret_sigs)
+        any_void = any(re.search(r'\bvoid\s+\w+\s*\(', x) for x in ret_sigs)
+        if not ret_head:
+            issues.append((rel, 'error', '缺「## 返回值」章节'))
+        elif kind == 'constructor' or all_void:
+            if ret_body != '没有返回值。':
+                issues.append((rel, 'error',
+                               '没有返回值时「## 返回值」只写「没有返回值。」，不要展开描述'))
+        elif any_void and '没有返回值' not in ret_body:
+            issues.append((rel, 'error',
+                           '混合重载里有 void 重载，返回值章节要写明「没有返回值」'))
 
     # 3) 版本表：slug 必须存在，且这一族要列全
     refs = []

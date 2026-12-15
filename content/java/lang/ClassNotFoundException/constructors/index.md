@@ -31,6 +31,10 @@ public ClassNotFoundException(String string, Throwable exception)
 <dd>the exception that was raised while loading the class</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

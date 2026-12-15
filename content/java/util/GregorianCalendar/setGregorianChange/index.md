@@ -23,6 +23,10 @@ public void setGregorianChange(java.util.Date date)
 <dd>the given Gregorian cutover date</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- 示例待补 -->

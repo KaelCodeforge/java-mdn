@@ -13,6 +13,10 @@ public final native void notifyAll()
 
 多个等待者时，`notifyAll` 让它们全部醒来重新竞争，不会漏掉任何「本该被选中」的线程：
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 <!-- doctest java/lang/Object/ObjectWait.java#notify-all -->

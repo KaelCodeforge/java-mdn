@@ -20,6 +20,10 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 <dd>映射函数：输入旧元素、输出新元素，类型必须相同（<code>UnaryOperator&lt;E&gt;</code>，不是 <code>Function</code>）。不能修改这个列表本身，否则抛 <code>ConcurrentModificationException</code>。</dd>
 </dl>
 
+## 返回值
+
+没有返回值。
+
 ## 示例
 
 **全部转大写**
