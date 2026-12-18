@@ -1,28 +1,34 @@
 ---
 title: getDefaultFractionDigits()
 compat: java.util.Currency#getDefaultFractionDigits
-generated: true
 ---
 
 # getDefaultFractionDigits()
 
-`Currency` 的 `getDefaultFractionDigits` 是实例方法，不接收参数，返回 `int`。
+`Currency` 的 **`getDefaultFractionDigits()`** 返回这种货币默认使用的小数位数。例如欧元是 2 位，日元是 0 位；对于国际货币基金组织特别提款权这类伪货币，返回 `-1`。
 
 ```java
 public int getDefaultFractionDigits()
 ```
 
-> 规范原文：Gets the default number of fraction digits used with this currency. For example, the default number of fraction digits for the Euro is 2, while for the Japanese Yen it's 0. In the case of pseudo-currencies, such as IMF Special Drawing Rights, -1 is returned
+格式化金额时，这个值决定了小数点后保留几位，以及舍入到哪个最小单位。
 
 ## 返回值
 
-the default number of fraction digits used with this currency
+返回 `int`：这种货币默认的小数位数。普通货币是 `0` 或正数（如欧元 `2`、日元 `0`）；伪货币（如特别提款权 `XDR`）返回 `-1`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Currency/CurrencyJob079.java#getDefaultFractionDigits-digits -->
+```java
+System.out.println("USD -> " + Currency.getInstance("USD").getDefaultFractionDigits());
+// => USD -> 2
+System.out.println("JPY -> " + Currency.getInstance("JPY").getDefaultFractionDigits());
+// => JPY -> 0
+System.out.println("XDR -> " + Currency.getInstance("XDR").getDefaultFractionDigits());
+// => XDR -> -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ the default number of fraction digits used with this currency
 
 ## 参见
 
-- {{Jref java.util.Currency#getAvailableCurrencies}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Currency#getCurrencyCode}} —— 同类的方法，放在一起看更清楚
-- [`Currency`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Currency#getNumericCode}}：同一货币的三位数字代码
+- {{Jref java.util.Currency#getSymbol}}：格式化金额时显示的货币符号
+- [`Currency`](../index.md)：这个类型的全部成员

@@ -1,28 +1,44 @@
 ---
 title: codePoints()
 compat: java.lang.CharSequence#codePoints
-generated: true
 ---
 
 # codePoints()
 
-`CharSequence` 的 `codePoints` 是实例方法，不接收参数，返回 `IntStream`。
+返回一个 `IntStream`，输出本序列的 Unicode 码点值。
 
 ```java
 public IntStream codePoints()
 ```
 
-> 规范原文：Returns a stream of code point values from this sequence. Any surrogate pairs encountered in the sequence are combined as if by Character.toCodePoint and the result is passed to the stream. Any other code units, including ordinary BMP characters, unpaired surrogates, and undefined code units, are zero-extended to int values which are then passed to the stream. If the sequence is mutated while the…
-
 ## 返回值
 
-an IntStream of Unicode code points from this sequence
+返回本序列 Unicode 码点组成的 `IntStream`。序列中遇到的代理对会像 `Character.toCodePoint` 那样合并成一个码点再送入流；其他所有代码单元，包括普通 BMP 字符、未配对的孤立代理项以及未定义的代码单元，都被零扩展为 `int` 值后直接送入流。
+
+因此对于包含代理对的文本，`codePoints().count()` 得到的是**字符（码点）数**，可能小于 `length()` 的 `char` 数；而孤立的代理项不会被合并，仍各自作为一个值输出。
+
+如果流在读取过程中序列被修改，结果是未定义的。该方法是一个默认方法。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/CharSequence/CharSequenceJob081.java#codePoints-basic -->
+```java
+CharSequence cpAscii = "abc";
+System.out.println("abc 的 codePoints() -> " + cpAscii.codePoints().boxed().collect(Collectors.toList()));
+// => abc 的 codePoints() -> [97, 98, 99]
+CharSequence cpMerged = "A\uD83D\uDE00";
+List<Integer> cpValues = cpMerged.codePoints().boxed().collect(Collectors.toList());
+System.out.println("A😀 的 codePoints() -> " + cpValues);
+// => A😀 的 codePoints() -> [65, 128512]
+System.out.println("codePoints 数量 -> " + cpMerged.codePoints().count());
+// => codePoints 数量 -> 2
+CharSequence cpLone = "A\uD83D";
+System.out.println("孤立高代理的 codePoints() -> " + cpLone.codePoints().boxed().collect(Collectors.toList()));
+// => 孤立高代理的 codePoints() -> [65, 55357]
+System.out.println("String 字面量 \"😀\".codePoints().sum() -> " + "\uD83D\uDE00".codePoints().sum());
+// => String 字面量 "😀".codePoints().sum() -> 128512
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,7 @@ an IntStream of Unicode code points from this sequence
 
 ## 参见
 
-- {{Jref java.lang.CharSequence#charAt}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.CharSequence#chars}} —— 同类的方法，放在一起看更清楚
-- [`CharSequence`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.CharSequence#chars}} —— 不合并代理对，按 `char` 代码单元输出
+- {{Jref java.lang.CharSequence#length}} —— 按 `char` 计数，与码点数可能不同
+- {{Jref java.lang.CharSequence#charAt}} —— 按下标取单个 `char`
+- [`CharSequence`](../index.md) —— 这个接口的全部成员

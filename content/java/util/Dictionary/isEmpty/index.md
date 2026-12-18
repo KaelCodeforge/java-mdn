@@ -1,12 +1,11 @@
 ---
 title: isEmpty()
 compat: java.util.Dictionary#isEmpty
-generated: true
 ---
 
 # isEmpty()
 
-`Dictionary` 的 `isEmpty` 是实例方法，不接收参数，返回 `boolean`。
+`Dictionary` 的 **`isEmpty()`** 判断这个字典是否没有任何键映射到值。通用契约是：当且仅当字典中不包含任何条目时返回 `true`。
 
 ```java
 public abstract boolean isEmpty()
@@ -14,13 +13,23 @@ public abstract boolean isEmpty()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：字典中没有任何条目时返回 `true`，否则返回 `false`。等价于 `size() == 0`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Dictionary/DictionaryJob079.java#isEmpty-empty-nonempty -->
+```java
+Dictionary<String, Integer> withEmpty = new MiniDictionary<String, Integer>();
+System.out.println("空: " + withEmpty.isEmpty());
+// => 空: true
+withEmpty.put("a", 1);
+System.out.println("放一条后: " + withEmpty.isEmpty());
+// => 放一条后: false
+withEmpty.remove("a");
+System.out.println("删掉后: " + withEmpty.isEmpty());
+// => 删掉后: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +37,6 @@ public abstract boolean isEmpty()
 
 ## 参见
 
-- {{Jref java.util.Dictionary#elements}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Dictionary#get}} —— 同类的方法，放在一起看更清楚
-- [`Dictionary`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Dictionary#size}}：条目的数量
+- {{Jref java.util.Dictionary#put}}：放入条目
+- [`Dictionary`](../index.md)：这个类型的全部成员

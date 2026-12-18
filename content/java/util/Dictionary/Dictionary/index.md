@@ -1,18 +1,17 @@
 ---
 title: Dictionary(...)
 compat: java.util.Dictionary#Dictionary
-generated: true
 ---
 
 # Dictionary(...)
 
-`Dictionary` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`Dictionary` 唯一的构造器。它没有参数，通常不由使用者直接调用，而是由子类的构造器隐式调用（`super()`）；因为 `Dictionary` 是抽象类，本身不能被直接实例化。
 
 ```java
 public Dictionary()
 ```
 
-> 规范原文：The Dictionary class is the abstract parent of any class, such as Hashtable, which maps keys to values. Every key and every value is an object. In any one Dictionary object, every key is associated with at most one value. Given a Dictionary and a key, the associated element can be looked up. Any non-null object can be used as a key and as a value. As a rule, the equals method should be used by imp…
+子类里写不写 `super()` 都一样：编译器会在子类构造器的第一条语句自动插入对它的调用，用来初始化父类部分。它没有返回值。
 
 ## 返回值
 
@@ -20,9 +19,15 @@ public Dictionary()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Dictionary/DictionaryJob079.java#Dictionary-constructor -->
+```java
+Dictionary<String, Integer> fresh = new MiniDictionary<String, Integer>();
+System.out.println("构造子类实例: " + fresh.getClass().getSimpleName());
+// => 构造子类实例: MiniDictionary
+System.out.println("刚构造时为空: " + fresh.isEmpty() + "，大小 " + fresh.size());
+// => 刚构造时为空: true，大小 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,5 @@ public Dictionary()
 
 ## 参见
 
-- {{Jref java.util.Dictionary#elements}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Dictionary#get}} —— 同类的方法，放在一起看更清楚
-- [`Dictionary`](../index.md) —— 这个类型的全部成员
+- [`Dictionary`](../index.md)：这个类型的全部成员
+- [`Map`](../../Map/index.md)：替代 `Dictionary` 的现代接口

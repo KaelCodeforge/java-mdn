@@ -1,28 +1,25 @@
 ---
 title: add()
 compat: java.util.AbstractSequentialList#add
-generated: true
 ---
 
 # add()
 
-`AbstractSequentialList` 的 `add` 是实例方法，接收 2 个参数。
+在列表的指定位置插入指定元素（可选操作）：原先位于该位置的元素（如果有）以及它之后的所有元素都向右移一位（下标各加 1）。
 
 ```java
 public void add(int index, E element)
 ```
 
-> 规范原文：Inserts the specified element at the specified position in this list (optional operation). Shifts the element currently at that position (if any) and any subsequent elements to the right (adds one to their indices). This implementation first gets a list iterator pointing to the indexed element (with listIterator(index)). Then, it inserts the specified element with ListIterator.add. Note that this…
+本实现先通过 `listIterator(index)` 取得指向该位置元素的列表迭代器，再用 `ListIterator.add` 插入指定元素。由于插入动作完全交给迭代器，如果子类返回的列表迭代器不支持 `add`，这个方法就会抛出 `UnsupportedOperationException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要插入元素的位置，从 0 开始，合法范围是 <code>0</code> 到 <code>size()</code>（含 <code>size()</code>，表示追加到末尾）。</dd>
 <dt><code>element</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要插入的元素。列表实现可以限制元素类型或取值，也可以拒绝 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
@@ -33,17 +30,48 @@ public void add(int index, E element)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `UnsupportedOperationException` |
-| javadoc 只列了类型，没写条件 | `ClassCastException` |
-| javadoc 只列了类型，没写条件 | `NullPointerException` |
-| javadoc 只列了类型，没写条件 | `IllegalArgumentException` |
-| javadoc 只列了类型，没写条件 | `IndexOutOfBoundsException` |
+| 列表迭代器不支持 `add` 操作（默认实现最后调用的是 `ListIterator.add`） | `UnsupportedOperationException` |
+| 指定元素的类型不允许加入此列表 | `ClassCastException` |
+| 指定元素为 `null` 且此列表不允许 `null` 元素 | `NullPointerException` |
+| 元素的某个属性不允许加入此列表 | `IllegalArgumentException` |
+| `index < 0` 或 `index > size()` | `IndexOutOfBoundsException` |
+
+后四项来自 `List.add(int, E)` 的规范，属于可选异常，是否抛出取决于子类迭代器的实现。`IndexOutOfBoundsException` 通常由 `listIterator(index)` 越界时直接抛出；若迭代器抛出了 `NoSuchElementException`，本实现会把它转换为 `IndexOutOfBoundsException`（消息为 `Index: ` 加下标）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**正常插入与越界**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/AbstractSequentialList/AbstractSequentialListJob078.java#add-at -->
+```java
+SeqList<String> list = modifiable("甲", "丙");
+list.add(1, "乙");
+System.out.println("插入索引 1: " + list);
+// => 插入索引 1: [甲, 乙, 丙]
+list.add(list.size(), "丁");
+System.out.println("在 size() 处插入: " + list);
+// => 在 size() 处插入: [甲, 乙, 丙, 丁]
+try {
+    list.add(9, "越界");
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("越界抛: " + e.getClass().getSimpleName() + "，消息: " + e.getMessage());
+// => 越界抛: IndexOutOfBoundsException，消息: Index: 9, Size: 4
+}
+SeqList<String> fixed = readOnly("甲", "乙");
+try {
+    fixed.add(0, "丙");
+} catch (UnsupportedOperationException e) {
+    System.out.println("只读迭代器 add 抛: " + e.getClass().getSimpleName() + "，消息: " + e.getMessage());
+// => 只读迭代器 add 抛: UnsupportedOperationException，消息: 只读列表的迭代器不支持 add
+}
+System.out.println("只读列表内容不变: " + fixed);
+// => 只读列表内容不变: [甲, 乙]
+```
+<!-- /doctest -->
+
+**只读迭代器拒绝插入**
+
+同一个 `add` 调用，在只读列表的迭代器上会走到 `UnsupportedOperationException`。列表内容保持不变。
 
 ## 版本兼容性
 
@@ -51,6 +79,7 @@ public void add(int index, E element)
 
 ## 参见
 
-- {{Jref java.util.AbstractSequentialList#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractSequentialList#get}} —— 同类的方法，放在一起看更清楚
-- [`AbstractSequentialList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.AbstractSequentialList#addAll}} ：一次插入整个集合
+- {{Jref java.util.AbstractSequentialList#set}} ：替换指定位置的元素而不是插入
+- {{Jref java.util.AbstractSequentialList#listIterator}} ：`add` 的默认实现所依赖的抽象方法
+- [`AbstractSequentialList`](../index.md) ：这个类型的全部成员

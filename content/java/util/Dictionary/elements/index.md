@@ -1,26 +1,39 @@
 ---
 title: elements()
 compat: java.util.Dictionary#elements
-generated: true
 ---
 
 # elements()
 
-`Dictionary` 的 `elements` 是实例方法，不接收参数，返回 `Enumeration<V>`。
+`Dictionary` 的 **`elements()`** 返回这个字典中所有值的枚举（`Enumeration`）。按通用契约，返回的 `Enumeration` 会依次生成字典各条目中包含的全部值。
 
 ```java
 public abstract Enumeration<V> elements()
 ```
 
+它与 {{Jref java.util.Dictionary#keys}} 相对：`keys()` 枚举键，`elements()` 枚举值。使用方式是经典的 `hasMoreElements()` 加 `nextElement()` 循环。
+
 ## 返回值
 
-返回 `Enumeration<V>`。
+返回 `Enumeration<V>`：遍历这个字典中所有值的枚举，每个值恰好出现一次。枚举的遍历顺序由具体实现决定，不应依赖；返回的是枚举快照，不是 `Collection` 视图。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Dictionary/DictionaryJob079.java#elements-values -->
+```java
+Dictionary<String, Integer> withValues = new MiniDictionary<String, Integer>();
+withValues.put("one", 1);
+withValues.put("two", 2);
+withValues.put("three", 3);
+Enumeration<Integer> values = withValues.elements();
+while (values.hasMoreElements()) {
+    System.out.println("value -> " + values.nextElement());
+// => value -> 1
+// => value -> 2
+// => value -> 3
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +41,6 @@ public abstract Enumeration<V> elements()
 
 ## 参见
 
-- {{Jref java.util.Dictionary#get}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Dictionary#isEmpty}} —— 同类的方法，放在一起看更清楚
-- [`Dictionary`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Dictionary#keys}}：枚举所有键
+- {{Jref java.util.Dictionary#size}}：条目的数量
+- [`Dictionary`](../index.md)：这个类型的全部成员
