@@ -1,28 +1,39 @@
 ---
 title: destroyForcibly()
 compat: java.lang.Process#destroyForcibly
-generated: true
 ---
 
 # destroyForcibly()
 
-`Process` 的 `destroyForcibly` 是实例方法，不接收参数，返回 `Process`。
+杀死子进程。这个 `Process` 对象代表的子进程会被强制终止。
 
 ```java
 public Process destroyForcibly()
 ```
 
-> 规范原文：Kills the subprocess. The subprocess represented by this Process object is forcibly terminated. The default implementation of this method invokes #destroy and so may not forcibly terminate the process. Concrete implementations of this class are strongly encouraged to override this method with a compliant implementation. Invoking this method on Process objects returned by ProcessBuilder#start and R…
+默认实现只是调用 `destroy()`，因此不一定能强制终止进程；`Process` 的具体实现被强烈建议以符合要求的方式重写这个方法。对 `ProcessBuilder.start()` 与 `Runtime.exec` 返回的 `Process` 对象调用本方法，会强制终止子进程。
+
+注意：子进程可能不会立即终止，也就是说调用 `destroyForcibly()` 之后的一小段时间里 `isAlive()` 仍可能返回 `true`。如有需要，可以把它和 `waitFor()` 链式调用。
 
 ## 返回值
 
-the Process object representing the subprocess to be forcibly destroyed
+返回 `Process`：代表被强制销毁的子进程的 `Process` 对象，也就是当前对象本身（`this`），方便链式写成 `process.destroyForcibly().waitFor()`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Process/ProcessJob072.java#destroyForcibly -->
+```java
+Process toKill = new ProcessBuilder("/bin/sleep", "30").start();
+Process returned = toKill.destroyForcibly();
+System.out.println("destroyForcibly 返回自身: " + (returned == toKill));
+// => destroyForcibly 返回自身: true
+int killExit = toKill.waitFor();
+System.out.println("强杀后 isAlive: " + toKill.isAlive());
+// => 强杀后 isAlive: false
+System.out.println("强杀退出值非 0: " + (killExit != 0));
+// => 强杀退出值非 0: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,7 @@ the Process object representing the subprocess to be forcibly destroyed
 
 ## 参见
 
-- {{Jref java.lang.Process#destroy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Process#exitValue}} —— 同类的方法，放在一起看更清楚
-- [`Process`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Process#destroy}}：较温和的终止方法
+- {{Jref java.lang.Process#waitFor}}：链式调用，等待强杀后的进程退出
+- {{Jref java.lang.Process#isAlive}}：判断进程是否已经终止
+- [`Process`](../index.md)：这个类型的全部成员

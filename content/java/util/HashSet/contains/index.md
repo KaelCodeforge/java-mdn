@@ -1,37 +1,45 @@
 ---
 title: contains()
 compat: java.util.HashSet#contains
-generated: true
 ---
 
 # contains()
 
-`HashSet` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
+如果集合包含指定元素就返回 `true`。更正式地说，当且仅当集合中存在元素 `e` 满足 `object == null ? e == null : object.equals(e)` 时返回 `true`。
 
 ```java
 public boolean contains(Object object)
 ```
 
-> 规范原文：Returns true if this set contains the specified element. More formally, returns true if and only if this set contains an element e such that (o==null ? e==null : o.equals(e))
+查找按 `equals` 比较，与对象是否为同一个实例无关；在哈希函数均匀分散元素的前提下，耗时为常数时间。集合允许 `null`，传入 `null` 可以检查是否含有 `null` 元素。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>element whose presence in this set is to be tested</dd>
+<dd>要检查是否存在于此集合中的元素，可以为 <code>null</code>。其类型不受泛型约束，任意对象都可以传入，靠 <code>equals</code> 判断是否相等。</dd>
 </dl>
 
 ## 返回值
 
-true if this set contains the specified element
+返回 `boolean`：集合包含与 `object` 相等的元素时返回 `true`，否则返回 `false`。不修改集合。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashSet/HashSetJob072.java#contains -->
+```java
+HashSet<String> fruits = new HashSet<String>(Arrays.asList("apple", "banana"));
+System.out.println("contains(\"apple\"): " + fruits.contains("apple"));
+// => contains("apple"): true
+System.out.println("contains(\"pear\"): " + fruits.contains("pear"));
+// => contains("pear"): false
+fruits.add(null);
+System.out.println("contains(null) 在加入 null 后: " + fruits.contains(null));
+// => contains(null) 在加入 null 后: true
+System.out.println("contains 按 equals 判断，不同对象只要相等也命中: " + new HashSet<String>(Arrays.asList("a")).contains(new String("a")));
+// => contains 按 equals 判断，不同对象只要相等也命中: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ true if this set contains the specified element
 
 ## 参见
 
-- {{Jref java.util.HashSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashSet#clear}} —— 同类的方法，放在一起看更清楚
-- [`HashSet`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.HashSet#add}}：加入元素
+- {{Jref java.util.HashSet#remove}}：按相等性移除元素
+- {{Jref java.util.HashSet#size}}：元素个数
+- [`HashSet`](../index.md)：这个类型的全部成员

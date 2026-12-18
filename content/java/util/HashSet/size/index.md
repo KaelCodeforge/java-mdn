@@ -1,28 +1,39 @@
 ---
 title: size()
 compat: java.util.HashSet#size
-generated: true
 ---
 
 # size()
 
-`HashSet` 的 `size` 是实例方法，不接收参数，返回 `int`。
+返回这个集合中元素的个数（它的基数）。
 
 ```java
 public int size()
 ```
 
-> 规范原文：Returns the number of elements in this set (its cardinality)
+重复加入已存在的元素不会让 `size()` 增加；移除不存在的元素也不会让它减少，只有集合内容真的发生变化时计数才改变。判断是否为空可以用 `isEmpty()`。
 
 ## 返回值
 
-the number of elements in this set (its cardinality)
+返回 `int`：集合当前包含的元素个数；空集合返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashSet/HashSetJob072.java#size -->
+```java
+HashSet<String> sized = new HashSet<String>();
+System.out.println("空集合 size=" + sized.size());
+// => 空集合 size=0
+sized.add("a");
+sized.add("a");
+sized.add("b");
+System.out.println("add a、a、b 后 size=" + sized.size());
+// => add a、a、b 后 size=2
+sized.remove("a");
+System.out.println("remove a 后 size=" + sized.size());
+// => remove a 后 size=1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,7 @@ the number of elements in this set (its cardinality)
 
 ## 参见
 
-- {{Jref java.util.HashSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashSet#clear}} —— 同类的方法，放在一起看更清楚
-- [`HashSet`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.HashSet#isEmpty}}：只判断是否为空
+- {{Jref java.util.HashSet#add}}：重复元素不增加大小
+- {{Jref java.util.HashSet#remove}}：移除元素后大小减一
+- [`HashSet`](../index.md)：这个类型的全部成员

@@ -1,38 +1,72 @@
 ---
 title: indexOf()
 compat: java.lang.StringBuilder#indexOf
-generated: true
 ---
 
 # indexOf()
 
-`StringBuilder` 的 `indexOf` 是实例方法，返回 `int`，共 2 个重载。
+`StringBuilder` 的 **`indexOf`** 返回指定子串在字符序列中**第一次**出现的起始下标；找不到时返回 `-1`。有两个重载：一个从开头搜索，另一个从指定下标 `fromIndex` 开始搜索。
 
 ```java
 public int indexOf(String string)
 public int indexOf(String string, int fromIndex)
 ```
 
-## 参数
+单参数版本返回满足 `this.toString().startsWith(string, k)` 的最小下标 `k`；双参数版本返回满足 `k >= Math.min(fromIndex, this.length())` 且 `startsWith(string, k)` 的最小下标，两者都不存在时返回 `-1`。`fromIndex` 为负数时按 0 处理，大于等于长度时按长度处理；空串 `""` 在任意位置都匹配，因此不带 `fromIndex` 时返回 0。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查找的子串。</dd>
 <dt><code>fromIndex</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>开始搜索的下标；为负按 0 处理，超过 <code>length()</code> 按长度处理。</dd>
 </dl>
 
 ## 返回值
 
-返回 `int`。
+返回 `int`：子串第一次出现的起始下标（从 0 开始）；找不到返回 `-1`。搜索空串 `""` 时，单参数版本返回 `0`，双参数版本返回 `Math.min(fromIndex, length())`（非负时）；空序列上也是 0。本方法不修改序列内容。
 
 ## 示例
 
-<!-- 示例待补 -->
+**从头查找**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StringBuilder/StringBuilderJob069.java#indexOf-basic -->
+```java
+{
+    StringBuilder sb = new StringBuilder("ababa");
+    System.out.println("indexOf(\"ba\") -> " + sb.indexOf("ba"));
+// => indexOf("ba") -> 1
+    System.out.println("indexOf(\"aba\") -> " + sb.indexOf("aba"));
+// => indexOf("aba") -> 0
+    System.out.println("indexOf(\"z\") -> " + sb.indexOf("z"));
+// => indexOf("z") -> -1
+    System.out.println("indexOf(\"\") -> " + sb.indexOf(""));
+// => indexOf("") -> 0
+    StringBuilder empty = new StringBuilder();
+    System.out.println("空串 indexOf(\"\") -> " + empty.indexOf(""));
+// => 空串 indexOf("") -> 0
+}
+```
+<!-- /doctest -->
+
+**从指定下标开始查找**
+
+<!-- doctest java/lang/StringBuilder/StringBuilderJob069.java#indexOf-fromIndex -->
+```java
+{
+    StringBuilder sb = new StringBuilder("ababa");
+    System.out.println("indexOf(\"ba\", 2) -> " + sb.indexOf("ba", 2));
+// => indexOf("ba", 2) -> 3
+    System.out.println("indexOf(\"a\", 4) -> " + sb.indexOf("a", 4));
+// => indexOf("a", 4) -> 4
+    System.out.println("indexOf(\"a\", 10) -> " + sb.indexOf("a", 10));
+// => indexOf("a", 10) -> -1
+    System.out.println("indexOf(\"a\", -5) -> " + sb.indexOf("a", -5));
+// => indexOf("a", -5) -> 0
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -40,6 +74,7 @@ public int indexOf(String string, int fromIndex)
 
 ## 参见
 
-- {{Jref java.lang.StringBuilder#append-CharSequence}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StringBuilder#appendCodePoint}} —— 同类的方法，放在一起看更清楚
-- [`StringBuilder`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.StringBuilder#lastIndexOf}}：查找最后一次出现的位置
+- {{Jref java.lang.String#charAt}}：按下标取单个字符
+- {{Jref java.lang.StringBuilder#reverse}}：反转序列
+- [`StringBuilder`](../index.md)：这个类型的全部成员
