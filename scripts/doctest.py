@@ -242,10 +242,22 @@ def inline_output(code: str, out: str) -> str:
 
 def main() -> int:
     check = '--check' in sys.argv
+    args = [a for a in sys.argv[1:] if a != '--check']
+    targets = []
+    for a in args:
+        p = Path(a)
+        p = p if p.is_absolute() else ROOT / p
+        if p.is_dir():
+            targets += sorted(p.rglob('*.md'))
+        elif p.is_file():
+            targets.append(p)
+        else:
+            raise SystemExit(f'❌ 路径不存在：{a}')
+    md_files = sorted(set(targets)) if targets else sorted(CONTENT.rglob('*.md'))
     changed, total = [], 0
     jdk_used = set()
 
-    for md in sorted(CONTENT.rglob('*.md')):
+    for md in md_files:
         text = md.read_text(encoding='utf-8')
 
         def repl(m):
