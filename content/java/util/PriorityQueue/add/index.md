@@ -1,44 +1,78 @@
 ---
 title: add()
 compat: java.util.PriorityQueue#add
-generated: true
 ---
 
 # add()
 
-`PriorityQueue` 的 `add` 是实例方法，接收 1 个参数，返回 `boolean`。
+`PriorityQueue` 的 **`add`** 把指定元素插入优先队列，插入后队列仍保持堆序；它等价于 `offer`，成功时返回 `true`。
 
 ```java
 public boolean add(E element)
 ```
 
-> 规范原文：Inserts the specified element into this priority queue
+优先队列不限制容量，所以只要插入合法元素就一定能成功；`add` 的实现就是直接调用 `offer`。元素会按队列当前的顺序（自然顺序或构造时传入的 `Comparator`）放到合适的位置，使队首始终是最小元素。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要插入优先队列的元素。不能为 <code>null</code>，且必须能与队列中现有元素按队列的排序规则比较。</dd>
 </dl>
 
 ## 返回值
 
-true (as specified by Collection#add)
+始终返回 `true`（与 `Collection.add` 的规定一致）：优先队列无界，合法元素的插入总会成功。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element cannot be compared with elements currently in… | `ClassCastException` |
-| if the specified element is null | `NullPointerException` |
+| 元素无法与队列中现有元素按该优先队列的排序规则比较 | `ClassCastException` |
+| 元素为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**插入元素并观察队首变化**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/PriorityQueue/PriorityQueueJob065.java#add-basic -->
+```java
+PriorityQueue<Integer> added = new PriorityQueue<>();
+System.out.println("add(5) -> " + added.add(5));
+// => add(5) -> true
+System.out.println("add(2) -> " + added.add(2));
+// => add(2) -> true
+System.out.println("add 后队首 -> " + added.peek());
+// => add 后队首 -> 2
+System.out.println("add(8) 再 add(1) -> " + added.add(8) + ", " + added.add(1));
+// => add(8) 再 add(1) -> true, true
+System.out.println("队首变为 -> " + added.peek());
+// => 队首变为 -> 1
+```
+<!-- /doctest -->
+
+**非法元素**
+
+<!-- doctest java/util/PriorityQueue/PriorityQueueJob065.java#add-exceptions -->
+```java
+try {
+    added.add(null);
+} catch (NullPointerException e) {
+    System.out.println("add(null) 抛: " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => add(null) 抛: NullPointerException，消息 null
+}
+PriorityQueue<Object> mixed = new PriorityQueue<>();
+mixed.add(1);
+try {
+    mixed.add("x");
+} catch (ClassCastException e) {
+    System.out.println("不可比较的元素抛: " + e.getClass().getSimpleName());
+// => 不可比较的元素抛: ClassCastException
+}
+```
+<!-- /doctest -->
+
+插入 `null` 立即抛 `NullPointerException`；往按自然顺序排序的队列里插入不可比较的类型则抛 `ClassCastException`。
 
 ## 版本兼容性
 
@@ -46,6 +80,6 @@ true (as specified by Collection#add)
 
 ## 参见
 
-- {{Jref java.util.PriorityQueue#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.PriorityQueue#comparator}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.PriorityQueue#offer}} —— 与 `add` 行为相同的另一个入队方法
+- {{Jref java.util.PriorityQueue#poll}} —— 取出并移除队首
 - [`PriorityQueue`](../index.md) —— 这个类型的全部成员

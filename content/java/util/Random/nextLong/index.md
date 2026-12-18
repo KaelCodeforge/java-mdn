@@ -1,28 +1,43 @@
 ---
 title: nextLong()
 compat: java.util.Random#nextLong
-generated: true
 ---
 
 # nextLong()
 
-`Random` 的 `nextLong` 是实例方法，不接收参数，返回 `long`。
+`Random` 的 **`nextLong`** 返回下一个伪随机、均匀分布的 `long` 值。
 
 ```java
 public long nextLong()
 ```
 
-> 规范原文：Returns the next pseudorandom, uniformly distributed long value from this random number generator's sequence. The general contract of nextLong is that one long value is pseudorandomly generated and returned. The method nextLong is implemented by class Random as if by: &lt;pre&gt; public long nextLong() { return ((long)next(32) &lt;&lt; 32) + next(32); }&lt;/pre&gt; Because class Random uses a seed…
+`nextLong` 的一般约定是：伪随机产生并返回一个 `long` 值。类 `Random` 的实现等价于：
+
+```
+((long)next(32) << 32) + next(32)
+```
+
+因为 `Random` 类使用的种子只有 48 位，这个算法不会返回所有可能的 `long` 值。
 
 ## 返回值
 
-the next pseudorandom, uniformly distributed long value from this random number generator's sequence
+返回该随机数生成器序列中下一个伪随机、均匀分布的 `long` 值。
 
 ## 示例
 
-<!-- 示例待补 -->
+**生成随机 `long`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Random/RandomJob065.java#nextLong-basic -->
+```java
+Random longRng = new Random(42L);
+System.out.println("nextLong() -> " + longRng.nextLong());
+// => nextLong() -> -5025562857975149833
+System.out.println("nextLong() -> " + longRng.nextLong());
+// => nextLong() -> -5843495416241995736
+```
+<!-- /doctest -->
+
+固定种子后每次得到的 `long` 都可复现。
 
 ## 版本兼容性
 
@@ -30,6 +45,6 @@ the next pseudorandom, uniformly distributed long value from this random number 
 
 ## 参见
 
-- {{Jref java.util.Random#doubles}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Random#ints}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Random#nextInt}} —— 生成随机 `int`
+- {{Jref java.util.Random#longs}} —— 批量生成随机 `long` 流
 - [`Random`](../index.md) —— 这个类型的全部成员

@@ -1,29 +1,26 @@
 ---
 title: Random(...)
 compat: java.util.Random#constructors
-generated: true
 ---
 
 # Random(...)
 
-`Random` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`Random` 有两个构造器：无参构造器生成与以往调用都不同的种子，带 `long` 参数的构造器用指定种子初始化生成器。
 
 ```java
 public Random()
 public Random(long seed)
 ```
 
-> 规范原文：The internal state associated with this pseudorandom number generator. (The specs for the methods in this class describe the ongoing computation of this value.)
-
-> 其余重载：Creates a new random number generator using a single long seed. The seed is the initial value of the internal state of the pseudorandom number generator which is maintained by method #next. The invocation new Random(seed) is equivalent to: &lt;pre&gt; Random rnd = new Random(); rnd.setSeed(seed);&lt…
+- 无参构造器把种子设为一个很可能与任何其他调用都不同的值。
+- 带种子的构造器使用单个 `long` 种子创建随机数生成器。种子是内部状态的初始值，之后由 `next` 方法维护。调用 `new Random(seed)` 等价于先 `new Random()` 再 `rnd.setSeed(seed)`。
+- 两个构造器都不会抛异常。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>seed</code></dt>
-<dd>the initial seed</dd>
+<dd>初始种子。</dd>
 </dl>
 
 ## 返回值
@@ -32,9 +29,38 @@ public Random(long seed)
 
 ## 示例
 
-<!-- 示例待补 -->
+**指定种子与 setSeed 等价**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Random/RandomJob065.java#constructors-seed -->
+```java
+Random direct = new Random(7L);
+Random viaSetSeed = new Random();
+viaSetSeed.setSeed(7L);
+System.out.println("new Random(7) 的 nextInt -> " + direct.nextInt());
+// => new Random(7) 的 nextInt -> -1156638823
+System.out.println("new Random()+setSeed(7) 的 nextInt -> " + viaSetSeed.nextInt());
+// => new Random()+setSeed(7) 的 nextInt -> -1156638823
+System.out.println("两者一致 -> " + (direct.nextInt() == viaSetSeed.nextInt()));
+// => 两者一致 -> true
+```
+<!-- /doctest -->
+
+`new Random(7)` 与 `new Random()` 后立刻 `setSeed(7)` 产生完全相同的序列，可用于需要复现结果的场景。
+
+**无参构造器**
+
+<!-- doctest java/util/Random/RandomJob065.java#constructors-no-arg -->
+```java
+Random noArg = new Random();
+int bounded = noArg.nextInt(10);
+System.out.println("无参构造后 nextInt(10) 落在 [0, 10) -> " + (bounded >= 0 && bounded < 10));
+// => 无参构造后 nextInt(10) 落在 [0, 10) -> true
+System.out.println("无参构造的 nextInt(1) 恒为 0 -> " + new Random().nextInt(1));
+// => 无参构造的 nextInt(1) 恒为 0 -> 0
+```
+<!-- /doctest -->
+
+无参构造器每次用不同的种子，所以具体数值不可预期；但范围的约定仍然成立，例如 `nextInt(1)` 恒为 `0`。
 
 ## 版本兼容性
 
@@ -42,6 +68,6 @@ public Random(long seed)
 
 ## 参见
 
-- {{Jref java.util.Random#doubles}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Random#ints}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Random#setSeed}} —— 重新设置种子，使生成器回到初始状态
+- {{Jref java.util.Random#nextInt}} —— 用这个生成器产生随机整数
 - [`Random`](../index.md) —— 这个类型的全部成员

@@ -1,12 +1,13 @@
 ---
 title: pollLast()
 compat: java.util.NavigableSet#pollLast
-generated: true
 ---
 
 # pollLast()
 
-`NavigableSet` 的 `pollLast` 是实例方法，不接收参数，返回 `E`。
+`NavigableSet` 的 **`pollLast`** 取出并**移除**集合中的最后一个（最大）元素；集合为空时返回 `null`。
+
+与直接取末元素不同，它是「取出即删除」：调用成功后集合里不再有这个元素。集合为空时也不抛异常，而是以 `null` 表示。
 
 ```java
 public abstract E pollLast()
@@ -14,13 +15,23 @@ public abstract E pollLast()
 
 ## 返回值
 
-返回 `E`。
+返回被移除的最后一个（最大）元素；集合为空时返回 `null`。调用会修改集合（元素存在时集合大小减一）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**取出并删除最大元素**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/NavigableSet/NavigableSetJob067.java#pollLast-basic -->
+```java
+NavigableSet<Integer> pollLastSet = setOf(10, 20, 30);
+System.out.println("pollLast() -> " + pollLastSet.pollLast());
+// => pollLast() -> 30
+System.out.println("剩余 -> " + pollLastSet);
+// => 剩余 -> [10, 20]
+System.out.println("空集 pollLast() -> " + new TreeSet<Integer>().pollLast());
+// => 空集 pollLast() -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +39,6 @@ public abstract E pollLast()
 
 ## 参见
 
-- {{Jref java.util.NavigableSet#ceiling}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableSet#descendingIterator}} —— 同类的方法，放在一起看更清楚
-- [`NavigableSet`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableSet#pollFirst}} —— 取出并移除最小元素
+- {{Jref java.util.NavigableSet#descendingIterator}} —— 逆序遍历，不删除
+- [`NavigableSet`](../index.md) —— 这个接口的全部成员

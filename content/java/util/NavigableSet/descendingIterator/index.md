@@ -1,12 +1,13 @@
 ---
 title: descendingIterator()
 compat: java.util.NavigableSet#descendingIterator
-generated: true
 ---
 
 # descendingIterator()
 
-`NavigableSet` 的 `descendingIterator` 是实例方法，不接收参数，返回 `Iterator<E>`。
+`NavigableSet` 的 **`descendingIterator`** 返回一个按**降序**遍历本集合元素的迭代器。
+
+效果上等价于 `descendingSet().iterator()`：不改动集合，只是遍历方向相反。
 
 ```java
 public abstract Iterator<E> descendingIterator()
@@ -14,13 +15,26 @@ public abstract Iterator<E> descendingIterator()
 
 ## 返回值
 
-返回 `Iterator<E>`。
+返回按降序遍历集合元素的 `Iterator<E>`。遍历的是本集合当前的内容，不产生副本。
 
 ## 示例
 
-<!-- 示例待补 -->
+**降序遍历**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/NavigableSet/NavigableSetJob067.java#descendingIterator-descending -->
+```java
+NavigableSet<Integer> descIterSet = setOf(30, 10, 40, 20);
+StringBuilder descIterOrder = new StringBuilder();
+for (Iterator<Integer> it = descIterSet.descendingIterator(); it.hasNext(); ) {
+    descIterOrder.append(it.next()).append(' ');
+}
+System.out.println("descendingIterator 顺序 -> " + descIterOrder.toString().trim());
+// => descendingIterator 顺序 -> 40 30 20 10
+System.out.println("与 descendingSet().iterator() 一致 -> "
+        + descIterSet.descendingSet().iterator().next().equals(40));
+// => 与 descendingSet().iterator() 一致 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +42,6 @@ public abstract Iterator<E> descendingIterator()
 
 ## 参见
 
-- {{Jref java.util.NavigableSet#ceiling}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableSet#descendingSet}} —— 同类的方法，放在一起看更清楚
-- [`NavigableSet`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableSet#iterator}} —— 升序迭代器
+- {{Jref java.util.NavigableSet#descendingSet}} —— 逆序视图，可以继续使用导航方法
+- [`NavigableSet`](../index.md) —— 这个接口的全部成员

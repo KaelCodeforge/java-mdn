@@ -1,37 +1,54 @@
 ---
 title: remove()
 compat: java.util.PriorityQueue#remove
-generated: true
 ---
 
 # remove()
 
-`PriorityQueue` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`。
+`PriorityQueue` 的 **`remove(Object)`** 从队列中移除指定元素的一个实例（如果存在）：更正式地说，如果队列中有一个或多个元素 `e` 满足 `o.equals(e)`，就移除其中一个。
 
 ```java
 public boolean remove(Object object)
 ```
 
-> 规范原文：Removes a single instance of the specified element from this queue, if it is present. More formally, removes an element e such that o.equals(e), if this queue contains one or more such elements. Returns true if and only if this queue contained the specified element (or equivalently, if this queue changed as a result of the call)
+方法先用 `equals` 线性查找元素，找到后再修补堆结构。也就是说，它按值移除，而不是总能取出最小元素；要按顺序取队首请用 `poll`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>element to be removed from this queue, if present</dd>
+<dd>要从队列中移除的元素（如果存在）。</dd>
 </dl>
 
 ## 返回值
 
-true if this queue changed as a result of the call
+当且仅当队列原本包含指定元素（等价地说，调用改变了队列）时返回 `true`；不存在时返回 `false`。传入 `null` 时返回 `false`，不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**按值移除并保持堆序**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/PriorityQueue/PriorityQueueJob065.java#remove-basic -->
+```java
+PriorityQueue<Integer> removed = new PriorityQueue<>(Arrays.asList(5, 1, 3, 2, 4));
+System.out.println("remove(3) -> " + removed.remove(3));
+// => remove(3) -> true
+System.out.println("再次 remove(3) -> " + removed.remove(3));
+// => 再次 remove(3) -> false
+System.out.println("remove(null) -> " + removed.remove(null));
+// => remove(null) -> false
+System.out.println("remove 后 size -> " + removed.size());
+// => remove 后 size -> 4
+List<Integer> pollOrder = new ArrayList<>();
+while (!removed.isEmpty()) {
+    pollOrder.add(removed.poll());
+}
+System.out.println("移除后依次 poll -> " + pollOrder);
+// => 移除后依次 poll -> [1, 2, 4, 5]
+```
+<!-- /doctest -->
+
+第一次 `remove(3)` 返回 `true`，再次移除同一个值返回 `false`；移除中间的某个元素后，剩余元素依次 `poll` 仍然有序。
 
 ## 版本兼容性
 
@@ -39,6 +56,6 @@ true if this queue changed as a result of the call
 
 ## 参见
 
-- {{Jref java.util.PriorityQueue#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.PriorityQueue#clear}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.PriorityQueue#contains}} —— 判断队列是否包含指定元素
+- {{Jref java.util.PriorityQueue#poll}} —— 移除并返回队首元素
 - [`PriorityQueue`](../index.md) —— 这个类型的全部成员

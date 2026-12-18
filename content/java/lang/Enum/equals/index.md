@@ -1,37 +1,45 @@
 ---
 title: equals()
 compat: java.lang.Enum#equals
-generated: true
 ---
 
 # equals()
 
-`Enum` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Enum` 的 `equals` 仅在指定对象就是当前这个枚举常量本身时返回 `true`，效果等同于 `==`。
 
 ```java
 public final boolean equals(Object other)
 ```
 
-> 规范原文：Returns true if the specified object is equal to this enum constant
+每个枚举常量都是单例，没有值相同但对象不同的情况，所以等价的判定就是引用比较。方法被声明为 `final`，枚举类不能重写它。与 `==` 相比，`equals` 唯一多出的作用是：参数可以是任意对象，不必在编译期就是同一个枚举类型，传 `null` 或别的类型会得到 `false` 而不是空指针异常。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>other</code></dt>
-<dd>the object to be compared for equality with this object</dd>
+<dd>要与当前对象比较相等性的对象。</dd>
 </dl>
 
 ## 返回值
 
-true if the specified object is equal to this enum constant
+返回 `boolean`：`other` 与当前常量是同一个对象时返回 `true`；`other` 为 `null`、是另一个枚举常量或任意其他类型的对象时返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Enum/EnumJob068.java#equals-identity -->
+```java
+System.out.println("RED.equals(RED) -> " + Color.RED.equals(Color.RED));
+// => RED.equals(RED) -> true
+System.out.println("RED.equals(GREEN) -> " + Color.RED.equals(Color.GREEN));
+// => RED.equals(GREEN) -> false
+System.out.println("RED.equals(\"RED\") -> " + Color.RED.equals("RED"));
+// => RED.equals("RED") -> false
+System.out.println("RED.equals(null) -> " + Color.RED.equals(null));
+// => RED.equals(null) -> false
+System.out.println("与 == 等价 -> " + (Color.RED.equals(Color.valueOf("RED")) == (Color.RED == Color.valueOf("RED"))));
+// => 与 == 等价 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,6 @@ true if the specified object is equal to this enum constant
 
 ## 参见
 
-- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Enum#hashCode}} —— 与身份判等一致的哈希码
+- {{Jref java.lang.Enum#compareTo}} —— 按声明顺序比较大小
 - [`Enum`](../index.md) —— 这个类型的全部成员

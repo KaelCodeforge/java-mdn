@@ -1,28 +1,50 @@
 ---
 title: defaults
 compat: java.util.Properties#defaults
-generated: true
 ---
 
 # defaults
 
-`Properties` 的 `defaults` 字段，类型 `Properties`。
+`Properties` 的 **`defaults`** 字段保存「本属性表查不到某个键时要去查找的默认值表」。
 
 ```java
 protected Properties defaults
 ```
 
-> 规范原文：The Properties class represents a persistent set of properties. The Properties can be saved to a stream or loaded from a stream. Each key and its corresponding value in the property list is a string. A property list can contain another property list as its "defaults"; this second property list is searched if the property key is not found in the original property list. Because Properties inherits f…
+它表示一张属性表，其中包含当前属性表里找不到的那些键的默认值。查找按键进行：先查本表，本表没有时再递归地查 `defaults` 指向的表及其默认值表。没有默认值时该字段为 `null`。
+
+字段是 `protected` 的，只有子类可以直接访问；外部代码通常通过 `new Properties(defaults)` 构造器设置它，或通过 {{Jref java.util.Properties#getProperty-String}}、{{Jref java.util.Properties#propertyNames}}、{{Jref java.util.Properties#stringPropertyNames}} 等会沿默认值表查找的方法间接利用它。
 
 ## 字段值
 
-类型 `Properties`。
+类型为 `Properties`。保存的是默认值表的引用（可以为 `null`），而不是副本：对默认值表本身所做的修改，之后通过本表查找时同样可见。
 
 ## 示例
 
-<!-- 示例待补 -->
+**在子类中读取 `defaults`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Properties/PropertiesJob067.java#defaults-field -->
+```java
+Properties defaultsParent = new Properties();
+defaultsParent.setProperty("fromDefaults", "yes");
+class ExposedProperties extends Properties {
+    ExposedProperties(Properties defaults) {
+        super(defaults);
+    }
+
+    Properties defaultsField() {
+        return defaults;
+    }
+}
+ExposedProperties defaultsChild = new ExposedProperties(defaultsParent);
+System.out.println("defaults 字段就是传入的默认表: " + (defaultsChild.defaultsField() == defaultsParent));
+// => defaults 字段就是传入的默认表: true
+System.out.println("类型是 Properties: " + defaultsChild.defaultsField().getClass().getSimpleName());
+// => 类型是 Properties: Properties
+System.out.println("通过默认表查到: " + defaultsChild.defaultsField().getProperty("fromDefaults"));
+// => 通过默认表查到: yes
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +52,6 @@ protected Properties defaults
 
 ## 参见
 
-- {{Jref java.util.Properties#Properties}} —— 同类的构造器，放在一起看更清楚
-- {{Jref java.util.Properties#getProperty-String}} —— 同类的方法，放在一起看更清楚
+- [`Properties(...)`](../constructors/index.md) —— 通过构造器传入默认值表
+- {{Jref java.util.Properties#getProperty-String}} —— 沿默认值表链查找属性
 - [`Properties`](../index.md) —— 这个类型的全部成员

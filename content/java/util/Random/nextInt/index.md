@@ -1,47 +1,99 @@
 ---
 title: nextInt()
 compat: java.util.Random#nextInt
-generated: true
 ---
 
 # nextInt()
 
-`Random` 的 `nextInt` 是实例方法，返回 `int`，共 2 个重载。
+`Random` 的 **`nextInt`** 返回伪随机整数：无参重载返回整个 `int` 范围内的值，带 `bound` 的重载返回 `[0, bound)` 内的值。
 
 ```java
 public int nextInt()
 public int nextInt(int bound)
 ```
 
-> 规范原文：Returns the next pseudorandom, uniformly distributed int value from this random number generator's sequence. The general contract of nextInt is that one int value is pseudorandomly generated and returned. All 2&lt;sup&gt;32&lt;/sup&gt; possible int values are produced with (approximately) equal probability. The method nextInt is implemented by class Random as if by: &lt;pre&gt; public int nextInt(…
-
-> 其余重载：Returns a pseudorandom, uniformly distributed int value between 0 (inclusive) and the specified value (exclusive), drawn from this random number generator's sequence. The general contract of nextInt is that one int value in the specified range is pseudorandomly generated and returned. All bound poss…
+- `nextInt()` 的一般约定是：伪随机产生并返回一个 `int` 值，全部 2³² 个 `int` 值以（近似）相等的概率产生。类 `Random` 的实现等价于 `next(32)`。
+- `nextInt(int bound)` 的一般约定是：伪随机产生并返回指定范围 `[0, bound)` 内的一个 `int` 值，`bound` 个可能的 `int` 值以（近似）相等的概率产生。实现会拒绝会造成分布不均的候选值；当 `bound` 是 2 的幂时，直接取底层随机数的高位，以获得更好的低比特质量。
+- `bound` 必须为正数，否则抛 `IllegalArgumentException`，消息为 `bound must be positive`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>bound</code></dt>
-<dd>the upper bound (exclusive). Must be positive</dd>
+<dd>上界（不包含），必须为正数。</dd>
 </dl>
 
 ## 返回值
 
-- the next pseudorandom, uniformly distributed int value from this random number generator's sequence
-- the next pseudorandom, uniformly distributed int value between zero (inclusive) and bound (exclusive) from this random number generator's sequence
+- `nextInt()` 返回该随机数生成器序列中下一个伪随机、均匀分布的 `int` 值，在整个 `int` 范围内近似均匀。
+- `nextInt(int bound)` 返回 `[0, bound)` 内的下一个伪随机、均匀分布的 `int` 值；`bound` 为 `1` 时恒返回 `0`。
 
 ## 异常
 
-| 情况 | 抛出的异常 |
-|---|---|
-| if bound is not positive | `IllegalArgumentException` |
+| 情况 | 抛出的异常 | 消息 |
+|---|---|---|
+| `bound` 不为正数（`<= 0`） | `IllegalArgumentException` | `bound must be positive` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**全范围随机整数**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Random/RandomJob065.java#nextInt-basic -->
+```java
+Random intsRng = new Random(42L);
+System.out.println("nextInt() -> " + intsRng.nextInt());
+// => nextInt() -> -1170105035
+System.out.println("nextInt() -> " + intsRng.nextInt());
+// => nextInt() -> 234785527
+System.out.println("nextInt(1) 永远为 0 -> " + intsRng.nextInt(1));
+// => nextInt(1) 永远为 0 -> 0
+```
+<!-- /doctest -->
+
+**指定上界**
+
+<!-- doctest java/util/Random/RandomJob065.java#nextInt-bound -->
+```java
+Random boundRng = new Random(42L);
+StringBuilder bounds = new StringBuilder();
+for (int i = 0; i < 5; i++) {
+    if (i > 0) bounds.append(", ");
+    bounds.append(boundRng.nextInt(10));
+}
+System.out.println("nextInt(10) 五次 -> " + bounds);
+// => nextInt(10) 五次 -> 0, 3, 8, 4, 0
+boolean allInRange = true;
+for (int i = 0; i < 20; i++) {
+    int v = boundRng.nextInt(16);
+    if (v < 0 || v >= 16) allInRange = false;
+}
+System.out.println("nextInt(16) 全落在 [0, 16) -> " + allInRange);
+// => nextInt(16) 全落在 [0, 16) -> true
+```
+<!-- /doctest -->
+
+`nextInt(bound)` 的结果恒在 `[0, bound)` 内。
+
+**非法上界**
+
+<!-- doctest java/util/Random/RandomJob065.java#nextInt-invalid -->
+```java
+try {
+    new Random(42L).nextInt(0);
+} catch (IllegalArgumentException e) {
+    System.out.println("bound=0 抛: " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => bound=0 抛: IllegalArgumentException，消息 bound must be positive
+}
+try {
+    new Random(42L).nextInt(-5);
+} catch (IllegalArgumentException e) {
+    System.out.println("bound=-5 抛: " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => bound=-5 抛: IllegalArgumentException，消息 bound must be positive
+}
+```
+<!-- /doctest -->
+
+`bound` 为 `0` 或负数都会抛 `IllegalArgumentException`。
 
 ## 版本兼容性
 
@@ -49,6 +101,6 @@ public int nextInt(int bound)
 
 ## 参见
 
-- {{Jref java.util.Random#doubles}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Random#ints}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Random#nextLong}} —— 生成随机 `long`
 - [`Random`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Random#ints}} —— 批量生成随机 `int` 流

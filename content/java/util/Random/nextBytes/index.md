@@ -1,26 +1,23 @@
 ---
 title: nextBytes()
 compat: java.util.Random#nextBytes
-generated: true
 ---
 
 # nextBytes()
 
-`Random` 的 `nextBytes` 是实例方法，接收 1 个参数。
+`Random` 的 **`nextBytes`** 生成随机字节并填入用户提供的字节数组，产生的随机字节数等于数组的长度。
 
 ```java
 public void nextBytes(byte[] bytes)
 ```
 
-> 规范原文：Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to the length of the byte array. The method nextBytes is implemented by class Random as if by: &lt;pre&gt; public void nextBytes(byte[] bytes) { for (int i = 0; i &lt; bytes.length; ) for (int rnd = nextInt(), n = Math.min(bytes.length - i, 4); n-- &gt; 0; rnd &gt;&gt;= 8) bytes[i++…
+类 `Random` 对 `nextBytes` 的实现等价于：循环调用 `nextInt()`，每次把得到的 32 位按 4 个字节依次写入数组，直到把数组填满。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>bytes</code></dt>
-<dd>the byte array to fill with random bytes</dd>
+<dd>用来接收随机字节的字节数组，调用后其中每个元素都被随机字节覆盖。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,33 @@ public void nextBytes(byte[] bytes)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the byte array is null | `NullPointerException` |
+| `bytes` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**填充字节数组**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Random/RandomJob065.java#nextBytes-basic -->
+```java
+Random byteRng = new Random(42L);
+byte[] bytes = new byte[8];
+byteRng.nextBytes(bytes);
+System.out.println("填好的字节 -> " + Arrays.toString(bytes));
+// => 填好的字节 -> [53, -99, 65, -70, -9, -118, -2, 13]
+byte[] empty = new byte[0];
+byteRng.nextBytes(empty);
+System.out.println("空数组长度不变 -> " + empty.length);
+// => 空数组长度不变 -> 0
+try {
+    byteRng.nextBytes(null);
+} catch (NullPointerException e) {
+    System.out.println("nextBytes(null) 抛: " + e.getClass().getSimpleName());
+// => nextBytes(null) 抛: NullPointerException
+}
+```
+<!-- /doctest -->
+
+数组的每个位置都被随机字节覆盖；空数组长度不变；传入 `null` 会抛 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -45,6 +62,6 @@ public void nextBytes(byte[] bytes)
 
 ## 参见
 
-- {{Jref java.util.Random#doubles}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Random#ints}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Random#nextInt}} —— 提供底层随机位的随机整数方法
+- {{Jref java.util.Random#nextLong}} —— 生成随机 `long`
 - [`Random`](../index.md) —— 这个类型的全部成员

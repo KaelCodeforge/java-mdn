@@ -1,26 +1,31 @@
 ---
 title: loadFromXML()
 compat: java.util.Properties#loadFromXML
-generated: true
 ---
 
 # loadFromXML()
 
-`Properties` 的 `loadFromXML` 是实例方法，接收 1 个参数。
+`Properties` 的 **`loadFromXML`** 把指定输入流上 XML 文档所表示的全部属性加载进本属性表。
 
 ```java
 public void loadFromXML(java.io.InputStream inputStream)
 ```
 
-> 规范原文：Loads all of the properties represented by the XML document on the specified input stream into this properties table. The XML document must have the following DOCTYPE declaration: &lt;pre&gt; !DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd" &lt;/pre&gt; Furthermore, the document must satisfy the properties DTD described above. An implementation is required to read XML documents…
+XML 文档必须带有如下 DOCTYPE 声明：
+
+```text
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+```
+
+并且文档内容必须满足 `Properties` 类文档中描述的 properties DTD。实现必须能读取使用 `UTF-8` 或 `UTF-16` 编码的 XML 文档，也可以支持其他编码。
+
+与 `load(InputStream)` 不同，本方法返回后**会关闭**指定的输入流。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>inputStream</code></dt>
-<dd>the input stream from which to read the XML document</dd>
+<dd>从中读取 XML 文档的输入流。方法返回时该流会被关闭。</dd>
 </dl>
 
 ## 返回值
@@ -31,16 +36,73 @@ public void loadFromXML(java.io.InputStream inputStream)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if reading from the specified input stream results in an IOException | `IOException` |
-| if the document's encoding declaration can be read and it specifies an… | `java.io.UnsupportedEncodingException` |
-| Data on input stream does not constitute a valid XML document with the… | `InvalidPropertiesFormatException` |
-| if in is null | `NullPointerException` |
+| 从指定的输入流读取时发生 `IOException` | `IOException` |
+| 文档的编码声明可以被读出，但声明了实现不支持的编码 | `java.io.UnsupportedEncodingException` |
+| 输入流上的数据不是带有规定文档类型的合法 XML 文档 | `InvalidPropertiesFormatException` |
+| 输入流为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取 XML 属性文档并关闭流**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Properties/PropertiesJob067.java#loadFromXML-basic -->
+```java
+String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        + "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">\n"
+        + "<properties version=\"1.0\">\n"
+        + "<comment>demo</comment>\n"
+        + "<entry key=\"color\">blue</entry>\n"
+        + "<entry key=\"count\">3</entry>\n"
+        + "</properties>\n";
+final boolean[] xmlClosed = {false};
+ByteArrayInputStream loadXmlIn = new ByteArrayInputStream(xml.getBytes("UTF-8")) {
+    @Override
+    public void close() throws IOException {
+        xmlClosed[0] = true;
+        super.close();
+    }
+};
+Properties loadedXml = new Properties();
+loadedXml.loadFromXML(loadXmlIn);
+System.out.println("解析结果 color -> " + loadedXml.getProperty("color"));
+// => 解析结果 color -> blue
+System.out.println("解析结果 count -> " + loadedXml.getProperty("count"));
+// => 解析结果 count -> 3
+System.out.println("loadFromXML 会关闭流: " + xmlClosed[0]);
+// => loadFromXML 会关闭流: true
+```
+<!-- /doctest -->
+
+**不符合格式、空流与不支持的编码**
+
+<!-- doctest java/util/Properties/PropertiesJob067.java#loadFromXML-errors -->
+```java
+Properties xmlBad = new Properties();
+try {
+    xmlBad.loadFromXML(new ByteArrayInputStream("<not-properties/>".getBytes("UTF-8")));
+} catch (InvalidPropertiesFormatException e) {
+    System.out.println("不符合规定格式 -> " + e.getClass().getSimpleName());
+// => 不符合规定格式 -> InvalidPropertiesFormatException
+}
+try {
+    xmlBad.loadFromXML(null);
+} catch (NullPointerException e) {
+    System.out.println("inputStream 为 null -> " + e.getClass().getSimpleName());
+// => inputStream 为 null -> NullPointerException
+}
+String badEncodingXml = "<?xml version=\"1.0\" encoding=\"X-NOT-SUPPORTED\"?>\n"
+        + "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">\n"
+        + "<properties version=\"1.0\"><entry key=\"a\">1</entry></properties>";
+try {
+    xmlBad.loadFromXML(new ByteArrayInputStream(badEncodingXml.getBytes("UTF-8")));
+} catch (UnsupportedEncodingException e) {
+    System.out.println("不支持的编码声明 -> " + e.getClass().getSimpleName());
+// => 不支持的编码声明 -> UnsupportedEncodingException
+} catch (IOException e) {
+    System.out.println("不支持的编码声明(IOException) -> " + e.getClass().getSimpleName());
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +110,6 @@ public void loadFromXML(java.io.InputStream inputStream)
 
 ## 参见
 
-- {{Jref java.util.Properties#getProperty-String}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Properties#list-PrintStream}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Properties#storeToXML-OutputStream-String-String}} —— 写出 XML 属性文档
+- {{Jref java.util.Properties#load-InputStream}} —— 从按行格式的字节流读取
 - [`Properties`](../index.md) —— 这个类型的全部成员

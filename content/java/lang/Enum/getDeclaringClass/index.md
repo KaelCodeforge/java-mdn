@@ -1,28 +1,38 @@
 ---
 title: getDeclaringClass()
 compat: java.lang.Enum#getDeclaringClass
-generated: true
 ---
 
 # getDeclaringClass()
 
-`Enum` 的 `getDeclaringClass` 是实例方法，不接收参数，返回 `Class<E>`。
+`Enum` 的 `getDeclaringClass` 返回该枚举常量所属枚举类型的 `Class` 对象；两个枚举常量属于同一枚举类型，当且仅当它们的 `getDeclaringClass()` 返回同一个对象。
 
 ```java
 public final Class<E> getDeclaringClass()
 ```
 
-> 规范原文：Returns the Class object corresponding to this enum constant's enum type. Two enum constants e1 and e2 are of the same enum type if and only if e1.getDeclaringClass() == e2.getDeclaringClass(). (The value returned by this method may differ from the one returned by the Object#getClass method for enum constants with constant-specific class bodies.)
+枚举常量可以带「常量专属类体」（常量后面跟 `{ ... }` 重写方法），这时编译器会为这个常量生成一个匿名子类，`getClass()` 拿到的是那个匿名子类；而 `getDeclaringClass()` 返回的仍是声明这些常量的枚举类型本身。因此判断两个常量是否同属一个枚举类型应比较 `getDeclaringClass()`，而不是 `getClass()`。
 
 ## 返回值
 
-the Class object corresponding to this enum constant's enum type
+返回 `Class<E>`，即该枚举常量所属枚举类型的 `Class` 对象。对带常量专属类体的常量，返回值可能与 `getClass()` 不同；同一枚举类型的所有常量（无论有没有类体）调用本方法都返回同一个 `Class` 对象。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Enum/EnumJob068.java#getDeclaringClass-constant-body -->
+```java
+System.out.println("无类体的常量 getClass() == getDeclaringClass() -> " + (Color.RED.getClass() == Color.RED.getDeclaringClass()));
+// => 无类体的常量 getClass() == getDeclaringClass() -> true
+System.out.println("带类体的常量 getDeclaringClass() == Operation.class -> " + (Operation.PLUS.getDeclaringClass() == Operation.class));
+// => 带类体的常量 getDeclaringClass() == Operation.class -> true
+System.out.println("带类体的常量 getClass() == Operation.class -> " + (Operation.PLUS.getClass() == Operation.class));
+// => 带类体的常量 getClass() == Operation.class -> false
+System.out.println("同类型两常量 getDeclaringClass() 相同 -> " + (Operation.PLUS.getDeclaringClass() == Operation.MINUS.getDeclaringClass()));
+// => 同类型两常量 getDeclaringClass() 相同 -> true
+System.out.println("声明类简单名 -> " + Operation.PLUS.getDeclaringClass().getSimpleName());
+// => 声明类简单名 -> Operation
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,6 @@ the Class object corresponding to this enum constant's enum type
 
 ## 参见
 
-- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Enum#name}} —— 取常量的声明名
 - [`Enum`](../index.md) —— 这个类型的全部成员
+- [`Class`](../../Class/index.md) —— `Class` 对象本身

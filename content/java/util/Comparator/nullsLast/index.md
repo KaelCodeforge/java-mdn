@@ -1,39 +1,60 @@
 ---
 title: nullsLast()
 compat: java.util.Comparator#nullsLast
-generated: true
 ---
 
 # nullsLast()
 
-把 null 排在后面，非 null 交给给定比较器
-
-`Comparator` 的 `nullsLast` 是静态方法，接收 1 个参数，返回 `Comparator<T>`。
+`Comparator` 的 **`nullsLast`** 方法把一个普通比较器包装成「对 `null` 友好」的比较器：它认为 `null` **大于**任何非 `null` 值，于是排序时所有 `null` 都排到最后面；两个非 `null` 值仍交给给定的比较器决定顺序。
 
 ```java
 public static Comparator<T> nullsLast(java.util.Comparator<? super T> comparator)
 ```
 
-> 规范原文：Returns a null-friendly comparator that considers null to be greater than non-null. When both are null, they are considered equal. If both are non-null, the specified Comparator is used to determine the order. If the specified comparator is null, then the returned comparator considers all non-null values to be equal. The returned comparator is serializable if the specified comparator is serializab…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>comparator</code></dt>
-<dd>a Comparator for comparing non-null values</dd>
+<dd>用来比较非 <code>null</code> 值的比较器。可以为 <code>null</code>：此时返回的比较器把所有非 <code>null</code> 值都视为相等。</dd>
 </dl>
 
 ## 返回值
 
-a comparator that considers null to be greater than non-null, and compares non-null objects with the supplied Comparator
+返回 `Comparator<T>`：认为 `null` 大于非 `null`，非 `null` 值之间用传入的比较器比较。具体规则：
+
+| 两个参数 | 结果 |
+|---|---|
+| 都是 `null` | 视为相等，返回 `0` |
+| 一个是 `null`、一个非 `null` | `null` 较大 |
+| 都是非 `null` 且 `comparator` 非 `null` | 委托给 `comparator` |
+| 都是非 `null` 且 `comparator` 为 `null` | 视为相等，返回 `0` |
+
+如果传入的比较器可序列化，返回的比较器也可序列化。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Comparator/ComparatorBasics.java#nullsLast-basic -->
+```java
+List<String> withNull2 = words("pear", null, "fig", "apple");
+Comparator<String> nullsLast = Comparator.nullsLast(Comparator.naturalOrder());
+Collections.sort(withNull2, nullsLast);
+System.out.println("非 null 升序、null 在后 -> " + withNull2);
+// => 非 null 升序、null 在后 -> [apple, fig, pear, null]
+System.out.println("compare(null, null) -> " + nullsLast.compare(null, null));
+// => compare(null, null) -> 0
+System.out.println("compare(\"a\", null) -> " + nullsLast.compare("a", null));
+// => compare("a", null) -> -1
+Comparator<String> nullsLastNoOrder = Comparator.nullsLast(null);
+List<String> anyOrder2 = words("pear", null, "fig", null, "apple");
+Collections.sort(anyOrder2, nullsLastNoOrder);
+System.out.println("comparator 为 null 时非 null 视为相等（稳定排序保持原序）-> " + anyOrder2);
+// => comparator 为 null 时非 null 视为相等（稳定排序保持原序）-> [pear, fig, apple, null, null]
+System.out.println("非 null 之间 compare -> " + nullsLastNoOrder.compare("pear", "fig"));
+// => 非 null 之间 compare -> 0
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+注意 `naturalOrder()` 自己遇到 `null` 会抛 `NullPointerException`；用 `nullsLast` 包一层之后，`null` 在这些比较器比较之前就被拦截处理掉了。要把 `null` 放到最前，见 {{Jref java.util.Comparator#nullsFirst}}。
 
 ## 版本兼容性
 
@@ -41,6 +62,6 @@ a comparator that considers null to be greater than non-null, and compares non-n
 
 ## 参见
 
-- {{Jref java.util.Comparator#compare}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Comparator#comparing-FunctionsuperT-extendsU}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Comparator#nullsFirst}} —— 把 `null` 排在最前
+- {{Jref java.util.Comparator#naturalOrder}} —— 可被包装的自然顺序比较器
 - [`Comparator`](../index.md) —— 这个类型的全部成员

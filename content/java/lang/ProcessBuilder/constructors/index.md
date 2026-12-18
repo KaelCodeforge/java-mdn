@@ -1,29 +1,24 @@
 ---
 title: ProcessBuilder(...)
 compat: java.lang.ProcessBuilder#constructors
-generated: true
 ---
 
 # ProcessBuilder(...)
 
-`ProcessBuilder` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+用指定的操作系统程序及其参数构造一个 `ProcessBuilder`。两个重载分别接收 `List<String>` 和可变参数 `String...`（签名块里写作 `String[]`），构造时都不会检查 `command` 是否是合法的操作系统命令。
 
 ```java
 public ProcessBuilder(java.util.List<java.lang.String> command)
 public ProcessBuilder(String[] command)
 ```
 
-> 规范原文：Constructs a process builder with the specified operating system program and arguments. This constructor does not make a copy of the command list. Subsequent updates to the list will be reflected in the state of the process builder. It is not checked whether command corresponds to a valid operating system command
-
-> 其余重载：Constructs a process builder with the specified operating system program and arguments. This is a convenience constructor that sets the process builder's command to a string list containing the same strings as the command array, in the same order. It is not checked whether command corresponds to a v…
+两个重载的差异在于列表的持有方式：`List` 构造器**不复制**传入的列表，构造之后对该列表的修改会直接反映到 builder 的状态里；`String...` 构造器是便利形式，把数组里的字符串按原顺序逐个放进 builder 自己的列表中，因此后续修改原数组不会影响 builder。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>command</code></dt>
-<dd>the list containing the program and its arguments</dd>
+<dd>包含程序及其参数的列表（<code>List</code> 重载），或包含程序及其参数的字符串数组（<code>String...</code> 重载）。</dd>
 </dl>
 
 ## 返回值
@@ -34,13 +29,45 @@ public ProcessBuilder(String[] command)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the argument is null | `NullPointerException` |
+| `List` 重载的参数为 `null`（`String...` 重载传入 `null` 数组同样抛出） | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**List 构造器共享传入列表**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ProcessBuilder/ProcessBuilderJob068.java#constructors-list -->
+```java
+List<String> commandList = new ArrayList<String>(Arrays.asList("/bin/echo", "first"));
+ProcessBuilder listBuilder = new ProcessBuilder(commandList);
+commandList.set(1, "second");
+System.out.println("List 构造器不复制列表 -> " + listBuilder.command());
+// => List 构造器不复制列表 -> [/bin/echo, second]
+try {
+    new ProcessBuilder((List<String>) null);
+} catch (NullPointerException e) {
+    System.out.println("List 构造器传 null -> " + e.getClass().getSimpleName());
+// => List 构造器传 null -> NullPointerException
+}
+```
+<!-- /doctest -->
+
+**String... 构造器复制数组中的字符串**
+
+<!-- doctest java/lang/ProcessBuilder/ProcessBuilderJob068.java#constructors-varargs -->
+```java
+String[] parts = {"/bin/echo", "alpha"};
+ProcessBuilder varargsBuilder = new ProcessBuilder(parts);
+parts[1] = "beta";
+System.out.println("String... 构造器复制数组元素 -> " + varargsBuilder.command());
+// => String... 构造器复制数组元素 -> [/bin/echo, alpha]
+try {
+    new ProcessBuilder((String[]) null);
+} catch (NullPointerException e) {
+    System.out.println("String... 构造器传 null 数组 -> " + e.getClass().getSimpleName());
+// => String... 构造器传 null 数组 -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +75,7 @@ public ProcessBuilder(String[] command)
 
 ## 参见
 
-- {{Jref java.lang.ProcessBuilder#command}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ProcessBuilder#directory}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ProcessBuilder#command}} —— 读取或替换命令列表
+- {{Jref java.lang.ProcessBuilder#directory}} —— 设置工作目录
+- {{Jref java.lang.ProcessBuilder#start}} —— 按这些属性启动进程
 - [`ProcessBuilder`](../index.md) —— 这个类型的全部成员

@@ -1,30 +1,42 @@
 ---
 title: reversed()
 compat: java.util.Comparator#reversed
-generated: true
 ---
 
 # reversed()
 
-当前比较器的结果取反
-
-`Comparator` 的 `reversed` 是实例方法，不接收参数，返回 `Comparator<T>`。
+`Comparator` 的 **`reversed`** 方法返回一个顺序恰好与本比较器相反的新比较器：原来排在前面的元素现在排在后边。原比较器本身不会被修改。
 
 ```java
 public Comparator<T> reversed()
 ```
 
-> 规范原文：Indicates whether some other object is equal to this comparator. This method must obey the general contract of Object#equals(Object). Additionally, this method can return true only if the specified object is also a comparator and it imposes the same ordering as this comparator. Thus, comp1.equals(comp2) implies that sgn(comp1.compare(o1, o2))==sgn(comp2.compare(o1, o2)) for every object reference…
-
 ## 返回值
 
-true only if the specified object is also a comparator and it imposes the same ordering as this comparator
+返回一个 `Comparator<T>`，它施加的是本比较器顺序的逆序。它是**新的比较器对象**，不是当前对象本身；对同一个比较器多次调用会得到各自的逆序比较器。
+
+在内部，默认实现等价于 `Collections.reverseOrder(this)`。对 `reversed()` 返回的比较器再调用一次 `reversed()`，排序会恢复成原比较器的方向。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Comparator/ComparatorBasics.java#reversed-basic -->
+```java
+Comparator<String> byLen = (x, y) -> Integer.compare(x.length(), y.length());
+Comparator<String> reversed = byLen.reversed();
+System.out.println("原比较器 compare(\"apple\", \"fig\") -> " + byLen.compare("apple", "fig"));
+// => 原比较器 compare("apple", "fig") -> 1
+System.out.println("reversed compare(\"apple\", \"fig\") -> " + reversed.compare("apple", "fig"));
+// => reversed compare("apple", "fig") -> -1
+List<String> desc = words("pear", "fig", "banana", "apple");
+Collections.sort(desc, reversed);
+System.out.println("按长度降序 -> " + desc);
+// => 按长度降序 -> [banana, apple, pear, fig]
+List<String> back = words("pear", "fig", "banana", "apple");
+Collections.sort(back, reversed.reversed());
+System.out.println("reversed().reversed() 恢复长度升序 -> " + back);
+// => reversed().reversed() 恢复长度升序 -> [fig, pear, apple, banana]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +44,6 @@ true only if the specified object is also a comparator and it imposes the same o
 
 ## 参见
 
-- {{Jref java.util.Comparator#compare}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Comparator#comparing-FunctionsuperT-extendsU}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Comparator#reverseOrder}} —— 直接按逆自然顺序比较，不需要已有比较器
+- {{Jref java.util.Comparator#compare}} —— 本方法把它的结果取反
 - [`Comparator`](../index.md) —— 这个类型的全部成员
