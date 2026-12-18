@@ -1,30 +1,36 @@
 ---
 title: negate()
 compat: java.util.function.BiPredicate#negate
-generated: true
 ---
 
 # negate()
 
-把判断结果反过来
-
-`BiPredicate` 的 `negate` 是实例方法，不接收参数，返回 `BiPredicate<T, U>`。
+返回一个新的 `BiPredicate`，其判断结果与当前判断**正好相反**。
 
 ```java
 public BiPredicate<T, U> negate()
 ```
 
-> 规范原文：Returns a predicate that represents the logical negation of this predicate
-
 ## 返回值
 
-a predicate that represents the logical negation of this predicate
+返回一个**新的** `BiPredicate`，当前判断本身不受影响。对任意一组参数，新判断的 `test` 返回 `!当前判断.test(参数)`：原判断为 `true` 时得 `false`，原判断为 `false` 时得 `true`。
+
+当前判断抛出的异常不会被吞掉，会在求值新判断时原样传给调用方。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/BiPredicate/BiPredicateBasics.java#negate-basic -->
+```java
+BiPredicate<String, String> sameLengthNegate = (first, second) -> first.length() == second.length();
+BiPredicate<String, String> differentLength = sameLengthNegate.negate();
+System.out.println("原判断(\"cat\", \"dog\"): " + sameLengthNegate.test("cat", "dog")
+        + "，取反: " + differentLength.test("cat", "dog"));
+// => 原判断("cat", "dog"): true，取反: false
+System.out.println("原判断(\"cat\", \"bird\"): " + sameLengthNegate.test("cat", "bird")
+        + "，取反: " + differentLength.test("cat", "bird"));
+// => 原判断("cat", "bird"): false，取反: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +38,7 @@ a predicate that represents the logical negation of this predicate
 
 ## 参见
 
-- {{Jref java.util.function.BiPredicate#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.BiPredicate#or}} —— 同类的方法，放在一起看更清楚
-- [`BiPredicate`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.BiPredicate#and}} —— 短路逻辑与
+- {{Jref java.util.function.BiPredicate#or}} —— 短路逻辑或
+- {{Jref java.util.function.BiPredicate#test}} —— 单个判断本身
+- [`BiPredicate`](../index.md) —— 这个接口的全部成员

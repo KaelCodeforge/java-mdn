@@ -1,30 +1,37 @@
 ---
 title: identity()
 compat: java.util.function.Function#identity
-generated: true
 ---
 
 # identity()
 
-原样返回输入的恒等函数
-
-`Function` 的 `identity` 是静态方法，不接收参数，返回 `Function<T, T>`。
+返回一个恒等函数：对任何输入都原样返回该输入。
 
 ```java
 public static Function<T, T> identity()
 ```
 
-> 规范原文：Returns a function that always returns its input argument
-
 ## 返回值
 
-a function that always returns its input argument
+返回一个 `Function<T, T>`，对任意输入对象 `t` 都有 `identity().apply(t) == t`：不转换、不复制，返回的是**同一个对象引用**，也不做任何额外处理（`null` 同样原样返回）。
+
+每次调用都返回一个恒等函数；需要“什么都不做”的默认值或占位函数时直接用它，不要依赖两次调用返回同一个对象实例。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/Function/FunctionBasics.java#identity-basic -->
+```java
+Function<String, String> id = Function.identity();
+System.out.println("identity().apply(\"abc\"): " + id.apply("abc"));
+// => identity().apply("abc"): abc
+String original = new String("同一个对象");
+System.out.println("identity() 原样返回同一引用: " + (id.apply(original) == original));
+// => identity() 原样返回同一引用: true
+Function<Integer, Integer> intId = Function.identity();
+System.out.println("intId.apply(42): " + intId.apply(42));
+// => intId.apply(42): 42
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +39,7 @@ a function that always returns its input argument
 
 ## 参见
 
-- {{Jref java.util.function.Function#andThen}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.Function#apply}} —— 同类的方法，放在一起看更清楚
-- [`Function`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.Function#apply}} —— 单个函数本身
+- {{Jref java.util.function.Function#andThen}} —— 与恒等函数组合不改变结果
+- {{Jref java.util.function.Function#compose}} —— 与恒等函数组合不改变结果
+- [`Function`](../index.md) —— 这个接口的全部成员

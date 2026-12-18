@@ -1,18 +1,17 @@
 ---
 title: AbstractSet(...)
 compat: java.util.AbstractSet#AbstractSet
-generated: true
 ---
 
 # AbstractSet(...)
 
-`AbstractSet` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`AbstractSet` 的唯一构造器，声明为 `protected`，仅用于子类构造器调用（通常是隐式调用，也可以显式写 `super()`）。它本身不做任何初始化。
 
 ```java
 protected AbstractSet()
 ```
 
-> 规范原文：This class provides a skeletal implementation of the Set interface to minimize the effort required to implement this interface. The process of implementing a set by extending this class is identical to that of implementing a Collection by extending AbstractCollection, except that all of the methods and constructors in subclasses of this class must obey the additional constraints imposed by the Set…
+构造器是 `protected` 的，无法在类外直接 `new AbstractSet<E>()`；而且 `AbstractSet` 是抽象类，子类必须至少实现 `iterator()` 和 `size()` 才能真正实例化。子类构造器里不需要为父类准备任何状态：父类没有自己的字段，所有行为都建立在子类提供的 `iterator()`、`size()` 等方法之上。
 
 ## 返回值
 
@@ -20,9 +19,21 @@ protected AbstractSet()
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/AbstractSet/AbstractSetBasics.java#AbstractSet-ctor -->
+```java
+ArraySet<String> ctorSet = new ArraySet<String>();
+ctorSet.add("alpha");
+ctorSet.add("beta");
+System.out.println("子类构造器隐式调用 super() 后可用: " + ctorSet + "，size=" + ctorSet.size());
+// => 子类构造器隐式调用 super() 后可用: [alpha, beta]，size=2
+TracedSet traced = new TracedSet();
+traced.add("x");
+System.out.println("显式调用 super() 的子类: " + traced + "，是否 AbstractSet 实例: " + (traced instanceof AbstractSet));
+// => 显式调用 super() 的子类: [x]，是否 AbstractSet 实例: true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`ArraySet` 的构造器没有写 `super()`，编译器自动插入了对 `AbstractSet()` 的调用；`TracedSet` 则显式调用了 `super()`。两者都能正常创建实例，说明这个构造器只负责构造器链的连通，不涉及任何初始化逻辑。
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ protected AbstractSet()
 
 ## 参见
 
-- {{Jref java.util.AbstractSet#equals}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractSet#hashCode}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.AbstractSet#equals}} —— 本类为子类提供的一致性实现之一
+- {{Jref java.util.AbstractSet#hashCode}} —— 本类为子类提供的一致性实现之一
 - [`AbstractSet`](../index.md) —— 这个类型的全部成员

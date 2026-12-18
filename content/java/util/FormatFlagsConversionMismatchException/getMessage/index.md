@@ -1,26 +1,44 @@
 ---
 title: getMessage()
 compat: java.util.FormatFlagsConversionMismatchException#getMessage
-generated: true
 ---
 
 # getMessage()
 
-`FormatFlagsConversionMismatchException` 的 `getMessage` 是实例方法，不接收参数，返回 `String`。
+返回此异常的详细消息：把不兼容的转换符与标志按固定格式拼成一句可读文本。
 
 ```java
 public String getMessage()
 ```
 
+实现为 `"Conversion = " + c + ", Flags = " + f`，其中 `c` 是转换符，`f` 是标志字符串。例如标志 `+` 配转换符 `s` 时消息为 `Conversion = s, Flags = +`。
+
 ## 返回值
 
-返回 `String`。
+返回非 `null` 的 `String`，格式固定为 `Conversion = <转换符>, Flags = <标志>`；每次调用都会重新拼接一个字符串。由于标志可以是一个空格 `" "`，消息末尾可能带有空白字符。与 `Throwable.getMessage()` 一致，它只做展示，不包含堆栈信息。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/FormatFlagsConversionMismatchException/FormatFlagsBasics.java#getMessage -->
+```java
+FormatFlagsConversionMismatchException msgEx = new FormatFlagsConversionMismatchException("#", 'd');
+System.out.println("getMessage(): " + msgEx.getMessage());
+// => getMessage(): Conversion = d, Flags = #
+System.out.println("格式固定为 Conversion = <转换符>, Flags = <标志>: " + msgEx.getMessage().equals("Conversion = d, Flags = #"));
+// => 格式固定为 Conversion = <转换符>, Flags = <标志>: true
+FormatFlagsConversionMismatchException msgSpace = new FormatFlagsConversionMismatchException(" ", 'x');
+System.out.println("空格标志的消息: [" + msgSpace.getMessage() + "]");
+// => 空格标志的消息: [Conversion = x, Flags =  ]
+try {
+    String.format("%+s", "abc");
+} catch (FormatFlagsConversionMismatchException ex) {
+    System.out.println("抛出时的 getMessage(): " + ex.getMessage());
+// => 抛出时的 getMessage(): Conversion = s, Flags = +
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`#` 配 `d` 的消息为 `Conversion = d, Flags = #`；标志是单个空格时，消息以 `Flags =  ` 结尾（等号后一个空格加上标志本身的空格），放在方括号里能看清末尾空白。
 
 ## 版本兼容性
 
@@ -28,6 +46,6 @@ public String getMessage()
 
 ## 参见
 
-- {{Jref java.util.FormatFlagsConversionMismatchException#getConversion}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.FormatFlagsConversionMismatchException#getFlags}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.FormatFlagsConversionMismatchException#getConversion}} —— 消息里的转换符来源
+- {{Jref java.util.FormatFlagsConversionMismatchException#getFlags}} —— 消息里的标志来源
 - [`FormatFlagsConversionMismatchException`](../index.md) —— 这个类型的全部成员

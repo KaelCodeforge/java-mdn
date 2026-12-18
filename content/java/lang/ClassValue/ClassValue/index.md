@@ -1,18 +1,15 @@
 ---
 title: ClassValue(...)
 compat: java.lang.ClassValue#ClassValue
-generated: true
 ---
 
 # ClassValue(...)
 
-`ClassValue` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`ClassValue` 唯一的构造器，声明为 `protected`，只供子类构造器调用（通常是子类构造器里编译器隐式插入的 `super()`）。要使用 `ClassValue`，定义子类并重写 {{Jref java.lang.ClassValue#computeValue}}，再通过子类构造器创建实例。
 
 ```java
 protected ClassValue()
 ```
-
-> 规范原文：Lazily associate a computed value with (potentially) every type. For example, if a dynamic language needs to construct a message dispatch table for each class encountered at a message send call site, it can use a ClassValue to cache information needed to perform the message send quickly, for each class encountered
 
 ## 返回值
 
@@ -20,9 +17,26 @@ protected ClassValue()
 
 ## 示例
 
-<!-- 示例待补 -->
+**定义匿名子类并创建实例**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassValue/ClassValueBasics.java#constructor-basic -->
+```java
+ClassValue<String> anonymous = new ClassValue<String>() {
+    @Override
+    protected String computeValue(Class<?> type) {
+        return "value-of-" + type.getSimpleName();
+    }
+};
+System.out.println("匿名子类 get(String): " + anonymous.get(String.class));
+// => 匿名子类 get(String): value-of-String
+System.out.println("匿名子类 get(Integer): " + anonymous.get(Integer.class));
+// => 匿名子类 get(Integer): value-of-Integer
+System.out.println("再次取 String: " + anonymous.get(String.class));
+// => 再次取 String: value-of-String
+```
+<!-- /doctest -->
+
+匿名子类调用 `ClassValue` 的受保护构造器，并重写 `computeValue`；创建出的实例对 `String.class` 和 `Integer.class` 分别给出一份计算结果。
 
 ## 版本兼容性
 
@@ -30,6 +44,7 @@ protected ClassValue()
 
 ## 参见
 
-- {{Jref java.lang.ClassValue#computeValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassValue#get}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassValue#computeValue}} —— 子类必须实现的抽象方法
+- {{Jref java.lang.ClassValue#get}} —— 读取值
+- {{Jref java.lang.ClassValue#remove}} —— 移除值
 - [`ClassValue`](../index.md) —— 这个类型的全部成员

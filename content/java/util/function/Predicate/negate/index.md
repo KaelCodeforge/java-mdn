@@ -1,30 +1,55 @@
 ---
 title: negate()
 compat: java.util.function.Predicate#negate
-generated: true
 ---
 
 # negate()
 
-把判断结果反过来
-
-`Predicate` 的 `negate` 是实例方法，不接收参数，返回 `Predicate<T>`。
+`Predicate` 的 `negate` 返回一个**逻辑取反**的谓词：对参数求值时调用当前谓词的 `test`，再把结果取反。
 
 ```java
 public Predicate<T> negate()
 ```
 
-> 规范原文：Returns a predicate that represents the logical negation of this predicate
-
 ## 返回值
 
-a predicate that represents the logical negation of this predicate
+返回一个新的谓词 `Predicate<T>`（不是当前对象本身）。对它调用 `test(t)` 的结果等于 `!this.test(t)`：当前谓词返回 `true` 时得到 `false`，返回 `false` 时得到 `true`。当前谓词求值时抛出的异常会原样传出。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本取反**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/Predicate/PredicateBasics.java#negate-basic -->
+```java
+Predicate<String> negIsEmpty = s -> s.isEmpty();
+Predicate<String> notEmpty = negIsEmpty.negate();
+System.out.println("isEmpty.test(\"\"): " + negIsEmpty.test(""));
+// => isEmpty.test(""): true
+System.out.println("notEmpty.test(\"\"): " + notEmpty.test(""));
+// => notEmpty.test(""): false
+System.out.println("notEmpty.test(\"abc\"): " + notEmpty.test("abc"));
+// => notEmpty.test("abc"): true
+Predicate<String> doubleNegate = notEmpty.negate();
+System.out.println("取反两次等价于原判断: " + (doubleNegate.test("") == negIsEmpty.test("")));
+// => 取反两次等价于原判断: true
+```
+<!-- /doctest -->
+
+**与 `and` 组合出「不满足某条件」**
+
+<!-- doctest java/util/function/Predicate/PredicateBasics.java#negate-compose -->
+```java
+Predicate<Integer> composePositive = n -> n > 0;
+Predicate<Integer> composeEven = n -> n % 2 == 0;
+Predicate<Integer> positiveOdd = composePositive.and(composeEven.negate());
+System.out.println("positive.and(even.negate()).test(3): " + positiveOdd.test(3));
+// => positive.and(even.negate()).test(3): true
+System.out.println("positive.and(even.negate()).test(4): " + positiveOdd.test(4));
+// => positive.and(even.negate()).test(4): false
+System.out.println("positive.and(even.negate()).test(-3): " + positiveOdd.test(-3));
+// => positive.and(even.negate()).test(-3): false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +57,7 @@ a predicate that represents the logical negation of this predicate
 
 ## 参见
 
-- {{Jref java.util.function.Predicate#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.Predicate#isEqual}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.function.Predicate#and}} —— 短路逻辑与
+- {{Jref java.util.function.Predicate#or}} —— 短路逻辑或
+- {{Jref java.util.function.Predicate#isEqual}} —— 相等判断谓词
 - [`Predicate`](../index.md) —— 这个类型的全部成员

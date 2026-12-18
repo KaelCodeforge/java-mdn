@@ -1,30 +1,34 @@
 ---
 title: negate()
 compat: java.util.function.DoublePredicate#negate
-generated: true
 ---
 
 # negate()
 
-把判断结果反过来
-
-`DoublePredicate` 的 `negate` 是实例方法，不接收参数，返回 `DoublePredicate`。
+返回一个新的 `DoublePredicate`，其判断结果与当前判断**正好相反**。
 
 ```java
 public DoublePredicate negate()
 ```
 
-> 规范原文：Returns a predicate that represents the logical negation of this predicate
-
 ## 返回值
 
-a predicate that represents the logical negation of this predicate
+返回一个**新的** `DoublePredicate`，当前判断本身不受影响。对任意 `double` 值，新判断的 `test` 返回 `!当前判断.test(值)`：原判断为 `true` 时得 `false`，原判断为 `false` 时得 `true`。
+
+当前判断抛出的异常不会被吞掉，会在求值新判断时原样传给调用方。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/DoublePredicate/DoublePredicateBasics.java#negate-basic -->
+```java
+DoublePredicate isEvenNegate = value -> value == Math.rint(value) && Math.abs(value % 2.0) == 0.0;
+DoublePredicate isNotEven = isEvenNegate.negate();
+System.out.println("原判断(4.0): " + isEvenNegate.test(4.0) + "，取反(4.0): " + isNotEven.test(4.0));
+// => 原判断(4.0): true，取反(4.0): false
+System.out.println("原判断(3.0): " + isEvenNegate.test(3.0) + "，取反(3.0): " + isNotEven.test(3.0));
+// => 原判断(3.0): false，取反(3.0): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +36,7 @@ a predicate that represents the logical negation of this predicate
 
 ## 参见
 
-- {{Jref java.util.function.DoublePredicate#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.DoublePredicate#or}} —— 同类的方法，放在一起看更清楚
-- [`DoublePredicate`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.DoublePredicate#and}} —— 短路逻辑与
+- {{Jref java.util.function.DoublePredicate#or}} —— 短路逻辑或
+- {{Jref java.util.function.DoublePredicate#test}} —— 单个判断本身
+- [`DoublePredicate`](../index.md) —— 这个接口的全部成员

@@ -1,28 +1,45 @@
 ---
 title: next()
 compat: java.util.Iterator#next
-generated: true
 ---
 
 # next()
 
-取下一个并前进，已经没了会抛 NoSuchElementException
-
-`Iterator` 的 `next` 是实例方法，不接收参数，返回 `E`。
+返回迭代中的下一个元素，并把迭代位置向前推进一步。每调用一次就消耗一个元素，下一次 `next()` 拿到的是它后面的那个。
 
 ```java
 public abstract E next()
 ```
 
+调用前通常先用 `hasNext()` 确认还有元素；迭代已经到头时调用 `next()` 会抛出 `NoSuchElementException`。元素按集合自己的迭代顺序返回（如果该集合规定了顺序）。
+
 ## 返回值
 
-返回 `E`。
+迭代中的下一个元素。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 迭代已经没有更多元素 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Iterator/IteratorBasics.java#next -->
+```java
+Iterator<String> one = Arrays.asList("only").iterator();
+System.out.println("未取时: " + one.next());
+// => 未取时: only
+try {
+    one.next();
+} catch (NoSuchElementException e) {
+    System.out.println("没了再取: " + e.getClass().getSimpleName());
+// => 没了再取: NoSuchElementException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+正常取出唯一的元素；元素耗完后再调用 `next()`，捕获 `NoSuchElementException`。
 
 ## 版本兼容性
 
@@ -30,6 +47,6 @@ public abstract E next()
 
 ## 参见
 
-- {{Jref java.util.Iterator#forEachRemaining}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Iterator#hasNext}} —— 同类的方法，放在一起看更清楚
-- [`Iterator`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Iterator#hasNext}} —— 先判断还有没有下一个
+- {{Jref java.util.Iterator#remove}} —— 删掉刚刚 `next()` 返回的元素
+- [`Iterator`](../index.md) —— 这个接口的全部成员
