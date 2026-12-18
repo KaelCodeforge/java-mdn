@@ -1,40 +1,65 @@
 ---
 title: TooManyListenersException(...)
 compat: java.util.TooManyListenersException#constructors
-generated: true
 ---
 
 # TooManyListenersException(...)
 
-`TooManyListenersException` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`TooManyListenersException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把指定的详细消息保存下来供 `getMessage()` 读取。
 
 ```java
 public TooManyListenersException()
 public TooManyListenersException(String string)
 ```
 
-> 规范原文：The TooManyListenersException Exception is used as part of the Java Event model to annotate and implement a unicast special case of a multicast Event Source. The presence of a "throws TooManyListenersException" clause on any given concrete implementation of the normally multicast "void addXyzEventListener" event listener registration pattern is used to annotate that interface as implementing a uni…
-
-> 其余重载：Constructs a TooManyListenersException with the specified detail message. A detail message is a String that describes this particular exception
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the detail message</dd>
+<dd>详细消息，是一段描述本次异常情况的字符串；可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `()`：不设置详细消息，`getMessage()` 返回 `null`。
+- `(String string)`：把字符串保存为详细消息，`getMessage()` 返回该字符串；传入 `null` 时同样返回 `null`。
+- 两个构造器都不设置原因，`getCause()` 返回 `null`。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TooManyListenersException/TooManyListenersExceptionDemo.java#constructors-no-arg -->
+```java
+TooManyListenersException noArg = new TooManyListenersException();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+System.out.println("toString()   -> " + noArg);
+// => toString()   -> java.util.TooManyListenersException
+```
+<!-- /doctest -->
+
+**指定详细消息**
+
+<!-- doctest java/util/TooManyListenersException/TooManyListenersExceptionDemo.java#constructors-message -->
+```java
+TooManyListenersException withMessage =
+        new TooManyListenersException("已经有监听器了");
+System.out.println("getMessage() -> " + withMessage.getMessage());
+// => getMessage() -> 已经有监听器了
+System.out.println("toString()   -> " + withMessage);
+// => toString()   -> java.util.TooManyListenersException: 已经有监听器了
+TooManyListenersException nullMessage = new TooManyListenersException(null);
+System.out.println("消息为 null 时 getMessage() -> " + nullMessage.getMessage());
+// => 消息为 null 时 getMessage() -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -42,4 +67,6 @@ public TooManyListenersException(String string)
 
 ## 参见
 
-- [`TooManyListenersException`](../index.md) —— 这个类型的全部成员
+- [`TooManyListenersException`](../index.md)：这个类型的全部成员
+- {{Jref java.lang.Throwable#getMessage}}：读取详细消息
+- [`EventListener`](../../EventListener/index.md)：事件模型中的监听器标记接口
