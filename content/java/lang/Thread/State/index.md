@@ -1,20 +1,16 @@
 ---
-title: State()
+title: State
 compat: java.lang.Thread#State
 generated: true
 ---
 
-# State()
+# State
 
-`Thread` 的 `State` 是静态方法，不接收参数，返回 `enum`。
+`Thread` 里声明的嵌套枚举 `State`。
 
 ```java
-public static enum State()
+public static final enum State
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 
@@ -28,5 +24,5 @@ public static enum State()
 
 ## 参见
 
-- {{Jref java.lang.Thread#UncaughtExceptionHandler}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.lang.Thread#UncaughtExceptionHandler}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Thread`](../index.md) —— 这个类型的全部成员

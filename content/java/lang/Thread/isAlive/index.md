@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `isAlive` 是实例方法，不接收参数，返回 `boolean`。
 
 ```java
-public boolean isAlive()
+public final boolean isAlive()
 ```
 
 ## 返回值

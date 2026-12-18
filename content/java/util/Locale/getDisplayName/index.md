@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `getDisplayName` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
-public String getDisplayName()
+public final String getDisplayName()
 public String getDisplayName(java.util.Locale locale)
 ```
 

@@ -1,0 +1,42 @@
+---
+title: walk()
+compat: java.lang.StackWalker#walk
+generated: true
+---
+
+# walk()
+
+`StackWalker` 的 `walk` 是实例方法，接收 1 个参数，返回 `T`。
+
+```java
+public T walk(java.util.function.Function<? super java.util.stream.Stream<java.lang.StackWalker.StackFrame>, ? extends T> function)
+```
+
+## 参数
+
+*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+
+<dl class="api-list">
+<dt><code>function</code></dt>
+<dd>javadoc 里没有这个参数的说明。</dd>
+</dl>
+
+## 返回值
+
+返回 `T`。
+
+## 示例
+
+<!-- 示例待补 -->
+
+这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+
+## 版本兼容性
+
+{{Compat java.lang.StackWalker#walk}}
+
+## 参见
+
+- {{Jref java.lang.StackWalker#forEach}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StackWalker#getCallerClass}} —— 同类的方法，放在一起看更清楚
+- [`StackWalker`](../index.md) —— 这个类型的全部成员

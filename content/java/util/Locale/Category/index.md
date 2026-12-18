@@ -1,20 +1,16 @@
 ---
-title: Category()
+title: Category
 compat: java.util.Locale#Category
 generated: true
 ---
 
-# Category()
+# Category
 
-`Locale` 的 `Category` 是静态方法，不接收参数，返回 `enum`。
+`Locale` 里声明的嵌套枚举 `Category`。
 
 ```java
-public static enum Category()
+public static final enum Category
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static enum Category()
 
 ## 参见
 
-- {{Jref java.util.Locale#Builder}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Locale#FilteringMode}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Locale#Builder}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Locale#FilteringMode}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Locale`](../index.md) —— 这个类型的全部成员

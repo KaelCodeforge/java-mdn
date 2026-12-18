@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `isWeekDateSupported` 是实例方法，不接收参数，返回 `boolean`。
 
 ```java
-public boolean isWeekDateSupported()
+public final boolean isWeekDateSupported()
 ```
 
 > 规范原文：Returns true indicating this GregorianCalendar supports week dates

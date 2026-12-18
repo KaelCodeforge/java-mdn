@@ -1,20 +1,16 @@
 ---
-title: AbstractIntSpliterator()
+title: AbstractIntSpliterator
 compat: java.util.Spliterators#AbstractIntSpliterator
 generated: true
 ---
 
-# AbstractIntSpliterator()
+# AbstractIntSpliterator
 
-`Spliterators` 的 `AbstractIntSpliterator` 是静态方法，不接收参数，返回 `class`。
+`Spliterators` 里声明的嵌套类 `AbstractIntSpliterator`。
 
 ```java
-public static abstract class AbstractIntSpliterator()
+public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract class AbstractIntSpliterator()
 
 ## 参见
 
-- {{Jref java.util.Spliterators#AbstractDoubleSpliterator}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterators#AbstractLongSpliterator}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractDoubleSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractLongSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterators`](../index.md) —— 这个类型的全部成员

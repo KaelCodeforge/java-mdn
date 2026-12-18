@@ -351,6 +351,16 @@ def main():
                 'static': bool(m.get('static')),
                 'summary': zh.get('%s#%s' % (fqcn, m['name']), ''),
             }
+            if m.get('protected'):
+                members[slug]['protected'] = True
+            if m.get('abstract'):
+                members[slug]['abstract'] = True
+            if m.get('final'):
+                members[slug]['final'] = True
+            if m.get('varargs'):
+                members[slug]['varargs'] = True
+            if m.get('declaration'):
+                members[slug]['declaration'] = m['declaration']
         merge_overloads(members, t['simple'])
         out[fqcn] = {'title': t['simple'], 'kind': t['kind'], 'since': t['since'],
                      'java8': derive_java8(t['since']), 'members': members,
@@ -381,6 +391,16 @@ def main():
                 'static': bool(m.get('static')),
                 'summary': '',
             }
+            if m.get('protected'):
+                members[slug]['protected'] = True
+            if m.get('abstract'):
+                members[slug]['abstract'] = True
+            if m.get('final'):
+                members[slug]['final'] = True
+            if m.get('varargs'):
+                members[slug]['varargs'] = True
+            if m.get('declaration'):
+                members[slug]['declaration'] = m['declaration']
         merge_overloads(members, t['simple'])
         out[name] = {'title': t['simple'], 'kind': t['kind'], 'since': t['since'],
                      'java8': t['java8'], 'members': members}

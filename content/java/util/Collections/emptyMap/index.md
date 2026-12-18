@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `emptyMap` 是静态方法，不接收参数，返回 `Map<K, V>`。
 
 ```java
-public static Map<K, V> emptyMap()
+public static final Map<K, V> emptyMap()
 ```
 
 > 规范原文：Returns an empty map (immutable). This map is serializable. This example illustrates the type-safe way to obtain an empty map: &lt;pre&gt; Map String, Date s = Collections.emptyMap(); &lt;/pre&gt;

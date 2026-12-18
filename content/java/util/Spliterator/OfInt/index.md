@@ -1,20 +1,16 @@
 ---
-title: OfInt()
+title: OfInt
 compat: java.util.Spliterator#OfInt
 generated: true
 ---
 
-# OfInt()
+# OfInt
 
-`Spliterator` 的 `OfInt` 是静态方法，不接收参数，返回 `interface`。
+`Spliterator` 里声明的嵌套接口 `OfInt`。
 
 ```java
-public static abstract interface OfInt()
+public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract interface OfInt()
 
 ## 参见
 
-- {{Jref java.util.Spliterator#OfDouble}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterator#OfLong}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfDouble}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfLong}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterator`](../index.md) —— 这个类型的全部成员

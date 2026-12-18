@@ -1,20 +1,16 @@
 ---
-title: OfPrimitive()
+title: OfPrimitive
 compat: java.util.Spliterator#OfPrimitive
 generated: true
 ---
 
-# OfPrimitive()
+# OfPrimitive
 
-`Spliterator` 的 `OfPrimitive` 是静态方法，不接收参数，返回 `interface`。
+`Spliterator` 里声明的嵌套接口 `OfPrimitive`。
 
 ```java
-public static abstract interface OfPrimitive()
+public static interface OfPrimitive<T, T_CONS, T_SPLITR> extends java.util.Spliterator<T>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract interface OfPrimitive()
 
 ## 参见
 
-- {{Jref java.util.Spliterator#OfDouble}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterator#OfInt}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfDouble}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfInt}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterator`](../index.md) —— 这个类型的全部成员

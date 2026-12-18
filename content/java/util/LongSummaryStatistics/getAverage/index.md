@@ -9,7 +9,7 @@ generated: true
 `LongSummaryStatistics` 的 `getAverage` 是实例方法，不接收参数，返回 `double`。
 
 ```java
-public double getAverage()
+public final double getAverage()
 ```
 
 > 规范原文：Returns the arithmetic mean of values recorded, or zero if no values have been recorded

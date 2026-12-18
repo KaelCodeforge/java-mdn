@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `emptySortedMap` 是静态方法，不接收参数，返回 `SortedMap<K, V>`。
 
 ```java
-public static SortedMap<K, V> emptySortedMap()
+public static final SortedMap<K, V> emptySortedMap()
 ```
 
 > 规范原文：Returns an empty sorted map (immutable). This map is serializable. This example illustrates the type-safe way to obtain an empty map: &lt;pre&gt; SortedMap&lt;String, Date&gt; s = Collections.emptySortedMap(); &lt;/pre&gt;

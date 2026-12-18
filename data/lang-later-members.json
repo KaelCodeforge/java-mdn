@@ -1,0 +1,1831 @@
+{
+  "java.lang.IllegalCallerException": {
+    "simple": "IllegalCallerException",
+    "kind": "class",
+    "declaration": "public class IllegalCallerException extends RuntimeException",
+    "since": "9",
+    "java8": false,
+    "summary_en": "Thrown to indicate that a method has been called by an inappropriate caller.",
+    "members": {
+      "IllegalCallerException": {
+        "kind": "constructor",
+        "name": "IllegalCallerException",
+        "slug": "IllegalCallerException",
+        "params": "",
+        "signature": "public IllegalCallerException()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Thrown to indicate that a method has been called by an inappropriate caller.",
+        "since": "9",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "IllegalCallerException-String": {
+        "kind": "constructor",
+        "name": "IllegalCallerException",
+        "slug": "IllegalCallerException-String",
+        "params": "String",
+        "signature": "public IllegalCallerException(String)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs an IllegalCallerException with the specified detail message.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the String that contains a detailed message (can be null)"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "IllegalCallerException-String-Throwable": {
+        "kind": "constructor",
+        "name": "IllegalCallerException",
+        "slug": "IllegalCallerException-String-Throwable",
+        "params": "String, Throwable",
+        "signature": "public IllegalCallerException(String, Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a new exception with the specified detail message and cause.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "message",
+            "doc": "the detail message (can be null)"
+          },
+          {
+            "name": "cause",
+            "doc": "the cause (can be null)"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "IllegalCallerException-Throwable": {
+        "kind": "constructor",
+        "name": "IllegalCallerException",
+        "slug": "IllegalCallerException-Throwable",
+        "params": "Throwable",
+        "signature": "public IllegalCallerException(Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a new exception with the specified cause and a detail message of (cause==null ? null : cause.toString()) (which typically contains the class and detail message of cause).",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cause",
+            "doc": "the cause (can be null)"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.lang.LayerInstantiationException": {
+    "simple": "LayerInstantiationException",
+    "kind": "class",
+    "declaration": "public class LayerInstantiationException extends RuntimeException",
+    "since": "9",
+    "java8": false,
+    "summary_en": "Thrown when creating a layer fails.",
+    "members": {
+      "LayerInstantiationException": {
+        "kind": "constructor",
+        "name": "LayerInstantiationException",
+        "slug": "LayerInstantiationException",
+        "params": "",
+        "signature": "public LayerInstantiationException()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Thrown when creating a layer fails.",
+        "since": "9",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "LayerInstantiationException-String": {
+        "kind": "constructor",
+        "name": "LayerInstantiationException",
+        "slug": "LayerInstantiationException-String",
+        "params": "String",
+        "signature": "public LayerInstantiationException(String)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a LayerInstantiationException with the given detail message.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "msg",
+            "doc": "The detail message; can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "LayerInstantiationException-String-Throwable": {
+        "kind": "constructor",
+        "name": "LayerInstantiationException",
+        "slug": "LayerInstantiationException-String-Throwable",
+        "params": "String, Throwable",
+        "signature": "public LayerInstantiationException(String, Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a LayerInstantiationException with the given detail message and cause.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "msg",
+            "doc": "The detail message; can be null"
+          },
+          {
+            "name": "cause",
+            "doc": "The cause; can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "LayerInstantiationException-Throwable": {
+        "kind": "constructor",
+        "name": "LayerInstantiationException",
+        "slug": "LayerInstantiationException-Throwable",
+        "params": "Throwable",
+        "signature": "public LayerInstantiationException(Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a LayerInstantiationException with the given cause.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cause",
+            "doc": "The cause; can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.lang.MatchException": {
+    "simple": "MatchException",
+    "kind": "class",
+    "declaration": "public final class MatchException extends RuntimeException",
+    "since": "21",
+    "java8": false,
+    "summary_en": "Thrown to indicate an unexpected failure in pattern matching. <p>MatchException may be thrown when an exhaustive pattern matching language construct (such as a switch expression) encounters a value that does not match any of the specified patterns at run time, even though the construct has been deemed exhaustive. This is intentional and can arise from a number of cases: <ul> <li>Separate compilation anomalies, where parts of the type hierarchy that the patterns reference have been changed, but the pattern matching construct has not been recompiled. For example, if a sealed interface has a different set of permitted subtypes at run time than it had at compile time, or if an enum class has a different set of enum constants at runtime than it had at compile time, or if the type hierarchy has been changed in some incompatible way between compile time and run time.</li> <li>null values and nested patterns involving sealed classes. If, for example, an interface I is sealed with two permitted subclasses A and B, and a record class R has a single component of type I, then the two record patterns R(A a) and R(B b) together are considered to be exhaustive for the type R, but neither of these patterns will match against the result of new R(null).</li> <li>null values and nested record patterns. Given a record class S with a single component of type T, where T is another record class with a single component of type String, then the nested record pattern R(S(var s)) is considered exhaustive for the type R but it does not match against the result of new R(null) (whereas it does match against the result of new R(new S(null)) does).</li> </ul> <p>MatchException may also be thrown by the process of pattern matching a value against a pattern. For example, pattern matching involving a record pattern may require accessor methods to be implicitly invoked in order to extract the component values. If any of these accessor methods throws an exception, pattern matching completes abruptly and throws MatchException. The original exception will be set as a cause of the MatchException. No suppressed exceptions will be recorded.",
+    "members": {
+      "MatchException": {
+        "kind": "constructor",
+        "name": "MatchException",
+        "slug": "MatchException",
+        "params": "String, Throwable",
+        "signature": "public MatchException(String, Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Thrown to indicate an unexpected failure in pattern matching. <p>MatchException may be thrown when an exhaustive pattern matching language construct (such as a switch expression) encounters a value that does not match any of the specified patterns at run time, even though the construct has been deemed exhaustive. This is intentional and can arise from a number of cases: <ul> <li>Separate compilation anomalies, where parts of the type hierarchy that the patterns reference have been changed, but the pattern matching construct has not been recompiled. For example, if a sealed interface has a different set of permitted subtypes at run time than it had at compile time, or if an enum class has a different set of enum constants at runtime than it had at compile time, or if the type hierarchy has been changed in some incompatible way between compile time and run time.</li> <li>null values and nested patterns involving sealed classes. If, for example, an interface I is sealed with two permitted subclasses A and B, and a record class R has a single component of type I, then the two record patterns R(A a) and R(B b) together are considered to be exhaustive for the type R, but neither of these patterns will match against the result of new R(null).</li> <li>null values and nested record patterns. Given a record class S with a single component of type T, where T is another record class with a single component of type String, then the nested record pattern R(S(var s)) is considered exhaustive for the type R but it does not match against the result of new R(null) (whereas it does match against the result of new R(new S(null)) does).</li> </ul> <p>MatchException may also be thrown by the process of pattern matching a value against a pattern. For example, pattern matching involving a record pattern may require accessor methods to be implicitly invoked in order to extract the component values. If any of these accessor methods throws an exception, pattern matching completes abruptly and throws MatchException. The original exception will be set as a cause of the MatchException. No suppressed exceptions will be recorded.",
+        "since": "21",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      }
+    }
+  },
+  "java.lang.Module": {
+    "simple": "Module",
+    "kind": "class",
+    "declaration": "public final class Module implements java.lang.reflect.AnnotatedElement",
+    "since": "9",
+    "java8": false,
+    "summary_en": "Represents a run-time module, either named or unnamed. <p> Named modules have a name and are constructed by the Java Virtual Machine when a graph of modules is defined to the Java virtual machine to create a layer. </p> <p> An unnamed module does not have a name. There is an unnamed module for each ClassLoader, obtained by invoking its getUnnamedModule method. All types that are not in a named module are members of their defining class loader's unnamed module. </p> <p> The package names that are parameters or returned by methods defined in this class are the fully-qualified names of the packages as defined in section {@jls 6.5.3} of <cite>The Java Language Specification</cite>, for example, \"java.lang\". </p> <p> Unless otherwise specified, passing a null argument to a method in this class causes a NullPointerException to be thrown. </p>",
+    "members": {
+      "addExports": {
+        "kind": "method",
+        "name": "addExports",
+        "slug": "addExports",
+        "params": "String, Module",
+        "signature": "public Module addExports(String, Module)",
+        "returns_type": "Module",
+        "static": false,
+        "summary_en": "If the caller's module is this module then update this module to export the given package to the given module. <p> This method has no effect if the package is already exported (or <em>open</em>) to the given module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          },
+          {
+            "name": "other",
+            "doc": "The module"
+          }
+        ],
+        "returns": "this module",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If pn is null, or this is a named module and the package pn is not a package in this module"
+          },
+          {
+            "type": "IllegalCallerException",
+            "doc": "If this is a named module and the caller's module is not this module"
+          }
+        ]
+      },
+      "addOpens": {
+        "kind": "method",
+        "name": "addOpens",
+        "slug": "addOpens",
+        "params": "String, Module",
+        "signature": "public Module addOpens(String, Module)",
+        "returns_type": "Module",
+        "static": false,
+        "summary_en": "If this module has <em>opened</em> a package to at least the caller module then update this module to open the package to the given module. Opening a package with this method allows all types in the package, and all their members, not just public types and their public members, to be reflected on by the given module when using APIs that support private access or a way to bypass or suppress default Java language access control checks. <p> This method has no effect if the package is already <em>open</em> to the given module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          },
+          {
+            "name": "other",
+            "doc": "The module"
+          }
+        ],
+        "returns": "this module",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If pn is null, or this is a named module and the package pn is not a package in this module"
+          },
+          {
+            "type": "IllegalCallerException",
+            "doc": "If this is a named module and this module has not opened the package to at least the caller's module"
+          }
+        ]
+      },
+      "addReads": {
+        "kind": "method",
+        "name": "addReads",
+        "slug": "addReads",
+        "params": "Module",
+        "signature": "public Module addReads(Module)",
+        "returns_type": "Module",
+        "static": false,
+        "summary_en": "If the caller's module is this module then update this module to read the given module. This method is a no-op if other is this module (all modules read themselves), this module is an unnamed module (as unnamed modules read all modules), or this module already reads other.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "The other module"
+          }
+        ],
+        "returns": "this module",
+        "throws": [
+          {
+            "type": "IllegalCallerException",
+            "doc": "If this is a named module and the caller's module is not this module"
+          }
+        ]
+      },
+      "addUses": {
+        "kind": "method",
+        "name": "addUses",
+        "slug": "addUses",
+        "params": "Class<?>",
+        "signature": "public Module addUses(Class<?>)",
+        "returns_type": "Module",
+        "static": false,
+        "summary_en": "If the caller's module is this module then update this module to add a service dependence on the given service type. This method is intended for use by frameworks that invoke java.util.ServiceLoader ServiceLoader on behalf of other modules or where the framework is passed a reference to the service type by other code. This method is a no-op when invoked on an unnamed module or an automatic module. <p> This method does not cause Configuration#resolveAndBind resolveAndBind to be re-run. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "service",
+            "doc": "The service type"
+          }
+        ],
+        "returns": "this module",
+        "throws": [
+          {
+            "type": "IllegalCallerException",
+            "doc": "If this is a named module and the caller's module is not this module"
+          }
+        ]
+      },
+      "canRead": {
+        "kind": "method",
+        "name": "canRead",
+        "slug": "canRead",
+        "params": "Module",
+        "signature": "public boolean canRead(Module)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "A module (1st key) uses a service (2nd key)",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "canUse": {
+        "kind": "method",
+        "name": "canUse",
+        "slug": "canUse",
+        "params": "Class<?>",
+        "signature": "public boolean canUse(Class<?>)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Indicates if this module has a service dependence on the given service type. This method always returns true when invoked on an unnamed module or an automatic module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "service",
+            "doc": "The service type"
+          }
+        ],
+        "returns": "true if this module uses service type st",
+        "throws": []
+      },
+      "getAnnotation": {
+        "kind": "method",
+        "name": "getAnnotation",
+        "slug": "getAnnotation",
+        "params": "Class<T>",
+        "signature": "public T getAnnotation(Class<T>)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "This method returns null when invoked on an unnamed module. <p> Note that any annotation returned by this method is a declaration annotation.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "getAnnotations": {
+        "kind": "method",
+        "name": "getAnnotations",
+        "slug": "getAnnotations",
+        "params": "",
+        "signature": "public Annotation[] getAnnotations()",
+        "returns_type": "Annotation[]",
+        "static": false,
+        "summary_en": "This method returns an empty array when invoked on an unnamed module. <p> Note that any annotations returned by this method are declaration annotations.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "getClassLoader": {
+        "kind": "method",
+        "name": "getClassLoader",
+        "slug": "getClassLoader",
+        "params": "",
+        "signature": "public ClassLoader getClassLoader()",
+        "returns_type": "ClassLoader",
+        "static": false,
+        "summary_en": "Returns the ClassLoader for this module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The class loader for this module",
+        "throws": []
+      },
+      "getDeclaredAnnotations": {
+        "kind": "method",
+        "name": "getDeclaredAnnotations",
+        "slug": "getDeclaredAnnotations",
+        "params": "",
+        "signature": "public Annotation[] getDeclaredAnnotations()",
+        "returns_type": "Annotation[]",
+        "static": false,
+        "summary_en": "This method returns an empty array when invoked on an unnamed module. <p> Note that any annotations returned by this method are declaration annotations.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "getDescriptor": {
+        "kind": "method",
+        "name": "getDescriptor",
+        "slug": "getDescriptor",
+        "params": "",
+        "signature": "public ModuleDescriptor getDescriptor()",
+        "returns_type": "ModuleDescriptor",
+        "static": false,
+        "summary_en": "Returns the module descriptor for this module or null if this module is an unnamed module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The module descriptor for this module",
+        "throws": []
+      },
+      "getLayer": {
+        "kind": "method",
+        "name": "getLayer",
+        "slug": "getLayer",
+        "params": "",
+        "signature": "public ModuleLayer getLayer()",
+        "returns_type": "ModuleLayer",
+        "static": false,
+        "summary_en": "Returns the module layer that contains this module or null if this module is not in a module layer. A module layer contains named modules and therefore this method always returns null when invoked on an unnamed module. <p> <a href=\"reflect/Proxy.html#dynamicmodule\">Dynamic modules</a> are named modules that are generated at runtime. A dynamic module may or may not be in a module layer. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The module layer that contains this module",
+        "throws": []
+      },
+      "getName": {
+        "kind": "method",
+        "name": "getName",
+        "slug": "getName",
+        "params": "",
+        "signature": "public String getName()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the module name or null if this module is an unnamed module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The module name",
+        "throws": []
+      },
+      "getPackages": {
+        "kind": "method",
+        "name": "getPackages",
+        "slug": "getPackages",
+        "params": "",
+        "signature": "public Set<String> getPackages()",
+        "returns_type": "Set<String>",
+        "static": false,
+        "summary_en": "Returns the set of package names for the packages in this module. <p> For named modules, the returned set contains an element for each package in the module. </p> <p> For unnamed modules, the returned set contains an element for each package that defined in the unnamed module.</p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the set of the package names of the packages in this module",
+        "throws": []
+      },
+      "getResourceAsStream": {
+        "kind": "method",
+        "name": "getResourceAsStream",
+        "slug": "getResourceAsStream",
+        "params": "String",
+        "signature": "public InputStream getResourceAsStream(String)",
+        "returns_type": "InputStream",
+        "static": false,
+        "summary_en": "Returns an input stream for reading a resource in this module. The name parameter is a '/'-separated path name that identifies the resource. As with Class#getResourceAsStream Class.getResourceAsStream, this method delegates to the module's class loader ClassLoader#findResource(String,String) findResource(String,String) method, invoking it with the module name (or null when the module is unnamed) and the name of the resource. If the resource name has a leading slash then it is dropped before delegation. <p> A resource in a named module may be <em>encapsulated</em> so that it cannot be located by code in other modules. Whether a resource can be located or not is determined as follows: </p> <ul> <li> If the resource name ends with \".class\" then it is not encapsulated. </li> <li> A <em>package name</em> is derived from the resource name. If the package name is a package in the module then the resource can only be located by the caller of this method when the package is open to at least the caller's module. If the resource is not in a package in the module then the resource is not encapsulated. </li> </ul> <p> In the above, the <em>package name</em> for a resource is derived from the subsequence of characters that precedes the last '/' in the name and then replacing each '/' character in the subsequence with '.'. A leading slash is ignored when deriving the package name. As an example, the package name derived for a resource named \"a/b/c/foo.properties\" is \"a.b.c\". A resource name with the name \"META-INF/MANIFEST.MF\" is never encapsulated because \"META-INF\" is not a legal package name. </p> <p> This method returns null if the resource is not in this module or the resource is encapsulated and cannot be located by the caller. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "name",
+            "doc": "The resource name"
+          }
+        ],
+        "returns": "An input stream for reading the resource or null",
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "If an I/O error occurs"
+          }
+        ]
+      },
+      "isExported-String": {
+        "kind": "method",
+        "name": "isExported",
+        "slug": "isExported-String",
+        "params": "String",
+        "signature": "public boolean isExported(String)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module exports the given package unconditionally. <p> This method always returns true when invoked on an unnamed module. A package that is opened unconditionally is considered exported unconditionally at run-time and so this method returns true if the package is opened unconditionally. </p> <p> This method does not check if the given module reads this module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          }
+        ],
+        "returns": "true if this module exports the package unconditionally",
+        "throws": []
+      },
+      "isExported-String-Module": {
+        "kind": "method",
+        "name": "isExported",
+        "slug": "isExported-String-Module",
+        "params": "String, Module",
+        "signature": "public boolean isExported(String, Module)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module exports the given package to at least the given module. <p> This method returns true if invoked to test if a package in this module is exported to itself. It always returns true when invoked on an unnamed module. A package that is open to the given module is considered exported to that module at run-time and so this method returns true if the package is open to the given module. </p> <p> This method does not check if the given module reads this module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          },
+          {
+            "name": "other",
+            "doc": "The other module"
+          }
+        ],
+        "returns": "true if this module exports the package to at least the given module",
+        "throws": []
+      },
+      "isNamed": {
+        "kind": "method",
+        "name": "isNamed",
+        "slug": "isNamed",
+        "params": "",
+        "signature": "public boolean isNamed()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module is a named module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "true if this is a named module",
+        "throws": []
+      },
+      "isNativeAccessEnabled": {
+        "kind": "method",
+        "name": "isNativeAccessEnabled",
+        "slug": "isNativeAccessEnabled",
+        "params": "",
+        "signature": "public boolean isNativeAccessEnabled()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module can access <a href=\"/java.base/java/lang/doc-files/RestrictedMethods.html#restricted\"><em>restricted</em></a> methods.",
+        "since": "22",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "true if this module can access <em>restricted</em> methods.",
+        "throws": []
+      },
+      "isOpen-String": {
+        "kind": "method",
+        "name": "isOpen",
+        "slug": "isOpen-String",
+        "params": "String",
+        "signature": "public boolean isOpen(String)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module has <em>opened</em> a package unconditionally. <p> This method always returns true when invoked on an unnamed module. Additionally, it always returns true when invoked on an open module with a package in the module. </p> <p> This method does not check if the given module reads this module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          }
+        ],
+        "returns": "true if this module has <em>opened</em> the package unconditionally",
+        "throws": []
+      },
+      "isOpen-String-Module": {
+        "kind": "method",
+        "name": "isOpen",
+        "slug": "isOpen-String-Module",
+        "params": "String, Module",
+        "signature": "public boolean isOpen(String, Module)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if this module has <em>opened</em> a package to at least the given module. <p> This method returns true if invoked to test if a package in this module is open to itself. It returns true when invoked on an open module with a package in the module. It always returns true when invoked on an unnamed module. </p> <p> This method does not check if the given module reads this module. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "pn",
+            "doc": "The package name"
+          },
+          {
+            "name": "other",
+            "doc": "The other module"
+          }
+        ],
+        "returns": "true if this module has <em>opened</em> the package to at least the given module",
+        "throws": []
+      },
+      "toString": {
+        "kind": "method",
+        "name": "toString",
+        "slug": "toString",
+        "params": "",
+        "signature": "public String toString()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the string representation of this module. For a named module, the representation is the string \"module\", followed by a space, and then the module name. For an unnamed module, the representation is the string \"unnamed module\", followed by a space, and then an implementation specific string that identifies the unnamed module.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The string representation of this module",
+        "throws": []
+      }
+    }
+  },
+  "java.lang.ModuleLayer": {
+    "simple": "ModuleLayer",
+    "kind": "class",
+    "declaration": "public final class ModuleLayer",
+    "since": "9",
+    "java8": false,
+    "summary_en": "A layer of modules in the Java virtual machine. <p> A layer is created from a graph of modules in a Configuration and a function that maps each module to a ClassLoader. Creating a layer informs the Java virtual machine about the classes that may be loaded from the modules so that the Java virtual machine knows which module that each class is a member of. </p> <p> Creating a layer creates a Module object for each ResolvedModule in the configuration. For each resolved module that is read, the Module reads the corresponding run-time Module, which may be in the same layer or a parent layer. </p> <p> The defineModulesWithOneLoader and defineModulesWithManyLoaders methods provide convenient ways to create a module layer where all modules are mapped to a single class loader or where each module is mapped to its own class loader. The defineModules method is for more advanced cases where modules are mapped to custom class loaders by means of a function specified to the method. Each of these methods has an instance and static variant. The instance methods create a layer with the receiver as the parent layer. The static methods are for more advanced cases where there can be more than one parent layer or where a Controller is needed to control modules in the layer </p> <p> A Java virtual machine has at least one non-empty layer, the boot layer, that is created when the Java virtual machine is started. The boot layer contains module java.base and is the only layer in the Java virtual machine with a module named \"java.base\". The modules in the boot layer are mapped to the bootstrap class loader and other class loaders that are <a href=\"ClassLoader.html#builtinLoaders\"> built-in</a> into the Java virtual machine. The boot layer will often be the parent when creating additional layers. </p> <p> Each Module in a layer is created so that it exports and opens the packages described by its ModuleDescriptor. Qualified exports (where a package is exported to a set of target modules rather than all modules) are reified when creating the layer as follows: </p> <ul> <li> If module X exports a package to Y, and if the runtime Module X reads Module Y, then the package is exported to Module Y (which may be in the same layer as X or a parent layer). </li> <li> If module X exports a package to Y, and if the runtime Module X does not read Y then target Y is located as if by invoking findModule to find the module in the layer or its parent layers. If Y is found then the package is exported to the instance of Y that was found. If Y is not found then the qualified export is ignored. </li> </ul> <p> Qualified opens are handled in same way as qualified exports. </p> <p> As when creating a Configuration, automatic modules receive special treatment when creating a layer. An automatic module is created in the Java virtual machine as a Module that reads every unnamed Module in the Java virtual machine. </p> <p> Unless otherwise specified, passing a null argument to a method in this class causes a NullPointerException to be thrown. </p> <h2> Example </h2> <p> This example creates a configuration by resolving a module named \"myapp\" with the configuration for the boot layer as the parent. It then creates a new layer with the modules in this configuration. All modules are defined to the same class loader. </p> {@snippet : ModuleFinder finder = ModuleFinder.of(dir1, dir2, dir3); ModuleLayer parent = ModuleLayer.boot(); Configuration cf = parent.configuration() .resolve(finder, ModuleFinder.of(), Set.of(\"myapp\")); ClassLoader scl = ClassLoader.getSystemClassLoader(); ModuleLayer layer = parent.defineModulesWithOneLoader(cf, scl); Class<?> c = layer.findLoader(\"myapp\").loadClass(\"app.Main\"); }",
+    "members": {
+      "boot": {
+        "kind": "method",
+        "name": "boot",
+        "slug": "boot",
+        "params": "",
+        "signature": "public static ModuleLayer boot()",
+        "returns_type": "ModuleLayer",
+        "static": true,
+        "summary_en": "Returns the boot layer. The boot layer contains at least one module, java.base. Its parent is the empty layer.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The boot layer",
+        "throws": []
+      },
+      "configuration": {
+        "kind": "method",
+        "name": "configuration",
+        "slug": "configuration",
+        "params": "",
+        "signature": "public Configuration configuration()",
+        "returns_type": "Configuration",
+        "static": false,
+        "summary_en": "Returns the configuration for this layer.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The configuration for this layer",
+        "throws": []
+      },
+      "defineModules-Configuration-String-ClassLoader": {
+        "kind": "method",
+        "name": "defineModules",
+        "slug": "defineModules-Configuration-String-ClassLoader",
+        "params": "java.lang.module.Configuration, java.util.function.Function<java.lang.String, java.lang.ClassLoader>",
+        "signature": "public ModuleLayer defineModules(java.lang.module.Configuration, java.util.function.Function<java.lang.String, java.lang.ClassLoader>)",
+        "returns_type": "ModuleLayer",
+        "static": false,
+        "summary_en": "Creates a new module layer by defining the modules in the given Configuration to the Java virtual machine. The given function maps each module in the configuration, by name, to a class loader. Creating the layer informs the Java virtual machine about the classes that may be loaded so that the Java virtual machine knows which module that each class is a member of. <p> The class loader delegation implemented by the class loaders must respect module readability. The class loaders should be parallel-capable so as to avoid deadlocks during class loading. In addition, the entity creating a new layer with this method should arrange that the class loaders be ready to load from these modules before there are any attempts to load classes or resources. </p> <p> Creating a layer can fail for the following reasons: </p> <ul> <li><p> Two or more modules with the same package are mapped to the same class loader. </p></li> <li><p> A module is mapped to a class loader that already has a module of the same name defined to it. </p></li> <li><p> A module is mapped to a class loader that has already defined types in any of the packages in the module. </p></li> </ul> <p> In addition, a layer cannot be created if the configuration contains a module named \"java.base\", a configuration contains a module with a package named \"java\" or a package name starting with \"java.\", or the function to map a module name to a class loader returns null or the loader. </p> <p> If the function to map a module name to class loader throws an error or runtime exception then it is propagated to the caller of this method. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cf",
+            "doc": "The configuration for the layer"
+          },
+          {
+            "name": "parentLayers",
+            "doc": "The list of parent layers in search order"
+          },
+          {
+            "name": "clf",
+            "doc": "The function to map a module name to a class loader"
+          }
+        ],
+        "returns": "A controller that controls the newly created layer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If the parent(s) of the given configuration do not match the configuration of the parent layers, including order"
+          },
+          {
+            "type": "LayerInstantiationException",
+            "doc": "If creating the layer fails for any of the reasons listed above"
+          }
+        ]
+      },
+      "defineModules-Configuration-List-String-ClassLoader": {
+        "kind": "method",
+        "name": "defineModules",
+        "slug": "defineModules-Configuration-List-String-ClassLoader",
+        "params": "java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, java.util.function.Function<java.lang.String, java.lang.ClassLoader>",
+        "signature": "public static ModuleLayer.Controller defineModules(java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, java.util.function.Function<java.lang.String, java.lang.ClassLoader>)",
+        "returns_type": "ModuleLayer.Controller",
+        "static": true,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "defineModulesWithManyLoaders-Configuration-ClassLoader": {
+        "kind": "method",
+        "name": "defineModulesWithManyLoaders",
+        "slug": "defineModulesWithManyLoaders-Configuration-ClassLoader",
+        "params": "java.lang.module.Configuration, ClassLoader",
+        "signature": "public ModuleLayer defineModulesWithManyLoaders(java.lang.module.Configuration, ClassLoader)",
+        "returns_type": "ModuleLayer",
+        "static": false,
+        "summary_en": "Creates a new module layer, with this layer as its parent, by defining the modules in the given Configuration to the Java virtual machine. Each module is defined to its own ClassLoader created by this method. The parent of each class loader is the given parent class loader. This method works exactly as specified by the static #defineModulesWithManyLoaders(Configuration,List,ClassLoader) defineModulesWithManyLoaders method when invoked with this layer as the parent. In other words, if this layer is thisLayer then this method is equivalent to invoking: <pre> ModuleLayer.defineModulesWithManyLoaders(cf, List.of(thisLayer), parentLoader).layer(); </pre>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cf",
+            "doc": "The configuration for the layer"
+          },
+          {
+            "name": "parentLoader",
+            "doc": "The parent class loader for each of the class loaders created by this method; may be null for the bootstrap class loader"
+          }
+        ],
+        "returns": "The newly created layer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If the given configuration has more than one parent or the parent of the configuration is not the configuration for this layer"
+          },
+          {
+            "type": "LayerInstantiationException",
+            "doc": "If the layer cannot be created for any of the reasons specified by the static defineModulesWithManyLoaders method"
+          }
+        ]
+      },
+      "defineModulesWithManyLoaders-Configuration-List-ClassLoader": {
+        "kind": "method",
+        "name": "defineModulesWithManyLoaders",
+        "slug": "defineModulesWithManyLoaders-Configuration-List-ClassLoader",
+        "params": "java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, ClassLoader",
+        "signature": "public static ModuleLayer.Controller defineModulesWithManyLoaders(java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, ClassLoader)",
+        "returns_type": "ModuleLayer.Controller",
+        "static": true,
+        "summary_en": "Creates a new module layer by defining the modules in the given Configuration to the Java virtual machine. Each module is defined to its own ClassLoader created by this method. The parent of each class loader is the given parent class loader. <p> The class loaders created by this method implement <em>direct delegation</em> when loading classes from modules. If the loadClass method is invoked to load a class then it uses the package name of the class to map it to a module. The package may be in the module defined to the class loader. The package may be exported by another module in this layer to the module defined to the class loader. It may be in a package exported by a module in a parent layer. The class loader delegates to the class loader of the module, throwing ClassNotFoundException if not found by that class loader. When loadClass is invoked to load a class that does not map to a module then it delegates to the parent class loader. </p> <p> The class loaders created by this method locate resources (getResource, getResources, and other resource methods) in the module defined to the class loader before searching the parent class loader. </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cf",
+            "doc": "The configuration for the layer"
+          },
+          {
+            "name": "parentLayers",
+            "doc": "The list of parent layers in search order"
+          },
+          {
+            "name": "parentLoader",
+            "doc": "The parent class loader for each of the class loaders created by this method; may be null for the bootstrap class loader"
+          }
+        ],
+        "returns": "A controller that controls the newly created layer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If the parent(s) of the given configuration do not match the configuration of the parent layers, including order"
+          },
+          {
+            "type": "LayerInstantiationException",
+            "doc": "If the layer cannot be created because the configuration contains a module named \"java.base\" or a module contains a package named \"java\" or a package with a name starting with \"java.\""
+          }
+        ]
+      },
+      "defineModulesWithOneLoader-Configuration-ClassLoader": {
+        "kind": "method",
+        "name": "defineModulesWithOneLoader",
+        "slug": "defineModulesWithOneLoader-Configuration-ClassLoader",
+        "params": "java.lang.module.Configuration, ClassLoader",
+        "signature": "public ModuleLayer defineModulesWithOneLoader(java.lang.module.Configuration, ClassLoader)",
+        "returns_type": "ModuleLayer",
+        "static": false,
+        "summary_en": "Creates a new module layer, with this layer as its parent, by defining the modules in the given Configuration to the Java virtual machine. This method creates one class loader and defines all modules to that class loader. The parent of each class loader is the given parent class loader. This method works exactly as specified by the static #defineModulesWithOneLoader(Configuration,List,ClassLoader) defineModulesWithOneLoader method when invoked with this layer as the parent. In other words, if this layer is thisLayer then this method is equivalent to invoking: <pre> ModuleLayer.defineModulesWithOneLoader(cf, List.of(thisLayer), parentLoader).layer(); </pre>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cf",
+            "doc": "The configuration for the layer"
+          },
+          {
+            "name": "parentLoader",
+            "doc": "The parent class loader for the class loader created by this method; may be null for the bootstrap class loader"
+          }
+        ],
+        "returns": "The newly created layer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If the given configuration has more than one parent or the parent of the configuration is not the configuration for this layer"
+          },
+          {
+            "type": "LayerInstantiationException",
+            "doc": "If the layer cannot be created for any of the reasons specified by the static defineModulesWithOneLoader method"
+          }
+        ]
+      },
+      "defineModulesWithOneLoader-Configuration-List-ClassLoader": {
+        "kind": "method",
+        "name": "defineModulesWithOneLoader",
+        "slug": "defineModulesWithOneLoader-Configuration-List-ClassLoader",
+        "params": "java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, ClassLoader",
+        "signature": "public static ModuleLayer.Controller defineModulesWithOneLoader(java.lang.module.Configuration, java.util.List<java.lang.ModuleLayer>, ClassLoader)",
+        "returns_type": "ModuleLayer.Controller",
+        "static": true,
+        "summary_en": "Creates a new module layer by defining the modules in the given Configuration to the Java virtual machine. This method creates one class loader and defines all modules to that class loader. <p> The class loader created by this method implements <em>direct delegation</em> when loading classes from modules. If the loadClass method is invoked to load a class then it uses the package name of the class to map it to a module. This may be a module in this layer and hence defined to the same class loader. It may be a package in a module in a parent layer that is exported to one or more of the modules in this layer. The class loader delegates to the class loader of the module, throwing ClassNotFoundException if not found by that class loader. When loadClass is invoked to load classes that do not map to a module then it delegates to the parent class loader. </p> <p> The class loader created by this method locates resources (getResource, getResources, and other resource methods) in all modules in the layer before searching the parent class loader. </p> <p> Attempting to create a layer with all modules defined to the same class loader can fail for the following reasons: <ul> <li><p> <em>Overlapping packages</em>: Two or more modules in the configuration have the same package. </p></li> <li><p> <em>Split delegation</em>: The resulting class loader would need to delegate to more than one class loader in order to load classes in a specific package. </p></li> </ul> <p> In addition, a layer cannot be created if the configuration contains a module named \"java.base\", or a module contains a package named \"java\" or a package with a name starting with \"java.\". </p>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cf",
+            "doc": "The configuration for the layer"
+          },
+          {
+            "name": "parentLayers",
+            "doc": "The list of parent layers in search order"
+          },
+          {
+            "name": "parentLoader",
+            "doc": "The parent class loader for the class loader created by this method; may be null for the bootstrap class loader"
+          }
+        ],
+        "returns": "A controller that controls the newly created layer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "If the parent(s) of the given configuration do not match the configuration of the parent layers, including order"
+          },
+          {
+            "type": "LayerInstantiationException",
+            "doc": "If all modules cannot be defined to the same class loader for any of the reasons listed above"
+          }
+        ]
+      },
+      "empty": {
+        "kind": "method",
+        "name": "empty",
+        "slug": "empty",
+        "params": "",
+        "signature": "public static ModuleLayer empty()",
+        "returns_type": "ModuleLayer",
+        "static": true,
+        "summary_en": "Returns the <em>empty</em> layer. There are no modules in the empty layer. It has no parents.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "The empty layer",
+        "throws": []
+      },
+      "findLoader": {
+        "kind": "method",
+        "name": "findLoader",
+        "slug": "findLoader",
+        "params": "String",
+        "signature": "public ClassLoader findLoader(String)",
+        "returns_type": "ClassLoader",
+        "static": false,
+        "summary_en": "Returns the ClassLoader for the module with the given name. If a module of the given name is not in this layer then the #parents() parent layers are searched in the manner specified by findModule.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "name",
+            "doc": "The name of the module to find"
+          }
+        ],
+        "returns": "The ClassLoader that the module is defined to",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if a module of the given name is not defined in this layer or any parent of this layer"
+          }
+        ]
+      },
+      "findModule": {
+        "kind": "method",
+        "name": "findModule",
+        "slug": "findModule",
+        "params": "String",
+        "signature": "public Optional<Module> findModule(String)",
+        "returns_type": "Optional<Module>",
+        "static": false,
+        "summary_en": "Returns the module with the given name in this layer, or if not in this layer, the parent layers. Finding a module in parent layers is equivalent to invoking findModule on each parent, in search order, until the module is found or all parents have been searched. In a <em>tree of layers</em> then this is equivalent to a depth-first search.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "name",
+            "doc": "The name of the module to find"
+          }
+        ],
+        "returns": "The module with the given name or an empty Optional if there isn't a module with this name in this layer or any parent layer",
+        "throws": []
+      },
+      "modules": {
+        "kind": "method",
+        "name": "modules",
+        "slug": "modules",
+        "params": "",
+        "signature": "public Set<Module> modules()",
+        "returns_type": "Set<Module>",
+        "static": false,
+        "summary_en": "Returns an unmodifiable set of the modules in this layer.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "A possibly-empty unmodifiable set of the modules in this layer",
+        "throws": []
+      },
+      "parents": {
+        "kind": "method",
+        "name": "parents",
+        "slug": "parents",
+        "params": "",
+        "signature": "public List<ModuleLayer> parents()",
+        "returns_type": "List<ModuleLayer>",
+        "static": false,
+        "summary_en": "Returns an unmodifiable list of this layer's parents, in search order. If this is the layer then an empty list is returned.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "A possibly-empty unmodifiable list of this layer's parents",
+        "throws": []
+      },
+      "toString": {
+        "kind": "method",
+        "name": "toString",
+        "slug": "toString",
+        "params": "",
+        "signature": "public String toString()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns a string describing this module layer.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "A possibly empty string describing this module layer",
+        "throws": []
+      },
+      "Controller": {
+        "kind": "nested",
+        "name": "Controller",
+        "slug": "Controller",
+        "params": "",
+        "signature": "public static final class Controller",
+        "returns_type": "class",
+        "static": true,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "declaration": "public static final class Controller"
+      }
+    }
+  },
+  "java.lang.ProcessHandle": {
+    "simple": "ProcessHandle",
+    "kind": "interface",
+    "declaration": "public interface ProcessHandle extends java.lang.Comparable<java.lang.ProcessHandle>",
+    "since": "9",
+    "java8": false,
+    "summary_en": "ProcessHandle identifies and provides control of native processes. Each individual process can be monitored for liveness, list its children, get information about the process or destroy it. By comparison, Process instances were started by the current process and additionally provide access to the process input, output, and error streams. <p> The native process ID is an identification number that the operating system assigns to the process. The range for process id values is dependent on the operating system. For example, an embedded system might use a 16-bit value. Status information about a process is retrieved from the native system and may change asynchronously; processes may be created or terminate spontaneously. The time between when a process terminates and the process id is reused for a new process is unpredictable. Race conditions can exist between checking the status of a process and acting upon it. When using ProcessHandles avoid assumptions about the liveness or identity of the underlying process. <p> Each ProcessHandle identifies and allows control of a process in the native system. ProcessHandles are returned from the factory methods #current(), #of(long), #children, #descendants, #parent() and #allProcesses(). <p> The Process instances created by ProcessBuilder can be queried for a ProcessHandle that provides information about the Process. ProcessHandle references should not be freely distributed. <p> A java.util.concurrent.CompletableFuture available from #onExit can be used to wait for process termination, and possibly trigger dependent actions. <p> The ability to control processes may be restricted by the native system, ProcessHandle provides no more access to, or control over, the native process than would be allowed by a native application.",
+    "members": {
+      "allProcesses": {
+        "kind": "method",
+        "name": "allProcesses",
+        "slug": "allProcesses",
+        "params": "",
+        "signature": "public static Stream<ProcessHandle> allProcesses()",
+        "returns_type": "Stream<ProcessHandle>",
+        "static": true,
+        "summary_en": "Returns a snapshot of the descendants of the process. The descendants of a process are the children of the process plus the descendants of those children, recursively. Typically, a process that is alive has no children. <p> <em>Note that processes are created and terminate asynchronously. There is no guarantee that a process is alive. </em>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a sequential Stream of ProcessHandles for processes that are descendants of the process",
+        "throws": []
+      },
+      "children": {
+        "kind": "method",
+        "name": "children",
+        "slug": "children",
+        "params": "",
+        "signature": "public abstract Stream<ProcessHandle> children()",
+        "returns_type": "Stream<ProcessHandle>",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "compareTo": {
+        "kind": "method",
+        "name": "compareTo",
+        "slug": "compareTo",
+        "params": "ProcessHandle",
+        "signature": "public abstract int compareTo(ProcessHandle)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "current": {
+        "kind": "method",
+        "name": "current",
+        "slug": "current",
+        "params": "",
+        "signature": "public static ProcessHandle current()",
+        "returns_type": "ProcessHandle",
+        "static": true,
+        "summary_en": "Returns a ProcessHandle for the current process. The ProcessHandle cannot be used to destroy the current process, use System.exit instead.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a ProcessHandle for the current process",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the implementation does not support this operation"
+          }
+        ]
+      },
+      "descendants": {
+        "kind": "method",
+        "name": "descendants",
+        "slug": "descendants",
+        "params": "",
+        "signature": "public abstract Stream<ProcessHandle> descendants()",
+        "returns_type": "Stream<ProcessHandle>",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "destroy": {
+        "kind": "method",
+        "name": "destroy",
+        "slug": "destroy",
+        "params": "",
+        "signature": "public abstract boolean destroy()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "destroyForcibly": {
+        "kind": "method",
+        "name": "destroyForcibly",
+        "slug": "destroyForcibly",
+        "params": "",
+        "signature": "public abstract boolean destroyForcibly()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "equals": {
+        "kind": "method",
+        "name": "equals",
+        "slug": "equals",
+        "params": "Object",
+        "signature": "public abstract boolean equals(Object)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "hashCode": {
+        "kind": "method",
+        "name": "hashCode",
+        "slug": "hashCode",
+        "params": "",
+        "signature": "public abstract int hashCode()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "info": {
+        "kind": "method",
+        "name": "info",
+        "slug": "info",
+        "params": "",
+        "signature": "public abstract ProcessHandle.Info info()",
+        "returns_type": "ProcessHandle.Info",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "isAlive": {
+        "kind": "method",
+        "name": "isAlive",
+        "slug": "isAlive",
+        "params": "",
+        "signature": "public abstract boolean isAlive()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "of": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of",
+        "params": "long",
+        "signature": "public static Optional<ProcessHandle> of(long)",
+        "returns_type": "Optional<ProcessHandle>",
+        "static": true,
+        "summary_en": "Returns the native process ID of the process. The native process ID is an identification number that the operating system assigns to the process. The operating system may reuse the process ID after a process terminates. Use equals or compareTo to compare ProcessHandles.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the native process ID of the process",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the implementation does not support this operation"
+          }
+        ]
+      },
+      "onExit": {
+        "kind": "method",
+        "name": "onExit",
+        "slug": "onExit",
+        "params": "",
+        "signature": "public abstract CompletableFuture<ProcessHandle> onExit()",
+        "returns_type": "CompletableFuture<ProcessHandle>",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "parent": {
+        "kind": "method",
+        "name": "parent",
+        "slug": "parent",
+        "params": "",
+        "signature": "public abstract Optional<ProcessHandle> parent()",
+        "returns_type": "Optional<ProcessHandle>",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "pid": {
+        "kind": "method",
+        "name": "pid",
+        "slug": "pid",
+        "params": "",
+        "signature": "public abstract long pid()",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "supportsNormalTermination": {
+        "kind": "method",
+        "name": "supportsNormalTermination",
+        "slug": "supportsNormalTermination",
+        "params": "",
+        "signature": "public abstract boolean supportsNormalTermination()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "Info": {
+        "kind": "nested",
+        "name": "Info",
+        "slug": "Info",
+        "params": "",
+        "signature": "public static interface Info",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Info"
+      }
+    }
+  },
+  "java.lang.Record": {
+    "simple": "Record",
+    "kind": "class",
+    "declaration": "public abstract class Record",
+    "since": "16",
+    "java8": false,
+    "summary_en": "This is the common base class of all Java language record classes. <p>More information about records, including descriptions of the implicitly declared methods synthesized by the compiler, can be found in section 8.10 of <cite>The Java Language Specification</cite>. <p>A <em>record class</em> is a shallowly immutable, transparent carrier for a fixed set of values, called the <em>record components</em>. The Java language provides concise syntax for declaring record classes, whereby the record components are declared in the record header. The list of record components declared in the record header form the <em>record descriptor</em>. <p>A record class has the following mandated members: a <em>canonical constructor</em>, which must provide at least as much access as the record class and whose descriptor is the same as the record descriptor; a private final field corresponding to each component, whose name and type are the same as that of the component; a public accessor method corresponding to each component, whose name and return type are the same as that of the component. If not explicitly declared in the body of the record, implicit implementations for these members are provided. <p>The implicit declaration of the canonical constructor has the same accessibility as the record class and initializes the component fields from the corresponding constructor arguments. The implicit declaration of the accessor methods returns the value of the corresponding component field. The implicit declaration of the Object#equals(Object), Object#hashCode(), and Object#toString() methods are derived from all of the component fields. <p>The primary reasons to provide an explicit declaration for the canonical constructor or accessor methods are to validate constructor arguments, perform defensive copies on mutable components, or normalize groups of components (such as reducing a rational number to lowest terms.) <p>For all record classes, the following invariant must hold: if a record R's components are c1, c2, ... cn, then if a record instance is copied as follows: <pre> R copy = new R(r.c1(), r.c2(), ..., r.cn()); </pre> then it must be the case that r.equals(copy).",
+    "members": {
+      "Record": {
+        "kind": "constructor",
+        "name": "Record",
+        "slug": "Record",
+        "params": "",
+        "signature": "protected Record()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This is the common base class of all Java language record classes. <p>More information about records, including descriptions of the implicitly declared methods synthesized by the compiler, can be found in section 8.10 of <cite>The Java Language Specification</cite>. <p>A <em>record class</em> is a shallowly immutable, transparent carrier for a fixed set of values, called the <em>record components</em>. The Java language provides concise syntax for declaring record classes, whereby the record components are declared in the record header. The list of record components declared in the record header form the <em>record descriptor</em>. <p>A record class has the following mandated members: a <em>canonical constructor</em>, which must provide at least as much access as the record class and whose descriptor is the same as the record descriptor; a private final field corresponding to each component, whose name and type are the same as that of the component; a public accessor method corresponding to each component, whose name and return type are the same as that of the component. If not explicitly declared in the body of the record, implicit implementations for these members are provided. <p>The implicit declaration of the canonical constructor has the same accessibility as the record class and initializes the component fields from the corresponding constructor arguments. The implicit declaration of the accessor methods returns the value of the corresponding component field. The implicit declaration of the Object#equals(Object), Object#hashCode(), and Object#toString() methods are derived from all of the component fields. <p>The primary reasons to provide an explicit declaration for the canonical constructor or accessor methods are to validate constructor arguments, perform defensive copies on mutable components, or normalize groups of components (such as reducing a rational number to lowest terms.) <p>For all record classes, the following invariant must hold: if a record R's components are c1, c2, ... cn, then if a record instance is copied as follows: <pre> R copy = new R(r.c1(), r.c2(), ..., r.cn()); </pre> then it must be the case that r.equals(copy).",
+        "since": "16",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "equals": {
+        "kind": "method",
+        "name": "equals",
+        "slug": "equals",
+        "params": "Object",
+        "signature": "public abstract boolean equals(Object)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "16",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "hashCode": {
+        "kind": "method",
+        "name": "hashCode",
+        "slug": "hashCode",
+        "params": "",
+        "signature": "public abstract int hashCode()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "",
+        "since": "16",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "toString": {
+        "kind": "method",
+        "name": "toString",
+        "slug": "toString",
+        "params": "",
+        "signature": "public abstract String toString()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "",
+        "since": "16",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      }
+    }
+  },
+  "java.lang.ScopedValue": {
+    "simple": "ScopedValue",
+    "kind": "class",
+    "declaration": "public final class ScopedValue<T>",
+    "since": "25",
+    "java8": false,
+    "summary_en": "A value that may be safely and efficiently shared to methods without using method parameters. <p> In the Java programming language, data is usually passed to a method by means of a method parameter. The data may need to be passed through a sequence of many methods to get to the method that makes use of the data. Every method in the sequence of calls needs to declare the parameter and every method has access to the data. ScopedValue provides a means to pass data to a faraway method (typically a <em>callback</em>) without using method parameters. In effect, a ScopedValue is an <em>implicit method parameter</em>. It is \"as if\" every method in a sequence of calls has an additional parameter. None of the methods declare the parameter and only the methods that have access to the ScopedValue object can access its value (the data). ScopedValue makes it possible to securely pass data from a <em>caller</em> to a faraway <em>callee</em> through a sequence of intermediate methods that do not declare a parameter for the data and have no access to the data. <p> The ScopedValue API works by executing a method with a ScopedValue object <em>bound</em> to some value for the bounded period of execution of a method. The method may invoke another method, which in turn may invoke another. The unfolding execution of the methods define a <em>dynamic scope</em>. Code in these methods with access to the ScopedValue object may read its value. The ScopedValue object reverts to being <em>unbound</em> when the original method completes normally or with an exception. The ScopedValue API supports executing a Runnable, or CallableOp with a ScopedValue bound to a value. <p> Consider the following example with a scoped value \"NAME\" bound to the value \"duke\" for the execution of a Runnable's run method. The run method, in turn, invokes a method doSomething. {@snippet lang=java : // @link substring=\"newInstance\" target=\"#newInstance\" : private static final ScopedValue<String> NAME = ScopedValue.newInstance(); // @link substring=\"run\" target=\"Carrier#run(Runnable)\" : ScopedValue.where(NAME, \"duke\").run(() -> doSomething()); } Code executed directly or indirectly by doSomething, with access to the field NAME, can invoke NAME.get() to read the value \"duke\". NAME is bound while executing the run method. It reverts to being unbound when the run method completes. <p> The example using run invokes a method that does not return a result. The call method can be used to invoke a method that returns a result. ScopedValue defines the Object) method for cases where multiple mappings (of ScopedValue to value) are accumulated in advance of calling a method with all ScopedValues bound to their value. <h2>Bindings are per-thread</h2> A ScopedValue binding to a value is per-thread. Invoking run executes a method with a ScopedValue bound to a value for the current thread. The get method returns the value bound for the current thread. <p> In the example, if code executed by one thread invokes this: {@snippet lang=java : ScopedValue.where(NAME, \"duke1\").run(() -> doSomething()); } and code executed by another thread invokes: {@snippet lang=java : ScopedValue.where(NAME, \"duke2\").run(() -> doSomething()); } then code in doSomething (or any method that it calls) invoking NAME.get() will read the value \"duke1\" or \"duke2\", depending on which thread is executing. <h2>Scoped values as capabilities</h2> A ScopedValue object should be treated as a <em>capability</em> or a key to access its value when the ScopedValue is bound. Secure usage depends on access control (see <cite>The Java Virtual Machine Specification</cite>, Section {@jvms 5.4.4}) and taking care to not share the ScopedValue object. In many cases, a ScopedValue will be declared in a final and static field so that it is only accessible to code in a single class (or nest). <h2><a id=\"rebind\">Rebinding</a></h2> The ScopedValue API allows a new binding to be established for <em>nested dynamic scopes</em>. This is known as <em>rebinding</em>. A ScopedValue that is bound to a value may be bound to a new value for the bounded execution of a new method. The unfolding execution of code executed by that method defines the nested dynamic scope. When the method completes, the value of the ScopedValue reverts to its previous value. <p> In the above example, suppose that code executed by doSomething binds NAME to a new value with: {@snippet lang=java : ScopedValue.where(NAME, \"duchess\").run(() -> doMore()); } Code executed directly or indirectly by doMore() that invokes NAME.get() will read the value \"duchess\". When doMore() completes then the value of NAME reverts to \"duke\". <h2><a id=\"inheritance\">Inheritance</a></h2> ScopedValue supports sharing across threads. This sharing is limited to structured cases where child threads are started and terminate within the bounded period of execution by a parent thread. When using a StructuredTaskScope, scoped value bindings are <em>captured</em> when creating a StructuredTaskScope and inherited by all threads started in that task scope with the fork method. <p> A ScopedValue that is shared across threads requires that the value be an immutable object or for all access to the value to be appropriately synchronized. <p> In the following example, the ScopedValue NAME is bound to the value \"duke\" for the execution of a runnable operation. The code in the run method creates a StructuredTaskScope that forks three tasks. Code executed directly or indirectly by these threads running childTask1(), childTask2(), and childTask3() that invokes NAME.get() will read the value \"duke\". {@snippet lang=java : private static final ScopedValue<String> NAME = ScopedValue.newInstance(); ScopedValue.where(NAME, \"duke\").run(() -> { try (var scope = new StructuredTaskScope<String>()) { // @link substring=\"fork\" target=\"StructuredTaskScope#fork(java.util.concurrent.Callable)\" : scope.fork(() -> childTask1()); scope.fork(() -> childTask2()); scope.fork(() -> childTask3()); // @link substring=\"join\" target=\"StructuredTaskScope#join()\" : scope.join(); .. } }); } <p> Unless otherwise specified, passing a null argument to a method in this class will cause a NullPointerException to be thrown.",
+    "members": {
+      "get": {
+        "kind": "method",
+        "name": "get",
+        "slug": "get",
+        "params": "",
+        "signature": "public T get()",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "{@return the value of the scoped value if bound in the current thread}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if the scoped value is not bound"
+          }
+        ]
+      },
+      "hashCode": {
+        "kind": "method",
+        "name": "hashCode",
+        "slug": "hashCode",
+        "params": "",
+        "signature": "public int hashCode()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "A value that may be safely and efficiently shared to methods without using method parameters. <p> In the Java programming language, data is usually passed to a method by means of a method parameter. The data may need to be passed through a sequence of many methods to get to the method that makes use of the data. Every method in the sequence of calls needs to declare the parameter and every method has access to the data. ScopedValue provides a means to pass data to a faraway method (typically a <em>callback</em>) without using method parameters. In effect, a ScopedValue is an <em>implicit method parameter</em>. It is \"as if\" every method in a sequence of calls has an additional parameter. None of the methods declare the parameter and only the methods that have access to the ScopedValue object can access its value (the data). ScopedValue makes it possible to securely pass data from a <em>caller</em> to a faraway <em>callee</em> through a sequence of intermediate methods that do not declare a parameter for the data and have no access to the data. <p> The ScopedValue API works by executing a method with a ScopedValue object <em>bound</em> to some value for the bounded period of execution of a method. The method may invoke another method, which in turn may invoke another. The unfolding execution of the methods define a <em>dynamic scope</em>. Code in these methods with access to the ScopedValue object may read its value. The ScopedValue object reverts to being <em>unbound</em> when the original method completes normally or with an exception. The ScopedValue API supports executing a Runnable, or CallableOp with a ScopedValue bound to a value. <p> Consider the following example with a scoped value \"NAME\" bound to the value \"duke\" for the execution of a Runnable's run method. The run method, in turn, invokes a method doSomething. {@snippet lang=java : // @link substring=\"newInstance\" target=\"#newInstance\" : private static final ScopedValue<String> NAME = ScopedValue.newInstance(); // @link substring=\"run\" target=\"Carrier#run(Runnable)\" : ScopedValue.where(NAME, \"duke\").run(() -> doSomething()); } Code executed directly or indirectly by doSomething, with access to the field NAME, can invoke NAME.get() to read the value \"duke\". NAME is bound while executing the run method. It reverts to being unbound when the run method completes. <p> The example using run invokes a method that does not return a result. The call method can be used to invoke a method that returns a result. ScopedValue defines the Object) method for cases where multiple mappings (of ScopedValue to value) are accumulated in advance of calling a method with all ScopedValues bound to their value. <h2>Bindings are per-thread</h2> A ScopedValue binding to a value is per-thread. Invoking run executes a method with a ScopedValue bound to a value for the current thread. The get method returns the value bound for the current thread. <p> In the example, if code executed by one thread invokes this: {@snippet lang=java : ScopedValue.where(NAME, \"duke1\").run(() -> doSomething()); } and code executed by another thread invokes: {@snippet lang=java : ScopedValue.where(NAME, \"duke2\").run(() -> doSomething()); } then code in doSomething (or any method that it calls) invoking NAME.get() will read the value \"duke1\" or \"duke2\", depending on which thread is executing. <h2>Scoped values as capabilities</h2> A ScopedValue object should be treated as a <em>capability</em> or a key to access its value when the ScopedValue is bound. Secure usage depends on access control (see <cite>The Java Virtual Machine Specification</cite>, Section {@jvms 5.4.4}) and taking care to not share the ScopedValue object. In many cases, a ScopedValue will be declared in a final and static field so that it is only accessible to code in a single class (or nest). <h2><a id=\"rebind\">Rebinding</a></h2> The ScopedValue API allows a new binding to be established for <em>nested dynamic scopes</em>. This is known as <em>rebinding</em>. A ScopedValue that is bound to a value may be bound to a new value for the bounded execution of a new method. The unfolding execution of code executed by that method defines the nested dynamic scope. When the method completes, the value of the ScopedValue reverts to its previous value. <p> In the above example, suppose that code executed by doSomething binds NAME to a new value with: {@snippet lang=java : ScopedValue.where(NAME, \"duchess\").run(() -> doMore()); } Code executed directly or indirectly by doMore() that invokes NAME.get() will read the value \"duchess\". When doMore() completes then the value of NAME reverts to \"duke\". <h2><a id=\"inheritance\">Inheritance</a></h2> ScopedValue supports sharing across threads. This sharing is limited to structured cases where child threads are started and terminate within the bounded period of execution by a parent thread. When using a StructuredTaskScope, scoped value bindings are <em>captured</em> when creating a StructuredTaskScope and inherited by all threads started in that task scope with the fork method. <p> A ScopedValue that is shared across threads requires that the value be an immutable object or for all access to the value to be appropriately synchronized. <p> In the following example, the ScopedValue NAME is bound to the value \"duke\" for the execution of a runnable operation. The code in the run method creates a StructuredTaskScope that forks three tasks. Code executed directly or indirectly by these threads running childTask1(), childTask2(), and childTask3() that invokes NAME.get() will read the value \"duke\". {@snippet lang=java : private static final ScopedValue<String> NAME = ScopedValue.newInstance(); ScopedValue.where(NAME, \"duke\").run(() -> { try (var scope = new StructuredTaskScope<String>()) { // @link substring=\"fork\" target=\"StructuredTaskScope#fork(java.util.concurrent.Callable)\" : scope.fork(() -> childTask1()); scope.fork(() -> childTask2()); scope.fork(() -> childTask3()); // @link substring=\"join\" target=\"StructuredTaskScope#join()\" : scope.join(); .. } }); } <p> Unless otherwise specified, passing a null argument to a method in this class will cause a NullPointerException to be thrown.",
+        "since": "21",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the value"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "isBound": {
+        "kind": "method",
+        "name": "isBound",
+        "slug": "isBound",
+        "params": "",
+        "signature": "public boolean isBound()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "{@return true if this scoped value is bound in the current thread}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "newInstance": {
+        "kind": "method",
+        "name": "newInstance",
+        "slug": "newInstance",
+        "params": "",
+        "signature": "public static ScopedValue<T> newInstance()",
+        "returns_type": "ScopedValue<T>",
+        "static": true,
+        "summary_en": "Creates a scoped value that is initially unbound for all threads.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the value"
+          }
+        ],
+        "returns": "a new ScopedValue",
+        "throws": []
+      },
+      "orElse": {
+        "kind": "method",
+        "name": "orElse",
+        "slug": "orElse",
+        "params": "T",
+        "signature": "public T orElse(T)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "Returns the value of this scoped value if bound in the current thread, otherwise returns other.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "the value to return if not bound, can be null"
+          }
+        ],
+        "returns": "the value of the scoped value if bound, otherwise other",
+        "throws": []
+      },
+      "orElseThrow": {
+        "kind": "method",
+        "name": "orElseThrow",
+        "slug": "orElseThrow",
+        "params": "java.util.function.Supplier<? extends X>",
+        "signature": "public T orElseThrow(java.util.function.Supplier<? extends X>)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "Returns the value of this scoped value if bound in the current thread, otherwise throws an exception produced by the exception supplying function.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<X>",
+            "doc": "the type of the exception that may be thrown"
+          },
+          {
+            "name": "exceptionSupplier",
+            "doc": "the supplying function that produces the exception to throw"
+          }
+        ],
+        "returns": "the value of the scoped value if bound in the current thread",
+        "throws": [
+          {
+            "type": "X",
+            "doc": "if the scoped value is not bound in the current thread"
+          }
+        ]
+      },
+      "where": {
+        "kind": "method",
+        "name": "where",
+        "slug": "where",
+        "params": "ScopedValue<T>, T",
+        "signature": "public static ScopedValue.Carrier where(ScopedValue<T>, T)",
+        "returns_type": "ScopedValue.Carrier",
+        "static": true,
+        "summary_en": "Returns a new Carrier with the mappings from this carrier plus a new mapping from key to value. If this carrier already has a mapping for the scoped value key then it will map to the new value. The current carrier is immutable, so it is not changed by this method.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the ScopedValue key"
+          },
+          {
+            "name": "value",
+            "doc": "the value, can be null"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of the value"
+          }
+        ],
+        "returns": "a new Carrier with the mappings from this carrier plus the new mapping",
+        "throws": []
+      },
+      "CallableOp": {
+        "kind": "nested",
+        "name": "CallableOp",
+        "slug": "CallableOp",
+        "params": "",
+        "signature": "public static interface CallableOp<T, X>",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface CallableOp<T, X>"
+      },
+      "Carrier": {
+        "kind": "nested",
+        "name": "Carrier",
+        "slug": "Carrier",
+        "params": "",
+        "signature": "public static final class Carrier",
+        "returns_type": "class",
+        "static": true,
+        "summary_en": "",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "declaration": "public static final class Carrier"
+      }
+    }
+  },
+  "java.lang.StackWalker": {
+    "simple": "StackWalker",
+    "kind": "class",
+    "declaration": "public final class StackWalker",
+    "since": "9",
+    "java8": false,
+    "summary_en": "A stack walker. <p> The walk method opens a sequential stream of StackFrames for the current thread and then applies the given function to walk the StackFrame stream. The stream reports stack frame elements in order, from the top most frame that represents the execution point at which the stack was generated to the bottom most frame. The StackFrame stream is closed when the walk method returns. If an attempt is made to reuse the closed stream, IllegalStateException will be thrown. <p> options</em> configure the stack frame information obtained by a StackWalker. By default, the class name and method information are collected but not the reference. The method information can be dropped via the Option#DROP_METHOD_INFO DROP_METHOD_INFO option. The Class object can be retained for access via the RETAIN_CLASS_REFERENCE option. Stack frames of the reflection API and implementation classes are hidden by default. <p> StackWalker is thread-safe. Multiple threads can share a single StackWalker object to traverse its own stack.",
+    "members": {
+      "forEach": {
+        "kind": "method",
+        "name": "forEach",
+        "slug": "forEach",
+        "params": "java.util.function.Consumer<? super java.lang.StackWalker.StackFrame>",
+        "signature": "public void forEach(java.util.function.Consumer<? super java.lang.StackWalker.StackFrame>)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Performs the given action on each element of StackFrame stream of the current thread, traversing from the top frame of the stack, which is the method calling this forEach method. <p> This method is equivalent to calling <blockquote> walk(s -> { s.forEach(action); return null; );} </blockquote>",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "an action to be performed on each StackFrame of the stack of the current thread"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "getCallerClass": {
+        "kind": "method",
+        "name": "getCallerClass",
+        "slug": "getCallerClass",
+        "params": "",
+        "signature": "public Class<?> getCallerClass()",
+        "returns_type": "Class<?>",
+        "static": false,
+        "summary_en": "Gets the Class object of the caller who invoked the method that invoked getCallerClass. <p> This method filters frames, java.lang.invoke.MethodHandle, and frames regardless of the SHOW_REFLECT_FRAMES and SHOW_HIDDEN_FRAMES options this StackWalker has been configured with. <p> This method should be called when a caller frame is present. If it is called from the bottom most frame on the stack, IllegalCallerException will be thrown. <p> This method throws UnsupportedOperationException if this StackWalker is not configured with the RETAIN_CLASS_REFERENCE option.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "Class object of the caller's caller invoking this method.",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this StackWalker is not configured with Option.RETAIN_CLASS_REFERENCE."
+          },
+          {
+            "type": "IllegalCallerException",
+            "doc": "if there is no caller frame, i.e. when this getCallerClass method is called from a method which is the last frame on the stack."
+          }
+        ]
+      },
+      "getInstance": {
+        "kind": "method",
+        "name": "getInstance",
+        "slug": "getInstance",
+        "params": "",
+        "signature": "public static StackWalker getInstance()",
+        "returns_type": "StackWalker",
+        "static": true,
+        "summary_en": "Returns a StackWalker instance. <p> This StackWalker is configured to skip all frames and no reference is retained.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a StackWalker configured to skip all frames and no reference is retained.",
+        "throws": []
+      },
+      "getInstance-StackWalkerOption": {
+        "kind": "method",
+        "name": "getInstance",
+        "slug": "getInstance-StackWalkerOption",
+        "params": "StackWalker.Option",
+        "signature": "public static StackWalker getInstance(StackWalker.Option)",
+        "returns_type": "StackWalker",
+        "static": true,
+        "summary_en": "Returns a StackWalker instance with the given option specifying the stack frame information it can access.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "option",
+            "doc": "option"
+          }
+        ],
+        "returns": "a StackWalker configured with the given option",
+        "throws": []
+      },
+      "getInstance-Set": {
+        "kind": "method",
+        "name": "getInstance",
+        "slug": "getInstance-Set",
+        "params": "java.util.Set<java.lang.StackWalker.Option>",
+        "signature": "public static StackWalker getInstance(java.util.Set<java.lang.StackWalker.Option>)",
+        "returns_type": "StackWalker",
+        "static": true,
+        "summary_en": "Returns a StackWalker instance with the given options specifying the stack frame information it can access. <p> If the given options is empty, this StackWalker is configured to skip all frames and no reference is retained.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "options",
+            "doc": "options"
+          }
+        ],
+        "returns": "a StackWalker configured with the given options",
+        "throws": []
+      },
+      "getInstance-Set-int": {
+        "kind": "method",
+        "name": "getInstance",
+        "slug": "getInstance-Set-int",
+        "params": "java.util.Set<java.lang.StackWalker.Option>, int",
+        "signature": "public static StackWalker getInstance(java.util.Set<java.lang.StackWalker.Option>, int)",
+        "returns_type": "StackWalker",
+        "static": true,
+        "summary_en": "Returns a StackWalker instance with the given options specifying the stack frame information it can access. <p> If the given options is empty, this StackWalker is configured to skip all frames and no reference is retained. <p> The estimateDepth specifies the estimate number of stack frames this StackWalker will traverse that the StackWalker could use as a hint for the buffer size.",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "options",
+            "doc": "options"
+          },
+          {
+            "name": "estimateDepth",
+            "doc": "Estimate number of stack frames to be traversed."
+          }
+        ],
+        "returns": "a StackWalker configured with the given options",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if estimateDepth <= 0"
+          }
+        ]
+      },
+      "walk": {
+        "kind": "method",
+        "name": "walk",
+        "slug": "walk",
+        "params": "java.util.function.Function<? super java.util.stream.Stream<java.lang.StackWalker.StackFrame>, ? extends T>",
+        "signature": "public T walk(java.util.function.Function<? super java.util.stream.Stream<java.lang.StackWalker.StackFrame>, ? extends T>)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "Option": {
+        "kind": "nested",
+        "name": "Option",
+        "slug": "Option",
+        "params": "",
+        "signature": "public static final enum Option",
+        "returns_type": "enum",
+        "static": true,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "declaration": "public static final enum Option"
+      },
+      "StackFrame": {
+        "kind": "nested",
+        "name": "StackFrame",
+        "slug": "StackFrame",
+        "params": "",
+        "signature": "public static interface StackFrame",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "",
+        "since": "9",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface StackFrame"
+      }
+    }
+  },
+  "java.lang.WrongThreadException": {
+    "simple": "WrongThreadException",
+    "kind": "class",
+    "declaration": "public final class WrongThreadException extends RuntimeException",
+    "since": "14",
+    "java8": false,
+    "summary_en": "Thrown to indicate that a method has been called on the wrong thread.",
+    "members": {
+      "WrongThreadException": {
+        "kind": "constructor",
+        "name": "WrongThreadException",
+        "slug": "WrongThreadException",
+        "params": "",
+        "signature": "public WrongThreadException()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Thrown to indicate that a method has been called on the wrong thread.",
+        "since": "19",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "WrongThreadException-String": {
+        "kind": "constructor",
+        "name": "WrongThreadException",
+        "slug": "WrongThreadException-String",
+        "params": "String",
+        "signature": "public WrongThreadException(String)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a WrongThreadException with the given detail message.",
+        "since": "14",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the String that contains a detailed message, can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "WrongThreadException-String-Throwable": {
+        "kind": "constructor",
+        "name": "WrongThreadException",
+        "slug": "WrongThreadException-String-Throwable",
+        "params": "String, Throwable",
+        "signature": "public WrongThreadException(String, Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a WrongThreadException with the given detail message and cause.",
+        "since": "14",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "message",
+            "doc": "the detail message, can be null"
+          },
+          {
+            "name": "cause",
+            "doc": "the cause, can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "WrongThreadException-Throwable": {
+        "kind": "constructor",
+        "name": "WrongThreadException",
+        "slug": "WrongThreadException-Throwable",
+        "params": "Throwable",
+        "signature": "public WrongThreadException(Throwable)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a WrongThreadException with the given cause and a detail message of (cause==null ? null : cause.toString()) (which typically contains the class and detail message of cause).",
+        "since": "14",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cause",
+            "doc": "the cause, can be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      }
+    }
+  }
+}

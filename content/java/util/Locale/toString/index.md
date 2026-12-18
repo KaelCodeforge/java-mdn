@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `toString` 是实例方法，不接收参数，返回 `String`。
 
 ```java
-public String toString()
+public final String toString()
 ```
 
 > 规范原文：Returns a string representation of this Locale object, consisting of language, country, variant, script, and extensions as below: &lt;blockquote&gt; language + "_" + country + "_" + (variant + "_#" | "#") + script + "-" + extensions &lt;/blockquote&gt; Language is always lower case, country is always upper case, script is always title case, and extensions are always lower case. Extensions and priv…

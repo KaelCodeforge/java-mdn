@@ -1,20 +1,16 @@
 ---
-title: Builder()
+title: Builder
 compat: java.util.stream.IntStream#Builder
 generated: true
 ---
 
-# Builder()
+# Builder
 
-`IntStream` 的 `Builder` 是静态方法，不接收参数，返回 `interface`。
+`IntStream` 里声明的嵌套接口 `Builder`。
 
 ```java
-public static abstract interface Builder()
+public static interface Builder extends java.util.function.IntConsumer
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 

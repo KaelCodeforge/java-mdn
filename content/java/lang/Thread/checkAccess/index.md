@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `checkAccess` 是实例方法，不接收参数。
 
 ```java
-public void checkAccess()
+public final void checkAccess()
 ```
 
 > 规范原文：Determines if the currently running thread has permission to modify this thread. If there is a security manager, its checkAccess method is called with this thread as its argument. This may result in throwing a SecurityException
@@ -31,5 +31,5 @@ public void checkAccess()
 ## 参见
 
 - {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#countStackFrames}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Thread#clone}} —— 同类的方法，放在一起看更清楚
 - [`Thread`](../index.md) —— 这个类型的全部成员

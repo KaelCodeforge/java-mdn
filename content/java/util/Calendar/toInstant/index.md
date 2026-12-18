@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `toInstant` 是实例方法，不接收参数，返回 `Instant`。
 
 ```java
-public Instant toInstant()
+public final Instant toInstant()
 ```
 
 > 规范原文：Converts this object to an Instant. The conversion creates an Instant that represents the same point on the time-line as this Calendar

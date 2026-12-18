@@ -29,5 +29,5 @@ public Object clone()
 ## 参见
 
 - {{Jref java.util.GregorianCalendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.GregorianCalendar#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.GregorianCalendar#computeFields}} —— 同类的方法，放在一起看更清楚
 - [`GregorianCalendar`](../index.md) —— 这个类型的全部成员

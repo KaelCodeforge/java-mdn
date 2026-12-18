@@ -30,5 +30,6 @@ an Enumeration of the keys contained in this ResourceBundle and its parent bundl
 
 ## 参见
 
+- {{Jref java.util.ListResourceBundle#getContents}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.util.ListResourceBundle#handleGetObject}} —— 同类的方法，放在一起看更清楚
 - [`ListResourceBundle`](../index.md) —— 这个类型的全部成员

@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setName` 是实例方法，接收 1 个参数。
 
 ```java
-public void setName(String name)
+public final void setName(String name)
 ```
 
 > 规范原文：Changes the name of this thread to be equal to the argument name. First the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException

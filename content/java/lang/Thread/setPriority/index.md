@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `setPriority` 是实例方法，接收 1 个参数。
 
 ```java
-public void setPriority(int newPriority)
+public final void setPriority(int newPriority)
 ```
 
 > 规范原文：Changes the priority of this thread. First the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException. Otherwise, the priority of this thread is set to the smaller of the specified newPriority and the maximum permitted priority of the thread's thread group

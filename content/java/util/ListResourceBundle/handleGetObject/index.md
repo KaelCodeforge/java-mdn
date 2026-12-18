@@ -9,7 +9,7 @@ generated: true
 `ListResourceBundle` 的 `handleGetObject` 是实例方法，接收 1 个参数，返回 `Object`。
 
 ```java
-public Object handleGetObject(String key)
+public final Object handleGetObject(String string)
 ```
 
 ## 参数
@@ -17,7 +17,7 @@ public Object handleGetObject(String key)
 *参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
-<dt><code>key</code></dt>
+<dt><code>string</code></dt>
 <dd>javadoc 里没有这个参数的说明。</dd>
 </dl>
 
@@ -37,5 +37,6 @@ public Object handleGetObject(String key)
 
 ## 参见
 
+- {{Jref java.util.ListResourceBundle#getContents}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.util.ListResourceBundle#getKeys}} —— 同类的方法，放在一起看更清楚
 - [`ListResourceBundle`](../index.md) —— 这个类型的全部成员

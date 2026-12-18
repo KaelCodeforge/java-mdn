@@ -1,20 +1,16 @@
 ---
-title: UnicodeScript()
+title: UnicodeScript
 compat: java.lang.Character#UnicodeScript
 generated: true
 ---
 
-# UnicodeScript()
+# UnicodeScript
 
-`Character` 的 `UnicodeScript` 是静态方法，不接收参数，返回 `enum`。
+`Character` 里声明的嵌套枚举 `UnicodeScript`。
 
 ```java
-public static enum UnicodeScript()
+public static final enum UnicodeScript
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static enum UnicodeScript()
 
 ## 参见
 
-- {{Jref java.lang.Character#Subset}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.lang.Character#UnicodeBlock}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.lang.Character#Subset}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.lang.Character#UnicodeBlock}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Character`](../index.md) —— 这个类型的全部成员

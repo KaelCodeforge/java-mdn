@@ -30,6 +30,6 @@ public void clearAssertionStatus()
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#getParent}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#getResource}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#definePackage}} —— 同类的方法，放在一起看更清楚
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

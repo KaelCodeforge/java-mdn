@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `getPriority` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int getPriority()
+public final int getPriority()
 ```
 
 > 规范原文：Returns this thread's priority

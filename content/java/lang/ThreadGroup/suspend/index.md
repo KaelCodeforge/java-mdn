@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `suspend` 是实例方法，不接收参数。
 
 ```java
-public void suspend()
+public final void suspend()
 ```
 
 > 规范原文：Suspends all threads in this thread group. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception. This method then calls the suspend method on all the threads in this thread group and in all of its subgroups

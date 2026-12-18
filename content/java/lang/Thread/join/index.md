@@ -9,9 +9,9 @@ generated: true
 `Thread` 的 `join` 是实例方法，共 3 个重载。
 
 ```java
-public void join()
-public void join(long milliseconds)
-public void join(long milliseconds, int nanoseconds)
+public final void join()
+public final void join(long milliseconds)
+public final void join(long milliseconds, int nanoseconds)
 ```
 
 > 规范原文：Waits for this thread to die. An invocation of this method behaves in exactly the same way as the invocation &lt;blockquote&gt; join(0) &lt;/blockquote&gt;

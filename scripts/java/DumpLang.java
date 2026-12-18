@@ -66,19 +66,22 @@ public class DumpLang {
             }
         });
         for (Constructor<?> m : ctors) {
-            if (!Modifier.isPublic(m.getModifiers())) continue;
+            int mod = m.getModifiers();
+            if (!Modifier.isPublic(mod) && !Modifier.isProtected(mod)) continue;
             members.add(member("constructor", c.getSimpleName(), params(m.getGenericParameterTypes()),
-                    false, false, m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), null));
+                    false, false, m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), null,
+                    false, Modifier.isProtected(mod)));
         }
         Field[] fields = c.getDeclaredFields();
         Arrays.sort(fields, new Comparator<Field>() {
             public int compare(Field a, Field b) { return a.getName().compareTo(b.getName()); }
         });
         for (Field f : fields) {
-            if (!Modifier.isPublic(f.getModifiers())) continue;
-            members.add(member("field", f.getName(), "", Modifier.isStatic(f.getModifiers()),
+            int mod = f.getModifiers();
+            if (!Modifier.isPublic(mod) && !Modifier.isProtected(mod)) continue;
+            members.add(member("field", f.getName(), "", Modifier.isStatic(mod),
                     false, f.isAnnotationPresent(Deprecated.class), false, tidy(f.getGenericType()),
-                    Modifier.isFinal(f.getModifiers())));
+                    Modifier.isFinal(mod), Modifier.isProtected(mod)));
         }
         Method[] methods = c.getDeclaredMethods();
         Arrays.sort(methods, new Comparator<Method>() {
@@ -93,7 +96,8 @@ public class DumpLang {
             }
         });
         for (Method m : methods) {
-            if (!Modifier.isPublic(m.getModifiers())) continue;
+            int mod = m.getModifiers();
+            if (!Modifier.isPublic(mod) && !Modifier.isProtected(mod)) continue;
             if (m.isSynthetic() || m.isBridge()) continue;
             members.add(methodMember(m, declaredIn(c, m)));
         }
@@ -103,9 +107,12 @@ public class DumpLang {
         });
         for (Class<?> n : inner) {
             if (!Modifier.isPublic(n.getModifiers())) continue;
-            members.add(member("nested", n.getSimpleName(), "", Modifier.isStatic(n.getModifiers()),
+            String json = member("nested", n.getSimpleName(), "", Modifier.isStatic(n.getModifiers()),
                     Modifier.isAbstract(n.getModifiers()),
-                    n.isAnnotationPresent(Deprecated.class), false, kindOf(n)));
+                    n.isAnnotationPresent(Deprecated.class), false, kindOf(n));
+            json = json.substring(0, json.length() - 1)
+                    + ", \"declaration\": \"" + esc(nestedDeclaration(n)) + "\"}";
+            members.add(json);
         }
         sb.append("    \"members\": [\n      ").append(join(members)).append("\n    ]\n");
         sb.append("  }");
@@ -141,22 +148,62 @@ public class DumpLang {
 
     /** 方法成员的 JSON：比其它成员多一个 declaredIn（重写来源） */
     private static String methodMember(Method m, String declaredIn) {
+        int mod = m.getModifiers();
         String json = member("method", m.getName(), params(m.getGenericParameterTypes()),
-                Modifier.isStatic(m.getModifiers()), Modifier.isAbstract(m.getModifiers()),
-                m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), tidy(m.getGenericReturnType()));
+                Modifier.isStatic(mod), Modifier.isAbstract(mod),
+                m.isAnnotationPresent(Deprecated.class), m.isVarArgs(), tidy(m.getGenericReturnType()),
+                Modifier.isFinal(mod), Modifier.isProtected(mod));
         if (declaredIn == null) return json;
         return json.substring(0, json.length() - 1)
                 + ", \"declaredIn\": \"" + esc(declaredIn) + "\"}";
     }
 
+    /** 嵌套类型的声明行：public static abstract interface Entry<K, V> extends ... */
+    private static String nestedDeclaration(Class<?> n) {
+        StringBuilder sb = new StringBuilder();
+        int m = n.getModifiers();
+        if (Modifier.isPublic(m)) sb.append("public ");
+        if (Modifier.isProtected(m)) sb.append("protected ");
+        if (Modifier.isStatic(m)) sb.append("static ");
+        if (Modifier.isAbstract(m) && !n.isInterface()) sb.append("abstract ");
+        if (Modifier.isFinal(m)) sb.append("final ");
+        String kw = n.isAnnotation() ? "@interface" : n.isInterface() ? "interface"
+                : n.isEnum() ? "enum" : "class";
+        sb.append(kw).append(' ').append(n.getSimpleName());
+        TypeVariable<?>[] vars = n.getTypeParameters();
+        if (vars.length > 0) {
+            List<String> names = new ArrayList<String>();
+            for (TypeVariable<?> v : vars) names.add(v.getName());
+            sb.append('<').append(join(names)).append('>');
+        }
+        if (n.getGenericSuperclass() != null && !n.isInterface() && !n.isEnum()) {
+            String sup = tidy(n.getGenericSuperclass());
+            if (!sup.equals("Object")) sb.append(" extends ").append(sup);
+        }
+        Type[] ifs = n.getGenericInterfaces();
+        if (ifs.length > 0) {
+            List<String> list = new ArrayList<String>();
+            for (Type t : ifs) list.add(tidy(t));
+            sb.append(n.isInterface() ? " extends " : " implements ").append(join(list));
+        }
+        return sb.toString();
+    }
+
     private static String member(String kind, String name, String params, boolean isStatic,
                                  boolean isAbstract, boolean deprecated, boolean varargs, String returns) {
-        return member(kind, name, params, isStatic, isAbstract, deprecated, varargs, returns, false);
+        return member(kind, name, params, isStatic, isAbstract, deprecated, varargs, returns, false, false);
     }
 
     private static String member(String kind, String name, String params, boolean isStatic,
                                  boolean isAbstract, boolean deprecated, boolean varargs, String returns,
                                  boolean isFinal) {
+        return member(kind, name, params, isStatic, isAbstract, deprecated, varargs, returns,
+                isFinal, false);
+    }
+
+    private static String member(String kind, String name, String params, boolean isStatic,
+                                 boolean isAbstract, boolean deprecated, boolean varargs, String returns,
+                                 boolean isFinal, boolean isProtected) {
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"kind\": \"").append(kind).append("\"");
         sb.append(", \"name\": \"").append(esc(name)).append("\"");
@@ -164,6 +211,7 @@ public class DumpLang {
         if (returns != null) sb.append(", \"returns\": \"").append(esc(returns)).append("\"");
         if (isStatic) sb.append(", \"static\": true");
         if (isAbstract) sb.append(", \"abstract\": true");
+        if (isProtected) sb.append(", \"protected\": true");
         if (varargs) sb.append(", \"varargs\": true");
         if (deprecated) sb.append(", \"deprecated\": true");
         if (isFinal) sb.append(", \"final\": true");

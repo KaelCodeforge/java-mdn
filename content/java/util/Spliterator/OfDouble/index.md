@@ -1,20 +1,16 @@
 ---
-title: OfDouble()
+title: OfDouble
 compat: java.util.Spliterator#OfDouble
 generated: true
 ---
 
-# OfDouble()
+# OfDouble
 
-`Spliterator` 的 `OfDouble` 是静态方法，不接收参数，返回 `interface`。
+`Spliterator` 里声明的嵌套接口 `OfDouble`。
 
 ```java
-public static abstract interface OfDouble()
+public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract interface OfDouble()
 
 ## 参见
 
-- {{Jref java.util.Spliterator#OfInt}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterator#OfLong}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfInt}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterator#OfLong}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterator`](../index.md) —— 这个类型的全部成员

@@ -1,20 +1,16 @@
 ---
-title: Decoder()
+title: Decoder
 compat: java.util.Base64#Decoder
 generated: true
 ---
 
-# Decoder()
+# Decoder
 
-`Base64` 的 `Decoder` 是静态方法，不接收参数，返回 `class`。
+`Base64` 里声明的嵌套类 `Decoder`。
 
 ```java
-public static class Decoder()
+public static class Decoder
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,5 +24,5 @@ public static class Decoder()
 
 ## 参见
 
-- {{Jref java.util.Base64#Encoder}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Base64#Encoder}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Base64`](../index.md) —— 这个类型的全部成员

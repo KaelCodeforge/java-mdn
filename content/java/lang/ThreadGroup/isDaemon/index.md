@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `isDaemon` 是实例方法，不接收参数，返回 `boolean`。
 
 ```java
-public boolean isDaemon()
+public final boolean isDaemon()
 ```
 
 > 规范原文：Tests if this thread group is a daemon thread group. A daemon thread group is automatically destroyed when its last thread is stopped or its last thread group is destroyed

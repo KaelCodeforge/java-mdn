@@ -9,7 +9,7 @@ generated: true
 `DoubleSummaryStatistics` 的 `getMin` 是实例方法，不接收参数，返回 `double`。
 
 ```java
-public double getMin()
+public final double getMin()
 ```
 
 > 规范原文：Returns the minimum recorded value, Double.NaN if any recorded value was NaN or Double.POSITIVE_INFINITY if no values were recorded. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero

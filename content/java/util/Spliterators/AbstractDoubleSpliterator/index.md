@@ -1,20 +1,16 @@
 ---
-title: AbstractDoubleSpliterator()
+title: AbstractDoubleSpliterator
 compat: java.util.Spliterators#AbstractDoubleSpliterator
 generated: true
 ---
 
-# AbstractDoubleSpliterator()
+# AbstractDoubleSpliterator
 
-`Spliterators` 的 `AbstractDoubleSpliterator` 是静态方法，不接收参数，返回 `class`。
+`Spliterators` 里声明的嵌套类 `AbstractDoubleSpliterator`。
 
 ```java
-public static abstract class AbstractDoubleSpliterator()
+public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract class AbstractDoubleSpliterator()
 
 ## 参见
 
-- {{Jref java.util.Spliterators#AbstractIntSpliterator}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterators#AbstractLongSpliterator}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractIntSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractLongSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterators`](../index.md) —— 这个类型的全部成员

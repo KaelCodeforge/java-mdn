@@ -9,7 +9,7 @@ generated: true
 `PriorityQueue` 的 `spliterator` 是实例方法，不接收参数，返回 `Spliterator<E>`。
 
 ```java
-public Spliterator<E> spliterator()
+public final Spliterator<E> spliterator()
 ```
 
 > 规范原文：Creates a &lt;a href="Spliterator.html#binding"&gt;late-binding&lt;/a&gt; and fail-fast Spliterator over the elements in this queue. The Spliterator reports Spliterator#SIZED, Spliterator#SUBSIZED, and Spliterator#NONNULL. Overriding implementations should document the reporting of additional characteristic values

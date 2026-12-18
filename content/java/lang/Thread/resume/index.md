@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `resume` 是实例方法，不接收参数。
 
 ```java
-public void resume()
+public final void resume()
 ```
 
 > 规范原文：Resumes a suspended thread. First, the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException (in the current thread). If the thread is alive but suspended, it is resumed and is permitted to make progress in its execution

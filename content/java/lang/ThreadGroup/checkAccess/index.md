@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `checkAccess` 是实例方法，不接收参数。
 
 ```java
-public void checkAccess()
+public final void checkAccess()
 ```
 
 > 规范原文：Determines if the currently running thread has permission to modify this thread group. If there is a security manager, its checkAccess method is called with this thread group as its argument. This may result in throwing a SecurityException

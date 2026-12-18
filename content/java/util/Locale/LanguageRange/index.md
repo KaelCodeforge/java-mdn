@@ -1,20 +1,16 @@
 ---
-title: LanguageRange()
+title: LanguageRange
 compat: java.util.Locale#LanguageRange
 generated: true
 ---
 
-# LanguageRange()
+# LanguageRange
 
-`Locale` 的 `LanguageRange` 是静态方法，不接收参数，返回 `class`。
+`Locale` 里声明的嵌套类 `LanguageRange`。
 
 ```java
-public static class LanguageRange()
+public static final class LanguageRange
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static class LanguageRange()
 
 ## 参见
 
-- {{Jref java.util.Locale#Builder}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Locale#Category}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Locale#Builder}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Locale#Category}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Locale`](../index.md) —— 这个类型的全部成员

@@ -31,8 +31,8 @@ import paramnames as PN
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 
-KIND_ORDER = {'constructor': 0, 'method': 1, 'field': 2}
-KIND_ZH = {'constructor': '构造器', 'method': '方法', 'field': '字段'}
+KIND_ORDER = {'constructor': 0, 'method': 1, 'field': 2, 'nested': 3}
+KIND_ZH = {'constructor': '构造器', 'method': '方法', 'field': '字段', 'nested': '嵌套类型'}
 SIG_LIMIT = 8
 
 
@@ -66,7 +66,7 @@ def anchor(entry):
 def display_name(head, kind, simple):
     if kind == 'constructor':
         return f'{simple}(...)'
-    if kind == 'field':
+    if kind in ('field', 'nested'):
         return head['name']
     return head.get('pageTitle') or head['name'] + '()'
 
@@ -129,6 +129,10 @@ def structural_sentence(head, kind, slugs, mem, simple):
     if kind == 'constructor':
         extra = f'共 {len(slugs)} 个重载' if len(slugs) > 1 else '只有一个重载'
         return f'`{simple}` 的构造器重载组，{extra}，参数形状见下面的签名块。'
+    if kind == 'nested':
+        k = {'class': '类', 'interface': '接口', 'enum': '枚举', 'annotation': '注解'}.get(
+            head.get('returns_type') or '', '类型')
+        return f'`{simple}` 里声明的嵌套{k} `{name}`。'
     bits = [f'`{simple}` 的 `{name}` 是{"静态" if head.get("static") else "实例"}方法']
     counts = {len(params_of(mem[s])) for s in slugs}
     if len(counts) == 1:
@@ -145,7 +149,10 @@ def structural_sentence(head, kind, slugs, mem, simple):
 
 
 def signature_block(cls, slugs, mem):
-    sigs = [PN.with_param_names(mem[s]['signature'], PN.names_for(mem[s], cls)) for s in slugs]
+    if mem[slugs[0]].get('kind') == 'nested':
+        sigs = [mem[s]['signature'] for s in slugs]
+    else:
+        sigs = [PN.with_param_names(mem[s]['signature'], PN.names_for(mem[s], cls)) for s in slugs]
     block = '```java\n' + '\n'.join(sigs[:SIG_LIMIT]) + '\n```'
     if len(sigs) > SIG_LIMIT:
         block += f'\n\n共 {len(sigs)} 个重载，上面列的是前 {SIG_LIMIT} 个，其余形状同类。'
@@ -273,13 +280,15 @@ def page(cls, simple, a, kind, slugs, mem, zh, fams):
         body.append('> 规范原文：' + shorten(en[0], 400) + '\n')
         for extra in en[1:3]:
             body.append(f'> 其余重载：{shorten(extra, 300)}\n')
-    body.append(param_block(cls, slugs, mem))
+    if kind != 'nested':
+        body.append(param_block(cls, slugs, mem))
     if kind == 'field':
         body.append('## 字段值\n\n' + (f'类型 `{plain(head.get("returns_type") or "")}`。'
                                      + ('标记为 `final`，赋值后不再改变。' if head.get('final') else '')) + '\n')
-    else:
+    elif kind != 'nested':
         body.append(returns_block(slugs, mem, kind))
-    body.append(throws_block(slugs, mem))
+    if kind != 'nested':
+        body.append(throws_block(slugs, mem))
     body.append('## 示例\n\n<!-- 示例待补 -->\n\n这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，'
                 '示例等写它的时候补。\n')
     body.append('## 版本兼容性\n')

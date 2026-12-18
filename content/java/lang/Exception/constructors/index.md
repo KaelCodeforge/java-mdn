@@ -6,12 +6,13 @@ generated: true
 
 # Exception(...)
 
-`Exception` 的构造器重载组，共 4 个重载，参数形状见下面的签名块。
+`Exception` 的构造器重载组，共 5 个重载，参数形状见下面的签名块。
 
 ```java
 public Exception()
 public Exception(String message)
 public Exception(String message, Throwable cause)
+protected Exception(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)
 public Exception(Throwable cause)
 ```
 
@@ -30,6 +31,10 @@ public Exception(Throwable cause)
 <dd>the detail message. The detail message is saved for later retrieval by the #getMessage() m…</dd>
 <dt><code>cause</code></dt>
 <dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
+<dt><code>enableSuppression</code></dt>
+<dd>whether or not suppression is enabled or disabled</dd>
+<dt><code>writableStackTrace</code></dt>
+<dd>whether or not the stack trace should be writable</dd>
 </dl>
 
 ## 返回值
@@ -44,7 +49,7 @@ public Exception(Throwable cause)
 
 ## 版本兼容性
 
-{{Compat java.lang.Exception#Exception, java.lang.Exception#Exception-String, java.lang.Exception#Exception-String-Throwable, java.lang.Exception#Exception-Throwable}}
+{{Compat java.lang.Exception#Exception, java.lang.Exception#Exception-String, java.lang.Exception#Exception-String-Throwable, java.lang.Exception#Exception-String-Throwable-boolean-boolean, java.lang.Exception#Exception-Throwable}}
 
 ## 参见
 

@@ -9,7 +9,7 @@ generated: true
 `IntSummaryStatistics` 的 `getMax` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int getMax()
+public final int getMax()
 ```
 
 > 规范原文：Returns the maximum value recorded, or Integer.MIN_VALUE if no values have been recorded

@@ -48,6 +48,6 @@ the enum constant of the specified enum type with the specified name
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

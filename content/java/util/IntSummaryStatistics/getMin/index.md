@@ -9,7 +9,7 @@ generated: true
 `IntSummaryStatistics` 的 `getMin` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int getMin()
+public final int getMin()
 ```
 
 > 规范原文：Returns the minimum value recorded, or Integer.MAX_VALUE if no values have been recorded

@@ -28,4 +28,5 @@ public InheritableThreadLocal()
 
 ## 参见
 
+- {{Jref java.lang.InheritableThreadLocal#childValue}} —— 同类的方法，放在一起看更清楚
 - [`InheritableThreadLocal`](../index.md) —— 这个类型的全部成员

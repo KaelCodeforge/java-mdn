@@ -1,20 +1,16 @@
 ---
-title: OfLong()
+title: OfLong
 compat: java.util.PrimitiveIterator#OfLong
 generated: true
 ---
 
-# OfLong()
+# OfLong
 
-`PrimitiveIterator` 的 `OfLong` 是静态方法，不接收参数，返回 `interface`。
+`PrimitiveIterator` 里声明的嵌套接口 `OfLong`。
 
 ```java
-public static abstract interface OfLong()
+public static interface OfLong extends java.util.PrimitiveIterator<java.lang.Long, java.util.function.LongConsumer>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract interface OfLong()
 
 ## 参见
 
-- {{Jref java.util.PrimitiveIterator#OfDouble}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.PrimitiveIterator#OfInt}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.PrimitiveIterator#OfDouble}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.PrimitiveIterator#OfInt}} —— 同类的嵌套类型，放在一起看更清楚
 - [`PrimitiveIterator`](../index.md) —— 这个类型的全部成员

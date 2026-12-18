@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `hashCode` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int hashCode()
+public final int hashCode()
 ```
 
 > 规范原文：Returns a hash code for this enum constant
@@ -30,6 +30,6 @@ a hash code for this enum constant
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

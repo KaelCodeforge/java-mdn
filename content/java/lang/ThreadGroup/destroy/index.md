@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `destroy` 是实例方法，不接收参数。
 
 ```java
-public void destroy()
+public final void destroy()
 ```
 
 > 规范原文：Destroys this thread group and all of its subgroups. This thread group must be empty, indicating that all threads that had been in this thread group have since stopped. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception

@@ -40,5 +40,5 @@ public void set(T value)
 ## 参见
 
 - {{Jref java.lang.ThreadLocal#get}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadLocal#remove}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ThreadLocal#initialValue}} —— 同类的方法，放在一起看更清楚
 - [`ThreadLocal`](../index.md) —— 这个类型的全部成员

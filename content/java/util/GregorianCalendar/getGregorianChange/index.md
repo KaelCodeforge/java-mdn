@@ -9,7 +9,7 @@ generated: true
 `GregorianCalendar` 的 `getGregorianChange` 是实例方法，不接收参数，返回 `Date`。
 
 ```java
-public Date getGregorianChange()
+public final Date getGregorianChange()
 ```
 
 > 规范原文：Gets the Gregorian Calendar change date. This is the point when the switch from Julian dates to Gregorian dates occurred. Default is October 15, 1582 (Gregorian). Previous to this, dates will be in the Julian calendar

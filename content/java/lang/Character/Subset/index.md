@@ -1,20 +1,16 @@
 ---
-title: Subset()
+title: Subset
 compat: java.lang.Character#Subset
 generated: true
 ---
 
-# Subset()
+# Subset
 
-`Character` 的 `Subset` 是静态方法，不接收参数，返回 `class`。
+`Character` 里声明的嵌套类 `Subset`。
 
 ```java
-public static class Subset()
+public static class Subset
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static class Subset()
 
 ## 参见
 
-- {{Jref java.lang.Character#UnicodeBlock}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.lang.Character#UnicodeScript}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.lang.Character#UnicodeBlock}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.lang.Character#UnicodeScript}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Character`](../index.md) —— 这个类型的全部成员

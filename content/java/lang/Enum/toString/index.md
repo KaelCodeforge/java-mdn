@@ -30,6 +30,6 @@ the name of this enum constant
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

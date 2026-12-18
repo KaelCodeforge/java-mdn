@@ -1,20 +1,16 @@
 ---
-title: SimpleImmutableEntry()
+title: SimpleImmutableEntry
 compat: java.util.AbstractMap#SimpleImmutableEntry
 generated: true
 ---
 
-# SimpleImmutableEntry()
+# SimpleImmutableEntry
 
-`AbstractMap` 的 `SimpleImmutableEntry` 是静态方法，不接收参数，返回 `class`。
+`AbstractMap` 里声明的嵌套类 `SimpleImmutableEntry`。
 
 ```java
-public static class SimpleImmutableEntry()
+public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,5 +24,5 @@ public static class SimpleImmutableEntry()
 
 ## 参见
 
-- {{Jref java.util.AbstractMap#SimpleEntry}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.AbstractMap#SimpleEntry}} —— 同类的嵌套类型，放在一起看更清楚
 - [`AbstractMap`](../index.md) —— 这个类型的全部成员

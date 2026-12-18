@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `stop` 是实例方法，不接收参数。
 
 ```java
-public void stop()
+public final void stop()
 ```
 
 > 规范原文：Stops all threads in this thread group. First, the checkAccess method of this thread group is called with no arguments; this may result in a security exception. This method then calls the stop method on all the threads in this thread group and in all of its subgroups

@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `emptyNavigableMap` 是静态方法，不接收参数，返回 `NavigableMap<K, V>`。
 
 ```java
-public static NavigableMap<K, V> emptyNavigableMap()
+public static final NavigableMap<K, V> emptyNavigableMap()
 ```
 
 > 规范原文：Returns an empty navigable map (immutable). This map is serializable. This example illustrates the type-safe way to obtain an empty map: &lt;pre&gt; NavigableMap&lt;String, Date&gt; s = Collections.emptyNavigableMap(); &lt;/pre&gt;

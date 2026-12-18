@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `isDaemon` 是实例方法，不接收参数，返回 `boolean`。
 
 ```java
-public boolean isDaemon()
+public final boolean isDaemon()
 ```
 
 > 规范原文：Tests if this thread is a daemon thread

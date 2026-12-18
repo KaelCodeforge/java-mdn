@@ -9,7 +9,7 @@ generated: true
 `ResourceBundle` 的 `getObject` 是实例方法，接收 1 个参数，返回 `Object`。
 
 ```java
-public Object getObject(String key)
+public final Object getObject(String key)
 ```
 
 > 规范原文：Gets an object for the given key from this resource bundle or one of its parents. This method first tries to obtain the object from this resource bundle using handleGetObject. If not successful, and the parent resource bundle is not null, it calls the parent's getObject method. If still not successful, it throws a MissingResourceException

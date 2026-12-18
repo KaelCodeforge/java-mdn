@@ -9,8 +9,8 @@ generated: true
 `ResourceBundle` 的 `clearCache` 是静态方法，共 2 个重载。
 
 ```java
-public static void clearCache()
-public static void clearCache(ClassLoader loader)
+public static final void clearCache()
+public static final void clearCache(ClassLoader loader)
 ```
 
 > 规范原文：Removes all resource bundles from the cache that have been loaded using the caller's class loader

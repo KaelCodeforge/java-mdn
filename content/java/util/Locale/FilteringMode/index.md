@@ -1,20 +1,16 @@
 ---
-title: FilteringMode()
+title: FilteringMode
 compat: java.util.Locale#FilteringMode
 generated: true
 ---
 
-# FilteringMode()
+# FilteringMode
 
-`Locale` 的 `FilteringMode` 是静态方法，不接收参数，返回 `enum`。
+`Locale` 里声明的嵌套枚举 `FilteringMode`。
 
 ```java
-public static enum FilteringMode()
+public static final enum FilteringMode
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static enum FilteringMode()
 
 ## 参见
 
-- {{Jref java.util.Locale#Builder}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Locale#Category}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Locale#Builder}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Locale#Category}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Locale`](../index.md) —— 这个类型的全部成员

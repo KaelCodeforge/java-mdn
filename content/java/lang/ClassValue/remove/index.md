@@ -45,5 +45,6 @@ public void remove(Class<?> type)
 
 ## 参见
 
+- {{Jref java.lang.ClassValue#computeValue}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.ClassValue#get}} —— 同类的方法，放在一起看更清楚
 - [`ClassValue`](../index.md) —— 这个类型的全部成员

@@ -9,7 +9,7 @@ generated: true
 `ClassLoader` 的 `getParent` 是实例方法，不接收参数，返回 `ClassLoader`。
 
 ```java
-public ClassLoader getParent()
+public final ClassLoader getParent()
 ```
 
 > 规范原文：Returns the parent class loader for delegation. Some implementations may use null to represent the bootstrap class loader. This method will return null in such implementations if this class loader's parent is the bootstrap class loader. If a security manager is present, and the invoker's class loader is not null and is not an ancestor of this class loader, then this method invokes the security man…
@@ -37,5 +37,5 @@ The parent ClassLoader
 ## 参见
 
 - {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#getResource}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

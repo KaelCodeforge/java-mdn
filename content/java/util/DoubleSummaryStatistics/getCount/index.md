@@ -9,7 +9,7 @@ generated: true
 `DoubleSummaryStatistics` 的 `getCount` 是实例方法，不接收参数，返回 `long`。
 
 ```java
-public long getCount()
+public final long getCount()
 ```
 
 > 规范原文：Return the count of values recorded

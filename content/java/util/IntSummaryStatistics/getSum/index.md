@@ -9,7 +9,7 @@ generated: true
 `IntSummaryStatistics` 的 `getSum` 是实例方法，不接收参数，返回 `long`。
 
 ```java
-public long getSum()
+public final long getSum()
 ```
 
 > 规范原文：Returns the sum of values recorded, or zero if no values have been recorded

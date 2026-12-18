@@ -1,22 +1,16 @@
 ---
-title: Builder()
+title: Builder
 compat: java.util.Locale#Builder
 generated: true
 ---
 
-# Builder()
+# Builder
 
-`Locale` 的 `Builder` 是静态方法，不接收参数，返回 `class`。
+`Locale` 里声明的嵌套类 `Builder`。
 
 ```java
-public static class Builder()
+public static final class Builder
 ```
-
-> 规范原文：Builder is used to build instances of Locale from values configured by the setters. Unlike the Locale constructors, the Builder checks if a value configured by a setter satisfies the syntax requirements defined by the Locale class. A Locale object created by a Builder is well-formed and can be transformed to a well-formed IETF BCP 47 language tag without losing information. Note: The Locale class…
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -30,6 +24,6 @@ public static class Builder()
 
 ## 参见
 
-- {{Jref java.util.Locale#Category}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Locale#FilteringMode}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Locale#Category}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Locale#FilteringMode}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Locale`](../index.md) —— 这个类型的全部成员

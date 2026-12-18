@@ -1,22 +1,16 @@
 ---
-title: Builder()
+title: Builder
 compat: java.util.Calendar#Builder
 generated: true
 ---
 
-# Builder()
+# Builder
 
-`Calendar` 的 `Builder` 是静态方法，不接收参数，返回 `class`。
+`Calendar` 里声明的嵌套类 `Builder`。
 
 ```java
-public static class Builder()
+public static class Builder
 ```
-
-> 规范原文：Constructs a Calendar.Builder
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -30,6 +24,6 @@ public static class Builder()
 
 ## 参见
 
+- {{Jref java.util.Calendar#Calendar}} —— 同类的构造器，放在一起看更清楚
 - {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
 - [`Calendar`](../index.md) —— 这个类型的全部成员

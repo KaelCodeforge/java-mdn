@@ -1,22 +1,18 @@
 ---
-title: Builder()
+title: Builder
 compat: java.util.stream.Stream#Builder
 generated: true
 ---
 
-# Builder()
+# Builder
 
 可变构造器：add 够了一手 build 出流
 
-`Stream` 的 `Builder` 是静态方法，不接收参数，返回 `interface`。
+`Stream` 里声明的嵌套接口 `Builder`。
 
 ```java
-public static abstract interface Builder()
+public static interface Builder<T> extends java.util.function.Consumer<T>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 

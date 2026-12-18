@@ -31,4 +31,5 @@ an Enumeration of the keys contained in this ResourceBundle and its parent bundl
 ## 参见
 
 - {{Jref java.util.PropertyResourceBundle#handleGetObject}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.PropertyResourceBundle#handleKeySet}} —— 同类的方法，放在一起看更清楚
 - [`PropertyResourceBundle`](../index.md) —— 这个类型的全部成员

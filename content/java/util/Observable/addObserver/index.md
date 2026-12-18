@@ -45,6 +45,6 @@ public void addObserver(java.util.Observer value)
 
 ## 参见
 
+- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.util.Observable#countObservers}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#deleteObserver}} —— 同类的方法，放在一起看更清楚
 - [`Observable`](../index.md) —— 这个类型的全部成员

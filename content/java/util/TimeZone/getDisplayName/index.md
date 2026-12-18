@@ -9,9 +9,9 @@ generated: true
 `TimeZone` 的 `getDisplayName` 是实例方法，返回 `String`，共 4 个重载。
 
 ```java
-public String getDisplayName()
-public String getDisplayName(java.util.Locale locale)
-public String getDisplayName(boolean daylight, int style)
+public final String getDisplayName()
+public final String getDisplayName(java.util.Locale locale)
+public final String getDisplayName(boolean daylight, int style)
 public String getDisplayName(boolean daylight, int style, java.util.Locale locale)
 ```
 

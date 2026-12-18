@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `getDeclaringClass` 是实例方法，不接收参数，返回 `Class<E>`。
 
 ```java
-public Class<E> getDeclaringClass()
+public final Class<E> getDeclaringClass()
 ```
 
 > 规范原文：Returns the Class object corresponding to this enum constant's enum type. Two enum constants e1 and e2 are of the same enum type if and only if e1.getDeclaringClass() == e2.getDeclaringClass(). (The value returned by this method may differ from the one returned by the Object#getClass method for enum constants with constant-specific class bodies.)
@@ -30,6 +30,6 @@ the Class object corresponding to this enum constant's enum type
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

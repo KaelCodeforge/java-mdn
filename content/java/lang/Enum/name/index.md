@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `name` 是实例方法，不接收参数，返回 `String`。
 
 ```java
-public String name()
+public final String name()
 ```
 
 > 规范原文：The name of this enum constant, as declared in the enum declaration. Most programmers should use the #toString method rather than accessing this field
@@ -30,6 +30,6 @@ public String name()
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

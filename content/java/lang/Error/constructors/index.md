@@ -6,12 +6,13 @@ generated: true
 
 # Error(...)
 
-`Error` 的构造器重载组，共 4 个重载，参数形状见下面的签名块。
+`Error` 的构造器重载组，共 5 个重载，参数形状见下面的签名块。
 
 ```java
 public Error()
 public Error(String message)
 public Error(String message, Throwable cause)
+protected Error(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)
 public Error(Throwable cause)
 ```
 
@@ -30,6 +31,10 @@ public Error(Throwable cause)
 <dd>the detail message. The detail message is saved for later retrieval by the #getMessage() m…</dd>
 <dt><code>cause</code></dt>
 <dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
+<dt><code>enableSuppression</code></dt>
+<dd>whether or not suppression is enabled or disabled</dd>
+<dt><code>writableStackTrace</code></dt>
+<dd>whether or not the stack trace should be writable</dd>
 </dl>
 
 ## 返回值
@@ -44,7 +49,7 @@ public Error(Throwable cause)
 
 ## 版本兼容性
 
-{{Compat java.lang.Error#Error, java.lang.Error#Error-String, java.lang.Error#Error-String-Throwable, java.lang.Error#Error-Throwable}}
+{{Compat java.lang.Error#Error, java.lang.Error#Error-String, java.lang.Error#Error-String-Throwable, java.lang.Error#Error-String-Throwable-boolean-boolean, java.lang.Error#Error-Throwable}}
 
 ## 参见
 

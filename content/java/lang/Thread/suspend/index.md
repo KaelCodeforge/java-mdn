@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `suspend` 是实例方法，不接收参数。
 
 ```java
-public void suspend()
+public final void suspend()
 ```
 
 > 规范原文：Suspends this thread. First, the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException (in the current thread). If the thread is alive, it is suspended and makes no further progress unless and until it is resumed

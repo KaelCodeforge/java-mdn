@@ -45,6 +45,6 @@ public abstract void forEachRemaining(T_CONS action)
 
 ## 参见
 
-- {{Jref java.util.PrimitiveIterator#OfDouble}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.PrimitiveIterator#OfInt}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.PrimitiveIterator#OfDouble}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.PrimitiveIterator#OfInt}} —— 同类的嵌套类型，放在一起看更清楚
 - [`PrimitiveIterator`](../index.md) —— 这个类型的全部成员

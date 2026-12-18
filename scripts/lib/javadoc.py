@@ -33,10 +33,13 @@ def source_of(fqcn, home=JDK8_HOME):
     """java.util.Objects -> 这个类型的源码文本"""
     rel = fqcn.replace('.', '/') + '.java'
     with zipfile.ZipFile(src_zip(home)) as z:
-        try:
-            return z.read(rel).decode('utf-8', 'replace')
-        except KeyError:
-            return ''
+        # JDK 8 的 src.zip 是顶层目录；JDK 9+ 多了模块前缀 java.base/
+        for key in (rel, 'java.base/' + rel):
+            try:
+                return z.read(key).decode('utf-8', 'replace')
+            except KeyError:
+                continue
+        return ''
 
 
 def strip_tags(doc):
@@ -275,19 +278,23 @@ def signature_of(simple, raw):
     """一行可读签名：public static List<T> asList(T[])、public Objects()、public static final int SIZE"""
     params = (raw.get('params') or '').replace('$', '.')
     kind = raw['kind']
+    vis = 'protected' if raw.get('protected') else 'public'
+    if kind == 'nested':
+        return raw.get('declaration') or ('%s %s' % (vis, raw['name']))
     if kind == 'constructor':
-        return 'public %s(%s)' % (simple, params)
+        return '%s %s(%s)' % (vis, simple, params)
     if kind == 'field':
-        parts = ['public', 'static' if raw.get('static') else '', 'final' if raw.get('final') else '',
+        parts = [vis, 'static' if raw.get('static') else '', 'final' if raw.get('final') else '',
                  tidy_type(raw.get('returns')), raw['name']]
         return ' '.join(p for p in parts if p)
-    parts = ['public', 'static' if raw.get('static') else '',
+    parts = [vis, 'static' if raw.get('static') else '',
              'abstract' if raw.get('abstract') else '',
+             'final' if raw.get('final') else '',
              tidy_type(raw.get('returns') or 'void'), raw['name']]
     return '%s(%s)' % (' '.join(p for p in parts if p), params)
 
 
-def build_members(info, text, class_since):
+def build_members(info, text, class_since, home=JDK8_HOME):
     """反射成员 + javadoc 事实 -> 成员表（键是 slug，一族重载共用一条页）"""
     docs = docs_from_source(text)
     titles = [(m['name'], m.get('params') or '') for m in info['members']]
@@ -300,6 +307,8 @@ def build_members(info, text, class_since):
         kind = raw['kind']
         if kind == 'field':
             doc_text = find_field_doc(text, name)
+        elif kind == 'nested':
+            doc_text = None          # 嵌套类型不是方法，别拿方法文档来配
         else:
             i, doc = find_doc(docs, used, name, reflect_key(params))
             if i >= 0:
@@ -325,11 +334,19 @@ def build_members(info, text, class_since):
             entry['deprecated'] = True
         if raw.get('final'):
             entry['final'] = True
+        if raw.get('abstract'):
+            entry['abstract'] = True
+        if raw.get('protected'):
+            entry['protected'] = True
+        if raw.get('varargs'):
+            entry['varargs'] = True
+        if raw.get('declaration'):
+            entry['declaration'] = raw['declaration']
         if not body:
             # 连 javadoc 都没有（JDK 的源码里重写方法常常只写 @Override），
             # 那就只能靠父类型：类版本与父类型版本取更晚的那个
             sup = raw.get('declaredIn')
-            sup_since = method_since(sup, name, params) if sup else None
+            sup_since = method_since(sup, name, params, home=home) if sup else None
             entry['since'] = later(class_since, sup_since)
             entry['since_inherited'] = True
             if sup_since:
@@ -357,7 +374,7 @@ def build_members(info, text, class_since):
             # ArrayList.forEach 的 @since 写在 Iterable 上，只按类推断会得出「1.2 就有」这种错话。
             # 所以去父类型找一遍，取「类版本」与「父类型版本」里更晚的那个（成员不可能早于它所在的类）。
             sup = raw.get('declaredIn')
-            sup_since = method_since(sup, name, params) if sup else None
+            sup_since = method_since(sup, name, params, home=home) if sup else None
             entry['since'] = later(class_since, sup_since)
             entry['since_inherited'] = True
             if sup_since:

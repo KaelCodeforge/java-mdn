@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `ordinal` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int ordinal()
+public final int ordinal()
 ```
 
 > 规范原文：The ordinal of this enumeration constant (its position in the enum declaration, where the initial constant is assigned an ordinal of zero). Most programmers will have no use for this field. It is designed for use by sophisticated enum-based data structures, such as java.util.EnumSet and java.util.EnumMap
@@ -30,6 +30,6 @@ public int ordinal()
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#equals}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

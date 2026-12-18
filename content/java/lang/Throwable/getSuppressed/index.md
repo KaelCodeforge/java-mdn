@@ -9,7 +9,7 @@ generated: true
 `Throwable` 的 `getSuppressed` 是实例方法，不接收参数，返回 `Throwable[]`。
 
 ```java
-public Throwable[] getSuppressed()
+public final Throwable[] getSuppressed()
 ```
 
 > 规范原文：Returns an array containing all of the exceptions that were suppressed, typically by the try-with-resources statement, in order to deliver this exception. If no exceptions were suppressed or disabled, an empty array is returned. This method is thread-safe. Writes to the returned array do not affect future calls to this method

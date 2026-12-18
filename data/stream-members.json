@@ -20,7 +20,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isParallel": {
         "kind": "method",
@@ -35,7 +36,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -50,7 +52,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "onClose": {
         "kind": "method",
@@ -65,7 +68,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "parallel": {
         "kind": "method",
@@ -80,7 +84,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sequential": {
         "kind": "method",
@@ -95,7 +100,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -110,7 +116,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "unordered": {
         "kind": "method",
@@ -125,7 +132,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -150,7 +158,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "characteristics": {
         "kind": "method",
@@ -165,7 +174,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "combiner": {
         "kind": "method",
@@ -180,7 +190,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "finisher": {
         "kind": "method",
@@ -195,7 +206,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "of-Supplier-BiConsumerR-T-BinaryOperator-CollectorCharacteristics": {
         "kind": "method",
@@ -248,7 +260,8 @@
             "type": "NullPointerException",
             "doc": "if any argument is null"
           }
-        ]
+        ],
+        "varargs": true
       },
       "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics": {
         "kind": "method",
@@ -263,7 +276,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "supplier": {
         "kind": "method",
@@ -278,14 +292,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Characteristics": {
         "kind": "nested",
         "name": "Characteristics",
         "slug": "Characteristics",
         "params": "",
-        "signature": "public static enum Characteristics()",
+        "signature": "public static final enum Characteristics",
         "returns_type": "enum",
         "static": true,
         "summary_en": "",
@@ -293,7 +308,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final enum Characteristics"
       }
     }
   },
@@ -1175,7 +1191,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "anyMatch": {
         "kind": "method",
@@ -1190,7 +1207,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "average": {
         "kind": "method",
@@ -1205,7 +1223,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "boxed": {
         "kind": "method",
@@ -1220,7 +1239,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "builder": {
         "kind": "method",
@@ -1250,7 +1270,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "concat": {
         "kind": "method",
@@ -1289,7 +1310,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "distinct": {
         "kind": "method",
@@ -1304,7 +1326,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "empty": {
         "kind": "method",
@@ -1334,7 +1357,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findAny": {
         "kind": "method",
@@ -1349,7 +1373,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findFirst": {
         "kind": "method",
@@ -1364,7 +1389,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMap": {
         "kind": "method",
@@ -1379,7 +1405,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEach": {
         "kind": "method",
@@ -1394,7 +1421,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEachOrdered": {
         "kind": "method",
@@ -1409,7 +1437,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "generate": {
         "kind": "method",
@@ -1468,7 +1497,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "limit": {
         "kind": "method",
@@ -1483,7 +1513,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "map": {
         "kind": "method",
@@ -1498,7 +1529,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToInt": {
         "kind": "method",
@@ -1513,7 +1545,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToLong": {
         "kind": "method",
@@ -1528,7 +1561,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToObj": {
         "kind": "method",
@@ -1543,7 +1577,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "max": {
         "kind": "method",
@@ -1558,7 +1593,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "min": {
         "kind": "method",
@@ -1573,7 +1609,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "noneMatch": {
         "kind": "method",
@@ -1588,7 +1625,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "of-double": {
         "kind": "method",
@@ -1628,7 +1666,8 @@
           }
         ],
         "returns": "the new stream",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "parallel": {
         "kind": "method",
@@ -1643,7 +1682,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peek": {
         "kind": "method",
@@ -1658,7 +1698,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-DoubleBinaryOperator": {
         "kind": "method",
@@ -1673,7 +1714,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-double-DoubleBinaryOperator": {
         "kind": "method",
@@ -1688,7 +1730,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sequential": {
         "kind": "method",
@@ -1703,7 +1746,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "skip": {
         "kind": "method",
@@ -1718,7 +1762,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sorted": {
         "kind": "method",
@@ -1733,7 +1778,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -1748,7 +1794,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sum": {
         "kind": "method",
@@ -1763,7 +1810,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "summaryStatistics": {
         "kind": "method",
@@ -1778,7 +1826,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -1793,14 +1842,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Builder": {
         "kind": "nested",
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static abstract interface Builder()",
+        "signature": "public static interface Builder extends java.util.function.DoubleConsumer",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -1808,7 +1858,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Builder extends java.util.function.DoubleConsumer"
       }
     }
   },
@@ -1833,7 +1885,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "anyMatch": {
         "kind": "method",
@@ -1848,7 +1901,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "asDoubleStream": {
         "kind": "method",
@@ -1863,7 +1917,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "asLongStream": {
         "kind": "method",
@@ -1878,7 +1933,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "average": {
         "kind": "method",
@@ -1893,7 +1949,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "boxed": {
         "kind": "method",
@@ -1908,7 +1965,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "builder": {
         "kind": "method",
@@ -1938,7 +1996,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "concat": {
         "kind": "method",
@@ -1977,7 +2036,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "distinct": {
         "kind": "method",
@@ -1992,7 +2052,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "empty": {
         "kind": "method",
@@ -2022,7 +2083,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findAny": {
         "kind": "method",
@@ -2037,7 +2099,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findFirst": {
         "kind": "method",
@@ -2052,7 +2115,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMap": {
         "kind": "method",
@@ -2067,7 +2131,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEach": {
         "kind": "method",
@@ -2082,7 +2147,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEachOrdered": {
         "kind": "method",
@@ -2097,7 +2163,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "generate": {
         "kind": "method",
@@ -2156,7 +2223,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "limit": {
         "kind": "method",
@@ -2171,7 +2239,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "map": {
         "kind": "method",
@@ -2186,7 +2255,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToDouble": {
         "kind": "method",
@@ -2201,7 +2271,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToLong": {
         "kind": "method",
@@ -2216,7 +2287,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToObj": {
         "kind": "method",
@@ -2231,7 +2303,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "max": {
         "kind": "method",
@@ -2246,7 +2319,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "min": {
         "kind": "method",
@@ -2261,7 +2335,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "noneMatch": {
         "kind": "method",
@@ -2276,7 +2351,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "of-int": {
         "kind": "method",
@@ -2316,7 +2392,8 @@
           }
         ],
         "returns": "the new stream",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "parallel": {
         "kind": "method",
@@ -2331,7 +2408,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peek": {
         "kind": "method",
@@ -2346,7 +2424,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "range": {
         "kind": "method",
@@ -2409,7 +2488,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-int-IntBinaryOperator": {
         "kind": "method",
@@ -2424,7 +2504,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sequential": {
         "kind": "method",
@@ -2439,7 +2520,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "skip": {
         "kind": "method",
@@ -2454,7 +2536,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sorted": {
         "kind": "method",
@@ -2469,7 +2552,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -2484,7 +2568,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sum": {
         "kind": "method",
@@ -2499,7 +2584,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "summaryStatistics": {
         "kind": "method",
@@ -2514,7 +2600,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -2529,14 +2616,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Builder": {
         "kind": "nested",
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static abstract interface Builder()",
+        "signature": "public static interface Builder extends java.util.function.IntConsumer",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -2544,7 +2632,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Builder extends java.util.function.IntConsumer"
       }
     }
   },
@@ -2569,7 +2659,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "anyMatch": {
         "kind": "method",
@@ -2584,7 +2675,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "asDoubleStream": {
         "kind": "method",
@@ -2599,7 +2691,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "average": {
         "kind": "method",
@@ -2614,7 +2707,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "boxed": {
         "kind": "method",
@@ -2629,7 +2723,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "builder": {
         "kind": "method",
@@ -2659,7 +2754,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "concat": {
         "kind": "method",
@@ -2698,7 +2794,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "distinct": {
         "kind": "method",
@@ -2713,7 +2810,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "empty": {
         "kind": "method",
@@ -2743,7 +2841,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findAny": {
         "kind": "method",
@@ -2758,7 +2857,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findFirst": {
         "kind": "method",
@@ -2773,7 +2873,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMap": {
         "kind": "method",
@@ -2788,7 +2889,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEach": {
         "kind": "method",
@@ -2803,7 +2905,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEachOrdered": {
         "kind": "method",
@@ -2818,7 +2921,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "generate": {
         "kind": "method",
@@ -2877,7 +2981,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "limit": {
         "kind": "method",
@@ -2892,7 +2997,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "map": {
         "kind": "method",
@@ -2907,7 +3013,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToDouble": {
         "kind": "method",
@@ -2922,7 +3029,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToInt": {
         "kind": "method",
@@ -2937,7 +3045,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToObj": {
         "kind": "method",
@@ -2952,7 +3061,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "max": {
         "kind": "method",
@@ -2967,7 +3077,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "min": {
         "kind": "method",
@@ -2982,7 +3093,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "noneMatch": {
         "kind": "method",
@@ -2997,7 +3109,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "of-long": {
         "kind": "method",
@@ -3037,7 +3150,8 @@
           }
         ],
         "returns": "the new stream",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "parallel": {
         "kind": "method",
@@ -3052,7 +3166,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peek": {
         "kind": "method",
@@ -3067,7 +3182,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "range": {
         "kind": "method",
@@ -3130,7 +3246,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-long-LongBinaryOperator": {
         "kind": "method",
@@ -3145,7 +3262,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sequential": {
         "kind": "method",
@@ -3160,7 +3278,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "skip": {
         "kind": "method",
@@ -3175,7 +3294,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sorted": {
         "kind": "method",
@@ -3190,7 +3310,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -3205,7 +3326,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sum": {
         "kind": "method",
@@ -3220,7 +3342,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "summaryStatistics": {
         "kind": "method",
@@ -3235,7 +3358,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -3250,14 +3374,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Builder": {
         "kind": "nested",
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static abstract interface Builder()",
+        "signature": "public static interface Builder extends java.util.function.LongConsumer",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -3265,7 +3390,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Builder extends java.util.function.LongConsumer"
       }
     }
   },
@@ -3290,7 +3417,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "anyMatch": {
         "kind": "method",
@@ -3305,7 +3433,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "builder": {
         "kind": "method",
@@ -3340,7 +3469,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "collect-Supplier-BiConsumerR-superT-BiConsumerR-R": {
         "kind": "method",
@@ -3355,7 +3485,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "concat": {
         "kind": "method",
@@ -3398,7 +3529,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "distinct": {
         "kind": "method",
@@ -3413,7 +3545,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "empty": {
         "kind": "method",
@@ -3448,7 +3581,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findAny": {
         "kind": "method",
@@ -3463,7 +3597,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "findFirst": {
         "kind": "method",
@@ -3478,7 +3613,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMap": {
         "kind": "method",
@@ -3493,7 +3629,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMapToDouble": {
         "kind": "method",
@@ -3508,7 +3645,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMapToInt": {
         "kind": "method",
@@ -3523,7 +3661,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "flatMapToLong": {
         "kind": "method",
@@ -3538,7 +3677,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEach": {
         "kind": "method",
@@ -3553,7 +3693,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEachOrdered": {
         "kind": "method",
@@ -3568,7 +3709,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "generate": {
         "kind": "method",
@@ -3635,7 +3777,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "map": {
         "kind": "method",
@@ -3650,7 +3793,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToDouble": {
         "kind": "method",
@@ -3665,7 +3809,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToInt": {
         "kind": "method",
@@ -3680,7 +3825,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "mapToLong": {
         "kind": "method",
@@ -3695,7 +3841,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "max": {
         "kind": "method",
@@ -3710,7 +3857,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "min": {
         "kind": "method",
@@ -3725,7 +3873,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "noneMatch": {
         "kind": "method",
@@ -3740,7 +3889,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "of-T": {
         "kind": "method",
@@ -3788,7 +3938,8 @@
           }
         ],
         "returns": "the new stream",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "peek": {
         "kind": "method",
@@ -3803,7 +3954,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-BinaryOperator": {
         "kind": "method",
@@ -3818,7 +3970,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-T-BinaryOperator": {
         "kind": "method",
@@ -3833,7 +3986,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "reduce-T-BiFunctionU-superT-U-BinaryOperator": {
         "kind": "method",
@@ -3848,7 +4002,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "skip": {
         "kind": "method",
@@ -3863,7 +4018,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sorted": {
         "kind": "method",
@@ -3878,7 +4034,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sorted-Comparator": {
         "kind": "method",
@@ -3893,7 +4050,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -3908,7 +4066,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray-IntFunction": {
         "kind": "method",
@@ -3923,14 +4082,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Builder": {
         "kind": "nested",
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static abstract interface Builder()",
+        "signature": "public static interface Builder<T> extends java.util.function.Consumer<T>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -3938,7 +4098,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Builder<T> extends java.util.function.Consumer<T>"
       }
     }
   },

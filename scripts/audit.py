@@ -176,7 +176,7 @@ def check_page(path, rel, is_draft, issues, stats):
             issues.append((rel, 'error', f'签名跟数据对不上：{line}（{key_line}）'))
 
     # 2) 参数表：按 paramnames 规范化的名字查（单字母/val 会换成 value 这种可读名）
-    if kind != 'field':
+    if kind not in ('field', 'nested'):
         want = []
         for s in slugs:
             m = mem.get(s)
@@ -190,7 +190,7 @@ def check_page(path, rel, is_draft, issues, stats):
                 issues.append((rel, 'error', f'参数表漏了参数：{n}'))
 
     # 2b) 返回值章节：保留标题；构造器和纯 void 方法只写「没有返回值。」
-    if kind != 'field':
+    if kind not in ('field', 'nested'):
         ret_head = re.search(r'^## 返回值\s*\n(.*?)(?=\n## |\Z)', text, re.M | re.S)
         ret_body = ret_head.group(1).strip() if ret_head else ''
         ret_sigs = ([mem[s]['signature'] for s in slugs]

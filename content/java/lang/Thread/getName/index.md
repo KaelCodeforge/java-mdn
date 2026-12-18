@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `getName` 是实例方法，不接收参数，返回 `String`。
 
 ```java
-public String getName()
+public final String getName()
 ```
 
 > 规范原文：Returns this thread's name

@@ -1,20 +1,16 @@
 ---
-title: BigDecimalLayoutForm()
+title: BigDecimalLayoutForm
 compat: java.util.Formatter#BigDecimalLayoutForm
 generated: true
 ---
 
-# BigDecimalLayoutForm()
+# BigDecimalLayoutForm
 
-`Formatter` 的 `BigDecimalLayoutForm` 是静态方法，不接收参数，返回 `enum`。
+`Formatter` 里声明的嵌套枚举 `BigDecimalLayoutForm`。
 
 ```java
-public static enum BigDecimalLayoutForm()
+public static final enum BigDecimalLayoutForm
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 

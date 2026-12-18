@@ -9,7 +9,7 @@ generated: true
 `DoubleSummaryStatistics` 的 `getSum` 是实例方法，不接收参数，返回 `double`。
 
 ```java
-public double getSum()
+public final double getSum()
 ```
 
 > 规范原文：Returns the sum of values recorded, or zero if no values have been recorded. If any recorded value is a NaN or the sum is at any point a NaN then the sum will be NaN. The value of a floating-point sum is a function both of the input values as well as the order of addition operations. The order of addition operations of this method is intentionally not defined to allow for implementation flexibilit…

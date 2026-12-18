@@ -1,20 +1,16 @@
 ---
-title: AbstractLongSpliterator()
+title: AbstractLongSpliterator
 compat: java.util.Spliterators#AbstractLongSpliterator
 generated: true
 ---
 
-# AbstractLongSpliterator()
+# AbstractLongSpliterator
 
-`Spliterators` 的 `AbstractLongSpliterator` 是静态方法，不接收参数，返回 `class`。
+`Spliterators` 里声明的嵌套类 `AbstractLongSpliterator`。
 
 ```java
-public static abstract class AbstractLongSpliterator()
+public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static abstract class AbstractLongSpliterator()
 
 ## 参见
 
-- {{Jref java.util.Spliterators#AbstractDoubleSpliterator}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.util.Spliterators#AbstractIntSpliterator}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractDoubleSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.util.Spliterators#AbstractIntSpliterator}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Spliterators`](../index.md) —— 这个类型的全部成员

@@ -1,22 +1,16 @@
 ---
-title: Redirect()
+title: Redirect
 compat: java.lang.ProcessBuilder#Redirect
 generated: true
 ---
 
-# Redirect()
+# Redirect
 
-`ProcessBuilder` 的 `Redirect` 是静态方法，不接收参数，返回 `class`。
+`ProcessBuilder` 里声明的嵌套类 `Redirect`。
 
 ```java
-public static abstract class Redirect()
+public static abstract class Redirect
 ```
-
-> 规范原文：The type of redirects returned from Redirect.appendTo(File)
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 

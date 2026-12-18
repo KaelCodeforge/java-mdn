@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `emptyList` 是静态方法，不接收参数，返回 `List<T>`。
 
 ```java
-public static List<T> emptyList()
+public static final List<T> emptyList()
 ```
 
 > 规范原文：Returns an empty list (immutable). This list is serializable. This example illustrates the type-safe way to obtain an empty list: &lt;pre&gt; List String s = Collections.emptyList(); &lt;/pre&gt;

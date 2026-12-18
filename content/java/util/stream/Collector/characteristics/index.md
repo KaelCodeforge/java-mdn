@@ -1,22 +1,18 @@
 ---
-title: Characteristics()
+title: Characteristics
 compat: java.util.stream.Collector#Characteristics
 generated: true
 ---
 
-# Characteristics()
+# Characteristics
 
 枚举，描述收集器具备哪些特性（并发、无序、可直接换结果）
 
-`Collector` 的 `Characteristics` 是静态方法，不接收参数，返回 `enum`。
+`Collector` 里声明的嵌套枚举 `Characteristics`。
 
 ```java
-public static enum Characteristics()
+public static final enum Characteristics
 ```
-
-## 返回值
-
-返回 `enum`。
 
 ## 示例
 

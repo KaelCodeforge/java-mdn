@@ -9,7 +9,7 @@ generated: true
 `LongSummaryStatistics` 的 `getMin` 是实例方法，不接收参数，返回 `long`。
 
 ```java
-public long getMin()
+public final long getMin()
 ```
 
 > 规范原文：Returns the minimum value recorded, or Long.MAX_VALUE if no values have been recorded

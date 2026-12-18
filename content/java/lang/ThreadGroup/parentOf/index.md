@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `parentOf` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean parentOf(ThreadGroup group)
+public final boolean parentOf(ThreadGroup group)
 ```
 
 > 规范原文：Tests if this thread group is either the thread group argument or one of its ancestor thread groups

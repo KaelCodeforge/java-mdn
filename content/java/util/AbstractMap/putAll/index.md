@@ -38,5 +38,5 @@ public void putAll(java.util.Map<? extends K, ? extends V> map)
 ## 参见
 
 - {{Jref java.util.AbstractMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractMap#containsKey}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.AbstractMap#clone}} —— 同类的方法，放在一起看更清楚
 - [`AbstractMap`](../index.md) —— 这个类型的全部成员

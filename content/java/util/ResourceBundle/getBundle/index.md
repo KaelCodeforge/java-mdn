@@ -9,12 +9,12 @@ generated: true
 `ResourceBundle` 的 `getBundle` 是静态方法，返回 `ResourceBundle`，共 6 个重载。
 
 ```java
-public static ResourceBundle getBundle(String baseName)
-public static ResourceBundle getBundle(String baseName, java.util.Locale locale)
+public static final ResourceBundle getBundle(String baseName)
+public static final ResourceBundle getBundle(String baseName, java.util.Locale locale)
 public static ResourceBundle getBundle(String baseName, java.util.Locale locale, ClassLoader loader)
 public static ResourceBundle getBundle(String baseName, java.util.Locale targetLocale, ClassLoader loader, java.util.ResourceBundle.Control control)
-public static ResourceBundle getBundle(String baseName, java.util.Locale targetLocale, java.util.ResourceBundle.Control control)
-public static ResourceBundle getBundle(String baseName, java.util.ResourceBundle.Control control)
+public static final ResourceBundle getBundle(String baseName, java.util.Locale targetLocale, java.util.ResourceBundle.Control control)
+public static final ResourceBundle getBundle(String baseName, java.util.ResourceBundle.Control control)
 ```
 
 > 规范原文：Gets a resource bundle using the specified base name, the default locale, and the caller's class loader. Calling this method is equivalent to calling &lt;blockquote&gt; getBundle(baseName, Locale.getDefault(), this.getClass().getClassLoader()), &lt;/blockquote&gt; except that getClassLoader() is run with the security privileges of ResourceBundle. See getBundle for a complete description of the sea…

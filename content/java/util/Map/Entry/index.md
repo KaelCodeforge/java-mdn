@@ -1,22 +1,18 @@
 ---
-title: Entry()
+title: Entry
 compat: java.util.Map#Entry
 generated: true
 ---
 
-# Entry()
+# Entry
 
 嵌套接口，代表一个键值对，遍历 Map 时拿到的就是它
 
-`Map` 的 `Entry` 是静态方法，不接收参数，返回 `interface`。
+`Map` 里声明的嵌套接口 `Entry`。
 
 ```java
-public static abstract interface Entry()
+public static interface Entry<K, V>
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 

@@ -9,7 +9,7 @@ generated: true
 `DoubleSummaryStatistics` 的 `getAverage` 是实例方法，不接收参数，返回 `double`。
 
 ```java
-public double getAverage()
+public final double getAverage()
 ```
 
 > 规范原文：Returns the arithmetic mean of values recorded, or zero if no values have been recorded. If any recorded value is a NaN or the sum is at any point a NaN then the average will be code NaN. The average returned can vary depending upon the order in which values are recorded. This method may be implemented using compensated summation or other technique to reduce the error bound in the sum used to comp…

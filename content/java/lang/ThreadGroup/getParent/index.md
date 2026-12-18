@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `getParent` 是实例方法，不接收参数，返回 `ThreadGroup`。
 
 ```java
-public ThreadGroup getParent()
+public final ThreadGroup getParent()
 ```
 
 > 规范原文：Returns the parent of this thread group. First, if the parent is not null, the checkAccess method of the parent thread group is called with no arguments; this may result in a security exception

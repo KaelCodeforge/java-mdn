@@ -9,7 +9,7 @@ generated: true
 `Collections` 的 `emptySet` 是静态方法，不接收参数，返回 `Set<T>`。
 
 ```java
-public static Set<T> emptySet()
+public static final Set<T> emptySet()
 ```
 
 > 规范原文：Returns an empty set (immutable). This set is serializable. Unlike the like-named field, this method is parameterized. This example illustrates the type-safe way to obtain an empty set: &lt;pre&gt; Set String s = Collections.emptySet(); &lt;/pre&gt;

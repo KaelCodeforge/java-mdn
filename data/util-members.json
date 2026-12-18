@@ -7,6 +7,22 @@
     "java8": true,
     "summary_en": "This class provides a skeletal implementation of the <tt>Collection</tt> interface, to minimize the effort required to implement this interface. <p> To implement an unmodifiable collection, the programmer needs only to extend this class and provide implementations for the <tt>iterator</tt> and <tt>size</tt> methods. (The iterator returned by the <tt>iterator</tt> method must implement <tt>hasNext</tt> and <tt>next</tt>.)<p> To implement a modifiable collection, the programmer must additionally override this class's <tt>add</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by the <tt>iterator</tt> method must additionally implement its <tt>remove</tt> method.<p> The programmer should generally provide a void (no argument) and <tt>Collection</tt> constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractCollection": {
+        "kind": "constructor",
+        "name": "AbstractCollection",
+        "slug": "AbstractCollection",
+        "params": "",
+        "signature": "protected AbstractCollection()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides a skeletal implementation of the <tt>Collection</tt> interface, to minimize the effort required to implement this interface. <p> To implement an unmodifiable collection, the programmer needs only to extend this class and provide implementations for the <tt>iterator</tt> and <tt>size</tt> methods. (The iterator returned by the <tt>iterator</tt> method must implement <tt>hasNext</tt> and <tt>next</tt>.)<p> To implement a modifiable collection, the programmer must additionally override this class's <tt>add</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by the <tt>iterator</tt> method must additionally implement its <tt>remove</tt> method.<p> The programmer should generally provide a void (no argument) and <tt>Collection</tt> constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add": {
         "kind": "method",
         "name": "add",
@@ -175,7 +191,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -274,7 +291,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -340,6 +358,38 @@
     "java8": true,
     "summary_en": "This class provides a skeletal implementation of the List interface to minimize the effort required to implement this interface backed by a \"random access\" data store (such as an array). For sequential access data (such as a linked list), AbstractSequentialList should be used in preference to this class. <p>To implement an unmodifiable list, the programmer needs only to extend this class and provide implementations for the #get(int) and size() methods. <p>To implement a modifiable list, the programmer must additionally override the E) method (which otherwise throws an UnsupportedOperationException). If the list is variable-size the programmer must additionally override the E) and #remove(int) methods. <p>The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the Collection interface specification. <p>Unlike the other abstract collection implementations, the programmer does <i>not</i> have to provide an iterator implementation; the iterator and list iterator are implemented by this class, on top of the \"random access\" methods: #get(int), E), E) and #remove(int). <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractList": {
+        "kind": "constructor",
+        "name": "AbstractList",
+        "slug": "AbstractList",
+        "params": "",
+        "signature": "protected AbstractList()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides a skeletal implementation of the List interface to minimize the effort required to implement this interface backed by a \"random access\" data store (such as an array). For sequential access data (such as a linked list), AbstractSequentialList should be used in preference to this class. <p>To implement an unmodifiable list, the programmer needs only to extend this class and provide implementations for the #get(int) and size() methods. <p>To implement a modifiable list, the programmer must additionally override the E) method (which otherwise throws an UnsupportedOperationException). If the list is variable-size the programmer must additionally override the E) and #remove(int) methods. <p>The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the Collection interface specification. <p>Unlike the other abstract collection implementations, the programmer does <i>not</i> have to provide an iterator implementation; the iterator and list iterator are implemented by this class, on top of the \"random access\" methods: #get(int), E), E) and #remove(int). <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "modCount": {
+        "kind": "field",
+        "name": "modCount",
+        "slug": "modCount",
+        "params": "",
+        "signature": "protected int modCount",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "Index of element returned by most recent call to next or previous. Reset to -1 if this element is deleted by a call to remove.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add-T": {
         "kind": "method",
         "name": "add",
@@ -502,7 +552,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hashCode": {
         "kind": "method",
@@ -641,6 +692,31 @@
           }
         ]
       },
+      "removeRange": {
+        "kind": "method",
+        "name": "removeRange",
+        "slug": "removeRange",
+        "params": "int, int",
+        "signature": "protected void removeRange(int, int)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Removes from this list all of the elements whose index is between fromIndex, inclusive, and toIndex, exclusive. Shifts any succeeding elements to the left (reduces their index). This call shortens the list by (toIndex - fromIndex) elements. (If toIndex==fromIndex, this operation has no effect.) <p>This method is called by the clear operation on this list and its subLists. Overriding this method to take advantage of the internals of the list implementation can <i>substantially</i> improve the performance of the clear operation on this list and its subLists. <p>This implementation gets a list iterator positioned before fromIndex, and repeatedly calls ListIterator.next followed by ListIterator.remove until the entire range has been removed. <b>Note: if ListIterator.remove requires linear time, this implementation requires quadratic time.</b>",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "fromIndex",
+            "doc": "index of first element to be removed"
+          },
+          {
+            "name": "toIndex",
+            "doc": "index after last element to be removed"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "set": {
         "kind": "method",
         "name": "set",
@@ -695,6 +771,31 @@
     "java8": true,
     "summary_en": "This class provides a skeletal implementation of the <tt>Map</tt> interface, to minimize the effort required to implement this interface. <p>To implement an unmodifiable map, the programmer needs only to extend this class and provide an implementation for the <tt>entrySet</tt> method, which returns a set-view of the map's mappings. Typically, the returned set will, in turn, be implemented atop <tt>AbstractSet</tt>. This set should not support the <tt>add</tt> or <tt>remove</tt> methods, and its iterator should not support the <tt>remove</tt> method. <p>To implement a modifiable map, the programmer must additionally override this class's <tt>put</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by <tt>entrySet().iterator()</tt> must additionally implement its <tt>remove</tt> method. <p>The programmer should generally provide a void (no argument) and map constructor, as per the recommendation in the <tt>Map</tt> interface specification. <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the map being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractMap": {
+        "kind": "constructor",
+        "name": "AbstractMap",
+        "slug": "AbstractMap",
+        "params": "",
+        "signature": "protected AbstractMap()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides a skeletal implementation of the <tt>Map</tt> interface, to minimize the effort required to implement this interface. <p>To implement an unmodifiable map, the programmer needs only to extend this class and provide an implementation for the <tt>entrySet</tt> method, which returns a set-view of the map's mappings. Typically, the returned set will, in turn, be implemented atop <tt>AbstractSet</tt>. This set should not support the <tt>add</tt> or <tt>remove</tt> methods, and its iterator should not support the <tt>remove</tt> method. <p>To implement a modifiable map, the programmer must additionally override this class's <tt>put</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by <tt>entrySet().iterator()</tt> must additionally implement its <tt>remove</tt> method. <p>The programmer should generally provide a void (no argument) and map constructor, as per the recommendation in the <tt>Map</tt> interface specification. <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the map being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the type of keys maintained by this map"
+          },
+          {
+            "name": "<V>",
+            "doc": "the type of mapped values"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "clear": {
         "kind": "method",
         "name": "clear",
@@ -714,6 +815,22 @@
             "doc": ""
           }
         ]
+      },
+      "clone": {
+        "kind": "method",
+        "name": "clone",
+        "slug": "clone",
+        "params": "",
+        "signature": "protected Object clone()",
+        "returns_type": "Object",
+        "static": false,
+        "summary_en": "Returns a shallow copy of this <tt>AbstractMap</tt> instance: the keys and values themselves are not cloned.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a shallow copy of this map",
+        "throws": [],
+        "protected": true
       },
       "containsKey": {
         "kind": "method",
@@ -776,7 +893,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "equals": {
         "kind": "method",
@@ -992,7 +1110,7 @@
         "name": "SimpleEntry",
         "slug": "SimpleEntry",
         "params": "",
-        "signature": "public static class SimpleEntry()",
+        "signature": "public static class SimpleEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -1000,14 +1118,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class SimpleEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable"
       },
       "SimpleImmutableEntry": {
         "kind": "nested",
         "name": "SimpleImmutableEntry",
         "slug": "SimpleImmutableEntry",
         "params": "",
-        "signature": "public static class SimpleImmutableEntry()",
+        "signature": "public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -1015,7 +1134,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable"
       }
     }
   },
@@ -1027,6 +1147,27 @@
     "java8": true,
     "summary_en": "This class provides skeletal implementations of some Queue operations. The implementations in this class are appropriate when the base implementation does <em>not</em> allow <tt>null</tt> elements. Methods add, remove, and element are based on offer, poll, and peek, respectively, but throw exceptions instead of indicating failure via <tt>false</tt> or <tt>null</tt> returns. <p>A <tt>Queue</tt> implementation that extends this class must minimally define a method Queue#offer which does not permit insertion of <tt>null</tt> elements, along with methods Queue#peek, Queue#poll, Collection#size, and Collection#iterator. Typically, additional methods will be overridden as well. If these requirements cannot be met, consider instead subclassing AbstractCollection. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractQueue": {
+        "kind": "constructor",
+        "name": "AbstractQueue",
+        "slug": "AbstractQueue",
+        "params": "",
+        "signature": "protected AbstractQueue()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides skeletal implementations of some Queue operations. The implementations in this class are appropriate when the base implementation does <em>not</em> allow <tt>null</tt> elements. Methods add, remove, and element are based on offer, poll, and peek, respectively, but throw exceptions instead of indicating failure via <tt>false</tt> or <tt>null</tt> returns. <p>A <tt>Queue</tt> implementation that extends this class must minimally define a method Queue#offer which does not permit insertion of <tt>null</tt> elements, along with methods Queue#peek, Queue#poll, Collection#size, and Collection#iterator. Typically, additional methods will be overridden as well. If these requirements cannot be met, consider instead subclassing AbstractCollection. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<E>",
+            "doc": "the type of elements held in this collection"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add": {
         "kind": "method",
         "name": "add",
@@ -1166,6 +1307,22 @@
     "java8": true,
     "summary_en": "This class provides a skeletal implementation of the <tt>List</tt> interface to minimize the effort required to implement this interface backed by a \"sequential access\" data store (such as a linked list). For random access data (such as an array), <tt>AbstractList</tt> should be used in preference to this class.<p> This class is the opposite of the <tt>AbstractList</tt> class in the sense that it implements the \"random access\" methods (<tt>get(int index)</tt>, <tt>set(int index, E element)</tt>, <tt>add(int index, E element)</tt> and <tt>remove(int index)</tt>) on top of the list's list iterator, instead of the other way around.<p> To implement a list the programmer needs only to extend this class and provide implementations for the <tt>listIterator</tt> and <tt>size</tt> methods. For an unmodifiable list, the programmer need only implement the list iterator's <tt>hasNext</tt>, <tt>next</tt>, <tt>hasPrevious</tt>, <tt>previous</tt> and <tt>index</tt> methods.<p> For a modifiable list the programmer should additionally implement the list iterator's <tt>set</tt> method. For a variable-size list the programmer should additionally implement the list iterator's <tt>remove</tt> and <tt>add</tt> methods.<p> The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractSequentialList": {
+        "kind": "constructor",
+        "name": "AbstractSequentialList",
+        "slug": "AbstractSequentialList",
+        "params": "",
+        "signature": "protected AbstractSequentialList()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides a skeletal implementation of the <tt>List</tt> interface to minimize the effort required to implement this interface backed by a \"sequential access\" data store (such as a linked list). For random access data (such as an array), <tt>AbstractList</tt> should be used in preference to this class.<p> This class is the opposite of the <tt>AbstractList</tt> class in the sense that it implements the \"random access\" methods (<tt>get(int index)</tt>, <tt>set(int index, E element)</tt>, <tt>add(int index, E element)</tt> and <tt>remove(int index)</tt>) on top of the list's list iterator, instead of the other way around.<p> To implement a list the programmer needs only to extend this class and provide implementations for the <tt>listIterator</tt> and <tt>size</tt> methods. For an unmodifiable list, the programmer need only implement the list iterator's <tt>hasNext</tt>, <tt>next</tt>, <tt>hasPrevious</tt>, <tt>previous</tt> and <tt>index</tt> methods.<p> For a modifiable list the programmer should additionally implement the list iterator's <tt>set</tt> method. For a variable-size list the programmer should additionally implement the list iterator's <tt>remove</tt> and <tt>add</tt> methods.<p> The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add": {
         "kind": "method",
         "name": "add",
@@ -1286,7 +1443,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -1358,6 +1516,27 @@
     "java8": true,
     "summary_en": "This class provides a skeletal implementation of the <tt>Set</tt> interface to minimize the effort required to implement this interface. <p> The process of implementing a set by extending this class is identical to that of implementing a Collection by extending AbstractCollection, except that all of the methods and constructors in subclasses of this class must obey the additional constraints imposed by the <tt>Set</tt> interface (for instance, the add method must not permit addition of multiple instances of an object to a set).<p> Note that this class does not override any of the implementations from the <tt>AbstractCollection</tt> class. It merely adds implementations for <tt>equals</tt> and <tt>hashCode</tt>.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
     "members": {
+      "AbstractSet": {
+        "kind": "constructor",
+        "name": "AbstractSet",
+        "slug": "AbstractSet",
+        "params": "",
+        "signature": "protected AbstractSet()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This class provides a skeletal implementation of the <tt>Set</tt> interface to minimize the effort required to implement this interface. <p> The process of implementing a set by extending this class is identical to that of implementing a Collection by extending AbstractCollection, except that all of the methods and constructors in subclasses of this class must obey the additional constraints imposed by the <tt>Set</tt> interface (for instance, the add method must not permit addition of multiple instances of an object to a set).<p> Note that this class does not override any of the implementations from the <tt>AbstractCollection</tt> class. It merely adds implementations for <tt>equals</tt> and <tt>hashCode</tt>.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<E>",
+            "doc": "the type of elements maintained by this set"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "equals": {
         "kind": "method",
         "name": "equals",
@@ -2598,6 +2777,27 @@
         "throws": [],
         "since_from": "java.util.Collection"
       },
+      "removeRange": {
+        "kind": "method",
+        "name": "removeRange",
+        "slug": "removeRange",
+        "params": "int, int",
+        "signature": "protected void removeRange(int, int)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Removes from this list all of the elements whose index is between fromIndex, inclusive, and toIndex, exclusive. Shifts any succeeding elements to the left (reduces their index). This call shortens the list by (toIndex - fromIndex) elements. (If toIndex==fromIndex, this operation has no effect.)",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if fromIndex or toIndex is out of range (fromIndex < 0 || fromIndex >= size() || toIndex > size() || toIndex < fromIndex)"
+          }
+        ],
+        "protected": true
+      },
       "replaceAll": {
         "kind": "method",
         "name": "replaceAll",
@@ -2833,7 +3033,8 @@
           }
         ],
         "returns": "a list view of the specified array",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "binarySearch-byte-byte": {
         "kind": "method",
@@ -7704,7 +7905,7 @@
         "name": "Decoder",
         "slug": "Decoder",
         "params": "",
-        "signature": "public static class Decoder()",
+        "signature": "public static class Decoder",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -7712,14 +7913,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class Decoder"
       },
       "Encoder": {
         "kind": "nested",
         "name": "Encoder",
         "slug": "Encoder",
         "params": "",
-        "signature": "public static class Encoder()",
+        "signature": "public static class Encoder",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -7727,7 +7929,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class Encoder"
       }
     }
   },
@@ -8532,6 +8735,47 @@
     "java8": true,
     "summary_en": "The <code>Calendar</code> class is an abstract class that provides methods for converting between a specific instant in time and a set of fields such as <code>YEAR</code>, <code>MONTH</code>, <code>DAY_OF_MONTH</code>, <code>HOUR</code>, and so on, and for manipulating the calendar fields, such as getting the date of the next week. An instant in time can be represented by a millisecond value that is an offset from the <a name=\"Epoch\"><em>Epoch</em></a>, January 1, 1970 00:00:00.000 GMT (Gregorian). <p>The class also provides additional fields and methods for implementing a concrete calendar system outside the package. Those fields and methods are defined as <code>protected</code>. <p> Like other locale-sensitive classes, <code>Calendar</code> provides a class method, <code>getInstance</code>, for getting a generally useful object of this type. <code>Calendar</code>'s <code>getInstance</code> method returns a <code>Calendar</code> object whose calendar fields have been initialized with the current date and time: <blockquote> <pre> Calendar rightNow = Calendar.getInstance(); </pre> </blockquote> <p>A <code>Calendar</code> object can produce all the calendar field values needed to implement the date-time formatting for a particular language and calendar style (for example, Japanese-Gregorian, Japanese-Traditional). <code>Calendar</code> defines the range of values returned by certain calendar fields, as well as their meaning. For example, the first month of the calendar system has value <code>MONTH == JANUARY</code> for all calendars. Other values are defined by the concrete subclass, such as <code>ERA</code>. See individual field documentation and subclass documentation for details. <h3>Getting and Setting Calendar Field Values</h3> <p>The calendar field values can be set by calling the <code>set</code> methods. Any field values set in a <code>Calendar</code> will not be interpreted until it needs to calculate its time value (milliseconds from the Epoch) or values of the calendar fields. Calling the <code>get</code>, <code>getTimeInMillis</code>, <code>getTime</code>, <code>add</code> and <code>roll</code> involves such calculation. <h4>Leniency</h4> <p><code>Calendar</code> has two modes for interpreting the calendar fields, <em>lenient</em> and <em>non-lenient</em>. When a <code>Calendar</code> is in lenient mode, it accepts a wider range of calendar field values than it produces. When a <code>Calendar</code> recomputes calendar field values for return by <code>get()</code>, all of the calendar fields are normalized. For example, a lenient <code>GregorianCalendar</code> interprets <code>MONTH == JANUARY</code>, <code>DAY_OF_MONTH == 32</code> as February 1. <p>When a <code>Calendar</code> is in non-lenient mode, it throws an exception if there is any inconsistency in its calendar fields. For example, a <code>GregorianCalendar</code> always produces <code>DAY_OF_MONTH</code> values between 1 and the length of the month. A non-lenient <code>GregorianCalendar</code> throws an exception upon calculating its time or calendar field values if any out-of-range field value has been set. <h4><a name=\"first_week\">First Week</a></h4> <code>Calendar</code> defines a locale-specific seven day week using two parameters: the first day of the week and the minimal days in first week (from 1 to 7). These numbers are taken from the locale resource data when a <code>Calendar</code> is constructed. They may also be specified explicitly through the methods for setting their values. <p>When setting or getting the <code>WEEK_OF_MONTH</code> or <code>WEEK_OF_YEAR</code> fields, <code>Calendar</code> must determine the first week of the month or year as a reference point. The first week of a month or year is defined as the earliest seven day period beginning on <code>getFirstDayOfWeek()</code> and containing at least <code>getMinimalDaysInFirstWeek()</code> days of that month or year. Weeks numbered ..., -1, 0 precede the first week; weeks numbered 2, 3,... follow it. Note that the normalized numbering returned by <code>get()</code> may be different. For example, a specific <code>Calendar</code> subclass may designate the week before week 1 of a year as week <code><i>n</i></code> of the previous year. <h4>Calendar Fields Resolution</h4> When computing a date and time from the calendar fields, there may be insufficient information for the computation (such as only year and month with no day of month), or there may be inconsistent information (such as Tuesday, July 15, 1996 (Gregorian) -- July 15, 1996 is actually a Monday). <code>Calendar</code> will resolve calendar field values to determine the date and time in the following way. <p><a name=\"resolution\">If there is any conflict in calendar field values, <code>Calendar</code> gives priorities to calendar fields that have been set more recently.</a> The following are the default combinations of the calendar fields. The most recent combination, as determined by the most recently set single field, will be used. <p><a name=\"date_resolution\">For the date fields</a>: <blockquote> <pre> YEAR + MONTH + DAY_OF_MONTH YEAR + MONTH + WEEK_OF_MONTH + DAY_OF_WEEK YEAR + MONTH + DAY_OF_WEEK_IN_MONTH + DAY_OF_WEEK YEAR + DAY_OF_YEAR YEAR + DAY_OF_WEEK + WEEK_OF_YEAR </pre></blockquote> <a name=\"time_resolution\">For the time of day fields</a>: <blockquote> <pre> HOUR_OF_DAY AM_PM + HOUR </pre></blockquote> <p>If there are any calendar fields whose values haven't been set in the selected field combination, <code>Calendar</code> uses their default values. The default value of each field may vary by concrete calendar systems. For example, in <code>GregorianCalendar</code>, the default of a field is the same as that of the start of the Epoch: i.e., <code>YEAR = 1970</code>, <code>MONTH = JANUARY</code>, <code>DAY_OF_MONTH = 1</code>, etc. <p> <strong>Note:</strong> There are certain possible ambiguities in interpretation of certain singular times, which are resolved in the following ways: <ol> <li> 23:59 is the last minute of the day and 00:00 is the first minute of the next day. Thus, 23:59 on Dec 31, 1999 00:00 on Jan 1, 2000 00:01 on Jan 1, 2000. <li> Although historically not precise, midnight also belongs to \"am\", and noon belongs to \"pm\", so on the same day, 12:00 am (midnight) 12:01 am, and 12:00 pm (noon) 12:01 pm </ol> <p> The date or time format strings are not part of the definition of a calendar, as those must be modifiable or overridable by the user at runtime. Use DateFormat to format dates. <h4>Field Manipulation</h4> The calendar fields can be changed using three methods: <code>set()</code>, <code>add()</code>, and <code>roll()</code>. <p><strong><code>set(f, value)</code></strong> changes calendar field <code>f</code> to <code>value</code>. In addition, it sets an internal member variable to indicate that calendar field <code>f</code> has been changed. Although calendar field <code>f</code> is changed immediately, the calendar's time value in milliseconds is not recomputed until the next call to <code>get()</code>, <code>getTime()</code>, <code>getTimeInMillis()</code>, <code>add()</code>, or <code>roll()</code> is made. Thus, multiple calls to <code>set()</code> do not trigger multiple, unnecessary computations. As a result of changing a calendar field using <code>set()</code>, other calendar fields may also change, depending on the calendar field, the calendar field value, and the calendar system. In addition, <code>get(f)</code> will not necessarily return <code>value</code> set by the call to the <code>set</code> method after the calendar fields have been recomputed. The specifics are determined by the concrete calendar class.</p> <p><em>Example</em>: Consider a <code>GregorianCalendar</code> originally set to August 31, 1999. Calling <code>set(Calendar.MONTH, Calendar.SEPTEMBER)</code> sets the date to September 31, 1999. This is a temporary internal representation that resolves to October 1, 1999 if <code>getTime()</code>is then called. However, a call to <code>set(Calendar.DAY_OF_MONTH, 30)</code> before the call to <code>getTime()</code> sets the date to September 30, 1999, since no recomputation occurs after <code>set()</code> itself.</p> <p><strong><code>add(f, delta)</code></strong> adds <code>delta</code> to field <code>f</code>. This is equivalent to calling <code>set(f, get(f) + delta)</code> with two adjustments:</p> <blockquote> <p><strong>Add rule 1</strong>. The value of field <code>f</code> after the call minus the value of field <code>f</code> before the call is <code>delta</code>, modulo any overflow that has occurred in field <code>f</code>. Overflow occurs when a field value exceeds its range and, as a result, the next larger field is incremented or decremented and the field value is adjusted back into its range.</p> <p><strong>Add rule 2</strong>. If a smaller field is expected to be invariant, but it is impossible for it to be equal to its prior value because of changes in its minimum or maximum after field <code>f</code> is changed or other constraints, such as time zone offset changes, then its value is adjusted to be as close as possible to its expected value. A smaller field represents a smaller unit of time. <code>HOUR</code> is a smaller field than <code>DAY_OF_MONTH</code>. No adjustment is made to smaller fields that are not expected to be invariant. The calendar system determines what fields are expected to be invariant.</p> </blockquote> <p>In addition, unlike <code>set()</code>, <code>add()</code> forces an immediate recomputation of the calendar's milliseconds and all fields.</p> <p><em>Example</em>: Consider a <code>GregorianCalendar</code> originally set to August 31, 1999. Calling <code>add(Calendar.MONTH, 13)</code> sets the calendar to September 30, 2000. <strong>Add rule 1</strong> sets the <code>MONTH</code> field to September, since adding 13 months to August gives September of the next year. Since <code>DAY_OF_MONTH</code> cannot be 31 in September in a <code>GregorianCalendar</code>, <strong>add rule 2</strong> sets the <code>DAY_OF_MONTH</code> to 30, the closest possible value. Although it is a smaller field, <code>DAY_OF_WEEK</code> is not adjusted by rule 2, since it is expected to change when the month changes in a <code>GregorianCalendar</code>.</p> <p><strong><code>roll(f, delta)</code></strong> adds <code>delta</code> to field <code>f</code> without changing larger fields. This is equivalent to calling <code>add(f, delta)</code> with the following adjustment:</p> <blockquote> <p><strong>Roll rule</strong>. Larger fields are unchanged after the call. A larger field represents a larger unit of time. <code>DAY_OF_MONTH</code> is a larger field than <code>HOUR</code>.</p> </blockquote> <p><em>Example</em>: See int). <p><strong>Usage model</strong>. To motivate the behavior of <code>add()</code> and <code>roll()</code>, consider a user interface component with increment and decrement buttons for the month, day, and year, and an underlying <code>GregorianCalendar</code>. If the interface reads January 31, 1999 and the user presses the month increment button, what should it read? If the underlying implementation uses <code>set()</code>, it might read March 3, 1999. A better result would be February 28, 1999. Furthermore, if the user presses the month increment button again, it should read March 31, 1999, not March 28, 1999. By saving the original date and using either <code>add()</code> or <code>roll()</code>, depending on whether larger fields should be affected, the user interface can behave as most users will intuitively expect.</p>",
     "members": {
+      "Calendar": {
+        "kind": "constructor",
+        "name": "Calendar",
+        "slug": "Calendar",
+        "params": "",
+        "signature": "protected Calendar()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a Calendar with the default time zone and the default FORMAT locale.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "Calendar-TimeZone-Locale": {
+        "kind": "constructor",
+        "name": "Calendar",
+        "slug": "Calendar-TimeZone-Locale",
+        "params": "java.util.TimeZone, java.util.Locale",
+        "signature": "protected Calendar(java.util.TimeZone, java.util.Locale)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "Constructs a calendar with the specified time zone and locale.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "zone",
+            "doc": "the time zone to use"
+          },
+          {
+            "name": "aLocale",
+            "doc": "the locale for the week data"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "ALL_STYLES": {
         "kind": "field",
         "name": "ALL_STYLES",
@@ -9332,6 +9576,95 @@
         "throws": [],
         "final": true
       },
+      "areFieldsSet": {
+        "kind": "field",
+        "name": "areFieldsSet",
+        "slug": "areFieldsSet",
+        "params": "",
+        "signature": "protected boolean areFieldsSet",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "True if <code>fields[]</code> are in sync with the currently set time. If false, then the next attempt to get the value of a field will force a recomputation of all fields from the current value of <code>time</code>.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "fields": {
+        "kind": "field",
+        "name": "fields",
+        "slug": "fields",
+        "params": "",
+        "signature": "protected int[] fields",
+        "returns_type": "int[]",
+        "static": false,
+        "summary_en": "Calendar.Builder is used for creating a Calendar from various date-time parameters. <p>There are two ways to set a Calendar to a date-time value. One is to set the instant parameter to a millisecond offset from the <a href=\"Calendar.html#Epoch\">Epoch</a>. The other is to set individual field parameters, such as YEAR, to their desired values. These two ways can't be mixed. Trying to set both the instant and individual fields will cause an IllegalStateException to be thrown. However, it is permitted to override previous values of the instant or field parameters. <p>If no enough field parameters are given for determining date and/or time, calendar specific default values are used when building a Calendar. For example, if the YEAR value isn't given for the Gregorian calendar, 1970 will be used. If there are any conflicts among field parameters, the <a href=\"Calendar.html#resolution\"> resolution rules</a> are applied. Therefore, the order of field setting matters. <p>In addition to the date-time parameters, the locale, zone, definition, and mode parameters can be set. <p><b>Examples</b> <p>The following are sample usages. Sample code assumes that the Calendar constants are statically imported. <p>The following code produces a Calendar with date 2012-12-31 (Gregorian) because Monday is the first day of a week with the <a href=\"GregorianCalendar.html#iso8601_compatible_setting\"> ISO 8601 compatible week parameters</a>. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"iso8601\") .setWeekDate(2013, 1, MONDAY).build();</pre> <p>The following code produces a Japanese Calendar with date 1989-01-08 (Gregorian), assuming that the default ERA is <em>Heisei</em> that started on that day. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"japanese\") .setFields(YEAR, 1, DAY_OF_YEAR, 1).build();</pre>",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "isSet": {
+        "kind": "field",
+        "name": "isSet",
+        "slug": "isSet",
+        "params": "",
+        "signature": "protected boolean[] isSet",
+        "returns_type": "boolean[]",
+        "static": false,
+        "summary_en": "Constructs a calendar with the specified time zone and locale.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "zone",
+            "doc": "the time zone to use"
+          },
+          {
+            "name": "aLocale",
+            "doc": "the locale for the week data"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "isTimeSet": {
+        "kind": "field",
+        "name": "isTimeSet",
+        "slug": "isTimeSet",
+        "params": "",
+        "signature": "protected boolean isTimeSet",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "The currently set time for this calendar, expressed in milliseconds after January 1, 1970, 0:00:00 GMT.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "time": {
+        "kind": "field",
+        "name": "time",
+        "slug": "time",
+        "params": "",
+        "signature": "protected long time",
+        "returns_type": "long",
+        "static": false,
+        "summary_en": "Pseudo-time-stamps which specify when each field was set. There are two special values, UNSET and COMPUTED. Values from MINIMUM_USER_SET to Integer.MAX_VALUE are legal user set values.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add": {
         "kind": "method",
         "name": "add",
@@ -9345,7 +9678,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "after": {
         "kind": "method",
@@ -9392,7 +9726,7 @@
         "name": "clear",
         "slug": "clear",
         "params": "",
-        "signature": "public void clear()",
+        "signature": "public final void clear()",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets all the calendar field values and the time value (millisecond offset from the <a href=\"#Epoch\">Epoch</a>) of this <code>Calendar</code> undefined. This means that isSet() will return <code>false</code> for all the calendar fields, and the date and time calculations will treat the fields as if they had never been set. A <code>Calendar</code> implementation class may use its specific default field values for date/time calculations. For example, <code>GregorianCalendar</code> uses 1970 if the <code>YEAR</code> field value is undefined.",
@@ -9400,14 +9734,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "clear-int": {
         "kind": "method",
         "name": "clear",
         "slug": "clear-int",
         "params": "int",
-        "signature": "public void clear(int)",
+        "signature": "public final void clear(int)",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets the given calendar field value and the time value (millisecond offset from the <a href=\"#Epoch\">Epoch</a>) of this <code>Calendar</code> undefined. This means that isSet(field) will return <code>false</code>, and the date and time calculations will treat the field as if it had never been set. A <code>Calendar</code> implementation class may use the field's specific default value for date and time calculations. <p>The #HOUR_OF_DAY, #HOUR and #AM_PM fields are handled independently and the <a href=\"#time_resolution\">the resolution rule for the time of day</a> is applied. Clearing one of the fields doesn't reset the hour of day value of this <code>Calendar</code>. Use 0) to reset the hour value.",
@@ -9420,7 +9755,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "clone": {
         "kind": "method",
@@ -9456,6 +9792,56 @@
         ],
         "returns": "the value <code>0</code> if the time represented by the argument is equal to the time represented by this <code>Calendar</code>; a value less than <code>0</code> if the time of this <code>Calendar</code> is before the time represented by the argument; and a value greater than <code>0</code> if the time of this <code>Calendar</code> is after the time represented by the argument.",
         "throws": []
+      },
+      "complete": {
+        "kind": "method",
+        "name": "complete",
+        "slug": "complete",
+        "params": "",
+        "signature": "protected void complete()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Fills in any unset fields in the calendar fields. First, the #computeTime() method is called if the time value (millisecond offset from the <a href=\"#Epoch\">Epoch</a>) has not been calculated from calendar field values. Then, the #computeFields() method is called to calculate all calendar field values.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "computeFields": {
+        "kind": "method",
+        "name": "computeFields",
+        "slug": "computeFields",
+        "params": "",
+        "signature": "protected abstract void computeFields()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "protected": true
+      },
+      "computeTime": {
+        "kind": "method",
+        "name": "computeTime",
+        "slug": "computeTime",
+        "params": "",
+        "signature": "protected abstract void computeTime()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "protected": true
       },
       "equals": {
         "kind": "method",
@@ -9671,7 +10057,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getInstance": {
         "kind": "method",
@@ -9765,7 +10152,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getMaximum": {
         "kind": "method",
@@ -9780,7 +10168,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getMinimalDaysInFirstWeek": {
         "kind": "method",
@@ -9810,14 +10199,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getTime": {
         "kind": "method",
         "name": "getTime",
         "slug": "getTime",
         "params": "",
-        "signature": "public Date getTime()",
+        "signature": "public final Date getTime()",
         "returns_type": "Date",
         "static": false,
         "summary_en": "Converts the current millisecond time value #time to calendar field values in fields[]. This allows you to sync up the calendar field values with a new time that is set for the calendar. The time is <em>not</em> recomputed first; to recompute the time, then the fields, call the #complete() method.",
@@ -9825,7 +10215,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getTimeInMillis": {
         "kind": "method",
@@ -9902,6 +10293,28 @@
         "returns": "a hash code value for this object.",
         "throws": []
       },
+      "internalGet": {
+        "kind": "method",
+        "name": "internalGet",
+        "slug": "internalGet",
+        "params": "int",
+        "signature": "protected final int internalGet(int)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "Returns the value of the given calendar field. This method does not involve normalization or validation of the field value.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "field",
+            "doc": "the given calendar field."
+          }
+        ],
+        "returns": "the value for the given calendar field.",
+        "throws": [],
+        "final": true,
+        "protected": true
+      },
       "isLenient": {
         "kind": "method",
         "name": "isLenient",
@@ -9917,12 +10330,12 @@
         "returns": "<code>true</code> if the interpretation mode of this calendar is lenient; <code>false</code> otherwise.",
         "throws": []
       },
-      "isSet": {
+      "isSet-int": {
         "kind": "method",
         "name": "isSet",
-        "slug": "isSet",
+        "slug": "isSet-int",
         "params": "int",
-        "signature": "public boolean isSet(int)",
+        "signature": "public final boolean isSet(int)",
         "returns_type": "boolean",
         "static": false,
         "summary_en": "Determines if the given calendar field has a value set, including cases that the value has been set by internal fields calculations triggered by a <code>get</code> method call.",
@@ -9935,7 +10348,8 @@
           }
         ],
         "returns": "<code>true</code> if the given calendar field has a value set; <code>false</code> otherwise.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "isWeekDateSupported": {
         "kind": "method",
@@ -9974,7 +10388,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "roll-int-int": {
         "kind": "method",
@@ -10029,7 +10444,7 @@
         "name": "set",
         "slug": "set-int-int-int",
         "params": "int, int, int",
-        "signature": "public void set(int, int, int)",
+        "signature": "public final void set(int, int, int)",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets the values for the calendar fields <code>YEAR</code>, <code>MONTH</code>, and <code>DAY_OF_MONTH</code>. Previous values of other calendar fields are retained. If this is not desired, call #clear() first.",
@@ -10050,14 +10465,15 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "set-int-int-int-int-int": {
         "kind": "method",
         "name": "set",
         "slug": "set-int-int-int-int-int",
         "params": "int, int, int, int, int",
-        "signature": "public void set(int, int, int, int, int)",
+        "signature": "public final void set(int, int, int, int, int)",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets the values for the calendar fields <code>YEAR</code>, <code>MONTH</code>, <code>DAY_OF_MONTH</code>, <code>HOUR_OF_DAY</code>, and <code>MINUTE</code>. Previous values of other fields are retained. If this is not desired, call #clear() first.",
@@ -10086,14 +10502,15 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "set-int-int-int-int-int-int": {
         "kind": "method",
         "name": "set",
         "slug": "set-int-int-int-int-int-int",
         "params": "int, int, int, int, int, int",
-        "signature": "public void set(int, int, int, int, int, int)",
+        "signature": "public final void set(int, int, int, int, int, int)",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets the values for the fields <code>YEAR</code>, <code>MONTH</code>, <code>DAY_OF_MONTH</code>, <code>HOUR_OF_DAY</code>, <code>MINUTE</code>, and <code>SECOND</code>. Previous values of other fields are retained. If this is not desired, call #clear() first.",
@@ -10126,7 +10543,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "setFirstDayOfWeek": {
         "kind": "method",
@@ -10193,7 +10611,7 @@
         "name": "setTime",
         "slug": "setTime",
         "params": "java.util.Date",
-        "signature": "public void setTime(java.util.Date)",
+        "signature": "public final void setTime(java.util.Date)",
         "returns_type": "void",
         "static": false,
         "summary_en": "Sets this Calendar's time with the given <code>Date</code>. <p> Note: Calling <code>setTime()</code> with <code>Date(Long.MAX_VALUE)</code> or <code>Date(Long.MIN_VALUE)</code> may yield incorrect field values from <code>get()</code>.",
@@ -10206,7 +10624,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "setTimeInMillis": {
         "kind": "method",
@@ -10286,7 +10705,7 @@
         "name": "toInstant",
         "slug": "toInstant",
         "params": "",
-        "signature": "public Instant toInstant()",
+        "signature": "public final Instant toInstant()",
         "returns_type": "Instant",
         "static": false,
         "summary_en": "Converts this object to an Instant. <p> The conversion creates an Instant that represents the same point on the time-line as this Calendar.",
@@ -10294,7 +10713,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the instant representing the same point on the time-line",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "toString": {
         "kind": "method",
@@ -10316,15 +10736,16 @@
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static class Builder()",
+        "signature": "public static class Builder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "Constructs a Calendar.Builder.",
+        "summary_en": "",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class Builder"
       }
     }
   },
@@ -10349,7 +10770,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addAll": {
         "kind": "method",
@@ -10364,7 +10786,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "clear": {
         "kind": "method",
@@ -10379,7 +10802,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "contains": {
         "kind": "method",
@@ -10394,7 +10818,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "containsAll": {
         "kind": "method",
@@ -10409,7 +10834,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "equals": {
         "kind": "method",
@@ -10424,7 +10850,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hashCode": {
         "kind": "method",
@@ -10439,7 +10866,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isEmpty": {
         "kind": "method",
@@ -10454,7 +10882,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -10469,7 +10898,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "parallelStream": {
         "kind": "method",
@@ -10499,7 +10929,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeAll": {
         "kind": "method",
@@ -10514,7 +10945,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeIf": {
         "kind": "method",
@@ -10558,7 +10990,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "size": {
         "kind": "method",
@@ -10573,7 +11006,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -10618,7 +11052,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray-T": {
         "kind": "method",
@@ -10633,7 +11068,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -10737,7 +11173,8 @@
             "type": "IllegalArgumentException",
             "doc": "if some property of a value in <tt>elements</tt> prevents it from being added to <tt>c</tt>"
           }
-        ]
+        ],
+        "varargs": true
       },
       "asLifoQueue": {
         "kind": "method",
@@ -11165,7 +11602,7 @@
         "name": "emptyList",
         "slug": "emptyList",
         "params": "",
-        "signature": "public static List<T> emptyList()",
+        "signature": "public static final List<T> emptyList()",
         "returns_type": "List<T>",
         "static": true,
         "summary_en": "Returns an empty list (immutable). This list is serializable. <p>This example illustrates the type-safe way to obtain an empty list: <pre> List String s = Collections.emptyList(); </pre>",
@@ -11178,7 +11615,8 @@
           }
         ],
         "returns": "an empty immutable list",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "emptyListIterator": {
         "kind": "method",
@@ -11205,7 +11643,7 @@
         "name": "emptyMap",
         "slug": "emptyMap",
         "params": "",
-        "signature": "public static Map<K, V> emptyMap()",
+        "signature": "public static final Map<K, V> emptyMap()",
         "returns_type": "Map<K, V>",
         "static": true,
         "summary_en": "Returns an empty map (immutable). This map is serializable. <p>This example illustrates the type-safe way to obtain an empty map: <pre> Map String, Date s = Collections.emptyMap(); </pre>",
@@ -11222,14 +11660,15 @@
           }
         ],
         "returns": "an empty map",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "emptyNavigableMap": {
         "kind": "method",
         "name": "emptyNavigableMap",
         "slug": "emptyNavigableMap",
         "params": "",
-        "signature": "public static NavigableMap<K, V> emptyNavigableMap()",
+        "signature": "public static final NavigableMap<K, V> emptyNavigableMap()",
         "returns_type": "NavigableMap<K, V>",
         "static": true,
         "summary_en": "Returns an empty navigable map (immutable). This map is serializable. <p>This example illustrates the type-safe way to obtain an empty map: <pre> NavigableMap<String, Date> s = Collections.emptyNavigableMap(); </pre>",
@@ -11246,7 +11685,8 @@
           }
         ],
         "returns": "an empty navigable map",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "emptyNavigableSet": {
         "kind": "method",
@@ -11273,7 +11713,7 @@
         "name": "emptySet",
         "slug": "emptySet",
         "params": "",
-        "signature": "public static Set<T> emptySet()",
+        "signature": "public static final Set<T> emptySet()",
         "returns_type": "Set<T>",
         "static": true,
         "summary_en": "Returns an empty set (immutable). This set is serializable. Unlike the like-named field, this method is parameterized. <p>This example illustrates the type-safe way to obtain an empty set: <pre> Set String s = Collections.emptySet(); </pre>",
@@ -11286,14 +11726,15 @@
           }
         ],
         "returns": "the empty set",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "emptySortedMap": {
         "kind": "method",
         "name": "emptySortedMap",
         "slug": "emptySortedMap",
         "params": "",
-        "signature": "public static SortedMap<K, V> emptySortedMap()",
+        "signature": "public static final SortedMap<K, V> emptySortedMap()",
         "returns_type": "SortedMap<K, V>",
         "static": true,
         "summary_en": "Returns an empty sorted map (immutable). This map is serializable. <p>This example illustrates the type-safe way to obtain an empty map: <pre> SortedMap<String, Date> s = Collections.emptySortedMap(); </pre>",
@@ -11310,7 +11751,8 @@
           }
         ],
         "returns": "an empty sorted map",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "emptySortedSet": {
         "kind": "method",
@@ -12411,7 +12853,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "comparing-FunctionsuperT-extendsU": {
         "kind": "method",
@@ -12565,7 +13008,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "naturalOrder": {
         "kind": "method",
@@ -13846,7 +14290,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addFirst": {
         "kind": "method",
@@ -13861,7 +14306,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addLast": {
         "kind": "method",
@@ -13876,7 +14322,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "contains": {
         "kind": "method",
@@ -13891,7 +14338,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "descendingIterator": {
         "kind": "method",
@@ -13906,7 +14354,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "element": {
         "kind": "method",
@@ -13921,7 +14370,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getFirst": {
         "kind": "method",
@@ -13936,7 +14386,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getLast": {
         "kind": "method",
@@ -13951,7 +14402,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -13966,7 +14418,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "offer": {
         "kind": "method",
@@ -13981,7 +14434,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "offerFirst": {
         "kind": "method",
@@ -13996,7 +14450,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "offerLast": {
         "kind": "method",
@@ -14011,7 +14466,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peek": {
         "kind": "method",
@@ -14026,7 +14482,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peekFirst": {
         "kind": "method",
@@ -14041,7 +14498,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peekLast": {
         "kind": "method",
@@ -14056,7 +14514,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "poll": {
         "kind": "method",
@@ -14071,7 +14530,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollFirst": {
         "kind": "method",
@@ -14086,7 +14546,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollLast": {
         "kind": "method",
@@ -14101,7 +14562,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pop": {
         "kind": "method",
@@ -14116,7 +14578,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "push": {
         "kind": "method",
@@ -14131,7 +14594,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -14146,7 +14610,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove-Object": {
         "kind": "method",
@@ -14161,7 +14626,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeFirst": {
         "kind": "method",
@@ -14176,7 +14642,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeFirstOccurrence": {
         "kind": "method",
@@ -14191,7 +14658,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeLast": {
         "kind": "method",
@@ -14206,7 +14674,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeLastOccurrence": {
         "kind": "method",
@@ -14221,7 +14690,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "size": {
         "kind": "method",
@@ -14236,7 +14706,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -14276,7 +14747,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "get": {
         "kind": "method",
@@ -14291,7 +14763,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isEmpty": {
         "kind": "method",
@@ -14306,7 +14779,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "keys": {
         "kind": "method",
@@ -14321,7 +14795,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "put": {
         "kind": "method",
@@ -14336,7 +14811,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -14351,7 +14827,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "size": {
         "kind": "method",
@@ -14366,7 +14843,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -14443,7 +14921,7 @@
         "name": "getAverage",
         "slug": "getAverage",
         "params": "",
-        "signature": "public double getAverage()",
+        "signature": "public final double getAverage()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the arithmetic mean of values recorded, or zero if no values have been recorded. If any recorded value is a NaN or the sum is at any point a NaN then the average will be code NaN. <p>The average returned can vary depending upon the order in which values are recorded. This method may be implemented using compensated summation or other technique to reduce the error bound in the sum used to compute the average.",
@@ -14451,14 +14929,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the arithmetic mean of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getCount": {
         "kind": "method",
         "name": "getCount",
         "slug": "getCount",
         "params": "",
-        "signature": "public long getCount()",
+        "signature": "public final long getCount()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Return the count of values recorded.",
@@ -14466,14 +14945,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the count of values",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMax": {
         "kind": "method",
         "name": "getMax",
         "slug": "getMax",
         "params": "",
-        "signature": "public double getMax()",
+        "signature": "public final double getMax()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the maximum recorded value, Double.NaN if any recorded value was NaN or Double.NEGATIVE_INFINITY if no values were recorded. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero.",
@@ -14481,14 +14961,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the maximum recorded value, Double.NaN if any recorded value was NaN or Double.NEGATIVE_INFINITY if no values were recorded",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMin": {
         "kind": "method",
         "name": "getMin",
         "slug": "getMin",
         "params": "",
-        "signature": "public double getMin()",
+        "signature": "public final double getMin()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the minimum recorded value, Double.NaN if any recorded value was NaN or Double.POSITIVE_INFINITY if no values were recorded. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero.",
@@ -14496,14 +14977,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the minimum recorded value, Double.NaN if any recorded value was NaN or Double.POSITIVE_INFINITY if no values were recorded",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getSum": {
         "kind": "method",
         "name": "getSum",
         "slug": "getSum",
         "params": "",
-        "signature": "public double getSum()",
+        "signature": "public final double getSum()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the sum of values recorded, or zero if no values have been recorded. If any recorded value is a NaN or the sum is at any point a NaN then the sum will be NaN. <p> The value of a floating-point sum is a function both of the input values as well as the order of addition operations. The order of addition operations of this method is intentionally not defined to allow for implementation flexibility to improve the speed and accuracy of the computed result. In particular, this method may be implemented using compensated summation or other technique to reduce the error bound in the numerical sum compared to a simple summation of double values.",
@@ -14511,7 +14993,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the sum of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "toString": {
         "kind": "method",
@@ -15170,7 +15653,8 @@
             "type": "NullPointerException",
             "doc": "if any of the specified elements are null, or if <tt>rest</tt> is null"
           }
-        ]
+        ],
+        "varargs": true
       },
       "of-T-T-T": {
         "kind": "method",
@@ -15355,7 +15839,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "nextElement": {
         "kind": "method",
@@ -15370,7 +15855,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -15445,6 +15931,22 @@
         "param_docs": [],
         "returns": null,
         "throws": []
+      },
+      "source": {
+        "kind": "field",
+        "name": "source",
+        "slug": "source",
+        "params": "",
+        "signature": "protected Object source",
+        "returns_type": "Object",
+        "static": false,
+        "summary_en": "<p> The root class from which all event state objects shall be derived. <p> All Events are constructed with a reference to the object, the \"source\", that is logically deemed to be the object upon which the Event in question initially occurred upon.",
+        "since": "1.1",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
       },
       "getSource": {
         "kind": "method",
@@ -15569,7 +16071,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -16100,7 +16603,8 @@
             "type": "FormatterClosedException",
             "doc": "If this formatter has been closed by invoking its #close() method"
           }
-        ]
+        ],
+        "varargs": true
       },
       "format-Locale-String-Object": {
         "kind": "method",
@@ -16137,7 +16641,8 @@
             "type": "FormatterClosedException",
             "doc": "If this formatter has been closed by invoking its #close() method"
           }
-        ]
+        ],
+        "varargs": true
       },
       "ioException": {
         "kind": "method",
@@ -16219,7 +16724,7 @@
         "name": "BigDecimalLayoutForm",
         "slug": "BigDecimalLayoutForm",
         "params": "",
-        "signature": "public static enum BigDecimalLayoutForm()",
+        "signature": "public static final enum BigDecimalLayoutForm",
         "returns_type": "enum",
         "static": true,
         "summary_en": "",
@@ -16227,7 +16732,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final enum BigDecimalLayoutForm"
       }
     }
   },
@@ -16518,6 +17024,38 @@
         "returns": null,
         "throws": []
       },
+      "computeFields": {
+        "kind": "method",
+        "name": "computeFields",
+        "slug": "computeFields",
+        "params": "",
+        "signature": "protected void computeFields()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "The fixed date corresponding to gdate. If the value is Long.MIN_VALUE, the fixed date value is unknown. Currently, Julian calendar dates are not cached.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "computeTime": {
+        "kind": "method",
+        "name": "computeTime",
+        "slug": "computeTime",
+        "params": "",
+        "signature": "protected void computeTime()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Converts calendar field values to the time value (millisecond offset from the <a href=\"Calendar.html#Epoch\">Epoch</a>).",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "equals": {
         "kind": "method",
         "name": "equals",
@@ -16638,7 +17176,7 @@
         "name": "getGregorianChange",
         "slug": "getGregorianChange",
         "params": "",
-        "signature": "public Date getGregorianChange()",
+        "signature": "public final Date getGregorianChange()",
         "returns_type": "Date",
         "static": false,
         "summary_en": "Gets the Gregorian Calendar change date. This is the point when the switch from Julian dates to Gregorian dates occurred. Default is October 15, 1582 (Gregorian). Previous to this, dates will be in the Julian calendar.",
@@ -16646,7 +17184,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the Gregorian cutover date for this <code>GregorianCalendar</code> object.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getLeastMaximum": {
         "kind": "method",
@@ -16799,7 +17338,7 @@
         "name": "isWeekDateSupported",
         "slug": "isWeekDateSupported",
         "params": "",
-        "signature": "public boolean isWeekDateSupported()",
+        "signature": "public final boolean isWeekDateSupported()",
         "returns_type": "boolean",
         "static": false,
         "summary_en": "Returns true indicating this GregorianCalendar supports week dates.",
@@ -16807,7 +17346,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "true (always)",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "roll-int-boolean": {
         "kind": "method",
@@ -18130,6 +18670,22 @@
         "throws": [],
         "since_from": "java.util.Map"
       },
+      "rehash": {
+        "kind": "method",
+        "name": "rehash",
+        "slug": "rehash",
+        "params": "",
+        "signature": "protected void rehash()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "The maximum size of array to allocate. Some VMs reserve some header words in an array. Attempts to allocate larger arrays may result in OutOfMemoryError: Requested array size exceeds VM limit",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "remove-Object": {
         "kind": "method",
         "name": "remove",
@@ -19115,7 +19671,7 @@
         "name": "getAverage",
         "slug": "getAverage",
         "params": "",
-        "signature": "public double getAverage()",
+        "signature": "public final double getAverage()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the arithmetic mean of values recorded, or zero if no values have been recorded.",
@@ -19123,14 +19679,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the arithmetic mean of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getCount": {
         "kind": "method",
         "name": "getCount",
         "slug": "getCount",
         "params": "",
-        "signature": "public long getCount()",
+        "signature": "public final long getCount()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the count of values recorded.",
@@ -19138,14 +19695,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the count of values",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMax": {
         "kind": "method",
         "name": "getMax",
         "slug": "getMax",
         "params": "",
-        "signature": "public int getMax()",
+        "signature": "public final int getMax()",
         "returns_type": "int",
         "static": false,
         "summary_en": "Returns the maximum value recorded, or Integer.MIN_VALUE if no values have been recorded.",
@@ -19153,14 +19711,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the maximum value, or Integer.MIN_VALUE if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMin": {
         "kind": "method",
         "name": "getMin",
         "slug": "getMin",
         "params": "",
-        "signature": "public int getMin()",
+        "signature": "public final int getMin()",
         "returns_type": "int",
         "static": false,
         "summary_en": "Returns the minimum value recorded, or Integer.MAX_VALUE if no values have been recorded.",
@@ -19168,14 +19727,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the minimum value, or Integer.MAX_VALUE if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getSum": {
         "kind": "method",
         "name": "getSum",
         "slug": "getSum",
         "params": "",
-        "signature": "public long getSum()",
+        "signature": "public final long getSum()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the sum of values recorded, or zero if no values have been recorded.",
@@ -19183,7 +19743,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the sum of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "toString": {
         "kind": "method",
@@ -19293,7 +19854,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "next": {
         "kind": "method",
@@ -19308,7 +19870,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -19570,6 +20133,22 @@
         "param_docs": [],
         "returns": "a set view of the keys contained in this map",
         "throws": []
+      },
+      "removeEldestEntry": {
+        "kind": "method",
+        "name": "removeEldestEntry",
+        "slug": "removeEldestEntry",
+        "params": "java.util.Map.Entry<K, V>",
+        "signature": "protected boolean removeEldestEntry(java.util.Map.Entry<K, V>)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "",
+        "since": "1.4",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
       },
       "replaceAll": {
         "kind": "method",
@@ -20589,7 +21168,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "add-int-T": {
         "kind": "method",
@@ -20604,7 +21184,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addAll-Collection": {
         "kind": "method",
@@ -20619,7 +21200,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addAll-int-Collection": {
         "kind": "method",
@@ -20634,7 +21216,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "clear": {
         "kind": "method",
@@ -20649,7 +21232,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "contains": {
         "kind": "method",
@@ -20664,7 +21248,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "containsAll": {
         "kind": "method",
@@ -20679,7 +21264,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "equals": {
         "kind": "method",
@@ -20694,7 +21280,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "get": {
         "kind": "method",
@@ -20709,7 +21296,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hashCode": {
         "kind": "method",
@@ -20724,7 +21312,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "indexOf": {
         "kind": "method",
@@ -20739,7 +21328,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isEmpty": {
         "kind": "method",
@@ -20754,7 +21344,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -20769,7 +21360,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lastIndexOf": {
         "kind": "method",
@@ -20784,7 +21376,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "listIterator": {
         "kind": "method",
@@ -20799,7 +21392,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "listIterator-int": {
         "kind": "method",
@@ -20814,7 +21408,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove-Object": {
         "kind": "method",
@@ -20829,7 +21424,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove-int": {
         "kind": "method",
@@ -20844,7 +21440,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeAll": {
         "kind": "method",
@@ -20859,7 +21456,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "replaceAll": {
         "kind": "method",
@@ -20903,7 +21501,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "set": {
         "kind": "method",
@@ -20918,7 +21517,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "size": {
         "kind": "method",
@@ -20933,7 +21533,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "sort": {
         "kind": "method",
@@ -20996,7 +21597,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray": {
         "kind": "method",
@@ -21011,7 +21613,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray-T": {
         "kind": "method",
@@ -21026,7 +21629,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -21051,7 +21655,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hasNext": {
         "kind": "method",
@@ -21066,7 +21671,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hasPrevious": {
         "kind": "method",
@@ -21081,7 +21687,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "next": {
         "kind": "method",
@@ -21096,7 +21703,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "nextIndex": {
         "kind": "method",
@@ -21111,7 +21719,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "previous": {
         "kind": "method",
@@ -21126,7 +21735,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "previousIndex": {
         "kind": "method",
@@ -21141,7 +21751,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -21156,7 +21767,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "set": {
         "kind": "method",
@@ -21171,7 +21783,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -21198,6 +21811,23 @@
         "returns": null,
         "throws": []
       },
+      "getContents": {
+        "kind": "method",
+        "name": "getContents",
+        "slug": "getContents",
+        "params": "",
+        "signature": "protected abstract Object[][] getContents()",
+        "returns_type": "Object[][]",
+        "static": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "protected": true
+      },
       "getKeys": {
         "kind": "method",
         "name": "getKeys",
@@ -21218,7 +21848,7 @@
         "name": "handleGetObject",
         "slug": "handleGetObject",
         "params": "String",
-        "signature": "public Object handleGetObject(String)",
+        "signature": "public final Object handleGetObject(String)",
         "returns_type": "Object",
         "static": false,
         "summary_en": "",
@@ -21226,7 +21856,24 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
+      },
+      "handleKeySet": {
+        "kind": "method",
+        "name": "handleKeySet",
+        "slug": "handleKeySet",
+        "params": "",
+        "signature": "protected Set<String> handleKeySet()",
+        "returns_type": "Set<String>",
+        "static": false,
+        "summary_en": "Returns a <code>Set</code> of the keys contained <em>only</em> in this <code>ResourceBundle</code>.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "a <code>Set</code> of the keys contained only in this <code>ResourceBundle</code>",
+        "throws": [],
+        "protected": true
       }
     }
   },
@@ -21956,7 +22603,7 @@
         "name": "getDisplayCountry",
         "slug": "getDisplayCountry",
         "params": "",
-        "signature": "public String getDisplayCountry()",
+        "signature": "public final String getDisplayCountry()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a name for the locale's country that is appropriate for display to the user. If possible, the name returned will be localized for the default DISPLAY locale. For example, if the locale is fr_FR and the default DISPLAY locale is en_US, getDisplayCountry() will return \"France\"; if the locale is en_US and the default DISPLAY locale is fr_FR, getDisplayCountry() will return \"Etats-Unis\". If the name returned cannot be localized for the default DISPLAY locale, (say, we don't have a Japanese name for Croatia), this function falls back on the English name, and uses the ISO code as a last-resort value. If the locale doesn't specify a country, this function returns the empty string.",
@@ -21964,7 +22611,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The name of the country appropriate to the locale.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayCountry-Locale": {
         "kind": "method",
@@ -21991,7 +22639,7 @@
         "name": "getDisplayLanguage",
         "slug": "getDisplayLanguage",
         "params": "",
-        "signature": "public String getDisplayLanguage()",
+        "signature": "public final String getDisplayLanguage()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a name for the locale's language that is appropriate for display to the user. If possible, the name returned will be localized for the default DISPLAY locale. For example, if the locale is fr_FR and the default DISPLAY locale is en_US, getDisplayLanguage() will return \"French\"; if the locale is en_US and the default DISPLAY locale is fr_FR, getDisplayLanguage() will return \"anglais\". If the name returned cannot be localized for the default DISPLAY locale, (say, we don't have a Japanese name for Croatian), this function falls back on the English name, and uses the ISO code as a last-resort value. If the locale doesn't specify a language, this function returns the empty string.",
@@ -21999,7 +22647,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The name of the display language.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayLanguage-Locale": {
         "kind": "method",
@@ -22026,7 +22675,7 @@
         "name": "getDisplayName",
         "slug": "getDisplayName",
         "params": "",
-        "signature": "public String getDisplayName()",
+        "signature": "public final String getDisplayName()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a name for the locale that is appropriate for display to the user. This will be the values returned by getDisplayLanguage(), getDisplayScript(), getDisplayCountry(), and getDisplayVariant() assembled into a single string. The the non-empty values are used in order, with the second and subsequent names in parentheses. For example: <blockquote> language (script, country, variant)<br> language (country)<br> language (variant)<br> script (country)<br> country<br> </blockquote> depending on which fields are specified in the locale. If the language, script, country, and variant fields are all empty, this function returns the empty string.",
@@ -22034,7 +22683,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The name of the locale appropriate to display.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayName-Locale": {
         "kind": "method",
@@ -22106,7 +22756,7 @@
         "name": "getDisplayVariant",
         "slug": "getDisplayVariant",
         "params": "",
-        "signature": "public String getDisplayVariant()",
+        "signature": "public final String getDisplayVariant()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a name for the locale's variant code that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. If the locale doesn't specify a variant code, this function returns the empty string.",
@@ -22114,7 +22764,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The name of the display variant code appropriate to the locale.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayVariant-Locale": {
         "kind": "method",
@@ -22525,7 +23176,7 @@
         "name": "toString",
         "slug": "toString",
         "params": "",
-        "signature": "public String toString()",
+        "signature": "public final String toString()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a string representation of this <code>Locale</code> object, consisting of language, country, variant, script, and extensions as below: <blockquote> language + \"_\" + country + \"_\" + (variant + \"_#\" | \"#\") + script + \"-\" + extensions </blockquote> Language is always lower case, country is always upper case, script is always title case, and extensions are always lower case. Extensions and private use subtags will be in canonical order as explained in #toLanguageTag. <p>When the locale has neither script nor extensions, the result is the same as in Java 6 and prior. <p>If both the language and country fields are missing, this function will return the empty string, even if the variant, script, or extensions field is present (you can't have a locale with just a variant, the variant must accompany a well-formed language or country code). <p>If script or extensions are present and variant is missing, no underscore is added before the \"#\". <p>This behavior is designed to support debugging and to be compatible with previous uses of <code>toString</code> that expected language, country, and variant fields only. To represent a Locale as a String for interchange purposes, use #toLanguageTag. <p>Examples: <ul> <li><tt>en</tt></li> <li><tt>de_DE</tt></li> <li><tt>_GB</tt></li> <li><tt>en_US_WIN</tt></li> <li><tt>de__POSIX</tt></li> <li><tt>zh_CN_#Hans</tt></li> <li><tt>zh_TW_#Hant-x-java</tt></li> <li><tt>th_TH_TH_#u-nu-thai</tt></li></ul>",
@@ -22533,29 +23184,31 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "A string representation of the Locale, for debugging.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "Builder": {
         "kind": "nested",
         "name": "Builder",
         "slug": "Builder",
         "params": "",
-        "signature": "public static class Builder()",
+        "signature": "public static final class Builder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "<code>Builder</code> is used to build instances of <code>Locale</code> from values configured by the setters. Unlike the <code>Locale</code> constructors, the <code>Builder</code> checks if a value configured by a setter satisfies the syntax requirements defined by the <code>Locale</code> class. A <code>Locale</code> object created by a <code>Builder</code> is well-formed and can be transformed to a well-formed IETF BCP 47 language tag without losing information. <p><b>Note:</b> The <code>Locale</code> class does not provide any syntactic restrictions on variant, while BCP 47 requires each variant subtag to be 5 to 8 alphanumerics or a single numeric followed by 3 alphanumerics. The method <code>setVariant</code> throws <code>IllformedLocaleException</code> for a variant that does not satisfy this restriction. If it is necessary to support such a variant, use a Locale constructor. However, keep in mind that a <code>Locale</code> object created this way might lose the variant information when transformed to a BCP 47 language tag. <p>The following example shows how to create a <code>Locale</code> object with the <code>Builder</code>. <blockquote> <pre> Locale aLocale = new Builder().setLanguage(\"sr\").setScript(\"Latn\").setRegion(\"RS\").build(); </pre> </blockquote> <p>Builders can be reused; <code>clear()</code> resets all fields to their default values.",
-        "since": "1.7",
-        "since_inherited": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final class Builder"
       },
       "Category": {
         "kind": "nested",
         "name": "Category",
         "slug": "Category",
         "params": "",
-        "signature": "public static enum Category()",
+        "signature": "public static final enum Category",
         "returns_type": "enum",
         "static": true,
         "summary_en": "",
@@ -22563,14 +23216,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final enum Category"
       },
       "FilteringMode": {
         "kind": "nested",
         "name": "FilteringMode",
         "slug": "FilteringMode",
         "params": "",
-        "signature": "public static enum FilteringMode()",
+        "signature": "public static final enum FilteringMode",
         "returns_type": "enum",
         "static": true,
         "summary_en": "",
@@ -22578,14 +23232,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final enum FilteringMode"
       },
       "LanguageRange": {
         "kind": "nested",
         "name": "LanguageRange",
         "slug": "LanguageRange",
         "params": "",
-        "signature": "public static class LanguageRange()",
+        "signature": "public static final class LanguageRange",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -22593,7 +23248,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static final class LanguageRange"
       }
     }
   },
@@ -22690,7 +23346,7 @@
         "name": "getAverage",
         "slug": "getAverage",
         "params": "",
-        "signature": "public double getAverage()",
+        "signature": "public final double getAverage()",
         "returns_type": "double",
         "static": false,
         "summary_en": "Returns the arithmetic mean of values recorded, or zero if no values have been recorded.",
@@ -22698,14 +23354,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The arithmetic mean of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getCount": {
         "kind": "method",
         "name": "getCount",
         "slug": "getCount",
         "params": "",
-        "signature": "public long getCount()",
+        "signature": "public final long getCount()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the count of values recorded.",
@@ -22713,14 +23370,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the count of values",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMax": {
         "kind": "method",
         "name": "getMax",
         "slug": "getMax",
         "params": "",
-        "signature": "public long getMax()",
+        "signature": "public final long getMax()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the maximum value recorded, or Long.MIN_VALUE if no values have been recorded",
@@ -22728,14 +23386,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the maximum value, or Long.MIN_VALUE if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getMin": {
         "kind": "method",
         "name": "getMin",
         "slug": "getMin",
         "params": "",
-        "signature": "public long getMin()",
+        "signature": "public final long getMin()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the minimum value recorded, or Long.MAX_VALUE if no values have been recorded.",
@@ -22743,14 +23402,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the minimum value, or Long.MAX_VALUE if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getSum": {
         "kind": "method",
         "name": "getSum",
         "slug": "getSum",
         "params": "",
-        "signature": "public long getSum()",
+        "signature": "public final long getSum()",
         "returns_type": "long",
         "static": false,
         "summary_en": "Returns the sum of values recorded, or zero if no values have been recorded.",
@@ -22758,7 +23418,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the sum of values, or zero if none",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "toString": {
         "kind": "method",
@@ -22798,7 +23459,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "compute": {
         "kind": "method",
@@ -22858,7 +23520,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "containsValue": {
         "kind": "method",
@@ -22873,7 +23536,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "entrySet": {
         "kind": "method",
@@ -22888,7 +23552,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "equals": {
         "kind": "method",
@@ -22903,7 +23568,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEach": {
         "kind": "method",
@@ -22933,7 +23599,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getOrDefault": {
         "kind": "method",
@@ -22981,7 +23648,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isEmpty": {
         "kind": "method",
@@ -22996,7 +23664,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "keySet": {
         "kind": "method",
@@ -23011,7 +23680,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "merge": {
         "kind": "method",
@@ -23041,7 +23711,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "putAll": {
         "kind": "method",
@@ -23056,7 +23727,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "putIfAbsent": {
         "kind": "method",
@@ -23112,7 +23784,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove-Object-Object": {
         "kind": "method",
@@ -23269,7 +23942,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "values": {
         "kind": "method",
@@ -23284,14 +23958,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "Entry": {
         "kind": "nested",
         "name": "Entry",
         "slug": "Entry",
         "params": "",
-        "signature": "public static abstract interface Entry()",
+        "signature": "public static interface Entry<K, V>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -23299,7 +23974,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Entry<K, V>"
       }
     }
   },
@@ -23489,7 +24166,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "ceilingKey": {
         "kind": "method",
@@ -23504,7 +24182,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "descendingKeySet": {
         "kind": "method",
@@ -23519,7 +24198,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "descendingMap": {
         "kind": "method",
@@ -23534,7 +24214,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "firstEntry": {
         "kind": "method",
@@ -23549,7 +24230,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "floorEntry": {
         "kind": "method",
@@ -23564,7 +24246,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "floorKey": {
         "kind": "method",
@@ -23579,7 +24262,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headMap-T": {
         "kind": "method",
@@ -23594,7 +24278,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headMap-T-boolean": {
         "kind": "method",
@@ -23609,7 +24294,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "higherEntry": {
         "kind": "method",
@@ -23624,7 +24310,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "higherKey": {
         "kind": "method",
@@ -23639,7 +24326,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lastEntry": {
         "kind": "method",
@@ -23654,7 +24342,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lowerEntry": {
         "kind": "method",
@@ -23669,7 +24358,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lowerKey": {
         "kind": "method",
@@ -23684,7 +24374,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "navigableKeySet": {
         "kind": "method",
@@ -23699,7 +24390,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollFirstEntry": {
         "kind": "method",
@@ -23714,7 +24406,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollLastEntry": {
         "kind": "method",
@@ -23729,7 +24422,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "subMap-T-T": {
         "kind": "method",
@@ -23744,7 +24438,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "subMap-T-boolean-T-boolean": {
         "kind": "method",
@@ -23759,7 +24454,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailMap-T": {
         "kind": "method",
@@ -23774,7 +24470,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailMap-T-boolean": {
         "kind": "method",
@@ -23789,7 +24486,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -23814,7 +24512,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "descendingIterator": {
         "kind": "method",
@@ -23829,7 +24528,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "descendingSet": {
         "kind": "method",
@@ -23844,7 +24544,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "floor": {
         "kind": "method",
@@ -23859,7 +24560,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headSet-T": {
         "kind": "method",
@@ -23874,7 +24576,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headSet-T-boolean": {
         "kind": "method",
@@ -23889,7 +24592,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "higher": {
         "kind": "method",
@@ -23904,7 +24608,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -23919,7 +24624,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lower": {
         "kind": "method",
@@ -23934,7 +24640,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollFirst": {
         "kind": "method",
@@ -23949,7 +24656,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "pollLast": {
         "kind": "method",
@@ -23964,7 +24672,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "subSet-T-T": {
         "kind": "method",
@@ -23979,7 +24688,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "subSet-T-boolean-T-boolean": {
         "kind": "method",
@@ -23994,7 +24704,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailSet-T": {
         "kind": "method",
@@ -24009,7 +24720,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailSet-T-boolean": {
         "kind": "method",
@@ -24024,7 +24736,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -24179,7 +24892,8 @@
           }
         ],
         "returns": "a hash value of the sequence of input values",
-        "throws": []
+        "throws": [],
+        "varargs": true
       },
       "hashCode": {
         "kind": "method",
@@ -24430,6 +25144,22 @@
           }
         ]
       },
+      "clearChanged": {
+        "kind": "method",
+        "name": "clearChanged",
+        "slug": "clearChanged",
+        "params": "",
+        "signature": "protected void clearChanged()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Indicates that this object has no longer changed, or that it has already notified all of its observers of its most recent change, so that the <tt>hasChanged</tt> method will now return <tt>false</tt>. This method is called automatically by the <code>notifyObservers</code> methods.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "countObservers": {
         "kind": "method",
         "name": "countObservers",
@@ -24529,6 +25259,22 @@
         ],
         "returns": null,
         "throws": []
+      },
+      "setChanged": {
+        "kind": "method",
+        "name": "setChanged",
+        "slug": "setChanged",
+        "params": "",
+        "signature": "protected void setChanged()",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Marks this <tt>Observable</tt> object as having been changed; the <tt>hasChanged</tt> method will now return <tt>true</tt>.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
       }
     }
   },
@@ -24553,7 +25299,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -25608,14 +26355,15 @@
             "type": "NoSuchElementException",
             "doc": "if the iteration has no more elements"
           }
-        ]
+        ],
+        "abstract": true
       },
       "OfDouble": {
         "kind": "nested",
         "name": "OfDouble",
         "slug": "OfDouble",
         "params": "",
-        "signature": "public static abstract interface OfDouble()",
+        "signature": "public static interface OfDouble extends java.util.PrimitiveIterator<java.lang.Double, java.util.function.DoubleConsumer>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -25623,14 +26371,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfDouble extends java.util.PrimitiveIterator<java.lang.Double, java.util.function.DoubleConsumer>"
       },
       "OfInt": {
         "kind": "nested",
         "name": "OfInt",
         "slug": "OfInt",
         "params": "",
-        "signature": "public static abstract interface OfInt()",
+        "signature": "public static interface OfInt extends java.util.PrimitiveIterator<java.lang.Integer, java.util.function.IntConsumer>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -25638,14 +26388,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfInt extends java.util.PrimitiveIterator<java.lang.Integer, java.util.function.IntConsumer>"
       },
       "OfLong": {
         "kind": "nested",
         "name": "OfLong",
         "slug": "OfLong",
         "params": "",
-        "signature": "public static abstract interface OfLong()",
+        "signature": "public static interface OfLong extends java.util.PrimitiveIterator<java.lang.Long, java.util.function.LongConsumer>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -25653,7 +26405,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfLong extends java.util.PrimitiveIterator<java.lang.Long, java.util.function.LongConsumer>"
       }
     }
   },
@@ -26024,7 +26778,7 @@
         "name": "spliterator",
         "slug": "spliterator",
         "params": "",
-        "signature": "public Spliterator<E> spliterator()",
+        "signature": "public final Spliterator<E> spliterator()",
         "returns_type": "Spliterator<E>",
         "static": false,
         "summary_en": "Creates a <em><a href=\"Spliterator.html#binding\">late-binding</a></em> and <em>fail-fast</em> Spliterator over the elements in this queue. <p>The Spliterator reports Spliterator#SIZED, Spliterator#SUBSIZED, and Spliterator#NONNULL. Overriding implementations should document the reporting of additional characteristic values.",
@@ -26032,7 +26786,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "a Spliterator over the elements in this queue",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "toArray": {
         "kind": "method",
@@ -26122,6 +26877,22 @@
         ],
         "returns": null,
         "throws": []
+      },
+      "defaults": {
+        "kind": "field",
+        "name": "defaults",
+        "slug": "defaults",
+        "params": "",
+        "signature": "protected Properties defaults",
+        "returns_type": "Properties",
+        "static": false,
+        "summary_en": "The Properties class represents a persistent set of properties. The Properties can be saved to a stream or loaded from a stream. Each key and its corresponding value in the property list is a string. <p> A property list can contain another property list as its \"defaults\"; this second property list is searched if the property key is not found in the original property list. <p> Because Properties inherits from Hashtable, the put and putAll methods can be applied to a Properties object. Their use is strongly discouraged as they allow the caller to insert entries whose keys or values are not Strings. The setProperty method should be used instead. If the store or save method is called on a \"compromised\" Properties object that contains a non-String key or value, the call will fail. Similarly, the call to the propertyNames or list method will fail if it is called on a \"compromised\" Properties object that contains a non-String key. <p> The load(Reader) <tt>/</tt> String) methods load and store properties from and to a character based stream in a simple line-oriented format specified below. The load(InputStream) <tt>/</tt> String) methods work the same way as the load(Reader)/store(Writer, String) pair, except the input/output stream is encoded in ISO 8859-1 character encoding. Characters that cannot be directly represented in this encoding can be written using Unicode escapes as defined in section 3.3 of <cite>The Java Language Specification</cite>; only a single 'u' character is allowed in an escape sequence. The native2ascii tool can be used to convert property files to and from other character encodings. <p> The #loadFromXML(InputStream) and String) methods load and store properties in a simple XML format. By default the UTF-8 character encoding is used, however a specific encoding may be specified if required. Implementations are required to support UTF-8 and UTF-16 and may support other encodings. An XML properties document has the following DOCTYPE declaration: <pre> !DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\" </pre> Note that the system URI (http://java.sun.com/dtd/properties.dtd) is <i>not</i> accessed when exporting or importing properties; it merely serves as a string to uniquely identify the DTD, which is: <pre> ?xml version=\"1.0\" encoding=\"UTF-8\"? !-- DTD for properties -- !ELEMENT properties ( comment?, entry* ) !ATTLIST properties version CDATA #FIXED \"1.0\" !ELEMENT comment (#PCDATA) !ELEMENT entry (#PCDATA) !ATTLIST entry key CDATA #REQUIRED </pre> <p>This class is thread-safe: multiple threads can share a single <tt>Properties</tt> object without the need for external synchronization.",
+        "since": "1.0",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
       },
       "getProperty-String": {
         "kind": "method",
@@ -26737,6 +27508,22 @@
         "param_docs": [],
         "returns": null,
         "throws": []
+      },
+      "handleKeySet": {
+        "kind": "method",
+        "name": "handleKeySet",
+        "slug": "handleKeySet",
+        "params": "",
+        "signature": "protected Set<String> handleKeySet()",
+        "returns_type": "Set<String>",
+        "static": false,
+        "summary_en": "Returns a <code>Set</code> of the keys contained <em>only</em> in this <code>ResourceBundle</code>.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "a <code>Set</code> of the keys contained only in this <code>ResourceBundle</code>",
+        "throws": [],
+        "protected": true
       }
     }
   },
@@ -26761,7 +27548,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "element": {
         "kind": "method",
@@ -26776,7 +27564,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "offer": {
         "kind": "method",
@@ -26791,7 +27580,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "peek": {
         "kind": "method",
@@ -26806,7 +27596,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "poll": {
         "kind": "method",
@@ -26821,7 +27612,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -26836,7 +27628,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -27193,6 +27986,27 @@
           }
         ]
       },
+      "next": {
+        "kind": "method",
+        "name": "next",
+        "slug": "next",
+        "params": "int",
+        "signature": "protected int next(int)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "Generates the next pseudorandom number. Subclasses should override this, as this is used by all other methods. <p>The general contract of next is that it returns an int value and if the argument bits is between 1 and 32 (inclusive), then that many low-order bits of the returned value will be (approximately) independently chosen bit values, each of which is (approximately) equally likely to be 0 or 1. The method next is implemented by class Random by atomically updating the seed to <pre>(seed * 0x5DEECE66DL + 0xBL) & ((1L << 48) - 1)</pre> and returning <pre>(int)(seed >>> (48 - bits)).</pre> This is a linear congruential pseudorandom number generator, as defined by D. H. Lehmer and described by Donald E. Knuth in <i>The Art of Computer Programming,</i> Volume 3: <i>Seminumerical Algorithms</i>, section 3.2.1.",
+        "since": "1.1",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "bits",
+            "doc": "random bits"
+          }
+        ],
+        "returns": "the next pseudorandom value from this random number generator's sequence",
+        "throws": [],
+        "protected": true
+      },
       "nextBoolean": {
         "kind": "method",
         "name": "nextBoolean",
@@ -27387,12 +28201,28 @@
         "returns": null,
         "throws": []
       },
+      "parent": {
+        "kind": "field",
+        "name": "parent",
+        "slug": "parent",
+        "params": "",
+        "signature": "protected ResourceBundle parent",
+        "returns_type": "ResourceBundle",
+        "static": false,
+        "summary_en": "Returns the base name of this bundle, if known, or null if unknown. If not null, then this is the value of the baseName parameter that was passed to the ResourceBundle.getBundle(...) method when the resource bundle was loaded.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "The base name of the resource bundle, as provided to and expected by the ResourceBundle.getBundle(...) methods.",
+        "throws": [],
+        "protected": true
+      },
       "clearCache": {
         "kind": "method",
         "name": "clearCache",
         "slug": "clearCache",
         "params": "",
-        "signature": "public static void clearCache()",
+        "signature": "public static final void clearCache()",
         "returns_type": "void",
         "static": true,
         "summary_en": "Removes all resource bundles from the cache that have been loaded using the caller's class loader.",
@@ -27400,14 +28230,15 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "clearCache-ClassLoader": {
         "kind": "method",
         "name": "clearCache",
         "slug": "clearCache-ClassLoader",
         "params": "ClassLoader",
-        "signature": "public static void clearCache(ClassLoader)",
+        "signature": "public static final void clearCache(ClassLoader)",
         "returns_type": "void",
         "static": true,
         "summary_en": "Removes all resource bundles from the cache that have been loaded using the given class loader.",
@@ -27420,7 +28251,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "containsKey": {
         "kind": "method",
@@ -27457,7 +28289,7 @@
         "name": "getBundle",
         "slug": "getBundle-String",
         "params": "String",
-        "signature": "public static ResourceBundle getBundle(String)",
+        "signature": "public static final ResourceBundle getBundle(String)",
         "returns_type": "ResourceBundle",
         "static": true,
         "summary_en": "Gets a resource bundle using the specified base name, the default locale, and the caller's class loader. Calling this method is equivalent to calling <blockquote> <code>getBundle(baseName, Locale.getDefault(), this.getClass().getClassLoader())</code>, </blockquote> except that <code>getClassLoader()</code> is run with the security privileges of <code>ResourceBundle</code>. See getBundle for a complete description of the search and instantiation strategy.",
@@ -27470,14 +28302,15 @@
           }
         ],
         "returns": "a resource bundle for the given base name and the default locale",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getBundle-String-Locale": {
         "kind": "method",
         "name": "getBundle",
         "slug": "getBundle-String-Locale",
         "params": "String, java.util.Locale",
-        "signature": "public static ResourceBundle getBundle(String, java.util.Locale)",
+        "signature": "public static final ResourceBundle getBundle(String, java.util.Locale)",
         "returns_type": "ResourceBundle",
         "static": true,
         "summary_en": "Gets a resource bundle using the specified base name and locale, and the caller's class loader. Calling this method is equivalent to calling <blockquote> <code>getBundle(baseName, locale, this.getClass().getClassLoader())</code>, </blockquote> except that <code>getClassLoader()</code> is run with the security privileges of <code>ResourceBundle</code>. See getBundle for a complete description of the search and instantiation strategy.",
@@ -27494,14 +28327,15 @@
           }
         ],
         "returns": "a resource bundle for the given base name and locale",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getBundle-String-ResourceBundleControl": {
         "kind": "method",
         "name": "getBundle",
         "slug": "getBundle-String-ResourceBundleControl",
         "params": "String, java.util.ResourceBundle.Control",
-        "signature": "public static ResourceBundle getBundle(String, java.util.ResourceBundle.Control)",
+        "signature": "public static final ResourceBundle getBundle(String, java.util.ResourceBundle.Control)",
         "returns_type": "ResourceBundle",
         "static": true,
         "summary_en": "Returns a resource bundle using the specified base name, the default locale and the specified control. Calling this method is equivalent to calling <pre> getBundle(baseName, Locale.getDefault(), this.getClass().getClassLoader(), control), </pre> except that <code>getClassLoader()</code> is run with the security privileges of <code>ResourceBundle</code>. See getBundle for the complete description of the resource bundle loading process with a <code>ResourceBundle.Control</code>.",
@@ -27518,14 +28352,15 @@
           }
         ],
         "returns": "a resource bundle for the given base name and the default locale",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getBundle-String-Locale-ResourceBundleControl": {
         "kind": "method",
         "name": "getBundle",
         "slug": "getBundle-String-Locale-ResourceBundleControl",
         "params": "String, java.util.Locale, java.util.ResourceBundle.Control",
-        "signature": "public static ResourceBundle getBundle(String, java.util.Locale, java.util.ResourceBundle.Control)",
+        "signature": "public static final ResourceBundle getBundle(String, java.util.Locale, java.util.ResourceBundle.Control)",
         "returns_type": "ResourceBundle",
         "static": true,
         "summary_en": "Returns a resource bundle using the specified base name, target locale and control, and the caller's class loader. Calling this method is equivalent to calling <pre> getBundle(baseName, targetLocale, this.getClass().getClassLoader(), control), </pre> except that <code>getClassLoader()</code> is run with the security privileges of <code>ResourceBundle</code>. See getBundle for the complete description of the resource bundle loading process with a <code>ResourceBundle.Control</code>.",
@@ -27546,7 +28381,8 @@
           }
         ],
         "returns": "a resource bundle for the given base name and a <code>Locale</code> in <code>locales</code>",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getBundle-String-Locale-ClassLoader": {
         "kind": "method",
@@ -27621,7 +28457,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getLocale": {
         "kind": "method",
@@ -27643,7 +28480,7 @@
         "name": "getObject",
         "slug": "getObject",
         "params": "String",
-        "signature": "public Object getObject(String)",
+        "signature": "public final Object getObject(String)",
         "returns_type": "Object",
         "static": false,
         "summary_en": "Gets an object for the given key from this resource bundle or one of its parents. This method first tries to obtain the object from this resource bundle using handleGetObject. If not successful, and the parent resource bundle is not null, it calls the parent's <code>getObject</code> method. If still not successful, it throws a MissingResourceException.",
@@ -27656,14 +28493,15 @@
           }
         ],
         "returns": "the object for the given key",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getString": {
         "kind": "method",
         "name": "getString",
         "slug": "getString",
         "params": "String",
-        "signature": "public String getString(String)",
+        "signature": "public final String getString(String)",
         "returns_type": "String",
         "static": false,
         "summary_en": "Gets a string for the given key from this resource bundle or one of its parents. Calling this method is equivalent to calling <blockquote> <code>(String) getObject(key)</code>. </blockquote>",
@@ -27676,14 +28514,15 @@
           }
         ],
         "returns": "the string for the given key",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getStringArray": {
         "kind": "method",
         "name": "getStringArray",
         "slug": "getStringArray",
         "params": "String",
-        "signature": "public String[] getStringArray(String)",
+        "signature": "public final String[] getStringArray(String)",
         "returns_type": "String[]",
         "static": false,
         "summary_en": "Gets a string array for the given key from this resource bundle or one of its parents. Calling this method is equivalent to calling <blockquote> <code>(String[]) getObject(key)</code>. </blockquote>",
@@ -27696,7 +28535,41 @@
           }
         ],
         "returns": "the string array for the given key",
-        "throws": []
+        "throws": [],
+        "final": true
+      },
+      "handleGetObject": {
+        "kind": "method",
+        "name": "handleGetObject",
+        "slug": "handleGetObject",
+        "params": "String",
+        "signature": "protected abstract Object handleGetObject(String)",
+        "returns_type": "Object",
+        "static": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "protected": true
+      },
+      "handleKeySet": {
+        "kind": "method",
+        "name": "handleKeySet",
+        "slug": "handleKeySet",
+        "params": "",
+        "signature": "protected Set<String> handleKeySet()",
+        "returns_type": "Set<String>",
+        "static": false,
+        "summary_en": "Returns a <code>Set</code> of the keys contained <em>only</em> in this <code>ResourceBundle</code>. <p>The default implementation returns a <code>Set</code> of the keys returned by the getKeys method except for the ones for which the #handleGetObject(String) handleGetObject method returns <code>null</code>. Once the <code>Set</code> has been created, the value is kept in this <code>ResourceBundle</code> in order to avoid producing the same <code>Set</code> in subsequent calls. Subclasses can override this method for faster handling.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "a <code>Set</code> of the keys contained only in this <code>ResourceBundle</code>",
+        "throws": [],
+        "protected": true
       },
       "keySet": {
         "kind": "method",
@@ -27713,20 +28586,42 @@
         "returns": "a <code>Set</code> of all keys contained in this <code>ResourceBundle</code> and its parent bundles.",
         "throws": []
       },
+      "setParent": {
+        "kind": "method",
+        "name": "setParent",
+        "slug": "setParent",
+        "params": "java.util.ResourceBundle",
+        "signature": "protected void setParent(java.util.ResourceBundle)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Sets the parent bundle of this bundle. The parent bundle is searched by getObject when this bundle does not contain a particular resource.",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "parent",
+            "doc": "this bundle's parent bundle."
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "Control": {
         "kind": "nested",
         "name": "Control",
         "slug": "Control",
         "params": "",
-        "signature": "public static class Control()",
+        "signature": "public static class Control",
         "returns_type": "class",
         "static": true,
-        "summary_en": "The time-to-live constant for not caching loaded resource bundle instances.",
+        "summary_en": "",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declaration": "public static class Control"
       }
     }
   },
@@ -29513,7 +30408,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "addAll": {
         "kind": "method",
@@ -29528,7 +30424,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "clear": {
         "kind": "method",
@@ -29543,7 +30440,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "contains": {
         "kind": "method",
@@ -29558,7 +30456,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "containsAll": {
         "kind": "method",
@@ -29573,7 +30472,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "equals": {
         "kind": "method",
@@ -29588,7 +30488,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "hashCode": {
         "kind": "method",
@@ -29603,7 +30504,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "isEmpty": {
         "kind": "method",
@@ -29618,7 +30520,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "iterator": {
         "kind": "method",
@@ -29633,7 +30536,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "remove": {
         "kind": "method",
@@ -29648,7 +30552,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "removeAll": {
         "kind": "method",
@@ -29663,7 +30568,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "retainAll": {
         "kind": "method",
@@ -29678,7 +30584,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "size": {
         "kind": "method",
@@ -29693,7 +30600,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -29723,7 +30631,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toArray-T": {
         "kind": "method",
@@ -29738,7 +30647,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -30504,7 +31414,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "entrySet": {
         "kind": "method",
@@ -30519,7 +31430,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "firstKey": {
         "kind": "method",
@@ -30534,7 +31446,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headMap": {
         "kind": "method",
@@ -30549,7 +31462,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "keySet": {
         "kind": "method",
@@ -30564,7 +31478,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "lastKey": {
         "kind": "method",
@@ -30579,7 +31494,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "subMap": {
         "kind": "method",
@@ -30594,7 +31510,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailMap": {
         "kind": "method",
@@ -30609,7 +31526,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "values": {
         "kind": "method",
@@ -30624,7 +31542,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -30649,7 +31568,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "first": {
         "kind": "method",
@@ -30664,7 +31584,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "headSet": {
         "kind": "method",
@@ -30679,7 +31600,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "last": {
         "kind": "method",
@@ -30694,7 +31616,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "spliterator": {
         "kind": "method",
@@ -30724,7 +31647,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "tailSet": {
         "kind": "method",
@@ -30739,7 +31663,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -30892,7 +31817,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "estimateSize": {
         "kind": "method",
@@ -30907,7 +31833,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "forEachRemaining": {
         "kind": "method",
@@ -30997,7 +31924,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "trySplit": {
         "kind": "method",
@@ -31012,14 +31940,15 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "OfDouble": {
         "kind": "nested",
         "name": "OfDouble",
         "slug": "OfDouble",
         "params": "",
-        "signature": "public static abstract interface OfDouble()",
+        "signature": "public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31027,14 +31956,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>"
       },
       "OfInt": {
         "kind": "nested",
         "name": "OfInt",
         "slug": "OfInt",
         "params": "",
-        "signature": "public static abstract interface OfInt()",
+        "signature": "public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31042,14 +31973,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>"
       },
       "OfLong": {
         "kind": "nested",
         "name": "OfLong",
         "slug": "OfLong",
         "params": "",
-        "signature": "public static abstract interface OfLong()",
+        "signature": "public static interface OfLong extends java.util.Spliterator$OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator$OfLong>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31057,14 +31990,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfLong extends java.util.Spliterator$OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator$OfLong>"
       },
       "OfPrimitive": {
         "kind": "nested",
         "name": "OfPrimitive",
         "slug": "OfPrimitive",
         "params": "",
-        "signature": "public static abstract interface OfPrimitive()",
+        "signature": "public static interface OfPrimitive<T, T_CONS, T_SPLITR> extends java.util.Spliterator<T>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31072,7 +32007,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface OfPrimitive<T, T_CONS, T_SPLITR> extends java.util.Spliterator<T>"
       }
     }
   },
@@ -31835,7 +32772,7 @@
         "name": "AbstractDoubleSpliterator",
         "slug": "AbstractDoubleSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractDoubleSpliterator()",
+        "signature": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -31843,14 +32780,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble"
       },
       "AbstractIntSpliterator": {
         "kind": "nested",
         "name": "AbstractIntSpliterator",
         "slug": "AbstractIntSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractIntSpliterator()",
+        "signature": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -31858,14 +32797,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt"
       },
       "AbstractLongSpliterator": {
         "kind": "nested",
         "name": "AbstractLongSpliterator",
         "slug": "AbstractLongSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractLongSpliterator()",
+        "signature": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -31873,14 +32814,16 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong"
       },
       "AbstractSpliterator": {
         "kind": "nested",
         "name": "AbstractSpliterator",
         "slug": "AbstractSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractSpliterator()",
+        "signature": "public static abstract class AbstractSpliterator<T> implements java.util.Spliterator<T>",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -31888,7 +32831,9 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static abstract class AbstractSpliterator<T> implements java.util.Spliterator<T>"
       }
     }
   },
@@ -33089,7 +34034,7 @@
         "name": "getDisplayName",
         "slug": "getDisplayName",
         "params": "",
-        "signature": "public String getDisplayName()",
+        "signature": "public final String getDisplayName()",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a long standard time name of this TimeZone suitable for presentation to the user in the default locale. <p>This method is equivalent to: <blockquote><pre> getDisplayName(false, #LONG, Locale.getDefault(Locale.Category#DISPLAY)) </pre></blockquote>",
@@ -33097,14 +34042,15 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the human-readable name of this time zone in the default locale.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayName-Locale": {
         "kind": "method",
         "name": "getDisplayName",
         "slug": "getDisplayName-Locale",
         "params": "java.util.Locale",
-        "signature": "public String getDisplayName(java.util.Locale)",
+        "signature": "public final String getDisplayName(java.util.Locale)",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a long standard time name of this TimeZone suitable for presentation to the user in the specified locale. <p>This method is equivalent to: <blockquote><pre> getDisplayName(false, #LONG, locale) </pre></blockquote>",
@@ -33117,14 +34063,15 @@
           }
         ],
         "returns": "the human-readable name of this time zone in the given locale.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayName-boolean-int": {
         "kind": "method",
         "name": "getDisplayName",
         "slug": "getDisplayName-boolean-int",
         "params": "boolean, int",
-        "signature": "public String getDisplayName(boolean, int)",
+        "signature": "public final String getDisplayName(boolean, int)",
         "returns_type": "String",
         "static": false,
         "summary_en": "Returns a name in the specified style of this TimeZone suitable for presentation to the user in the default locale. If the specified daylight is true, a Daylight Saving Time name is returned (even if this TimeZone doesn't observe Daylight Saving Time). Otherwise, a Standard Time name is returned. <p>This method is equivalent to: <blockquote><pre> getDisplayName(daylight, style, Locale.getDefault(Locale.Category#DISPLAY)) </pre></blockquote>",
@@ -33141,7 +34088,8 @@
           }
         ],
         "returns": "the human-readable name of this time zone in the default locale.",
-        "throws": []
+        "throws": [],
+        "final": true
       },
       "getDisplayName-boolean-int-Locale": {
         "kind": "method",
@@ -33219,7 +34167,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getRawOffset": {
         "kind": "method",
@@ -33234,7 +34183,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "getTimeZone-ZoneId": {
         "kind": "method",
@@ -33314,7 +34264,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "observesDaylightTime": {
         "kind": "method",
@@ -33389,7 +34340,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "toZoneId": {
         "kind": "method",
@@ -33419,7 +34371,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -33798,6 +34751,22 @@
     "java8": true,
     "summary_en": "A task that can be scheduled for one-time or repeated execution by a Timer.",
     "members": {
+      "TimerTask": {
+        "kind": "constructor",
+        "name": "TimerTask",
+        "slug": "TimerTask",
+        "params": "",
+        "signature": "protected TimerTask()",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "This non-repeating task has already executed (or is currently executing) and has not been cancelled.",
+        "since": "1.3",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "cancel": {
         "kind": "method",
         "name": "cancel",
@@ -33826,7 +34795,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "scheduledExecutionTime": {
         "kind": "method",
@@ -35953,6 +36923,54 @@
           }
         ]
       },
+      "capacityIncrement": {
+        "kind": "field",
+        "name": "capacityIncrement",
+        "slug": "capacityIncrement",
+        "params": "",
+        "signature": "protected int capacityIncrement",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "The number of valid components in this Vector object. Components elementData[0] through elementData[elementCount-1] are the actual items.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "elementCount": {
+        "kind": "field",
+        "name": "elementCount",
+        "slug": "elementCount",
+        "params": "",
+        "signature": "protected int elementCount",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "The array buffer into which the components of the vector are stored. The capacity of the vector is the length of this array buffer, and is at least large enough to contain all the vector's elements. <p>Any array elements following the last element in the Vector are null.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
+      "elementData": {
+        "kind": "field",
+        "name": "elementData",
+        "slug": "elementData",
+        "params": "",
+        "signature": "protected Object[] elementData",
+        "returns_type": "Object[]",
+        "static": false,
+        "summary_en": "The array buffer into which the components of the vector are stored. The capacity of the vector is the length of this array buffer, and is at least large enough to contain all the vector's elements. <p>Any array elements following the last element in the Vector are null.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
+      },
       "add-T": {
         "kind": "method",
         "name": "add",
@@ -36720,6 +37738,22 @@
         "returns": null,
         "throws": [],
         "since_from": "java.util.Collection"
+      },
+      "removeRange": {
+        "kind": "method",
+        "name": "removeRange",
+        "slug": "removeRange",
+        "params": "int, int",
+        "signature": "protected void removeRange(int, int)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Removes from this list all of the elements whose index is between fromIndex, inclusive, and toIndex, exclusive. Shifts any succeeding elements to the left (reduces their index). This call shortens the list by (toIndex - fromIndex) elements. (If toIndex==fromIndex, this operation has no effect.)",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "protected": true
       },
       "replaceAll": {
         "kind": "method",

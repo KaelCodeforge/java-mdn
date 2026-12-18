@@ -9,7 +9,7 @@ generated: true
 `Calendar` 的 `setTime` 是实例方法，接收 1 个参数。
 
 ```java
-public void setTime(java.util.Date date)
+public final void setTime(java.util.Date date)
 ```
 
 > 规范原文：Sets this Calendar's time with the given Date. Note: Calling setTime() with Date(Long.MAX_VALUE) or Date(Long.MIN_VALUE) may yield incorrect field values from get()

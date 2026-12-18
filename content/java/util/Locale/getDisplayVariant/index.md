@@ -9,7 +9,7 @@ generated: true
 `Locale` 的 `getDisplayVariant` 是实例方法，返回 `String`，共 2 个重载。
 
 ```java
-public String getDisplayVariant()
+public final String getDisplayVariant()
 public String getDisplayVariant(java.util.Locale locale)
 ```
 

@@ -9,7 +9,7 @@ generated: true
 `ThreadGroup` 的 `getMaxPriority` 是实例方法，不接收参数，返回 `int`。
 
 ```java
-public int getMaxPriority()
+public final int getMaxPriority()
 ```
 
 > 规范原文：Returns the maximum priority of this thread group. Threads that are part of this group cannot have a higher priority than the maximum priority

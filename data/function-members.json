@@ -20,7 +20,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "andThen": {
         "kind": "method",
@@ -75,7 +76,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -145,7 +147,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -229,7 +232,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -254,7 +258,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "andThen": {
         "kind": "method",
@@ -299,7 +304,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -324,7 +330,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "andThen": {
         "kind": "method",
@@ -369,7 +376,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -459,7 +467,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -484,7 +493,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -509,7 +519,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -534,7 +545,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -584,7 +596,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "compose": {
         "kind": "method",
@@ -659,7 +672,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "compose": {
         "kind": "method",
@@ -719,7 +733,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -744,7 +759,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "andThen": {
         "kind": "method",
@@ -789,7 +805,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -879,7 +896,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -904,7 +922,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -929,7 +948,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -954,7 +974,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1004,7 +1025,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "compose": {
         "kind": "method",
@@ -1064,7 +1086,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1089,7 +1112,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "andThen": {
         "kind": "method",
@@ -1134,7 +1158,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1224,7 +1249,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1249,7 +1275,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1274,7 +1301,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1299,7 +1327,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1349,7 +1378,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       },
       "compose": {
         "kind": "method",
@@ -1409,7 +1439,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1434,7 +1465,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1459,7 +1491,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1573,7 +1606,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1598,7 +1632,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1623,7 +1658,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1648,7 +1684,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1673,7 +1710,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1698,7 +1736,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1723,7 +1762,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },
@@ -1748,7 +1788,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "abstract": true
       }
     }
   },

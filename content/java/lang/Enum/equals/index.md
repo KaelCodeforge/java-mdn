@@ -9,7 +9,7 @@ generated: true
 `Enum` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
 
 ```java
-public boolean equals(Object other)
+public final boolean equals(Object other)
 ```
 
 > 规范原文：Returns true if the specified object is equal to this enum constant
@@ -39,6 +39,6 @@ true if the specified object is equal to this enum constant
 
 ## 参见
 
+- {{Jref java.lang.Enum#clone}} —— 同类的方法，放在一起看更清楚
 - {{Jref java.lang.Enum#compareTo}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Enum#getDeclaringClass}} —— 同类的方法，放在一起看更清楚
 - [`Enum`](../index.md) —— 这个类型的全部成员

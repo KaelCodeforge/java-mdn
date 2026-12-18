@@ -1,31 +1,22 @@
 ---
-title: isSet()
+title: isSet
 compat: java.util.Calendar#isSet
 generated: true
 ---
 
-# isSet()
+# isSet
 
-`Calendar` 的 `isSet` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Calendar` 的 `isSet` 字段，类型 `boolean[]`。
 
 ```java
-public boolean isSet(int field)
+protected boolean[] isSet
 ```
 
-> 规范原文：Determines if the given calendar field has a value set, including cases that the value has been set by internal fields calculations triggered by a get method call
+> 规范原文：Constructs a calendar with the specified time zone and locale
 
-## 参数
+## 字段值
 
-*下面的释义是 javadoc 原文。*
-
-<dl class="api-list">
-<dt><code>field</code></dt>
-<dd>the calendar field to test</dd>
-</dl>
-
-## 返回值
-
-true if the given calendar field has a value set; false otherwise
+类型 `boolean[]`。
 
 ## 示例
 
@@ -39,6 +30,6 @@ true if the given calendar field has a value set; false otherwise
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#ALL_STYLES}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.util.Calendar#AM}} —— 同类的字段，放在一起看更清楚
 - [`Calendar`](../index.md) —— 这个类型的全部成员

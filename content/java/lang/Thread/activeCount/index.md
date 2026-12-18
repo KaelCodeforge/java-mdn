@@ -31,5 +31,5 @@ an estimate of the number of active threads in the current thread's thread group
 ## 参见
 
 - {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#countStackFrames}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Thread#clone}} —— 同类的方法，放在一起看更清楚
 - [`Thread`](../index.md) —— 这个类型的全部成员

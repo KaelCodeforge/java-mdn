@@ -6,12 +6,13 @@ generated: true
 
 # RuntimeException(...)
 
-`RuntimeException` 的构造器重载组，共 4 个重载，参数形状见下面的签名块。
+`RuntimeException` 的构造器重载组，共 5 个重载，参数形状见下面的签名块。
 
 ```java
 public RuntimeException()
 public RuntimeException(String message)
 public RuntimeException(String message, Throwable cause)
+protected RuntimeException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)
 public RuntimeException(Throwable cause)
 ```
 
@@ -30,6 +31,10 @@ public RuntimeException(Throwable cause)
 <dd>the detail message. The detail message is saved for later retrieval by the #getMessage() m…</dd>
 <dt><code>cause</code></dt>
 <dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
+<dt><code>enableSuppression</code></dt>
+<dd>whether or not suppression is enabled or disabled</dd>
+<dt><code>writableStackTrace</code></dt>
+<dd>whether or not the stack trace should be writable</dd>
 </dl>
 
 ## 返回值
@@ -44,7 +49,7 @@ public RuntimeException(Throwable cause)
 
 ## 版本兼容性
 
-{{Compat java.lang.RuntimeException#RuntimeException, java.lang.RuntimeException#RuntimeException-String, java.lang.RuntimeException#RuntimeException-String-Throwable, java.lang.RuntimeException#RuntimeException-Throwable}}
+{{Compat java.lang.RuntimeException#RuntimeException, java.lang.RuntimeException#RuntimeException-String, java.lang.RuntimeException#RuntimeException-String-Throwable, java.lang.RuntimeException#RuntimeException-String-Throwable-boolean-boolean, java.lang.RuntimeException#RuntimeException-Throwable}}
 
 ## 参见
 

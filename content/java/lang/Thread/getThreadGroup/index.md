@@ -9,7 +9,7 @@ generated: true
 `Thread` 的 `getThreadGroup` 是实例方法，不接收参数，返回 `ThreadGroup`。
 
 ```java
-public ThreadGroup getThreadGroup()
+public final ThreadGroup getThreadGroup()
 ```
 
 > 规范原文：Returns the thread group to which this thread belongs. This method returns null if this thread has died (been stopped)

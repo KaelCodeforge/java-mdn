@@ -1,22 +1,16 @@
 ---
-title: Control()
+title: Control
 compat: java.util.ResourceBundle#Control
 generated: true
 ---
 
-# Control()
+# Control
 
-`ResourceBundle` 的 `Control` 是静态方法，不接收参数，返回 `class`。
+`ResourceBundle` 里声明的嵌套类 `Control`。
 
 ```java
-public static class Control()
+public static class Control
 ```
-
-> 规范原文：The time-to-live constant for not caching loaded resource bundle instances
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 

@@ -1,20 +1,16 @@
 ---
-title: UnicodeBlock()
+title: UnicodeBlock
 compat: java.lang.Character#UnicodeBlock
 generated: true
 ---
 
-# UnicodeBlock()
+# UnicodeBlock
 
-`Character` 的 `UnicodeBlock` 是静态方法，不接收参数，返回 `class`。
+`Character` 里声明的嵌套类 `UnicodeBlock`。
 
 ```java
-public static class UnicodeBlock()
+public static final class UnicodeBlock extends Character$Subset
 ```
-
-## 返回值
-
-返回 `class`。
 
 ## 示例
 
@@ -28,6 +24,6 @@ public static class UnicodeBlock()
 
 ## 参见
 
-- {{Jref java.lang.Character#Subset}} —— 同类的成员，放在一起看更清楚
-- {{Jref java.lang.Character#UnicodeScript}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.lang.Character#Subset}} —— 同类的嵌套类型，放在一起看更清楚
+- {{Jref java.lang.Character#UnicodeScript}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Character`](../index.md) —— 这个类型的全部成员

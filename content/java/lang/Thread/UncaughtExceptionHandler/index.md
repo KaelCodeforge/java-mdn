@@ -1,20 +1,16 @@
 ---
-title: UncaughtExceptionHandler()
+title: UncaughtExceptionHandler
 compat: java.lang.Thread#UncaughtExceptionHandler
 generated: true
 ---
 
-# UncaughtExceptionHandler()
+# UncaughtExceptionHandler
 
-`Thread` 的 `UncaughtExceptionHandler` 是静态方法，不接收参数，返回 `interface`。
+`Thread` 里声明的嵌套接口 `UncaughtExceptionHandler`。
 
 ```java
-public static abstract interface UncaughtExceptionHandler()
+public static interface UncaughtExceptionHandler
 ```
-
-## 返回值
-
-返回 `interface`。
 
 ## 示例
 
@@ -28,5 +24,5 @@ public static abstract interface UncaughtExceptionHandler()
 
 ## 参见
 
-- {{Jref java.lang.Thread#State}} —— 同类的成员，放在一起看更清楚
+- {{Jref java.lang.Thread#State}} —— 同类的嵌套类型，放在一起看更清楚
 - [`Thread`](../index.md) —— 这个类型的全部成员
