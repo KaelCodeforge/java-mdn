@@ -1,37 +1,48 @@
 ---
 title: equals()
 compat: java.lang.Byte#equals
-generated: true
 ---
 
 # equals()
 
-`Byte` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Byte` 的实例方法 **`equals(Object)`** 比较当前对象与指定对象是否相等：当且仅当参数不为 `null`、是 `Byte` 对象且包装的 `byte` 值相同时返回 `true`。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares this object to the specified object. The result is true if and only if the argument is not null and is a Byte object that contains the same byte value as this object
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the object to compare with</dd>
+<dd>要比较的另一个对象。</dd>
 </dl>
 
 ## 返回值
 
-true if the objects are the same; false otherwise
+返回 `boolean`：参数是数值相同的 `Byte` 时返回 `true`，否则返回 `false`。参数为 `null` 或不是 `Byte`（即使数值相同，如 `Short`、`Integer`、字符串）都返回 `false`，不会抛异常。比较两个包装对象请用 `equals`，不要用 `==`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#equals-basic -->
+```java
+Byte a = new Byte((byte) 5);
+Byte b = new Byte((byte) 5);
+Byte c = new Byte((byte) 6);
+System.out.println("a.equals(b) = " + a.equals(b));
+// => a.equals(b) = true
+System.out.println("a.equals(c) = " + a.equals(c));
+// => a.equals(c) = false
+System.out.println("a.equals(null) = " + a.equals(null));
+// => a.equals(null) = false
+System.out.println("a.equals(Short.valueOf((short) 5)) = " + a.equals(Short.valueOf((short) 5)));
+// => a.equals(Short.valueOf((short) 5)) = false
+System.out.println("a.equals(\"5\") = " + a.equals("5"));
+// => a.equals("5") = false
+System.out.println("a == b: " + (a == b));
+// => a == b: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +50,6 @@ true if the objects are the same; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#hashCode}} —— 与 `equals` 配套的哈希值
+- {{Jref java.lang.Byte#compare}} —— 比较大小
 - [`Byte`](../index.md) —— 这个类型的全部成员

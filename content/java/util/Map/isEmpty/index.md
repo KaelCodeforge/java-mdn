@@ -1,28 +1,37 @@
 ---
 title: isEmpty()
 compat: java.util.Map#isEmpty
-generated: true
 ---
 
 # isEmpty()
 
-判断是不是一个映射都没有
-
-`Map` 的 `isEmpty` 是实例方法，不接收参数，返回 `boolean`。
+`Map` 的 **`isEmpty`** 判断这个 map 是否不包含任何键值对映射。
 
 ```java
 public abstract boolean isEmpty()
 ```
 
+它等价于 `size() == 0`，但语义更直接。
+
 ## 返回值
 
-返回 `boolean`。
+如果这个 map 不包含任何键值对映射则返回 `true`，否则返回 `false`。新建的空 map 返回 `true`；放入映射后返回 `false`；所有映射被移除后重新返回 `true`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Map/MapJob044.java#isEmpty-basic -->
+```java
+Map<String, Integer> emptyCheck = new HashMap<>();
+System.out.println("新建 isEmpty -> " + emptyCheck.isEmpty());
+// => 新建 isEmpty -> true
+emptyCheck.put("k", 1);
+System.out.println("放入一个后 -> " + emptyCheck.isEmpty());
+// => 放入一个后 -> false
+emptyCheck.remove("k");
+System.out.println("移除后 -> " + emptyCheck.isEmpty());
+// => 移除后 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public abstract boolean isEmpty()
 
 ## 参见
 
-- {{Jref java.util.Map#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Map#compute}} —— 同类的方法，放在一起看更清楚
-- [`Map`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Map#clear}} —— 清空全部映射
+- {{Jref java.util.Map#size}} —— 返回映射的数量
+- [`Map`](../index.md) —— 这个接口的全部成员

@@ -1,41 +1,48 @@
 ---
 title: hashCode()
 compat: java.lang.Byte#hashCode
-generated: true
 ---
 
 # hashCode()
 
-`Byte` 的 `hashCode` 是实例方法，返回 `int`，共 2 个重载。
+`Byte` 的 **`hashCode`** 有两个重载：实例方法返回当前对象的哈希值，静态方法返回指定 `byte` 值的哈希值，两者结果一致。
 
 ```java
 public int hashCode()
 public static int hashCode(byte value)
 ```
 
-> 规范原文：Returns a hash code for this Byte; equal to the result of invoking intValue()
-
-> 其余重载：Returns a hash code for a byte value; compatible with Byte.hashCode()
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to hash</dd>
+<dd>要计算哈希值的 <code>byte</code> 值（仅静态重载有）。</dd>
 </dl>
 
 ## 返回值
 
-- a hash code value for this Byte
-- a hash code value for a byte value
+返回 `int`，就是该 `byte` 数值本身：实例方法的结果等于 `intValue()`，静态方法的结果等于 `(int) value`；因此负数 `byte` 的哈希值也是负数。相等（`equals` 为 `true`）的两个 `Byte` 对象哈希值必然相同。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#hashCode-basic -->
+```java
+Byte h1 = Byte.valueOf((byte) 123);
+Byte h2 = new Byte((byte) 123);
+System.out.println("h1.hashCode() = " + h1.hashCode());
+// => h1.hashCode() = 123
+System.out.println("h2.hashCode() = " + h2.hashCode());
+// => h2.hashCode() = 123
+System.out.println("Byte.hashCode((byte) 123) = " + Byte.hashCode((byte) 123));
+// => Byte.hashCode((byte) 123) = 123
+System.out.println("相等对象哈希相同: " + (h1.hashCode() == h2.hashCode()));
+// => 相等对象哈希相同: true
+System.out.println("与 intValue() 一致: " + (h1.hashCode() == h1.intValue()));
+// => 与 intValue() 一致: true
+System.out.println("负数的哈希值就是它本身: " + Byte.valueOf((byte) -7).hashCode());
+// => 负数的哈希值就是它本身: -7
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +50,6 @@ public static int hashCode(byte value)
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#equals}} —— 与哈希配套的相等判断
+- {{Jref java.lang.Byte#intValue}} —— `hashCode()` 的数值来源
 - [`Byte`](../index.md) —— 这个类型的全部成员

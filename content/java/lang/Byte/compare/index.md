@@ -1,39 +1,45 @@
 ---
 title: compare()
 compat: java.lang.Byte#compare
-generated: true
 ---
 
 # compare()
 
-`Byte` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
+`Byte` 的静态方法 **`compare(byte, byte)`** 按数值比较两个 `byte`，返回 `0`、负数或正数。
 
 ```java
 public static int compare(byte value, byte other)
 ```
 
-> 规范原文：Compares two byte values numerically. The value returned is identical to what would be returned by: &lt;pre&gt; Byte.valueOf(x).compareTo(Byte.valueOf(y)) &lt;/pre&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first byte to compare</dd>
+<dd>要比较的第一个 <code>byte</code>。</dd>
 <dt><code>other</code></dt>
-<dd>the second byte to compare</dd>
+<dd>要比较的第二个 <code>byte</code>。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if x == y; a value less than 0 if x &lt; y; and a value greater than 0 if x &gt; y
+返回 `int`：`value == other` 时为 `0`，`value < other` 时小于 `0`，`value > other` 时大于 `0`。返回值等同于 `Byte.valueOf(value).compareTo(Byte.valueOf(other))`，按有符号数值排序，可直接用于比较器。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#compare-basic -->
+```java
+System.out.println("compare(1, 2) < 0: " + (Byte.compare((byte) 1, (byte) 2) < 0));
+// => compare(1, 2) < 0: true
+System.out.println("compare(2, 2) == 0: " + (Byte.compare((byte) 2, (byte) 2) == 0));
+// => compare(2, 2) == 0: true
+System.out.println("compare(3, 2) > 0: " + (Byte.compare((byte) 3, (byte) 2) > 0));
+// => compare(3, 2) > 0: true
+System.out.println("compare(-1, 1) < 0: " + (Byte.compare((byte) -1, (byte) 1) < 0));
+// => compare(-1, 1) < 0: true
+System.out.println("MIN 与 MAX: " + (Byte.compare(Byte.MIN_VALUE, Byte.MAX_VALUE) < 0));
+// => MIN 与 MAX: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +47,6 @@ the value 0 if x == y; a value less than 0 if x &lt; y; and a value greater than
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compareTo}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#compareTo}} —— 实例版本，比较两个 `Byte` 对象
+- {{Jref java.lang.Byte#equals}} —— 只关心是否相等时用它
 - [`Byte`](../index.md) —— 这个类型的全部成员

@@ -1,37 +1,53 @@
 ---
 title: averagingDouble()
 compat: java.util.stream.Collectors#averagingDouble
-generated: true
 ---
 
 # averagingDouble()
 
-`Collectors` 的 `averagingDouble` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Double>`。
+`Collectors` 的 **`averagingDouble`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `double` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
 
 ```java
 public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubleFunction<? super T> mapper)
 ```
 
-> 规范原文：Returns a Collector that produces the arithmetic mean of a double-valued function applied to the input elements. If no elements are present, the result is 0. The average returned can vary depending upon the order in which values are recorded, due to accumulated rounding error in addition of values of differing magnitudes. Values sorted by increasing absolute magnitude tend to yield more accurate r…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>a function extracting the property to be summed</dd>
+<dd>从元素中提取待求平均值的 <code>double</code> 值的函数。</dd>
 </dl>
 
 ## 返回值
 
-a Collector that produces the sum of a derived property
+返回 `Collector<T, ?, Double>`，收集结果是所有映射值的算术平均数；输入为空时返回 `0.0`。结果类型固定是 `Double`，即使原始数据是整数也按双精度求平均。
+
+## 说明
+
+- 由于浮点加法的累积舍入误差，返回的平均值可能随值的记录顺序而变化；按绝对值从小到大的顺序记录时通常能得到更准确的结果。
+- 只要有一个映射值是 `NaN`，或者累加过程中某一步变成了 `NaN`，平均值就是 `NaN`。
+- `double` 可以精确表示 `-2^53` 到 `2^53` 之间的所有连续整数；如果元素个数超过 `2^53`，求平均时的除数会饱和在 `2^53`，带来额外的数值误差。
+- 要同时拿到个数、总和、最小值、最大值和平均值，用 {{Jref java.util.stream.Collectors#summarizingDouble}}。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法、空流与 NaN**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/Collectors/CollectorsJob045Agg.java#averagingDouble-basic -->
+```java
+Double doubleAverage = Stream.of("1.0", "2.0", "6.0")
+        .collect(Collectors.averagingDouble(Double::parseDouble));
+System.out.println("double 平均值 = " + doubleAverage);
+// => double 平均值 = 3.0
+System.out.println("空流平均值 = "
+        + Stream.<String>empty().collect(Collectors.averagingDouble(Double::parseDouble)));
+// => 空流平均值 = 0.0
+Double nanAverage = Stream.of(1.0, Double.NaN)
+        .collect(Collectors.averagingDouble(x -> x));
+System.out.println("含 NaN 的平均 = " + nanAverage);
+// => 含 NaN 的平均 = NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +55,8 @@ a Collector that produces the sum of a derived property
 
 ## 参见
 
-- {{Jref java.util.stream.Collectors#averagingInt}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.Collectors#averagingLong}} —— 同类的方法，放在一起看更清楚
-- [`Collectors`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.stream.Collectors#averagingInt}}：对整数函数求平均
+- {{Jref java.util.stream.Collectors#averagingLong}}：对长整数函数求平均
+- {{Jref java.util.stream.Collectors#summingDouble}}：只求和
+- {{Jref java.util.stream.Collectors#summarizingDouble}}：一次拿到汇总统计
+- [`Collectors`](../index.md)：这个类型的全部成员

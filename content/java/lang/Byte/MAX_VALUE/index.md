@@ -1,28 +1,33 @@
 ---
 title: MAX_VALUE
 compat: java.lang.Byte#MAX_VALUE
-generated: true
 ---
 
 # MAX_VALUE
 
-`Byte` 的 `MAX_VALUE` 字段，类型 `byte`，不可变，属于类本身。
+`Byte` 的静态常量 **`MAX_VALUE`** 表示 `byte` 类型能表示的最大值，即 2<sup>7</sup> - 1，值为 `127`。
 
 ```java
 public static final byte MAX_VALUE
 ```
 
-> 规范原文：The Byte class wraps a value of primitive type byte in an object. An object of type Byte contains a single field whose type is byte. In addition, this class provides several methods for converting a byte to a String and a String to a byte, as well as other constants and methods useful when dealing with a byte
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值恒为 `127`（十六进制 `0x7F`，二进制 `0111 1111`）。与它相对的边界是 {{Jref java.lang.Byte#MIN_VALUE}}。`byte` 最大值加一在转回 `byte` 时会回绕为 `-128`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#MAX_VALUE-basic -->
+```java
+System.out.println("Byte.MAX_VALUE = " + Byte.MAX_VALUE);
+// => Byte.MAX_VALUE = 127
+byte wrappedMax = (byte) (Byte.MAX_VALUE + 1);
+System.out.println("(byte) (MAX_VALUE + 1) = " + wrappedMax);
+// => (byte) (MAX_VALUE + 1) = -128
+System.out.println("回绕后等于 MIN_VALUE: " + (wrappedMax == Byte.MIN_VALUE));
+// => 回绕后等于 MIN_VALUE: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,6 @@ public static final byte MAX_VALUE
 
 ## 参见
 
-- {{Jref java.lang.Byte#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Byte#MIN_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Byte#MIN_VALUE}} —— `byte` 的最小值 `-128`
+- {{Jref java.lang.Byte#SIZE}} —— `byte` 的位数
 - [`Byte`](../index.md) —— 这个类型的全部成员

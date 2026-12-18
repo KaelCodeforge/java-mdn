@@ -1,37 +1,52 @@
 ---
 title: summingInt()
 compat: java.util.stream.Collectors#summingInt
-generated: true
 ---
 
 # summingInt()
 
-`Collectors` 的 `summingInt` 是静态方法，接收 1 个参数，返回 `Collector<T, ?, Integer>`。
+`Collectors` 的 **`summingInt`** 返回一个对每个输入元素应用 `int` 映射函数并求总和的收集器，结果为 `Integer`。没有元素时结果为 `0`。
 
 ```java
 public static Collector<T, ?, Integer> summingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
 
-> 规范原文：Returns a Collector that produces the sum of a integer-valued function applied to the input elements. If no elements are present, the result is 0
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>a function extracting the property to be summed</dd>
+<dd>从元素中提取待相加的 <code>int</code> 值的函数。</dd>
 </dl>
 
 ## 返回值
 
-a Collector that produces the sum of a derived property
+返回 `Collector<T, ?, Integer>`，收集结果是所有映射值之和；输入为空时返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法与空流**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/Collectors/CollectorsJob045Agg.java#summingInt-basic -->
+```java
+Integer totalLength = Stream.of("a", "bb", "ccc").collect(Collectors.summingInt(String::length));
+System.out.println("长度总和 = " + totalLength + "，类型 = " + totalLength.getClass().getSimpleName());
+// => 长度总和 = 6，类型 = Integer
+System.out.println("空流 = " + Stream.<String>empty().collect(Collectors.summingInt(String::length)));
+// => 空流 = 0
+```
+<!-- /doctest -->
+
+**作为分组的下游收集器**
+
+<!-- doctest java/util/stream/Collectors/CollectorsJob045Agg.java#summingInt-downstream -->
+```java
+Map<Character, Integer> lengthByLetter = Stream.of("apple", "avocado", "banana")
+        .collect(Collectors.groupingBy(s -> s.charAt(0), TreeMap::new,
+                Collectors.summingInt(String::length)));
+System.out.println("按首字母分组求和 = " + lengthByLetter);
+// => 按首字母分组求和 = {a=12, b=6}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +54,8 @@ a Collector that produces the sum of a derived property
 
 ## 参见
 
-- {{Jref java.util.stream.Collectors#averagingDouble}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.Collectors#averagingInt}} —— 同类的方法，放在一起看更清楚
-- [`Collectors`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.stream.Collectors#summingLong}}：长整数求和
+- {{Jref java.util.stream.Collectors#summingDouble}}：双精度求和
+- {{Jref java.util.stream.Collectors#averagingInt}}：求平均
+- {{Jref java.util.stream.Collectors#summarizingInt}}：一次拿到汇总统计
+- [`Collectors`](../index.md)：这个类型的全部成员

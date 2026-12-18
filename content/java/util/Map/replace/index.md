@@ -1,58 +1,90 @@
 ---
 title: replace()
 compat: java.util.Map#replace
-generated: true
 ---
 
 # replace()
 
-键存在才替换值，或旧值匹配才替换
-
-`Map` 的 `replace` 是实例方法，共 2 个重载。
+`Map` 的 **`replace`** 有两个重载：两参数版本在键已有映射时替换它的值；三参数版本只在键当前映射到指定旧值时才替换。
 
 ```java
 public V replace(K key, V value)
 public boolean replace(K key, V oldValue, V newValue)
 ```
 
-> 规范原文：Replaces the entry for the specified key only if it is currently mapped to some value
+两参数版本只在指定键当前映射到某个值时才替换该条目。默认实现等价于 `containsKey(key)` 成立时执行 `put(key, value)` 并返回旧值，否则返回 `null`。
 
-> 其余重载：Replaces the entry for the specified key only if currently mapped to the specified value
+三参数版本只在指定键当前映射到 `oldValue` 时才替换为 `newValue`。默认实现等价于检查 `containsKey(key)` 且 `Objects.equals(get(key), oldValue)`，成立则 `put(key, newValue)` 并返回 `true`，否则返回 `false`。对于不支持 `null` 值的 map，当 `oldValue` 为 `null` 且 `newValue` 不为 `null` 时，默认实现不会抛出 `NullPointerException`。
+
+两个版本的默认实现都不保证同步或原子性；需要原子性保证的实现类应当重写并说明其并发语义。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>key with which the specified value is associated</dd>
+<dd>要替换其关联值的键。</dd>
 <dt><code>value</code></dt>
-<dd>value to be associated with the specified key</dd>
+<dd>两参数版本中要与指定键关联的新值。</dd>
 <dt><code>oldValue</code></dt>
-<dd>value expected to be associated with the specified key</dd>
+<dd>三参数版本中期望与该键当前关联的旧值；只有当前值与之相等才会替换。</dd>
 <dt><code>newValue</code></dt>
-<dd>value to be associated with the specified key</dd>
+<dd>三参数版本中要与指定键关联的新值。</dd>
 </dl>
 
 ## 返回值
 
-- the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the impleme…
-- true if the value was replaced
+两参数重载返回该键之前关联的值；如果之前没有该键的映射则返回 `null`（如果实现允许 `null` 值，返回 `null` 也可能表示之前映射到 `null`）。三参数重载在值被替换时返回 `true`，键不存在或当前值不等于 `oldValue` 时返回 `false`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the put operation is not supported by this map (&lt;a href="/java/u… | `UnsupportedOperationException` |
-| if the class of the specified key or value prevents it from being stor… | `ClassCastException` |
-| if the specified key or value is null, and this map does not permit nu… | `NullPointerException` |
-| if some property of the specified key or value prevents it from being… | `IllegalArgumentException` |
+| 这个 map 不支持 `put` 操作（可选） | `UnsupportedOperationException` |
+| 指定键或值的类型阻止它被存入这个 map | `ClassCastException` |
+| 指定的键或值为 `null`，且这个 map 不允许 `null` 键或值；或 `oldValue` 为 `null` 且 map 不允许 `null` 值（可选） | `NullPointerException` |
+| 指定键或值的某些属性阻止它被存入这个 map | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**存在即替换与条件替换**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Map/MapJob044.java#replace-basic -->
+```java
+Map<String, Integer> rep = new LinkedHashMap<>();
+rep.put("a", 1);
+rep.put("b", 2);
+System.out.println("replace(k, v) 存在键返回旧值 -> " + rep.replace("a", 10));
+// => replace(k, v) 存在键返回旧值 -> 1
+System.out.println("replace(k, v) 不存在键 -> " + rep.replace("z", 9));
+// => replace(k, v) 不存在键 -> null
+System.out.println("replace(k, old, new) 旧值不匹配 -> " + rep.replace("b", 99, 20));
+// => replace(k, old, new) 旧值不匹配 -> false
+System.out.println("replace(k, old, new) 旧值匹配 -> " + rep.replace("b", 2, 20));
+// => replace(k, old, new) 旧值匹配 -> true
+System.out.println("当前内容 -> " + rep);
+// => 当前内容 -> {a=10, b=20}
+```
+<!-- /doctest -->
+
+**只读 map**
+
+<!-- doctest java/util/Map/MapJob044.java#replace-errors -->
+```java
+Map<String, Integer> fixedRep = Collections.unmodifiableMap(Collections.singletonMap("a", 1));
+try {
+    fixedRep.replace("a", 2);
+} catch (UnsupportedOperationException ex) {
+    System.out.println("只读 map replace(k, v) -> " + ex.getClass().getSimpleName());
+// => 只读 map replace(k, v) -> UnsupportedOperationException
+}
+try {
+    fixedRep.replace("a", 1, 2);
+} catch (UnsupportedOperationException ex) {
+    System.out.println("只读 map replace(k, old, new) -> " + ex.getClass().getSimpleName());
+// => 只读 map replace(k, old, new) -> UnsupportedOperationException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -60,6 +92,7 @@ public boolean replace(K key, V oldValue, V newValue)
 
 ## 参见
 
-- {{Jref java.util.Map#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Map#compute}} —— 同类的方法，放在一起看更清楚
-- [`Map`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Map#put}} —— 无条件写入或覆盖
+- {{Jref java.util.Map#compute}} —— 通过函数计算替换值
+- {{Jref java.util.Map#replaceAll}} —— 批量替换所有条目的值
+- [`Map`](../index.md) —— 这个接口的全部成员

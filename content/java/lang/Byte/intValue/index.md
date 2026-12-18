@@ -1,28 +1,32 @@
 ---
 title: intValue()
 compat: java.lang.Byte#intValue
-generated: true
 ---
 
 # intValue()
 
-`Byte` 的 `intValue` 是实例方法，不接收参数，返回 `int`。
+`Byte` 的实例方法 **`intValue()`** 把当前对象的值经拓宽基本类型转换后作为 `int` 返回。
 
 ```java
 public int intValue()
 ```
 
-> 规范原文：Returns the value of this Byte as an int after a widening primitive conversion
-
 ## 返回值
 
-返回 `int`。
+返回 `int`，数值与包装的 `byte` 相同（符号保留，`-128` 仍为 `-128`）。`intValue()` 的返回值同时也是 `hashCode()` 的返回值。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#intValue-basic -->
+```java
+System.out.println("min.intValue() = " + Byte.valueOf(Byte.MIN_VALUE).intValue());
+// => min.intValue() = -128
+System.out.println("max.intValue() = " + Byte.valueOf(Byte.MAX_VALUE).intValue());
+// => max.intValue() = 127
+System.out.println("intValue() 与自动拆箱一致: " + (Byte.valueOf((byte) -7).intValue() == -7));
+// => intValue() 与自动拆箱一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,6 @@ public int intValue()
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#longValue}} —— 拓宽为 `long`
+- {{Jref java.lang.Byte#toUnsignedInt}} —— 按无符号数解释的那 8 位
 - [`Byte`](../index.md) —— 这个类型的全部成员

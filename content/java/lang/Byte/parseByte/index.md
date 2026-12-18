@@ -1,49 +1,83 @@
 ---
 title: parseByte()
 compat: java.lang.Byte#parseByte
-generated: true
 ---
 
 # parseByte()
 
-`Byte` 的 `parseByte` 是静态方法，返回 `byte`，共 2 个重载。
+`Byte` 的静态方法 **`parseByte`** 把字符串解析为有符号的原始 `byte`：单参数重载按十进制解析，双参数重载按指定的进制解析。
 
 ```java
 public static byte parseByte(String string)
 public static byte parseByte(String string, int radix)
 ```
 
-> 规范原文：Parses the string argument as a signed decimal byte. The characters in the string must all be decimal digits, except that the first character may be an ASCII minus sign '-' ('\u005Cu002D') to indicate a negative value or an ASCII plus sign '+' ('\u005Cu002B') to indicate a positive value. The resulting byte value is returned, exactly as if the argument and the radix 10 were given as arguments to t…
-
-> 其余重载：Parses the string argument as a signed byte in the radix specified by the second argument. The characters in the string must all be digits, of the specified radix (as determined by whether java.lang.Character#digit(char, int) returns a nonnegative value) except that the first character may be an ASC…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>a String containing the byte representation to be parsed</dd>
+<dd>包含 <code>byte</code> 文本表示的字符串，除可能的首字符符号外，每个字符都必须是所指定进制下的数字。</dd>
 <dt><code>radix</code></dt>
-<dd>the radix to be used while parsing s</dd>
+<dd>解析 <code>string</code> 时使用的进制，取值范围为 2 到 36（仅双参数重载有）。</dd>
 </dl>
 
 ## 返回值
 
-- the byte value represented by the argument in decimal
-- the byte value represented by the string argument in the specified radix
+返回 `byte`：字符串所表示的数值。单参数版本等价于调用 `parseByte(string, 10)`。字符串中除第一个字符可以是 ASCII 的 `-`（表示负数）或 `+`（表示正数）之外，其余字符必须全是对应进制的数字（`Character.digit(char, radix)` 返回非负值），且解析出的值必须落在 `-128` 到 `127` 之间；空白字符、下划线和正负号后无数字均不被接受。
 
 ## 异常
 
+以下任一情况都会抛出 `NumberFormatException`（该异常属于非受检异常）：
+
 | 情况 | 抛出的异常 |
 |---|---|
-| if the string does not contain a parsable byte | `NumberFormatException` |
+| `string` 为 `null` 或长度为 0 | `NumberFormatException` |
+| `radix` 小于 `Character.MIN_RADIX`（2）或大于 `Character.MAX_RADIX`（36） | `NumberFormatException` |
+| 字符串中含有指定进制下非法的数字字符（首字符允许是 `-` 或 `+`，但仅当字符串长度大于 1） | `NumberFormatException` |
+| 字符串表示的数值不在 `byte` 的取值范围内（`-128` 到 `127`） | `NumberFormatException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#parseByte-basic -->
+```java
+System.out.println("parseByte(\"123\") = " + Byte.parseByte("123"));
+// => parseByte("123") = 123
+System.out.println("parseByte(\"-128\") = " + Byte.parseByte("-128"));
+// => parseByte("-128") = -128
+System.out.println("parseByte(\"+12\") = " + Byte.parseByte("+12"));
+// => parseByte("+12") = 12
+System.out.println("parseByte(\"7f\", 16) = " + Byte.parseByte("7f", 16));
+// => parseByte("7f", 16) = 127
+System.out.println("parseByte(\"177\", 8) = " + Byte.parseByte("177", 8));
+// => parseByte("177", 8) = 127
+System.out.println("parseByte(\"1010\", 2) = " + Byte.parseByte("1010", 2));
+// => parseByte("1010", 2) = 10
+try {
+    Byte.parseByte("128");
+} catch (NumberFormatException e) {
+    System.out.println("parseByte(\"128\") -> " + e.getClass().getSimpleName() + ": " + e.getMessage());
+// => parseByte("128") -> NumberFormatException: Value out of range. Value:"128" Radix:10
+}
+try {
+    Byte.parseByte("12a");
+} catch (NumberFormatException e) {
+    System.out.println("parseByte(\"12a\") -> " + e.getClass().getSimpleName());
+// => parseByte("12a") -> NumberFormatException
+}
+try {
+    Byte.parseByte("");
+} catch (NumberFormatException e) {
+    System.out.println("parseByte(\"\") -> " + e.getClass().getSimpleName());
+// => parseByte("") -> NumberFormatException
+}
+try {
+    Byte.parseByte("10", 1);
+} catch (NumberFormatException e) {
+    System.out.println("parseByte(\"10\", 1) -> " + e.getClass().getSimpleName());
+// => parseByte("10", 1) -> NumberFormatException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -51,6 +85,7 @@ public static byte parseByte(String string, int radix)
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#decode}} —— 自动识别进制的字符串解码
+- {{Jref java.lang.Byte#valueOf-String}} —— 直接得到 `Byte` 对象
+- {{Jref java.lang.Byte#toString-byte}} —— 反向转成十进制字符串
 - [`Byte`](../index.md) —— 这个类型的全部成员

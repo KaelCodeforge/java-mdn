@@ -29,12 +29,6 @@ public class CollectorsJob045Grouping {
     }
 
     public static void main(String[] args) {
-        List<Person> people = Arrays.asList(
-                new Person("张三", "北京", 12000),
-                new Person("李四", "上海", 15000),
-                new Person("王五", "北京", 10000),
-                new Person("赵六", "上海", 18000),
-                new Person("钱七", "北京", 9000));
 
         section("groupingBy-basic");
         Map<Integer, List<String>> byLength = Stream.of("a", "bb", "cc", "ddd")
@@ -45,20 +39,32 @@ public class CollectorsJob045Grouping {
         System.out.println("排序后的键 = " + new TreeSet<>(byLength.keySet()));
 
         section("groupingBy-downstream");
-        Map<String, Long> countByCity = people.stream()
+        List<Person> peopleCount = Arrays.asList(
+                new Person("张三", "北京", 12000),
+                new Person("李四", "上海", 15000),
+                new Person("王五", "北京", 10000),
+                new Person("赵六", "上海", 18000),
+                new Person("钱七", "北京", 9000));
+        Map<String, Long> countByCity = peopleCount.stream()
                 .collect(Collectors.groupingBy(p -> p.city, Collectors.counting()));
         System.out.println("北京人数 = " + countByCity.get("北京") + "，上海人数 = " + countByCity.get("上海"));
 
-        Map<String, Integer> salaryByCity = people.stream()
+        Map<String, Integer> salaryByCity = peopleCount.stream()
                 .collect(Collectors.groupingBy(p -> p.city, Collectors.summingInt(p -> p.salary)));
         System.out.println("北京工资总和 = " + salaryByCity.get("北京"));
 
-        Map<String, Set<String>> namesByCity = people.stream()
+        Map<String, Set<String>> namesByCity = peopleCount.stream()
                 .collect(Collectors.groupingBy(p -> p.city, Collectors.mapping(p -> p.name, Collectors.toSet())));
         System.out.println("上海人名集合 = " + new TreeSet<>(namesByCity.get("上海")));
 
         section("groupingBy-mapFactory");
-        Map<String, Long> sortedByCity = people.stream()
+        List<Person> peopleFactory = Arrays.asList(
+                new Person("张三", "北京", 12000),
+                new Person("李四", "上海", 15000),
+                new Person("王五", "北京", 10000),
+                new Person("赵六", "上海", 18000),
+                new Person("钱七", "北京", 9000));
+        Map<String, Long> sortedByCity = peopleFactory.stream()
                 .collect(Collectors.groupingBy(p -> p.city, TreeMap::new, Collectors.counting()));
         System.out.println("TreeMap 按城市排序 = " + sortedByCity);
 
@@ -81,11 +87,17 @@ public class CollectorsJob045Grouping {
         System.out.println("长度 2 的组 = " + byLen.get(2));
 
         section("groupingByConcurrent-downstream");
+        List<Person> peopleConcurrent = Arrays.asList(
+                new Person("张三", "北京", 12000),
+                new Person("李四", "上海", 15000),
+                new Person("王五", "北京", 10000),
+                new Person("赵六", "上海", 18000),
+                new Person("钱七", "北京", 9000));
         ConcurrentMap<Integer, Long> counts = Stream.of("a", "bb", "cc", "ddd")
                 .collect(Collectors.groupingByConcurrent(String::length, Collectors.counting()));
         System.out.println("长度 2 的个数 = " + counts.get(2));
 
-        ConcurrentMap<String, Set<Integer>> salaries = people.stream()
+        ConcurrentMap<String, Set<Integer>> salaries = peopleConcurrent.stream()
                 .collect(Collectors.groupingByConcurrent(p -> p.city,
                         Collectors.mapping(p -> p.salary, Collectors.toSet())));
         System.out.println("北京工资集合 = " + new TreeSet<>(salaries.get("北京")));

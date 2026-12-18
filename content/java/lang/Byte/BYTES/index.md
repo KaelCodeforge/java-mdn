@@ -1,28 +1,34 @@
 ---
 title: BYTES
 compat: java.lang.Byte#BYTES
-generated: true
 ---
 
 # BYTES
 
-`Byte` 的 `BYTES` 字段，类型 `int`，不可变，属于类本身。
+`Byte` 的静态常量 **`BYTES`** 表示一个 `byte` 值在二进制补码形式下占用的字节数，值恒为 `1`。
 
 ```java
 public static final int BYTES
 ```
 
-> 规范原文：The number of bits used to represent a byte value in two's complement binary form
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，值恒为 `1`，等于 {{Jref java.lang.Byte#SIZE}} 除以 8。它常用于计算字节缓冲区大小，例如 `new byte[count * Byte.BYTES]`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#BYTES-basic -->
+```java
+System.out.println("Byte.BYTES = " + Byte.BYTES);
+// => Byte.BYTES = 1
+System.out.println("Byte.SIZE = " + Byte.SIZE);
+// => Byte.SIZE = 8
+System.out.println("BYTES * 8 == SIZE: " + (Byte.BYTES * 8 == Byte.SIZE));
+// => BYTES * 8 == SIZE: true
+System.out.println("Integer.BYTES / Byte.BYTES = " + (Integer.BYTES / Byte.BYTES));
+// => Integer.BYTES / Byte.BYTES = 4
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ public static final int BYTES
 
 ## 参见
 
-- {{Jref java.lang.Byte#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Byte#MIN_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Byte#SIZE}} —— 一个 `byte` 的位数，`BYTES * 8 == SIZE`
+- {{Jref java.lang.Byte#MAX_VALUE}} —— `byte` 的最大值
 - [`Byte`](../index.md) —— 这个类型的全部成员

@@ -1,37 +1,43 @@
 ---
 title: toUnsignedLong()
 compat: java.lang.Byte#toUnsignedLong
-generated: true
 ---
 
 # toUnsignedLong()
 
-`Byte` 的 `toUnsignedLong` 是静态方法，接收 1 个参数，返回 `long`。
+`Byte` 的静态方法 **`toUnsignedLong(byte)`** 把参数按无符号数解释并转换成 `long`。
 
 ```java
 public static long toUnsignedLong(byte value)
 ```
 
-> 规范原文：Converts the argument to a long by an unsigned conversion. In an unsigned conversion to a long, the high-order 56 bits of the long are zero and the low-order 8 bits are equal to the bits of the byte argument. Consequently, zero and positive byte values are mapped to a numerically equal long value and negative byte values are mapped to a long value equal to the input plus 2&lt;sup&gt;8&lt;/sup&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to convert to an unsigned long</dd>
+<dd>要转换为无符号 <code>long</code> 的值。</dd>
 </dl>
 
 ## 返回值
 
-the argument converted to long by an unsigned conversion
+返回 `long`：高位 56 位全部置零，低 8 位等于参数的二进制位。零和正数`byte` 得到与之数值相等的 `long`，负数则得到原值加 2<sup>8</sup>（例如 `-1` 得到 `255L`）；等价于 `value & 0xFFL`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Byte/ByteJob049.java#toUnsignedLong-basic -->
+```java
+System.out.println("toUnsignedLong((byte) -1) = " + Byte.toUnsignedLong((byte) -1));
+// => toUnsignedLong((byte) -1) = 255
+System.out.println("toUnsignedLong(Byte.MIN_VALUE) = " + Byte.toUnsignedLong(Byte.MIN_VALUE));
+// => toUnsignedLong(Byte.MIN_VALUE) = 128
+System.out.println("toUnsignedLong((byte) 127) = " + Byte.toUnsignedLong((byte) 127));
+// => toUnsignedLong((byte) 127) = 127
+System.out.println("结果类型: " + ((Object) Byte.toUnsignedLong((byte) -1)).getClass().getSimpleName());
+// => 结果类型: Long
+System.out.println("等于 value & 0xFFL: " + (Byte.toUnsignedLong((byte) -1) == ((byte) -1 & 0xFFL)));
+// => 等于 value & 0xFFL: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ the argument converted to long by an unsigned conversion
 
 ## 参见
 
-- {{Jref java.lang.Byte#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Byte#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Byte#toUnsignedInt}} —— 相同语义，结果为 `int`
+- {{Jref java.lang.Byte#longValue}} —— 普通的有符号拓宽转换
 - [`Byte`](../index.md) —— 这个类型的全部成员
