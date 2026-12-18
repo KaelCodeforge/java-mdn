@@ -1,12 +1,11 @@
 ---
 title: nextLong()
 compat: java.util.SplittableRandom#nextLong
-generated: true
 ---
 
 # nextLong()
 
-`SplittableRandom` 的 `nextLong` 是实例方法，返回 `long`，共 3 个重载。
+`SplittableRandom` 的 **`nextLong()`** 返回一个伪随机的 `long` 值：无参形式可以是任意 `long`，单参数形式在 `[0, bound)` 内，双参数形式在 `[origin, bound)` 内。
 
 ```java
 public long nextLong()
@@ -14,40 +13,64 @@ public long nextLong(long bound)
 public long nextLong(long origin, long bound)
 ```
 
-> 规范原文：Returns a pseudorandom long value
-
-> 其余重载：Returns a pseudorandom long value between zero (inclusive) and the specified bound (exclusive)
-
-> 其余重载：Returns a pseudorandom long value between the specified origin (inclusive) and the specified bound (exclusive)
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>bound</code></dt>
-<dd>the upper bound (exclusive). Must be positive</dd>
+<dd>上界（不包含），必须为正数（对于双参数重载，是与 <code>origin</code> 一起给出的上界）。</dd>
 <dt><code>origin</code></dt>
-<dd>the least value returned</dd>
+<dd>返回值的下界（包含），是可能返回的最小值。</dd>
 </dl>
 
 ## 返回值
 
-- a pseudorandom long value
-- a pseudorandom long value between zero (inclusive) and the bound (exclusive)
-- a pseudorandom long value between the origin (inclusive) and the bound (exclusive)
+- `nextLong()`：返回一个伪随机的 `long` 值，覆盖整个 `long` 取值范围。
+- `nextLong(long bound)`：返回一个介于 `0`（包含）与 `bound`（不包含）之间的伪随机 `long` 值。
+- `nextLong(long origin, long bound)`：返回一个介于 `origin`（包含）与 `bound`（不包含）之间的伪随机 `long` 值。
+
+下界包含在内，上界永远取不到。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if bound is not positive | `IllegalArgumentException` |
+| `bound` 不大于 0，单参数重载 | `IllegalArgumentException` |
+| `origin` 大于或等于 `bound`，双参数重载 | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**三种重载各取一个值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SplittableRandom/SplittableRandomJob077.java#nextLong-basic -->
+```java
+SplittableRandom rngNextLong = new SplittableRandom(42L);
+System.out.println("nextLong() -> " + rngNextLong.nextLong());
+// => nextLong() -> -4767286540954276203
+System.out.println("nextLong(100) -> " + rngNextLong.nextLong(100));
+// => nextLong(100) -> 45
+System.out.println("nextLong(10, 20) -> " + rngNextLong.nextLong(10, 20));
+// => nextLong(10, 20) -> 19
+```
+<!-- /doctest -->
+
+**非法边界抛 IllegalArgumentException**
+
+<!-- doctest java/util/SplittableRandom/SplittableRandomJob077.java#nextLong-invalid -->
+```java
+try {
+    new SplittableRandom(42L).nextLong(-1L);
+} catch (IllegalArgumentException e) {
+    System.out.println("nextLong(-1) 抛 -> " + e.getClass().getSimpleName() + "，消息: " + e.getMessage());
+// => nextLong(-1) 抛 -> IllegalArgumentException，消息: bound must be positive
+}
+try {
+    new SplittableRandom(42L).nextLong(5, 5);
+} catch (IllegalArgumentException e) {
+    System.out.println("nextLong(5, 5) 抛 -> " + e.getClass().getSimpleName() + "，消息: " + e.getMessage());
+// => nextLong(5, 5) 抛 -> IllegalArgumentException，消息: bound must be greater than origin
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -55,6 +78,6 @@ public long nextLong(long origin, long bound)
 
 ## 参见
 
-- {{Jref java.util.SplittableRandom#doubles}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SplittableRandom#ints}} —— 同类的方法，放在一起看更清楚
-- [`SplittableRandom`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.SplittableRandom#longs}} ：批量生成 `long` 值流
+- {{Jref java.util.SplittableRandom#nextInt}} ：取伪随机 `int` 值
+- [`SplittableRandom`](../index.md) ：这个类型的全部成员

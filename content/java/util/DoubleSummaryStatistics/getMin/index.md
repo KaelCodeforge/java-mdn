@@ -1,28 +1,56 @@
 ---
 title: getMin()
 compat: java.util.DoubleSummaryStatistics#getMin
-generated: true
 ---
 
 # getMin()
 
-`DoubleSummaryStatistics` 的 `getMin` 是实例方法，不接收参数，返回 `double`。
+返回已记录数值中的最小值；如果有记录值是 `NaN`，返回 `NaN`；如果一个值都没记录，返回 `Double.POSITIVE_INFINITY`（正无穷）。
 
 ```java
 public final double getMin()
 ```
 
-> 规范原文：Returns the minimum recorded value, Double.NaN if any recorded value was NaN or Double.POSITIVE_INFINITY if no values were recorded. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero
+与数值比较运算符（`>`、`<`）不同，这个方法把负零 `-0.0` 视为严格小于正零 `0.0`：同时记录过 `-0.0` 和 `0.0` 时，`getMin()` 返回 `-0.0`。传入过 `NaN` 后最小值变为 `NaN`，且之后无法恢复为普通数值。
 
 ## 返回值
 
-the minimum recorded value, Double.NaN if any recorded value was NaN or Double.POSITIVE_INFINITY if no values were recorded
+返回 `double`：已记录的最小值；任一记录值为 `NaN` 时为 `NaN`；没有记录任何值时为 `Double.POSITIVE_INFINITY`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**一般最小值与空统计对象**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/DoubleSummaryStatistics/DoubleSummaryStatisticsJob074.java#getMin-basic -->
+```java
+DoubleSummaryStatistics minStats = new DoubleSummaryStatistics();
+minStats.accept(-2.5);
+minStats.accept(7.5);
+minStats.accept(3.0);
+System.out.println("最小值 -> " + minStats.getMin());
+// => 最小值 -> -2.5
+System.out.println("空对象最小值 -> " + new DoubleSummaryStatistics().getMin());
+// => 空对象最小值 -> Infinity
+```
+<!-- /doctest -->
+
+**负零与正零、`NaN` 的边界**
+
+<!-- doctest java/util/DoubleSummaryStatistics/DoubleSummaryStatisticsJob074.java#getMin-zero-and-nan -->
+```java
+DoubleSummaryStatistics negZeroStats = new DoubleSummaryStatistics();
+negZeroStats.accept(0.0);
+negZeroStats.accept(-0.0);
+System.out.println("同时接受 0.0 和 -0.0 -> getMin=" + negZeroStats.getMin()
+        + ", getMax=" + negZeroStats.getMax());
+// => 同时接受 0.0 和 -0.0 -> getMin=-0.0, getMax=0.0
+DoubleSummaryStatistics nanMin = new DoubleSummaryStatistics();
+nanMin.accept(5.0);
+nanMin.accept(Double.NaN);
+System.out.println("含 NaN 的最小值 -> " + nanMin.getMin());
+// => 含 NaN 的最小值 -> NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +58,7 @@ the minimum recorded value, Double.NaN if any recorded value was NaN or Double.P
 
 ## 参见
 
-- {{Jref java.util.DoubleSummaryStatistics#accept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.DoubleSummaryStatistics#combine}} —— 同类的方法，放在一起看更清楚
-- [`DoubleSummaryStatistics`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.DoubleSummaryStatistics#getMax}}：对应的最大值
+- {{Jref java.util.DoubleSummaryStatistics#accept}}：记录数值
+- {{Jref java.util.DoubleSummaryStatistics#combine}}：合并另一个统计对象的最小值
+- [`DoubleSummaryStatistics`](../index.md)：这个类型的全部成员

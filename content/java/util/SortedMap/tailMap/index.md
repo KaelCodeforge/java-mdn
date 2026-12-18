@@ -1,12 +1,11 @@
 ---
 title: tailMap()
 compat: java.util.SortedMap#tailMap
-generated: true
 ---
 
 # tailMap()
 
-`SortedMap` 的 `tailMap` 是实例方法，接收 1 个参数，返回 `SortedMap<K, V>`。
+`SortedMap` 的 **`tailMap(K fromKey)`** 返回本映射中键**大于或等于** `fromKey` 的部分的视图。
 
 ```java
 public abstract SortedMap<K, V> tailMap(K fromKey)
@@ -14,22 +13,39 @@ public abstract SortedMap<K, V> tailMap(K fromKey)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>fromKey</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>返回映射中键的低端点（包含）。</dd>
 </dl>
 
 ## 返回值
 
-返回 `SortedMap<K, V>`。
+返回一个 `SortedMap<K, V>` 视图，包含本映射中键大于或等于 `fromKey` 的部分。视图由本映射**支撑**，不是拷贝：在返回映射中的修改会反映到本映射中，反之亦然。它支持本映射支持的所有可选映射操作；向其中插入范围之外的键时会抛出 `IllegalArgumentException`。与 `headMap` 相反，这里的下界 `fromKey` 是**包含**在视图内的。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `fromKey` 与本映射的比较器不兼容（或映射没有比较器而 `fromKey` 未实现 `Comparable`）。实现类可以（但不强制）在 `fromKey` 无法与映射中现有键比较时抛出 | `ClassCastException` |
+| `fromKey` 为 `null` 且本映射不允许 `null` 键 | `NullPointerException` |
+| 本映射本身已有受限范围，而 `fromKey` 落在该范围之外 | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**大于或等于 fromKey 的条目**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SortedMap/SortedMapJob077.java#tailMap-basic -->
+```java
+SortedMap<String, Integer> tailScores = new TreeMap<>();
+tailScores.put("alice", 95);
+tailScores.put("bob", 70);
+tailScores.put("carol", 80);
+System.out.println("tailMap(\"bob\") -> " + tailScores.tailMap("bob"));
+// => tailMap("bob") -> {bob=70, carol=80}
+System.out.println("包含下界 bob -> " + tailScores.tailMap("bob").containsKey("bob"));
+// => 包含下界 bob -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +53,6 @@ public abstract SortedMap<K, V> tailMap(K fromKey)
 
 ## 参见
 
-- {{Jref java.util.SortedMap#comparator}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SortedMap#entrySet}} —— 同类的方法，放在一起看更清楚
-- [`SortedMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.SortedMap#headMap}} ：键严格小于上界的视图
+- {{Jref java.util.SortedMap#subMap}} ：两端都可指定的范围视图
+- [`SortedMap`](../index.md) ：这个类型的全部成员

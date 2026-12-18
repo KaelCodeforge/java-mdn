@@ -1,18 +1,17 @@
 ---
 title: deleteObservers()
 compat: java.util.Observable#deleteObservers
-generated: true
 ---
 
 # deleteObservers()
 
-`Observable` 的 `deleteObservers` 是实例方法，不接收参数。
+`Observable` 的 `deleteObservers` 清空观察者列表，使本对象不再拥有任何观察者。
 
 ```java
 public void deleteObservers()
 ```
 
-> 规范原文：Clears the observer list so that this object no longer has any observers
+调用后 `countObservers()` 返回 `0`，后续即使发生了变更并调用 `notifyObservers()`，也不会再通知任何人。已经删除的观察者若要重新接收通知，需要再次调用 `addObserver`。
 
 ## 返回值
 
@@ -20,9 +19,20 @@ public void deleteObservers()
 
 ## 示例
 
-<!-- 示例待补 -->
+**一次清空所有观察者**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#delete-observers -->
+```java
+Counter clearAllCounter = new Counter();
+clearAllCounter.addObserver(new Recorder("a"));
+clearAllCounter.addObserver(new Recorder("b"));
+System.out.println("清空前: " + clearAllCounter.countObservers());
+// => 清空前: 2
+clearAllCounter.deleteObservers();
+System.out.println("清空后: " + clearAllCounter.countObservers());
+// => 清空后: 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,6 @@ public void deleteObservers()
 
 ## 参见
 
-- {{Jref java.util.Observable#addObserver}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#deleteObserver}}：只删除一个观察者
+- {{Jref java.util.Observable#addObserver}}：重新注册观察者
+- [`Observable`](../index.md)：这个类型的全部成员

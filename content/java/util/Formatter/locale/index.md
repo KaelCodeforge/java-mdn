@@ -1,34 +1,55 @@
 ---
 title: locale()
 compat: java.util.Formatter#locale
-generated: true
 ---
 
 # locale()
 
-`Formatter` 的 `locale` 是实例方法，不接收参数，返回 `Locale`。
+返回构造这个 `Formatter` 时设置的区域设置（`Locale`）。
 
 ```java
 public Locale locale()
 ```
 
-> 规范原文：Returns the locale set by the construction of this formatter. The format method for this object which has a locale argument does not change this value
+这个值是构造时确定的：无参构造和未指定区域的构造器使用当前虚拟机默认的 `FORMAT` 区域；构造时显式传入 `null` 则返回 `null`，表示不应用本地化。带 `Locale` 参数的 {{Jref java.util.Formatter#format}} 重载只在本次格式化时临时使用指定区域，**不会改变**这里的值。
 
 ## 返回值
 
-null if no localization is applied, otherwise a locale
+返回 `Locale`：构造时设置的区域；如果构造时传入 `null`（不应用本地化），返回 `null`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If this formatter has been closed by invoking its #close() method | `FormatterClosedException` |
+| 这个 `Formatter` 已经通过调用 `close()` 关闭 | `FormatterClosedException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取构造时的区域，验证 `format(Locale, ...)` 不改变它**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Formatter/FormatterJob074.java#locale-basic -->
+```java
+StringBuilder localeSb = new StringBuilder();
+Formatter usFmt = new Formatter(localeSb, Locale.US);
+System.out.println("构造时指定的区域 -> " + usFmt.locale());
+// => 构造时指定的区域 -> en_US
+usFmt.format(Locale.FRANCE, "%.1f", 1234.5);
+System.out.println("format(Locale) 输出 -> [" + localeSb + "]");
+// => format(Locale) 输出 -> [1234,5]
+System.out.println("format(Locale) 不改变构造时的区域 -> " + usFmt.locale());
+// => format(Locale) 不改变构造时的区域 -> en_US
+Formatter noLocaleFmt = new Formatter(new StringBuilder(), (Locale) null);
+System.out.println("传 null 构造 -> " + noLocaleFmt.locale());
+// => 传 null 构造 -> null
+usFmt.close();
+try {
+    usFmt.locale();
+} catch (FormatterClosedException e) {
+    System.out.println("关闭后 locale -> " + e.getClass().getSimpleName());
+// => 关闭后 locale -> FormatterClosedException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +57,7 @@ null if no localization is applied, otherwise a locale
 
 ## 参见
 
-- {{Jref java.util.Formatter#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Formatter#flush}} —— 同类的方法，放在一起看更清楚
-- [`Formatter`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Formatter#format}}：带 `Locale` 参数的重载可以临时指定区域
+- {{Jref java.util.Formatter#Formatter}}：构造器决定 `locale()` 的返回值
+- {{Jref java.util.Formatter#close}}：关闭后 `locale()` 抛异常
+- [`Formatter`](../index.md)：这个类型的全部成员

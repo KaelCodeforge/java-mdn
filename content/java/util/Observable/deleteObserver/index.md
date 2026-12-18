@@ -1,26 +1,23 @@
 ---
 title: deleteObserver()
 compat: java.util.Observable#deleteObserver
-generated: true
 ---
 
 # deleteObserver()
 
-`Observable` 的 `deleteObserver` 是实例方法，接收 1 个参数。
+`Observable` 的 `deleteObserver` 从本对象的观察者集合中删除一个观察者；之后的通知不会再发给它。
 
 ```java
 public void deleteObserver(java.util.Observer value)
 ```
 
-> 规范原文：Deletes an observer from the set of observers of this object. Passing &lt;CODE&gt;null&lt;/CODE&gt; to this method will have no effect
+匹配依据是观察者的 `equals` 方法。向该方法传入 `null` 不会产生任何效果，也不会抛出异常；删除一个本来就没有注册过的观察者同样只是无操作。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the observer to be deleted</dd>
+<dd>要删除的观察者；可以为 <code>null</code>，此时不做任何事。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,27 @@ public void deleteObserver(java.util.Observer value)
 
 ## 示例
 
-<!-- 示例待补 -->
+**删除已注册、未注册的观察者与 null**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#delete-observer -->
+```java
+Counter deleteCounter = new Counter();
+Recorder observer = new Recorder("o");
+deleteCounter.addObserver(observer);
+deleteCounter.deleteObserver(observer);
+System.out.println("删除已注册的观察者后: " + deleteCounter.countObservers());
+// => 删除已注册的观察者后: 0
+deleteCounter.addObserver(observer);
+deleteCounter.deleteObserver(null);
+System.out.println("deleteObserver(null) 无效果，仍为: " + deleteCounter.countObservers());
+// => deleteObserver(null) 无效果，仍为: 1
+deleteCounter.deleteObserver(new Recorder("未注册"));
+System.out.println("删除未注册的观察者后: " + deleteCounter.countObservers());
+// => 删除未注册的观察者后: 1
+```
+<!-- /doctest -->
+
+传入 `null` 和传入未注册的观察者都不会改变观察者数量。
 
 ## 版本兼容性
 
@@ -39,6 +54,7 @@ public void deleteObserver(java.util.Observer value)
 
 ## 参见
 
-- {{Jref java.util.Observable#addObserver}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#addObserver}}：注册观察者
+- {{Jref java.util.Observable#deleteObservers}}：一次清空全部观察者
+- {{Jref java.util.Observable#countObservers}}：查看删除后的观察者数量
+- [`Observable`](../index.md)：这个类型的全部成员

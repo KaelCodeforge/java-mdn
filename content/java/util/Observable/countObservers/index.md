@@ -1,28 +1,43 @@
 ---
 title: countObservers()
 compat: java.util.Observable#countObservers
-generated: true
 ---
 
 # countObservers()
 
-`Observable` 的 `countObservers` 是实例方法，不接收参数，返回 `int`。
+`Observable` 的 `countObservers` 返回当前注册在这个 `Observable` 对象上的观察者数量。
 
 ```java
 public int countObservers()
 ```
 
-> 规范原文：Returns the number of observers of this Observable object
+新创建的对象返回 `0`；`addObserver` 成功添加一个新观察者时加一，`deleteObserver` 删掉已注册的观察者时减一，`deleteObservers` 清空后归零。重复添加同一个观察者不会让数量增加。
 
 ## 返回值
 
-the number of observers of this object
+返回 `int`：本对象当前的观察者数量；没有观察者时返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**添加、重复与删除对计数的影响**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#count-observers -->
+```java
+Counter countCounter = new Counter();
+System.out.println("空: " + countCounter.countObservers());
+// => 空: 0
+Recorder one = new Recorder("one");
+countCounter.addObserver(one);
+System.out.println("加一个: " + countCounter.countObservers());
+// => 加一个: 1
+countCounter.addObserver(new Recorder("two"));
+System.out.println("加两个: " + countCounter.countObservers());
+// => 加两个: 2
+countCounter.deleteObserver(one);
+System.out.println("删一个: " + countCounter.countObservers());
+// => 删一个: 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +45,6 @@ the number of observers of this object
 
 ## 参见
 
-- {{Jref java.util.Observable#addObserver}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#addObserver}}：增加观察者
+- {{Jref java.util.Observable#deleteObserver}}：删除观察者
+- [`Observable`](../index.md)：这个类型的全部成员

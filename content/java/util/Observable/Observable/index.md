@@ -1,18 +1,17 @@
 ---
 title: Observable(...)
 compat: java.util.Observable#Observable
-generated: true
 ---
 
 # Observable(...)
 
-`Observable` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`Observable` 的构造器：创建一个观察者集合为空、变更标记为 `false` 的可观察对象。
 
 ```java
 public Observable()
 ```
 
-> 规范原文：This class represents an observable object, or "data" in the model-view paradigm. It can be subclassed to represent an object that the application wants to have observed. An observable object can have one or more observers. An observer may be any object that implements interface Observer. After an observable instance changes, an application calling the Observable's notifyObservers method causes al…
+刚创建的对象还没有任何观察者，`countObservers()` 返回 `0`，`hasChanged()` 返回 `false`。
 
 ## 返回值
 
@@ -20,9 +19,19 @@ public Observable()
 
 ## 示例
 
-<!-- 示例待补 -->
+**构造一个空的可观察对象**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#constructor-empty -->
+```java
+Observable empty = new Observable();
+System.out.println("初始观察者数: " + empty.countObservers());
+// => 初始观察者数: 0
+System.out.println("初始 hasChanged: " + empty.hasChanged());
+// => 初始 hasChanged: false
+```
+<!-- /doctest -->
+
+初始状态下 `hasChanged()` 为 `false`，直接调用 `notifyObservers()` 什么也不会发生；要先通过子类调用 `setChanged()` 置位。
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public Observable()
 
 ## 参见
 
-- {{Jref java.util.Observable#addObserver}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#addObserver}}：注册观察者
+- {{Jref java.util.Observable#setChanged}}：标记对象已变更
+- [`Observable`](../index.md)：这个类型的全部成员

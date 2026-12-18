@@ -1,18 +1,17 @@
 ---
 title: setChanged()
 compat: java.util.Observable#setChanged
-generated: true
 ---
 
 # setChanged()
 
-`Observable` 的 `setChanged` 是实例方法，不接收参数。
+`Observable` 的 `setChanged` 把本 `Observable` 对象标记为「已变更」，此后 `hasChanged` 方法将返回 `true`。
 
 ```java
 protected void setChanged()
 ```
 
-> 规范原文：Marks this Observable object as having been changed; the hasChanged method will now return true
+它是 `protected` 的，由子类在自身状态发生变化后、调用 `notifyObservers()` 之前调用。不先置位就直接调用 `notifyObservers()` 不会通知任何观察者；如果多次修改状态但只想通知一次，可以把修改做完再调用一次 `setChanged()`。`notifyObservers()` 发出通知后会自动调用 `clearChanged()` 把标记清掉。
 
 ## 返回值
 
@@ -20,9 +19,23 @@ protected void setChanged()
 
 ## 示例
 
-<!-- 示例待补 -->
+**置位后通知并自动清除**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#set-changed -->
+```java
+Counter setCounter = new Counter();
+System.out.println("变更前: " + setCounter.hasChanged());
+// => 变更前: false
+setCounter.markChanged();
+System.out.println("setChanged 后: " + setCounter.hasChanged());
+// => setChanged 后: true
+setCounter.notifyObservers();
+System.out.println("notifyObservers 后清为: " + setCounter.hasChanged());
+// => notifyObservers 后清为: false
+```
+<!-- /doctest -->
+
+调用 `setChanged()` 后 `hasChanged()` 变为 `true`；调用 `notifyObservers()` 后标记被自动清除，`hasChanged()` 回到 `false`。
 
 ## 版本兼容性
 
@@ -30,6 +43,7 @@ protected void setChanged()
 
 ## 参见
 
-- {{Jref java.util.Observable#addObserver}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#clearChanged}}：手动清除变更标记
+- {{Jref java.util.Observable#hasChanged}}：查询当前是否处于已变更状态
+- {{Jref java.util.Observable#notifyObservers}}：依赖该标记决定是否发出通知
+- [`Observable`](../index.md)：这个类型的全部成员

@@ -1,18 +1,17 @@
 ---
 title: DoubleSummaryStatistics(...)
 compat: java.util.DoubleSummaryStatistics#DoubleSummaryStatistics
-generated: true
 ---
 
 # DoubleSummaryStatistics(...)
 
-`DoubleSummaryStatistics` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+创建一个空的统计对象：计数为 `0`、总和为 `0.0`、最小值为 `Double.POSITIVE_INFINITY`、最大值为 `Double.NEGATIVE_INFINITY`、平均值为 `0.0`，等待通过 `accept` 或 `combine` 填入数值。
 
 ```java
 public DoubleSummaryStatistics()
 ```
 
-> 规范原文：A state object for collecting statistics such as count, min, max, sum, and average. This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of doubles with: &lt;pre&gt; DoubleSummaryStatistics stats = doubleStream.collect(DoubleSummaryStatistics::new, DoubleSummaryStatistics::accept, DoubleSummaryStatistics::combine); &lt;/…
+这个构造器只做状态初始化，不做任何 I/O 或参数检查。创建后可以直接读取各项统计值，得到的是空集合的约定结果（见下方示例）。它最常见的使用方式是作为方法引用传给流的 `collect`：`DoubleStream.collect(DoubleSummaryStatistics::new, DoubleSummaryStatistics::accept, DoubleSummaryStatistics::combine)`。
 
 ## 返回值
 
@@ -20,9 +19,18 @@ public DoubleSummaryStatistics()
 
 ## 示例
 
-<!-- 示例待补 -->
+**构造一个空统计对象并读取各项初始值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/DoubleSummaryStatistics/DoubleSummaryStatisticsJob074.java#DoubleSummaryStatistics-empty -->
+```java
+DoubleSummaryStatistics empty = new DoubleSummaryStatistics();
+System.out.println("空对象 count=" + empty.getCount() + ", sum=" + empty.getSum()
+        + ", average=" + empty.getAverage());
+// => 空对象 count=0, sum=0.0, average=0.0
+System.out.println("空对象 min=" + empty.getMin() + ", max=" + empty.getMax());
+// => 空对象 min=Infinity, max=-Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,7 @@ public DoubleSummaryStatistics()
 
 ## 参见
 
-- {{Jref java.util.DoubleSummaryStatistics#accept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.DoubleSummaryStatistics#combine}} —— 同类的方法，放在一起看更清楚
-- [`DoubleSummaryStatistics`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.DoubleSummaryStatistics#accept}}：向新建的对象记录数值
+- {{Jref java.util.DoubleSummaryStatistics#combine}}：把另一个统计对象并进来
+- {{Jref java.util.DoubleSummaryStatistics#getSum}}：读取总和
+- [`DoubleSummaryStatistics`](../index.md)：这个类型的全部成员

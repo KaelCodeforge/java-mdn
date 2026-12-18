@@ -1,26 +1,23 @@
 ---
 title: addObserver()
 compat: java.util.Observable#addObserver
-generated: true
 ---
 
 # addObserver()
 
-`Observable` 的 `addObserver` 是实例方法，接收 1 个参数。
+`Observable` 的 `addObserver` 把一个观察者加入本对象的观察者集合，前提是集合中还没有与它相同的观察者。
 
 ```java
 public void addObserver(java.util.Observer value)
 ```
 
-> 规范原文：Adds an observer to the set of observers for this object, provided that it is not the same as some observer already in the set. The order in which notifications will be delivered to multiple observers is not specified. See the class comment
+判断是否是「同一个观察者」依据的是观察者的 `equals` 方法：已经存在一个与参数 `equals` 返回 `true` 的观察者时，不会重复添加。多个观察者收到通知的顺序未作规定，详见类说明。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>an observer to be added</dd>
+<dd>要加入的观察者，必须实现 <code>Observer</code> 接口。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,34 @@ public void addObserver(java.util.Observer value)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the parameter o is null | `NullPointerException` |
+| 参数 `value` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**注册观察者、重复注册与 null**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Observable/ObservableOps.java#add-observer -->
+```java
+Counter addCounter = new Counter();
+Recorder firstObserver = new Recorder("first");
+Recorder secondObserver = new Recorder("second");
+addCounter.addObserver(firstObserver);
+addCounter.addObserver(secondObserver);
+System.out.println("添加两个后观察者数: " + addCounter.countObservers());
+// => 添加两个后观察者数: 2
+addCounter.addObserver(firstObserver);
+System.out.println("重复添加同一实例后仍为: " + addCounter.countObservers());
+// => 重复添加同一实例后仍为: 2
+try {
+    addCounter.addObserver(null);
+} catch (NullPointerException e) {
+    System.out.println("addObserver(null) 抛 " + e.getClass().getSimpleName());
+// => addObserver(null) 抛 NullPointerException
+}
+```
+<!-- /doctest -->
+
+同一个实例再加一次不会让计数变成 `3`，仍是 `2`；传入 `null` 直接抛出 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -45,6 +63,6 @@ public void addObserver(java.util.Observer value)
 
 ## 参见
 
-- {{Jref java.util.Observable#clearChanged}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Observable#countObservers}} —— 同类的方法，放在一起看更清楚
-- [`Observable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Observable#deleteObserver}}：删除一个观察者
+- {{Jref java.util.Observable#countObservers}}：查看当前观察者数量
+- [`Observable`](../index.md)：这个类型的全部成员
