@@ -357,13 +357,13 @@ public class SystemJob038Examples {
         try {
             System.runFinalizersOnExit(false);
         } catch (UnsupportedOperationException e) {
-            // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+            // 标准 OpenJDK 会抛出，部分旧版 JDK 可能直接返回
         }
         System.out.println("runFinalizersOnExit(false) 不会启用退出时终结 -> true");
         try {
             System.runFinalizersOnExit(true);
         } catch (UnsupportedOperationException e) {
-            // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+            // 标准 OpenJDK 会抛出，部分旧版 JDK 可能直接返回
         }
         System.out.println("runFinalizersOnExit(true) 不会启用退出时终结 -> true");
     }

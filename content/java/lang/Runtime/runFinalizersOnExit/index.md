@@ -5,7 +5,7 @@ compat: java.lang.Runtime#runFinalizersOnExit
 
 # runFinalizersOnExit()
 
-`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 是为兼容保留的废弃方法。标准 OpenJDK 8 中它**总是抛出 `UnsupportedOperationException`**，不会启用或禁用退出时终结；部分旧版 JDK 可能直接返回，同样不应依赖。
+`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 是为兼容保留的废弃方法。标准 OpenJDK 中它**总是抛出 `UnsupportedOperationException`**，不会启用或禁用退出时终结；部分旧版 JDK 可能直接返回，同样不应依赖。
 
 ```java
 public static void runFinalizersOnExit(boolean value)
@@ -28,7 +28,7 @@ public static void runFinalizersOnExit(boolean value)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| 标准 OpenJDK 8 中任何调用 | `UnsupportedOperationException` |
+| 标准 OpenJDK 中任何调用 | `UnsupportedOperationException` |
 
 ## 示例
 
@@ -37,14 +37,14 @@ public static void runFinalizersOnExit(boolean value)
 try {
     Runtime.runFinalizersOnExit(false);
 } catch (UnsupportedOperationException e) {
-    // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+    // 标准 OpenJDK 会抛出，部分旧版 JDK 可能直接返回
 }
 System.out.println("runFinalizersOnExit(false) 不会启用退出时终结 -> true");
 // => runFinalizersOnExit(false) 不会启用退出时终结 -> true
 try {
     Runtime.runFinalizersOnExit(true);
 } catch (UnsupportedOperationException e) {
-    // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+    // 标准 OpenJDK 会抛出，部分旧版 JDK 可能直接返回
 }
 System.out.println("runFinalizersOnExit(true) 不会启用退出时终结 -> true");
 // => runFinalizersOnExit(true) 不会启用退出时终结 -> true
