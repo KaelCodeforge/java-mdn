@@ -42,4 +42,4 @@ System.out.println("从未调度就取消 -> " + named.cancel());
 - {{Jref java.util.TimerTask#run}} —— 子类必须实现的任务内容
 - {{Jref java.util.TimerTask#cancel}} —— 取消任务
 - [`TimerTask`](../index.md) —— 这个类型的全部成员
-- [`Timer`](../Timer/index.md) —— 负责调度 `TimerTask` 的定时器
+- [`Timer`](../../Timer/) —— 负责调度 `TimerTask` 的定时器

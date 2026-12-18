@@ -37,6 +37,6 @@ System.out.println("未命名模块的类加载器就是定义该类的加载器
 
 ## 参见
 
-- [`ClassLoader`](../ClassLoader/index.md) —— 每个类加载器都有一个未命名模块
+- [`ClassLoader`](../../ClassLoader/) —— 每个类加载器都有一个未命名模块
 - {{Jref java.lang.Module#getDescriptor}} —— 模块描述符
 - [`Module`](../index.md) —— 这个类型的全部成员

@@ -15,7 +15,7 @@ public int compareTo(Long anotherLong)
 
 <dl class="api-list">
 <dt><code>anotherLong</code></dt>
-<dd>用来比较的另一个 `Long` 对象，不能为 `null`。</dd>
+<dd>用来比较的另一个 <code>Long</code> 对象，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值

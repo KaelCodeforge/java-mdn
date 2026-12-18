@@ -17,15 +17,15 @@ public String getDisplayName(int field, int style, java.util.Locale locale)
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>要返回字符串表示的日历字段编号，例如 `Calendar.MONTH`、`Calendar.DAY_OF_WEEK`。</dd>
+<dd>要返回字符串表示的日历字段编号，例如 <code>Calendar.MONTH</code>、<code>Calendar.DAY_OF_WEEK</code>。</dd>
 </dl>
 <dl class="api-list">
 <dt><code>style</code></dt>
-<dd>字符串表示采用的样式，取值为 `SHORT_FORMAT`（即 `SHORT`）、`SHORT_STANDALONE`、`LONG_FORMAT`（即 `LONG`）、`LONG_STANDALONE`、`NARROW_FORMAT` 或 `NARROW_STANDALONE`。</dd>
+<dd>字符串表示采用的样式，取值为 <code>SHORT_FORMAT</code>（即 <code>SHORT</code>）、<code>SHORT_STANDALONE</code>、<code>LONG_FORMAT</code>（即 <code>LONG</code>）、<code>LONG_STANDALONE</code>、<code>NARROW_FORMAT</code> 或 <code>NARROW_STANDALONE</code>。</dd>
 </dl>
 <dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>字符串表示所使用的地区；`locale` 中指定的任何日历类型都会被忽略。</dd>
+<dd>字符串表示所使用的地区；<code>locale</code> 中指定的任何日历类型都会被忽略。</dd>
 </dl>
 
 ## 返回值

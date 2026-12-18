@@ -15,7 +15,7 @@ public abstract int getGreatestMinimum(int field)
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>要查询的日历字段编号，例如 `Calendar.DAY_OF_MONTH`、`Calendar.MONTH`。</dd>
+<dd>要查询的日历字段编号，例如 <code>Calendar.DAY_OF_MONTH</code>、<code>Calendar.MONTH</code>。</dd>
 </dl>
 
 ## 返回值

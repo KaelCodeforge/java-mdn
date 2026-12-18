@@ -122,5 +122,5 @@ try {
 
 - {{Jref java.util.List#iterator}} —— 只进不退的普通迭代器
 - {{Jref java.util.List#listIterator-int}} —— 从指定位置开始的列表迭代器
-- [`java.util.ListIterator`](../ListIterator/index.md) —— 双向迭代器接口的完整定义
+- [`java.util.ListIterator`](../../ListIterator/) —— 双向迭代器接口的完整定义
 - [`List`](../index.md) —— 这个类型的全部成员

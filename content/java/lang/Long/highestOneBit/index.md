@@ -15,7 +15,7 @@ public static long highestOneBit(long value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要计算其最高位 1 的 `long` 值。</dd>
+<dd>要计算其最高位 1 的 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值

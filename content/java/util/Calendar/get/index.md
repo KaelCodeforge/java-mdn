@@ -15,7 +15,7 @@ public int get(int field)
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>要读取的日历字段编号，例如 `Calendar.YEAR`、`Calendar.MONTH`。</dd>
+<dd>要读取的日历字段编号，例如 <code>Calendar.YEAR</code>、<code>Calendar.MONTH</code>。</dd>
 </dl>
 
 ## 返回值

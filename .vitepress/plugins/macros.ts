@@ -4,6 +4,7 @@ import type MarkdownIt from 'markdown-it'
 import {
   CONTENT_DIR,
   KIND_GROUPS,
+  classBase,
   compat,
   groupsOf,
   hasClassPage,
@@ -15,6 +16,7 @@ import {
   memberUrl,
   membersOf,
   signature,
+  simpleName,
   type CompatEntry,
 } from '../lib/compat'
 
@@ -79,7 +81,9 @@ function esc(s: string) {
 
 /** 兼容表：逐列列出每个 JDK 版本的支持情况 */
 function renderCompat(arg: string) {
-  const entries = arg.split(',').map((k) => lookup(k)).filter(Boolean) as CompatEntry[]
+  const keys = arg.split(',').map((k) => k.trim()).filter(Boolean)
+  if (!keys.length) return ''      // 没有成员的标记注解：空的 MemberCompat 不渲染任何表格
+  const entries = keys.map((k) => lookup(k)).filter(Boolean) as CompatEntry[]
 
   const CELL: Record<string, string> = {
     yes: '<td class="yes">✓</td>',
@@ -220,6 +224,13 @@ function renderMemberCompat(cls: string) {
 
 function renderJref(key: string) {
   const e = lookup(key)
+  // 不带 #成员 时引用的是类型本身：链到类页，别走成员页的 slug 逻辑
+  if (!e.slug) {
+    const simple = simpleName(e.cls)
+    return hasClassPage(e.cls)
+      ? `<a href="${href(classBase(e.cls))}"><code>${esc(simple)}</code></a>`
+      : `<code>${esc(simple)}</code>`
+  }
   const shown = label(e, e.cls)
   return hasPage(e.cls, e)
     ? `<a href="${href(memberUrl(e.cls, e))}"><code>${esc(shown)}</code></a>`

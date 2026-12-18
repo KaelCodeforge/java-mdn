@@ -47,5 +47,5 @@ System.out.println("sum     -> " + Stream.of("1.5", "2.5").mapToDouble(Double::p
 - {{Jref java.util.stream.Stream#mapToInt}}：映射成 `int` 流
 - {{Jref java.util.stream.Stream#mapToLong}}：映射成 `long` 流
 - {{Jref java.util.stream.Stream#map}}：映射成任意对象流
-- [`DoubleStream`](../DoubleStream/index.md)：`double` 原始类型流
+- [`DoubleStream`](../../DoubleStream/)：`double` 原始类型流
 - [`Stream`](../index.md)：这个类型的全部成员

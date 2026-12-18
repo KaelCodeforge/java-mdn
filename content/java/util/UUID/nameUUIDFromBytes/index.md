@@ -17,7 +17,7 @@ public static UUID nameUUIDFromBytes(byte[] name)
 
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>用于构造 UUID 的字节数组；常用 `String.getBytes(StandardCharsets.UTF_8)` 把名字转成字节。</dd>
+<dd>用于构造 UUID 的字节数组；常用 <code>String.getBytes(StandardCharsets.UTF_8)</code> 把名字转成字节。</dd>
 </dl>
 
 ## 返回值

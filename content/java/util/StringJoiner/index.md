@@ -36,7 +36,7 @@ String commaSeparatedNumbers = numbers.stream()
 
 | 想做什么 | 成员 | 一句话 |
 |---|---|---|
-| 创建 | {{Jref java.util.StringJoiner#constructors}} | 只给分隔符，或同时给前缀、分隔符、后缀 |
+| 创建 | [构造器](constructors/) | 只给分隔符，或同时给前缀、分隔符、后缀 |
 | 添加元素 | {{Jref java.util.StringJoiner#add}} | 追加一个元素，返回自身便于链式调用 |
 | 合并另一个 joiner | {{Jref java.util.StringJoiner#merge}} | 把另一个 joiner 的内容作为下一个元素并入 |
 | 设定空值文本 | {{Jref java.util.StringJoiner#setEmptyValue}} | 没有元素时改用指定文本代替默认的前后缀 |

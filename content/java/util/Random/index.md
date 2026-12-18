@@ -31,7 +31,7 @@ public class Random implements java.io.Serializable
 
 | 想做的事 | 方法 |
 |---|---|
-| 固定或重置序列 | [Random(...)](../constructors/)、{{Jref java.util.Random#setSeed}} |
+| 固定或重置序列 | [Random(...)](./constructors/)、{{Jref java.util.Random#setSeed}} |
 | 生成 `int` | {{Jref java.util.Random#nextInt}} |
 | 生成 `long` / `boolean` | {{Jref java.util.Random#nextLong}}、{{Jref java.util.Random#nextBoolean}} |
 | 生成 `[0.0, 1.0)` 的小数 | {{Jref java.util.Random#nextFloat}}、{{Jref java.util.Random#nextDouble}} |

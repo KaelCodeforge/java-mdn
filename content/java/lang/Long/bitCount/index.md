@@ -15,7 +15,7 @@ public static int bitCount(long value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>待统计 1 的个数的 `long` 值。</dd>
+<dd>待统计 1 的个数的 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值

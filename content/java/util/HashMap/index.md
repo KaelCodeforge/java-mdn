@@ -41,7 +41,7 @@ Map<K, V> m = Collections.synchronizedMap(new HashMap<K, V>(...));
 
 | 想做的事 | 成员 | 要点 |
 |---|---|---|
-| 创建 map | {{Jref java.util.HashMap#constructors}} | 无参、指定容量、指定容量与负载因子、从已有 `Map` 复制 |
+| 创建 map | [构造器](constructors/) | 无参、指定容量、指定容量与负载因子、从已有 `Map` 复制 |
 | 存取单个键值 | {{Jref java.util.HashMap#put}}、{{Jref java.util.HashMap#get}} | `put` 返回旧值，`get` 缺失返回 `null` |
 | 缺失时才写入 | {{Jref java.util.HashMap#putIfAbsent}}、{{Jref java.util.HashMap#computeIfAbsent}} | 键不存在或映射为 `null` 时生效 |
 | 按键计算或合并 | {{Jref java.util.HashMap#compute}}、{{Jref java.util.HashMap#computeIfPresent}}、{{Jref java.util.HashMap#merge}} | 函数返回 `null` 时删除映射 |

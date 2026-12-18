@@ -17,7 +17,7 @@ public static Character valueOf(char character)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>一个 `char` 值。</dd>
+<dd>一个 <code>char</code> 值。</dd>
 </dl>
 
 ## 返回值

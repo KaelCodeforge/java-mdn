@@ -49,5 +49,5 @@ System.out.println("max     -> " + Stream.of("apple", "kiwi", "banana").mapToInt
 - {{Jref java.util.stream.Stream#mapToDouble}}：映射成 `double` 流
 - {{Jref java.util.stream.Stream#mapToLong}}：映射成 `long` 流
 - {{Jref java.util.stream.Stream#map}}：映射成任意对象流
-- [`IntStream`](../IntStream/index.md)：`int` 原始类型流
+- [`IntStream`](../../IntStream/)：`int` 原始类型流
 - [`Stream`](../index.md)：这个类型的全部成员

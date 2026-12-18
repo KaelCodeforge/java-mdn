@@ -36,6 +36,6 @@ System.out.println("java.base 在引导层: " + (base6.getLayer() == ModuleLayer
 
 ## 参见
 
-- [`ModuleLayer`](../ModuleLayer/index.md) —— 模块层，提供 `findModule`、`modules` 等操作
+- [`ModuleLayer`](../../ModuleLayer/) —— 模块层，提供 `findModule`、`modules` 等操作
 - {{Jref java.lang.Module#getDescriptor}} —— 模块描述符
 - [`Module`](../index.md) —— 这个类型的全部成员

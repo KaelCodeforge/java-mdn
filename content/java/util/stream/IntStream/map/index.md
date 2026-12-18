@@ -15,7 +15,7 @@ public abstract IntStream map(java.util.function.IntUnaryOperator mapper)
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>应用到每个元素上的函数（`IntUnaryOperator`，`int -> int`）。它应当是无状态、不干扰的：不要修改流所依赖的数据源。</dd>
+<dd>应用到每个元素上的函数（<code>IntUnaryOperator</code>，<code>int -&gt; int</code>）。它应当是无状态、不干扰的：不要修改流所依赖的数据源。</dd>
 </dl>
 
 ## 返回值

@@ -20,7 +20,7 @@ public final class Boolean implements java.io.Serializable, java.lang.Comparable
 | 场景 | 成员 | 说明 |
 |---|---|---|
 | 创建对象 | {{Jref java.lang.Boolean#valueOf}} | 静态工厂，返回共享的常量对象，优先使用 |
-| | [`Boolean(...)`](../constructors/index.md) | 两个构造器，每次都会创建新实例 |
+| | [`Boolean(...)`](./constructors/) | 两个构造器，每次都会创建新实例 |
 | 共享常量 | {{Jref java.lang.Boolean#TRUE}} / {{Jref java.lang.Boolean#FALSE}} | 表示 `true` / `false` 的唯一对象实例 |
 | 基本类型信息 | {{Jref java.lang.Boolean#TYPE}} | 表示基本类型 `boolean` 的 `Class` 对象 |
 | 基本值互转 | {{Jref java.lang.Boolean#booleanValue}} | 取出对象包装的 `boolean` |

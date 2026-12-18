@@ -35,7 +35,7 @@ public class PriorityQueue<E> extends java.util.AbstractQueue<E> implements java
 
 | 想做的事 | 方法 |
 |---|---|
-| 按自然顺序或自定义规则构造 | [PriorityQueue(...)](../constructors/)、{{Jref java.util.PriorityQueue#comparator}} |
+| 按自然顺序或自定义规则构造 | [PriorityQueue(...)](./constructors/)、{{Jref java.util.PriorityQueue#comparator}} |
 | 插入元素 | {{Jref java.util.PriorityQueue#add}}、{{Jref java.util.PriorityQueue#offer}} |
 | 查看 / 取出最小元素 | {{Jref java.util.PriorityQueue#peek}}、{{Jref java.util.PriorityQueue#poll}} |
 | 按值查找或移除 | {{Jref java.util.PriorityQueue#contains}}、{{Jref java.util.PriorityQueue#remove}} |

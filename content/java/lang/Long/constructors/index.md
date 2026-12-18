@@ -16,9 +16,9 @@ public Long(long value)
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>要转换为 `Long` 的十进制字符串，解析规则与 `parseLong(string, 10)` 相同，可带前导 `+` 或 `-`，不允许空格和其他进制前缀。</dd>
+<dd>要转换为 <code>Long</code> 的十进制字符串，解析规则与 <code>parseLong(string, 10)</code> 相同，可带前导 <code>+</code> 或 <code>-</code>，不允许空格和其他进制前缀。</dd>
 <dt><code>value</code></dt>
-<dd>这个 `Long` 对象要表示的 `long` 值。</dd>
+<dd>这个 <code>Long</code> 对象要表示的 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值

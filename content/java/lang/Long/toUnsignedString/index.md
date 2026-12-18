@@ -16,9 +16,9 @@ public static String toUnsignedString(long value, int radix)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要转成无符号字符串的 `long` 值。</dd>
+<dd>要转成无符号字符串的 <code>long</code> 值。</dd>
 <dt><code>radix</code></dt>
-<dd>字符串表示使用的进制。小于 `Character.MIN_RADIX`（2）或大于 `Character.MAX_RADIX`（36）时改用十进制。只有双参数重载有这一项。</dd>
+<dd>字符串表示使用的进制。小于 <code>Character.MIN_RADIX</code>（2）或大于 <code>Character.MAX_RADIX</code>（36）时改用十进制。只有双参数重载有这一项。</dd>
 </dl>
 
 ## 返回值

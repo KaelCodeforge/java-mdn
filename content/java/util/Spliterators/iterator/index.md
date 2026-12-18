@@ -92,5 +92,5 @@ try {
 
 - {{Jref java.util.Spliterators#spliterator-Collection-int}} —— 从集合反向创建 spliterator
 - {{Jref java.util.Spliterators#spliteratorUnknownSize-Iterator-int}} —— 从迭代器创建 spliterator
-- [`Spliterator`](../Spliterator/index.md) —— 被包装的数据源协议
+- [`Spliterator`](../../Spliterator/) —— 被包装的数据源协议
 - [`Spliterators`](../index.md) —— 这个类型的全部成员

@@ -15,7 +15,7 @@ public abstract void add(int field, int amount)
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>日历字段编号，例如 `Calendar.DAY_OF_MONTH`、`Calendar.MONTH`、`Calendar.YEAR`。</dd>
+<dd>日历字段编号，例如 <code>Calendar.DAY_OF_MONTH</code>、<code>Calendar.MONTH</code>、<code>Calendar.YEAR</code>。</dd>
 </dl>
 <dl class="api-list">
 <dt><code>amount</code></dt>

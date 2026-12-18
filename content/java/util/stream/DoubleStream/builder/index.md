@@ -1,76 +1,82 @@
 ---
-title: Builder
-compat: java.util.stream.DoubleStream#Builder
+title: builder()
+compat: java.util.stream.DoubleStream#builder
 ---
 
-# Builder
+# builder()
 
-`DoubleStream.Builder` 是 `DoubleStream` 的可变构建器接口：在构建阶段逐个添加 `double` 元素，最后调用 `build()` 生成一个有序的 `DoubleStream`，流中的元素顺序就是添加顺序。
-
-## 语法
+`DoubleStream` 的静态方法 **`builder()`** 创建一个新的 `DoubleStream.Builder`，用于逐个添加 `double` 元素，最后一次性构建有序的 `DoubleStream`。适合元素需要边计算边添加、或需要按分支条件决定是否追加的场景，避免额外的装箱或集合中转。
 
 ```java
-public static interface Builder extends java.util.function.DoubleConsumer
+public static DoubleStream.Builder builder()
 ```
 
-## 描述
+## 返回值
 
-`Builder` 继承自 `DoubleConsumer`，可以直接当作消费 `double` 元素的动作使用。它有一个生命周期：调用 `build()` 之前处于构建阶段，可以继续添加元素；调用 `build()` 之后进入已构建阶段，此后任何添加元素的操作都会抛出 `IllegalStateException`（没有具体消息）。
-
-接口上的方法：
-
-- `accept(double t)`：继承自 `DoubleConsumer`，把一个元素添加到正在构建的流中；若构建器已进入已构建阶段则抛出 `IllegalStateException`。
-- `add(double t)`：默认方法，行为等价于 `accept(t)` 后返回 `this`，便于链式调用；若已进入已构建阶段同样抛出 `IllegalStateException`。
-- `build()`：生成流并让构建器进入已构建阶段；返回的流按添加顺序包含此前加入的全部元素。对已构建的构建器再次调用 `build()` 也会抛出 `IllegalStateException`。
-
-通常不需要自己实现该接口，通过静态工厂方法 `DoubleStream.builder()` 获取实例即可；只需要几个已知元素时，`DoubleStream.of(...)` 更直接。`DoubleStream` 中对应的工厂方法是 `builder()`。
+返回一个新的、处于构建阶段的 `DoubleStream.Builder`，初始不含元素。`add(double)` 和 `accept(double)` 都能追加元素，`add` 还返回构建器自身以便链式调用；调用 `build()` 后得到按添加顺序排列的 `DoubleStream`，此后该构建器不能再添加元素，否则抛 `IllegalStateException`。每次调用 `builder()` 都返回相互独立的构建器。
 
 ## 示例
 
-<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#builder-basic -->
+**逐个添加元素后构建流**
+
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamBuilderExtra.java#builder-basic -->
 ```java
 DoubleStream.Builder builder = DoubleStream.builder();
-builder.add(1.5).add(2.5);
-builder.accept(3.5);
+builder.add(1.5);
+builder.accept(2.5);
+builder.add(3.5);
 DoubleStream built = builder.build();
-System.out.println("build 结果: " + Arrays.toString(built.toArray()));
-// => build 结果: [1.5, 2.5, 3.5]
-System.out.println("builder 是接口实例: " + (builder instanceof DoubleStream.Builder));
-// => builder 是接口实例: true
+System.out.println("build 后转数组 -> " + Arrays.toString(built.toArray()));
+// => build 后转数组 -> [1.5, 2.5, 3.5]
 ```
 <!-- /doctest -->
 
-**已构建状态下再添加元素**
+**链式调用与空构建器**
 
-<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#builder-built-state -->
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamBuilderExtra.java#builder-chain -->
 ```java
-DoubleStream.Builder used = DoubleStream.builder();
-used.add(1.0);
-used.build();
+DoubleStream.Builder chained = DoubleStream.builder();
+System.out.println("add 返回自身 -> " + (chained.add(1.5) == chained));
+// => add 返回自身 -> true
+DoubleStream chainedStream = chained.add(2.5).add(3.5).build();
+System.out.println("链式添加后求和 -> " + chainedStream.sum());
+// => 链式添加后求和 -> 7.5
+```
+<!-- /doctest -->
+
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamBuilderExtra.java#builder-empty -->
+```java
+DoubleStream emptyBuilt = DoubleStream.builder().build();
+System.out.println("空构建器的元素个数 -> " + emptyBuilt.count());
+// => 空构建器的元素个数 -> 0
+```
+<!-- /doctest -->
+
+**build 之后不能再添加**
+
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamBuilderExtra.java#builder-after-build -->
+```java
+DoubleStream.Builder once = DoubleStream.builder();
+once.add(1.5);
+DoubleStream onceStream = once.build();
 try {
-    used.add(2.0);
-} catch (IllegalStateException ex) {
-    System.out.println("build 后再 add -> " + ex.getClass().getSimpleName());
+    once.add(2.5);
+} catch (IllegalStateException e) {
+    System.out.println("build 后再 add -> " + e.getClass().getSimpleName());
 // => build 后再 add -> IllegalStateException
-    System.out.println("message: " + ex.getMessage());
-// => message: null
 }
-try {
-    used.accept(3.0);
-} catch (IllegalStateException ex) {
-    System.out.println("build 后再 accept -> " + ex.getClass().getSimpleName());
-// => build 后再 accept -> IllegalStateException
-}
+System.out.println("已构建的流不受影响 -> " + onceStream.count());
+// => 已构建的流不受影响 -> 1
 ```
 <!-- /doctest -->
 
 ## 版本兼容性
 
-{{Compat java.util.stream.DoubleStream#Builder}}
+{{Compat java.util.stream.DoubleStream#builder}}
 
 ## 参见
 
-- `DoubleStream.builder()`：获取一个新的构建器实例
-- `accept(double t)`：从 `DoubleConsumer` 继承的添加方法
-- `build()`：构建流并结束构建阶段
+- {{Jref java.util.stream.DoubleStream#Builder}}：构建器接口及 `add`、`accept`、`build`
+- {{Jref java.util.stream.DoubleStream#of}}：元素已知时直接创建流
+- {{Jref java.util.stream.DoubleStream#empty}}：空流
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

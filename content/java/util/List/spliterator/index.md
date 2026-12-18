@@ -57,5 +57,5 @@ System.out.println("tryAdvance 消费一个后 -> " + spSeen + "，estimateSize(
 
 - {{Jref java.util.List#iterator}} —— 普通顺序迭代器
 - {{Jref java.util.Collection#spliterator}} —— `Collection` 上的 `spliterator` 约定
-- [`java.util.Spliterator`](../Spliterator/index.md) —— 拆分迭代器接口的完整定义
+- [`java.util.Spliterator`](../../Spliterator/) —— 拆分迭代器接口的完整定义
 - [`List`](../index.md) —— 这个类型的全部成员

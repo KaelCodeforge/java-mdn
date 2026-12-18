@@ -42,4 +42,4 @@ System.out.println("java.logging（未开启 native access）: " + logging.isNat
 ## 参见
 
 - [`Module`](../index.md) —— 这个类型的全部成员
-- [`ModuleLayer.Controller`](../ModuleLayer/Controller/index.md) —— 创建层时控制模块关系的控制器
+- `ModuleLayer.Controller` —— 创建层时控制模块关系的控制器

@@ -16,7 +16,7 @@ public static float ulp(float value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要计算 ulp 的浮点值；`double` 重载接收 `double`，`float` 重载接收 `float`。</dd>
+<dd>要计算 ulp 的浮点值；<code>double</code> 重载接收 <code>double</code>，<code>float</code> 重载接收 <code>float</code>。</dd>
 </dl>
 
 ## 返回值

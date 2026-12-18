@@ -18,9 +18,9 @@ public abstract NavigableSet<E> tailSet(E fromElement, boolean inclusive)
 
 <dl class="api-list">
 <dt><code>fromElement</code></dt>
-<dd>返回视图的下界。单参数版与 `inclusive = true` 时视图包含它。</dd>
+<dd>返回视图的下界。单参数版与 <code>inclusive = true</code> 时视图包含它。</dd>
 <dt><code>inclusive</code></dt>
-<dd>为 `true` 时下界包含在返回视图中（元素大于或等于 <code>fromElement</code>）；为 `false` 时只包含严格大于它的元素。</dd>
+<dd>为 <code>true</code> 时下界包含在返回视图中（元素大于或等于 <code>fromElement</code>）；为 <code>false</code> 时只包含严格大于它的元素。</dd>
 </dl>
 
 ## 返回值

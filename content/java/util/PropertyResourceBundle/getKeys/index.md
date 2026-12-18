@@ -42,4 +42,4 @@ System.out.println("单独资源包的 getKeys: " + sortedKeys(alone.getKeys()))
 - {{Jref java.util.PropertyResourceBundle#handleKeySet}} —— 只返回本资源包自己的键
 - {{Jref java.util.PropertyResourceBundle#handleGetObject}} —— 按键取对应的值
 - [`PropertyResourceBundle`](../index.md) —— 这个类型的全部成员
-- [`ResourceBundle.keySet`](../ResourceBundle/index.md) —— 把所有键作为 `Set` 返回
+- [`ResourceBundle.keySet`](../../ResourceBundle/) —— 把所有键作为 `Set` 返回

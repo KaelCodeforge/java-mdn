@@ -48,7 +48,7 @@ for (int x = 0; x < result.length; x++) {
 
 | 想做什么 | 成员 | 一句话 |
 |---|---|---|
-| 创建 | {{Jref java.util.StringTokenizer#constructors}} | 默认空白分隔、自定义分隔符，或把分隔符也返回 |
+| 创建 | [构造器](constructors/) | 默认空白分隔、自定义分隔符，或把分隔符也返回 |
 | 判断是否还有 token | {{Jref java.util.StringTokenizer#hasMoreTokens}} | 最常用的循环条件 |
 | 以 `Enumeration` 风格判断 | {{Jref java.util.StringTokenizer#hasMoreElements}} | 与 `hasMoreTokens` 等价 |
 | 取出下一个 token | {{Jref java.util.StringTokenizer#nextToken}} | 可无参，也可顺便更换分隔符 |

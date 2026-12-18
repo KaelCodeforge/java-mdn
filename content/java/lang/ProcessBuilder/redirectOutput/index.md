@@ -95,5 +95,5 @@ try {
 - {{Jref java.lang.ProcessBuilder#redirectInput}} —— 设置标准输入来源
 - {{Jref java.lang.ProcessBuilder#redirectErrorStream}} —— 把标准错误合并到标准输出
 - {{Jref java.lang.ProcessBuilder#inheritIO}} —— 一次性继承当前进程的三路标准 I/O
-- [`Redirect`](Redirect/index.md) —— 重定向目标类型与常量
+- [`Redirect`](../Redirect/) —— 重定向目标类型与常量
 - [`ProcessBuilder`](../index.md) —— 这个类型的全部成员

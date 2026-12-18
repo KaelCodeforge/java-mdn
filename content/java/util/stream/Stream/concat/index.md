@@ -123,5 +123,5 @@ try {
 - {{Jref java.util.stream.Stream#flatMap}}：把一个元素映射成流再摊平
 - {{Jref java.util.stream.Stream#limit}}：截断流长度
 - {{Jref java.util.stream.Stream#builder}}：逐个添加元素构建流
-- [`BaseStream`](../BaseStream/index.md)：`onClose` 与关闭语义
+- [`BaseStream`](../../BaseStream/)：`onClose` 与关闭语义
 - [`Stream`](../index.md)：这个类型的全部成员

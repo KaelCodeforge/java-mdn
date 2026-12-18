@@ -18,7 +18,7 @@ public Scanner useDelimiter(String pattern)
 
 <dl class="api-list">
 <dt><code>pattern</code></dt>
-<dd>新的定界模式：`Pattern` 重载接收编译好的正则，`String` 重载接收会被编译成正则的字符串。</dd>
+<dd>新的定界模式：<code>Pattern</code> 重载接收编译好的正则，<code>String</code> 重载接收会被编译成正则的字符串。</dd>
 </dl>
 
 ## 返回值

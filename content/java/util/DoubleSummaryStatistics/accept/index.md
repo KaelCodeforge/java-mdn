@@ -17,7 +17,7 @@ public void accept(double value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要记录的输入值。任何 `double` 值都合法，包括 `NaN`、正负无穷以及 `-0.0`。</dd>
+<dd>要记录的输入值。任何 <code>double</code> 值都合法，包括 <code>NaN</code>、正负无穷以及 <code>-0.0</code>。</dd>
 </dl>
 
 ## 返回值

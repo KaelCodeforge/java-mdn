@@ -1,117 +1,98 @@
 ---
-title: Builder
-compat: java.util.stream.Stream#Builder
+title: builder()
+compat: java.util.stream.Stream#builder
 ---
 
-# Builder
+# builder()
 
-`Stream.Builder` 是 `Stream` 的可变构建器（嵌套接口）：逐个生成元素并添加到构建器里，最后调用 `build()` 一次性生成一条按添加顺序排列的有序 `Stream`。它避免了先用 `ArrayList` 当临时缓冲再转换带来的复制开销。
-
-## 语法
+`Stream` 的静态方法 **`builder()`** 创建一个新的 `Stream.Builder<T>`。当元素需要逐个计算或按条件添加、事先无法用集合或数组一次性给出时，先用构建器累积元素，再调用 `build()` 生成流。
 
 ```java
-public static interface Builder<T> extends java.util.function.Consumer<T>
+public static Stream.Builder<T> builder()
 ```
 
-## 描述
+## 返回值
 
-构建器有一个生命周期，分为两个阶段：
-
-| 阶段 | 能做什么 | 方法 |
-|---|---|---|
-| 构建阶段 | 添加元素 | `accept(T)`、`add(T)` |
-| 已构建阶段 | 使用已经建好的流 | `build()` 之后只能使用返回的流 |
-
-在构建阶段，`accept(T)`（来自 `Consumer<T>`）把元素追加到流中；`add(T)` 是默认方法，行为等价于先调用 `accept(t)` 再返回 `this`，因此可以链式调用。调用 `build()` 时创建一个**有序**流，元素就是此前按添加顺序放进去的那些，同时构建器进入已构建状态。
-
-一旦进入已构建状态，再调用 `accept`、`add` 或 `build` 都会抛 `IllegalStateException`；已经构建好的流不受影响。通常不直接创建实现类，而是通过静态方法 `Stream.builder()` 获取构建器实例。
+返回一个新的、处于构建阶段的 `Stream.Builder<T>`，初始不含元素。类型参数通常由调用处的目标类型或显式类型实参（如 `Stream.<String>builder()`）确定。每次调用都返回彼此独立的构建器；对同一个构建器调用 `build()` 之后，再调用 `add`、`accept` 或 `build` 都会抛 `IllegalStateException`。
 
 ## 示例
 
-**添加元素并 build**
+**逐个添加元素后构建流**
 
-<!-- doctest java/util/stream/Stream/StreamJob033.java#Builder-basic -->
+<!-- doctest java/util/stream/Stream/StreamBuilderExtra.java#builder-basic -->
 ```java
-Stream.Builder<String> streamBuilder = Stream.builder();
-streamBuilder.add("c");
-streamBuilder.accept("a");
-streamBuilder.add("b");
-System.out.println("build 后的元素: " + streamBuilder.build().collect(Collectors.toList()));
-// => build 后的元素: [c, a, b]
+Stream<String> built = Stream.<String>builder().add("a").add("b").add("c").build();
+System.out.println("build 后的元素 -> " + built.collect(Collectors.toList()));
+// => build 后的元素 -> [a, b, c]
+Stream.Builder<String> builder = Stream.builder();
+builder.accept("x");
+builder.add("y");
+System.out.println("accept/add 混用 -> " + builder.build().collect(Collectors.toList()));
+// => accept/add 混用 -> [x, y]
 ```
 <!-- /doctest -->
 
-`add`、`accept` 效果相同，接受或添加元素的顺序就是之后流里的遇到顺序。
+**空构建器与链式调用**
 
-**add 返回自身，可链式调用**
-
-<!-- doctest java/util/stream/Stream/StreamJob033.java#Builder-add-chain -->
+<!-- doctest java/util/stream/Stream/StreamBuilderExtra.java#builder-empty -->
 ```java
-Stream.Builder<String> chainBuilder = Stream.builder();
-Stream.Builder<String> returned = chainBuilder.add("x").add("y");
-System.out.println("add 返回同一个 builder: " + (returned == chainBuilder));
-// => add 返回同一个 builder: true
-System.out.println("链式添加后 build: " + chainBuilder.build().collect(Collectors.toList()));
-// => 链式添加后 build: [x, y]
+System.out.println("空构建器的元素个数 -> " + Stream.<String>builder().build().count());
+// => 空构建器的元素个数 -> 0
 ```
 <!-- /doctest -->
 
-`add` 返回同一个构建器实例，因此可以 `add(...).add(...)` 连写。
-
-**进入已构建状态后再操作会抛异常**
-
-<!-- doctest java/util/stream/Stream/StreamJob033.java#Builder-after-build -->
+<!-- doctest java/util/stream/Stream/StreamBuilderExtra.java#builder-chain -->
 ```java
-Stream.Builder<Integer> builtBuilder = Stream.builder();
-builtBuilder.add(1);
-Stream<Integer> built = builtBuilder.build();
-System.out.println("build 结果: " + built.collect(Collectors.toList()));
-// => build 结果: [1]
+Stream.Builder<Integer> chained = Stream.builder();
+System.out.println("add 返回自身 -> " + (chained.add(1) == chained));
+// => add 返回自身 -> true
+System.out.println("链式添加后 build -> " + chained.add(2).add(3).build().collect(Collectors.toList()));
+// => 链式添加后 build -> [1, 2, 3]
+```
+<!-- /doctest -->
+
+**每次调用返回独立构建器**
+
+<!-- doctest java/util/stream/Stream/StreamBuilderExtra.java#builder-independent -->
+```java
+Stream.Builder<String> first = Stream.builder();
+Stream.Builder<String> second = Stream.builder();
+first.add("one");
+second.add("two");
+System.out.println("first -> " + first.build().collect(Collectors.toList()));
+// => first -> [one]
+System.out.println("second -> " + second.build().collect(Collectors.toList()));
+// => second -> [two]
+System.out.println("两次 builder() 得到不同实例 -> " + (first != second));
+// => 两次 builder() 得到不同实例 -> true
+```
+<!-- /doctest -->
+
+**build 之后不能再添加**
+
+<!-- doctest java/util/stream/Stream/StreamBuilderExtra.java#builder-after-build -->
+```java
+Stream.Builder<String> once = Stream.builder();
+once.add("only");
+List<String> result = once.build().collect(Collectors.toList());
 try {
-    builtBuilder.add(2);
+    once.add("more");
 } catch (IllegalStateException e) {
-    System.out.println("build 后再 add: " + e.getClass().getSimpleName());
-// => build 后再 add: IllegalStateException
+    System.out.println("build 后再 add -> " + e.getClass().getSimpleName());
+// => build 后再 add -> IllegalStateException
 }
-try {
-    builtBuilder.accept(2);
-} catch (IllegalStateException e) {
-    System.out.println("build 后再 accept: " + e.getClass().getSimpleName());
-// => build 后再 accept: IllegalStateException
-}
-try {
-    builtBuilder.build();
-} catch (IllegalStateException e) {
-    System.out.println("第二次 build: " + e.getClass().getSimpleName());
-// => 第二次 build: IllegalStateException
-}
+System.out.println("已构建的流不受影响 -> " + result);
+// => 已构建的流不受影响 -> [only]
 ```
 <!-- /doctest -->
-
-调用过 `build()` 之后，再 `add`、`accept` 或再次 `build` 都会抛 `IllegalStateException`；已经构建好的流可以正常消费。
-
-**通过 Stream.builder() 获取构建器**
-
-<!-- doctest java/util/stream/Stream/StreamJob033.java#builder-static -->
-```java
-Stream<String> builtStream = Stream.<String>builder().add("one").add("two").build();
-System.out.println("Stream.builder() 构造的流: " + builtStream.collect(Collectors.toList()));
-// => Stream.builder() 构造的流: [one, two]
-Stream<String> emptyBuilt = Stream.<String>builder().build();
-System.out.println("空 builder 构建的流元素个数: " + emptyBuilt.count());
-// => 空 builder 构建的流元素个数: 0
-```
-<!-- /doctest -->
-
-`Stream.builder()` 返回一个新的 `Builder<T>`；空构建器直接 `build()` 得到空流。
 
 ## 版本兼容性
 
-{{Compat java.util.stream.Stream#Builder}}
+{{Compat java.util.stream.Stream#builder}}
 
 ## 参见
 
-- {{Jref java.util.stream.Stream#builder}}：获取一个 `Stream.Builder` 的静态方法
-- {{Jref java.util.stream.Stream#of}}：元素已经确定时直接用它，不必经过构建器
-- {{Jref java.util.stream.Stream#concat}}：把两个已有的流接起来
-- [`Stream`](../index.md)：这个类型的全部成员
+- {{Jref java.util.stream.Stream#Builder}}：构建器接口及 `add`、`accept`、`build`
+- {{Jref java.util.stream.Stream#of}}：元素已知时直接创建流
+- {{Jref java.util.stream.Stream#empty}}：空流
+- [`Stream`](../index.md) —— 这个类型的全部成员

@@ -26,9 +26,9 @@ public static int offsetByCodePoints(char[] array, int start, int count, int ind
 <dt><code>array</code></dt>
 <dd>字符数组。</dd>
 <dt><code>start</code></dt>
-<dd>子数组第一个 `char` 的下标。</dd>
+<dd>子数组第一个 <code>char</code> 的下标。</dd>
 <dt><code>count</code></dt>
-<dd>子数组的长度（以 `char` 计）。</dd>
+<dd>子数组的长度（以 <code>char</code> 计）。</dd>
 </dl>
 
 ## 返回值

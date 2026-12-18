@@ -18,7 +18,7 @@ Unicode 标识符允许的范围比 Java 标识符更宽，但首字符只认「
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要测试的字符（`char`）。只能测试 BMP 内的单个代码单元。</dd>
+<dd>要测试的字符（<code>char</code>）。只能测试 BMP 内的单个代码单元。</dd>
 <dt><code>codePoint</code></dt>
 <dd>要测试的字符（Unicode 码点），可表示增补字符。</dd>
 </dl>

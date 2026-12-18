@@ -29,7 +29,7 @@ Map<Day, String> m = Collections.synchronizedMap(new EnumMap<Day, String>(Day.cl
 
 | 想做的事 | 成员 | 要点 |
 |---|---|---|
-| 创建 | {{Jref java.util.EnumMap#constructors}} | 传枚举类、复制 `EnumMap`、从普通 `Map` 推断 |
+| 创建 | [构造器](constructors/) | 传枚举类、复制 `EnumMap`、从普通 `Map` 推断 |
 | 存取 | {{Jref java.util.EnumMap#put}}、{{Jref java.util.EnumMap#get}} | 键必须非 `null`；值可以为 `null` |
 | 判断 | {{Jref java.util.EnumMap#containsKey}}、{{Jref java.util.EnumMap#containsValue}}、{{Jref java.util.EnumMap#size}} | `containsValue` 是线性扫描 |
 | 批量与删除 | {{Jref java.util.EnumMap#putAll}}、{{Jref java.util.EnumMap#remove}}、{{Jref java.util.EnumMap#clear}} | 键类型不同的非空 `EnumMap` 不能 `putAll` |

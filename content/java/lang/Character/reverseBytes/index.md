@@ -15,7 +15,7 @@ public static char reverseBytes(char character)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要颠倒字节顺序的 `char`。</dd>
+<dd>要颠倒字节顺序的 <code>char</code>。</dd>
 </dl>
 
 ## 返回值

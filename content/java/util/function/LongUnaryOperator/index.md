@@ -56,5 +56,5 @@ System.out.println("doubleIt.applyAsLong(3000000000L): " + doubleIt.applyAsLong(
 
 - [`IntUnaryOperator`](../IntUnaryOperator/index.md) —— 面向 `int` 的同族一元运算接口
 - [`LongPredicate`](../LongPredicate/index.md) —— 同样面向 `long`、返回 `boolean` 的判断接口
-- {{Jref java.util.function.UnaryOperator#apply}} —— 泛型版本 `UnaryOperator<T>` 的运算方法
+- {{Jref java.util.function.Function#apply}} —— 泛型版本 `UnaryOperator<T>` 的运算方法
 - [`java.util`](../../index.md) —— 上层包 `java.util`

@@ -105,7 +105,7 @@ Collector<Employee, ?, Map<Department, Integer>> summingSalariesByDept
     = Collectors.groupingBy(Employee::getDepartment, summingSalaries);
 ```
 
-`{{Members}}` 列出的实例方法正是这四个函数与特性查询；要直接写收集器时，通常从自定义实现这四个函数或调用 `Collector.of` 开始。
+成员一览里的实例方法正是这四个函数与特性查询；要直接写收集器时，通常从自定义实现这四个函数或调用 `Collector.of` 开始。
 
 {{Members java.util.stream.Collector}}
 
@@ -135,4 +135,4 @@ System.out.println("字符总数 -> " + Stream.of("ab", "cde", "f").collect(Coll
 
 - [`Collectors`](../Collectors/index.md) —— 预定义收集器工厂
 - [`Stream`](../Stream/index.md) —— `collect(Collector)` 把流收成结果
-- [`java.util.stream`](../index.md) —— 本包全部类型
+- [`java.util.stream`](../../index.md) —— 本包全部类型

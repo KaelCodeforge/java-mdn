@@ -16,9 +16,9 @@ public abstract int reduce(int identity, java.util.function.IntBinaryOperator op
 
 <dl class="api-list">
 <dt><code>operation</code></dt>
-<dd>把两个值合成一个值的函数（`IntBinaryOperator`），必须满足结合律，并且无状态、不干扰。</dd>
+<dd>把两个值合成一个值的函数（<code>IntBinaryOperator</code>），必须满足结合律，并且无状态、不干扰。</dd>
 <dt><code>identity</code></dt>
-<dd>累加运算的单位元：对所有 `x`，`operation.applyAsInt(identity, x)` 都等于 `x`，例如求和的 `0`、求积的 `1`。只有带 `identity` 的重载有它。</dd>
+<dd>累加运算的单位元：对所有 <code>x</code>，<code>operation.applyAsInt(identity, x)</code> 都等于 <code>x</code>，例如求和的 <code>0</code>、求积的 <code>1</code>。只有带 <code>identity</code> 的重载有它。</dd>
 </dl>
 
 ## 返回值

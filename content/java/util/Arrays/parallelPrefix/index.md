@@ -22,7 +22,7 @@ public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryO
 <dt><code>array</code></dt>
 <dd>要累积的数组，<strong>就地修改</strong>：调完它就是累积结果，原数据不保留。</dd>
 <dt><code>operation</code></dt>
-<dd>二元结合运算，<code>(left, right) -> …</code>。必须是<strong>无副作用、可结合</strong>的（如 +、×、min、字符串拼接），并行正确性全靠结合律。</dd>
+<dd>二元结合运算，<code>(left, right) -&gt; …</code>。必须是<strong>无副作用、可结合</strong>的（如 +、×、min、字符串拼接），并行正确性全靠结合律。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
 <dd>累积范围，半开区间 <code>[fromIndex, toIndex)</code>。区间内做前缀累积，区间外不动。</dd>
 </dl>

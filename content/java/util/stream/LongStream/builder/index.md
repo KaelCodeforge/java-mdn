@@ -1,61 +1,82 @@
 ---
-title: Builder
-compat: java.util.stream.LongStream#Builder
+title: builder()
+compat: java.util.stream.LongStream#builder
 ---
 
-# Builder
+# builder()
 
-`LongStream` 的可变构建器（嵌套接口）：先逐个添加元素，再调用 `build()` 一次性生成有序的 `LongStream`。通过静态方法 `LongStream.builder()` 获取实例。
-
-## 语法
+`LongStream` 的静态方法 **`builder()`** 创建一个新的 `LongStream.Builder`，用于逐个添加 `long` 元素，最后一次性构建有序的 `LongStream`。适合元素需要边计算边添加、或需要按分支条件决定是否追加的场景，避免额外的装箱或集合中转。
 
 ```java
-public static interface Builder extends java.util.function.LongConsumer
+public static LongStream.Builder builder()
 ```
 
-## 描述
+## 返回值
 
-`LongStream.Builder` 继承自 `LongConsumer`，所以可以直接当作消费 `long` 的回调使用。它有明确的生命周期：
-
-- **构建阶段**：可以用 `add(long)` 或 `accept(long)` 往构建器里追加元素，添加的顺序就是之后流里的遇到顺序。`add(long)` 是默认方法，行为等价于先 `accept(t)` 再返回 `this`，因此可以链式调用；`accept(long)` 是 `LongConsumer` 的抽象方法，也可以作为方法引用传给 `forEach` 之类接受 `LongConsumer` 的方法。
-- **已构建阶段**：调用 `build()` 会返回包含已添加元素的有序 `LongStream`，同时把构建器切换到已构建状态。此后再次调用 `add`、`accept` 或 `build` 都会抛 `IllegalStateException`。
-
-构建器不是线程安全的，一般在单线程里组装完就立刻 `build()`。只需要几个固定元素时直接 `LongStream.of(...)` 更省事；需要根据循环或条件逐步收集元素时再用 Builder。
+返回一个新的、处于构建阶段的 `LongStream.Builder`，初始不含元素。`add(long)` 和 `accept(long)` 都能追加元素，`add` 还返回构建器自身以便链式调用；调用 `build()` 后得到按添加顺序排列的 `LongStream`，此后该构建器不能再添加元素，否则抛 `IllegalStateException`。每次调用 `builder()` 都返回相互独立的构建器。
 
 ## 示例
 
-<!-- doctest java/util/stream/LongStream/LongStreamExtrasCore.java#Builder-basic -->
+**逐个添加元素后构建流**
+
+<!-- doctest java/util/stream/LongStream/LongStreamBuilderExtra.java#builder-basic -->
 ```java
 LongStream.Builder builder = LongStream.builder();
-builder.add(1L).add(2L);
-builder.accept(3L);
+builder.add(1L);
+builder.accept(2L);
+builder.add(3L);
 LongStream built = builder.build();
-System.out.println("build() 得到的流：" + built.boxed().collect(Collectors.toList()));
-// => build() 得到的流：[1, 2, 3]
-try {
-    builder.add(4L);
-} catch (IllegalStateException e) {
-    System.out.println("build() 之后再 add 抛：" + e.getClass().getSimpleName());
-// => build() 之后再 add 抛：IllegalStateException
-}
-try {
-    builder.build();
-} catch (IllegalStateException e) {
-    System.out.println("build() 之后再 build 抛：" + e.getClass().getSimpleName());
-// => build() 之后再 build 抛：IllegalStateException
-}
+System.out.println("build 后转数组 -> " + Arrays.toString(built.toArray()));
+// => build 后转数组 -> [1, 2, 3]
 ```
 <!-- /doctest -->
 
-`builder.add(1L).add(2L)` 链式追加，`builder.accept(3L)` 作为 `LongConsumer` 追加第三个元素，`build()` 后得到 `[1, 2, 3]`；进入已构建状态后继续 `add` 或 `build` 都会抛 `IllegalStateException`。
+**链式调用与空构建器**
+
+<!-- doctest java/util/stream/LongStream/LongStreamBuilderExtra.java#builder-chain -->
+```java
+LongStream.Builder chained = LongStream.builder();
+System.out.println("add 返回自身 -> " + (chained.add(1L) == chained));
+// => add 返回自身 -> true
+LongStream chainedStream = chained.add(2L).add(3L).build();
+System.out.println("链式添加后求和 -> " + chainedStream.sum());
+// => 链式添加后求和 -> 6
+```
+<!-- /doctest -->
+
+<!-- doctest java/util/stream/LongStream/LongStreamBuilderExtra.java#builder-empty -->
+```java
+LongStream emptyBuilt = LongStream.builder().build();
+System.out.println("空构建器的元素个数 -> " + emptyBuilt.count());
+// => 空构建器的元素个数 -> 0
+```
+<!-- /doctest -->
+
+**build 之后不能再添加**
+
+<!-- doctest java/util/stream/LongStream/LongStreamBuilderExtra.java#builder-after-build -->
+```java
+LongStream.Builder once = LongStream.builder();
+once.add(1L);
+LongStream onceStream = once.build();
+try {
+    once.add(2L);
+} catch (IllegalStateException e) {
+    System.out.println("build 后再 add -> " + e.getClass().getSimpleName());
+// => build 后再 add -> IllegalStateException
+}
+System.out.println("已构建的流不受影响 -> " + onceStream.count());
+// => 已构建的流不受影响 -> 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
-{{Compat java.util.stream.LongStream#Builder}}
+{{Compat java.util.stream.LongStream#builder}}
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#builder}}：获取 Builder 实例的静态方法
-- {{Jref java.util.function.LongConsumer#accept}}：Builder 实现的接口方法
-- {{Jref java.util.stream.LongStream#of}}：元素已经确定时直接用它
+- {{Jref java.util.stream.LongStream#Builder}}：构建器接口及 `add`、`accept`、`build`
+- {{Jref java.util.stream.LongStream#of}}：元素已知时直接创建流
+- {{Jref java.util.stream.LongStream#empty}}：空流
 - [`LongStream`](../index.md) —— 这个类型的全部成员

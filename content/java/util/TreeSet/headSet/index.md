@@ -18,7 +18,7 @@ public NavigableSet<E> headSet(E toElement, boolean inclusive)
 <dt><code>toElement</code></dt>
 <dd>返回子集的高位端点。</dd>
 <dt><code>inclusive</code></dt>
-<dd>为 `true` 时高位端点 `toElement` 包含在返回的视图里；为 `false` 时不包含。</dd>
+<dd>为 <code>true</code> 时高位端点 <code>toElement</code> 包含在返回的视图里；为 <code>false</code> 时不包含。</dd>
 </dl>
 
 ## 返回值

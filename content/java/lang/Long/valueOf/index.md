@@ -21,11 +21,11 @@ public static Long valueOf(long value)
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>待解析的字符串，按有符号 `long` 解释，可带前导 `-` 或 `+`，不能为 `null` 或空串。只有两个字符串重载有这一项。</dd>
+<dd>待解析的字符串，按有符号 <code>long</code> 解释，可带前导 <code>-</code> 或 <code>+</code>，不能为 <code>null</code> 或空串。只有两个字符串重载有这一项。</dd>
 <dt><code>radix</code></dt>
-<dd>解析 `string` 时使用的进制，必须在 2 到 36 之间。只有 `valueOf(String, int)` 有这一项。</dd>
+<dd>解析 <code>string</code> 时使用的进制，必须在 2 到 36 之间。只有 <code>valueOf(String, int)</code> 有这一项。</dd>
 <dt><code>value</code></dt>
-<dd>要装箱的 `long` 值。只有 `valueOf(long)` 有这一项。</dd>
+<dd>要装箱的 <code>long</code> 值。只有 <code>valueOf(long)</code> 有这一项。</dd>
 </dl>
 
 ## 返回值

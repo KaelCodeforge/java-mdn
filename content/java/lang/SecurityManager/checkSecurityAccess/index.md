@@ -15,7 +15,7 @@ public void checkSecurityAccess(String target)
 
 <dl class="api-list">
 <dt><code>target</code></dt>
-<dd>`SecurityPermission` 的目标名；不能为 <code>null</code>，也不能是空字符串。</dd>
+<dd><code>SecurityPermission</code> 的目标名；不能为 <code>null</code>，也不能是空字符串。</dd>
 </dl>
 
 ## 返回值

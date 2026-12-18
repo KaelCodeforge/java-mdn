@@ -17,7 +17,7 @@ public abstract E ceiling(E element)
 
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>要匹配的目标值。方法返回集合中大于或等于它的最小元素，而不是把 `element` 加进集合。</dd>
+<dd>要匹配的目标值。方法返回集合中大于或等于它的最小元素，而不是把 <code>element</code> 加进集合。</dd>
 </dl>
 
 ## 返回值

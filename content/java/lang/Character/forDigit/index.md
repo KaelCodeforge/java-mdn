@@ -15,7 +15,7 @@ public static char forDigit(int digit, int radix)
 
 <dl class="api-list">
 <dt><code>digit</code></dt>
-<dd>要转换的数字值。合法范围是 <code>0 <= digit < radix</code>。</dd>
+<dd>要转换的数字值。合法范围是 <code>0 &lt;= digit &lt; radix</code>。</dd>
 <dt><code>radix</code></dt>
 <dd>进制，合法范围是 <code>MIN_RADIX</code>（2）到 <code>MAX_RADIX</code>（36）。</dd>
 </dl>

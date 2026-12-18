@@ -15,7 +15,7 @@ public int compareTo(java.util.Calendar anotherCalendar)
 
 <dl class="api-list">
 <dt><code>anotherCalendar</code></dt>
-<dd>要比较的 `Calendar` 对象。</dd>
+<dd>要比较的 <code>Calendar</code> 对象。</dd>
 </dl>
 
 ## 返回值

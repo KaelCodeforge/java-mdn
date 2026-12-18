@@ -35,7 +35,7 @@ public interface ProcessHandle extends java.lang.Comparable<java.lang.ProcessHan
 | 按 pid 找进程 | {Jref java.lang.ProcessHandle#of} |
 | 枚举可见进程 | {Jref java.lang.ProcessHandle#allProcesses} |
 | 列出子进程或后代 | {Jref java.lang.ProcessHandle#children} / {Jref java.lang.ProcessHandle#descendants} |
-| 读取进程信息 | {Jref java.lang.ProcessHandle#info} / [`Info`](Info/index.md) |
+| 读取进程信息 | {Jref java.lang.ProcessHandle#info} / [`Info`](Info-nested/) |
 | 请求终止进程 | {Jref java.lang.ProcessHandle#destroy} / {Jref java.lang.ProcessHandle#destroyForcibly} |
 | 等待进程退出 | {Jref java.lang.ProcessHandle#onExit} |
 
@@ -89,5 +89,5 @@ try {
 
 - [`java.lang`](../index.md) —— 本包全部类型
 - [`Process`](../Process/index.md) —— 由当前进程启动的进程对象，额外提供输入输出流
-- [`ProcessHandle.Info`](Info/index.md) —— 进程信息快照
+- [`ProcessHandle.Info`](Info-nested/) —— 进程信息快照
 - [`Runtime`](../Runtime/index.md) —— 运行时的进程与环境信息

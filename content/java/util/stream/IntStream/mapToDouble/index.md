@@ -15,7 +15,7 @@ public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction 
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>应用到每个元素上的函数（`IntToDoubleFunction`，`int -> double`），应当无状态、不干扰。</dd>
+<dd>应用到每个元素上的函数（<code>IntToDoubleFunction</code>，<code>int -&gt; double</code>），应当无状态、不干扰。</dd>
 </dl>
 
 ## 返回值

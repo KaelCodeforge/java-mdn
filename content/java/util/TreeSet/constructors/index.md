@@ -20,7 +20,7 @@ public TreeSet(java.util.SortedSet<E> set)
 <dt><code>collection</code></dt>
 <dd>其元素将组成新集合的集合；新集合按元素的自然顺序排序。</dd>
 <dt><code>comparator</code></dt>
-<dd>用来给集合排序的比较器；传 `null` 表示使用元素的自然顺序。</dd>
+<dd>用来给集合排序的比较器；传 <code>null</code> 表示使用元素的自然顺序。</dd>
 <dt><code>set</code></dt>
 <dd>其元素将组成新集合的有序集合；新集合沿用它的比较器和顺序。</dd>
 </dl>

@@ -16,7 +16,7 @@ public static String toString(char character)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要转换的 `char`（仅静态重载）。</dd>
+<dd>要转换的 <code>char</code>（仅静态重载）。</dd>
 </dl>
 
 ## 返回值

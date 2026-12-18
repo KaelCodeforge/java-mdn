@@ -163,6 +163,6 @@ try {
 
 ## 参见
 
-- [`ProcessBuilder`](../ProcessBuilder/index.md)：设置环境与工作目录后启动进程的推荐方式，还可重定向输入输出
-- [`Process`](../Process/index.md)：`exec` 返回的子进程句柄
+- [`ProcessBuilder`](../../ProcessBuilder/)：设置环境与工作目录后启动进程的推荐方式，还可重定向输入输出
+- [`Process`](../../Process/)：`exec` 返回的子进程句柄
 - {{Jref java.lang.Runtime#exit}}：终止当前虚拟机

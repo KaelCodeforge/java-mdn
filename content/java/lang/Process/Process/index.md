@@ -39,4 +39,4 @@ constructed.waitFor();
 - [`Process`](../index.md)：这个类型的全部成员
 - {{Jref java.lang.Process#destroy}}：子类必须实现的终止方法之一
 - {{Jref java.lang.Process#exitValue}}：子类必须实现的退出值查询
-- [`ProcessBuilder`](../ProcessBuilder/index.md)：创建进程并返回 `Process` 实例的推荐入口
+- [`ProcessBuilder`](../../ProcessBuilder/)：创建进程并返回 `Process` 实例的推荐入口

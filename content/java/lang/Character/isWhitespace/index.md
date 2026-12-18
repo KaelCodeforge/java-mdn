@@ -22,7 +22,7 @@ public static boolean isWhitespace(int codePoint)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要测试的字符（`char`）。</dd>
+<dd>要测试的字符（<code>char</code>）。</dd>
 <dt><code>codePoint</code></dt>
 <dd>要测试的字符（Unicode 码点）。</dd>
 </dl>

@@ -23,7 +23,7 @@ public E remove(int index)
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>要从列表中删除的元素（若存在）。按 `equals` 比较，参数为 <code>null</code> 时匹配列表中的 <code>null</code> 元素。</dd>
+<dd>要从列表中删除的元素（若存在）。按 <code>equals</code> 比较，参数为 <code>null</code> 时匹配列表中的 <code>null</code> 元素。</dd>
 <dt><code>index</code></dt>
 <dd>要删除的元素的下标，有效范围是 0 到 size() - 1。</dd>
 </dl>

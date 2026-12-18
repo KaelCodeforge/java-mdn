@@ -16,9 +16,9 @@ public abstract NavigableMap<K, V> tailMap(K fromKey, boolean inclusive)
 
 <dl class="api-list">
 <dt><code>fromKey</code></dt>
-<dd>返回视图的键下界。单参数版本把它当作**包含**的下界；双参数版本由 `inclusive` 决定是否包含它。</dd>
+<dd>返回视图的键下界。单参数版本把它当作**包含**的下界；双参数版本由 <code>inclusive</code> 决定是否包含它。</dd>
 <dt><code>inclusive</code></dt>
-<dd>`true` 时下界 `fromKey` 本身包含在视图内；`false` 时视图只包含严格大于 `fromKey` 的键。</dd>
+<dd><code>true</code> 时下界 <code>fromKey</code> 本身包含在视图内；<code>false</code> 时视图只包含严格大于 <code>fromKey</code> 的键。</dd>
 </dl>
 ## 返回值
 

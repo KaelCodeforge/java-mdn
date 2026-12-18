@@ -20,7 +20,7 @@ public static int toTitleCase(int codePoint)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要转换的字符（`char`）。</dd>
+<dd>要转换的字符（<code>char</code>）。</dd>
 <dt><code>codePoint</code></dt>
 <dd>要转换的字符（Unicode 码点）。</dd>
 </dl>

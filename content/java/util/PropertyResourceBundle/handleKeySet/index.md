@@ -41,4 +41,4 @@ System.out.println("父包的键不在其中: " + keyChild.handleKeySetPublic().
 - {{Jref java.util.PropertyResourceBundle#getKeys}} —— 枚举资源包及父包的键
 - {{Jref java.util.PropertyResourceBundle#handleGetObject}} —— 按键取对应的值
 - [`PropertyResourceBundle`](../index.md) —— 这个类型的全部成员
-- [`ResourceBundle.keySet`](../ResourceBundle/index.md) —— 包含父包键的完整键集合
+- [`ResourceBundle.keySet`](../../ResourceBundle/) —— 包含父包键的完整键集合

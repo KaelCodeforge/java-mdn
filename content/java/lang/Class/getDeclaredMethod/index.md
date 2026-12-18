@@ -19,9 +19,9 @@ public Method getDeclaredMethod(String name, Class<?>[] parameterTypes)
 
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>要查找的方法的简单名字。无参方法只传名字即可，因为 `parameterTypes` 是可变参数。</dd>
+<dd>要查找的方法的简单名字。无参方法只传名字即可，因为 <code>parameterTypes</code> 是可变参数。</dd>
 <dt><code>parameterTypes</code></dt>
-<dd>形参类型数组，按声明顺序排列；无参方法可以不传或传空数组。基本类型要写 `int.class` 这类类字面量，而不是包装类型。</dd>
+<dd>形参类型数组，按声明顺序排列；无参方法可以不传或传空数组。基本类型要写 <code>int.class</code> 这类类字面量，而不是包装类型。</dd>
 </dl>
 
 ## 返回值

@@ -15,7 +15,7 @@ public boolean equals(Object object)
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>要比较的对象，可以为 `null`；是其他包装类型（如 `Integer`）时一律返回 `false`。</dd>
+<dd>要比较的对象，可以为 <code>null</code>；是其他包装类型（如 <code>Integer</code>）时一律返回 <code>false</code>。</dd>
 </dl>
 
 ## 返回值

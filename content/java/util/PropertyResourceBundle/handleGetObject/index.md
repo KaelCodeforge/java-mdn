@@ -61,4 +61,4 @@ try {
 - {{Jref java.util.PropertyResourceBundle#getKeys}} —— 枚举资源包及父包的键
 - {{Jref java.util.PropertyResourceBundle#handleKeySet}} —— 只返回本资源包自己的键
 - [`PropertyResourceBundle`](../index.md) —— 这个类型的全部成员
-- [`ResourceBundle.getString`](../ResourceBundle/index.md) —— 带回退到父包与类型检查的取值方式
+- [`ResourceBundle.getString`](../../ResourceBundle/) —— 带回退到父包与类型检查的取值方式

@@ -11698,7 +11698,7 @@
     "java8": false,
     "kind": "interface",
     "members": {
-      "Info": {
+      "Info-nested": {
         "abstract": true,
         "declaration": "public static interface Info",
         "deprecated": false,
@@ -11707,7 +11707,7 @@
         "name": "Info",
         "params": "",
         "since": "9",
-        "slug": "Info",
+        "slug": "Info-nested",
         "static": true,
         "summary": "",
         "title": "Info"
@@ -45889,7 +45889,7 @@
     "java8": true,
     "kind": "interface",
     "members": {
-      "Characteristics": {
+      "Characteristics-nested": {
         "declaration": "public static final enum Characteristics",
         "deprecated": false,
         "java8": true,
@@ -45897,7 +45897,7 @@
         "name": "Characteristics",
         "params": "",
         "since": "1.8",
-        "slug": "Characteristics",
+        "slug": "Characteristics-nested",
         "static": true,
         "summary": "枚举，描述收集器具备哪些特性（并发、无序、可直接换结果）",
         "title": "Characteristics"
@@ -46521,7 +46521,7 @@
     "java8": true,
     "kind": "interface",
     "members": {
-      "Builder": {
+      "Builder-nested": {
         "abstract": true,
         "declaration": "public static interface Builder extends java.util.function.DoubleConsumer",
         "deprecated": false,
@@ -46530,7 +46530,7 @@
         "name": "Builder",
         "params": "",
         "since": "1.8",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "static": true,
         "summary": "",
         "title": "Builder"
@@ -47070,7 +47070,7 @@
     "java8": true,
     "kind": "interface",
     "members": {
-      "Builder": {
+      "Builder-nested": {
         "abstract": true,
         "declaration": "public static interface Builder extends java.util.function.IntConsumer",
         "deprecated": false,
@@ -47079,7 +47079,7 @@
         "name": "Builder",
         "params": "",
         "since": "1.8",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "static": true,
         "summary": "",
         "title": "Builder"
@@ -47669,7 +47669,7 @@
     "java8": true,
     "kind": "interface",
     "members": {
-      "Builder": {
+      "Builder-nested": {
         "abstract": true,
         "declaration": "public static interface Builder extends java.util.function.LongConsumer",
         "deprecated": false,
@@ -47678,7 +47678,7 @@
         "name": "Builder",
         "params": "",
         "since": "1.8",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "static": true,
         "summary": "",
         "title": "Builder"
@@ -48255,7 +48255,7 @@
     "java8": true,
     "kind": "interface",
     "members": {
-      "Builder": {
+      "Builder-nested": {
         "abstract": true,
         "declaration": "public static interface Builder<T> extends java.util.function.Consumer<T>",
         "deprecated": false,
@@ -48264,7 +48264,7 @@
         "name": "Builder",
         "params": "",
         "since": "1.8",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "static": true,
         "summary": "可变构造器：add 够了一手 build 出流",
         "title": "Builder"

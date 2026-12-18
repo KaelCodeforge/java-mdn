@@ -15,7 +15,7 @@ public static String toHexString(long value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要转成十六进制字符串的 `long` 值，按无符号解释。</dd>
+<dd>要转成十六进制字符串的 <code>long</code> 值，按无符号解释。</dd>
 </dl>
 
 ## 返回值

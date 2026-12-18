@@ -17,7 +17,7 @@ public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T
 <dt><code>downstream</code></dt>
 <dd>被适配的下游收集器，负责完成实际的收集工作。</dd>
 <dt><code>finisher</code></dt>
-<dd>收尾函数，接收下游收集器的最终结果 `R`，返回变换后的结果 `RR`。</dd>
+<dd>收尾函数，接收下游收集器的最终结果 <code>R</code>，返回变换后的结果 <code>RR</code>。</dd>
 </dl>
 
 ## 返回值

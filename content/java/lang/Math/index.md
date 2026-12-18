@@ -139,5 +139,5 @@ public final class Math
 
 - [`java.lang`](../index.md) —— 本包全部类型
 - [StrictMath](../StrictMath/index.md) —— 要求逐位可复现结果的严格版本
-- [BigDecimal](../BigDecimal/index.md) —— 需要任意精度十进制计算时的选择
-- [NumberFormat](../text/NumberFormat/index.md) —— 按区域格式化数字
+- BigDecimal —— 需要任意精度十进制计算时的选择
+- NumberFormat —— 按区域格式化数字

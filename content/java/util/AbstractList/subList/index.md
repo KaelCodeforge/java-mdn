@@ -132,4 +132,4 @@ try {
 - {{Jref java.util.AbstractList#removeRange}}: 子列表视图也通过它删除范围
 - {{Jref java.util.AbstractList#listIterator}}: 视图的 `listIterator` 是底层迭代器的包装
 - [`AbstractList`](../index.md): 这个类型的全部成员
-- [`RandomAccess`](../RandomAccess/index.md): 决定返回哪个视图变体的标记接口
+- [`RandomAccess`](../../RandomAccess/): 决定返回哪个视图变体的标记接口

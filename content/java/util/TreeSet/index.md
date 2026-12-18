@@ -39,7 +39,7 @@ public class TreeSet<E> extends java.util.AbstractSet<E> implements java.util.Na
 
 | 想做的事 | 方法 |
 |---|---|
-| 按自然顺序或自定义规则排序 | [TreeSet(...)](../constructors/)、{{Jref java.util.TreeSet#comparator}} |
+| 按自然顺序或自定义规则排序 | [TreeSet(...)](./constructors/)、{{Jref java.util.TreeSet#comparator}} |
 | 加入、判断、移除单个元素 | {{Jref java.util.TreeSet#add}}、{{Jref java.util.TreeSet#contains}}、{{Jref java.util.TreeSet#remove}} |
 | 取最大 / 最小元素 | {{Jref java.util.TreeSet#first}}、{{Jref java.util.TreeSet#last}}、{{Jref java.util.TreeSet#pollFirst}}、{{Jref java.util.TreeSet#pollLast}} |
 | 按值找最近元素 | {{Jref java.util.TreeSet#lower}}、{{Jref java.util.TreeSet#floor}}、{{Jref java.util.TreeSet#ceiling}}、{{Jref java.util.TreeSet#higher}} |

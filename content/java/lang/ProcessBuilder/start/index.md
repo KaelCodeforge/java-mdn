@@ -127,5 +127,5 @@ try {
 - {{Jref java.lang.ProcessBuilder#directory}} —— 子进程的工作目录
 - {{Jref java.lang.ProcessBuilder#environment}} —— 子进程的环境变量
 - {{Jref java.lang.ProcessBuilder#redirectErrorStream}} —— 合并标准错误与标准输出
-- [`Process`](../Process/index.md) —— 返回的子进程对象
+- [`Process`](../../Process/) —— 返回的子进程对象
 - [`ProcessBuilder`](../index.md) —— 这个类型的全部成员

@@ -16,7 +16,7 @@ public static int hashCode(long value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要计算哈希的 `long` 值（只有静态重载有参数）。</dd>
+<dd>要计算哈希的 <code>long</code> 值（只有静态重载有参数）。</dd>
 </dl>
 
 ## 返回值

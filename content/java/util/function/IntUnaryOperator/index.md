@@ -59,5 +59,5 @@ System.out.println("doubleIt.andThen(square).applyAsInt(3): " + doubleIt.andThen
 
 - [`LongUnaryOperator`](../LongUnaryOperator/index.md) —— 面向 `long` 的同族一元运算接口
 - [`IntPredicate`](../IntPredicate/index.md) —— 同样面向 `int`、返回 `boolean` 的判断接口
-- {{Jref java.util.function.UnaryOperator#apply}} —— 泛型版本 `UnaryOperator<T>` 的运算方法
+- {{Jref java.util.function.Function#apply}} —— 泛型版本 `UnaryOperator<T>` 的运算方法
 - [`java.util`](../../index.md) —— 上层包 `java.util`

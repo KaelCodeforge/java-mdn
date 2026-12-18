@@ -100,6 +100,6 @@ try {
 ## 参见
 
 - {{Jref java.util.List#replaceAll}} —— 对每个元素做转换并写回
-- [`java.util.Comparator`](../Comparator/index.md) —— 比较器接口，`reverseOrder()` 等工具方法在它里面
-- [`java.util.Collections`](../Collections/index.md) —— 早期的排序工具，现在通常直接用 `list.sort`
+- [`java.util.Comparator`](../../Comparator/) —— 比较器接口，`reverseOrder()` 等工具方法在它里面
+- [`java.util.Collections`](../../Collections/) —— 早期的排序工具，现在通常直接用 `list.sort`
 - [`List`](../index.md) —— 这个类型的全部成员

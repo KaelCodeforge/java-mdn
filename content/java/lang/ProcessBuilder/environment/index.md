@@ -89,5 +89,5 @@ try {
 - {{Jref java.lang.ProcessBuilder#start}} —— 启动子进程时应用此环境
 - {{Jref java.lang.ProcessBuilder#directory}} —— 工作目录
 - {{Jref java.lang.ProcessBuilder#command}} —— 要执行的程序与参数
-- [`Runtime`](../Runtime/index.md) —— 另一种传环境变量的 `exec` 重载
+- [`Runtime`](../../Runtime/) —— 另一种传环境变量的 `exec` 重载
 - [`ProcessBuilder`](../index.md) —— 这个类型的全部成员

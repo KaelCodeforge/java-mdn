@@ -16,7 +16,7 @@ public SplittableRandom(long seed)
 
 <dl class="api-list">
 <dt><code>seed</code></dt>
-<dd>初始种子。只有 `SplittableRandom(long seed)` 重载接收这个参数。</dd>
+<dd>初始种子。只有 <code>SplittableRandom(long seed)</code> 重载接收这个参数。</dd>
 </dl>
 
 ## 返回值

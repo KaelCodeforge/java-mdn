@@ -60,5 +60,5 @@ System.out.println("再 poll -> " + queue.poll());
 
 - {{Jref java.util.Deque#push}}
 - {{Jref java.util.Collections#addAll}}
-- [`Deque`](../Deque/index.md) / [`Queue`](../Queue/index.md)
+- [`Deque`](../../Deque/) / [`Queue`](../../Queue/)
 - [`Collections`](../index.md)

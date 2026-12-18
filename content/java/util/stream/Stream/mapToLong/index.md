@@ -49,5 +49,5 @@ System.out.println("空流 max -> " + Stream.<Integer>empty().mapToLong(Integer:
 - {{Jref java.util.stream.Stream#mapToInt}}：映射成 `int` 流
 - {{Jref java.util.stream.Stream#mapToDouble}}：映射成 `double` 流
 - {{Jref java.util.stream.Stream#map}}：映射成任意对象流
-- [`LongStream`](../LongStream/index.md)：`long` 原始类型流
+- [`LongStream`](../../LongStream/)：`long` 原始类型流
 - [`Stream`](../index.md)：这个类型的全部成员

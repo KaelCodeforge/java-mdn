@@ -85,5 +85,5 @@ try {
 
 - {{Jref java.util.List#set}} —— 替换单个指定位置的元素
 - {{Jref java.util.List#sort}} —— 另一个遍历并写回元素的默认方法
-- [`java.util.function.UnaryOperator`](../function/UnaryOperator/index.md) —— 一元运算符函数式接口
+- `java.util.function.UnaryOperator` —— 一元运算符函数式接口
 - [`List`](../index.md) —— 这个类型的全部成员

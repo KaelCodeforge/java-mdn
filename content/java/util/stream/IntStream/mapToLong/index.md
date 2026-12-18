@@ -15,7 +15,7 @@ public abstract LongStream mapToLong(java.util.function.IntToLongFunction mapper
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>应用到每个元素上的函数（`IntToLongFunction`，`int -> long`），应当无状态、不干扰。</dd>
+<dd>应用到每个元素上的函数（<code>IntToLongFunction</code>，<code>int -&gt; long</code>），应当无状态、不干扰。</dd>
 </dl>
 
 ## 返回值

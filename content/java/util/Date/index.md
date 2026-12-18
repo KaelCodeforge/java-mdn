@@ -39,7 +39,7 @@ public class Date implements java.io.Serializable, Cloneable, java.lang.Comparab
 
 | 用途 | 成员 |
 |---|---|
-| 构造 | {{Jref java.util.Date#constructors}}、{{Jref java.util.Date#from}}、{{Jref java.util.Date#parse}} |
+| 构造 | [构造器](constructors/)、{{Jref java.util.Date#from}}、{{Jref java.util.Date#parse}} |
 | 读取时间点 | {{Jref java.util.Date#getTime}}、{{Jref java.util.Date#toInstant}} |
 | 比较 | {{Jref java.util.Date#equals}}、{{Jref java.util.Date#hashCode}}、{{Jref java.util.Date#compareTo}}、{{Jref java.util.Date#before}}、{{Jref java.util.Date#after}} |
 | 修改 | {{Jref java.util.Date#setTime}}、{{Jref java.util.Date#clone}} |

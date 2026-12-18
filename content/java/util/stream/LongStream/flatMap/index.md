@@ -17,7 +17,7 @@ public abstract LongStream flatMap(java.util.function.LongFunction<? extends jav
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>非干扰、无状态的函数，对每个元素应用后产生一个新的 `LongStream`，其元素会被放进结果流；返回 <code>null</code> 等同于返回空流。</dd>
+<dd>非干扰、无状态的函数，对每个元素应用后产生一个新的 <code>LongStream</code>，其元素会被放进结果流；返回 <code>null</code> 等同于返回空流。</dd>
 </dl>
 
 ## 返回值

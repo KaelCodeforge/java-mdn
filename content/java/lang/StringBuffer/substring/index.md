@@ -18,7 +18,7 @@ public String substring(int start, int end)
 <dt><code>start</code></dt>
 <dd>起始下标（含），从 0 开始。</dd>
 <dt><code>end</code></dt>
-<dd>结束下标（不含），范围是 `0` 到 `length()`。单参数版等价于把 `end` 取为 `length()`。</dd>
+<dd>结束下标（不含），范围是 <code>0</code> 到 <code>length()</code>。单参数版等价于把 <code>end</code> 取为 <code>length()</code>。</dd>
 </dl>
 
 ## 返回值

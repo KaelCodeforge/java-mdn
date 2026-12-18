@@ -104,5 +104,5 @@ System.out.println("OfDouble 遍历: " + unkDoubleSeen);
 
 - {{Jref java.util.Spliterators#spliterator-Iterator-long-int}} —— 已知元素个数时的对应重载
 - {{Jref java.util.Spliterators#iterator}} —— 把 spliterator 包回迭代器
-- [`Spliterator`](../Spliterator/index.md) —— 大小估计与特征的含义
+- [`Spliterator`](../../Spliterator/) —— 大小估计与特征的含义
 - [`Spliterators`](../index.md) —— 这个类型的全部成员

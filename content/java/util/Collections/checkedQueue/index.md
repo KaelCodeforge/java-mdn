@@ -67,6 +67,6 @@ System.out.println("checkedQueue 仍为 -> " + rawQueue);
 ## 参见
 
 - {{Jref java.util.Collections#checkedCollection}}：类型安全视图的通用说明
-- [`Queue`](../Queue/index.md)
+- [`Queue`](../../Queue/)
 
 - [`Collections`](../index.md)

@@ -295,10 +295,10 @@
         "throws": [],
         "abstract": true
       },
-      "Characteristics": {
+      "Characteristics-nested": {
         "kind": "nested",
         "name": "Characteristics",
-        "slug": "Characteristics",
+        "slug": "Characteristics-nested",
         "params": "",
         "signature": "public static final enum Characteristics",
         "returns_type": "enum",
@@ -1845,10 +1845,10 @@
         "throws": [],
         "abstract": true
       },
-      "Builder": {
+      "Builder-nested": {
         "kind": "nested",
         "name": "Builder",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "params": "",
         "signature": "public static interface Builder extends java.util.function.DoubleConsumer",
         "returns_type": "interface",
@@ -2619,10 +2619,10 @@
         "throws": [],
         "abstract": true
       },
-      "Builder": {
+      "Builder-nested": {
         "kind": "nested",
         "name": "Builder",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "params": "",
         "signature": "public static interface Builder extends java.util.function.IntConsumer",
         "returns_type": "interface",
@@ -3377,10 +3377,10 @@
         "throws": [],
         "abstract": true
       },
-      "Builder": {
+      "Builder-nested": {
         "kind": "nested",
         "name": "Builder",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "params": "",
         "signature": "public static interface Builder extends java.util.function.LongConsumer",
         "returns_type": "interface",
@@ -4085,10 +4085,10 @@
         "throws": [],
         "abstract": true
       },
-      "Builder": {
+      "Builder-nested": {
         "kind": "nested",
         "name": "Builder",
-        "slug": "Builder",
+        "slug": "Builder-nested",
         "params": "",
         "signature": "public static interface Builder<T> extends java.util.function.Consumer<T>",
         "returns_type": "interface",

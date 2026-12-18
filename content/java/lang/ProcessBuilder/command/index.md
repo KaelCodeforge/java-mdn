@@ -85,7 +85,7 @@ try {
 
 ## 参见
 
-- [`ProcessBuilder(...)`](constructors/index.md) —— 在构造时就指定命令
+- [`ProcessBuilder(...)`](../constructors/) —— 在构造时就指定命令
 - {{Jref java.lang.ProcessBuilder#directory}} —— 工作目录
 - {{Jref java.lang.ProcessBuilder#environment}} —— 进程环境
 - {{Jref java.lang.ProcessBuilder#start}} —— 启动进程时才会校验命令

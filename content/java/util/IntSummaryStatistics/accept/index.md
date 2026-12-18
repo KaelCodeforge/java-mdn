@@ -17,7 +17,7 @@ public void accept(int value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要记录进统计的输入值。任何 `int` 值都合法，包括负数和最值 `Integer.MIN_VALUE`、`Integer.MAX_VALUE`。</dd>
+<dd>要记录进统计的输入值。任何 <code>int</code> 值都合法，包括负数和最值 <code>Integer.MIN_VALUE</code>、<code>Integer.MAX_VALUE</code>。</dd>
 </dl>
 
 ## 返回值

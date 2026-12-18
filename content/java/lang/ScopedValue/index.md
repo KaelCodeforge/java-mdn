@@ -145,5 +145,5 @@ public class ScopedValueDemo {
 ## 参见
 
 - [`ThreadLocal`](../ThreadLocal/index.md) —— 另一种把数据隐式传给方法的方式，生命周期与继承语义不同
-- [`StructuredTaskScope`](../../util/concurrent/StructuredTaskScope/index.md) —— 创建作用域时捕获绑定并继承给 fork 出的线程
+- `StructuredTaskScope` —— 创建作用域时捕获绑定并继承给 fork 出的线程
 - [`java.lang`](../index.md) —— 本包全部类型

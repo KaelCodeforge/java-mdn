@@ -15,7 +15,7 @@ public static LongStream generate(java.util.function.LongSupplier supplier)
 
 <dl class="api-list">
 <dt><code>supplier</code></dt>
-<dd>生成元素的 `LongSupplier`，每需要一个新元素时调用一次。</dd>
+<dd>生成元素的 <code>LongSupplier</code>，每需要一个新元素时调用一次。</dd>
 </dl>
 
 ## 返回值

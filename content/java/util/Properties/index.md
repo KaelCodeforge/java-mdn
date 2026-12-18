@@ -67,7 +67,7 @@ XML 属性文档带有如下 DOCTYPE 声明：
 
 | 想做的事 | 成员 |
 |---|---|
-| 创建属性表、指定默认值表 | [`Properties(...)`](../constructors/)、{{Jref java.util.Properties#defaults}} |
+| 创建属性表、指定默认值表 | [`Properties(...)`](./constructors/)、{{Jref java.util.Properties#defaults}} |
 | 写入、读取单个属性 | {{Jref java.util.Properties#setProperty}}、{{Jref java.util.Properties#getProperty-String}} |
 | 枚举 / 收集全部键 | {{Jref java.util.Properties#propertyNames}}、{{Jref java.util.Properties#stringPropertyNames}} |
 | 从字节流 / 字符流加载 | {{Jref java.util.Properties#load-InputStream}}、{{Jref java.util.Properties#load-Reader}} |

@@ -38,9 +38,9 @@ public static long parseLong(String string, int radix)
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>包含 `long` 表示形式的字符串，可为负、可带前导 `+`，不能为 `null` 或空串，不能带首尾空白。</dd>
+<dd>包含 <code>long</code> 表示形式的字符串，可为负、可带前导 <code>+</code>，不能为 <code>null</code> 或空串，不能带首尾空白。</dd>
 <dt><code>radix</code></dt>
-<dd>解析时使用的进制，必须在 `Character.MIN_RADIX`（2）到 `Character.MAX_RADIX`（36）之间。只有双参数重载有这一项。</dd>
+<dd>解析时使用的进制，必须在 <code>Character.MIN_RADIX</code>（2）到 <code>Character.MAX_RADIX</code>（36）之间。只有双参数重载有这一项。</dd>
 </dl>
 
 ## 返回值

@@ -20,9 +20,9 @@ public static int toChars(int codePoint, char[] destination, int destinationInde
 <dt><code>codePoint</code></dt>
 <dd>要转换的 Unicode 码点。</dd>
 <dt><code>destination</code></dt>
-<dd>用来存放该码点 UTF-16 表示的 `char` 数组。</dd>
+<dd>用来存放该码点 UTF-16 表示的 <code>char</code> 数组。</dd>
 <dt><code>destinationIndex</code></dt>
-<dd>写入 `destination` 的起始下标。</dd>
+<dd>写入 <code>destination</code> 的起始下标。</dd>
 </dl>
 
 ## 返回值

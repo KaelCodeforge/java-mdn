@@ -15,9 +15,9 @@ public static int compare(long value, long other)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要比较的第一个 `long` 值。</dd>
+<dd>要比较的第一个 <code>long</code> 值。</dd>
 <dt><code>other</code></dt>
-<dd>要比较的第二个 `long` 值。</dd>
+<dd>要比较的第二个 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值

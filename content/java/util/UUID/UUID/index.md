@@ -17,9 +17,9 @@ public UUID(long mostSignificantBits, long leastSignificantBits)
 
 <dl class="api-list">
 <dt><code>mostSignificantBits</code></dt>
-<dd>这个 UUID 的最高有效 64 位，决定 `time_low`、`time_mid`、`version`、`time_hi` 等字段。</dd>
+<dd>这个 UUID 的最高有效 64 位，决定 <code>time_low</code>、<code>time_mid</code>、<code>version</code>、<code>time_hi</code> 等字段。</dd>
 <dt><code>leastSignificantBits</code></dt>
-<dd>这个 UUID 的最低有效 64 位，决定 `variant`、`clock_seq`、`node` 字段。</dd>
+<dd>这个 UUID 的最低有效 64 位，决定 <code>variant</code>、<code>clock_seq</code>、<code>node</code> 字段。</dd>
 </dl>
 
 ## 返回值

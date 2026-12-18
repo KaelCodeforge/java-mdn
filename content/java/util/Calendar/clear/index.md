@@ -16,7 +16,7 @@ public final void clear(int field)
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>要清除的日历字段编号（仅 `clear(int field)` 重载使用）。</dd>
+<dd>要清除的日历字段编号（仅 <code>clear(int field)</code> 重载使用）。</dd>
 </dl>
 
 ## 返回值

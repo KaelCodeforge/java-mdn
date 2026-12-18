@@ -95,4 +95,4 @@ try {
 - {{Jref java.util.PropertyResourceBundle#getKeys}} —— 列出资源包里的键
 - {{Jref java.util.PropertyResourceBundle#handleGetObject}} —— 按键取值
 - [`PropertyResourceBundle`](../index.md) —— 这个类型的全部成员
-- [`Properties.load`](../Properties/index.md) —— 底层读取属性文件的实现
+- [`Properties.load`](../../Properties/) —— 底层读取属性文件的实现

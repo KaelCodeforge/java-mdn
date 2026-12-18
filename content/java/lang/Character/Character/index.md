@@ -15,7 +15,7 @@ public Character(char value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要由这个 `Character` 对象表示的 `char` 值。</dd>
+<dd>要由这个 <code>Character</code> 对象表示的 <code>char</code> 值。</dd>
 </dl>
 
 ## 返回值

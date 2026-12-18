@@ -37,7 +37,7 @@ SortedSet<String> sub = s.subSet(low, high + "\0");
 SortedSet<String> sub = s.subSet(low + "\0", high);
 ```
 
-与其他集合接口一样，`SortedSet` 的具体实现决定元素的存储方式；常用的实现是 [`TreeSet`](../../TreeSet/index.md)，它基于红黑树，绝大多数操作是 O(log n)。
+与其他集合接口一样，`SortedSet` 的具体实现决定元素的存储方式；常用的实现是 [`TreeSet`](../TreeSet/)，它基于红黑树，绝大多数操作是 O(log n)。
 
 {{Members java.util.SortedSet}}
 
@@ -69,7 +69,7 @@ System.out.println("subSet(\"alice\", \"carol\") -> " + names.subSet("alice", "c
 
 ## 参见
 
-- [`TreeSet`](../../TreeSet/index.md) —— 基于红黑树的通用实现
-- [`SortedMap`](../../SortedMap/index.md) —— 接口的映射版对应物
-- [`NavigableSet`](../../NavigableSet/index.md) —— 在有序集合上增加导航查找
+- [`TreeSet`](../TreeSet/) —— 基于红黑树的通用实现
+- [`SortedMap`](../SortedMap/) —— 接口的映射版对应物
+- [`NavigableSet`](../NavigableSet/) —— 在有序集合上增加导航查找
 - [`java.util`](../index.md) —— 本包全部类型

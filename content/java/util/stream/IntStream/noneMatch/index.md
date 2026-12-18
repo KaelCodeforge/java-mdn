@@ -15,7 +15,7 @@ public abstract boolean noneMatch(java.util.function.IntPredicate predicate)
 
 <dl class="api-list">
 <dt><code>predicate</code></dt>
-<dd>应用到每个元素上的谓词（`IntPredicate`），应当无状态、不干扰。为了尽快得出结论，它可能只被调用一部分元素。</dd>
+<dd>应用到每个元素上的谓词（<code>IntPredicate</code>），应当无状态、不干扰。为了尽快得出结论，它可能只被调用一部分元素。</dd>
 </dl>
 
 ## 返回值

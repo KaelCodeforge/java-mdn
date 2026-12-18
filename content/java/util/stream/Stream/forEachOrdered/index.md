@@ -66,5 +66,5 @@ System.out.println("并行流 forEachOrdered 仍按遇到顺序: " + parallelSb)
 
 - {{Jref java.util.stream.Stream#forEach}}：并行时不保证顺序，通常更快
 - {{Jref java.util.stream.Stream#peek}}：中间操作，观察流经的元素
-- [`BaseStream`](../BaseStream/index.md)：`sequential`、`parallel` 与执行顺序
+- [`BaseStream`](../../BaseStream/)：`sequential`、`parallel` 与执行顺序
 - [`Stream`](../index.md)：这个类型的全部成员

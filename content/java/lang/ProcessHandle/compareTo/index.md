@@ -15,7 +15,7 @@ public abstract int compareTo(ProcessHandle value)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>要比较的另一个 `ProcessHandle`。</dd>
+<dd>要比较的另一个 <code>ProcessHandle</code>。</dd>
 </dl>
 ## 返回值
 

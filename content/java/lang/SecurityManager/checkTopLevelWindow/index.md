@@ -17,7 +17,7 @@ public boolean checkTopLevelWindow(Object window)
 
 <dl class="api-list">
 <dt><code>window</code></dt>
-<dd>正在创建的新顶层窗口对象。默认实现只检查它是否为 <code>null</code>，随后拿它作为检查 `showWindowWithoutWarningBanner` 权限的上下文；具体用法见 <code>java.awt.Window</code> 的相关说明。</dd>
+<dd>正在创建的新顶层窗口对象。默认实现只检查它是否为 <code>null</code>，随后拿它作为检查 <code>showWindowWithoutWarningBanner</code> 权限的上下文；具体用法见 <code>java.awt.Window</code> 的相关说明。</dd>
 </dl>
 
 ## 返回值

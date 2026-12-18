@@ -305,6 +305,11 @@ def build_members(info, text, class_since, home=JDK8_HOME):
         name = raw['name']
         params = raw.get('params') or ''
         kind = raw['kind']
+        # 嵌套类型与成员同名、只差大小写（ProcessHandle.Info vs info()）：在 macOS/Windows
+        # 这类大小写不敏感的文件系统上会撞进同一个目录。给嵌套类型加 -nested 后缀避开。
+        if kind == 'nested' and any(
+                o is not raw and o['name'].lower() == name.lower() for o in info['members']):
+            slug = slug + '-nested'
         if kind == 'field':
             doc_text = find_field_doc(text, name)
         elif kind == 'nested':

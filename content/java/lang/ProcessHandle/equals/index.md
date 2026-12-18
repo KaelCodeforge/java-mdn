@@ -15,7 +15,7 @@ public abstract boolean equals(Object object)
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>要比较的另一个对象；可以是 `null` 或其他任意类型。</dd>
+<dd>要比较的另一个对象；可以是 <code>null</code> 或其他任意类型。</dd>
 </dl>
 ## 返回值
 

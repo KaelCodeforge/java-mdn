@@ -15,7 +15,7 @@ public abstract IntStream peek(java.util.function.IntConsumer action)
 
 <dl class="api-list">
 <dt><code>action</code></dt>
-<dd>元素被消费时执行的动作（`IntConsumer`），应当不干扰流的数据源；如果它修改共享状态，调用方要自行同步。</dd>
+<dd>元素被消费时执行的动作（<code>IntConsumer</code>），应当不干扰流的数据源；如果它修改共享状态，调用方要自行同步。</dd>
 </dl>
 
 ## 返回值

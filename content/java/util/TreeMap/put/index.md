@@ -17,7 +17,7 @@ public V put(K key, V value)
 <dt><code>key</code></dt>
 <dd>要关联值的键。键类型必须能与 map 中已有的键比较，且不能为 <code>null</code>（除非 map 使用了允许 <code>null</code> 的 <code>Comparator</code>）。</dd>
 <dt><code>value</code></dt>
-<dd>要与该键关联的值。`TreeMap` 不禁止 `null` 值。</dd>
+<dd>要与该键关联的值。<code>TreeMap</code> 不禁止 <code>null</code> 值。</dd>
 </dl>
 
 ## 返回值

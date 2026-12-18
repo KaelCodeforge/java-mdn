@@ -16,9 +16,9 @@ public static IntStream of(int[] values)
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>`of(int)` 的唯一元素，结果流只包含它一个。</dd>
+<dd><code>of(int)</code> 的唯一元素，结果流只包含它一个。</dd>
 <dt><code>values</code></dt>
-<dd>`of(int...)` 的元素列表，结果流按数组次序包含这些元素；不传参数时得到空流。</dd>
+<dd><code>of(int...)</code> 的元素列表，结果流按数组次序包含这些元素；不传参数时得到空流。</dd>
 </dl>
 
 ## 返回值

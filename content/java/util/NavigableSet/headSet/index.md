@@ -18,9 +18,9 @@ public abstract NavigableSet<E> headSet(E toElement, boolean inclusive)
 
 <dl class="api-list">
 <dt><code>toElement</code></dt>
-<dd>返回视图的上界。单参数版与 `inclusive = false` 时视图包含严格小于它的元素。</dd>
+<dd>返回视图的上界。单参数版与 <code>inclusive = false</code> 时视图包含严格小于它的元素。</dd>
 <dt><code>inclusive</code></dt>
-<dd>为 `true` 时上界包含在返回视图中（元素小于或等于 <code>toElement</code>）；为 `false` 时只包含严格小于它的元素。</dd>
+<dd>为 <code>true</code> 时上界包含在返回视图中（元素小于或等于 <code>toElement</code>）；为 <code>false</code> 时只包含严格小于它的元素。</dd>
 </dl>
 
 ## 返回值

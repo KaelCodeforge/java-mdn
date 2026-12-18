@@ -15,7 +15,7 @@ public static Short decode(String numberString)
 
 <dl class="api-list">
 <dt><code>numberString</code></dt>
-<dd>要解码的字符串。可带一个 `+` 或 `-` 号，后接十进制数、`0x`/`0X`/`#` 开头的十六进制数，或 `0` 开头的八进制数。</dd>
+<dd>要解码的字符串。可带一个 <code>+</code> 或 <code>-</code> 号，后接十进制数、<code>0x</code>/<code>0X</code>/<code>#</code> 开头的十六进制数，或 <code>0</code> 开头的八进制数。</dd>
 </dl>
 
 ## 返回值

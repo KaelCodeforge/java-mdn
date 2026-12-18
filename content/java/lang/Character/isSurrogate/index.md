@@ -15,7 +15,7 @@ public static boolean isSurrogate(char character)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要测试的 `char` 值。</dd>
+<dd>要测试的 <code>char</code> 值。</dd>
 </dl>
 
 ## 返回值

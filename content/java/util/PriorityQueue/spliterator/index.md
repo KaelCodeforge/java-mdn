@@ -56,5 +56,5 @@ System.out.println("trySplit 非空且合并后仍是全部元素 -> " + (left !
 ## 参见
 
 - {{Jref java.util.PriorityQueue#iterator}} —— 普通迭代器
-- [`Spliterator`](../Spliterator/index.md) —— 拆分迭代器接口
+- [`Spliterator`](../../Spliterator/) —— 拆分迭代器接口
 - [`PriorityQueue`](../index.md) —— 这个类型的全部成员

@@ -15,7 +15,7 @@ public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U> m
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>应用到每个元素上的函数（`IntFunction<? extends U>`），接收 `int`、返回 `U` 的对象，应当无状态、不干扰。</dd>
+<dd>应用到每个元素上的函数（<code>IntFunction&lt;? extends U&gt;</code>），接收 <code>int</code>、返回 <code>U</code> 的对象，应当无状态、不干扰。</dd>
 </dl>
 
 ## 返回值

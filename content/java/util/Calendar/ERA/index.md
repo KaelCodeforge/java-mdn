@@ -42,7 +42,7 @@ System.out.println("BC 纪年换算成毫秒为负数 -> " + (calEra.getTimeInMi
 ## 参见
 
 - {{Jref java.util.Calendar#YEAR}}：年份字段，纪元与它一起决定年代
-- [`GregorianCalendar`](../GregorianCalendar/index.md)：公历历法，定义了 `AD` / `BC` 取值
+- [`GregorianCalendar`](../../GregorianCalendar/)：公历历法，定义了 `AD` / `BC` 取值
 - {{Jref java.util.Calendar#get}}：读取 `ERA` 字段
 - {{Jref java.util.Calendar#set}}：设置 `ERA` 字段
 - [`Calendar`](../index.md)：这个类型的全部成员

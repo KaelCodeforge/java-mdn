@@ -17,9 +17,9 @@ public static Long getLong(String propertyName, long value)
 
 <dl class="api-list">
 <dt><code>propertyName</code></dt>
-<dd>系统属性名。属性值为空字符串或 `propertyName` 为 `null` 时按「没有这个属性」处理。</dd>
+<dd>系统属性名。属性值为空字符串或 <code>propertyName</code> 为 <code>null</code> 时按「没有这个属性」处理。</dd>
 <dt><code>value</code></dt>
-<dd>默认值，只在带两个参数的重载中存在。`Long` 版本可以传 `null`；`long` 版本会自动装箱为 `Long`。</dd>
+<dd>默认值，只在带两个参数的重载中存在。<code>Long</code> 版本可以传 <code>null</code>；<code>long</code> 版本会自动装箱为 <code>Long</code>。</dd>
 </dl>
 
 ## 返回值

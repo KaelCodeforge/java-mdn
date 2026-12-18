@@ -1265,10 +1265,10 @@
         "throws": [],
         "abstract": true
       },
-      "Info": {
+      "Info-nested": {
         "kind": "nested",
         "name": "Info",
-        "slug": "Info",
+        "slug": "Info-nested",
         "params": "",
         "signature": "public static interface Info",
         "returns_type": "interface",

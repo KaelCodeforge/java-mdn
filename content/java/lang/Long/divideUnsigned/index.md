@@ -17,7 +17,7 @@ public static long divideUnsigned(long dividend, long divisor)
 <dt><code>dividend</code></dt>
 <dd>被除数，按无符号数解释。</dd>
 <dt><code>divisor</code></dt>
-<dd>除数，按无符号数解释，不能为 `0`。</dd>
+<dd>除数，按无符号数解释，不能为 <code>0</code>。</dd>
 </dl>
 
 ## 返回值

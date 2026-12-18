@@ -87,4 +87,4 @@ try {
 - [`Supplier`](../Supplier/index.md)：泛型版本 `Supplier<T>`
 - [`IntSupplier`](../IntSupplier/index.md)：返回 `int` 的同族原始类型供应接口
 - {{Jref java.util.function.BooleanSupplier#getAsBoolean}}：本接口的函数式方法
-- [`java.util.function`](../index.md)：函数式接口包
+- [`java.util.function`](../../index.md)：函数式接口包

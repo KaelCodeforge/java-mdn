@@ -54,5 +54,5 @@ System.out.println("redirectError() == INHERIT -> " + (inheritBuilder.redirectEr
 - {{Jref java.lang.ProcessBuilder#redirectInput}} —— 单独设置标准输入来源
 - {{Jref java.lang.ProcessBuilder#redirectOutput}} —— 单独设置标准输出目的地
 - {{Jref java.lang.ProcessBuilder#redirectError}} —— 单独设置标准错误目的地
-- [`Redirect`](Redirect/index.md) —— 重定向目标类型与常量
+- [`Redirect`](../Redirect/) —— 重定向目标类型与常量
 - [`ProcessBuilder`](../index.md) —— 这个类型的全部成员

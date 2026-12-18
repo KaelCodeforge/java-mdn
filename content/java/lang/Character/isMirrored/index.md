@@ -16,7 +16,7 @@ public static boolean isMirrored(int codePoint)
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>要查询镜像属性的 `char` 值。</dd>
+<dd>要查询镜像属性的 <code>char</code> 值。</dd>
 <dt><code>codePoint</code></dt>
 <dd>要测试的字符（Unicode 码点）。</dd>
 </dl>

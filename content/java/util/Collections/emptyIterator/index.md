@@ -47,5 +47,5 @@ try {
 
 - {{Jref java.util.Collections#emptyListIterator}}
 - {{Jref java.util.Collections#emptyEnumeration}}
-- [`Iterator`](../Iterator/index.md)
+- [`Iterator`](../../Iterator/)
 - [`Collections`](../index.md)

@@ -29,7 +29,7 @@ public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale loc
 </dl>
 <dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>用于周数据的地区；未指定的重载使用默认 `FORMAT` 地区。</dd>
+<dd>用于周数据的地区；未指定的重载使用默认 <code>FORMAT</code> 地区。</dd>
 </dl>
 
 ## 返回值
