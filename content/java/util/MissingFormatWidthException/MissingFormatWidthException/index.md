@@ -1,37 +1,55 @@
 ---
 title: MissingFormatWidthException(...)
 compat: java.util.MissingFormatWidthException#MissingFormatWidthException
-generated: true
 ---
 
 # MissingFormatWidthException(...)
 
-`MissingFormatWidthException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+用缺少宽度的格式说明符构造异常实例。通常由格式化器在格式说明符校验失败时自动创建，也可以自行构造。
 
 ```java
 public MissingFormatWidthException(String string)
 ```
 
-> 规范原文：Unchecked exception thrown when the format width is required. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
+构造器保存传入的格式说明符字符串（例如 `%-d`），之后由 `getFormatSpecifier()` 与 `getMessage()` 原样返回；传入 `null` 时构造器直接抛出 `NullPointerException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>缺少宽度的格式说明符，例如 <code>%-d</code>、<code>%0d</code>。不能为 <code>null</code>，否则抛出 <code>NullPointerException</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `string` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/MissingFormatWidthException/MissingFormatWidthExceptionBasics.java#MissingFormatWidthException-ctor -->
+```java
+String specifier = new String("%-d");
+MissingFormatWidthException ctorEx = new MissingFormatWidthException(specifier);
+System.out.println("构造后 getFormatSpecifier(): " + ctorEx.getFormatSpecifier());
+// => 构造后 getFormatSpecifier(): %-d
+System.out.println("构造后 getMessage(): " + ctorEx.getMessage());
+// => 构造后 getMessage(): %-d
+try {
+    new MissingFormatWidthException(null);
+} catch (NullPointerException npe) {
+    System.out.println("格式说明符为 null 抛: " + npe.getClass().getSimpleName() + "，消息: " + npe.getMessage());
+// => 格式说明符为 null 抛: NullPointerException，消息: null
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+构造时传入一个新建的 `"%-d"` 字符串，`getFormatSpecifier()` 和 `getMessage()` 都返回同样的内容；传 `null` 则被构造器拒绝，抛出 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -39,6 +57,6 @@ public MissingFormatWidthException(String string)
 
 ## 参见
 
-- {{Jref java.util.MissingFormatWidthException#getFormatSpecifier}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.MissingFormatWidthException#getMessage}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.MissingFormatWidthException#getFormatSpecifier}} —— 读取构造时传入的格式说明符
+- {{Jref java.util.MissingFormatWidthException#getMessage}} —— 返回同一个格式说明符作为消息
 - [`MissingFormatWidthException`](../index.md) —— 这个类型的全部成员

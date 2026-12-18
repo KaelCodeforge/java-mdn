@@ -1,26 +1,38 @@
 ---
 title: getMessage()
 compat: java.util.UnknownFormatFlagsException#getMessage
-generated: true
 ---
 
 # getMessage()
 
-`UnknownFormatFlagsException` 的 `getMessage` 是实例方法，不接收参数，返回 `String`。
+返回此异常的详细消息：`Flags = ` 后接标志字符串。
 
 ```java
 public String getMessage()
 ```
 
+实现为 `"Flags = " + flags`，其中 `flags` 是构造时传入的标志字符串。例如标志 `!` 得到 `Flags = !`，标志 `!?` 得到 `Flags = !?`；标志是单个空格时，消息末尾会保留空白（`Flags =  `）。每次调用都会重新拼接一个字符串。
+
 ## 返回值
 
-返回 `String`。
+返回类型为 `String`，非 `null`，格式固定为 `Flags = <标志>`，标志字符串原样拼接，不加引号也不做转义。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/UnknownFormatFlagsException/UnknownFormatFlagsBasics.java#getMessage -->
+```java
+System.out.println("new(\"!\").getMessage(): " + new UnknownFormatFlagsException("!").getMessage());
+// => new("!").getMessage(): Flags = !
+System.out.println("new(\"!?\").getMessage(): " + new UnknownFormatFlagsException("!?").getMessage());
+// => new("!?").getMessage(): Flags = !?
+System.out.println("消息格式固定为 Flags = <标志>: " + new UnknownFormatFlagsException("!").getMessage().equals("Flags = !"));
+// => 消息格式固定为 Flags = <标志>: true
+System.out.println("标志是空格时: [" + new UnknownFormatFlagsException(" ").getMessage() + "]");
+// => 标志是空格时: [Flags =  ]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+消息模板固定，标志原样拼在 `Flags = ` 后面；标志为空格时，等号后一个空格再加标志本身的空格，放在方括号里可以看清末尾空白。
 
 ## 版本兼容性
 
@@ -28,5 +40,6 @@ public String getMessage()
 
 ## 参见
 
-- {{Jref java.util.UnknownFormatFlagsException#getFlags}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.UnknownFormatFlagsException#getFlags}} —— 消息里的标志来源
+- {{Jref java.util.UnknownFormatFlagsException#UnknownFormatFlagsException}} —— 构造时传入标志
 - [`UnknownFormatFlagsException`](../index.md) —— 这个类型的全部成员

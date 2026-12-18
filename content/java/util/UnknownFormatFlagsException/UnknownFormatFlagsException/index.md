@@ -1,37 +1,55 @@
 ---
 title: UnknownFormatFlagsException(...)
 compat: java.util.UnknownFormatFlagsException#UnknownFormatFlagsException
-generated: true
 ---
 
 # UnknownFormatFlagsException(...)
 
-`UnknownFormatFlagsException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+用含有未知标志的标志字符串构造异常实例。
 
 ```java
 public UnknownFormatFlagsException(String string)
 ```
 
-> 规范原文：Unchecked exception thrown when an unknown flag is given. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
+构造器保存传入的标志字符串，之后由 `getFlags()` 原样返回；`getMessage()` 返回 `Flags = <标志>`。传入 `null` 时构造器直接抛出 `NullPointerException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>包含未知标志的格式标志集合，例如 <code>!</code> 或 <code>!?</code>。不能为 <code>null</code>，否则抛出 <code>NullPointerException</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `string` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/UnknownFormatFlagsException/UnknownFormatFlagsBasics.java#UnknownFormatFlagsException-ctor -->
+```java
+String flags = new String("!?");
+UnknownFormatFlagsException ctorEx = new UnknownFormatFlagsException(flags);
+System.out.println("构造后 getFlags(): [" + ctorEx.getFlags() + "]");
+// => 构造后 getFlags(): [!?]
+System.out.println("构造后 getMessage(): " + ctorEx.getMessage());
+// => 构造后 getMessage(): Flags = !?
+try {
+    new UnknownFormatFlagsException(null);
+} catch (NullPointerException npe) {
+    System.out.println("标志为 null 抛: " + npe.getClass().getSimpleName() + "，消息: " + npe.getMessage());
+// => 标志为 null 抛: NullPointerException，消息: null
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+构造后 `getFlags()` 返回传入的 `!?`，`getMessage()` 返回 `Flags = !?`；标志为 `null` 时构造器直接抛出 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -39,6 +57,6 @@ public UnknownFormatFlagsException(String string)
 
 ## 参见
 
-- {{Jref java.util.UnknownFormatFlagsException#getFlags}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.UnknownFormatFlagsException#getMessage}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.UnknownFormatFlagsException#getFlags}} —— 读取标志集合
+- {{Jref java.util.UnknownFormatFlagsException#getMessage}} —— 把标志拼成诊断消息
 - [`UnknownFormatFlagsException`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,55 @@
 ---
 title: UPPERCASE
 compat: java.util.FormattableFlags#UPPERCASE
-generated: true
 ---
 
 # UPPERCASE
 
-`FormattableFlags` 的 `UPPERCASE` 字段，类型 `int`，不可变，属于类本身。
+`FormattableFlags` 的 **`UPPERCASE`** 常量是传给 `Formattable.formatTo` 的大写标志位，对应格式说明符里的大写转换符 `S`。设置时要求按照创建 `formatter` 参数时给定的区域设置（locale）规则把输出转换为大写。
 
 ```java
 public static final int UPPERCASE
 ```
 
-> 规范原文：Converts the output to upper case according to the rules of the locale given during creation of the formatter argument of the Formattable#formatTo formatTo() method. The output should be equivalent the following invocation of String#toUpperCase(java.util.Locale) &lt;pre&gt; out.toUpperCase() &lt;/pre&gt; This flag corresponds to 'S' (' u0053') in the format specifier
+转换后的输出应与对结果调用 `String#toUpperCase(Locale)` 等价，其中的 `Locale` 即 `formatter.locale()`；在 `formatTo` 里通常写成 `out.toUpperCase(formatter.locale())`。用按位与 `(flags & FormattableFlags.UPPERCASE) != 0` 判断是否设置。
 
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，常量值 `2`（`1 << 1`，二进制 `10`），以 `public static final` 声明。它对应格式说明符中的 `'S'`（`'\u0053'`），可与 `LEFT_JUSTIFY`、`ALTERNATE` 按位或组合，例如 `LEFT_JUSTIFY | UPPERCASE` 得 `3`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取常量值，并在 %s 与 %S 下对比输出**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/FormattableFlags/FormattableFlagsJob092.java#UPPERCASE-basic -->
+```java
+System.out.println("UPPERCASE = " + FormattableFlags.UPPERCASE);
+// => UPPERCASE = 2
+System.out.println("二进制 = " + Integer.toBinaryString(FormattableFlags.UPPERCASE));
+// => 二进制 = 10
+class Greeting implements Formattable {
+    private final String text;
+
+    Greeting(String text) {
+        this.text = text;
+    }
+
+    @Override
+    public void formatTo(Formatter formatter, int flags, int width, int precision) {
+        String out = text;
+        if ((flags & FormattableFlags.UPPERCASE) != 0) {
+            out = out.toUpperCase(formatter.locale());
+        }
+        formatter.format("%s", out);
+    }
+}
+Greeting greeting = new Greeting("hello");
+System.out.println("小写 %s: " + String.format(Locale.ROOT, "%s", greeting));
+// => 小写 %s: hello
+System.out.println("大写 %S: " + String.format(Locale.ROOT, "%S", greeting));
+// => 大写 %S: HELLO
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +57,7 @@ public static final int UPPERCASE
 
 ## 参见
 
-- {{Jref java.util.FormattableFlags#ALTERNATE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.FormattableFlags#LEFT_JUSTIFY}} —— 同类的字段，放在一起看更清楚
-- [`FormattableFlags`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.FormattableFlags#LEFT_JUSTIFY}}：左对齐标志
+- {{Jref java.util.FormattableFlags#ALTERNATE}}：替代形式标志
+- {{Jref java.util.Formattable#formatTo}}：接收 flags 的方法
+- [`FormattableFlags`](../index.md)：这个类型的全部成员

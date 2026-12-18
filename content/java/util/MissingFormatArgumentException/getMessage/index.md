@@ -1,26 +1,40 @@
 ---
 title: getMessage()
 compat: java.util.MissingFormatArgumentException#getMessage
-generated: true
 ---
 
 # getMessage()
 
-`MissingFormatArgumentException` 的 `getMessage` 是实例方法，不接收参数，返回 `String`。
+返回此异常的详细消息：把缺失参数的格式说明符按 `Format specifier '<说明符>'` 的格式拼成一个字符串。
 
 ```java
 public String getMessage()
 ```
 
+实现等价于 `"Format specifier '" + s + "'"`，其中 `s` 是构造时传入并由 `getFormatSpecifier()` 返回的说明符。
+
 ## 返回值
 
-返回 `String`。
+返回非 `null` 的 `String`，格式为 `Format specifier '<说明符>'`，说明符两侧各有一个单引号。每次调用都会重新拼接消息；它只用于展示，不包含堆栈信息。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/MissingFormatArgumentException/MissingFormatArgumentBasics.java#getMessage -->
+```java
+System.out.println(new MissingFormatArgumentException("%s").getMessage());
+// => Format specifier '%s'
+System.out.println(new MissingFormatArgumentException("%2$s").getMessage());
+// => Format specifier '%2$s'
+try {
+    String.format("%s %s", "a");
+} catch (MissingFormatArgumentException ex) {
+    System.out.println("抛出时的 getMessage(): " + ex.getMessage());
+// => 抛出时的 getMessage(): Format specifier '%s'
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+无论直接构造还是由 `String.format` 抛出，消息都是 `Format specifier '<说明符>'`，例如 `Format specifier '%s'`、`Format specifier '%2$s'`。
 
 ## 版本兼容性
 
@@ -28,5 +42,6 @@ public String getMessage()
 
 ## 参见
 
-- {{Jref java.util.MissingFormatArgumentException#getFormatSpecifier}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.MissingFormatArgumentException#getFormatSpecifier}} —— 消息里的说明符来源
+- {{Jref java.util.MissingFormatArgumentException#MissingFormatArgumentException}} —— 构造异常并保存说明符
 - [`MissingFormatArgumentException`](../index.md) —— 这个类型的全部成员

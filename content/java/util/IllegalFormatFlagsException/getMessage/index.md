@@ -1,26 +1,40 @@
 ---
 title: getMessage()
 compat: java.util.IllegalFormatFlagsException#getMessage
-generated: true
 ---
 
 # getMessage()
 
-`IllegalFormatFlagsException` 的 `getMessage` 是实例方法，不接收参数，返回 `String`。
+返回此异常的详细消息：把非法的标志集合按 `Flags = '<标志>'` 的格式拼成一个字符串。
 
 ```java
 public String getMessage()
 ```
 
+实现等价于 `"Flags = '" + flags + "'"`，其中 `flags` 是构造时传入并由 `getFlags()` 返回的字符串。
+
 ## 返回值
 
-返回 `String`。
+返回非 `null` 的 `String`，格式为 `Flags = '<标志>'`，标志两侧各有一个单引号。每次调用都会重新拼接消息；它只用于展示，不包含堆栈信息。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/IllegalFormatFlagsException/IllegalFormatFlagsBasics.java#getMessage -->
+```java
+System.out.println(new IllegalFormatFlagsException("+ ").getMessage());
+// => Flags = '+ '
+System.out.println(new IllegalFormatFlagsException("-0").getMessage());
+// => Flags = '-0'
+try {
+    String.format("%+ d", 1);
+} catch (IllegalFormatFlagsException ex) {
+    System.out.println("抛出时的 getMessage(): " + ex.getMessage());
+// => 抛出时的 getMessage(): Flags = '+ '
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+无论直接构造还是由 `String.format` 抛出，消息都是 `Flags = '<标志>'`；`%+ d` 的标志为 `+ `，所以消息是 `Flags = '+ '`。
 
 ## 版本兼容性
 
@@ -28,5 +42,6 @@ public String getMessage()
 
 ## 参见
 
-- {{Jref java.util.IllegalFormatFlagsException#getFlags}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.IllegalFormatFlagsException#getFlags}} —— 消息里的标志来源
+- {{Jref java.util.IllegalFormatFlagsException#IllegalFormatFlagsException}} —— 构造异常并保存标志集合
 - [`IllegalFormatFlagsException`](../index.md) —— 这个类型的全部成员

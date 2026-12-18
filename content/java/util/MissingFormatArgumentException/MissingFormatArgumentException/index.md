@@ -1,37 +1,54 @@
 ---
 title: MissingFormatArgumentException(...)
 compat: java.util.MissingFormatArgumentException#MissingFormatArgumentException
-generated: true
 ---
 
 # MissingFormatArgumentException(...)
 
-`MissingFormatArgumentException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+用未被匹配的格式说明符构造异常实例。通常由格式化器在找不到与格式说明符对应的参数时自动创建，也可以直接构造用来携带一个缺失参数的说明符。
 
 ```java
 public MissingFormatArgumentException(String string)
 ```
 
-> 规范原文：Unchecked exception thrown when there is a format specifier which does not have a corresponding argument or if an argument index refers to an argument that does not exist. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
+构造器保存格式说明符字符串，由 `getFormatSpecifier()` 原样返回；`getMessage()` 把它拼成 `Format specifier '<说明符>'` 的消息。传入 `null` 时构造器立即抛出 `NullPointerException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>没有对应参数的格式说明符，例如 <code>"%s"</code> 或带索引的 <code>"%2$s"</code>。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `string` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/MissingFormatArgumentException/MissingFormatArgumentBasics.java#MissingFormatArgumentException-ctor -->
+```java
+MissingFormatArgumentException ctorEx = new MissingFormatArgumentException("%d");
+System.out.println("构造后读取 formatSpecifier=" + ctorEx.getFormatSpecifier());
+// => 构造后读取 formatSpecifier=%d
+System.out.println("getMessage(): " + ctorEx.getMessage());
+// => getMessage(): Format specifier '%d'
+try {
+    new MissingFormatArgumentException(null);
+} catch (NullPointerException npe) {
+    System.out.println("formatSpecifier 为 null 抛: " + npe.getClass().getSimpleName());
+// => formatSpecifier 为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+构造后 `getFormatSpecifier()` 返回 `%d`，`getMessage()` 返回 `Format specifier '%d'`；传入 `null` 抛出 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -39,6 +56,6 @@ public MissingFormatArgumentException(String string)
 
 ## 参见
 
-- {{Jref java.util.MissingFormatArgumentException#getFormatSpecifier}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.MissingFormatArgumentException#getMessage}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.MissingFormatArgumentException#getFormatSpecifier}} —— 读取构造时传入的格式说明符
+- {{Jref java.util.MissingFormatArgumentException#getMessage}} —— 把说明符拼成诊断消息
 - [`MissingFormatArgumentException`](../index.md) —— 这个类型的全部成员

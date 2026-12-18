@@ -1,28 +1,55 @@
 ---
 title: LEFT_JUSTIFY
 compat: java.util.FormattableFlags#LEFT_JUSTIFY
-generated: true
 ---
 
 # LEFT_JUSTIFY
 
-`FormattableFlags` 的 `LEFT_JUSTIFY` 字段，类型 `int`，不可变，属于类本身。
+`FormattableFlags` 的 **`LEFT_JUSTIFY`** 常量是传给 `Formattable.formatTo` 的左对齐标志位，对应格式说明符里的 `-` 标志。设置时要求输出左对齐：不足最小宽度时在转换结果末尾补空格；未设置时输出右对齐。
 
 ```java
 public static final int LEFT_JUSTIFY
 ```
 
-> 规范原文：Left-justifies the output. Spaces (' u0020') will be added at the end of the converted value as required to fill the minimum width of the field. If this flag is not set then the output will be right-justified. This flag corresponds to '-' (' u002d') in the format specifier
+在 `formatTo` 中通过 `(flags & FormattableFlags.LEFT_JUSTIFY) != 0` 判断是否设置。标志本身不会移动内容：`Formattable` 实现需要根据 `width` 参数自行补齐空格（`'\u0020'`）到最小宽度，左对齐时补在末尾，右对齐时补在前面。
 
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，常量值 `1`（`1 << 0`，二进制 `1`），以 `public static final` 声明。它是位掩码的一位，可以与其他标志按位或组合，例如 `LEFT_JUSTIFY | UPPERCASE` 得 `3`。对应格式说明符中的 `'-'`（`'\u002d'`）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取常量值，并在 Formattable 中对比左对齐与右对齐**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/FormattableFlags/FormattableFlagsJob092.java#LEFT_JUSTIFY-basic -->
+```java
+System.out.println("LEFT_JUSTIFY = " + FormattableFlags.LEFT_JUSTIFY);
+// => LEFT_JUSTIFY = 1
+System.out.println("二进制 = " + Integer.toBinaryString(FormattableFlags.LEFT_JUSTIFY));
+// => 二进制 = 1
+System.out.println("与 UPPERCASE 按位或 = " + (FormattableFlags.LEFT_JUSTIFY | FormattableFlags.UPPERCASE));
+// => 与 UPPERCASE 按位或 = 3
+class Pad implements Formattable {
+    @Override
+    public void formatTo(Formatter formatter, int flags, int width, int precision) {
+        StringBuilder sb = new StringBuilder("ok");
+        while (width > sb.length()) {
+            if ((flags & FormattableFlags.LEFT_JUSTIFY) != 0) {
+                sb.append(' ');
+            } else {
+                sb.insert(0, ' ');
+            }
+        }
+        formatter.format("%s", sb.toString());
+    }
+}
+Pad pad = new Pad();
+System.out.println("左对齐 %-6s: |" + String.format(Locale.ROOT, "%-6s", pad) + "|");
+// => 左对齐 %-6s: |ok    |
+System.out.println("未设置时右对齐 %6s: |" + String.format(Locale.ROOT, "%6s", pad) + "|");
+// => 未设置时右对齐 %6s: |    ok|
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +57,7 @@ public static final int LEFT_JUSTIFY
 
 ## 参见
 
-- {{Jref java.util.FormattableFlags#ALTERNATE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.FormattableFlags#UPPERCASE}} —— 同类的字段，放在一起看更清楚
-- [`FormattableFlags`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.FormattableFlags#UPPERCASE}}：转大写标志
+- {{Jref java.util.FormattableFlags#ALTERNATE}}：替代形式标志
+- {{Jref java.util.Formattable#formatTo}}：接收 flags 的方法
+- [`FormattableFlags`](../index.md)：这个类型的全部成员

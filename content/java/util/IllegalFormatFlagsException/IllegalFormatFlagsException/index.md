@@ -1,37 +1,54 @@
 ---
 title: IllegalFormatFlagsException(...)
 compat: java.util.IllegalFormatFlagsException#IllegalFormatFlagsException
-generated: true
 ---
 
 # IllegalFormatFlagsException(...)
 
-`IllegalFormatFlagsException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+用包含非法组合的格式标志集合构造异常实例。通常由格式化器在解析格式说明符失败时自动创建，也可以直接构造用来携带一组非法的标志。
 
 ```java
 public IllegalFormatFlagsException(String string)
 ```
 
-> 规范原文：Unchecked exception thrown when an illegal combination flags is given. Unless otherwise specified, passing a null argument to any method or constructor in this class will cause a NullPointerException to be thrown
+构造器保存标志字符串，由 `getFlags()` 原样返回；`getMessage()` 把它拼成 `Flags = '<标志>'` 的消息。传入 `null` 时构造器立即抛出 `NullPointerException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>包含非法组合的格式标志集合，例如 <code>"+ "</code>、<code>"-0"</code> 或 <code>"#"</code>。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `string` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/IllegalFormatFlagsException/IllegalFormatFlagsBasics.java#IllegalFormatFlagsException-ctor -->
+```java
+IllegalFormatFlagsException ctorEx = new IllegalFormatFlagsException("+ ");
+System.out.println("构造后读取 flags=" + ctorEx.getFlags());
+// => 构造后读取 flags=+ 
+System.out.println("getMessage(): " + ctorEx.getMessage());
+// => getMessage(): Flags = '+ '
+try {
+    new IllegalFormatFlagsException(null);
+} catch (NullPointerException npe) {
+    System.out.println("flags 为 null 抛: " + npe.getClass().getSimpleName());
+// => flags 为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+构造后 `getFlags()` 返回 `+ `，`getMessage()` 返回 `Flags = '+ '`；传入 `null` 抛出 `NullPointerException`。
 
 ## 版本兼容性
 
@@ -39,6 +56,6 @@ public IllegalFormatFlagsException(String string)
 
 ## 参见
 
-- {{Jref java.util.IllegalFormatFlagsException#getFlags}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IllegalFormatFlagsException#getMessage}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.IllegalFormatFlagsException#getFlags}} —— 读取构造时传入的标志集合
+- {{Jref java.util.IllegalFormatFlagsException#getMessage}} —— 把标志集合拼成诊断消息
 - [`IllegalFormatFlagsException`](../index.md) —— 这个类型的全部成员
