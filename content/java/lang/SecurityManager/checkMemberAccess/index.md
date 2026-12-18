@@ -1,39 +1,63 @@
 ---
 title: checkMemberAccess()
 compat: java.lang.SecurityManager#checkMemberAccess
-generated: true
 ---
 
 # checkMemberAccess()
 
-`SecurityManager` 的 `checkMemberAccess` 是实例方法，接收 2 个参数。
+`SecurityManager` 的 **`checkMemberAccess(Class<?> type, int which)`** 检查调用线程是否有权通过反射访问某个类的成员；没有权限时抛出 `SecurityException`。默认策略允许访问 `PUBLIC` 成员，也允许访问与调用方由同一个类加载器加载的类；其他情况调用 `checkPermission`，传入 `RuntimePermission("accessDeclaredMembers")`。
 
 ```java
 public void checkMemberAccess(Class<?> type, int which)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to access members. The default policy is to allow access to PUBLIC members, as well as access to classes that have the same class loader as the caller. In all other cases, this method calls checkPermission with the RuntimePermission("accessDeclaredMembers") permission. If this method is overridden, then a call to super.checkMemberAcce…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>type</code></dt>
-<dd>the class that reflection is to be performed on</dd>
+<dd>要执行反射访问的类；不能为 <code>null</code>。</dd>
 <dt><code>which</code></dt>
-<dd>type of access, PUBLIC or DECLARED</dd>
+<dd>访问类型，取 <code>Member.PUBLIC</code> 或 <code>Member.DECLARED</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用方没有访问该类成员的权限 | `SecurityException` |
+| `type` 为 `null` | `NullPointerException` |
+
+默认实现判断是否拒绝 `DECLARED` 访问时，依赖「被检查的调用方位于栈深度 4」这一约定：如果直接调用时栈上没有足够的调用帧，或栈上第 4 层的类加载器与 `type` 的类加载器不同，就会要求 `RuntimePermission("accessDeclaredMembers")`。正因为这种栈深度假设既脆弱又无法由运行时强制，**覆写此方法时不能再调用 `super.checkMemberAccess`**；需要检查权限时直接调用 `checkPermission`。
+
 ## 示例
 
-<!-- 示例待补 -->
+`PUBLIC` 放行、`DECLARED` 请求权限、`type` 为 `null` 抛异常：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkMemberAccess-basic -->
+```java
+SecurityManager memberSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => PUBLIC 成员默认放行，未请求权限
+    }
+};
+memberSm.checkMemberAccess(String.class, Member.PUBLIC);
+System.out.println("PUBLIC 成员默认放行，未请求权限");
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "accessDeclaredMembers")
+memberSm.checkMemberAccess(String.class, Member.DECLARED);
+try {
+    memberSm.checkMemberAccess(null, Member.PUBLIC);
+} catch (NullPointerException ex) {
+    System.out.println("clazz 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => clazz 为 null -> java.lang.NullPointerException - class can't be null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +65,6 @@ public void checkMemberAccess(Class<?> type, int which)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- `java.lang.reflect.Member.PUBLIC` 与 `java.lang.reflect.Member.DECLARED`：`which` 参数的两个取值
+- [`SecurityManager`](../index.md)：这个类型的全部成员

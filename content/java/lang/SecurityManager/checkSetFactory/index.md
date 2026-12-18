@@ -1,28 +1,44 @@
 ---
 title: checkSetFactory()
 compat: java.lang.SecurityManager#checkSetFactory
-generated: true
 ---
 
 # checkSetFactory()
 
-`SecurityManager` 的 `checkSetFactory` 是实例方法，不接收参数。
+`SecurityManager` 的 **`checkSetFactory()`** 检查调用线程是否有权设置 `ServerSocket` / `Socket` 使用的套接字工厂，或 `URL` 使用的流处理器工厂；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("setFactory")`。
 
 ```java
 public void checkSetFactory()
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to set the socket factory used by ServerSocket or Socket, or the stream handler factory used by URL. This method calls checkPermission with the RuntimePermission("setFactory") permission. If you override this method, then you should make a call to super.checkSetFactory at the point the overridden method would normally throw an excepti…
-
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有设置套接字工厂或流处理器工厂的权限 | `SecurityException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkSetFactory`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的 `setFactory` 权限：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkSetFactory-basic -->
+```java
+SecurityManager factorySm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "setFactory")
+    }
+};
+factorySm.checkSetFactory();
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,6 @@ public void checkSetFactory()
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkCreateClassLoader}}：另一项检查全局可替换组件的操作
+- [`SecurityManager`](../index.md)：这个类型的全部成员

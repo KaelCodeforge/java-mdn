@@ -1,37 +1,65 @@
 ---
 title: checkSecurityAccess()
 compat: java.lang.SecurityManager#checkSecurityAccess
-generated: true
 ---
 
 # checkSecurityAccess()
 
-`SecurityManager` 的 `checkSecurityAccess` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkSecurityAccess(String target)`** 判断指定目标名的安全权限（`SecurityPermission`）应被授予还是拒绝：允许时静默返回，拒绝时抛出 `SecurityException`。实现会为给定目标名创建一个 `SecurityPermission` 对象，并把它交给 `checkPermission`。可用的目标名见 `java.security.SecurityPermission` 的文档。
 
 ```java
 public void checkSecurityAccess(String target)
 ```
 
-> 规范原文：Determines whether the permission with the specified permission target name should be granted or denied. If the requested permission is allowed, this method returns quietly. If denied, a SecurityException is raised. This method creates a SecurityPermission object for the given permission target name and calls checkPermission with it. See the documentation for java.security.SecurityPermission for a…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>target</code></dt>
-<dd>the target name of the SecurityPermission</dd>
+<dd>`SecurityPermission` 的目标名；不能为 <code>null</code>，也不能是空字符串。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有所请求的安全权限 | `SecurityException` |
+| `target` 为 `null` | `NullPointerException` |
+| `target` 为空字符串 | `IllegalArgumentException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkSecurityAccess`。
+
 ## 示例
 
-<!-- 示例待补 -->
+转交的 `SecurityPermission`，以及空串和 `null` 目标名：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkSecurityAccess-basic -->
+```java
+SecurityManager securitySm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.security.SecurityPermission" "getPolicy")
+    }
+};
+securitySm.checkSecurityAccess("getPolicy");
+try {
+    securitySm.checkSecurityAccess("");
+} catch (IllegalArgumentException ex) {
+    System.out.println("target 为空串 -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => target 为空串 -> java.lang.IllegalArgumentException - name can't be empty
+}
+try {
+    securitySm.checkSecurityAccess(null);
+} catch (NullPointerException ex) {
+    System.out.println("target 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => target 为 null -> java.lang.NullPointerException - name can't be null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +67,6 @@ public void checkSecurityAccess(String target)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkPropertiesAccess}}：另一项以权限对象做检查的方法
+- [`SecurityManager`](../index.md)：这个类型的全部成员

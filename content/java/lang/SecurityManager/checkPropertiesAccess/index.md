@@ -1,28 +1,44 @@
 ---
 title: checkPropertiesAccess()
 compat: java.lang.SecurityManager#checkPropertiesAccess
-generated: true
 ---
 
 # checkPropertiesAccess()
 
-`SecurityManager` 的 `checkPropertiesAccess` 是实例方法，不接收参数。
+`SecurityManager` 的 **`checkPropertiesAccess()`** 检查调用线程是否有权访问或修改系统属性；没有权限时抛出 `SecurityException`。`System.getProperties` 与 `System.setProperties` 会用到这项检查。默认实现调用 `checkPermission`，传入 `PropertyPermission("*", "read,write")`，即同时要求读取和写入全部属性。
 
 ```java
 public void checkPropertiesAccess()
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to access or modify the system properties. This method is used by the getProperties and setProperties methods of class System. This method calls checkPermission with the PropertyPermission("*", "read,write") permission. If you override this method, then you should make a call to super.checkPropertiesAccess at the point the overridden…
-
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有访问或修改系统属性的权限 | `SecurityException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkPropertiesAccess`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的 `PropertyPermission("*", "read,write")` 权限：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkPropertiesAccess-basic -->
+```java
+SecurityManager propsSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.util.PropertyPermission" "*" "read,write")
+    }
+};
+propsSm.checkPropertiesAccess();
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,6 @@ public void checkPropertiesAccess()
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPropertyAccess}}：只检查读取单个属性
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- [`SecurityManager`](../index.md)：这个类型的全部成员

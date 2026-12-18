@@ -1,12 +1,11 @@
 ---
 title: lastKey()
 compat: java.util.TreeMap#lastKey
-generated: true
 ---
 
 # lastKey()
 
-`TreeMap` 的 `lastKey` 是实例方法，不接收参数，返回 `K`。
+`TreeMap` 的 **`lastKey()`** 返回当前映射中**最大**的键，也就是按键的排序顺序排在最后的那一个。它只读不删，适合在已排序的键里取右端点。
 
 ```java
 public K lastKey()
@@ -14,19 +13,50 @@ public K lastKey()
 
 ## 返回值
 
-返回 `K`。
+最后一个（最大）键，类型是 `K`。返回的是 map 中保存的**键对象本身**，不是副本，也不会改动映射。
+
+map 为空时没有「最大键」，抛出 `NoSuchElementException`。
+
+| 情况 | 行为 |
+|---|---|
+| 非空 map | 返回排序后最后一个键 |
+| 空 map | 抛 `NoSuchElementException` |
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| map 为空，没有最后一个键 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+取出排序后最大的键：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeMap/TreeMapNavigable.java#lastKey-basic -->
+```java
+TreeMap<String, Integer> lastMap = new TreeMap<String, Integer>();
+lastMap.put("apple", 1);
+lastMap.put("cherry", 3);
+lastMap.put("banana", 2);
+System.out.println("lastKey -> " + lastMap.lastKey());
+// => lastKey -> cherry
+System.out.println("按 key 排序后的全部键 -> " + lastMap.keySet());
+// => 按 key 排序后的全部键 -> [apple, banana, cherry]
+```
+<!-- /doctest -->
+
+空 map 调用时抛 `NoSuchElementException`：
+
+<!-- doctest java/util/TreeMap/TreeMapNavigable.java#lastKey-empty -->
+```java
+try {
+    new TreeMap<String, Integer>().lastKey();
+} catch (NoSuchElementException ex) {
+    System.out.println("空 map 调 lastKey -> " + ex.getClass().getName());
+// => 空 map 调 lastKey -> java.util.NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +64,7 @@ public K lastKey()
 
 ## 参见
 
-- {{Jref java.util.TreeMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
-- [`TreeMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.TreeMap#firstKey}}：取最小的键，与 `lastKey` 对称
+- {{Jref java.util.TreeMap#lastEntry}}：取最大键对应的键值对，不删除
+- {{Jref java.util.TreeMap#pollLastEntry}}：取出并**删除**最大键的条目
+- [`TreeMap`](../index.md)：这个类型的全部成员

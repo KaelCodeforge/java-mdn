@@ -1,28 +1,30 @@
 ---
 title: peekLast()
 compat: java.util.LinkedList#peekLast
-generated: true
 ---
 
 # peekLast()
 
-`LinkedList` 的 `peekLast` 是实例方法，不接收参数，返回 `E`。
+`LinkedList.peekLast` 返回链表的最后一个元素，但不会移除它；链表为空时返回 `null`。它是 `Deque` 接口的查询方法，与 `getLast()` 相比，空链表时不会抛异常。
 
 ```java
 public E peekLast()
 ```
 
-> 规范原文：Retrieves, but does not remove, the last element of this list, or returns null if this list is empty
-
 ## 返回值
 
-the last element of this list, or null if this list is empty
+返回 `E`：链表的最后一个元素，元素保留在链表中；链表为空时返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**返回最后一个元素；空链表返回 `null`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#peekLast -->
+```java
+System.out.println("peekLast(): " + peekable2.peekLast() + "，空列表: " + new LinkedList<String>().peekLast());
+// => peekLast(): 乙，空列表: null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +32,8 @@ the last element of this list, or null if this list is empty
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- [`LinkedList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.LinkedList#peekFirst}}：查看第一个元素
+- {{Jref java.util.LinkedList#peek}}：查看头部元素
+- {{Jref java.util.LinkedList#getLast}}：空链表时抛异常的尾部查询
+- {{Jref java.util.LinkedList#offerLast}}：在尾部插入元素
+- [`LinkedList`](../index.md)：这个类型的全部成员

@@ -1,28 +1,44 @@
 ---
 title: checkCreateClassLoader()
 compat: java.lang.SecurityManager#checkCreateClassLoader
-generated: true
 ---
 
 # checkCreateClassLoader()
 
-`SecurityManager` 的 `checkCreateClassLoader` 是实例方法，不接收参数。
+`SecurityManager` 的 **`checkCreateClassLoader()`** 检查调用线程是否有权创建新的类加载器；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("createClassLoader")`。
 
 ```java
 public void checkCreateClassLoader()
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to create a new class loader. This method calls checkPermission with the RuntimePermission("createClassLoader") permission. If you override this method, then you should make a call to super.checkCreateClassLoader at the point the overridden method would normally throw an exception
-
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有创建类加载器的权限 | `SecurityException` |
+
+`ClassLoader` 的构造器会触发这项检查。覆写此方法时，应在原本要抛异常的路径上调用 `super.checkCreateClassLoader`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的 `createClassLoader` 权限：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkCreateClassLoader-basic -->
+```java
+SecurityManager classLoaderSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "createClassLoader")
+    }
+};
+classLoaderSm.checkCreateClassLoader();
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,7 @@ public void checkCreateClassLoader()
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkPackageAccess}}：类加载时对受限包的检查
+- {{Jref java.lang.SecurityManager#checkPackageDefinition}}：类加载时定义类的包检查
+- [`SecurityManager`](../index.md)：这个类型的全部成员

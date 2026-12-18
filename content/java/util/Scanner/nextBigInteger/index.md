@@ -1,48 +1,71 @@
 ---
 title: nextBigInteger()
 compat: java.util.Scanner#nextBigInteger
-generated: true
 ---
 
 # nextBigInteger()
 
-`Scanner` 的 `nextBigInteger` 是实例方法，返回 `BigInteger`，共 2 个重载。
+`Scanner` 的 **`nextBigInteger`** 把输入的下一个 token 扫描为 `BigInteger`，可以按默认进制或指定进制解释。
 
 ```java
 public BigInteger nextBigInteger()
 public BigInteger nextBigInteger(int radix)
 ```
 
-> 规范原文：Scans the next token of the input as a java.math.BigInteger BigInteger. An invocation of this method of the form nextBigInteger() behaves in exactly the same way as the invocation nextBigInteger(radix), where radix is the default radix of this scanner
-
-> 其余重载：Scans the next token of the input as a java.math.BigInteger BigInteger. If the next token matches the &lt;a href="#Integer-regex"&gt;Integer&lt;/a&gt; regular expression defined above then the token is converted into a BigInteger value as if by removing all group separators, mapping non-ASCII digits…
+无参版本等价于用扫描器的默认进制调用带进制版本。如果下一个 token 匹配 `Integer` 正则表达式，会把 token 去掉所有分组分隔符、通过 `Character.digit` 把非 ASCII 数字映射成 ASCII 数字，再传给 `BigInteger(String, int)` 构造器并指定进制，得到值后让扫描器越过匹配到的输入。token 无法解释为整数时扫描器不会越过该 token。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>radix</code></dt>
-<dd>the radix used to interpret the token</dd>
+<dd>解释 token 时使用的进制。</dd>
 </dl>
 
 ## 返回值
 
-the BigInteger scanned from the input
+返回从输入扫描得到的 `BigInteger`。token 不匹配整数格式时抛 `InputMismatchException`，输入耗尽时抛 `NoSuchElementException`，扫描器已关闭时抛 `IllegalStateException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the next token does not match the Integer regular expression, or is… | `InputMismatchException` |
-| if the input is exhausted | `NoSuchElementException` |
-| if this scanner is closed | `IllegalStateException` |
+| 下一个 token 不匹配 `Integer` 正则表达式，或超出范围 | `InputMismatchException` |
+| 输入已经耗尽 | `NoSuchElementException` |
+| 扫描器已经关闭 | `IllegalStateException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**默认十进制、十六进制与异常**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob027.java#nextBigInteger-basic -->
+```java
+Scanner bigIntNext = new Scanner("123456789012345678901234567890 ff xyz");
+System.out.println("默认十进制: " + bigIntNext.nextBigInteger());
+// => 默认十进制: 123456789012345678901234567890
+System.out.println("十六进制 ff: " + bigIntNext.nextBigInteger(16));
+// => 十六进制 ff: 255
+try {
+    bigIntNext.nextBigInteger();
+} catch (InputMismatchException e) {
+    System.out.println("非整数: " + e.getClass().getSimpleName());
+// => 非整数: InputMismatchException
+}
+try {
+    new Scanner("").nextBigInteger();
+} catch (NoSuchElementException e) {
+    System.out.println("输入耗尽: " + e.getClass().getSimpleName());
+// => 输入耗尽: NoSuchElementException
+}
+Scanner closedBigInt = new Scanner("1");
+closedBigInt.close();
+try {
+    closedBigInt.nextBigInteger();
+} catch (IllegalStateException e) {
+    System.out.println("关闭后: " + e.getClass().getSimpleName());
+// => 关闭后: IllegalStateException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -50,6 +73,7 @@ the BigInteger scanned from the input
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#hasNextBigInteger}} —— 判断下一个 token 是否为 `BigInteger`
+- {{Jref java.util.Scanner#nextLong}} —— 读取 `long`
+- {{Jref java.util.Scanner#nextBigDecimal}} —— 读取 `BigDecimal`
 - [`Scanner`](../index.md) —— 这个类型的全部成员

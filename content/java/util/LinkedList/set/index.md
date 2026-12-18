@@ -1,45 +1,74 @@
 ---
 title: set()
 compat: java.util.LinkedList#set
-generated: true
 ---
 
 # set()
 
-`LinkedList` 的 `set` 是实例方法，接收 2 个参数，返回 `E`。
+把列表中指定位置的元素替换为给定的元素，并返回该位置上原来的元素。
 
 ```java
 public E set(int index, E element)
 ```
 
-> 规范原文：Replaces the element at the specified position in this list with the specified element
+`set` 只替换值，不改变列表长度，也不移动其他元素。它是 `List.set` 约定的实现：要获得「先取旧值再换新值」的效果，直接使用它的返回值即可，不需要先 `get` 再 `set`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>index of the element to replace</dd>
+<dd>要替换的元素的下标，有效范围是 0 到 size() - 1。</dd>
 <dt><code>element</code></dt>
-<dd>element to be stored at the specified position</dd>
+<dd>要存入指定位置的新元素。</dd>
 </dl>
 
 ## 返回值
 
-the element previously at the specified position
+返回原先位于指定下标处的元素（被替换下来的旧值）。下标越界时不返回，直接抛 `IndexOutOfBoundsException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `IndexOutOfBoundsException` |
+| 下标越界（`index < 0` 或 `index >= size()`） | `IndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#set-basic -->
+```java
+LinkedList<String> list10 = new LinkedList<>(Arrays.asList("a", "b", "c"));
+System.out.println("set(1, \"B\") 返回旧值 = " + list10.set(1, "B"));
+// => set(1, "B") 返回旧值 = b
+System.out.println("设置后 = " + list10);
+// => 设置后 = [a, B, c]
+System.out.println("set(0, \"A\") 返回旧值 = " + list10.set(0, "A"));
+// => set(0, "A") 返回旧值 = a
+System.out.println("设置后 = " + list10);
+// => 设置后 = [A, B, c]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+下标越界时：
+
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#set-oob -->
+```java
+LinkedList<String> list11 = new LinkedList<>(Arrays.asList("a", "b"));
+try {
+    list11.set(2, "x");
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("set(2, \"x\") -> " + e.getClass().getName() + ": " + e.getMessage());
+// => set(2, "x") -> java.lang.IndexOutOfBoundsException: Index: 2, Size: 2
+}
+try {
+    list11.set(-1, "x");
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("set(-1, \"x\") -> " + e.getClass().getName() + ": " + e.getMessage());
+// => set(-1, "x") -> java.lang.IndexOutOfBoundsException: Index: -1, Size: 2
+}
+System.out.println("列表未变 = " + list11);
+// => 列表未变 = [a, b]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -47,6 +76,7 @@ the element previously at the specified position
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.LinkedList#get}}：只读取指定位置的元素
+- {{Jref java.util.LinkedList#add-int-T}}：在指定位置插入新元素
+- {{Jref java.util.LinkedList#remove-int}}：删除指定位置的元素
 - [`LinkedList`](../index.md) —— 这个类型的全部成员

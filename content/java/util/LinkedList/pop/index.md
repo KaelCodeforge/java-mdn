@@ -1,34 +1,57 @@
 ---
 title: pop()
 compat: java.util.LinkedList#pop
-generated: true
 ---
 
 # pop()
 
-`LinkedList` 的 `pop` 是实例方法，不接收参数，返回 `E`。
+从列表所表示的**栈**里弹出一个元素：移除并返回列表的第一个元素（也就是栈顶）。它等价于调用 `removeFirst()`。
 
 ```java
 public E pop()
 ```
 
-> 规范原文：Pops an element from the stack represented by this list. In other words, removes and returns the first element of this list. This method is equivalent to #removeFirst()
+配合 `push(E)` 可以把 `LinkedList` 当栈用：`push` 往头部放，`pop` 从头部取，后进先出。与 `poll()` / `pollFirst()` 不同，**空列表调用 `pop()` 会抛异常**，因为它遵循的是 `Deque` 对栈操作的约定：栈为空就是错误。
 
 ## 返回值
 
-the element at the front of this list (which is the top of the stack represented by this list)
+返回被移除的第一个元素，即列表前端、也就是这个列表所表示的栈的栈顶。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this list is empty | `NoSuchElementException` |
+| 列表为空（没有元素可弹出） | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#pop-basic -->
+```java
+LinkedList<String> stack = new LinkedList<>();
+stack.push("first");
+stack.push("second");
+System.out.println("栈内容（栈顶在前）= " + stack);
+// => 栈内容（栈顶在前）= [second, first]
+System.out.println("pop() = " + stack.pop());
+// => pop() = second
+System.out.println("pop() 之后 = " + stack);
+// => pop() 之后 = [first]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+空栈时：
+
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#pop-empty -->
+```java
+LinkedList<String> emptyStack = new LinkedList<>();
+try {
+    emptyStack.pop();
+} catch (NoSuchElementException e) {
+    System.out.println("空栈 pop() -> " + e.getClass().getName());
+// => 空栈 pop() -> java.util.NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +59,7 @@ the element at the front of this list (which is the top of the stack represented
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.LinkedList#push}}：入栈，把元素放到列表头部
+- {{Jref java.util.LinkedList#removeFirst}}：`pop()` 等价的内部实现
+- {{Jref java.util.LinkedList#poll}}：空列表时返回 `null`，不抛异常
 - [`LinkedList`](../index.md) —— 这个类型的全部成员

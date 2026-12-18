@@ -1,37 +1,38 @@
 ---
 title: contains()
 compat: java.util.LinkedList#contains
-generated: true
 ---
 
 # contains()
 
-`LinkedList` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
+`LinkedList.contains` 判断链表是否包含指定元素。更正式地说：当且仅当链表中至少存在一个元素 `e` 满足 `(object == null ? e == null : object.equals(e))` 时返回 `true`。查找从头到尾线性扫描，比较用的是 `equals` 而不是 `==`，并正确处理 `null`。
 
 ```java
 public boolean contains(Object object)
 ```
 
-> 规范原文：Returns true if this list contains the specified element. More formally, returns true if and only if this list contains at least one element e such that (o==null ? e==null : o.equals(e))
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>element whose presence in this list is to be tested</dd>
+<dd>要在链表中检查是否存在的元素，允许为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if this list contains the specified element
+返回 `boolean`：链表中存在与该参数相等的元素时返回 `true`，否则返回 `false`。链表为空或参数不在链表中时返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**按 <code>equals</code> 比较；链表里有 <code>null</code> 时 <code>contains(null)</code> 返回 <code>true</code>**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#contains -->
+```java
+LinkedList<String> has = new LinkedList<String>(Arrays.asList("甲", "乙", null));
+System.out.println("contains(乙): " + has.contains("乙") + "，contains(丙): " + has.contains("丙") + "，contains(null): " + has.contains(null));
+// => contains(乙): true，contains(丙): false，contains(null): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +40,7 @@ true if this list contains the specified element
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- [`LinkedList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.LinkedList#indexOf}}：返回元素第一次出现的下标
+- {{Jref java.util.LinkedList#lastIndexOf}}：返回元素最后一次出现的下标
+- {{Jref java.util.LinkedList#remove-Object}}：移除第一个相等的元素
+- [`LinkedList`](../index.md)：这个类型的全部成员

@@ -1,28 +1,55 @@
 ---
 title: checkSystemClipboardAccess()
 compat: java.lang.SecurityManager#checkSystemClipboardAccess
-generated: true
 ---
 
 # checkSystemClipboardAccess()
 
-`SecurityManager` 的 `checkSystemClipboardAccess` 是实例方法，不接收参数。
+`SecurityManager.checkSystemClipboardAccess` 检查调用线程是否有权访问系统剪贴板。允许时安静返回，无权时抛出 `SecurityException`。它只负责权限判断，并不会真的去读写剪贴板。
 
 ```java
 public void checkSystemClipboardAccess()
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to access the system clipboard. This method calls checkPermission with the AWTPermission("accessClipboard") permission. In the case of subset Profiles of Java SE that do not include the java.awt package, checkPermission is instead called to check the permission java.security.AllPermission. If you override this method, then you should…
+默认实现调用 `checkPermission(new AWTPermission("accessClipboard"))`；在不包含 `java.awt` 的精简 Profile 中改为检查 `java.security.AllPermission`。如果子类重写了这个方法，应在原本要抛异常的位置调用 `super.checkSystemClipboardAccess()`，让父类的权限检查仍然生效。
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有访问系统剪贴板的权限 | `SecurityException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+**权限检查通过：正常返回，并观察到底层调用的权限**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#checkSystemClipboardAccess-allowed -->
+```java
+Probe pClipAllow = new Probe();
+pClipAllow.checkSystemClipboardAccess();
+System.out.println("允许时正常返回，检查的权限: " + pClipAllow.lastPermission);
+// => 允许时正常返回，检查的权限: AWTPermission(accessClipboard)
+```
+<!-- /doctest -->
+
+**权限被拒绝：`checkPermission` 抛出的 `SecurityException` 直接向外传播**
+
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#checkSystemClipboardAccess-denied -->
+```java
+Probe denyClip = new Probe();
+denyClip.denyClipboard = true;
+try {
+    denyClip.checkSystemClipboardAccess();
+} catch (SecurityException e) {
+    System.out.println("拒绝剪贴板访问抛出: " + e.getMessage());
+// => 拒绝剪贴板访问抛出: 拒绝 accessClipboard
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +57,7 @@ public void checkSystemClipboardAccess()
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkAwtEventQueueAccess}}：检查是否可访问 AWT 事件队列
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：直接执行权限检查的通用入口
+- {{Jref java.lang.SecurityManager#getSecurityContext}}：先保存当前安全上下文，稍后再做检查
+- [`SecurityManager`](../index.md)：这个类型的全部成员

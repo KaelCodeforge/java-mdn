@@ -1,28 +1,34 @@
 ---
 title: MAX_EXPONENT
 compat: java.lang.Double#MAX_EXPONENT
-generated: true
 ---
 
 # MAX_EXPONENT
 
-`Double` 的 `MAX_EXPONENT` 字段，类型 `int`，不可变，属于类本身。
+`Double.MAX_EXPONENT` 是有限的 `double` 变量能拥有的**最大指数**，值为 `1023`，等于 `Math.getExponent(Double.MAX_VALUE)`。
 
 ```java
 public static final int MAX_EXPONENT
 ```
 
-> 规范原文：A constant holding the smallest positive nonzero value of type double, 2&lt;sup&gt;-1074&lt;/sup&gt;. It is equal to the hexadecimal floating-point literal 0x0.0000000000001P-1022 and also equal to Double.longBitsToDouble(0x1L)
+它对应 IEEE 754 `double` 阶码字段的偏置后的最大值。解码 `doubleToLongBits` 得到的位模式、自己实现浮点拆装时，用它作为指数上下界（另一端是 `MIN_EXPONENT`）。
 
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，`static final`，值为 `1023`，等于 `Math.getExponent(Double.MAX_VALUE)`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Double/DoubleJob31.java#field-max-exponent -->
+```java
+System.out.println("Double.MAX_EXPONENT = " + Double.MAX_EXPONENT);
+// => Double.MAX_EXPONENT = 1023
+System.out.println("Math.getExponent(Double.MAX_VALUE) = " + Math.getExponent(Double.MAX_VALUE));
+// => Math.getExponent(Double.MAX_VALUE) = 1023
+System.out.println("两者相等: " + (Double.MAX_EXPONENT == Math.getExponent(Double.MAX_VALUE)));
+// => 两者相等: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,7 @@ public static final int MAX_EXPONENT
 
 ## 参见
 
-- {{Jref java.lang.Double#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Double#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Double#MIN_EXPONENT}}：规格化 `double` 的最小指数
+- {{Jref java.lang.Double#MAX_VALUE}}：该指数下能表示的最大有限值
+- {{Jref java.lang.Double#doubleToLongBits}}：指数位在 `long` 位模式中的位置
 - [`Double`](../index.md) —— 这个类型的全部成员

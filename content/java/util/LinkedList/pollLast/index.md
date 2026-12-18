@@ -1,28 +1,38 @@
 ---
 title: pollLast()
 compat: java.util.LinkedList#pollLast
-generated: true
 ---
 
 # pollLast()
 
-`LinkedList` 的 `pollLast` 是实例方法，不接收参数，返回 `E`。
+检索并移除列表的最后一个元素；列表为空时返回 `null`。它对应双端队列从队尾取元素的出队操作。
 
 ```java
 public E pollLast()
 ```
 
-> 规范原文：Retrieves and removes the last element of this list, or returns null if this list is empty
+与 `removeLast()` 的区别只在空列表：`pollLast()` 返回 `null`，`removeLast()` 抛 `NoSuchElementException`。想从队头取，用 `pollFirst()` 或 `poll()`。
 
 ## 返回值
 
-the last element of this list, or null if this list is empty
+返回被移除的最后一个元素；列表为空时返回 `null`。
+
+列表里允许出现 `null` 元素，因此返回值是 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#pollLast-basic -->
+```java
+LinkedList<String> list2 = new LinkedList<>(Arrays.asList("first", "middle", "last"));
+System.out.println("pollLast() = " + list2.pollLast());
+// => pollLast() = last
+System.out.println("之后 = " + list2);
+// => 之后 = [first, middle]
+LinkedList<String> empty2 = new LinkedList<>();
+System.out.println("空列表 pollLast() = " + empty2.pollLast());
+// => 空列表 pollLast() = null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ the last element of this list, or null if this list is empty
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.LinkedList#pollFirst}}：移除并返回第一个元素
+- {{Jref java.util.LinkedList#peekLast}}：只看最后一个元素，不删除
+- {{Jref java.util.LinkedList#removeLast}}：空列表时抛异常
 - [`LinkedList`](../index.md) —— 这个类型的全部成员

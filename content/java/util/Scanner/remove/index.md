@@ -1,18 +1,17 @@
 ---
 title: remove()
 compat: java.util.Scanner#remove
-generated: true
 ---
 
 # remove()
 
-`Scanner` 的 `remove` 是实例方法，不接收参数。
+`Scanner` 的 **`remove`** 在它实现的 `Iterator` 中不支持移除操作，调用它一定抛出 `UnsupportedOperationException`。
 
 ```java
 public void remove()
 ```
 
-> 规范原文：The remove operation is not supported by this implementation of Iterator
+`Scanner` 实现了 `Iterator<String>`，但它的 `remove` 没有对应的移除语义，所以这是 `Iterator` 的可选操作中「不支持」的那一种。
 
 ## 返回值
 
@@ -22,13 +21,27 @@ public void remove()
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this method is invoked | `UnsupportedOperationException` |
+| 每次调用本方法 | `UnsupportedOperationException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**调用 remove 总是抛异常**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob028.java#remove-basic -->
+```java
+Scanner removeScanner = new Scanner("a b");
+System.out.println("先读一个 token -> " + removeScanner.next());
+// => 先读一个 token -> a
+try {
+    removeScanner.remove();
+} catch (UnsupportedOperationException e) {
+    System.out.println("remove() -> " + e.getClass().getSimpleName());
+// => remove() -> UnsupportedOperationException
+}
+System.out.println("后面的 token 仍可读 -> " + removeScanner.next());
+// => 后面的 token 仍可读 -> b
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +49,5 @@ public void remove()
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#next}} —— 读取下一个 token
 - [`Scanner`](../index.md) —— 这个类型的全部成员

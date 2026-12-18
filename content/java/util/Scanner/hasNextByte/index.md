@@ -1,46 +1,76 @@
 ---
 title: hasNextByte()
 compat: java.util.Scanner#hasNextByte
-generated: true
 ---
 
 # hasNextByte()
 
-`Scanner` 的 `hasNextByte` 是实例方法，返回 `boolean`，共 2 个重载。
+`Scanner` 的 **`hasNextByte`** 判断下一个 token 能否按 `nextByte` 的方式解释为 `byte`，可以按默认进制或指定进制判断。
 
 ```java
 public boolean hasNextByte()
 public boolean hasNextByte(int radix)
 ```
 
-> 规范原文：Returns true if the next token in this scanner's input can be interpreted as a byte value in the default radix using the #nextByte method. The scanner does not advance past any input
-
-> 其余重载：Returns true if the next token in this scanner's input can be interpreted as a byte value in the specified radix using the #nextByte method. The scanner does not advance past any input
+无参版本使用扫描器的默认进制；带 `radix` 的版本用指定进制解释下一个 token。超出 `byte` 范围的值（例如 `128`）也会被判为不合法。扫描器**不会前进**越过任何输入。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>radix</code></dt>
-<dd>the radix used to interpret the token as a byte value</dd>
+<dd>把 token 解释为 <code>byte</code> 值时使用的进制。</dd>
 </dl>
 
 ## 返回值
 
-true if and only if this scanner's next token is a valid byte value
+返回 `boolean`：当且仅当下一个 token 在相应进制下是合法的 `byte` 值时返回 `true`，否则返回 `false`。调用不会消费输入。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this scanner is closed | `IllegalStateException` |
+| 扫描器已经关闭 | `IllegalStateException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**边界值、越界值与十六进制**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob027.java#hasNextByte-basic -->
+```java
+Scanner byteScanner = new Scanner("127 -128 128 7f");
+System.out.println("127: " + byteScanner.hasNextByte());
+// => 127: true
+System.out.println("nextByte: " + byteScanner.nextByte());
+// => nextByte: 127
+System.out.println("-128: " + byteScanner.hasNextByte());
+// => -128: true
+System.out.println("nextByte: " + byteScanner.nextByte());
+// => nextByte: -128
+System.out.println("128: " + byteScanner.hasNextByte());
+// => 128: false
+System.out.println("跳过 128: " + byteScanner.next());
+// => 跳过 128: 128
+System.out.println("十六进制 7f: " + byteScanner.hasNextByte(16));
+// => 十六进制 7f: true
+System.out.println("nextByte(16): " + byteScanner.nextByte(16));
+// => nextByte(16): 127
+```
+<!-- /doctest -->
+
+**关闭后调用**
+
+<!-- doctest java/util/Scanner/ScannerJob027.java#hasNextByte-closed -->
+```java
+Scanner closedByte = new Scanner("1");
+closedByte.close();
+try {
+    closedByte.hasNextByte();
+} catch (IllegalStateException e) {
+    System.out.println("关闭后: " + e.getClass().getSimpleName());
+// => 关闭后: IllegalStateException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +78,7 @@ true if and only if this scanner's next token is a valid byte value
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#nextByte}} —— 把下一个 token 读成 `byte`
+- {{Jref java.util.Scanner#hasNextShort}} —— 判断下一个 token 是否为 `short`
+- {{Jref java.util.Scanner#hasNextInt}} —— 判断下一个 token 是否为 `int`
 - [`Scanner`](../index.md) —— 这个类型的全部成员

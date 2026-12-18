@@ -1,28 +1,34 @@
 ---
 title: inCheck
 compat: java.lang.SecurityManager#inCheck
-generated: true
 ---
 
 # inCheck
 
-`SecurityManager` 的 `inCheck` 字段，类型 `boolean`。
+`SecurityManager.inCheck` 是受保护的 `boolean` 字段，表示当前是否正在执行安全检查：正在检查时为 `true`，否则为 `false`。它是留给 `SecurityManager` 子类（尤其是旧式自行编写 `check` 方法的安全管理器）使用的状态标记，由子类负责维护；基类自身不会自动改写它。
 
 ```java
 protected boolean inCheck
 ```
 
-> 规范原文：The security manager is a class that allows applications to implement a security policy. It allows an application to determine, before performing a possibly unsafe or sensitive operation, what the operation is and whether it is being attempted in a security context that allows the operation to be performed. The application can allow or disallow the operation. The SecurityManager class contains man…
-
 ## 字段值
 
-类型 `boolean`。
+类型 `boolean`，默认 `false`。子类可以在进入自己的检查逻辑时把它置为 `true`、检查结束后恢复，其他代码则通过 `getInCheck()` 读取它，判断自己是否正处在某次安全检查之中。
 
 ## 示例
 
-<!-- 示例待补 -->
+**默认 `false`；子类在 `checkPermission` 期间把它置为 `true`，结束后恢复为 `false`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#inCheck -->
+```java
+Probe pField = new Probe();
+System.out.println("初始 inCheck: " + pField.readInCheck());
+// => 初始 inCheck: false
+pField.checkWrite("probe.txt");
+System.out.println("checkPermission 执行期间 getInCheck(): " + pField.observedInCheck + "，结束后 inCheck: " + pField.readInCheck());
+// => checkPermission 执行期间 getInCheck(): true，结束后 inCheck: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ protected boolean inCheck
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#SecurityManager}} —— 同类的构造器，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#getInCheck}}：返回这个字段当前的值
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：直接执行权限检查的通用入口
+- [`SecurityManager`](../index.md)：这个类型的全部成员

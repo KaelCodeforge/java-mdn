@@ -1,37 +1,40 @@
 ---
 title: inClass()
 compat: java.lang.SecurityManager#inClass
-generated: true
 ---
 
 # inClass()
 
-`SecurityManager` 的 `inClass` 是实例方法，接收 1 个参数，返回 `boolean`。
+`SecurityManager.inClass` 测试执行栈上是否存在来自指定类的方法，也就是判断某个类的代码是否正处在当前调用链中。它把 `classDepth` 的结果包装成布尔值，语义上等价于 `classDepth(name) >= 0`。
 
 ```java
 protected boolean inClass(String name)
 ```
 
-> 规范原文：Tests if a method from a class with the specified name is on the execution stack
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>the fully qualified name of the class</dd>
+<dd>要查找的类的全限定名，例如 <code>java.io.File</code> 或调用方自己的完整类名。</dd>
 </dl>
 
 ## 返回值
 
-true if a method from a class with the specified name is on the execution stack; false otherwise
+返回 `boolean`：执行栈上存在来自指定名称类的方法时返回 `true`；栈上没有这个类的任何栈帧时返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**本类在调用栈上返回 `true`，不存在的类返回 `false`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#inClass -->
+```java
+Probe pInClass = new Probe();
+System.out.println("inClass(本类全名): " + pInClass.probeInClass(SecurityManagerJob030.class.getName()));
+// => inClass(本类全名): true
+System.out.println("inClass(不存在的类): " + pInClass.probeInClass("no.such.Example"));
+// => inClass(不存在的类): false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +42,7 @@ true if a method from a class with the specified name is on the execution stack;
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#classDepth}}：返回指定类在栈上的具体深度
+- {{Jref java.lang.SecurityManager#getClassContext}}：返回整个执行栈的类数组
+- {{Jref java.lang.SecurityManager#inClassLoader}}：判断栈上是否存在类加载器加载的类
+- [`SecurityManager`](../index.md)：这个类型的全部成员

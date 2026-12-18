@@ -1,28 +1,37 @@
 ---
 title: POSITIVE_INFINITY
 compat: java.lang.Double#POSITIVE_INFINITY
-generated: true
 ---
 
 # POSITIVE_INFINITY
 
-`Double` 的 `POSITIVE_INFINITY` 字段，类型 `double`，不可变，属于类本身。
+`Double.POSITIVE_INFINITY` 是 `double` 类型的**正无穷大**常量，等于 `1.0 / 0.0`，也等于 `Double.longBitsToDouble(0x7ff0000000000000L)`。
 
 ```java
 public static final double POSITIVE_INFINITY
 ```
 
-> 规范原文：The Double class wraps a value of the primitive type double in an object. An object of type Double contains a single field whose type is double. In addition, this class provides several methods for converting a double to a String and a String to a double, as well as other constants and methods useful when dealing with a double
+当正数运算结果超出 `MAX_VALUE` 能表示的范围时（例如 `Double.MAX_VALUE * 2`），按 IEEE 754 规则溢出为正无穷。它比任何有限 `double` 都大；`Double.isInfinite(x)` 对它为 `true`，`Double.isNaN(x)` 为 `false`。注意 `0.0 / 0.0` 的结果不是无穷而是 `NaN`。
 
 ## 字段值
 
-类型 `double`。标记为 `final`，赋值后不再改变。
+类型 `double`，`static final`，值为 `Infinity`（等价于 `1.0 / 0.0`，位模式 `0x7ff0000000000000L`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Double/DoubleJob31.java#field-positive-infinity -->
+```java
+System.out.println("Double.POSITIVE_INFINITY = " + Double.POSITIVE_INFINITY);
+// => Double.POSITIVE_INFINITY = Infinity
+System.out.println("1.0 / 0.0 相等: " + (Double.POSITIVE_INFINITY == 1.0 / 0.0));
+// => 1.0 / 0.0 相等: true
+System.out.println("等于 longBitsToDouble(0x7ff0000000000000L): "
+        + (Double.POSITIVE_INFINITY == Double.longBitsToDouble(0x7ff0000000000000L)));
+// => 等于 longBitsToDouble(0x7ff0000000000000L): true
+System.out.println("Double.MAX_VALUE * 2 = " + (Double.MAX_VALUE * 2));
+// => Double.MAX_VALUE * 2 = Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,8 @@ public static final double POSITIVE_INFINITY
 
 ## 参见
 
-- {{Jref java.lang.Double#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Double#MAX_EXPONENT}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Double#NEGATIVE_INFINITY}}：负无穷大
+- {{Jref java.lang.Double#NaN}}：非数常量
+- {{Jref java.lang.Double#MAX_VALUE}}：溢出前的最大有限值
+- {{Jref java.lang.Double#isInfinite}}：判断无穷的静态方法
 - [`Double`](../index.md) —— 这个类型的全部成员

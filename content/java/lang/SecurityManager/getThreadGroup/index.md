@@ -1,28 +1,48 @@
 ---
 title: getThreadGroup()
 compat: java.lang.SecurityManager#getThreadGroup
-generated: true
 ---
 
 # getThreadGroup()
 
-`SecurityManager` 的 `getThreadGroup` 是实例方法，不接收参数，返回 `ThreadGroup`。
+`SecurityManager.getThreadGroup` 返回“此刻创建的新线程应当实例化到哪个线程组”。默认实现返回当前线程所在的线程组；具体的 `SecurityManager` 子类可以重写它，按安全策略为新线程指定合适的线程组。
 
 ```java
 public ThreadGroup getThreadGroup()
 ```
 
-> 规范原文：Returns the thread group into which to instantiate any new thread being created at the time this is being called. By default, it returns the thread group of the current thread. This should be overridden by a specific security manager to return the appropriate thread group
-
 ## 返回值
 
-ThreadGroup that new threads are instantiated into
+返回 `ThreadGroup`：新线程将被放入的线程组。默认实现返回 `Thread.currentThread().getThreadGroup()`，也就是调用这个方法时当前线程所属的线程组。
 
 ## 示例
 
-<!-- 示例待补 -->
+**默认返回当前线程的线程组**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#getThreadGroup -->
+```java
+Probe pGroup = new Probe();
+System.out.println("默认与当前线程同组: " + (pGroup.getThreadGroup() == Thread.currentThread().getThreadGroup())
+        + "，组名: " + pGroup.getThreadGroup().getName());
+// => 默认与当前线程同组: true，组名: main
+```
+<!-- /doctest -->
+
+**子类重写后返回自定义线程组**
+
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#getThreadGroup-override -->
+```java
+final ThreadGroup custom = new ThreadGroup("自定义组");
+Probe customProbe = new Probe() {
+    @Override
+    public ThreadGroup getThreadGroup() {
+        return custom;
+    }
+};
+System.out.println("重写后返回的组名: " + customProbe.getThreadGroup().getName());
+// => 重写后返回的组名: 自定义组
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +50,6 @@ ThreadGroup that new threads are instantiated into
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#SecurityManager}}：创建安全管理器时也可以受权限检查约束
+- {{Jref java.lang.SecurityManager#getSecurityContext}}：保存当前执行环境的上下文快照
+- [`SecurityManager`](../index.md)：这个类型的全部成员

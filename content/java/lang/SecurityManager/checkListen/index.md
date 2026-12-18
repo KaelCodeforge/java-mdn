@@ -1,37 +1,51 @@
 ---
 title: checkListen()
 compat: java.lang.SecurityManager#checkListen
-generated: true
 ---
 
 # checkListen()
 
-`SecurityManager` 的 `checkListen` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkListen(int port)`** 检查调用线程是否有权在指定本地端口上等待连接请求；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `SocketPermission("localhost:" + port, "listen")`。
 
 ```java
 public void checkListen(int port)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to wait for a connection request on the specified local port number. This method calls checkPermission with the SocketPermission("localhost:"+port,"listen"). If you override this method, then you should make a call to super.checkListen at the point the overridden method would normally throw an exception
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>port</code></dt>
-<dd>the local port</dd>
+<dd>本地端口号。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有监听该端口的权限 | `SecurityException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkListen`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的 `listen` 权限：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkListen-basic -->
+```java
+SecurityManager listenSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.net.SocketPermission" "localhost:8080" "listen,resolve")
+    }
+};
+listenSm.checkListen(8080);
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +53,7 @@ public void checkListen(int port)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkAccept}}：检查接受入站连接
+- {{Jref java.lang.SecurityManager#checkConnect-String-int}}：检查主动发起连接
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- [`SecurityManager`](../index.md)：这个类型的全部成员

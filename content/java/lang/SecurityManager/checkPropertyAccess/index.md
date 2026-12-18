@@ -1,37 +1,65 @@
 ---
 title: checkPropertyAccess()
 compat: java.lang.SecurityManager#checkPropertyAccess
-generated: true
 ---
 
 # checkPropertyAccess()
 
-`SecurityManager` 的 `checkPropertyAccess` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkPropertyAccess(String key)`** 检查调用线程是否有权读取指定键名的系统属性；没有权限时抛出 `SecurityException`。`System.getProperty` 会用到这项检查。默认实现调用 `checkPermission`，传入 `PropertyPermission(key, "read")`。
 
 ```java
 public void checkPropertyAccess(String key)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to access the system property with the specified key name. This method is used by the getProperty method of class System. This method calls checkPermission with the PropertyPermission(key, "read") permission. If you override this method, then you should make a call to super.checkPropertyAccess at the point the overridden method would…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>a system property key</dd>
+<dd>系统属性键名；不能为 <code>null</code>，也不能是空字符串。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有读取该系统属性的权限 | `SecurityException` |
+| `key` 为 `null` | `NullPointerException` |
+| `key` 为空字符串 | `IllegalArgumentException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkPropertyAccess`。
+
 ## 示例
 
-<!-- 示例待补 -->
+读取单个属性的检查，以及空串和 `null` 键：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkPropertyAccess-basic -->
+```java
+SecurityManager propSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.util.PropertyPermission" "java.version" "read")
+    }
+};
+propSm.checkPropertyAccess("java.version");
+try {
+    propSm.checkPropertyAccess("");
+} catch (IllegalArgumentException ex) {
+    System.out.println("key 为空串 -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => key 为空串 -> java.lang.IllegalArgumentException - name can't be empty
+}
+try {
+    propSm.checkPropertyAccess(null);
+} catch (NullPointerException ex) {
+    System.out.println("key 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => key 为 null -> java.lang.NullPointerException - name can't be null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +67,6 @@ public void checkPropertyAccess(String key)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPropertiesAccess}}：检查访问或修改全部系统属性
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- [`SecurityManager`](../index.md)：这个类型的全部成员

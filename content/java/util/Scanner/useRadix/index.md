@@ -1,43 +1,73 @@
 ---
 title: useRadix()
 compat: java.util.Scanner#useRadix
-generated: true
 ---
 
 # useRadix()
 
-`Scanner` 的 `useRadix` 是实例方法，接收 1 个参数，返回 `Scanner`。
+`Scanner` 的 **`useRadix`** 设置扫描器的默认基数（进制）。基数会影响数字匹配正则表达式如何解释后续读取的数字 token。
 
 ```java
 public Scanner useRadix(int radix)
 ```
 
-> 规范原文：Sets this scanner's default radix to the specified radix. A scanner's radix affects elements of its default number matching regular expressions; see &lt;a href= "#localized-numbers"&gt;localized numbers&lt;/a&gt; above. If the radix is less than Character.MIN_RADIX or greater than Character.MAX_RADIX, then an IllegalArgumentException is thrown. Invoking the #reset method will set the scanner's rad…
+基数初始为 10；调用 {{Jref java.util.Scanner#reset}} 会把它恢复为 10。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>radix</code></dt>
-<dd>The radix to use when scanning numbers</dd>
+<dd>解析数字时使用的基数，合法范围是 <code>Character.MIN_RADIX</code>（2）到 <code>Character.MAX_RADIX</code>（36）。</dd>
 </dl>
 
 ## 返回值
 
-this scanner
+返回这个扫描器本身（`this`），便于链式调用；返回的是原对象，不是副本。基数非法时不会返回。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if radix is out of range | `IllegalArgumentException` |
+| `radix` 小于 `Character.MIN_RADIX` 或大于 `Character.MAX_RADIX` | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**设置基数并按该基数读取数字**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob028.java#useRadix-basic -->
+```java
+Scanner useHex = new Scanner("ff");
+Scanner useHexSame = useHex.useRadix(16);
+System.out.println("useRadix() 返回自身 -> " + (useHexSame == useHex));
+// => useRadix() 返回自身 -> true
+System.out.println("radix() -> " + useHex.radix());
+// => radix() -> 16
+System.out.println("16 进制 ff -> " + useHex.nextInt());
+// => 16 进制 ff -> 255
+```
+<!-- /doctest -->
+
+**非法基数**
+
+<!-- doctest java/util/Scanner/ScannerJob028.java#useRadix-errors -->
+```java
+Scanner badRadix = new Scanner("1");
+try {
+    badRadix.useRadix(1);
+} catch (IllegalArgumentException e) {
+    System.out.println("radix=1 -> " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => radix=1 -> IllegalArgumentException，消息 radix:1
+}
+try {
+    badRadix.useRadix(37);
+} catch (IllegalArgumentException e) {
+    System.out.println("radix=37 -> " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => radix=37 -> IllegalArgumentException，消息 radix:37
+}
+System.out.println("失败后 radix() 仍是 -> " + badRadix.radix());
+// => 失败后 radix() 仍是 -> 10
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +75,6 @@ this scanner
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#radix}} —— 查看当前默认基数
+- {{Jref java.util.Scanner#reset}} —— 把基数恢复为 10
 - [`Scanner`](../index.md) —— 这个类型的全部成员

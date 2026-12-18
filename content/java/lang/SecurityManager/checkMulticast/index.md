@@ -1,42 +1,67 @@
 ---
 title: checkMulticast()
 compat: java.lang.SecurityManager#checkMulticast
-generated: true
 ---
 
 # checkMulticast()
 
-`SecurityManager` 的 `checkMulticast` 是实例方法，共 2 个重载。
+`SecurityManager` 的 **`checkMulticast`** 检查调用线程是否有权使用（加入、离开、发送、接收）IP 组播；没有权限时抛出 `SecurityException`。两个重载分别是：
+
+- `checkMulticast(java.net.InetAddress multicastAddress)`：只传组播组地址。
+- `checkMulticast(java.net.InetAddress multicastAddress, byte timeToLive)`：额外带生存时间；默认实现并不使用 `timeToLive` 参数。
 
 ```java
 public void checkMulticast(java.net.InetAddress multicastAddress)
 public void checkMulticast(java.net.InetAddress multicastAddress, byte timeToLive)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to use (join/leave/send/receive) IP multicast. This method calls checkPermission with the java.net.SocketPermission(maddr.getHostAddress(), "accept,connect") permission. If you override this method, then you should make a call to super.checkMulticast at the point the overridden method would normally throw an exception
-
-> 其余重载：Throws a SecurityException if the calling thread is not allowed to use (join/leave/send/receive) IP multicast. This method calls checkPermission with the java.net.SocketPermission(maddr.getHostAddress(), "accept,connect") permission. If you override this method, then you should make a call to super.…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>multicastAddress</code></dt>
-<dd>Internet group address to be used</dd>
+<dd>要使用的 Internet 组播组地址；不能为 <code>null</code>。</dd>
 <dt><code>timeToLive</code></dt>
-<dd>value in use, if it is multicast send. Note: this particular implementation does not use t…</dd>
+<dd>组播发送时使用的生存时间；默认实现实际上不使用这个参数。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有使用 IP 组播的权限 | `SecurityException` |
+| 地址参数为 `null` | `NullPointerException` |
+
+两个重载的默认实现相同：调用 `checkPermission`，传入 `SocketPermission(multicastAddress.getHostAddress(), "accept,connect")`。覆写此方法时，应在原本要抛异常的路径上调用 `super.checkMulticast`。
+
 ## 示例
 
-<!-- 示例待补 -->
+两个重载转交同一权限，以及地址为 `null`：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkMulticast-basic -->
+```java
+SecurityManager multicastSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.net.SocketPermission" "224.0.0.1" "connect,accept,resolve")
+    }
+};
+InetAddress multicastAddress = InetAddress.getByName("224.0.0.1");
+multicastSm.checkMulticast(multicastAddress);
+multicastSm.checkMulticast(multicastAddress, (byte) 1);
+try {
+    multicastSm.checkMulticast(null);
+} catch (NullPointerException ex) {
+    System.out.println("maddr 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => checkPermission 收到 -> ("java.net.SocketPermission" "224.0.0.1" "connect,accept,resolve")
+// => maddr 为 null -> java.lang.NullPointerException - null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +69,6 @@ public void checkMulticast(java.net.InetAddress multicastAddress, byte timeToLiv
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkListen}}：检查监听本地端口
+- [`SecurityManager`](../index.md)：这个类型的全部成员

@@ -1,26 +1,21 @@
 ---
 title: addLast()
 compat: java.util.LinkedList#addLast
-generated: true
 ---
 
 # addLast()
 
-`LinkedList` 的 `addLast` 是实例方法，接收 1 个参数。
+`LinkedList.addLast` 把指定元素追加到链表末尾，成为新的最后一个元素。它等价于 `add(E)`，同样是 `Deque` 接口的尾部添加方法：没有布尔返回值，无法添加时本应抛异常，而 `LinkedList` 允许重复元素和 `null`，所以总能加入。
 
 ```java
 public void addLast(E element)
 ```
 
-> 规范原文：Appends the specified element to the end of this list. This method is equivalent to #add
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to add</dd>
+<dd>要追加到链表末尾的元素，允许为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +24,16 @@ public void addLast(E element)
 
 ## 示例
 
-<!-- 示例待补 -->
+**在尾部追加元素**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#addLast -->
+```java
+LinkedList<String> back = new LinkedList<String>(Arrays.asList("甲", "乙"));
+back.addLast("丙");
+System.out.println("addLast(丙) 后: " + back);
+// => addLast(丙) 后: [甲, 乙, 丙]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +41,8 @@ public void addLast(E element)
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- [`LinkedList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.LinkedList#addFirst}}：在头部插入元素
+- {{Jref java.util.LinkedList#offerLast}}：带布尔返回值的尾部追加
+- {{Jref java.util.LinkedList#getLast}}：读取最后一个元素
+- {{Jref java.util.LinkedList#add-T}}：同样追加到末尾的重载
+- [`LinkedList`](../index.md)：这个类型的全部成员

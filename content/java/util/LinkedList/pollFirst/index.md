@@ -1,28 +1,38 @@
 ---
 title: pollFirst()
 compat: java.util.LinkedList#pollFirst
-generated: true
 ---
 
 # pollFirst()
 
-`LinkedList` 的 `pollFirst` 是实例方法，不接收参数，返回 `E`。
+检索并移除列表的第一个元素；列表为空时返回 `null`。这是 `Deque` 接口为双端队列定义的出队方法之一，对应从队头取元素。
 
 ```java
 public E pollFirst()
 ```
 
-> 规范原文：Retrieves and removes the first element of this list, or returns null if this list is empty
+`pollFirst()` 与 `poll()` 在 `LinkedList` 上的行为完全一致，都是移除并返回第一个节点；空列表时都不抛异常。想从队尾取，用 `pollLast()`。
 
 ## 返回值
 
-the first element of this list, or null if this list is empty
+返回被移除的第一个元素；列表为空时返回 `null`。
+
+列表里允许出现 `null` 元素，因此返回值是 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob31.java#pollFirst-basic -->
+```java
+LinkedList<String> list = new LinkedList<>(Arrays.asList("first", "middle", "last"));
+System.out.println("pollFirst() = " + list.pollFirst());
+// => pollFirst() = first
+System.out.println("之后 = " + list);
+// => 之后 = [middle, last]
+LinkedList<String> empty = new LinkedList<>();
+System.out.println("空列表 pollFirst() = " + empty.pollFirst());
+// => 空列表 pollFirst() = null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,8 @@ the first element of this list, or null if this list is empty
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.LinkedList#pollLast}}：移除并返回最后一个元素
+- {{Jref java.util.LinkedList#poll}}：队列语义的同名操作
+- {{Jref java.util.LinkedList#peekFirst}}：只看第一个元素，不删除
+- {{Jref java.util.LinkedList#removeFirst}}：空列表时抛异常
 - [`LinkedList`](../index.md) —— 这个类型的全部成员

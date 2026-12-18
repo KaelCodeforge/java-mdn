@@ -1,37 +1,53 @@
 ---
 title: checkExit()
 compat: java.lang.SecurityManager#checkExit
-generated: true
 ---
 
 # checkExit()
 
-`SecurityManager` 的 `checkExit` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkExit(int status)`** 检查调用线程是否有权以指定状态码让虚拟机停止运行；没有权限时抛出 `SecurityException`。`Runtime.exit` 会在当前安全管理器上调用它。状态码 `0` 表示成功，其他值表示各类错误。
 
 ```java
 public void checkExit(int status)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to cause the Java Virtual Machine to halt with the specified status code. This method is invoked for the current security manager by the exit method of class Runtime. A status of 0 indicates success; other values indicate various errors. This method calls checkPermission with the RuntimePermission("exitVM."+status) permission. If you…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>status</code></dt>
-<dd>the exit status</dd>
+<dd>退出状态码。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有以该状态码停止虚拟机的权限 | `SecurityException` |
+
+默认实现调用 `checkPermission`，传入 `RuntimePermission("exitVM." + status)`，状态码会拼进权限名。覆写此方法时，应在原本要抛异常的路径上调用 `super.checkExit`。
+
 ## 示例
 
-<!-- 示例待补 -->
+不同状态码产生不同名称的 `exitVM` 权限：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkExit-basic -->
+```java
+SecurityManager exitSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "exitVM.0")
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "exitVM.1")
+    }
+};
+exitSm.checkExit(0);
+exitSm.checkExit(1);
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +55,6 @@ public void checkExit(int status)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkExec}}：检查创建子进程
+- [`SecurityManager`](../index.md)：这个类型的全部成员

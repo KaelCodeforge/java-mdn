@@ -1,37 +1,38 @@
 ---
 title: offerFirst()
 compat: java.util.LinkedList#offerFirst
-generated: true
 ---
 
 # offerFirst()
 
-`LinkedList` 的 `offerFirst` 是实例方法，接收 1 个参数，返回 `boolean`。
+`LinkedList.offerFirst` 把指定元素插入链表的最前面（作为第一个元素）。它是 `Deque` 接口的头部插入方法，与 `addFirst` 的区别在于失败时返回 `false`；`LinkedList` 容量不受限，总能插入成功。
 
 ```java
 public boolean offerFirst(E element)
 ```
 
-> 规范原文：Inserts the specified element at the front of this list
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to insert</dd>
+<dd>要插入到链表头的元素，允许为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true (as specified by Deque#offerFirst)
+返回 `boolean`：按 `Deque.offerFirst` 的约定，插入成功时返回 `true`；`LinkedList` 不会因容量限制拒绝插入，所以始终返回 `true`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**在头部插入，返回 `true`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#offerFirst -->
+```java
+LinkedList<String> deque = new LinkedList<String>(Arrays.asList("乙", "丙"));
+System.out.println("offerFirst(甲) 返回: " + deque.offerFirst("甲") + "，内容: " + deque);
+// => offerFirst(甲) 返回: true，内容: [甲, 乙, 丙]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +40,8 @@ true (as specified by Deque#offerFirst)
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- [`LinkedList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.LinkedList#offerLast}}：在尾部插入
+- {{Jref java.util.LinkedList#offer}}：在尾部追加的队列风格方法
+- {{Jref java.util.LinkedList#addFirst}}：失败时抛异常的头部插入
+- {{Jref java.util.LinkedList#peekFirst}}：查看第一个元素而不移除
+- [`LinkedList`](../index.md)：这个类型的全部成员

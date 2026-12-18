@@ -1,28 +1,49 @@
 ---
 title: radix()
 compat: java.util.Scanner#radix
-generated: true
 ---
 
 # radix()
 
-`Scanner` 的 `radix` 是实例方法，不接收参数，返回 `int`。
+`Scanner` 的 **`radix`** 返回扫描器当前使用的默认基数（进制）。
 
 ```java
 public int radix()
 ```
 
-> 规范原文：Returns this scanner's default radix. A scanner's radix affects elements of its default number matching regular expressions; see &lt;a href= "#localized-numbers"&gt;localized numbers&lt;/a&gt; above
+扫描器的基数会影响其默认数字匹配正则表达式如何解析整数 token。基数初始为 10，可用 {{Jref java.util.Scanner#useRadix}} 修改，{{Jref java.util.Scanner#reset}} 会把它恢复为 10。
 
 ## 返回值
 
-the default radix of this scanner
+返回扫描器的默认基数，类型为 `int`。这是当前生效的状态值，不是新对象。
 
 ## 示例
 
-<!-- 示例待补 -->
+**查看默认基数与修改、重置后的变化**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob028.java#radix-basic -->
+```java
+Scanner radixScanner = new Scanner("10");
+System.out.println("初始 radix() -> " + radixScanner.radix());
+// => 初始 radix() -> 10
+radixScanner.useRadix(16);
+System.out.println("useRadix(16) 后 radix() -> " + radixScanner.radix());
+// => useRadix(16) 后 radix() -> 16
+radixScanner.reset();
+System.out.println("reset() 后 radix() -> " + radixScanner.radix());
+// => reset() 后 radix() -> 10
+```
+<!-- /doctest -->
+
+**基数影响数字 token 的解析**
+
+<!-- doctest java/util/Scanner/ScannerJob028.java#radix-number -->
+```java
+Scanner hexNumber = new Scanner("ff").useRadix(16);
+System.out.println("radix()=" + hexNumber.radix() + "，nextInt()=" + hexNumber.nextInt());
+// => radix()=16，nextInt()=255
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +51,6 @@ the default radix of this scanner
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#useRadix}} —— 设置默认基数
+- {{Jref java.util.Scanner#reset}} —— 把基数恢复为 10
 - [`Scanner`](../index.md) —— 这个类型的全部成员

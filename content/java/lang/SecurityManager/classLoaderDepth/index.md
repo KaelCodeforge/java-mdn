@@ -1,28 +1,39 @@
 ---
 title: classLoaderDepth()
 compat: java.lang.SecurityManager#classLoaderDepth
-generated: true
 ---
 
 # classLoaderDepth()
 
-`SecurityManager` 的 `classLoaderDepth` 是实例方法，不接收参数，返回 `int`。
+`SecurityManager.classLoaderDepth` 返回执行栈上最近一个由**非系统类加载器**加载的类所在方法的栈深度。非系统类加载器指不等于系统类加载器（`ClassLoader.getSystemClassLoader()` 的返回值）也不是它的祖先的类加载器；这类加载器通常用来加载来自远程或不可信位置的代码。
 
 ```java
 protected int classLoaderDepth()
 ```
 
-> 规范原文：Returns the stack depth of the most recently executing method from a class defined using a non-system class loader. A non-system class loader is defined as being a class loader that is not equal to the system class loader (as returned by ClassLoader#getSystemClassLoader) or one of its ancestors. This method will return -1 in the following three cases: &lt;ol&gt; &lt;li&gt;All methods on the execut…
+下面三种情况下方法返回 `-1`：
+
+1. 执行栈上的所有方法都来自系统类加载器或其祖先加载的类；
+2. 从栈顶到第一个“特权”调用者（见 `AccessController.doPrivileged`）之间的所有方法都来自系统类加载器或其祖先加载的类；
+3. 调用 `checkPermission` 检查 `java.security.AllPermission` 时不抛出 `SecurityException`，也就是当前上下文已经拥有全部权限。
+
+实现上，非负结果已经扣除了 `classLoaderDepth` 自身这一帧，所以它指向的是被检查的调用者。
 
 ## 返回值
 
-the depth on the stack frame of the most recent occurrence of a method from a class defined using a non-system class loader
+返回 `int`：最近一个来自非系统类加载器所加载类的方法在栈上的深度；满足上述三种情况之一时返回 `-1`。在只使用系统类加载器（例如普通应用程序类路径）的运行场景里，它通常就是 `-1`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**所有类都由系统类加载器加载时返回 `-1`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#classLoaderDepth -->
+```java
+Probe pLoaderDepth = new Probe();
+System.out.println("全部由系统类加载器加载时 classLoaderDepth(): " + pLoaderDepth.probeClassLoaderDepth());
+// => 全部由系统类加载器加载时 classLoaderDepth(): -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,7 @@ the depth on the stack frame of the most recent occurrence of a method from a cl
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#currentClassLoader}}：返回同一个类对应的类加载器对象
+- {{Jref java.lang.SecurityManager#currentLoadedClass}}：返回同一个类对应的 <code>Class</code> 对象
+- {{Jref java.lang.SecurityManager#inClassLoader}}：判断栈上是否存在类加载器加载的类
+- [`SecurityManager`](../index.md)：这个类型的全部成员

@@ -1,28 +1,36 @@
 ---
 title: getInCheck()
 compat: java.lang.SecurityManager#getInCheck
-generated: true
 ---
 
 # getInCheck()
 
-`SecurityManager` 的 `getInCheck` 是实例方法，不接收参数，返回 `boolean`。
+`SecurityManager.getInCheck` 返回 `inCheck` 字段的当前值，用来测试此刻是否有一个安全检查正在进行。它是早期安全模型留下的查询方法，值完全来自子类自行维护的 `inCheck` 字段。
 
 ```java
 public boolean getInCheck()
 ```
 
-> 规范原文：Tests if there is a security check in progress
+基类只提供字段和这个读取方法，不会自动把 `inCheck` 置为 `true`；需要这个标记的 `SecurityManager` 子类要在进入自己的检查逻辑时设置字段、结束后恢复。新建的 `SecurityManager` 实例该值为 `false`。
 
 ## 返回值
 
-the value of the inCheck field. This field should contain true if a security check is in progress, false otherwise
+返回 `boolean`：`inCheck` 字段的值。安全检查进行中应为 `true`，否则为 `false`；默认实现直接返回字段值。
 
 ## 示例
 
-<!-- 示例待补 -->
+**默认值为 `false`；子类把 `inCheck` 置为 `true` 后读取到 `true`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#getInCheck -->
+```java
+Probe fresh = new Probe();
+System.out.println("新建 Probe getInCheck(): " + fresh.getInCheck());
+// => 新建 Probe getInCheck(): false
+fresh.setInCheck(true);
+System.out.println("inCheck 置为 true 后 getInCheck(): " + fresh.getInCheck());
+// => inCheck 置为 true 后 getInCheck(): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ the value of the inCheck field. This field should contain true if a security che
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#inCheck}}：这个查询方法对应的受保护字段
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：直接执行权限检查的通用入口
+- [`SecurityManager`](../index.md)：这个类型的全部成员

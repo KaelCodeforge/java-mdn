@@ -1,12 +1,15 @@
 ---
 title: checkRead()
 compat: java.lang.SecurityManager#checkRead
-generated: true
 ---
 
 # checkRead()
 
-`SecurityManager` 的 `checkRead` 是实例方法，共 3 个重载。
+`SecurityManager` 的 **`checkRead`** 检查调用线程（或指定安全上下文）是否有权读取指定文件或文件描述符；没有权限时抛出 `SecurityException`。共有三个重载：
+
+- `checkRead(java.io.FileDescriptor fileDescriptor)`：检查文件描述符，默认调用 `checkPermission` 传入 `RuntimePermission("readFileDescriptor")`。
+- `checkRead(String file)`：检查文件路径，默认调用 `checkPermission` 传入 `FilePermission(file, "read")`。
+- `checkRead(String file, Object context)`：在指定安全上下文中检查文件路径。
 
 ```java
 public void checkRead(java.io.FileDescriptor fileDescriptor)
@@ -14,34 +17,95 @@ public void checkRead(String file)
 public void checkRead(String file, Object context)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to read from the specified file descriptor. This method calls checkPermission with the RuntimePermission("readFileDescriptor") permission. If you override this method, then you should make a call to super.checkRead at the point the overridden method would normally throw an exception
-
-> 其余重载：Throws a SecurityException if the calling thread is not allowed to read the file specified by the string argument. This method calls checkPermission with the FilePermission(file,"read") permission. If you override this method, then you should make a call to super.checkRead at the point the overridde…
-
-> 其余重载：Throws a SecurityException if the specified security context is not allowed to read the file specified by the string argument. The context must be a security context returned by a previous call to getSecurityContext. If context is an instance of AccessControlContext then the AccessControlContext.che…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>fileDescriptor</code></dt>
-<dd>the system-dependent file descriptor</dd>
+<dd>与系统相关的文件描述符；不能为 <code>null</code>。</dd>
 <dt><code>file</code></dt>
-<dd>the system-dependent file name</dd>
+<dd>与系统相关的文件名；不能为 <code>null</code>。</dd>
 <dt><code>context</code></dt>
-<dd>a system-dependent security context</dd>
+<dd>安全上下文，必须是此前调用 <code>getSecurityContext</code> 返回的对象（通常是 <code>AccessControlContext</code>）。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程或指定上下文没有读取权限 | `SecurityException` |
+| 带上下文的 `String` 重载中，`context` 不是 `AccessControlContext`（如 `null`） | `SecurityException` |
+| `fileDescriptor`、`file` 为 `null` | `NullPointerException` |
+
+带上下文的 `checkRead(String, Object)` 默认把检查转给 `checkPermission(new FilePermission(file, "read"), context)`：`context` 是 `AccessControlContext` 时调用它的 `checkPermission`，否则直接抛 `SecurityException`。覆写这些方法时，应在原本要抛异常的路径上调用 `super.checkRead`。
+
 ## 示例
 
-<!-- 示例待补 -->
+文件描述符重载与 `null` 描述符：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkRead-fileDescriptor -->
+```java
+SecurityManager fdSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "readFileDescriptor")
+    }
+};
+fdSm.checkRead(new FileDescriptor());
+try {
+    fdSm.checkRead((FileDescriptor) null);
+} catch (NullPointerException ex) {
+    System.out.println("fd 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => fd 为 null -> java.lang.NullPointerException - file descriptor can't be null
+}
+```
+<!-- /doctest -->
+
+文件路径重载与 `null` 文件名：
+
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkRead-string -->
+```java
+SecurityManager readSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.io.FilePermission" "a.txt" "read")
+    }
+};
+readSm.checkRead("a.txt");
+try {
+    readSm.checkRead((String) null);
+} catch (NullPointerException ex) {
+    System.out.println("file 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => file 为 null -> java.lang.NullPointerException - name can't be null
+}
+```
+<!-- /doctest -->
+
+带安全上下文的文件读取检查：
+
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkRead-string-context -->
+```java
+SecurityManager readCtxSm = new SecurityManager();
+try {
+    readCtxSm.checkRead("a.txt", new Object());
+} catch (SecurityException ex) {
+    System.out.println("context 不是 AccessControlContext -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => context 不是 AccessControlContext -> java.lang.SecurityException - null
+}
+Object readContext = readCtxSm.getSecurityContext();
+try {
+    readCtxSm.checkRead("a.txt", readContext);
+} catch (SecurityException ex) {
+    System.out.println("按保存的 context 检查 -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => 按保存的 context 检查 -> java.security.AccessControlException - access denied ("java.io.FilePermission" "a.txt" "read")
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -49,6 +113,8 @@ public void checkRead(String file, Object context)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkDelete}}：检查删除文件
+- {{Jref java.lang.SecurityManager#checkConnect-String-int-Object}}：另一项带上下文的检查
+- {{Jref java.lang.SecurityManager#getSecurityContext}}：取得可传给带上下文重载的对象
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- [`SecurityManager`](../index.md)：这个类型的全部成员

@@ -1,28 +1,33 @@
 ---
 title: inClassLoader()
 compat: java.lang.SecurityManager#inClassLoader
-generated: true
 ---
 
 # inClassLoader()
 
-`SecurityManager` 的 `inClassLoader` 是实例方法，不接收参数，返回 `boolean`。
+`SecurityManager.inClassLoader` 判断执行栈上是否存在来自由类加载器加载的类的方法，更准确地说，是判断 `currentClassLoader()` 是否返回非 `null` 值。实现就是 `return currentClassLoader() != null;`。
 
 ```java
 protected boolean inClassLoader()
 ```
 
-> 规范原文：Basically, tests if a method from a class defined using a class loader is on the execution stack
+由于 `currentClassLoader()` 只认非系统类加载器（既不是系统类加载器，也不是它的祖先），所以当调用链上全部是由系统类加载器加载的类时，这里返回 `false`。
 
 ## 返回值
 
-true if a call to currentClassLoader has a non-null return value
+返回 `boolean`：如果调用 `currentClassLoader()` 得到非 `null` 的返回值，返回 `true`；否则（包括所有方法都来自系统类加载器或其祖先、被特权调用者截断、或已拥有全部权限的情况）返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**只有系统类加载器时返回 `false`，与 `currentClassLoader()` 返回 `null` 一致**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerJob030.java#inClassLoader -->
+```java
+Probe pInLoader = new Probe();
+System.out.println("inClassLoader(): " + pInLoader.probeInClassLoader() + "，currentClassLoader(): " + pInLoader.probeCurrentClassLoader());
+// => inClassLoader(): false，currentClassLoader(): null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,7 @@ true if a call to currentClassLoader has a non-null return value
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#currentClassLoader}}：这个方法的直接依据
+- {{Jref java.lang.SecurityManager#classLoaderDepth}}：返回非系统类加载器类的栈深度
+- {{Jref java.lang.SecurityManager#currentLoadedClass}}：返回非系统类加载器加载的类
+- [`SecurityManager`](../index.md)：这个类型的全部成员

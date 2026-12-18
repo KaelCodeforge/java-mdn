@@ -1,43 +1,48 @@
 ---
 title: of()
 compat: java.util.stream.DoubleStream#of
-generated: true
 ---
 
 # of()
 
-`DoubleStream` 的 `of` 是静态方法，接收 1 个参数，返回 `DoubleStream`，共 2 个重载。
+`DoubleStream` 的 **`of`** 是静态工厂方法，用给定的元素创建一个顺序的 `DoubleStream`：既可以传单个值，也可以传一组值（数组或可变参数）。
 
 ```java
 public static DoubleStream of(double value)
 public static DoubleStream of(double[] values)
 ```
 
-> 规范原文：Returns a sequential DoubleStream containing a single element
-
-> 其余重载：Returns a sequential ordered stream whose elements are the specified values
+单元素重载返回只含一个元素的顺序流；数组重载返回元素依次为 `values` 的顺序有序流。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the single element</dd>
+<dd>单元素流中唯一的一个元素。</dd>
 <dt><code>values</code></dt>
-<dd>the elements of the new stream</dd>
+<dd>新流的元素数组；按数组下标顺序依次成为流的元素。</dd>
 </dl>
 
 ## 返回值
 
-- a singleton sequential stream
-- the new stream
+单元素重载返回只含一个元素的顺序 `DoubleStream`；数组重载返回一个包含指定元素的新的顺序 `DoubleStream`。两者都是顺序流（`isParallel()` 为 `false`）；数组为空时得到空流。
 
 ## 示例
 
-<!-- 示例待补 -->
+**单元素、数组与空数组**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob027.java#of-basic -->
+```java
+System.out.println("单个元素: " + Arrays.toString(DoubleStream.of(2.5).toArray()));
+// => 单个元素: [2.5]
+System.out.println("数组元素: " + Arrays.toString(DoubleStream.of(new double[] {1.5, 2.5, 3.5}).toArray()));
+// => 数组元素: [1.5, 2.5, 3.5]
+System.out.println("空数组: " + Arrays.toString(DoubleStream.of(new double[0]).toArray()));
+// => 空数组: []
+System.out.println("of 返回顺序流: " + !DoubleStream.of(1.0, 2.0).isParallel());
+// => of 返回顺序流: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +50,7 @@ public static DoubleStream of(double[] values)
 
 ## 参见
 
-- {{Jref java.util.stream.DoubleStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.DoubleStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.DoubleStream#empty}} —— 空流
+- {{Jref java.util.stream.DoubleStream#builder}} —— 逐个添加元素构建流
+- {{Jref java.util.stream.DoubleStream#concat}} —— 拼接两个流
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

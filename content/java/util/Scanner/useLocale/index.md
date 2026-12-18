@@ -1,37 +1,57 @@
 ---
 title: useLocale()
 compat: java.util.Scanner#useLocale
-generated: true
 ---
 
 # useLocale()
 
-`Scanner` 的 `useLocale` 是实例方法，接收 1 个参数，返回 `Scanner`。
+`Scanner` 的 **`useLocale`** 设置扫描器的区域（locale）。区域会影响数字匹配正则中的许多元素，例如小数分隔符、分组分隔符、正负号前后缀、NaN 与无穷大的本地化写法。
 
 ```java
 public Scanner useLocale(java.util.Locale locale)
 ```
 
-> 规范原文：Sets this scanner's locale to the specified locale. A scanner's locale affects many elements of its default primitive matching regular expressions; see &lt;a href= "#localized-numbers"&gt;localized numbers&lt;/a&gt; above. Invoking the #reset method will set the scanner's locale to the &lt;a href= "#initial-locale"&gt;initial locale&lt;/a&gt;
+调用 {{Jref java.util.Scanner#reset}} 会把区域恢复为初始区域，即 `Locale.getDefault(Locale.Category.FORMAT)`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>A string specifying the locale to use</dd>
+<dd>要使用的区域，用于解释本地化的数字格式。</dd>
 </dl>
 
 ## 返回值
 
-this scanner
+返回这个扫描器本身（`this`），便于链式调用；返回的是原对象，不是副本。
 
 ## 示例
 
-<!-- 示例待补 -->
+**切换区域影响小数解析**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob028.java#useLocale-basic -->
+```java
+Scanner us = new Scanner("1.5");
+Scanner usSame = us.useLocale(Locale.US);
+System.out.println("useLocale() 返回自身 -> " + (usSame == us));
+// => useLocale() 返回自身 -> true
+System.out.println("US 解析 1.5 -> " + us.nextDouble());
+// => US 解析 1.5 -> 1.5
+Scanner germany = new Scanner("1,5").useLocale(Locale.GERMANY);
+System.out.println("GERMANY 解析 1,5 -> " + germany.nextDouble());
+// => GERMANY 解析 1,5 -> 1.5
+Scanner usComma = new Scanner("1,5").useLocale(Locale.US);
+try {
+    usComma.nextDouble();
+} catch (InputMismatchException e) {
+    System.out.println("US 遇到逗号小数 -> " + e.getClass().getSimpleName());
+// => US 遇到逗号小数 -> InputMismatchException
+}
+germany.reset();
+System.out.println("reset 恢复初始区域 -> "
+        + germany.locale().equals(Locale.getDefault(Locale.Category.FORMAT)));
+// => reset 恢复初始区域 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +59,6 @@ this scanner
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#locale}} —— 查看当前区域
+- {{Jref java.util.Scanner#reset}} —— 恢复初始区域
 - [`Scanner`](../index.md) —— 这个类型的全部成员

@@ -1,29 +1,24 @@
 ---
 title: LinkedList(...)
 compat: java.util.LinkedList#constructors
-generated: true
 ---
 
 # LinkedList(...)
 
-`LinkedList` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`LinkedList` 有两个构造器：无参构造器创建一个空链表；带 `Collection` 参数的构造器按集合迭代器返回的顺序，把给定集合的全部元素依次加入新链表。
 
 ```java
 public LinkedList()
 public LinkedList(java.util.Collection<? extends E> collection)
 ```
 
-> 规范原文：Doubly-linked list implementation of the List and Deque interfaces. Implements all optional list operations, and permits all elements (including null). All of the operations perform as could be expected for a doubly-linked list. Operations that index into the list will traverse the list from the beginning or the end, whichever is closer to the specified index. Note that this implementation is not…
-
-> 其余重载：Constructs a list containing the elements of the specified collection, in the order they are returned by the collection's iterator
+无参构造器创建的列表可以立即使用。带参数的构造器相当于先把元素逐个追加进空表；它只是复制元素引用，不会持有原集合，构造完成后再修改原集合不会影响新链表。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>the collection whose elements are to be placed into this list</dd>
+<dd>要放入新链表的元素集合，不能为 <code>null</code>。链表中的初试顺序与集合迭代器返回元素的顺序一致。</dd>
 </dl>
 
 ## 返回值
@@ -34,13 +29,44 @@ public LinkedList(java.util.Collection<? extends E> collection)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified collection is null | `NullPointerException` |
+| `collection` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器：得到空链表**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#constructors-empty -->
+```java
+LinkedList<String> empty = new LinkedList<String>();
+System.out.println("空构造: " + empty + "，size=" + empty.size() + "，isEmpty=" + empty.isEmpty());
+// => 空构造: []，size=0，isEmpty=true
+```
+<!-- /doctest -->
+
+**从集合构造：复制元素，之后修改原集合不影响新链表**
+
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#constructors-collection -->
+```java
+List<String> source = new ArrayList<String>(Arrays.asList("甲", "乙", "丙"));
+LinkedList<String> copied = new LinkedList<String>(source);
+source.set(0, "改");
+System.out.println("从集合构造: " + copied + "，之后修改原集合不影响它");
+// => 从集合构造: [甲, 乙, 丙]，之后修改原集合不影响它
+```
+<!-- /doctest -->
+
+**传入 `null` 集合：抛出 `NullPointerException`**
+
+<!-- doctest java/util/LinkedList/LinkedListJob030.java#constructors-null -->
+```java
+try {
+    new LinkedList<String>(null);
+} catch (NullPointerException e) {
+    System.out.println("构造传入 null 集合: " + e.getClass().getSimpleName());
+// => 构造传入 null 集合: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +74,7 @@ public LinkedList(java.util.Collection<? extends E> collection)
 
 ## 参见
 
-- {{Jref java.util.LinkedList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.LinkedList#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- [`LinkedList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.LinkedList#add-T}}：逐个追加元素
+- {{Jref java.util.LinkedList#addAll-Collection}}：一次追加整个集合
+- {{Jref java.util.LinkedList#clone}}：浅拷贝一份链表
+- [`LinkedList`](../index.md)：这个类型的全部成员

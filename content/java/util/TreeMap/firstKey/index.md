@@ -1,12 +1,11 @@
 ---
 title: firstKey()
 compat: java.util.TreeMap#firstKey
-generated: true
 ---
 
 # firstKey()
 
-`TreeMap` 的 `firstKey` 是实例方法，不接收参数，返回 `K`。
+`TreeMap` 的 **`firstKey`** 返回映射中当前最小的键。
 
 ```java
 public K firstKey()
@@ -14,19 +13,35 @@ public K firstKey()
 
 ## 返回值
 
-返回 `K`。
+返回当前映射中最小的键，类型为 `K`。映射为空时不会返回，而是抛 `NoSuchElementException`。返回的是映射中已有的键对象，不是副本。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| 映射为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**最小键与空映射**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeMap/TreeMapJob028.java#firstKey-basic -->
+```java
+TreeMap<Integer, String> firstKeyMap = new TreeMap<>();
+firstKeyMap.put(20, "twenty");
+firstKeyMap.put(10, "ten");
+firstKeyMap.put(30, "thirty");
+System.out.println("firstKey -> " + firstKeyMap.firstKey());
+// => firstKey -> 10
+TreeMap<Integer, String> firstKeyEmpty = new TreeMap<>();
+try {
+    firstKeyEmpty.firstKey();
+} catch (NoSuchElementException e) {
+    System.out.println("空 map firstKey -> " + e.getClass().getSimpleName());
+// => 空 map firstKey -> NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +49,6 @@ public K firstKey()
 
 ## 参见
 
-- {{Jref java.util.TreeMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TreeMap#lastKey}} —— 返回最大键
+- {{Jref java.util.TreeMap#firstEntry}} —— 返回最小键对应的键值对
 - [`TreeMap`](../index.md) —— 这个类型的全部成员

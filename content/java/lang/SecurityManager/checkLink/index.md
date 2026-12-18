@@ -1,37 +1,58 @@
 ---
 title: checkLink()
 compat: java.lang.SecurityManager#checkLink
-generated: true
 ---
 
 # checkLink()
 
-`SecurityManager` 的 `checkLink` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkLink(String libraryName)`** 检查调用线程是否有权动态链接由字符串参数指明的库代码；没有权限时抛出 `SecurityException`。参数既可以是库的简名，也可以是完整文件名。`Runtime.load` 与 `Runtime.loadLibrary` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `RuntimePermission("loadLibrary." + libraryName)`。
 
 ```java
 public void checkLink(String libraryName)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to dynamic link the library code specified by the string argument file. The argument is either a simple library name or a complete filename. This method is invoked for the current security manager by methods load and loadLibrary of class Runtime. This method calls checkPermission with the RuntimePermission("loadLibrary."+lib) permissi…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>libraryName</code></dt>
-<dd>the name of the library</dd>
+<dd>要加载的库名；不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有动态链接该库的权限 | `SecurityException` |
+| `libraryName` 为 `null` | `NullPointerException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkLink`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的 `loadLibrary` 权限，以及 `null` 库名：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkLink-basic -->
+```java
+SecurityManager linkSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.lang.RuntimePermission" "loadLibrary.foo")
+    }
+};
+linkSm.checkLink("foo");
+try {
+    linkSm.checkLink(null);
+} catch (NullPointerException ex) {
+    System.out.println("lib 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => lib 为 null -> java.lang.NullPointerException - library can't be null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +60,7 @@ public void checkLink(String libraryName)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkCreateClassLoader}}：检查创建类加载器
+- {{Jref java.lang.SecurityManager#checkExec}}：检查创建子进程
+- [`SecurityManager`](../index.md)：这个类型的全部成员

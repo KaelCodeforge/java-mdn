@@ -1,40 +1,64 @@
 ---
 title: useDelimiter()
 compat: java.util.Scanner#useDelimiter
-generated: true
 ---
 
 # useDelimiter()
 
-`Scanner` 的 `useDelimiter` 是实例方法，接收 1 个参数，返回 `Scanner`，共 2 个重载。
+`Scanner` 的 **`useDelimiter`** 设置扫描器的定界模式：此后按定界符切分 token。`Pattern` 重载直接使用给定的正则，`String` 重载把字符串编译成正则（等价于 `useDelimiter(Pattern.compile(pattern))`）。
 
 ```java
 public Scanner useDelimiter(java.util.regex.Pattern pattern)
 public Scanner useDelimiter(String pattern)
 ```
 
-> 规范原文：Sets this scanner's delimiting pattern to the specified pattern
-
-> 其余重载：Sets this scanner's delimiting pattern to a pattern constructed from the specified String. An invocation of this method of the form useDelimiter(pattern) behaves in exactly the same way as the invocation useDelimiter(Pattern.compile(pattern)). Invoking the #reset method will set the scanner's delimi…
+调用 {{Jref java.util.Scanner#reset}} 会把定界符恢复为默认的空白定界符。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>pattern</code></dt>
-<dd>A delimiting pattern</dd>
+<dd>新的定界模式：`Pattern` 重载接收编译好的正则，`String` 重载接收会被编译成正则的字符串。</dd>
 </dl>
 
 ## 返回值
 
-this scanner
+返回这个扫描器本身（`this`），便于链式调用；返回的是原对象，不是副本。
 
 ## 示例
 
-<!-- 示例待补 -->
+**用字符串正则作定界符**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Scanner/ScannerJob028.java#useDelimiter-string -->
+```java
+Scanner fish = new Scanner("1 fish 2 fish red fish blue fish");
+Scanner fishSame = fish.useDelimiter("\\s*fish\\s*");
+System.out.println("useDelimiter() 返回自身 -> " + (fishSame == fish));
+// => useDelimiter() 返回自身 -> true
+System.out.println("token -> " + fish.nextInt() + ", " + fish.nextInt()
+        + ", " + fish.next() + ", " + fish.next());
+// => token -> 1, 2, red, blue
+```
+<!-- /doctest -->
+
+**用 Pattern 作定界符，以及 reset 恢复默认**
+
+<!-- doctest java/util/Scanner/ScannerJob028.java#useDelimiter-pattern -->
+```java
+Scanner csv = new Scanner("a,b,,c");
+csv.useDelimiter(Pattern.compile(","));
+while (csv.hasNext()) {
+    System.out.println("token -> [" + csv.next() + "]");
+// => token -> [a]
+}
+csv.reset();
+System.out.println("reset 后 delimiter() -> " + csv.delimiter().pattern());
+// => token -> [b]
+// => token -> []
+// => token -> [c]
+// => reset 后 delimiter() -> \p{javaWhitespace}+
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -42,6 +66,6 @@ this scanner
 
 ## 参见
 
-- {{Jref java.util.Scanner#close}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Scanner#delimiter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Scanner#delimiter}} —— 查看当前定界符
+- {{Jref java.util.Scanner#reset}} —— 恢复默认定界符
 - [`Scanner`](../index.md) —— 这个类型的全部成员

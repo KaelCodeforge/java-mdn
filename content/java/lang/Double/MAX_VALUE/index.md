@@ -1,28 +1,34 @@
 ---
 title: MAX_VALUE
 compat: java.lang.Double#MAX_VALUE
-generated: true
 ---
 
 # MAX_VALUE
 
-`Double` 的 `MAX_VALUE` 字段，类型 `double`，不可变，属于类本身。
+`Double.MAX_VALUE` 是 `double` 类型能表示的**最大正有限值**，数学上等于 `(2 - 2^-52) · 2^1023`，十进制约为 `1.7976931348623157E308`。
 
 ```java
 public static final double MAX_VALUE
 ```
 
-> 规范原文：A constant holding the largest positive finite value of type double, (2-2&lt;sup&gt;-52&lt;/sup&gt;) 2&lt;sup&gt;1023&lt;/sup&gt;. It is equal to the hexadecimal floating-point literal 0x1.fffffffffffffP+1023 and also equal to Double.longBitsToDouble(0x7fefffffffffffffL)
+它等于十六进制浮点字面量 `0x1.fffffffffffffP+1023`，也等于 `Double.longBitsToDouble(0x7fefffffffffffffL)`。注意它是**有限值**：再往上多一个有效位就会溢出成正无穷 `POSITIVE_INFINITY`，例如 `MAX_VALUE * 2` 得到 `Infinity`。
 
 ## 字段值
 
-类型 `double`。标记为 `final`，赋值后不再改变。
+类型 `double`，`static final`，值为 `1.7976931348623157E308`（`0x1.fffffffffffffP+1023`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Double/DoubleJob31.java#field-max-value -->
+```java
+System.out.println("Double.MAX_VALUE = " + Double.MAX_VALUE);
+// => Double.MAX_VALUE = 1.7976931348623157E308
+System.out.println("乘以 2 = " + (Double.MAX_VALUE * 2));
+// => 乘以 2 = Infinity
+System.out.println("等于十六进制字面量 0x1.fffffffffffffP+1023: " + (Double.MAX_VALUE == 0x1.fffffffffffffP+1023));
+// => 等于十六进制字面量 0x1.fffffffffffffP+1023: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,7 @@ public static final double MAX_VALUE
 
 ## 参见
 
-- {{Jref java.lang.Double#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Double#MAX_EXPONENT}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Double#MIN_VALUE}}：最小的正非零值
+- {{Jref java.lang.Double#POSITIVE_INFINITY}}：溢出后的结果
+- {{Jref java.lang.Double#MAX_EXPONENT}}：最大有限值的指数
 - [`Double`](../index.md) —— 这个类型的全部成员

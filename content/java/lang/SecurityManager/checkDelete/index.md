@@ -1,37 +1,58 @@
 ---
 title: checkDelete()
 compat: java.lang.SecurityManager#checkDelete
-generated: true
 ---
 
 # checkDelete()
 
-`SecurityManager` 的 `checkDelete` 是实例方法，接收 1 个参数。
+`SecurityManager` 的 **`checkDelete(String file)`** 检查调用线程是否有权删除指定文件；没有权限时抛出 `SecurityException`。`File.delete` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `FilePermission(file, "delete")`。
 
 ```java
 public void checkDelete(String file)
 ```
 
-> 规范原文：Throws a SecurityException if the calling thread is not allowed to delete the specified file. This method is invoked for the current security manager by the delete method of class File. This method calls checkPermission with the FilePermission(file,"delete") permission. If you override this method, then you should make a call to super.checkDelete at the point the overridden method would normally t…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>file</code></dt>
-<dd>the system-dependent filename</dd>
+<dd>与系统相关的文件名；不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 调用线程没有删除该文件的权限 | `SecurityException` |
+| `file` 为 `null` | `NullPointerException` |
+
+覆写此方法时，应在原本要抛异常的路径上调用 `super.checkDelete`。
+
 ## 示例
 
-<!-- 示例待补 -->
+默认实现转交的删除权限，以及 `null` 文件名：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/SecurityManager/SecurityManagerChecks.java#checkDelete-basic -->
+```java
+SecurityManager deleteSm = new SecurityManager() {
+    @Override
+    public void checkPermission(Permission permission) {
+        System.out.println("checkPermission 收到 -> " + permission);
+// => checkPermission 收到 -> ("java.io.FilePermission" "a.txt" "delete")
+    }
+};
+deleteSm.checkDelete("a.txt");
+try {
+    deleteSm.checkDelete(null);
+} catch (NullPointerException ex) {
+    System.out.println("file 为 null -> " + ex.getClass().getName() + " - " + ex.getMessage());
+// => file 为 null -> java.lang.NullPointerException - name can't be null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +60,7 @@ public void checkDelete(String file)
 
 ## 参见
 
-- {{Jref java.lang.SecurityManager#checkAccept}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.SecurityManager#checkAccess-Thread}} —— 同类的方法，放在一起看更清楚
-- [`SecurityManager`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkRead-String}}：检查文件读取
+- {{Jref java.lang.SecurityManager#checkPermission-Permission}}：实际执行权限判定的方法
+- {{Jref java.lang.SecurityManager#checkExec}}：检查执行外部命令
+- [`SecurityManager`](../index.md)：这个类型的全部成员
