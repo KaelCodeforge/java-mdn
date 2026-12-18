@@ -36,7 +36,7 @@ public final class System
 
 ### 运行时控制与安全
 
-{{Jref java.lang.System#exit}} 终止当前虚拟机（等价于 `Runtime.getRuntime().exit`）；{{Jref java.lang.System#gc}} 建议虚拟机执行垃圾回收；{{Jref java.lang.System#runFinalization}} 建议虚拟机运行等待中的 finalizer；{{Jref java.lang.System#runFinalizersOnExit}} 控制退出时是否运行 finalizer，该方法已废弃且本质上不安全。{{Jref java.lang.System#inheritedChannel}} 返回从创建虚拟机的实体继承的通道。
+{{Jref java.lang.System#exit}} 终止当前虚拟机（等价于 `Runtime.getRuntime().exit`）；{{Jref java.lang.System#gc}} 建议虚拟机执行垃圾回收；{{Jref java.lang.System#runFinalization}} 建议虚拟机运行等待中的 finalizer；{{Jref java.lang.System#runFinalizersOnExit}} 是为兼容保留的废弃方法，调用总是抛出 UnsupportedOperationException。{{Jref java.lang.System#inheritedChannel}} 返回从创建虚拟机的实体继承的通道。
 
 {{Jref java.lang.System#getSecurityManager}} 返回当前安装的安全管理器，没有时返回 `null`。许多 `System` 方法在访问敏感资源前都会检查安全管理器的权限：读写系统属性、读取环境变量、重定向标准流、加载本地库、调用 `exit` 等操作在安全管理器拒绝时都会抛出 `SecurityException`。安全相关的细节见 [`SecurityManager`](../SecurityManager/index.md)。
 

@@ -25,7 +25,7 @@ public class Runtime
 
 ### 关闭钩子与终止虚拟机
 
-{{Jref java.lang.Runtime#addShutdownHook}} 注册一个已初始化但未启动的线程作为关闭钩子，{{Jref java.lang.Runtime#removeShutdownHook}} 注销它。JVM 在关闭序列的第一阶段并发启动所有已注册的钩子，第二阶段运行未执行的终结方法（若启用），最后停机。{{Jref java.lang.Runtime#exit}} 通过启动这个关闭序列来终止虚拟机，永不正常返回；{{Jref java.lang.Runtime#halt}} 则强行终止虚拟机，**不启动钩子、不运行 finalizer**，必须慎用。{{Jref java.lang.Runtime#runFinalizersOnExit}} 用于控制退出时是否运行 finalizer，该方法已废弃且本质上不安全。`exit`、`halt`、`load` 等操作都会受安全管理器检查，被拒绝时抛出 `SecurityException`。
+{{Jref java.lang.Runtime#addShutdownHook}} 注册一个已初始化但未启动的线程作为关闭钩子，{{Jref java.lang.Runtime#removeShutdownHook}} 注销它。JVM 在关闭序列的第一阶段并发启动所有已注册的钩子，第二阶段运行未执行的终结方法（若启用），最后停机。{{Jref java.lang.Runtime#exit}} 通过启动这个关闭序列来终止虚拟机，永不正常返回；{{Jref java.lang.Runtime#halt}} 则强行终止虚拟机，**不启动钩子、不运行 finalizer**，必须慎用。{{Jref java.lang.Runtime#runFinalizersOnExit}} 是为兼容保留的废弃方法，调用总是抛出 UnsupportedOperationException。`exit`、`halt`、`load` 等操作都会受安全管理器检查，被拒绝时抛出 `SecurityException`。
 
 ### 加载本地库
 

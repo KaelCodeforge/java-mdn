@@ -39,5 +39,5 @@ System.out.println("调用后 freeMemory() 非负 -> " + (finRuntime.freeMemory(
 ## 参见
 
 - {{Jref java.lang.Runtime#gc}}：建议运行垃圾回收器
-- {{Jref java.lang.Runtime#runFinalizersOnExit}}：控制退出时是否运行 finalizer（已废弃）
+- {{Jref java.lang.Runtime#runFinalizersOnExit}}：已废弃，调用总是抛出 `UnsupportedOperationException`
 - [`Runtime`](../index.md)：这个类型的全部成员
