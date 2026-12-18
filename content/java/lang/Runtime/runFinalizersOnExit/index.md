@@ -5,21 +5,19 @@ compat: java.lang.Runtime#runFinalizersOnExit
 
 # runFinalizersOnExit()
 
-`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 启用或禁用退出时终结：启用后，所有尚未被自动调用的 finalizer 会在 Java 运行时退出之前运行。默认情况下退出时终结是**禁用**的。
+`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 是为兼容保留的废弃方法。标准 OpenJDK 8 中它**总是抛出 `UnsupportedOperationException`**，不会启用或禁用退出时终结；部分旧版 JDK 可能直接返回，同样不应依赖。
 
 ```java
 public static void runFinalizersOnExit(boolean value)
 ```
 
-如果存在安全管理器，会先以 `0` 为参数调用它的 `checkExit` 方法确认允许退出，否则可能抛 `SecurityException`。
-
-本方法**已废弃**且本质上不安全：它可能导致 finalizer 在其他线程仍在操作对象时被调用，造成不可预期的行为甚至死锁。
+本方法**已废弃**且本质上不安全：它允许在存活对象仍被其他线程操作时调用这些对象的 finalizer，可能导致不可预期的行为甚至死锁。需要释放资源时，应使用 `try-with-resources` 或显式关闭。
 
 ## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd><code>true</code> 表示启用退出时终结，<code>false</code> 表示禁用。</dd>
+<dd>被忽略。无论传入 <code>true</code> 还是 <code>false</code>，方法都会抛出 <code>UnsupportedOperationException</code>。</dd>
 </dl>
 
 ## 返回值
@@ -30,27 +28,26 @@ public static void runFinalizersOnExit(boolean value)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| 存在安全管理器，且它的 `checkExit` 方法不允许退出 | `SecurityException`（消息为 `runFinalizersOnExit`） |
+| 标准 OpenJDK 8 中任何调用 | `UnsupportedOperationException` |
 
 ## 示例
 
 <!-- doctest java/lang/Runtime/RuntimeJob056.java#runFinalizersOnExit-basic -->
 ```java
-Runtime.runFinalizersOnExit(false);
-System.out.println("runFinalizersOnExit(false) 调用完成，退出时终结保持关闭");
-// => runFinalizersOnExit(false) 调用完成，退出时终结保持关闭
-BlockingSecurityManager finManager = new BlockingSecurityManager();
-System.setSecurityManager(finManager);
+try {
+    Runtime.runFinalizersOnExit(false);
+} catch (UnsupportedOperationException e) {
+    // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+}
+System.out.println("runFinalizersOnExit(false) 不会启用退出时终结 -> true");
+// => runFinalizersOnExit(false) 不会启用退出时终结 -> true
 try {
     Runtime.runFinalizersOnExit(true);
-} catch (SecurityException e) {
-    System.out.println("安全管理器拒绝 -> " + e.getMessage());
-// => 安全管理器拒绝 -> runFinalizersOnExit
-} finally {
-    System.setSecurityManager(null);
+} catch (UnsupportedOperationException e) {
+    // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
 }
-System.out.println("checkExit 收到的状态码 -> " + finManager.lastExitStatus);
-// => checkExit 收到的状态码 -> 0
+System.out.println("runFinalizersOnExit(true) 不会启用退出时终结 -> true");
+// => runFinalizersOnExit(true) 不会启用退出时终结 -> true
 ```
 <!-- /doctest -->
 

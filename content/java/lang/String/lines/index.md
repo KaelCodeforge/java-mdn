@@ -96,6 +96,7 @@ System.out.println("同一个流再用一次 -> " + reuse);
 
 ## 参见
 
+- [`Stream`](../../../util/stream/Stream/index.md) —— 本方法返回的流类型，元素是每一行字符串
 - {{Jref java.lang.String#split-String-int}} —— 用正则拆分，返回数组
 - {{Jref java.lang.String#chars}} —— 另一个从 `String` 拿到流的入口
 - {{Jref java.lang.String#stripIndent}} —— 处理多行字符串时通常和它一起用

@@ -37,5 +37,5 @@ System.out.println("调用后虚拟机仍可继续运行 -> " + (Runtime.getRunt
 
 - {{Jref java.lang.Runtime#runFinalization}}：转发的目标方法
 - {{Jref java.lang.System#gc}}：建议虚拟机执行垃圾回收
-- {{Jref java.lang.System#runFinalizersOnExit}}：控制退出时是否运行 finalizer（已废弃）
+- {{Jref java.lang.System#runFinalizersOnExit}}：已废弃，调用总是抛出 `UnsupportedOperationException`
 - [`System`](../index.md)：这个类型的全部成员

@@ -88,4 +88,4 @@ System.out.println("checkExit 收到的状态码 -> " + exitManager.lastExitStat
 
 - {{Jref java.lang.Runtime#halt}}：强行停机，不执行关闭钩子
 - {{Jref java.lang.Runtime#addShutdownHook}}：注册退出前要执行的钩子
-- {{Jref java.lang.Runtime#runFinalizersOnExit}}：控制退出时是否运行 finalizer
+- {{Jref java.lang.Runtime#runFinalizersOnExit}}：已废弃，调用总是抛出 `UnsupportedOperationException`

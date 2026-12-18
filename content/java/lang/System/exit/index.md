@@ -60,5 +60,5 @@ System.out.println("安全管理器已恢复 -> " + (System.getSecurityManager()
 
 - {{Jref java.lang.Runtime#exit}}：实际执行退出的方法
 - {{Jref java.lang.SecurityManager#checkExit}}：安全管理器对退出的检查
-- {{Jref java.lang.System#runFinalizersOnExit}}：控制退出时是否运行 finalizer
+- {{Jref java.lang.System#runFinalizersOnExit}}：已废弃，调用总是抛出 `UnsupportedOperationException`
 - [`System`](../index.md)：这个类型的全部成员

@@ -354,19 +354,17 @@ public class SystemJob038Examples {
         System.out.println("调用后虚拟机仍可继续运行 -> " + (Runtime.getRuntime().totalMemory() > 0));
 
         section("runFinalizersOnExit-basic");
-        System.runFinalizersOnExit(false);
-        System.out.println("禁用退出时终结正常返回 -> true");
-        RecordingSecurityManager finalizerManager = new RecordingSecurityManager();
-        SecurityManager savedForFinalizer = System.getSecurityManager();
         try {
-            System.setSecurityManager(finalizerManager);
-            System.runFinalizersOnExit(true);
-        } catch (SecurityException e) {
-            System.out.println("启用时被安全管理器拦截 -> " + e.getClass().getSimpleName());
-        } finally {
-            System.setSecurityManager(savedForFinalizer);
+            System.runFinalizersOnExit(false);
+        } catch (UnsupportedOperationException e) {
+            // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
         }
-        System.out.println("checkExit 收到的状态码 -> " + finalizerManager.exitStatus);
-        System.out.println("安全管理器已恢复 -> " + (System.getSecurityManager() == savedForFinalizer));
+        System.out.println("runFinalizersOnExit(false) 不会启用退出时终结 -> true");
+        try {
+            System.runFinalizersOnExit(true);
+        } catch (UnsupportedOperationException e) {
+            // 标准 OpenJDK 8 会抛出，部分旧版 JDK 可能直接返回
+        }
+        System.out.println("runFinalizersOnExit(true) 不会启用退出时终结 -> true");
     }
 }

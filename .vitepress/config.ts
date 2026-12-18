@@ -225,6 +225,10 @@ export default defineConfig({
   appearance: true,
   themeConfig: {
     logo: '/logo.svg',
+    // 顶部只放知识域入口：目前是 Java，后续 Python / AI 等按同样结构往下加
+    nav: [
+      { text: 'JAVA', link: '/java/' },
+    ],
     // MDN 右侧是「在本页」，只看 h2：成员在类页里是 h3，靠左栏和成员一览导航
     outline: { label: '在本页', level: [2, 2] },
     docFooter: { prev: '上一节', next: '下一节' },
