@@ -1,31 +1,28 @@
 ---
 title: shuffle()
 compat: java.util.Collections#shuffle
-generated: true
 ---
 
 # shuffle()
 
-`Collections` 的 `shuffle` 是静态方法，共 2 个重载。
+`Collections.shuffle` 随机地重新排列指定列表中的元素。不带 `Random` 的重载使用默认的随机源，所有排列出现的概率近似相等；带 `Random` 的重载使用指定的随机源，在随机源公平的前提下，所有排列出现的概率相等。
+
+所谓“近似”是因为默认随机源只是近似无偏的独立随机位来源；如果随机位来源完全理想，算法会以相等的概率选择所有排列。
 
 ```java
 public static void shuffle(java.util.List<?> list)
 public static void shuffle(java.util.List<?> list, java.util.Random random)
 ```
 
-> 规范原文：Randomly permutes the specified list using a default source of randomness. All permutations occur with approximately equal likelihood. The hedge "approximately" is used in the foregoing description because default source of randomness is only approximately an unbiased source of independently chosen bits. If it were a perfect source of randomly chosen bits, then the algorithm would choose permutati…
-
-> 其余重载：Randomly permute the specified list using the specified source of randomness. All permutations occur with equal likelihood assuming that the source of randomness is fair. This implementation traverses the list backwards, from the last element up to the second, repeatedly swapping a randomly selected…
+实现上，它从最后一个元素向前遍历到第二个元素，反复把一个随机选中的元素交换到当前位置。因此列表本身被原地修改，元素个数不变，只是顺序变了。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>list</code></dt>
-<dd>the list to be shuffled</dd>
+<dd>要打乱的列表。</dd>
 <dt><code>random</code></dt>
-<dd>the source of randomness to use to shuffle the list</dd>
+<dd>用来打乱列表的随机源。</dd>
 </dl>
 
 ## 返回值
@@ -36,13 +33,42 @@ public static void shuffle(java.util.List<?> list, java.util.Random random)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified list or its list-iterator does not support the set op… | `UnsupportedOperationException` |
+| 指定列表或其列表迭代器不支持 `set` 操作（例如不可变列表） | `UnsupportedOperationException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**用固定种子的随机源打乱（结果可复现）**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#shuffle-basic -->
+```java
+{
+    List<Integer> list = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4, 5));
+    Collections.shuffle(list, new Random(42));
+    System.out.println("shuffled -> " + list + ", size -> " + list.size());
+// => shuffled -> [2, 3, 4, 5, 1], size -> 5
+    List<Integer> sorted = new ArrayList<Integer>(list);
+    Collections.sort(sorted);
+    System.out.println("same elements -> " + sorted);
+// => same elements -> [1, 2, 3, 4, 5]
+}
+```
+<!-- /doctest -->
+
+**列表不支持 `set`**
+
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#shuffle-unmodifiable -->
+```java
+{
+    List<String> fixed = Collections.unmodifiableList(new ArrayList<String>(Arrays.asList("a", "b")));
+    try {
+        Collections.shuffle(fixed, new Random(1));
+    } catch (UnsupportedOperationException e) {
+        System.out.println("shuffle -> " + e.getClass().getSimpleName());
+// => shuffle -> UnsupportedOperationException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -50,6 +76,7 @@ public static void shuffle(java.util.List<?> list, java.util.Random random)
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#reverse}}：反转顺序，结果确定
+- {{Jref java.util.Collections#rotate}}：按固定距离循环移动
+- {{Jref java.util.Collections#swap}}：交换列表中两个位置上的元素
+- [`Collections`](../index.md)

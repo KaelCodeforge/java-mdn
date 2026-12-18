@@ -1,26 +1,37 @@
 ---
 title: getDeclaredAnnotations()
 compat: java.lang.Class#getDeclaredAnnotations
-generated: true
 ---
 
 # getDeclaredAnnotations()
 
-`Class` 的 `getDeclaredAnnotations` 是实例方法，不接收参数，返回 `Annotation[]`。
+`Class` 的 **`getDeclaredAnnotations()`** 方法返回直接存在于当前元素上的所有注解，忽略继承的注解。
 
 ```java
 public Annotation[] getDeclaredAnnotations()
 ```
 
+如果当前元素上没有直接存在的注解，返回长度为 0 的数组。对于可重复注解，返回的是容器注解，不会展开成多个注解实例。调用方可以自由修改返回的数组，这不会影响其他调用方拿到的数组。
+
 ## 返回值
 
-返回 `Annotation[]`。
+返回 `Annotation[]`，包含直接存在于当前元素上的注解；没有时返回长度为 0 的数组。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Annotations.java#getDeclaredAnnotations-basic -->
+```java
+System.out.println("Base.getDeclaredAnnotations() -> "
+        + annotationNames(Base.class.getDeclaredAnnotations()));
+// => Base.getDeclaredAnnotations() -> [Marker, Reps, Tag]
+System.out.println("Sub.getDeclaredAnnotations() 个数 -> "
+        + Sub.class.getDeclaredAnnotations().length);
+// => Sub.getDeclaredAnnotations() 个数 -> 0
+System.out.println("SubWithMarker.getDeclaredAnnotations() -> "
+        + annotationNames(SubWithMarker.class.getDeclaredAnnotations()));
+// => SubWithMarker.getDeclaredAnnotations() -> [Marker]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +39,7 @@ public Annotation[] getDeclaredAnnotations()
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getAnnotations}} —— 包含继承注解的完整结果
+- {{Jref java.lang.Class#getDeclaredAnnotation}} —— 按类型取直接注解
+- {{Jref java.lang.Class#getDeclaredAnnotationsByType}} —— 按类型取直接或间接注解并展开
 - [`Class`](../index.md) —— 这个类型的全部成员

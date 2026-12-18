@@ -1,12 +1,11 @@
 ---
 title: isArray()
 compat: java.lang.Class#isArray
-generated: true
 ---
 
 # isArray()
 
-`Class` 的 `isArray` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 `isArray` 判断当前对象是否代表**数组类型**。任意维度、任意组件类型的数组都返回 `true`；数组类型对象的 `getName()` 以 `[` 开头。
 
 ```java
 public boolean isArray()
@@ -14,13 +13,24 @@ public boolean isArray()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：代表数组类时返回 `true`，否则返回 `false`。基本类型（如 `int.class`）和普通引用类型都返回 `false`，`int[].class`、`String[][].class` 返回 `true`。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/Class/ClassMembers011.java#isArray-basic -->
+```java
+System.out.println("String[].class.isArray() -> " + String[].class.isArray());
+// => String[].class.isArray() -> true
+System.out.println("int[][].class.isArray() -> " + int[][].class.isArray());
+// => int[][].class.isArray() -> true
+System.out.println("String.class.isArray() -> " + String.class.isArray());
+// => String.class.isArray() -> false
+System.out.println("int.class.isArray() -> " + int.class.isArray());
+// => int.class.isArray() -> false
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+要拿到数组的组件类型，见 `getComponentType()`；`getSuperclass()` 对数组返回 `Object.class`。
 
 ## 版本兼容性
 
@@ -28,6 +38,6 @@ public boolean isArray()
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#getComponentType}}：数组的组件类型
+- {{Jref java.lang.Class#isPrimitive}}：基本类型
+- [`Class`](../index.md)

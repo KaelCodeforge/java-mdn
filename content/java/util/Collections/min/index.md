@@ -1,50 +1,75 @@
 ---
 title: min()
 compat: java.util.Collections#min
-generated: true
 ---
 
 # min()
 
-`Collections` 的 `min` 是静态方法，返回 `T`，共 2 个重载。
+`Collections.min` 返回给定集合中的最小元素：不带比较器的重载按元素的**自然顺序**找最小，带 `Comparator` 的重载按指定比较器确定的顺序找最小。方法会遍历整个集合，运行时间为线性时间。
 
 ```java
 public static T min(java.util.Collection<? extends T> collection)
 public static T min(java.util.Collection<? extends T> collection, java.util.Comparator<? super T> comparator)
 ```
 
-> 规范原文：Returns the minimum element of the given collection, according to the natural ordering of its elements. All elements in the collection must implement the Comparable interface. Furthermore, all elements in the collection must be mutually comparable (that is, e1.compareTo(e2) must not throw a ClassCastException for any elements e1 and e2 in the collection). This method iterates over the entire colle…
-
-> 其余重载：Returns the minimum element of the given collection, according to the order induced by the specified comparator. All elements in the collection must be mutually comparable by the specified comparator (that is, comp.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>the collection whose minimum element is to be determined</dd>
+<dd>要确定最小元素的集合。</dd>
 <dt><code>comparator</code></dt>
-<dd>the comparator with which to determine the minimum element. A null value indicates that th…</dd>
+<dd>用来确定最小元素的比较器。<code>null</code> 表示使用元素的自然顺序，等同于不传比较器的重载。</dd>
 </dl>
 
 ## 返回值
 
-- the minimum element of the given collection, according to the natural ordering of its elements
-- the minimum element of the given collection, according to the specified comparator
+返回 `T`：按自然顺序（或指定比较器）最小的元素。集合中所有元素都必须实现 `Comparable` 接口并且两两可比较：对任意元素 `e1` 和 `e2`，`e1.compareTo(e2)` 不能抛 `ClassCastException`；使用比较器的重载则要求 `comparator.compare(e1, e2)` 不抛 `ClassCastException`。有多个元素并列最小时返回其中哪一个不做保证。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the collection contains elements that are not mutually comparable (… | `ClassCastException` |
-| if the collection is empty | `NoSuchElementException` |
+| 集合中的元素不能相互比较（自然顺序重载里 `compareTo` 抛出 `ClassCastException`，或比较器重载里 `compare` 抛出） | `ClassCastException` |
+| 集合为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**自然顺序**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#min-natural -->
+```java
+{
+    List<Integer> numbers = Arrays.asList(3, 1, 4, 1, 5);
+    System.out.println("min -> " + Collections.min(numbers));
+// => min -> 1
+    try {
+        Collections.min(Collections.<Integer>emptyList());
+    } catch (NoSuchElementException e) {
+        System.out.println("min(empty) -> " + e.getClass().getSimpleName());
+// => min(empty) -> NoSuchElementException
+    }
+}
+```
+<!-- /doctest -->
+
+**自定义比较器与 `null` 比较器**
+
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#min-comparator -->
+```java
+{
+    List<String> words = Arrays.asList("pear", "fig", "banana");
+    Comparator<String> byLength = new Comparator<String>() {
+        public int compare(String a, String b) {
+            return a.length() - b.length();
+        }
+    };
+    System.out.println("min by length -> " + Collections.min(words, byLength));
+// => min by length -> fig
+    System.out.println("null comparator -> " + Collections.min(Arrays.asList("b", "c", "a"), null));
+// => null comparator -> a
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -52,6 +77,7 @@ public static T min(java.util.Collection<? extends T> collection, java.util.Comp
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#max}}：找最大元素
+- {{Jref java.util.Collections#reverseOrder}}：反转比较顺序
+- {{Jref java.util.Collections#sort}}：对整个列表排序
+- [`Collections`](../index.md)

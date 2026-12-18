@@ -1,37 +1,48 @@
 ---
 title: reverseBytes()
 compat: java.lang.Character#reverseBytes
-generated: true
 ---
 
 # reverseBytes()
 
-`Character` 的 `reverseBytes` 是静态方法，接收 1 个参数，返回 `char`。
+`Character` 的 **`reverseBytes`** 返回把指定 `char` 的两个字节顺序颠倒（等价于交换高低字节）后的值。
 
 ```java
 public static char reverseBytes(char character)
 ```
 
-> 规范原文：The number of bits used to represent a char value in unsigned binary form, constant 16
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要颠倒字节顺序的 `char`。</dd>
 </dl>
 
 ## 返回值
 
-返回 `char`。
+返回 `char`：把参数的高 8 位与低 8 位互换的结果。再调用一次 `reverseBytes` 会还原成原值。不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#reverseBytes-basic -->
+```java
+char a = 'A';
+System.out.println("reverseBytes('A') -> (int) " + (int) Character.reverseBytes(a)
+        + "，U+" + Integer.toHexString(Character.reverseBytes(a)).toUpperCase());
+// => reverseBytes('A') -> (int) 16640，U+4100
+char b = Character.reverseBytes('\u1234');
+System.out.println("reverseBytes('\\u1234') -> U+" + Integer.toHexString(b).toUpperCase());
+// => reverseBytes('\u1234') -> U+3412
+System.out.println("reverseBytes(reverseBytes('\\u1234')) == '\\u1234' -> "
+        + (Character.reverseBytes(b) == '\u1234'));
+// => reverseBytes(reverseBytes('\u1234')) == '\u1234' -> true
+System.out.println("reverseBytes('\\u00FF') -> U+"
+        + Integer.toHexString(Character.reverseBytes('\u00FF')).toUpperCase());
+// => reverseBytes('\u00FF') -> U+FF00
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +50,5 @@ public static char reverseBytes(char character)
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#toChars}} —— 字符与 UTF-16 表示之间的转换
 - [`Character`](../index.md) —— 这个类型的全部成员

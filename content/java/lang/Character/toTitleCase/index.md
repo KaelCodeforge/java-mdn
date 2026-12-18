@@ -1,42 +1,60 @@
 ---
 title: toTitleCase()
 compat: java.lang.Character#toTitleCase
-generated: true
 ---
 
 # toTitleCase()
 
-`Character` 的 `toTitleCase` 是静态方法，接收 1 个参数，共 2 个重载。
+`Character` 的 **`toTitleCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成标题格（titlecase）：
+- 字符没有显式标题格映射、自身也不是标题格字符时，返回大写映射作为等价的标题格映射；
+- 参数本身已是标题格字符时原样返回。
 
 ```java
 public static char toTitleCase(char character)
 public static int toTitleCase(int codePoint)
 ```
 
-> 规范原文：Converts the character argument to titlecase using case mapping information from the UnicodeData file. If a character has no explicit titlecase mapping and is not itself a titlecase char according to UnicodeData, then the uppercase mapping is returned as an equivalent titlecase mapping. If the char argument is already a titlecase char, the same char value will be returned. Note that Character.isTi…
-
-> 其余重载：Converts the character (Unicode code point) argument to titlecase using case mapping information from the UnicodeData file. If a character has no explicit titlecase mapping and is not itself a titlecase char according to UnicodeData, then the uppercase mapping is returned as an equivalent titlecase…
+注意 `isTitleCase(toTitleCase(ch))` 对某些字符范围并不总是 `true`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符请用 `int` 重载。典型场景是标题格字符 `ǅ`（U+01C5）与大小写 `Ǆ`、`ǆ` 三者互不相同。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be converted</dd>
+<dd>要转换的字符（`char`）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be converted</dd>
+<dd>要转换的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-the titlecase equivalent of the character, if any; otherwise, the character itself
+有标题格等价形式时返回对应的标题格字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005Case.java#toTitleCase-basic -->
+```java
+System.out.println("toTitleCase('a') -> " + Character.toTitleCase('a'));
+// => toTitleCase('a') -> A
+System.out.println("toTitleCase('A') -> " + Character.toTitleCase('A'));
+// => toTitleCase('A') -> A
+System.out.println("toTitleCase('ǆ') -> " + Character.toTitleCase('\u01C6')
+        + "（U+" + Integer.toHexString(Character.toTitleCase('\u01C6')).toUpperCase() + "）");
+// => toTitleCase('ǆ') -> ǅ（U+1C5）
+System.out.println("toTitleCase('ǅ') -> " + Character.toTitleCase('\u01C5')
+        + "（已是标题格，原样返回）");
+// => toTitleCase('ǅ') -> ǅ（已是标题格，原样返回）
+System.out.println("toTitleCase('1') -> " + Character.toTitleCase('1'));
+// => toTitleCase('1') -> 1
+System.out.println("toTitleCase(0x01C6) -> U+" + Integer.toHexString(Character.toTitleCase(0x01C6)).toUpperCase());
+// => toTitleCase(0x01C6) -> U+1C5
+System.out.println("toTitleCase(0x01C5) -> U+" + Integer.toHexString(Character.toTitleCase(0x01C5)).toUpperCase());
+// => toTitleCase(0x01C5) -> U+1C5
+System.out.println("toTitleCase(0x1F600) -> " + Character.toTitleCase(0x1F600));
+// => toTitleCase(0x1F600) -> 128512
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +62,7 @@ the titlecase equivalent of the character, if any; otherwise, the character itse
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isTitleCase}} —— 判断标题格字符
+- {{Jref java.lang.Character#toLowerCase}} —— 转成小写
+- {{Jref java.lang.Character#toUpperCase}} —— 转成大写
 - [`Character`](../index.md) —— 这个类型的全部成员

@@ -1,26 +1,23 @@
 ---
 title: setMinimalDaysInFirstWeek()
 compat: java.util.Calendar#setMinimalDaysInFirstWeek
-generated: true
 ---
 
 # setMinimalDaysInFirstWeek()
 
-`Calendar` 的 `setMinimalDaysInFirstWeek` 是实例方法，接收 1 个参数。
+`Calendar` 的 **`setMinimalDaysInFirstWeek(int)`** 方法设置一年的第一周至少需要包含多少天。如果第一周定义为“包含当年第一个月第一天的那一周”，传 1；如果要求第一周必须满一周，传 7。
 
 ```java
 public void setMinimalDaysInFirstWeek(int value)
 ```
 
-> 规范原文：Sets what the minimal days required in the first week of the year are; For example, if the first week is defined as one that contains the first day of the first month of a year, call this method with value 1. If it must be a full week, use value 7
+这个值决定了 `WEEK_OF_YEAR` 等周字段的划分边界：年初不足 `value` 天的那些天会被算作上一年的最后一周。修改后周相关的缓存字段会失效，下次读取时重新计算。默认值来自创建日历时的 `Locale`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the given minimal days required in the first week of the year</dd>
+<dd>一年第一周至少需要的天数。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,19 @@ public void setMinimalDaysInFirstWeek(int value)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Setters.java#setMinimalDaysInFirstWeek-basic -->
+```java
+Calendar minDays = utc();
+System.out.println("默认 minimalDaysInFirstWeek -> " + minDays.getMinimalDaysInFirstWeek());
+// => 默认 minimalDaysInFirstWeek -> 1
+minDays.setMinimalDaysInFirstWeek(4);
+System.out.println("setMinimalDaysInFirstWeek(4) 后 -> " + minDays.getMinimalDaysInFirstWeek());
+// => setMinimalDaysInFirstWeek(4) 后 -> 4
+minDays.setMinimalDaysInFirstWeek(7);
+System.out.println("setMinimalDaysInFirstWeek(7) 后 -> " + minDays.getMinimalDaysInFirstWeek());
+// => setMinimalDaysInFirstWeek(7) 后 -> 7
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,7 @@ public void setMinimalDaysInFirstWeek(int value)
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} —— 读取第一周最少天数
+- {{Jref java.util.Calendar#setFirstDayOfWeek}} —— 设置一周的起始日
+- {{Jref java.util.Calendar#getWeeksInWeekYear}} —— 读取周历年的周数
 - [`Calendar`](../index.md) —— 这个类型的全部成员

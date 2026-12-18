@@ -1,28 +1,43 @@
 ---
 title: emptyIterator()
 compat: java.util.Collections#emptyIterator
-generated: true
 ---
 
 # emptyIterator()
 
-`Collections` 的 `emptyIterator` 是静态方法，不接收参数，返回 `Iterator<T>`。
+`Collections.emptyIterator` 返回一个**没有任何元素的迭代器**（`Iterator<T>`）。更准确地说：`hasNext()` 始终返回 `false`，`next()` 始终抛 `NoSuchElementException`，`remove()` 始终抛 `IllegalStateException`。实现允许（但不要求）多次调用返回同一个对象。
 
 ```java
 public static Iterator<T> emptyIterator()
 ```
 
-> 规范原文：Returns an iterator that has no elements. More precisely, &lt;ul&gt; &lt;li&gt;hasNext always returns false.&lt;/li&gt; &lt;li&gt;next always throws NoSuchElementException.&lt;/li&gt; &lt;li&gt;remove always throws IllegalStateException.&lt;/li&gt; &lt;/ul&gt; Implementations of this method are permitted, but not required, to return the same object from multiple invocations
-
 ## 返回值
 
-an empty iterator
+返回 `Iterator<T>`：空迭代器。`hasNext()` 始终为 `false`；`next()` 抛 `NoSuchElementException`；`remove()` 抛 `IllegalStateException`。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Collections/CollectionsMembers011.java#emptyIterator-basic -->
+```java
+Iterator<String> iterator = Collections.emptyIterator();
+System.out.println("hasNext -> " + iterator.hasNext());
+// => hasNext -> false
+try {
+    iterator.next();
+} catch (NoSuchElementException e) {
+    System.out.println("next -> " + e.getClass().getSimpleName());
+// => next -> NoSuchElementException
+}
+try {
+    iterator.remove();
+} catch (IllegalStateException e) {
+    System.out.println("remove -> " + e.getClass().getSimpleName());
+// => remove -> IllegalStateException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+// ---------- emptyList ----------
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +45,7 @@ an empty iterator
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#emptyListIterator}}
+- {{Jref java.util.Collections#emptyEnumeration}}
+- [`Iterator`](../Iterator/index.md)
+- [`Collections`](../index.md)

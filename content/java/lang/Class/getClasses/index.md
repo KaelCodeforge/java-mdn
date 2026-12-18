@@ -1,34 +1,56 @@
 ---
 title: getClasses()
 compat: java.lang.Class#getClasses
-generated: true
 ---
 
 # getClasses()
 
-`Class` 的 `getClasses` 是实例方法，不接收参数，返回 `Class<?>[]`。
+`Class` 的 **`getClasses()`** 方法返回一个数组，包含当前 `Class` 对象所代表类的所有 `public` 成员类和接口的 `Class` 对象。
 
 ```java
 public Class<?>[] getClasses()
 ```
 
-> 规范原文：Returns an array containing Class objects representing all the public classes and interfaces that are members of the class represented by this Class object. This includes public class and interface members inherited from superclasses and public class and interface members declared by the class. This method returns an array of length 0 if this Class object has no public member classes or interfaces…
+结果包括从父类继承来的 `public` 成员类与接口，以及当前类自己声明的 `public` 成员类与接口；非 `public` 的成员类型和仅通过接口继承来的成员类型不在结果中。如果该类没有 `public` 成员类或接口，或者当前 `Class` 表示基本类型、数组类或 `void`，返回长度为 0 的数组。
+
+返回数组的元素顺序没有保证。
 
 ## 返回值
 
-the array of Class objects representing the public members of this class
+返回 `Class<?>[]`，表示当前类的 `public` 成员类型；没有或者当前类型是基本类型、数组、`void` 时返回长度为 0 的数组。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If a security manager, s, is present and the caller's class loader is… | `SecurityException` |
+| 存在安全管理器 `s`，调用方类加载器不是当前类类加载器的同一或祖先，且 `s.checkPackageAccess()` 拒绝访问当前类的包 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**public 成员类与继承**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Members.java#getClasses-basic -->
+```java
+System.out.println("Outer 的 public 成员类 -> " + sortedSimpleNames(Outer.class.getClasses()));
+// => Outer 的 public 成员类 -> [PubInterface, PubNested]
+System.out.println("OuterSub 继承到的 public 成员类 -> "
+        + sortedSimpleNames(OuterSub.class.getClasses()));
+// => OuterSub 继承到的 public 成员类 -> [PubInterface, PubNested]
+```
+<!-- /doctest -->
+
+**没有 public 成员类型的情形**
+
+<!-- doctest java/lang/Class/ClassJob009Members.java#getClasses-empty -->
+```java
+System.out.println("String.class -> " + String.class.getClasses().length);
+// => String.class -> 0
+System.out.println("int.class -> " + int.class.getClasses().length);
+// => int.class -> 0
+System.out.println("String[].class -> " + String[].class.getClasses().length);
+// => String[].class -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +58,7 @@ the array of Class objects representing the public members of this class
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getDeclaredClasses}} —— 返回全部访问级别、仅限本类声明的成员类型
+- {{Jref java.lang.Class#getSimpleName}} —— 读取成员类型的简单名
+- {{Jref java.lang.Class#getModifiers}} —— 读取成员访问修饰符
 - [`Class`](../index.md) —— 这个类型的全部成员

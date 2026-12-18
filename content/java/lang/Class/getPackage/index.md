@@ -1,28 +1,43 @@
 ---
 title: getPackage()
 compat: java.lang.Class#getPackage
-generated: true
 ---
 
 # getPackage()
 
-`Class` 的 `getPackage` 是实例方法，不接收参数，返回 `Package`。
+获取这个类所属的 `Package` 对象。
 
 ```java
 public Package getPackage()
 ```
 
-> 规范原文：Gets the package for this class. The class loader of this class is used to find the package. If the class was loaded by the bootstrap class loader the set of packages loaded from CLASSPATH is searched to find the package of the class. Null is returned if no package object was created by the class loader of this class. Packages have attributes for versions and specifications only if the information…
+查找使用该类的类加载器：如果类由引导类加载器加载，则在从 `CLASSPATH` 加载的包集合里查找该类所属的包；如果该类的类加载器没有为它创建过 `Package` 对象，则返回 `null`。基本类型、数组类型以及位于默认（无名）包里的类都没有包对象，同样返回 `null`。
+
+`Package` 的版本与规范属性只有在伴随类的清单文件里定义了相应信息、并且类加载器是用清单里的属性创建包实例时才有值；否则这些属性方法返回 `null`。
 
 ## 返回值
 
-the package of the class, or null if no package information is available from the archive or codebase
+返回类所属的 `Package` 对象；从归档或代码库拿不到包信息、或该类型没有包（基本类型、数组类型、默认包中的类）时返回 `null`。拿到包后可用 `getName()` 取包名。
 
 ## 示例
 
-<!-- 示例待补 -->
+**常见类的包与没有包的类型**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassResourceAccess.java#getPackage -->
+```java
+Package stringPkg = String.class.getPackage();
+System.out.println("String 所在包：" + stringPkg.getName());
+// => String 所在包：java.lang
+System.out.println("基本类型没有包：" + int.class.getPackage());
+// => 基本类型没有包：null
+System.out.println("数组类型没有包：" + String[].class.getPackage());
+// => 数组类型没有包：null
+System.out.println("默认包里的类没有包对象：" + ClassResourceAccess.class.getPackage());
+// => 默认包里的类没有包对象：null
+```
+<!-- /doctest -->
+
+`String` 属于 `java.lang`；基本类型、数组类型和默认包里的类都没有包对象，返回 `null`。
 
 ## 版本兼容性
 
@@ -30,6 +45,7 @@ the package of the class, or null if no package information is available from th
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getName}} —— 取类的完整名字，包名也在其中
+- {{Jref java.lang.Class#getClassLoader}} —— 查明是哪个类加载器负责查找包
+- {{Jref java.lang.Class#getDeclaringClass}} —— 嵌套类型的外围类
 - [`Class`](../index.md) —— 这个类型的全部成员

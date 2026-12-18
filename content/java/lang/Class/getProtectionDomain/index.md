@@ -1,34 +1,46 @@
 ---
 title: getProtectionDomain()
 compat: java.lang.Class#getProtectionDomain
-generated: true
 ---
 
 # getProtectionDomain()
 
-`Class` 的 `getProtectionDomain` 是实例方法，不接收参数，返回 `ProtectionDomain`。
+返回这个类的 `ProtectionDomain`，它描述该类的代码源、权限集合与签名证书等安全上下文。
 
 ```java
 public ProtectionDomain getProtectionDomain()
 ```
 
-> 规范原文：Returns the ProtectionDomain of this class. If there is a security manager installed, this method first calls the security manager's checkPermission method with a RuntimePermission("getProtectionDomain") permission to ensure it's ok to get the ProtectionDomain
+如果安装了安全管理器，本方法会先调用安全管理器的 `checkPermission`，检查 `RuntimePermission("getProtectionDomain")` 权限，确认允许后再返回 `ProtectionDomain`。
 
 ## 返回值
 
-the ProtectionDomain of this class
+返回该类的 `ProtectionDomain` 对象，可从中读取 `CodeSource`、权限集合与保护域中的主体；系统类同样有保护域，其代码源可能为 `null`。不允许获取时不返回，而是抛出 `SecurityException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if a security manager exists and its checkPermission method doesn't al… | `SecurityException` |
+| 存在安全管理器，且它的 `checkPermission` 不允许获取 `ProtectionDomain` | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**取得系统类与应用类的保护域**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassResourceAccess.java#getProtectionDomain -->
+```java
+ProtectionDomain boot = String.class.getProtectionDomain();
+System.out.println("String 的 ProtectionDomain 非空：" + (boot != null));
+// => String 的 ProtectionDomain 非空：true
+System.out.println("返回类型：" + boot.getClass().getSimpleName());
+// => 返回类型：ProtectionDomain
+ProtectionDomain own = ClassResourceAccess.class.getProtectionDomain();
+System.out.println("应用类的 ProtectionDomain 非空：" + (own != null) + "，代码源非空：" + (own.getCodeSource() != null));
+// => 应用类的 ProtectionDomain 非空：true，代码源非空：true
+```
+<!-- /doctest -->
+
+`String` 与自定义类都能拿到非空的 `ProtectionDomain`；应用类的保护域还带有代码源，可以用 `getCodeSource()` 进一步查看它从哪里加载。
 
 ## 版本兼容性
 
@@ -36,6 +48,7 @@ the ProtectionDomain of this class
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getClassLoader}} —— 加载这个类的类加载器
+- {{Jref java.lang.Class#getSigners}} —— 类的签名者信息
+- {{Jref java.lang.Class#getResource}} —— 查找与类关联的资源
 - [`Class`](../index.md) —— 这个类型的全部成员

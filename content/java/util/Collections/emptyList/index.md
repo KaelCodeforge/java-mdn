@@ -1,28 +1,45 @@
 ---
 title: emptyList()
 compat: java.util.Collections#emptyList
-generated: true
 ---
 
 # emptyList()
 
-`Collections` 的 `emptyList` 是静态方法，不接收参数，返回 `List<T>`。
+`Collections.emptyList` 返回一个**不可变的空列表**，并且提供类型安全：返回类型是 `List<T>`，可以放进任何期望 `List<具体类型>` 的位置，不需要强转。这个列表可序列化。
 
 ```java
 public static final List<T> emptyList()
 ```
 
-> 规范原文：Returns an empty list (immutable). This list is serializable. This example illustrates the type-safe way to obtain an empty list: &lt;pre&gt; List String s = Collections.emptyList(); &lt;/pre&gt;
-
 ## 返回值
 
-an empty immutable list
+返回 `List<T>`：不可变的空列表，`isEmpty()` 为 `true`、`size()` 为 `0`；任何修改操作（如 `add`）都会抛 `UnsupportedOperationException`。实现不必为每次调用新建列表对象，多次调用很可能返回同一个实例，所以不要依赖对象身份来区分。它和同名常量 `EMPTY_LIST` 开销相当，但常量是原始类型、不提供类型安全，日常应优先用这个方法。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Collections/CollectionsMembers011.java#emptyList-basic -->
+```java
+List<String> emptyList = Collections.emptyList();
+System.out.println("isEmpty -> " + emptyList.isEmpty() + "，size -> " + emptyList.size());
+// => isEmpty -> true，size -> 0
+System.out.println("new ArrayList<>(emptyList).isEmpty -> " + new ArrayList<String>(emptyList).isEmpty());
+// => new ArrayList<>(emptyList).isEmpty -> true
+try {
+    emptyList.add("x");
+} catch (UnsupportedOperationException e) {
+    System.out.println("add -> " + e.getClass().getSimpleName());
+// => add -> UnsupportedOperationException
+}
+try {
+    emptyList.addAll(Arrays.asList("x"));
+} catch (UnsupportedOperationException e) {
+    System.out.println("addAll -> " + e.getClass().getSimpleName());
+// => addAll -> UnsupportedOperationException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+// ---------- emptyListIterator ----------
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +47,6 @@ an empty immutable list
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#EMPTY_LIST}}：原始类型的常量版本
+- {{Jref java.util.Collections#emptySet}} / {{Jref java.util.Collections#emptyMap}}：空集合与空映射
+- [`Collections`](../index.md)

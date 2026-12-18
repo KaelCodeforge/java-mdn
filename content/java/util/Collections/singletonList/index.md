@@ -1,37 +1,47 @@
 ---
 title: singletonList()
 compat: java.util.Collections#singletonList
-generated: true
 ---
 
 # singletonList()
 
-`Collections` 的 `singletonList` 是静态方法，接收 1 个参数，返回 `List<T>`。
+`Collections.singletonList` 返回一个**不可变列表**，其中只包含指定的那一个对象。返回的列表可序列化。
 
 ```java
 public static List<T> singletonList(T value)
 ```
 
-> 规范原文：Returns an immutable list containing only the specified object. The returned list is serializable
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the sole object to be stored in the returned list</dd>
+<dd>要存放在返回列表中的唯一对象。</dd>
 </dl>
 
 ## 返回值
 
-an immutable list containing only the specified object
+返回 `List<T>`：只包含 `value` 的不可变列表，`size()` 为 `1`、`get(0)` 就是 `value`（`value` 为 `null` 时同样允许）；任何修改操作（如 `add`、`set`）都会抛 `UnsupportedOperationException`。列表内部直接持有传入对象本身，不复制它。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#singletonList-basic -->
+```java
+{
+    List<String> list = Collections.singletonList("only");
+    System.out.println("list -> " + list + ", get(0) -> " + list.get(0));
+// => list -> [only], get(0) -> only
+    try {
+        list.add("another");
+    } catch (UnsupportedOperationException e) {
+        System.out.println("add -> " + e.getClass().getSimpleName());
+// => add -> UnsupportedOperationException
+    }
+    List<String> withNull = Collections.singletonList(null);
+    System.out.println("null element -> size " + withNull.size() + ", get(0) " + withNull.get(0));
+// => null element -> size 1, get(0) null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +49,7 @@ an immutable list containing only the specified object
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#singleton}}：单个元素的不可变集合
+- {{Jref java.util.Collections#nCopies}}：同一元素重复多次的不可变列表
+- {{Jref java.util.Collections#emptyList}}：空列表
+- [`Collections`](../index.md)

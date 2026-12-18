@@ -1,28 +1,53 @@
 ---
 title: getCanonicalName()
 compat: java.lang.Class#getCanonicalName
-generated: true
 ---
 
 # getCanonicalName()
 
-`Class` 的 `getCanonicalName` 是实例方法，不接收参数，返回 `String`。
+`Class` 的 **`getCanonicalName()`** 方法返回底层类的规范名称（canonical name），即 Java 语言规范所定义的名称。如果底层类没有规范名称（例如局部类、匿名类，或者组件类型没有规范名称的数组类），返回 `null`。
 
 ```java
 public String getCanonicalName()
 ```
 
-> 规范原文：Returns the canonical name of the underlying class as defined by the Java Language Specification. Returns null if the underlying class does not have a canonical name (i.e., if it is a local or anonymous class or an array whose component type does not have a canonical name)
+普通类的规范名称是包名加点号加类名；成员类的规范名称使用外层类名加点号连接（如 `Outer.Inner`）；数组的规范名称是组件类型的规范名称后接 `[]`；基本类型的规范名称就是类型关键字。
 
 ## 返回值
 
-the canonical name of the underlying class if it exists, and null otherwise
+返回 `String`：存在规范名称时返回该名称（如 `java.lang.String`、`int[]`、`java.lang.String[]`、`Outer.Inner`）；不存在时返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**普通类、数组与成员类**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Types.java#getCanonicalName-basic -->
+```java
+System.out.println("String.class -> " + String.class.getCanonicalName());
+// => String.class -> java.lang.String
+System.out.println("int[].class -> " + int[].class.getCanonicalName());
+// => int[].class -> int[]
+System.out.println("String[].class -> " + String[].class.getCanonicalName());
+// => String[].class -> java.lang.String[]
+System.out.println("Dog.class -> " + Dog.class.getCanonicalName());
+// => Dog.class -> ClassJob009Types.Dog
+```
+<!-- /doctest -->
+
+**匿名类与局部类没有规范名称**
+
+<!-- doctest java/lang/Class/ClassJob009Types.java#getCanonicalName-null -->
+```java
+Object anonymous = new Object() {
+};
+System.out.println("匿名类 -> " + anonymous.getClass().getCanonicalName());
+// => 匿名类 -> null
+class Local {
+}
+System.out.println("局部类 -> " + Local.class.getCanonicalName());
+// => 局部类 -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +55,7 @@ the canonical name of the underlying class if it exists, and null otherwise
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getName}} —— 返回二进制名称（成员类用 `$` 分隔）
+- {{Jref java.lang.Class#getSimpleName}} —— 返回不含包名的简单名称
+- {{Jref java.lang.Class#getTypeName}} —— 返回类型名称
 - [`Class`](../index.md) —— 这个类型的全部成员

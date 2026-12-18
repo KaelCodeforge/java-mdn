@@ -1,26 +1,21 @@
 ---
 title: setTimeInMillis()
 compat: java.util.Calendar#setTimeInMillis
-generated: true
 ---
 
 # setTimeInMillis()
 
-`Calendar` 的 `setTimeInMillis` 是实例方法，接收 1 个参数。
+`Calendar` 的 **`setTimeInMillis(long)`** 方法用给定的 `long` 毫秒值设置当前时间。毫秒值表示自 1970 年 1 月 1 日 0 点 0 分 0 秒 GMT 起的 UTC 毫秒数，设置后会按当前时区重新计算全部日历字段。
 
 ```java
 public void setTimeInMillis(long milliseconds)
 ```
 
-> 规范原文：Sets this Calendar's current time from the given long value
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>milliseconds</code></dt>
-<dd>the new time in UTC milliseconds from the epoch</dd>
+<dd>新的时间值，自纪元（1970-01-01T00:00:00Z）起的 UTC 毫秒数。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +24,20 @@ public void setTimeInMillis(long milliseconds)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Setters.java#setTimeInMillis-basic -->
+```java
+Calendar millisCal = utc();
+millisCal.setTimeInMillis(0L);
+System.out.println("setTimeInMillis(0) -> " + ymd(millisCal) + " "
+        + millisCal.get(Calendar.HOUR_OF_DAY) + " 点");
+// => setTimeInMillis(0) -> 1970-1-1 0 点
+millisCal.setTimeInMillis(1704067200000L);
+System.out.println("setTimeInMillis(1704067200000) -> " + ymd(millisCal));
+// => setTimeInMillis(1704067200000) -> 2024-1-1
+System.out.println("getTime() 返回的 Date -> " + millisCal.getTime().getTime());
+// => getTime() 返回的 Date -> 1704067200000
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,7 @@ public void setTimeInMillis(long milliseconds)
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#getTimeInMillis}} —— 读取当前毫秒时间
+- {{Jref java.util.Calendar#setTime}} —— 用 `Date` 设置时间
+- {{Jref java.util.Calendar#getTime}} —— 以 `Date` 形式读取时间
 - [`Calendar`](../index.md) —— 这个类型的全部成员

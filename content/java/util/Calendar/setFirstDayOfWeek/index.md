@@ -1,26 +1,23 @@
 ---
 title: setFirstDayOfWeek()
 compat: java.util.Calendar#setFirstDayOfWeek
-generated: true
 ---
 
 # setFirstDayOfWeek()
 
-`Calendar` 的 `setFirstDayOfWeek` 是实例方法，接收 1 个参数。
+`Calendar` 的 **`setFirstDayOfWeek(int)`** 方法设置一周的第一天是星期几，例如美国习惯用 `SUNDAY`，法国习惯用 `MONDAY`。
 
 ```java
 public void setFirstDayOfWeek(int value)
 ```
 
-> 规范原文：Sets what the first day of the week is; e.g., SUNDAY in the U.S., MONDAY in France
+修改后，按周计算的字段（如 `WEEK_OF_YEAR`、`WEEK_OF_MONTH`、`DAY_OF_WEEK_IN_MONTH`）的缓存会失效，下次读取时按新的规则重新计算。默认值来自创建日历时的 `Locale`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the given first day of the week</dd>
+<dd>一周的第一天，取值为 <code>Calendar.SUNDAY</code> 到 <code>Calendar.SATURDAY</code> 之间的星期常量。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,19 @@ public void setFirstDayOfWeek(int value)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Setters.java#setFirstDayOfWeek-basic -->
+```java
+Calendar week = utc();
+System.out.println("默认 firstDayOfWeek -> " + week.getFirstDayOfWeek()
+        + "（" + (week.getFirstDayOfWeek() == Calendar.SUNDAY ? "SUNDAY" : "其他") + "）");
+// => 默认 firstDayOfWeek -> 1（SUNDAY）
+week.setFirstDayOfWeek(Calendar.MONDAY);
+System.out.println("setFirstDayOfWeek(MONDAY) 后 -> " + week.getFirstDayOfWeek());
+// => setFirstDayOfWeek(MONDAY) 后 -> 2
+System.out.println("与 Calendar.MONDAY 相等 -> " + (week.getFirstDayOfWeek() == Calendar.MONDAY));
+// => 与 Calendar.MONDAY 相等 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,7 @@ public void setFirstDayOfWeek(int value)
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#getFirstDayOfWeek}} —— 读取当前的一周起始日
+- {{Jref java.util.Calendar#setMinimalDaysInFirstWeek}} —— 设置第一周的最少天数
+- {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} —— 读取第一周的最少天数
 - [`Calendar`](../index.md) —— 这个类型的全部成员

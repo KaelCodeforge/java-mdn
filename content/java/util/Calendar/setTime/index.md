@@ -1,26 +1,23 @@
 ---
 title: setTime()
 compat: java.util.Calendar#setTime
-generated: true
 ---
 
 # setTime()
 
-`Calendar` 的 `setTime` 是实例方法，接收 1 个参数。
+`Calendar` 的 **`setTime(Date)`** 方法用给定的 `Date` 设置当前时间，等价于调用 {{Jref java.util.Calendar#setTimeInMillis}} 传入 `date.getTime()`，随后日历字段会按当前时区重新计算。
 
 ```java
 public final void setTime(java.util.Date date)
 ```
 
-> 规范原文：Sets this Calendar's time with the given Date. Note: Calling setTime() with Date(Long.MAX_VALUE) or Date(Long.MIN_VALUE) may yield incorrect field values from get()
+注意：用 `Date(Long.MAX_VALUE)` 或 `Date(Long.MIN_VALUE)` 调用 `setTime()`，`get()` 得到的字段值可能不正确。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>date</code></dt>
-<dd>the given Date</dd>
+<dd>要设置的时间，<code>null</code> 会导致空指针异常（内部直接调用 <code>date.getTime()</code>）。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,19 @@ public final void setTime(java.util.Date date)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Setters.java#setTime-basic -->
+```java
+Calendar timeCal = utc();
+Date date = new Date(1704067200000L);
+timeCal.setTime(date);
+System.out.println("setTime(2024-01-01T00:00:00Z) -> " + ymd(timeCal) + " "
+        + timeCal.get(Calendar.HOUR_OF_DAY) + " 点");
+// => setTime(2024-01-01T00:00:00Z) -> 2024-1-1 0 点
+System.out.println("getTimeInMillis() == date.getTime() -> "
+        + (timeCal.getTimeInMillis() == date.getTime()));
+// => getTimeInMillis() == date.getTime() -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,7 @@ public final void setTime(java.util.Date date)
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#getTime}} —— 读出对应的 `Date`
+- {{Jref java.util.Calendar#setTimeInMillis}} —— 直接用毫秒数设置时间
+- {{Jref java.util.Calendar#getTimeInMillis}} —— 读取当前时间戳
 - [`Calendar`](../index.md) —— 这个类型的全部成员

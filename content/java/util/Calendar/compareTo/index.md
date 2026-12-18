@@ -1,37 +1,61 @@
 ---
 title: compareTo()
 compat: java.util.Calendar#compareTo
-generated: true
 ---
 
 # compareTo()
 
-`Calendar` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
+比较两个 `Calendar` 对象表示的时间值（距纪元的毫秒偏移）。该方法只比较时间先后，不比较时区、宽松模式或一周起始日等日历参数；若需要连同这些参数一起比较，请使用 `equals`。
 
 ```java
 public int compareTo(java.util.Calendar anotherCalendar)
 ```
 
-> 规范原文：Compares the time values (millisecond offsets from the &lt;a href="#Epoch"&gt;Epoch&lt;/a&gt;) represented by two Calendar objects
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>anotherCalendar</code></dt>
-<dd>the Calendar to be compared</dd>
+<dd>要比较的 `Calendar` 对象。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if the time represented by the argument is equal to the time represented by this Calendar; a value less than 0 if the time of this Calendar is before the time represented by the argument; and a value greater than 0 if the time of this Calendar is after the time represented by the argumen…
+参数表示的时间等于本对象时返回 `0`；本对象时间早于参数时返回小于 `0` 的值；本对象时间晚于参数时返回大于 `0` 的值。
+
+## 异常
+
+| 情况 | 异常类型 |
+|---|---|
+| `anotherCalendar` 为 `null` | `NullPointerException` |
+| 无法取得参数 `Calendar` 的时间值（例如包含非法的日历字段值） | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob007Methods.java#compareTo-basic -->
+```java
+Calendar cmpA = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+cmpA.clear();
+cmpA.set(2024, Calendar.JUNE, 15);
+Calendar cmpB = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+cmpB.clear();
+cmpB.set(2023, Calendar.JUNE, 15);
+Calendar cmpSame = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+cmpSame.clear();
+cmpSame.set(2024, Calendar.JUNE, 15);
+System.out.println("cmpA.compareTo(cmpSame) = " + cmpA.compareTo(cmpSame));
+// => cmpA.compareTo(cmpSame) = 0
+System.out.println("cmpA.compareTo(cmpB) = " + cmpA.compareTo(cmpB));
+// => cmpA.compareTo(cmpB) = 1
+System.out.println("cmpB.compareTo(cmpA) = " + cmpB.compareTo(cmpA));
+// => cmpB.compareTo(cmpA) = -1
+try {
+    cmpA.compareTo(null);
+} catch (NullPointerException e) {
+    System.out.println("compareTo(null) 抛出 " + e.getClass().getSimpleName());
+// => compareTo(null) 抛出 NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +63,8 @@ the value 0 if the time represented by the argument is equal to the time represe
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#equals}}：同时比较时间值与日历参数
+- {{Jref java.util.Calendar#before}}：判断是否早于另一个对象
+- {{Jref java.util.Calendar#after}}：判断是否晚于另一个对象
+- {{Jref java.lang.Comparable#compareTo}}：所实现的比较接口方法
+- [`Calendar`](../index.md)：这个类型的全部成员

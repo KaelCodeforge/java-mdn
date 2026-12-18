@@ -1,43 +1,46 @@
 ---
 title: setTimeZone()
 compat: java.util.Calendar#setTimeZone
-generated: true
 ---
 
 # setTimeZone()
 
-`Calendar` 的 `setTimeZone` 是实例方法，接收 1 个参数。
+`Calendar` 的 **`setTimeZone(TimeZone)`** 方法设置日历使用的时区。设置的瞬间保持不变，但日历字段会按新时区重新计算：例如同一纪元毫秒值在 UTC 下小时是 0，切到 `GMT+08:00` 后小时变为 8。
 
 ```java
 public void setTimeZone(java.util.TimeZone zone)
 ```
 
-> 规范原文：Sets the time zone parameter to the given zone. If no time zone parameter is given to this Caledar.Builder, the TimeZone will be used in the build method
+修改时区后，已缓存的字段被标记为失效，下次读取字段时会用新的时区从当前时间重新计算。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>zone</code></dt>
-<dd>the TimeZone</dd>
+<dd>要使用的时区对象。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
-## 异常
-
-| 情况 | 抛出的异常 |
-|---|---|
-| if zone is null | `NullPointerException` |
-
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Setters.java#setTimeZone-basic -->
+```java
+Calendar zoneCal = utc();
+zoneCal.setTimeInMillis(0L);
+System.out.println("UTC 下 1970-01-01T00:00:00Z 的小时 -> " + zoneCal.get(Calendar.HOUR_OF_DAY));
+// => UTC 下 1970-01-01T00:00:00Z 的小时 -> 0
+zoneCal.setTimeZone(TimeZone.getTimeZone("GMT+08:00"));
+System.out.println("setTimeZone(GMT+08:00) 后 zone ID -> " + zoneCal.getTimeZone().getID());
+// => setTimeZone(GMT+08:00) 后 zone ID -> GMT+08:00
+System.out.println("同一时刻的小时 -> " + zoneCal.get(Calendar.HOUR_OF_DAY));
+// => 同一时刻的小时 -> 8
+System.out.println("getTimeInMillis() 不变 -> " + zoneCal.getTimeInMillis());
+// => getTimeInMillis() 不变 -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +48,7 @@ public void setTimeZone(java.util.TimeZone zone)
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#getTimeZone}} —— 读取当前时区
+- {{Jref java.util.Calendar#setTimeInMillis}} —— 设置时间点
+- {{Jref java.util.Calendar#get}} —— 按当前时区读取字段
 - [`Calendar`](../index.md) —— 这个类型的全部成员

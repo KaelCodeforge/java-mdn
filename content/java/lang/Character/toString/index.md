@@ -1,40 +1,53 @@
 ---
 title: toString()
 compat: java.lang.Character#toString
-generated: true
 ---
 
 # toString()
 
-`Character` 的 `toString` 是实例方法，返回 `String`，共 2 个重载。
+`Character` 的 **`toString`** 把字符转成字符串。实例方法返回表示当前 `Character` 值的 `String`，结果长度为 1，唯一组成就是该对象包装的原始 `char`；静态重载把指定的 `char` 转成只含该字符、长度为 1 的字符串。
 
 ```java
 public String toString()
 public static String toString(char character)
 ```
 
-> 规范原文：Returns the name of this subset
-
-> 其余重载：Returns a String object representing the specified char. The result is a string of length 1 consisting solely of the specified char
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the char to be converted</dd>
+<dd>要转换的 `char`（仅静态重载）。</dd>
 </dl>
 
 ## 返回值
 
-the string representation of the specified char
+- 实例方法 `toString()`：返回 `String`，长度为 1，内容是此 `Character` 对象的 `char` 值，等价于 `String.valueOf(charValue())`。
+- 静态方法 `toString(char)`：返回长度为 1、仅由参数指定的 `char` 组成的 `String`，每次调用新建字符串（不是缓存对象）。
+
+都不抛异常。拼字符串时编译器对 `char` 的隐式转换走的就是静态 `toString(char)`。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005Case.java#toString-basic -->
+```java
+Character boxed = Character.valueOf('A');
+System.out.println("Character.valueOf('A').toString() -> " + boxed.toString());
+// => Character.valueOf('A').toString() -> A
+System.out.println("Character.valueOf('中').toString() -> " + Character.valueOf('中').toString());
+// => Character.valueOf('中').toString() -> 中
+System.out.println("Character.toString('x') -> " + Character.toString('x'));
+// => Character.toString('x') -> x
+String s = Character.toString('Z');
+System.out.println("toString 结果长度 -> " + s.length() + "，字符 -> " + s.charAt(0));
+// => toString 结果长度 -> 1，字符 -> Z
+Character nbsp = Character.valueOf('\u00A0');
+System.out.println("toString('\\u00A0') 长度 -> " + Character.toString('\u00A0').length()
+        + "（不换行空格也原样保留） " + (Character.toString('\u00A0').charAt(0) == nbsp.charValue()));
+// => toString('\u00A0') 长度 -> 1（不换行空格也原样保留） true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -42,6 +55,6 @@ the string representation of the specified char
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#charValue}} —— 取出对象里的原始 `char`
+- {{Jref java.lang.Character#valueOf}} —— 反向操作：把 `char` 装箱成 `Character`
 - [`Character`](../index.md) —— 这个类型的全部成员

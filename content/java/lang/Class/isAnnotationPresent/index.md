@@ -1,12 +1,11 @@
 ---
 title: isAnnotationPresent()
 compat: java.lang.Class#isAnnotationPresent
-generated: true
 ---
 
 # isAnnotationPresent()
 
-`Class` 的 `isAnnotationPresent` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Class` 的 `isAnnotationPresent` 判断当前类上是否存在指定类型的注解（`@Retention(RUNTIME)` 的注解才会出现在运行时）。实现等价于 `getAnnotation(annotationClass) != null`，主要用来方便地查询标记注解。注解默认不会被子类继承，除非注解类型本身标了 `@Inherited`。
 
 ```java
 public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation> annotationClass)
@@ -14,28 +13,50 @@ public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotatio
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>annotationClass</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查询的注解类型对应的 <code>Class</code> 对象，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：当前类（或其继承链上可继承的注解）带有指定注解时返回 `true`，否则返回 `false`。
 
 ## 异常
 
-| 情况 | 抛出的异常 |
+| 情况 | 抛出 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NullPointerException` |
+| `annotationClass` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**查询注解**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassMembers011.java#isAnnotationPresent-basic -->
+```java
+System.out.println("AnnotatedBase 上有 Marker: " + AnnotatedBase.class.isAnnotationPresent(Marker.class));
+// => AnnotatedBase 上有 Marker: true
+System.out.println("SubAnnotated 上继承到 Marker: " + SubAnnotated.class.isAnnotationPresent(Marker.class));
+// => SubAnnotated 上继承到 Marker: false
+System.out.println("String 上有 Marker: " + String.class.isAnnotationPresent(Marker.class));
+// => String 上有 Marker: false
+```
+<!-- /doctest -->
+
+**传入 null**
+
+<!-- doctest java/lang/Class/ClassMembers011.java#isAnnotationPresent-null -->
+```java
+try {
+    AnnotatedBase.class.isAnnotationPresent(null);
+} catch (NullPointerException e) {
+    System.out.println("传 null 抛: " + e.getClass().getSimpleName());
+// => 传 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
+
+示例里的 `Marker` 没有标 `@Inherited`，所以 `SubAnnotated` 不会从父类继承到注解。
 
 ## 版本兼容性
 
@@ -43,6 +64,7 @@ public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotatio
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#getAnnotation}}：直接取出注解实例
+- {{Jref java.lang.Class#getAnnotations}}：取出全部注解
+- {{Jref java.lang.Class#isAnnotation}}：判断类型本身是不是注解类型
+- [`Class`](../index.md)

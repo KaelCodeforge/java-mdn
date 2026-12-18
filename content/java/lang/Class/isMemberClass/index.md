@@ -1,28 +1,34 @@
 ---
 title: isMemberClass()
 compat: java.lang.Class#isMemberClass
-generated: true
 ---
 
 # isMemberClass()
 
-`Class` 的 `isMemberClass` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 `isMemberClass` 判断底层类是不是**成员类**，也就是直接声明在另一个类或接口内部、有名字的类（包括 `static` 嵌套类和内部类）。局部类和匿名类不是成员类。
 
 ```java
 public boolean isMemberClass()
 ```
 
-> 规范原文：Returns true if and only if the underlying class is a member class
-
 ## 返回值
 
-true if and only if this class is a member class
+返回 `boolean`：底层类是成员类时返回 `true`，否则返回 `false`。顶层类、局部类、匿名类和数组类都返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassMembers011.java#isMemberClass-basic -->
+```java
+System.out.println("Nested: " + Nested.class.isMemberClass());
+// => Nested: true
+System.out.println("局部类: " + local.getClass().isMemberClass());
+// => 局部类: false
+System.out.println("匿名类: " + anonymous.getClass().isMemberClass());
+// => 匿名类: false
+System.out.println("顶层类 ClassMembers011: " + ClassMembers011.class.isMemberClass());
+// => 顶层类 ClassMembers011: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,7 @@ true if and only if this class is a member class
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#isLocalClass}}：局部类
+- {{Jref java.lang.Class#isAnonymousClass}}：匿名类
+- {{Jref java.lang.Class#getDeclaringClass}}：成员类所属的外层类
+- [`Class`](../index.md)

@@ -1,37 +1,50 @@
 ---
 title: before()
 compat: java.util.Calendar#before
-generated: true
 ---
 
 # before()
 
-`Calendar` 的 `before` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断本 `Calendar` 表示的时间是否早于指定对象表示的时间。当且仅当 `when` 是 `Calendar` 实例时，等价于 `compareTo(when) < 0`；如果 `when` 不是 `Calendar`，方法返回 `false`。
 
 ```java
 public boolean before(Object when)
 ```
 
-> 规范原文：Returns whether this Calendar represents a time before the time represented by the specified Object. This method is equivalent to: &lt;pre&gt;compareTo(when) &lt; 0 &lt;/pre&gt; if and only if when is a Calendar instance. Otherwise, the method returns false
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>when</code></dt>
-<dd>the Object to be compared</dd>
+<dd>要比较的对象。</dd>
 </dl>
 
 ## 返回值
 
-true if the time of this Calendar is before the time represented by when; false otherwise
+本 `Calendar` 的时间早于 `when` 表示的时间时返回 `true`，否则返回 `false`（包括同一时刻以及 `when` 不是 `Calendar` 的情况）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob007Methods.java#before-basic -->
+```java
+Calendar beforeA = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+beforeA.clear();
+beforeA.set(2024, Calendar.JUNE, 15);
+Calendar beforeB = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+beforeB.clear();
+beforeB.set(2023, Calendar.JUNE, 15);
+Calendar beforeSame = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+beforeSame.clear();
+beforeSame.set(2024, Calendar.JUNE, 15);
+System.out.println("2023 早于 2024 -> " + beforeB.before(beforeA));
+// => 2023 早于 2024 -> true
+System.out.println("2024 早于 2023 -> " + beforeA.before(beforeB));
+// => 2024 早于 2023 -> false
+System.out.println("同一时刻 before -> " + beforeA.before(beforeSame));
+// => 同一时刻 before -> false
+System.out.println("传入非 Calendar -> " + beforeA.before("2024-06-15"));
+// => 传入非 Calendar -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +52,8 @@ true if the time of this Calendar is before the time represented by when; false 
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#after}}：判断是否晚于另一个对象表示的时间
+- {{Jref java.util.Calendar#compareTo}}：比较两个日历的时间值
+- {{Jref java.util.Calendar#equals}}：同时比较时间与日历参数
+- {{Jref java.util.Calendar#getTimeInMillis}}：读取毫秒时间值
+- [`Calendar`](../index.md)：这个类型的全部成员

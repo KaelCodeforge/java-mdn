@@ -1,26 +1,21 @@
 ---
 title: reverse()
 compat: java.util.Collections#reverse
-generated: true
 ---
 
 # reverse()
 
-`Collections` 的 `reverse` 是静态方法，接收 1 个参数。
+`Collections.reverse` 把指定列表中元素的顺序**反转**。运行时间为线性时间。
 
 ```java
 public static void reverse(java.util.List<?> list)
 ```
 
-> 规范原文：Reverses the order of the elements in the specified list. This method runs in linear time
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>list</code></dt>
-<dd>the list whose elements are to be reversed</dd>
+<dd>元素要被反转的列表。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +26,42 @@ public static void reverse(java.util.List<?> list)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified list or its list-iterator does not support the set op… | `UnsupportedOperationException` |
+| 指定列表或其列表迭代器不支持 `set` 操作（例如不可变列表） | `UnsupportedOperationException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**反转列表**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#reverse-basic -->
+```java
+{
+    List<Integer> list = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4));
+    Collections.reverse(list);
+    System.out.println("reversed -> " + list);
+// => reversed -> [4, 3, 2, 1]
+    List<Integer> odd = new ArrayList<Integer>(Arrays.asList(1, 2, 3));
+    Collections.reverse(odd);
+    System.out.println("odd reversed -> " + odd);
+// => odd reversed -> [3, 2, 1]
+}
+```
+<!-- /doctest -->
+
+**列表不支持 `set`**
+
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#reverse-unmodifiable -->
+```java
+{
+    List<String> fixed = Collections.unmodifiableList(new ArrayList<String>(Arrays.asList("a", "b")));
+    try {
+        Collections.reverse(fixed);
+    } catch (UnsupportedOperationException e) {
+        System.out.println("reverse -> " + e.getClass().getSimpleName());
+// => reverse -> UnsupportedOperationException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +69,7 @@ public static void reverse(java.util.List<?> list)
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#reverseOrder}}：返回按逆序比较的比较器，配合排序使用
+- {{Jref java.util.Collections#rotate}}：循环移动元素，内部可能借助反转实现
+- {{Jref java.util.Collections#shuffle}}：随机打乱元素顺序
+- [`Collections`](../index.md)

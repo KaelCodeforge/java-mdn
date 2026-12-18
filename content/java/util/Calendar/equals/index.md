@@ -1,37 +1,60 @@
 ---
 title: equals()
 compat: java.util.Calendar#equals
-generated: true
 ---
 
 # equals()
 
-`Calendar` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+将本 `Calendar` 与指定对象比较。当且仅当参数是一个 `Calendar`、与本对象属于同一日历系统、表示相同的时间值（距纪元的毫秒偏移），并且日历参数（`isLenient`、`getFirstDayOfWeek`、`getMinimalDaysInFirstWeek` 与 `getTimeZone` 的返回值）全部相同时，结果才为 `true`；任一参数不同都返回 `false`。只比较时间值时请使用 `compareTo`。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares this Calendar to the specified Object. The result is true if and only if the argument is a Calendar object of the same calendar system that represents the same time value (millisecond offset from the &lt;a href="#Epoch"&gt;Epoch&lt;/a&gt;) under the same Calendar parameters as this object. The Calendar parameters are the values represented by the isLenient, getFirstDayOfWeek, getMinimalDa…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the object to compare with</dd>
+<dd>要与之比较的对象。</dd>
 </dl>
 
 ## 返回值
 
-true if this object is equal to obj; false otherwise
+本对象与 `object` 相等时返回 `true`，否则返回 `false`；`object` 为 `null` 或不是 `Calendar` 时返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob007Methods.java#equals-basic -->
+```java
+Calendar equalsA = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+equalsA.clear();
+equalsA.set(2024, Calendar.JUNE, 15);
+Calendar equalsB = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+equalsB.clear();
+equalsB.set(2024, Calendar.JUNE, 15);
+Calendar equalsEarlier = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+equalsEarlier.clear();
+equalsEarlier.set(2023, Calendar.JUNE, 15);
+Calendar equalsOtherZone = new GregorianCalendar(TimeZone.getTimeZone("GMT+08:00"), Locale.US);
+equalsOtherZone.clear();
+equalsOtherZone.set(2024, Calendar.JUNE, 15, 8, 0, 0);
+Calendar equalsNonLenient = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+equalsNonLenient.clear();
+equalsNonLenient.set(2024, Calendar.JUNE, 15);
+equalsNonLenient.setLenient(false);
+System.out.println("相同系统、时刻与时区 -> " + equalsA.equals(equalsB));
+// => 相同系统、时刻与时区 -> true
+System.out.println("时刻不同 -> " + equalsA.equals(equalsEarlier));
+// => 时刻不同 -> false
+System.out.println("同一时刻但时区不同 -> " + equalsA.equals(equalsOtherZone)
+        + "，compareTo = " + equalsA.compareTo(equalsOtherZone));
+// => 同一时刻但时区不同 -> false，compareTo = 0
+System.out.println("lenient 设置不同 -> " + equalsA.equals(equalsNonLenient));
+// => lenient 设置不同 -> false
+System.out.println("传入非 Calendar -> " + equalsA.equals("2024-06-15"));
+// => 传入非 Calendar -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +62,8 @@ true if this object is equal to obj; false otherwise
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#compareTo}}：只比较时间值
+- {{Jref java.util.Calendar#hashCode}}：与 `equals` 配套的哈希值
+- {{Jref java.util.Calendar#isLenient}}：参与比较的宽松模式参数
+- {{Jref java.util.Calendar#getTimeZone}}：参与比较的时区参数
+- [`Calendar`](../index.md)：这个类型的全部成员

@@ -1,37 +1,46 @@
 ---
 title: enumeration()
 compat: java.util.Collections#enumeration
-generated: true
 ---
 
 # enumeration()
 
-`Collections` 的 `enumeration` 是静态方法，接收 1 个参数，返回 `Enumeration<T>`。
+`Collections.enumeration` 返回一个遍历指定集合的 `Enumeration`，用来和那些仍然以 `Enumeration` 作为输入参数的旧式 API 互操作。
 
 ```java
 public static Enumeration<T> enumeration(java.util.Collection<T> collection)
 ```
 
-> 规范原文：Returns an enumeration over the specified collection. This provides interoperability with legacy APIs that require an enumeration as input
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>the collection for which an enumeration is to be returned</dd>
+<dd>要为其返回枚举的集合。</dd>
 </dl>
 
 ## 返回值
 
-an enumeration over the specified collection
+返回 `Enumeration<T>`：按 `collection` 的迭代顺序依次返回其中元素的枚举。集合为空时 `hasMoreElements()` 立即返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#enumeration-basic -->
+```java
+{
+    List<String> list = Arrays.asList("a", "b", "c");
+    Enumeration<String> e = Collections.enumeration(list);
+    while (e.hasMoreElements()) {
+        System.out.println("next -> " + e.nextElement());
+// => next -> a
+    }
+    Enumeration<String> empty = Collections.enumeration(new ArrayList<String>());
+    System.out.println("empty.hasMoreElements -> " + empty.hasMoreElements());
+// => next -> b
+// => next -> c
+// => empty.hasMoreElements -> false
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +48,6 @@ an enumeration over the specified collection
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#list}}：反向转换，把 `Enumeration` 变成 `ArrayList`
+- {{Jref java.util.Collections#emptyEnumeration}}：返回一个空枚举
+- [`Collections`](../index.md)

@@ -1,44 +1,68 @@
 ---
 title: getDeclaredConstructor()
 compat: java.lang.Class#getDeclaredConstructor
-generated: true
 ---
 
 # getDeclaredConstructor()
 
-`Class` 的 `getDeclaredConstructor` 是实例方法，接收 1 个参数，返回 `Constructor<T>`。
+`Class` 的 **`getDeclaredConstructor(Class<?>[])`** 方法返回一个 `Constructor` 对象，反射当前 `Class` 所代表类或接口的指定构造器。与 `getConstructor` 不同，它不限制访问级别，`public`、`protected`、包级和 `private` 构造器都能找到。
 
 ```java
 public Constructor<T> getDeclaredConstructor(Class<?>[] parameterTypes)
 ```
 
-> 规范原文：Returns a Constructor object that reflects the specified constructor of the class or interface represented by this Class object. The parameterTypes parameter is an array of Class objects that identify the constructor's formal parameter types, in declared order. If this Class object represents an inner class declared in a non-static context, the formal parameter types include the explicit enclosing…
+`parameterTypes` 是按声明顺序标识构造器形参类型的 `Class` 对象数组。如果当前 `Class` 表示在非静态上下文中声明的内部类，形参列表的第一个参数是显式的封闭实例类型。找不到匹配的构造器时抛出 `NoSuchMethodException`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>parameterTypes</code></dt>
-<dd>the parameter array</dd>
+<dd>按声明顺序给出构造器形参类型的 <code>Class</code> 数组；匹配无参构造器时为空数组。</dd>
 </dl>
 
 ## 返回值
 
-The Constructor object for the constructor with the specified parameter list
+返回具有指定参数列表的构造器的 `Constructor` 对象。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if a matching method is not found | `NoSuchMethodException` |
-| If a security manager, s, is present and any of the following conditio… | `SecurityException` |
+| 找不到匹配的构造器 | `NoSuchMethodException` |
+| 存在安全管理器 `s`，调用方类加载器与该类的类加载器不同，且以 `RuntimePermission("accessDeclaredMembers")` 调用 `s.checkPermission` 拒绝访问该类声明的构造器 | `SecurityException` |
+| 存在安全管理器 `s`，调用方类加载器不是当前类类加载器的同一或祖先，且 `s.checkPackageAccess()` 拒绝访问当前类的包 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**获取 private 与 protected 构造器**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Constructors.java#getDeclaredConstructor-basic -->
+```java
+Constructor<Sample> stringCtor = Sample.class.getDeclaredConstructor(String.class);
+System.out.println("getDeclaredConstructor(String.class) -> " + describe(stringCtor));
+// => getDeclaredConstructor(String.class) -> private params=1 String
+stringCtor.setAccessible(true);
+Sample created = stringCtor.newInstance("hello");
+System.out.println("通过 private 构造器创建实例 -> " + (created instanceof Sample));
+// => 通过 private 构造器创建实例 -> true
+Constructor<Sample> twoArgs = Sample.class.getDeclaredConstructor(String.class, int.class);
+System.out.println("protected (String, int) -> " + describe(twoArgs));
+// => protected (String, int) -> protected params=2 String int
+```
+<!-- /doctest -->
+
+**签名不存在**
+
+<!-- doctest java/lang/Class/ClassJob009Constructors.java#getDeclaredConstructor-missing -->
+```java
+try {
+    Sample.class.getDeclaredConstructor(double.class);
+} catch (NoSuchMethodException ex) {
+    System.out.println("不存在的签名 -> " + ex.getClass().getName());
+// => 不存在的签名 -> java.lang.NoSuchMethodException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +70,7 @@ The Constructor object for the constructor with the specified parameter list
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getConstructor}} —— 只查找 public 构造器
+- {{Jref java.lang.Class#getDeclaredConstructors}} —— 返回所有声明的构造器数组
+- {{Jref java.lang.Class#getDeclaringClass}} —— 获取声明当前对象的类
 - [`Class`](../index.md) —— 这个类型的全部成员

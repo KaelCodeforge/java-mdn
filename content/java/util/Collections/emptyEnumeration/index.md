@@ -1,28 +1,37 @@
 ---
 title: emptyEnumeration()
 compat: java.util.Collections#emptyEnumeration
-generated: true
 ---
 
 # emptyEnumeration()
 
-`Collections` 的 `emptyEnumeration` 是静态方法，不接收参数，返回 `Enumeration<T>`。
+`Collections.emptyEnumeration` 返回一个**没有任何元素的枚举**（`Enumeration<T>`）。更准确地说：它的 `hasMoreElements()` 始终返回 `false`，`nextElement()` 始终抛 `NoSuchElementException`。实现允许（但不要求）多次调用返回同一个对象。
 
 ```java
 public static Enumeration<T> emptyEnumeration()
 ```
 
-> 规范原文：Returns an enumeration that has no elements. More precisely, &lt;ul&gt; &lt;li&gt;hasMoreElements always returns false.&lt;/li&gt; &lt;li&gt; nextElement always throws NoSuchElementException.&lt;/li&gt; &lt;/ul&gt; Implementations of this method are permitted, but not required, to return the same object from multiple invocations
-
 ## 返回值
 
-an empty enumeration
+返回 `Enumeration<T>`：空枚举。`hasMoreElements()` 始终为 `false`，调用 `nextElement()` 会抛 `NoSuchElementException`。没有元素可返回，因此不会返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Collections/CollectionsMembers011.java#emptyEnumeration-basic -->
+```java
+Enumeration<String> enumeration = Collections.emptyEnumeration();
+System.out.println("hasMoreElements -> " + enumeration.hasMoreElements());
+// => hasMoreElements -> false
+try {
+    enumeration.nextElement();
+} catch (NoSuchElementException e) {
+    System.out.println("nextElement -> " + e.getClass().getSimpleName());
+// => nextElement -> NoSuchElementException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+// ---------- emptyIterator ----------
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ an empty enumeration
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#emptyIterator}}
+- {{Jref java.util.Collections#emptyList}}
+- [`Enumeration`](../Enumeration/index.md)
+- [`Collections`](../index.md)

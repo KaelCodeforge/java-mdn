@@ -1,28 +1,34 @@
 ---
 title: isSynthetic()
 compat: java.lang.Class#isSynthetic
-generated: true
 ---
 
 # isSynthetic()
 
-`Class` 的 `isSynthetic` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 `isSynthetic` 判断这个类是否是**合成类**，也就是源码里没有直接写出、由编译器为了语言实现需要生成的类（例如某些编译器生成的辅助类）。普通源码声明的类返回 `false`。
 
 ```java
 public boolean isSynthetic()
 ```
 
-> 规范原文：Returns true if this class is a synthetic class; returns false otherwise
-
 ## 返回值
 
-true if and only if this class is a synthetic class as defined by the Java Language Specification
+返回 `boolean`：按语言规范定义为合成类时返回 `true`，否则返回 `false`。顶层类、成员类、局部类、匿名类和数组类在正常编译下都返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassMembers011.java#isSynthetic-basic -->
+```java
+System.out.println("String.isSynthetic() -> " + String.class.isSynthetic());
+// => String.isSynthetic() -> false
+System.out.println("Nested.isSynthetic() -> " + Nested.class.isSynthetic());
+// => Nested.isSynthetic() -> false
+System.out.println("匿名类.isSynthetic() -> " + anonymous.getClass().isSynthetic());
+// => 匿名类.isSynthetic() -> false
+System.out.println("String[].isSynthetic() -> " + String[].class.isSynthetic());
+// => String[].isSynthetic() -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ true if and only if this class is a synthetic class as defined by the Java Langu
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#getModifiers}}：修饰符里也包含合成标记
+- {{Jref java.lang.Class#isAnonymousClass}}：匿名类
+- [`Class`](../index.md)

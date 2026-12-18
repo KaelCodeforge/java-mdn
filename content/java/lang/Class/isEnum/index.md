@@ -1,28 +1,34 @@
 ---
 title: isEnum()
 compat: java.lang.Class#isEnum
-generated: true
 ---
 
 # isEnum()
 
-`Class` 的 `isEnum` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 `isEnum` 判断这个类是否在源代码里被声明为**枚举**（`enum`）。只有枚举声明本身返回 `true`；枚举常量如果带有类体，它的运行时类是匿名子类，不代表枚举声明，需要用 `getDeclaringClass()` 取回枚举类型再判断。
 
 ```java
 public boolean isEnum()
 ```
 
-> 规范原文：Returns true if and only if this class was declared as an enum in the source code
-
 ## 返回值
 
-true if and only if this class was declared as an enum in the source code
+返回 `boolean`：源码里声明为枚举时返回 `true`，否则返回 `false`。`Enum.class` 本身不是枚举声明，返回 `false`；普通类、接口、数组也都返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassMembers011.java#isEnum-basic -->
+```java
+System.out.println("Color.isEnum() -> " + Color.class.isEnum());
+// => Color.isEnum() -> true
+System.out.println("Color.RED.getDeclaringClass().isEnum() -> " + Color.RED.getDeclaringClass().isEnum());
+// => Color.RED.getDeclaringClass().isEnum() -> true
+System.out.println("Enum.isEnum() -> " + Enum.class.isEnum());
+// => Enum.isEnum() -> false
+System.out.println("String.isEnum() -> " + String.class.isEnum());
+// => String.isEnum() -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ true if and only if this class was declared as an enum in the source code
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#getEnumConstants}}：取出全部枚举常量
+- {{Jref java.lang.Class#getDeclaringClass}}：枚举常量的外层类
+- [`Class`](../index.md)

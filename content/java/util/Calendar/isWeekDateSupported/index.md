@@ -1,28 +1,34 @@
 ---
 title: isWeekDateSupported()
 compat: java.util.Calendar#isWeekDateSupported
-generated: true
 ---
 
 # isWeekDateSupported()
 
-`Calendar` 的 `isWeekDateSupported` 是实例方法，不接收参数，返回 `boolean`。
+`Calendar` 的 **`isWeekDateSupported()`** 方法返回当前日历实现是否支持以周为基础的日期表示（week year、week of year、day of week 这一套字段）。
 
 ```java
 public boolean isWeekDateSupported()
 ```
 
-> 规范原文：Returns whether this Calendar supports week dates. The default implementation of this method returns false
-
 ## 返回值
 
-true if this Calendar supports week dates; false otherwise
+返回 `boolean`：该 `Calendar` 支持周历日期时返回 `true`，否则返回 `false`。
+
+`Calendar` 基类中的默认实现固定返回 `false`；支持周历的子类（例如 `GregorianCalendar`）会覆写它并返回 `true`。调用 {{Jref java.util.Calendar#setWeekDate}}、{{Jref java.util.Calendar#getWeekYear}} 或 {{Jref java.util.Calendar#getWeeksInWeekYear}} 之前，可以先用这个方法确认当前实现是否支持周历。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob009Queries.java#isWeekDateSupported-basic -->
+```java
+Calendar gregorian = utc();
+System.out.println("GregorianCalendar.isWeekDateSupported() -> " + gregorian.isWeekDateSupported());
+// => GregorianCalendar.isWeekDateSupported() -> true
+MinimalCalendar minimal = new MinimalCalendar();
+System.out.println("未覆写该方法的 Calendar 子类 -> " + minimal.isWeekDateSupported());
+// => 未覆写该方法的 Calendar 子类 -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,7 @@ true if this Calendar supports week dates; false otherwise
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Calendar#setWeekDate}} —— 设置周历日期
+- {{Jref java.util.Calendar#getWeekYear}} —— 读取周历年份
+- {{Jref java.util.Calendar#getWeeksInWeekYear}} —— 读取周历年的周数
 - [`Calendar`](../index.md) —— 这个类型的全部成员

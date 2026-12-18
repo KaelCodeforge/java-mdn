@@ -1,28 +1,35 @@
 ---
 title: getMinimalDaysInFirstWeek()
 compat: java.util.Calendar#getMinimalDaysInFirstWeek
-generated: true
 ---
 
 # getMinimalDaysInFirstWeek()
 
-`Calendar` 的 `getMinimalDaysInFirstWeek` 是实例方法，不接收参数，返回 `int`。
+获取一年第一周最少需要包含多少天。例如，如果第一周定义为包含一年第一个月第一天的那个星期，本方法返回 1；如果要求第一周必须是完整的一周，本方法返回 7。该值由地区数据决定，也可以通过 {{Jref java.util.Calendar#setMinimalDaysInFirstWeek}} 修改；它与 {{Jref java.util.Calendar#getFirstDayOfWeek}} 一起决定周字段（如 {{Jref java.util.Calendar#WEEK_OF_YEAR}}）的编号规则。
 
 ```java
 public int getMinimalDaysInFirstWeek()
 ```
 
-> 规范原文：Gets what the minimal days required in the first week of the year are; e.g., if the first week is defined as one that contains the first day of the first month of a year, this method returns 1. If the minimal days required must be a full week, this method returns 7
-
 ## 返回值
 
-the minimal days required in the first week of the year
+返回一年第一周最少需要的天数，类型为 `int`，取值范围为 1 到 7。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getMinimalDaysInFirstWeek-basic -->
+```java
+Calendar minimalCal = Calendar.getInstance(Locale.US);
+System.out.println("US 首周最少天数 = " + minimalCal.getMinimalDaysInFirstWeek());
+// => US 首周最少天数 = 1
+Calendar isoCal = Calendar.getInstance(Locale.FRANCE);
+System.out.println("France 首周最少天数 = " + isoCal.getMinimalDaysInFirstWeek());
+// => France 首周最少天数 = 4
+minimalCal.setMinimalDaysInFirstWeek(4);
+System.out.println("setMinimalDaysInFirstWeek(4) 后 = " + minimalCal.getMinimalDaysInFirstWeek());
+// => setMinimalDaysInFirstWeek(4) 后 = 4
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,7 @@ the minimal days required in the first week of the year
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#setMinimalDaysInFirstWeek}}：设置首周最少天数
+- {{Jref java.util.Calendar#getFirstDayOfWeek}}：一周的第一天
+- {{Jref java.util.Calendar#WEEK_OF_YEAR}}：一年中的周字段
+- [`Calendar`](../index.md)：这个类型的全部成员

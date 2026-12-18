@@ -1,41 +1,78 @@
 ---
 title: getDisplayNames()
 compat: java.util.Calendar#getDisplayNames
-generated: true
 ---
 
 # getDisplayNames()
 
-`Calendar` 的 `getDisplayNames` 是实例方法，接收 3 个参数，返回 `Map<String, Integer>`。
+返回一个 `Map`，包含给定 `style` 与 `locale` 下日历字段 `field` 的全部名称及其对应的字段值。例如，如果本 `Calendar` 是 `GregorianCalendar`，在英文地区的短样式下，返回的映射包含 `"Jan"` 到 {{Jref java.util.Calendar#JANUARY}}、`"Feb"` 到 {{Jref java.util.Calendar#FEBRUARY}} 等条目。
+
+窄名（narrow name）可能使用单个字符而不唯一，例如 `"S"` 同时表示 Sunday 和 Saturday；这种情况下，有歧义的窄名不会放入返回的 `Map`。本方法还可能参考其他日历字段的值来确定一组名称，例如历法为阴阳历时，如果 {{Jref java.util.Calendar#YEAR}} 指定的年份有闰月，返回的月份名会包含闰月名，并把月份名映射到该年份对应的字段值。默认实现支持 `DateFormatSymbols` 中包含的名称，例如 `field` 为 {{Jref java.util.Calendar#MONTH}} 且 `style` 为 {{Jref java.util.Calendar#ALL_STYLES}} 时，返回的 `Map` 包含 `getShortMonths()` 与 `getMonths()` 返回的全部字符串。
 
 ```java
 public Map<String, Integer> getDisplayNames(int field, int style, java.util.Locale locale)
 ```
 
-> 规范原文：Returns a Map containing all names of the calendar field in the given style and locale and their corresponding field values. For example, if this Calendar is a GregorianCalendar, the returned map would contain "Jan" to #JANUARY, "Feb" to #FEBRUARY, and so on, in the short style in an English locale. Narrow names may not be unique due to use of single characters, such as "S" for Sunday and Saturday…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>the calendar field for which the display names are returned</dd>
+<dd>要返回显示名称的日历字段编号，例如 `Calendar.MONTH`、`Calendar.DAY_OF_WEEK`。</dd>
+</dl>
+<dl class="api-list">
 <dt><code>style</code></dt>
-<dd>the style applied to the string representation; one of #SHORT_FORMAT (#SHORT), #SHORT_STAN…</dd>
+<dd>字符串表示采用的样式，取值为 `SHORT_FORMAT`（即 `SHORT`）、`SHORT_STANDALONE`、`LONG_FORMAT`（即 `LONG`）、`LONG_STANDALONE`、`NARROW_FORMAT` 或 `NARROW_STANDALONE`；也可以用 `ALL_STYLES` 同时获取短名和长名。</dd>
+</dl>
+<dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>the locale for the display names</dd>
+<dd>显示名称所使用的地区。</dd>
 </dl>
 
 ## 返回值
 
-a Map containing all display names in style and locale and their field values, or null if no display names are defined for field
+返回 `Map<String, Integer>`，键是给定 `style` 与 `locale` 下该字段的全部显示名称，值是对应的字段值；如果该字段没有定义显示名称，返回 `null`。
+
+## 异常
+
+| 情况 | 异常类型 |
+|---|---|
+| `field` 或 `style` 非法，或本 `Calendar` 处于非宽松模式且存在非法的日历字段值 | `IllegalArgumentException` |
+| `locale` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getDisplayNames-basic -->
+```java
+Calendar namesCal = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+Map<String, Integer> shortMonths = namesCal.getDisplayNames(Calendar.MONTH, Calendar.SHORT_FORMAT, Locale.US);
+System.out.println("短月份数量 = " + shortMonths.size());
+// => 短月份数量 = 12
+System.out.println("Jan -> " + shortMonths.get("Jan") + ", Dec -> " + shortMonths.get("Dec"));
+// => Jan -> 0, Dec -> 11
+Map<String, Integer> longMonths = namesCal.getDisplayNames(Calendar.MONTH, Calendar.LONG_FORMAT, Locale.US);
+System.out.println("January -> " + longMonths.get("January"));
+// => January -> 0
+Map<String, Integer> allMonths = namesCal.getDisplayNames(Calendar.MONTH, Calendar.ALL_STYLES, Locale.US);
+System.out.println("ALL_STYLES 数量 = " + allMonths.size()
+        + ", 含 Jan = " + allMonths.containsKey("Jan")
+        + ", 含 January = " + allMonths.containsKey("January"));
+// => ALL_STYLES 数量 = 23, 含 Jan = true, 含 January = true
+System.out.println("DAY_OF_MONTH = " + namesCal.getDisplayNames(Calendar.DAY_OF_MONTH, Calendar.ALL_STYLES, Locale.US));
+// => DAY_OF_MONTH = null
+try {
+    namesCal.getDisplayNames(Calendar.MONTH, 999, Locale.US);
+} catch (IllegalArgumentException e) {
+    System.out.println("非法 style -> " + e.getClass().getSimpleName());
+// => 非法 style -> IllegalArgumentException
+}
+try {
+    namesCal.getDisplayNames(Calendar.MONTH, Calendar.LONG_FORMAT, null);
+} catch (NullPointerException e) {
+    System.out.println("locale 为 null -> " + e.getClass().getSimpleName());
+// => locale 为 null -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +80,8 @@ a Map containing all display names in style and locale and their field values, o
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getDisplayName}}：查询某个字段当前值的显示名称
+- {{Jref java.util.Calendar#MONTH}}：月份字段
+- {{Jref java.util.Calendar#DAY_OF_WEEK}}：星期字段
+- {{Jref java.util.Calendar#ALL_STYLES}}：同时包含短名与长名的样式
+- [`Calendar`](../index.md)：这个类型的全部成员

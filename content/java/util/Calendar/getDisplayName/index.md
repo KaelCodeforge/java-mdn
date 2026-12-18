@@ -1,41 +1,77 @@
 ---
 title: getDisplayName()
 compat: java.util.Calendar#getDisplayName
-generated: true
 ---
 
 # getDisplayName()
 
-`Calendar` 的 `getDisplayName` 是实例方法，接收 3 个参数，返回 `String`。
+返回给定 `style` 与 `locale` 下日历字段 `field` 的当前值的字符串表示；如果该字段没有适用的字符串表示，返回 `null`。本方法只在字符串表示适用于该字段时才调用 {{Jref java.util.Calendar#get}} 读取字段值。
+
+例如，如果本 `Calendar` 是 `GregorianCalendar` 且日期为 2005-01-01，那么 `MONTH` 字段在英文长样式下是 `"January"`，短样式下是 `"Jan"`；而 `DAY_OF_MONTH` 字段没有字符串表示，本方法返回 `null`。默认实现支持 `DateFormatSymbols` 在给定 `locale` 中具有名称的日历字段。
 
 ```java
 public String getDisplayName(int field, int style, java.util.Locale locale)
 ```
 
-> 规范原文：Returns the string representation of the calendar field value in the given style and locale. If no string representation is applicable, null is returned. This method calls get(field) to get the calendar field value if the string representation is applicable to the given calendar field. For example, if this Calendar is a GregorianCalendar and its date is 2005-01-01, then the string representation o…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>the calendar field for which the string representation is returned</dd>
+<dd>要返回字符串表示的日历字段编号，例如 `Calendar.MONTH`、`Calendar.DAY_OF_WEEK`。</dd>
+</dl>
+<dl class="api-list">
 <dt><code>style</code></dt>
-<dd>the style applied to the string representation; one of #SHORT_FORMAT (#SHORT), #SHORT_STAN…</dd>
+<dd>字符串表示采用的样式，取值为 `SHORT_FORMAT`（即 `SHORT`）、`SHORT_STANDALONE`、`LONG_FORMAT`（即 `LONG`）、`LONG_STANDALONE`、`NARROW_FORMAT` 或 `NARROW_STANDALONE`。</dd>
+</dl>
+<dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>the locale for the string representation (any calendar types specified by locale are ignor…</dd>
+<dd>字符串表示所使用的地区；`locale` 中指定的任何日历类型都会被忽略。</dd>
 </dl>
 
 ## 返回值
 
-the string representation of the given field in the given style, or null if no string representation is applicable
+返回给定 `field` 在当前值、给定 `style` 和 `locale` 下的字符串表示，类型为 `String`；如果该字段没有适用的字符串表示，返回 `null`。该结论取决于字段值：例如 `MONTH` 返回月份名，`DAY_OF_MONTH` 始终返回 `null`。
+
+## 异常
+
+| 情况 | 异常类型 |
+|---|---|
+| `field` 或 `style` 非法，或本 `Calendar` 处于非宽松模式且存在非法的日历字段值 | `IllegalArgumentException` |
+| `locale` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getDisplayName-basic -->
+```java
+Calendar nameCal = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+nameCal.clear();
+nameCal.set(2005, Calendar.JANUARY, 1);
+System.out.println("MONTH LONG_FORMAT = " + nameCal.getDisplayName(Calendar.MONTH, Calendar.LONG_FORMAT, Locale.US));
+// => MONTH LONG_FORMAT = January
+System.out.println("MONTH SHORT_FORMAT = " + nameCal.getDisplayName(Calendar.MONTH, Calendar.SHORT_FORMAT, Locale.US));
+// => MONTH SHORT_FORMAT = Jan
+System.out.println("MONTH SHORT_STANDALONE = " + nameCal.getDisplayName(Calendar.MONTH, Calendar.SHORT_STANDALONE, Locale.US));
+// => MONTH SHORT_STANDALONE = Jan
+System.out.println("MONTH NARROW_FORMAT = " + nameCal.getDisplayName(Calendar.MONTH, Calendar.NARROW_FORMAT, Locale.US));
+// => MONTH NARROW_FORMAT = J
+System.out.println("DAY_OF_WEEK LONG_FORMAT = " + nameCal.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG_FORMAT, Locale.US));
+// => DAY_OF_WEEK LONG_FORMAT = Saturday
+System.out.println("DAY_OF_MONTH = " + nameCal.getDisplayName(Calendar.DAY_OF_MONTH, Calendar.LONG_FORMAT, Locale.US));
+// => DAY_OF_MONTH = null
+try {
+    nameCal.getDisplayName(Calendar.MONTH, 999, Locale.US);
+} catch (IllegalArgumentException e) {
+    System.out.println("非法 style -> " + e.getClass().getSimpleName());
+// => 非法 style -> IllegalArgumentException
+}
+try {
+    nameCal.getDisplayName(Calendar.MONTH, Calendar.LONG_FORMAT, null);
+} catch (NullPointerException e) {
+    System.out.println("locale 为 null -> " + e.getClass().getSimpleName());
+// => locale 为 null -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +79,8 @@ the string representation of the given field in the given style, or null if no s
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getDisplayNames}}：获取某个字段的全部名称及对应字段值
+- {{Jref java.util.Calendar#get}}：读取字段的数值
+- {{Jref java.util.Calendar#MONTH}}：月份字段
+- {{Jref java.util.Calendar#DAY_OF_WEEK}}：星期字段
+- [`Calendar`](../index.md)：这个类型的全部成员

@@ -1,37 +1,53 @@
 ---
 title: lowSurrogate()
 compat: java.lang.Character#lowSurrogate
-generated: true
 ---
 
 # lowSurrogate()
 
-`Character` 的 `lowSurrogate` 是静态方法，接收 1 个参数，返回 `char`。
+`Character` 的 **`lowSurrogate`** 返回表示指定增补字符（Unicode 码点）的 UTF-16 代理对中的**尾代理**（低代理项，trailing surrogate）。如果传入的不是增补字符，返回值未指定。
 
 ```java
 public static char lowSurrogate(int codePoint)
 ```
 
-> 规范原文：Returns the trailing surrogate (a &lt;a href="http://www.unicode.org/glossary/#low_surrogate_code_unit"&gt; low surrogate code unit&lt;/a&gt;) of the &lt;a href="http://www.unicode.org/glossary/#surrogate_pair"&gt; surrogate pair&lt;/a&gt; representing the specified supplementary character (Unicode code point) in the UTF-16 encoding. If the specified character is not a &lt;a href="Character.html#s…
+若 `isSupplementaryCodePoint(x)` 为 `true`，则 `isLowSurrogate(lowSurrogate(x))` 以及 `toCodePoint(highSurrogate(x), lowSurrogate(x)) == x` 也一定成立。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>codePoint</code></dt>
-<dd>a supplementary character (Unicode code point)</dd>
+<dd>一个增补字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-the trailing surrogate code unit used to represent the character in the UTF-16 encoding
+返回 `char`：在 UTF-16 编码中表示该字符的尾代理代码单元。两个重载不抛异常；对非增补码点结果未指定，不要依赖。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#lowSurrogate-basic -->
+```java
+char low = Character.lowSurrogate(0x1F600);
+char high = Character.highSurrogate(0x1F600);
+System.out.println("lowSurrogate(0x1F600) -> (int) " + (int) low + "，U+"
+        + Integer.toHexString(low).toUpperCase());
+// => lowSurrogate(0x1F600) -> (int) 56832，U+DE00
+System.out.println("isLowSurrogate(low) -> " + Character.isLowSurrogate(low));
+// => isLowSurrogate(low) -> true
+System.out.println("highSurrogate(0x1F600) -> (int) " + (int) high + "，U+"
+        + Integer.toHexString(high).toUpperCase());
+// => highSurrogate(0x1F600) -> (int) 55357，U+D83D
+System.out.println("toCodePoint(high, low) == 0x1F600 -> "
+        + (Character.toCodePoint(high, low) == 0x1F600));
+// => toCodePoint(high, low) == 0x1F600 -> true
+char lowMin = Character.lowSurrogate(0x10000);
+System.out.println("lowSurrogate(0x10000) -> U+" + Integer.toHexString(lowMin).toUpperCase());
+// => lowSurrogate(0x10000) -> U+DC00
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +55,8 @@ the trailing surrogate code unit used to represent the character in the UTF-16 e
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#highSurrogate}} —— 取同一代理对的首代理
+- {{Jref java.lang.Character#toCodePoint}} —— 把代理对还原成码点
+- {{Jref java.lang.Character#isLowSurrogate}} —— 判断某个 `char` 是否低代理项
+- {{Jref java.lang.Character#toChars}} —— 一次取出整个代理对
 - [`Character`](../index.md) —— 这个类型的全部成员

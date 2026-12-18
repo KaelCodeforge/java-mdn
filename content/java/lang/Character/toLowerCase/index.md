@@ -1,43 +1,58 @@
 ---
 title: toLowerCase()
 compat: java.lang.Character#toLowerCase
-generated: true
 ---
 
 # toLowerCase()
 
-`Character` 的 `toLowerCase` 是静态方法，接收 1 个参数，共 2 个重载。
+`Character` 的 **`toLowerCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成小写；没有小写映射时原样返回。
 
 ```java
 public static char toLowerCase(char character)
 public static int toLowerCase(int codePoint)
 ```
 
-> 规范原文：Converts the character argument to lowercase using case mapping information from the UnicodeData file. Note that Character.isLowerCase(Character.toLowerCase(ch)) does not always return true for some ranges of characters, particularly those that are symbols or ideographs. In general, String#toLowerCase() should be used to map characters to lowercase. String case mapping methods have several benefit…
-
-> 其余重载：Converts the character (Unicode code point) argument to lowercase using case mapping information from the UnicodeData file. Note that Character.isLowerCase(Character.toLowerCase(codePoint)) does not always return true for some ranges of characters, particularly those that are symbols or ideographs.…
+注意 `isLowerCase(toLowerCase(ch))` 对某些字符范围（尤其是符号或表意文字）并不总是返回 `true`。一般情况下做字符小写转换推荐用 `String.toLowerCase()`：`String` 的大小写方法能按区域设置映射、做上下文相关映射以及一对多映射，而 `Character` 做不到。`char` 重载无法处理增补字符，需要时请用 `int` 重载。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be converted</dd>
+<dd>要转换的字符（`char`）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be converted</dd>
+<dd>要转换的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-- the lowercase equivalent of the character, if any; otherwise, the character itself
-- the lowercase equivalent of the character (Unicode code point), if any; otherwise, the character itself
+有小写等价形式时返回对应的小写字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005Case.java#toLowerCase-basic -->
+```java
+System.out.println("toLowerCase('A') -> " + Character.toLowerCase('A'));
+// => toLowerCase('A') -> a
+System.out.println("toLowerCase('a') -> " + Character.toLowerCase('a'));
+// => toLowerCase('a') -> a
+System.out.println("toLowerCase('中') -> " + Character.toLowerCase('中'));
+// => toLowerCase('中') -> 中
+System.out.println("toLowerCase('1') -> " + Character.toLowerCase('1'));
+// => toLowerCase('1') -> 1
+System.out.println("toLowerCase(0x00C9) -> " + (char) Character.toLowerCase(0x00C9)
+        + "（U+" + Integer.toHexString(Character.toLowerCase(0x00C9)).toUpperCase() + "）");
+// => toLowerCase(0x00C9) -> é（U+E9）
+System.out.println("toLowerCase(0x0391) -> " + (char) Character.toLowerCase(0x0391) + "（希腊字母 Α 的小写）");
+// => toLowerCase(0x0391) -> α（希腊字母 Α 的小写）
+System.out.println("toLowerCase(0x1F600) -> " + Character.toLowerCase(0x1F600) + "（无映射，原样返回）");
+// => toLowerCase(0x1F600) -> 128512（无映射，原样返回）
+System.out.println("isLowerCase(toLowerCase('İ')) -> "
+        + Character.isLowerCase(Character.toLowerCase('\u0130')));
+// => isLowerCase(toLowerCase('İ')) -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +60,8 @@ public static int toLowerCase(int codePoint)
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isLowerCase}} —— 判断小写
+- {{Jref java.lang.Character#toUpperCase}} —— 转成大写
+- {{Jref java.lang.Character#toTitleCase}} —— 转成标题格
+- {{Jref java.lang.String#toLowerCase}} —— 推荐用于整段字符串的小写转换
 - [`Character`](../index.md) —— 这个类型的全部成员

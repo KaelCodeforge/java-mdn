@@ -1,28 +1,63 @@
 ---
 title: emptyListIterator()
 compat: java.util.Collections#emptyListIterator
-generated: true
 ---
 
 # emptyListIterator()
 
-`Collections` 的 `emptyListIterator` 是静态方法，不接收参数，返回 `ListIterator<T>`。
+`Collections.emptyListIterator` 返回一个**没有任何元素的列表迭代器**（`ListIterator<T>`）。它的各项操作行为都是明确定义的：`hasNext()` 与 `hasPrevious()` 始终为 `false`；`next()` 与 `previous()` 始终抛 `NoSuchElementException`；`remove()` 与 `set` 始终抛 `IllegalStateException`；`add` 始终抛 `UnsupportedOperationException`；`nextIndex()` 始终返回 `0`；`previousIndex()` 始终返回 `-1`。实现允许（但不要求）多次调用返回同一个对象。
 
 ```java
 public static ListIterator<T> emptyListIterator()
 ```
 
-> 规范原文：Returns a list iterator that has no elements. More precisely, &lt;ul&gt; &lt;li&gt;hasNext and hasPrevious always return false.&lt;/li&gt; &lt;li&gt;next and ListIterator#previous previous always throw NoSuchElementException.&lt;/li&gt; &lt;li&gt;remove and ListIterator#set set always throw IllegalStateException.&lt;/li&gt; &lt;li&gt;add always throws UnsupportedOperationException.&lt;/li&gt; &lt…
-
 ## 返回值
 
-an empty list iterator
+返回 `ListIterator<T>`：空列表迭代器，具体行为见定义段：没有可遍历的元素，查询下标固定为 `nextIndex() == 0`、`previousIndex() == -1`，修改操作按当前状态分别抛 `NoSuchElementException`、`IllegalStateException` 或 `UnsupportedOperationException`。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Collections/CollectionsMembers011.java#emptyListIterator-basic -->
+```java
+ListIterator<String> listIterator = Collections.emptyListIterator();
+System.out.println("hasNext -> " + listIterator.hasNext() + "，hasPrevious -> " + listIterator.hasPrevious());
+// => hasNext -> false，hasPrevious -> false
+System.out.println("nextIndex -> " + listIterator.nextIndex() + "，previousIndex -> " + listIterator.previousIndex());
+// => nextIndex -> 0，previousIndex -> -1
+try {
+    listIterator.next();
+} catch (NoSuchElementException e) {
+    System.out.println("next -> " + e.getClass().getSimpleName());
+// => next -> NoSuchElementException
+}
+try {
+    listIterator.previous();
+} catch (NoSuchElementException e) {
+    System.out.println("previous -> " + e.getClass().getSimpleName());
+// => previous -> NoSuchElementException
+}
+try {
+    listIterator.remove();
+} catch (IllegalStateException e) {
+    System.out.println("remove -> " + e.getClass().getSimpleName());
+// => remove -> IllegalStateException
+}
+try {
+    listIterator.set("x");
+} catch (IllegalStateException e) {
+    System.out.println("set -> " + e.getClass().getSimpleName());
+// => set -> IllegalStateException
+}
+try {
+    listIterator.add("x");
+} catch (UnsupportedOperationException e) {
+    System.out.println("add -> " + e.getClass().getSimpleName());
+// => add -> UnsupportedOperationException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+// ---------- emptyMap ----------
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +65,7 @@ an empty list iterator
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#emptyIterator}}
+- {{Jref java.util.Collections#emptyList}}
+- [`ListIterator`](../ListIterator/index.md)
+- [`Collections`](../index.md)

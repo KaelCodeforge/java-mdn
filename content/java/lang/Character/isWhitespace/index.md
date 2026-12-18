@@ -1,42 +1,66 @@
 ---
 title: isWhitespace()
 compat: java.lang.Character#isWhitespace
-generated: true
 ---
 
 # isWhitespace()
 
-`Character` 的 `isWhitespace` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+`Character` 的 **`isWhitespace`** 按 Java 的定义判断一个字符是否为空白字符。满足以下任一条件即为 `true`：
+
+- 是 Unicode 空格字符（`SPACE_SEPARATOR`、`LINE_SEPARATOR` 或 `PARAGRAPH_SEPARATOR`），但不是不换行空格 `\u00A0`、`\u2007`、`\u202F`；
+- 是 `\t`（U+0009）、`\n`（U+000A）、U+000B、`\f`（U+000C）、`\r`（U+000D）；
+- 是 U+001C、U+001D、U+001E、U+001F 这四个控制字符。
 
 ```java
 public static boolean isWhitespace(char character)
 public static boolean isWhitespace(int codePoint)
 ```
 
-> 规范原文：Determines if the specified character is white space according to Java. A character is a Java whitespace character if and only if it satisfies one of the following criteria: &lt;ul&gt; &lt;li&gt; It is a Unicode space character (SPACE_SEPARATOR, LINE_SEPARATOR, or PARAGRAPH_SEPARATOR) but is not also a non-breaking space ('\u005Cu00A0', '\u005Cu2007', '\u005Cu202F'). &lt;li&gt; It is '\u005Ct', U+…
-
-> 其余重载：Determines if the specified character (Unicode code point) is white space according to Java. A character is a Java whitespace character if and only if it satisfies one of the following criteria: &lt;ul&gt; &lt;li&gt; It is a Unicode space character (#SPACE_SEPARATOR, #LINE_SEPARATOR, or #PARAGRAPH_S…
+`char` 重载无法处理增补字符，要判断全部 Unicode 字符请用 `int` 重载。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be tested</dd>
+<dd>要测试的字符（`char`）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be tested</dd>
+<dd>要测试的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-true if the character is a Java whitespace character; false otherwise
+是 Java 空白字符时返回 `true`，否则返回 `false`。两个重载都不抛异常。
+
+注意它和 {{Jref java.lang.Character#isSpaceChar}} 的口径不同：`isSpaceChar` 只认 Unicode 空格类字符，不把 `\t`、`\n` 算进去；而本方法又把不换行空格排除在外。
 
 ## 示例
 
-<!-- 示例待补 -->
+## 示例
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#isWhitespace-basic -->
+```java
+System.out.println("isWhitespace(' ') -> " + Character.isWhitespace(' '));
+// => isWhitespace(' ') -> true
+System.out.println("isWhitespace('\\t') -> " + Character.isWhitespace('\t'));
+// => isWhitespace('\t') -> true
+System.out.println("isWhitespace('\\n') -> " + Character.isWhitespace('\n'));
+// => isWhitespace('\n') -> true
+System.out.println("isWhitespace('\\u000B') -> " + Character.isWhitespace('\u000B'));
+// => isWhitespace('\u000B') -> true
+System.out.println("isWhitespace('\\u3000') -> " + Character.isWhitespace('\u3000') + "（全角空格）");
+// => isWhitespace('\u3000') -> true（全角空格）
+System.out.println("isWhitespace('\\u00A0') -> " + Character.isWhitespace('\u00A0') + "（不换行空格不算）");
+// => isWhitespace('\u00A0') -> false（不换行空格不算）
+System.out.println("isWhitespace('\\u2007') -> " + Character.isWhitespace('\u2007') + "（figure space 不算）");
+// => isWhitespace('\u2007') -> false（figure space 不算）
+System.out.println("isWhitespace('a') -> " + Character.isWhitespace('a'));
+// => isWhitespace('a') -> false
+System.out.println("isWhitespace(0x3000) -> " + Character.isWhitespace(0x3000));
+// => isWhitespace(0x3000) -> true
+System.out.println("isWhitespace(0x1F600) -> " + Character.isWhitespace(0x1F600));
+// => isWhitespace(0x1F600) -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +68,5 @@ true if the character is a Java whitespace character; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isSpaceChar}} —— 只判断 Unicode 空格字符
 - [`Character`](../index.md) —— 这个类型的全部成员

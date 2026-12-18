@@ -1,28 +1,37 @@
 ---
 title: getAvailableCalendarTypes()
 compat: java.util.Calendar#getAvailableCalendarTypes
-generated: true
 ---
 
 # getAvailableCalendarTypes()
 
-`Calendar` 的 `getAvailableCalendarTypes` 是静态方法，不接收参数，返回 `Set<String>`。
+返回一个不可修改的 `Set`，包含运行时环境中 `Calendar` 支持的全部日历类型。这些类型名称可用于 Unicode 地区扩展，例如 `Locale` 的 `u-ca` 关键字。返回的集合至少包含 `"gregory"`，并且不包含别名，例如 `"gregory"` 的别名 `"gregorian"` 不会出现。
 
 ```java
 public static Set<String> getAvailableCalendarTypes()
 ```
 
-> 规范原文：Returns an unmodifiable Set containing all calendar types supported by Calendar in the runtime environment. The available calendar types can be used for the &lt;a href="Locale.html#def_locale_extension"&gt;Unicode locale extensions&lt;/a&gt;. The Set returned contains at least "gregory". The calendar types don't include aliases, such as "gregorian" for "gregory"
-
 ## 返回值
 
-an unmodifiable Set containing all available calendar types
+返回包含全部可用日历类型的不可修改 `Set<String>`，至少包含 `"gregory"`；尝试修改返回的集合会抛出 `UnsupportedOperationException`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getAvailableCalendarTypes-basic -->
+```java
+Set<String> types = Calendar.getAvailableCalendarTypes();
+System.out.println("包含 gregory = " + types.contains("gregory"));
+// => 包含 gregory = true
+System.out.println("包含别名 gregorian = " + types.contains("gregorian"));
+// => 包含别名 gregorian = false
+try {
+    types.add("custom");
+} catch (UnsupportedOperationException e) {
+    System.out.println("集合不可修改 -> " + e.getClass().getSimpleName());
+// => 集合不可修改 -> UnsupportedOperationException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ an unmodifiable Set containing all available calendar types
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getCalendarType}}：查询某个 `Calendar` 实例的日历类型
+- {{Jref java.util.Calendar#getInstance}}：按地区和时区获取日历实例
+- {{Jref java.util.Calendar#getAvailableLocales}}：获取支持的地区列表
+- [`Calendar`](../index.md)：这个类型的全部成员

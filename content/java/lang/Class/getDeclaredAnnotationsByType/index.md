@@ -1,41 +1,74 @@
 ---
 title: getDeclaredAnnotationsByType()
 compat: java.lang.Class#getDeclaredAnnotationsByType
-generated: true
 ---
 
 # getDeclaredAnnotationsByType()
 
-`Class` 的 `getDeclaredAnnotationsByType` 是实例方法，接收 1 个参数，返回 `A[]`。
+`Class` 的 **`getDeclaredAnnotationsByType(Class<A>)`** 方法返回直接或间接存在于当前元素上的指定类型注解，忽略从父类继承来的注解。
 
 ```java
 public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 ```
 
-## 参数
+如果既没有直接存在、也没有通过容器间接存在的指定类型注解，返回长度为 0 的数组。与 {{Jref java.lang.Class#getDeclaredAnnotation}} 的区别是：本方法能识别可重复注解类型，会穿透容器注解找出一个或多个该类型的注解并展开返回。如果同类型的注解既有直接出现的又有通过容器间接出现的，返回数组的元素顺序由 `getDeclaredAnnotations()` 的结果决定。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+调用方可以自由修改返回的数组，这不会影响其他调用方拿到的数组。
+
+## 参数
 
 <dl class="api-list">
 <dt><code>annotationClass</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查询的注解类型对应的 <code>Class</code> 对象。</dd>
 </dl>
 
 ## 返回值
 
-返回 `A[]`。
+返回 `A[]`，包含直接或间接存在于当前元素上的指定类型注解（可重复注解会展开）；不存在时返回长度为 0 的数组。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NullPointerException` |
+| `annotationClass` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**可重复注解与直接注解**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Annotations.java#getDeclaredAnnotationsByType-basic -->
+```java
+Rep[] declaredReps = Base.class.getDeclaredAnnotationsByType(Rep.class);
+String[] declaredValues = new String[declaredReps.length];
+for (int i = 0; i < declaredReps.length; i++) {
+    declaredValues[i] = declaredReps[i].value();
+}
+Arrays.sort(declaredValues);
+System.out.println("Base.getDeclaredAnnotationsByType(Rep) -> " + Arrays.toString(declaredValues));
+// => Base.getDeclaredAnnotationsByType(Rep) -> [r1, r2]
+System.out.println("Sub.getDeclaredAnnotationsByType(Marker) 个数 -> "
+        + Sub.class.getDeclaredAnnotationsByType(Marker.class).length);
+// => Sub.getDeclaredAnnotationsByType(Marker) 个数 -> 0
+Marker[] ownDeclaredMarkers = SubWithMarker.class.getDeclaredAnnotationsByType(Marker.class);
+System.out.println("SubWithMarker.getDeclaredAnnotationsByType(Marker) -> "
+        + ownDeclaredMarkers[0].value());
+// => SubWithMarker.getDeclaredAnnotationsByType(Marker) -> subOwn
+```
+<!-- /doctest -->
+
+**参数为 null**
+
+<!-- doctest java/lang/Class/ClassJob009Annotations.java#getDeclaredAnnotationsByType-null -->
+```java
+Class<Rep> noRep = null;
+try {
+    Base.class.getDeclaredAnnotationsByType(noRep);
+} catch (NullPointerException ex) {
+    System.out.println("getDeclaredAnnotationsByType(null) -> " + ex.getClass().getName());
+// => getDeclaredAnnotationsByType(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +76,7 @@ public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getDeclaredAnnotation}} —— 按类型取单个直接注解
+- {{Jref java.lang.Class#getAnnotationsByType}} —— 包含继承查找的版本
+- {{Jref java.lang.Class#getDeclaredAnnotations}} —— 返回原始直接注解数组
 - [`Class`](../index.md) —— 这个类型的全部成员

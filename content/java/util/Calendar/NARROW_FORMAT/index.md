@@ -1,28 +1,35 @@
 ---
 title: NARROW_FORMAT
 compat: java.util.Calendar#NARROW_FORMAT
-generated: true
 ---
 
 # NARROW_FORMAT
 
-`Calendar` 的 `NARROW_FORMAT` 字段，类型 `int`，不可变，属于类本身。
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示用于**格式**（format）上下文的窄名称，值为 `4`。窄名称通常只有一个字符，例如星期的 `M`、`T`，月份的 `J`、`F`。
 
 ```java
 public static final int NARROW_FORMAT
 ```
 
-> 规范原文：A style specifier for getDisplayName and getDisplayNames indicating a narrow name used for format. Narrow names are typically single character strings, such as "M" for Monday
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，`final` 常量，值 `4`。窄名称常来自排版上的单字母缩写，不同月份或星期可能同名（如一月、六月、七月都以 `J` 开头），所以不适合用于需要唯一识别名称的场合。独立上下文用 `NARROW_STANDALONE`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarConstants.java#narrow-format-basic -->
+```java
+java.util.Calendar calNf = new java.util.GregorianCalendar(java.util.TimeZone.getTimeZone("UTC"), java.util.Locale.US);
+calNf.clear();
+calNf.set(2024, java.util.Calendar.JUNE, 15);
+System.out.println("NARROW_FORMAT = " + java.util.Calendar.NARROW_FORMAT);
+// => NARROW_FORMAT = 4
+System.out.println("月份窄名 -> " + calNf.getDisplayName(java.util.Calendar.MONTH, java.util.Calendar.NARROW_FORMAT, java.util.Locale.US));
+// => 月份窄名 -> J
+System.out.println("星期窄名 -> " + calNf.getDisplayName(java.util.Calendar.DAY_OF_WEEK, java.util.Calendar.NARROW_FORMAT, java.util.Locale.US));
+// => 星期窄名 -> S
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,8 @@ public static final int NARROW_FORMAT
 
 ## 参见
 
-- {{Jref java.util.Calendar#ALL_STYLES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Calendar#AM}} —— 同类的字段，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#NARROW_STANDALONE}}：独立上下文下的窄名称
+- {{Jref java.util.Calendar#SHORT_FORMAT}}：格式上下文下的短名称
+- {{Jref java.util.Calendar#LONG_FORMAT}}：格式上下文下的长名称
+- {{Jref java.util.Calendar#getDisplayName}}：按指定样式取某个字段的显示名称
+- [`Calendar`](../index.md)：这个类型的全部成员

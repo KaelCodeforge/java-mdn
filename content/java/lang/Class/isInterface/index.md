@@ -1,12 +1,11 @@
 ---
 title: isInterface()
 compat: java.lang.Class#isInterface
-generated: true
 ---
 
 # isInterface()
 
-`Class` 的 `isInterface` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 `isInterface` 判断当前对象是否代表一个**接口类型**。注解类型（`@interface`）本质上是接口，所以它们也返回 `true`。
 
 ```java
 public boolean isInterface()
@@ -14,13 +13,24 @@ public boolean isInterface()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：代表接口时返回 `true`，否则返回 `false`。普通类、枚举、数组、基本类型和 `void` 都返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassMembers011.java#isInterface-basic -->
+```java
+System.out.println("Runnable.isInterface() -> " + Runnable.class.isInterface());
+// => Runnable.isInterface() -> true
+System.out.println("Marker.isInterface() -> " + Marker.class.isInterface());
+// => Marker.isInterface() -> true
+System.out.println("String.isInterface() -> " + String.class.isInterface());
+// => String.isInterface() -> false
+System.out.println("Color.isInterface() -> " + Color.class.isInterface());
+// => Color.isInterface() -> false
+System.out.println("int.isInterface() -> " + int.class.isInterface());
+// => int.isInterface() -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +38,6 @@ public boolean isInterface()
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
-- [`Class`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Class#isAnnotation}}：注解类型同时是接口，区分二者用它
+- {{Jref java.lang.Class#getInterfaces}}：直接实现的接口列表
+- [`Class`](../index.md)

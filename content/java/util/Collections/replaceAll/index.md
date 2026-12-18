@@ -1,47 +1,72 @@
 ---
 title: replaceAll()
 compat: java.util.Collections#replaceAll
-generated: true
 ---
 
 # replaceAll()
 
-`Collections` 的 `replaceAll` 是静态方法，接收 3 个参数，返回 `boolean`。
+`Collections.replaceAll` 把列表中所有等于指定旧值的元素替换为新值。更正式地说，对 `list` 中每个满足 `(oldVal == null ? e == null : oldVal.equals(e))` 的元素 `e`，用 `newVal` 替换它。这个方法不改变列表的大小。
 
 ```java
 public static boolean replaceAll(java.util.List<T> list, T oldValue, T newValue)
 ```
 
-> 规范原文：Replaces all occurrences of one specified value in a list with another. More formally, replaces with newVal each element e in list such that (oldVal==null ? e==null : oldVal.equals(e)). (This method has no effect on the size of the list.)
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>list</code></dt>
-<dd>the list in which replacement is to occur</dd>
+<dd>要执行替换的列表。</dd>
 <dt><code>oldValue</code></dt>
-<dd>the old value to be replaced</dd>
+<dd>要被替换的旧值；可以为 <code>null</code>，此时替换列表中的 <code>null</code> 元素。</dd>
 <dt><code>newValue</code></dt>
-<dd>the new value with which oldVal is to be replaced</dd>
+<dd>用来替换 <code>oldValue</code> 的新值。</dd>
 </dl>
 
 ## 返回值
 
-true if list contained one or more elements e such that (oldVal==null ? e==null : oldVal.equals(e))
+返回 `boolean`：只要 `list` 中至少有一个元素等于 `oldValue`（按 `equals` 判断，`oldValue` 为 `null` 时按引用判断）并发生了替换，就返回 `true`；没有匹配元素时返回 `false`。比较方式与 `frequency` 的参数匹配规则一致。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified list or its list-iterator does not support the set op… | `UnsupportedOperationException` |
+| 指定列表或其列表迭代器不支持 `set` 操作（例如不可变列表） | `UnsupportedOperationException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**替换所有匹配元素**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#replaceAll-basic -->
+```java
+{
+    List<String> list = new ArrayList<String>(Arrays.asList("a", "b", "a", "c"));
+    boolean changed = Collections.replaceAll(list, "a", "x");
+    System.out.println("changed -> " + changed + ", list -> " + list);
+// => changed -> true, list -> [x, b, x, c]
+    System.out.println("no match -> " + Collections.replaceAll(list, "z", "y"));
+// => no match -> false
+    List<String> withNull = new ArrayList<String>(Arrays.asList("a", null, "a"));
+    System.out.println("null replaced -> " + Collections.replaceAll(withNull, null, "n") + ", list -> " + withNull);
+// => null replaced -> true, list -> [a, n, a]
+}
+```
+<!-- /doctest -->
+
+**列表不支持 `set`**
+
+<!-- doctest java/util/Collections/CollectionsJob012Examples.java#replaceAll-unmodifiable -->
+```java
+{
+    List<String> fixed = Collections.unmodifiableList(new ArrayList<String>(Arrays.asList("a", "b")));
+    try {
+        Collections.replaceAll(fixed, "a", "x");
+    } catch (UnsupportedOperationException e) {
+        System.out.println("replaceAll -> " + e.getClass().getSimpleName());
+// => replaceAll -> UnsupportedOperationException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -49,6 +74,6 @@ true if list contained one or more elements e such that (oldVal==null ? e==null 
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#fill}}：把所有元素替换为同一个值
+- {{Jref java.util.Collections#frequency}}：统计某个值出现的次数
+- [`Collections`](../index.md)

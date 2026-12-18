@@ -1,37 +1,48 @@
 ---
 title: getActualMinimum()
 compat: java.util.Calendar#getActualMinimum
-generated: true
 ---
 
 # getActualMinimum()
 
-`Calendar` 的 `getActualMinimum` 是实例方法，接收 1 个参数，返回 `int`。
+返回在日历当前时间值下，指定日历字段可能的最小值。它按具体日期和日历系统计算，而不是只返回理论下界 {{Jref java.util.Calendar#getMinimum}}；对公历来说多数字段的实际上限与理论下限相同，但某些非公历系统的字段（例如不同年份的月份编号或闰月）会随当前时间值变化。默认实现使用迭代算法求出结果，子类如果有更高效的实现应当覆写，很多情况下直接返回 `getMinimum(field)` 即可。
 
 ```java
 public int getActualMinimum(int field)
 ```
 
-> 规范原文：Returns the minimum value that the specified calendar field could have, given the time value of this Calendar. The default implementation of this method uses an iterative algorithm to determine the actual minimum value for the calendar field. Subclasses should, if possible, override this with a more efficient implementation - in many cases, they can simply return getMinimum()
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>the calendar field</dd>
+<dd>要查询的日历字段编号，例如 `Calendar.DAY_OF_MONTH`、`Calendar.MONTH`。</dd>
 </dl>
 
 ## 返回值
 
-the minimum of the given calendar field for the time value of this Calendar
+返回本 `Calendar` 当前时间值下给定日历字段的实际最小值，类型为 `int`。结果不小于 {{Jref java.util.Calendar#getMinimum}} 的返回值。字段编号越界时抛出 `ArrayIndexOutOfBoundsException`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getActualMinimum-basic -->
+```java
+Calendar minCal = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+minCal.clear();
+minCal.set(2024, Calendar.JUNE, 1);
+System.out.println("DAY_OF_MONTH 实际最小值 = " + minCal.getActualMinimum(Calendar.DAY_OF_MONTH));
+// => DAY_OF_MONTH 实际最小值 = 1
+System.out.println("MONTH 实际最小值 = " + minCal.getActualMinimum(Calendar.MONTH));
+// => MONTH 实际最小值 = 0
+System.out.println("getMinimum(DAY_OF_MONTH) = " + minCal.getMinimum(Calendar.DAY_OF_MONTH));
+// => getMinimum(DAY_OF_MONTH) = 1
+try {
+    minCal.getActualMinimum(-1);
+} catch (RuntimeException e) {
+    System.out.println("非法字段 -> " + e.getClass().getSimpleName());
+// => 非法字段 -> ArrayIndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +50,9 @@ the minimum of the given calendar field for the time value of this Calendar
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getMinimum}}：字段的理论最小值
+- {{Jref java.util.Calendar#getActualMaximum}}：字段在当前时间值下的实际最大值
+- {{Jref java.util.Calendar#getGreatestMinimum}}：字段在所有时间下的最小值上界
+- {{Jref java.util.Calendar#getMaximum}}：字段的理论最大值
+- {{Jref java.util.Calendar#getLeastMaximum}}：字段在所有时间下的最大值下界
+- [`Calendar`](../index.md)：这个类型的全部成员

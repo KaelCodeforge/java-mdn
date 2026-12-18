@@ -1,28 +1,60 @@
 ---
 title: getWeeksInWeekYear()
 compat: java.util.Calendar#getWeeksInWeekYear
-generated: true
 ---
 
 # getWeeksInWeekYear()
 
-`Calendar` 的 `getWeeksInWeekYear` 是实例方法，不接收参数，返回 `int`。
+返回本 `Calendar` 所表示的周纪年（见 {{Jref java.util.Calendar#getWeekYear}}）中包含的周数，由周规则决定为 52 或 53。默认实现抛出 `UnsupportedOperationException`；支持周日期编号的子类（如 `GregorianCalendar`）会覆写本方法。
 
 ```java
 public int getWeeksInWeekYear()
 ```
 
-> 规范原文：Returns the number of weeks in the week year represented by this Calendar. The default implementation of this method throws an UnsupportedOperationException
-
 ## 返回值
 
-the number of weeks in the week year
+返回本 `Calendar` 当前周纪年的周数，类型为 `int`（通常为 52 或 53）。只有 {{Jref java.util.Calendar#isWeekDateSupported}} 返回 `true` 的日历才能调用。
+
+## 异常
+
+| 情况 | 异常类型 |
+|---|---|
+| 本 `Calendar` 不支持周纪年编号（默认实现） | `UnsupportedOperationException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob008Methods.java#getWeeksInWeekYear-basic -->
+```java
+Calendar weeksCal = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+weeksCal.clear();
+weeksCal.set(2020, Calendar.JUNE, 15);
+weeksCal.setFirstDayOfWeek(Calendar.MONDAY);
+weeksCal.setMinimalDaysInFirstWeek(4);
+System.out.println("ISO 2020 年的周数 = " + weeksCal.getWeeksInWeekYear());
+// => ISO 2020 年的周数 = 53
+weeksCal.clear();
+weeksCal.set(2021, Calendar.JUNE, 15);
+System.out.println("ISO 2021 年的周数 = " + weeksCal.getWeeksInWeekYear());
+// => ISO 2021 年的周数 = 52
+class PlainCalendar2 extends Calendar {
+    protected void computeTime() {}
+    protected void computeFields() {}
+    public void add(int field, int amount) {}
+    public void roll(int field, boolean up) {}
+    public int getMinimum(int field) { return 0; }
+    public int getMaximum(int field) { return 0; }
+    public int getGreatestMinimum(int field) { return 0; }
+    public int getLeastMaximum(int field) { return 0; }
+}
+Calendar plain2 = new PlainCalendar2();
+try {
+    plain2.getWeeksInWeekYear();
+} catch (UnsupportedOperationException e) {
+    System.out.println("不支持周纪年 -> " + e.getClass().getSimpleName());
+// => 不支持周纪年 -> UnsupportedOperationException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +62,8 @@ the number of weeks in the week year
 
 ## 参见
 
-- {{Jref java.util.Calendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Calendar#after}} —— 同类的方法，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getWeekYear}}：当前周纪年
+- {{Jref java.util.Calendar#getActualMaximum}}：`WEEK_OF_YEAR` 的实际最大值
+- {{Jref java.util.Calendar#isWeekDateSupported}}：本日历是否支持周日期
+- {{Jref java.util.Calendar#WEEK_OF_YEAR}}：一年中的周字段
+- [`Calendar`](../index.md)：这个类型的全部成员

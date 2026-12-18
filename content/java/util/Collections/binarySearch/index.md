@@ -1,50 +1,91 @@
 ---
 title: binarySearch()
 compat: java.util.Collections#binarySearch
-generated: true
 ---
 
 # binarySearch()
 
-`Collections` 的 `binarySearch` 是静态方法，返回 `int`，共 2 个重载。
+`Collections.binarySearch` 用**二分查找**在已按升序排好序的列表中查找指定对象，返回命中下标或「未找到时的插入点」编码。调用前列表必须已按自然顺序（或传入的比较器顺序）排好，否则结果未定义；列表里若有多个相等的元素，不保证返回哪一个的下标。
+
+时间复杂度：对支持随机访问的列表（实现 `RandomAccess`，按位置取值接近常数时间）是 `O(log n)`；对不实现 `RandomAccess` 的大列表，会改用迭代器做二分，需要 `O(n)` 次链接遍历和 `O(log n)` 次元素比较。
 
 ```java
 public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>> list, T key)
 public static int binarySearch(java.util.List<? extends T> list, T key, java.util.Comparator<? super T> comparator)
 ```
 
-> 规范原文：Searches the specified list for the specified object using the binary search algorithm. The list must be sorted into ascending order according to the ordering of its elements (as by the #sort(List) method) prior to making this call. If it is not sorted, the results are undefined. If the list contains multiple elements equal to the specified object, there is no guarantee which one will be found. Th…
-
-> 其余重载：Searches the specified list for the specified object using the binary search algorithm. The list must be sorted into ascending order according to the specified comparator (as by the Comparator) method), prior to making this call. If it is not sorted, the results are undefined. If the list contains m…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>list</code></dt>
-<dd>the list to be searched</dd>
+<dd>要在其中查找的已排序列表，不能为 <code>null</code>。</dd>
 <dt><code>key</code></dt>
-<dd>the key to be searched for</dd>
+<dd>要查找的键。</dd>
 <dt><code>comparator</code></dt>
-<dd>the comparator by which the list is ordered. A null value indicates that the elements' ord…</dd>
+<dd>列表排序所用的比较器；传 <code>null</code> 表示按元素的自然顺序比较。</dd>
 </dl>
 
 ## 返回值
 
-the index of the search key, if it is contained in the list; otherwise, (-(insertion point) - 1). The insertion point is defined as the point at which the key would be inserted into the list: the index of the first element greater than the key, or list.size() if all elements in the list are less tha…
+返回 `int`：找到 `key` 时返回它的下标（大于等于 0）。没找到时返回 `-(插入点) - 1`，插入点是 `key` 按该顺序插入列表的位置（第一个大于 `key` 的元素下标；若所有元素都小于 `key` 则为 `list.size()`）。因此「返回值 >= 0」当且仅当 `key` 在列表中。
 
 ## 异常
 
-| 情况 | 抛出的异常 |
+| 情况 | 抛出 |
 |---|---|
-| if the list contains elements that are not mutually comparable (for ex… | `ClassCastException` |
+| 列表中的元素用指定比较器（或自然顺序）彼此不可比较，或查找键与列表元素不可比较（例如字符串和整数混在一起） | `ClassCastException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**自然顺序查找**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collections/CollectionsMembers011.java#binarySearch-basic -->
+```java
+List<Integer> nums = Arrays.asList(10, 20, 30, 40);
+System.out.println("查 30 -> " + Collections.binarySearch(nums, 30));
+// => 查 30 -> 2
+System.out.println("查 25（不存在） -> " + Collections.binarySearch(nums, 25));
+// => 查 25（不存在） -> -3
+System.out.println("查 5（比都小） -> " + Collections.binarySearch(nums, 5));
+// => 查 5（比都小） -> -1
+System.out.println("查 50（比都大） -> " + Collections.binarySearch(nums, 50));
+// => 查 50（比都大） -> -5
+```
+<!-- /doctest -->
+
+命中返回非负下标；未命中的负值可以按 `-(返回值) - 1` 还原成插入点：`-3` 对应下标 `2`，`-1` 对应插入位置 `0`，`-5` 对应插入位置 `4`（即末尾）。
+
+**指定比较器**
+
+<!-- doctest java/util/Collections/CollectionsMembers011.java#binarySearch-comparator -->
+```java
+List<Integer> sortedNums = Arrays.asList(10, 20, 30, 40);
+List<Integer> desc = Arrays.asList(40, 30, 20, 10);
+System.out.println("降序列表查 30 -> " + Collections.binarySearch(desc, 30, Collections.reverseOrder()));
+// => 降序列表查 30 -> 1
+System.out.println("降序列表查 35 -> " + Collections.binarySearch(desc, 35, Collections.reverseOrder()));
+// => 降序列表查 35 -> -2
+System.out.println("comparator 传 null 按自然顺序 -> " + Collections.binarySearch(sortedNums, 20, null));
+// => comparator 传 null 按自然顺序 -> 1
+```
+<!-- /doctest -->
+
+降序列表要配 `Comparator.reverseOrder()` 使用；`comparator` 传 `null` 等价于自然顺序。
+
+**类型不可比较**
+
+<!-- doctest java/util/Collections/CollectionsMembers011.java#binarySearch-classcast -->
+```java
+try {
+    Collections.binarySearch((List) Arrays.asList(1, "two"), "two");
+} catch (ClassCastException e) {
+    System.out.println("元素互不可比 -> " + e.getClass().getSimpleName());
+// => 元素互不可比 -> ClassCastException
+}
+
+// ---------- checkedCollection ----------
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -52,6 +93,6 @@ the index of the search key, if it is contained in the list; otherwise, (-(inser
 
 ## 参见
 
-- {{Jref java.util.Collections#addAll}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collections#asLifoQueue}} —— 同类的方法，放在一起看更清楚
-- [`Collections`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collections#sort}}
+- {{Jref java.util.Collections#copy}}
+- [`Collections`](../index.md)

@@ -1,28 +1,34 @@
 ---
 title: desiredAssertionStatus()
 compat: java.lang.Class#desiredAssertionStatus
-generated: true
 ---
 
 # desiredAssertionStatus()
 
-`Class` 的 `desiredAssertionStatus` 是实例方法，不接收参数，返回 `boolean`。
+`Class` 的 **`desiredAssertionStatus()`** 方法返回一个 `boolean`：如果这个类在调用时刻被初始化，将会分配给它的断言状态。
 
 ```java
 public boolean desiredAssertionStatus()
 ```
 
-> 规范原文：Returns the assertion status that would be assigned to this class if it were to be initialized at the time this method is invoked. If this class has had its assertion status set, the most recent setting will be returned; otherwise, if any package default assertion status pertains to this class, the most recent setting for the most specific pertinent package default assertion status is returned; ot…
+状态按优先级确定：如果该类本身设置过断言状态，返回最近一次的设置；否则，如果存在适用于该类的包默认断言状态，返回最具体的相关包默认设置；否则，如果该类不是系统类（即有自己的类加载器），返回其类加载器的默认断言状态；最后返回系统类默认断言状态。
+
+文档特别说明：很少有程序员需要这个方法，它是给 JRE 自身用的，让类在初始化时知道自己是否应启用断言。而且这个方法不保证返回该类当初（或将来）初始化时实际关联的断言状态。
 
 ## 返回值
 
-the desired assertion status of the specified class
+返回 `boolean`，表示该类的期望断言状态。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Class/ClassJob009Types.java#desiredAssertionStatus-basic -->
+```java
+System.out.println("本类的断言状态 -> " + ClassJob009Types.class.desiredAssertionStatus());
+// => 本类的断言状态 -> false
+System.out.println("String 的断言状态 -> " + String.class.desiredAssertionStatus());
+// => String 的断言状态 -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ the desired assertion status of the specified class
 
 ## 参见
 
-- {{Jref java.lang.Class#asSubclass}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Class#cast}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Class#getClassLoader}} —— 类加载器的默认断言状态参与判定
+- {{Jref java.lang.Class#forName-String}} —— 加载并可能初始化类
 - [`Class`](../index.md) —— 这个类型的全部成员
