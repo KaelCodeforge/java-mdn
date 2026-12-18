@@ -1,37 +1,47 @@
 ---
 title: toBinaryString()
 compat: java.lang.Long#toBinaryString
-generated: true
 ---
 
 # toBinaryString()
 
-`Long` 的 `toBinaryString` 是静态方法，接收 1 个参数，返回 `String`。
+把 `long` 参数当作无符号整数，返回它的二进制（基数 2）字符串表示。
 
 ```java
 public static String toBinaryString(long value)
 ```
 
-> 规范原文：Returns a string representation of the long argument as an unsigned integer in base 2. The unsigned long value is the argument plus 2&lt;sup&gt;64&lt;/sup&gt; if the argument is negative; otherwise, it is equal to the argument. This value is converted to a string of ASCII digits in binary (base 2) with no extra leading 0s. The value of the argument can be recovered from the returned string s by ca…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a long to be converted to a string</dd>
+<dd>要转成二进制字符串的 `long` 值，按无符号解释。</dd>
 </dl>
 
 ## 返回值
 
-the string representation of the unsigned long value represented by the argument in binary (base 2)
+返回无符号 `long` 值的二进制字符串。参数为负时，无符号值是参数加 2^64；非负时就是参数本身。转换出的二进制数字不带多余的前导 `0`，无符号值为 0 时用单个 `'0'` 表示。
+
+返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 2)` 还原出原来的 64 位模式。因为按无符号输出，`-1L` 得到的是 64 个 `1`，而不是带负号的 `"-1"`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongExtrasFormat.java#binary-string -->
+```java
+System.out.println("toBinaryString(5) = " + Long.toBinaryString(5L));
+// => toBinaryString(5) = 101
+System.out.println("toBinaryString(0) = " + Long.toBinaryString(0L));
+// => toBinaryString(0) = 0
+System.out.println("-1 的二进制长度：" + Long.toBinaryString(-1L).length());
+// => -1 的二进制长度：64
+System.out.println("Long.MIN_VALUE 的二进制：" + Long.toBinaryString(Long.MIN_VALUE));
+// => Long.MIN_VALUE 的二进制：1000000000000000000000000000000000000000000000000000000000000000
+System.out.println("1L << 40 的二进制长度：" + Long.toBinaryString(1L << 40).length());
+// => 1L << 40 的二进制长度：41
+System.out.println("按无符号解析回来还是 -1：" + (Long.parseUnsignedLong(Long.toBinaryString(-1L), 2) == -1L));
+// => 按无符号解析回来还是 -1：true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +49,8 @@ the string representation of the unsigned long value represented by the argument
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Long#parseUnsignedLong-String-int}}：按无符号二进制解析回来
+- {{Jref java.lang.Long#toHexString}}：十六进制版本
+- {{Jref java.lang.Long#toOctalString}}：八进制版本
+- {{Jref java.lang.Long#toUnsignedString}}：任意进制版本
 - [`Long`](../index.md) —— 这个类型的全部成员

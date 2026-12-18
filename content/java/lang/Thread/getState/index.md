@@ -1,28 +1,37 @@
 ---
 title: getState()
 compat: java.lang.Thread#getState
-generated: true
 ---
 
 # getState()
 
-`Thread` 的 `getState` 是实例方法，不接收参数，返回 `Thread.State`。
+`Thread` 的实例方法 **`getState()`** 返回这个线程当前所处的状态。
 
 ```java
 public Thread.State getState()
 ```
 
-> 规范原文：Thread state for a waiting thread with a specified waiting time. A thread is in the timed waiting state due to calling one of the following methods with a specified positive waiting time: &lt;ul&gt; &lt;li&gt;Thread.sleep&lt;/li&gt; &lt;li&gt;Object.wait with timeout&lt;/li&gt; &lt;li&gt;Thread.join with timeout&lt;/li&gt; &lt;li&gt;LockSupport.parkNanos&lt;/li&gt; &lt;li&gt;LockSupport.parkUntil&…
-
 ## 返回值
 
-返回 `Thread.State`。
+返回 `Thread.State` 枚举值，表示这个线程当前的状态，可能为 `NEW`、`RUNNABLE`、`BLOCKED`、`WAITING`、`TIMED_WAITING` 或 `TERMINATED`，不会返回 `null`。这些状态是虚拟机层面的线程状态，不反映操作系统的线程状态。
+
+这个方法是为**监控系统状态**设计的，不应用于同步控制：状态的读取只是某一瞬间的快照，读完就可能已经变化，不能拿它代替 `join()`、`wait()` 等同步手段判断线程是否结束或某个条件是否成立。各个状态的含义见 {{Jref java.lang.Thread#State}}。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob021Basics.java#getState-basic -->
+```java
+Thread stateDemo = new Thread(() -> {}, "getstate-fresh");
+System.out.println("新建未启动 -> " + stateDemo.getState());
+// => 新建未启动 -> NEW
+stateDemo.start();
+stateDemo.join();
+System.out.println("join 返回后 -> " + stateDemo.getState());
+// => join 返回后 -> TERMINATED
+System.out.println("状态是 Thread.State 枚举 -> " + (stateDemo.getState() instanceof Thread.State));
+// => 状态是 Thread.State 枚举 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ public Thread.State getState()
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Thread#State}} —— 线程状态的完整枚举与各状态含义
+- {{Jref java.lang.Thread#isAlive}} —— 线程是否已启动且尚未终止
+- {{Jref java.lang.Thread#join}} —— 等待线程终止的同步方法
 - [`Thread`](../index.md) —— 这个类型的全部成员

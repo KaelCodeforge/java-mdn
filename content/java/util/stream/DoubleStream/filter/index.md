@@ -1,12 +1,11 @@
 ---
 title: filter()
 compat: java.util.stream.DoubleStream#filter
-generated: true
 ---
 
 # filter()
 
-`DoubleStream` 的 `filter` 是实例方法，接收 1 个参数，返回 `DoubleStream`。
+`filter` 返回由本流中匹配给定谓词的元素组成的流。这是一个中间操作。
 
 ```java
 public abstract DoubleStream filter(java.util.function.DoublePredicate predicate)
@@ -14,22 +13,29 @@ public abstract DoubleStream filter(java.util.function.DoublePredicate predicate
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>predicate</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰、无状态的谓词（<code>DoublePredicate</code>），对每个元素求值以决定它是否应被包含。</dd>
 </dl>
 
 ## 返回值
 
-返回 `DoubleStream`。
+返回一个新的 `DoubleStream`，只包含使 `predicate` 返回 `true` 的元素，保持原有顺序。所有元素都被过滤掉时返回空流；原流不会被修改。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#filter-basic -->
+```java
+System.out.println("保留大于 2 的: " + Arrays.toString(DoubleStream.of(1.5, 2.5, -3.5, 4.0).filter(x -> x > 2).toArray()));
+// => 保留大于 2 的: [2.5, 4.0]
+System.out.println("过滤掉 NaN: " + Arrays.toString(DoubleStream.of(1.5, Double.NaN, 2.5).filter(x -> !Double.isNaN(x)).toArray()));
+// => 过滤掉 NaN: [1.5, 2.5]
+System.out.println("全部过滤掉长度: " + DoubleStream.of(1.0, 2.0).filter(x -> x > 5).toArray().length);
+// => 全部过滤掉长度: 0
+System.out.println("空流: " + Arrays.toString(DoubleStream.empty().filter(x -> true).toArray()));
+// => 空流: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +43,7 @@ public abstract DoubleStream filter(java.util.function.DoublePredicate predicate
 
 ## 参见
 
-- {{Jref java.util.stream.DoubleStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.DoubleStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.DoubleStream#map}}：对每个元素做变换
+- {{Jref java.util.stream.DoubleStream#distinct}}：去除重复元素
+- {{Jref java.util.stream.DoubleStream#findFirst}}：取出第一个满足条件的元素
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

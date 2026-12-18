@@ -1,24 +1,23 @@
 ---
 title: forEachOrdered()
 compat: java.util.stream.LongStream#forEachOrdered
-generated: true
 ---
 
 # forEachOrdered()
 
-`LongStream` 的 `forEachOrdered` 是实例方法，接收 1 个参数。
+对流中的每个元素执行给定动作，并保证对有定义遇到顺序的流按遇到顺序逐个处理。
 
 ```java
 public abstract void forEachOrdered(java.util.function.LongConsumer action)
 ```
 
-## 参数
+这是终结操作。与 `forEach` 不同，即使流是并行的，它也保证每个元素按遇到顺序被处理；代价是并行时可能需要缓冲等待前面的元素，但顺序流上开销很小。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>action</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要对每个元素执行的非干扰（non-interfering）动作。</dd>
 </dl>
 
 ## 返回值
@@ -27,9 +26,20 @@ public abstract void forEachOrdered(java.util.function.LongConsumer action)
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/stream/LongStream/LongStreamExtrasTerminal.java#forEachOrdered-basic -->
+```java
+List<Long> ordered = new ArrayList<>();
+LongStream.of(4L, 2L, 3L, 1L).forEachOrdered(v -> ordered.add(v));
+System.out.println("forEachOrdered 按源顺序：" + ordered);
+// => forEachOrdered 按源顺序：[4, 2, 3, 1]
+List<Long> parallelOrdered = new ArrayList<>();
+LongStream.of(4L, 2L, 3L, 1L).parallel().forEachOrdered(v -> parallelOrdered.add(v));
+System.out.println("parallel 下 forEachOrdered 仍按遇到顺序：" + parallelOrdered);
+// => parallel 下 forEachOrdered 仍按遇到顺序：[4, 2, 3, 1]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+无论是顺序流还是 `parallel()` 后的并行流，`forEachOrdered` 打印和收集到的顺序都与源顺序 `[4, 2, 3, 1]` 一致。
 
 ## 版本兼容性
 
@@ -37,6 +47,7 @@ public abstract void forEachOrdered(java.util.function.LongConsumer action)
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.LongStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.LongStream#forEach}}：不保证顺序、并行更直接
+- {{Jref java.util.stream.LongStream#iterator}}：顺序遍历的另一种方式
+- {{Jref java.util.stream.LongStream#sorted}}：需要按大小排序时先排序
 - [`LongStream`](../index.md) —— 这个类型的全部成员

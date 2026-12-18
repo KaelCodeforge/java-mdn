@@ -1,12 +1,11 @@
 ---
 title: getLong()
 compat: java.lang.Long#getLong
-generated: true
 ---
 
 # getLong()
 
-`Long` 的 `getLong` 是静态方法，返回 `Long`，共 3 个重载。
+读取**系统属性**的 `long` 值并包装成 `Long`。第一个参数是系统属性名，通过 `System.getProperty(String)` 取得字符串，再按 `decode` 的语法解释成 `long`。三个重载的区别在于属性缺失或格式不正确时怎么办：返回 `null`、返回 `Long` 默认值，或返回 `long` 默认值。
 
 ```java
 public static Long getLong(String propertyName)
@@ -14,38 +13,76 @@ public static Long getLong(String propertyName, Long value)
 public static Long getLong(String propertyName, long value)
 ```
 
-> 规范原文：Determines the long value of the system property with the specified name. The first argument is treated as the name of a system property. System properties are accessible through the java.lang.System#getProperty(java.lang.String) method. The string value of this property is then interpreted as a long value using the grammar supported by decode and a Long object representing this value is returned.…
-
-> 其余重载：Returns the long value of the system property with the specified name. The first argument is treated as the name of a system property. System properties are accessible through the java.lang.System#getProperty(java.lang.String) method. The string value of this property is then interpreted as a long v…
-
-> 其余重载：Determines the long value of the system property with the specified name. The first argument is treated as the name of a system property. System properties are accessible through the java.lang.System#getProperty(java.lang.String) method. The string value of this property is then interpreted as a lon…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>propertyName</code></dt>
-<dd>property name</dd>
+<dd>系统属性名。属性值为空字符串或 `propertyName` 为 `null` 时按「没有这个属性」处理。</dd>
 <dt><code>value</code></dt>
-<dd>default value</dd>
+<dd>默认值，只在带两个参数的重载中存在。`Long` 版本可以传 `null`；`long` 版本会自动装箱为 `Long`。</dd>
 </dl>
 
 ## 返回值
 
-the Long value of the property
+三个重载都返回 `Long`：
+
+- `getLong(String)`：属性存在且能按 `decode` 解析时返回解析出的值，否则返回 `null`（等价于 `getLong(propertyName, null)`）。
+- `getLong(String, Long)`：属性不存在、格式不对、名字为空或 `null` 时返回 `value`；否则返回解析出的值。
+- `getLong(String, long)`：属性缺失或无效时返回 `Long.valueOf(value)`，否则返回解析出的值。
+
+属性值的解析规则与 `decode` 相同：`0x` 或 `#` 开头按十六进制，`0` 后跟其他字符按八进制，其余按十进制；末尾不允许 `L` 或 `l` 后缀。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| for the same reasons as System.getProperty | `SecurityException` |
+| 与 `System.getProperty(String)` 相同的原因（例如安全管理器拒绝访问该属性） | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**单参数重载：缺失或非法返回 null**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#getLong-basic -->
+```java
+System.setProperty("job24.long.hex", "0x20");
+System.setProperty("job24.long.dec", "123");
+System.setProperty("job24.long.bad", "abc");
+System.out.println("getLong(\"job24.long.hex\") = " + Long.getLong("job24.long.hex"));
+// => getLong("job24.long.hex") = 32
+System.out.println("getLong(\"job24.long.dec\") = " + Long.getLong("job24.long.dec"));
+// => getLong("job24.long.dec") = 123
+System.out.println("属性不存在: " + Long.getLong("job24.long.missing"));
+// => 属性不存在: null
+System.out.println("格式不对: " + Long.getLong("job24.long.bad"));
+// => 格式不对: null
+System.out.println("名字为 null: " + Long.getLong(null));
+// => 名字为 null: null
+System.clearProperty("job24.long.hex");
+System.clearProperty("job24.long.dec");
+System.clearProperty("job24.long.bad");
+```
+<!-- /doctest -->
+
+**带默认值的两个重载**
+
+<!-- doctest java/lang/Long/LongJob24.java#getLong-defaults -->
+```java
+System.setProperty("job24.long.oct", "017");
+System.setProperty("job24.long.bad", "abc");
+System.out.println("八进制属性 decode 为: " + Long.getLong("job24.long.oct"));
+// => 八进制属性 decode 为: 15
+System.out.println("不存在时用 long 默认值: " + Long.getLong("job24.long.missing", 7L));
+// => 不存在时用 long 默认值: 7
+System.out.println("格式不对时用 long 默认值: " + Long.getLong("job24.long.bad", 9L));
+// => 格式不对时用 long 默认值: 9
+System.out.println("不存在时用 Long 默认值: " + Long.getLong("job24.long.missing", Long.valueOf(99L)));
+// => 不存在时用 Long 默认值: 99
+System.out.println("空名字用 long 默认值: " + Long.getLong("", 5L));
+// => 空名字用 long 默认值: 5
+System.clearProperty("job24.long.oct");
+System.clearProperty("job24.long.bad");
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -53,6 +90,6 @@ the Long value of the property
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#decode}}：属性值的解析语法
+- {{Jref java.lang.Long#parseLong-String}}：自己解析文本
+- [`Long`](../index.md)：这个类型的全部成员

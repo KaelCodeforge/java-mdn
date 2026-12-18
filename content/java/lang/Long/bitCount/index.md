@@ -1,37 +1,43 @@
 ---
 title: bitCount()
 compat: java.lang.Long#bitCount
-generated: true
 ---
 
 # bitCount()
 
-`Long` 的 `bitCount` 是静态方法，接收 1 个参数，返回 `int`。
+静态工具：数一个 `long` 值的二进制补码表示里**有多少个 1**，也叫 population count。负数按其 64 位补码计数。
 
 ```java
 public static int bitCount(long value)
 ```
 
-> 规范原文：Returns the number of one-bits in the two's complement binary representation of the specified long value. This function is sometimes referred to as the population count
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value whose bits are to be counted</dd>
+<dd>待统计 1 的个数的 `long` 值。</dd>
 </dl>
 
 ## 返回值
 
-the number of one-bits in the two's complement binary representation of the specified long value
+返回 `int`，范围 `0` 到 `64`：`value` 的 64 位补码中值为 1 的位的个数。`0` 返回 `0`，`-1` 的 64 位全是 1，返回 `64`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#bitCount-basic -->
+```java
+System.out.println("bitCount(0L) = " + Long.bitCount(0L));
+// => bitCount(0L) = 0
+System.out.println("bitCount(0xFFL) = " + Long.bitCount(0xFFL));
+// => bitCount(0xFFL) = 8
+System.out.println("bitCount(-1L) = " + Long.bitCount(-1L));
+// => bitCount(-1L) = 64
+System.out.println("bitCount(Long.MAX_VALUE) = " + Long.bitCount(Long.MAX_VALUE));
+// => bitCount(Long.MAX_VALUE) = 63
+System.out.println("bitCount(Long.MIN_VALUE) = " + Long.bitCount(Long.MIN_VALUE));
+// => bitCount(Long.MIN_VALUE) = 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ the number of one-bits in the two's complement binary representation of the spec
 
 ## 参见
 
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#compare}} —— 同类的方法，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#highestOneBit}}：取最高位的 1
+- {{Jref java.lang.Long#lowestOneBit}}：取最低位的 1
+- [`Long`](../index.md)：这个类型的全部成员

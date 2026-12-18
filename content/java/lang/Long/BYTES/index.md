@@ -1,28 +1,32 @@
 ---
 title: BYTES
 compat: java.lang.Long#BYTES
-generated: true
 ---
 
 # BYTES
 
-`Long` 的 `BYTES` 字段，类型 `int`，不可变，属于类本身。
+`Long.BYTES` 是表示一个 `long` 值所需的字节数，恒为 `8`（等于 `SIZE / Byte.SIZE`）。写缓冲区大小、解析二进制布局时用它代替魔法数字 `8`。
 
 ```java
 public static final int BYTES
 ```
 
-> 规范原文：The number of bits used to represent a long value in two's complement binary form
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型为 `int` 的类常量，值为 `64 / 8 = 8`。声明为 `public static final`，属于 `Long` 类本身，不是实例字段。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#field-bytes -->
+```java
+System.out.println("Long.BYTES = " + Long.BYTES);
+// => Long.BYTES = 8
+System.out.println("Long.SIZE / 8 = " + (Long.SIZE / 8));
+// => Long.SIZE / 8 = 8
+System.out.println("SIZE == BYTES * 8: " + (Long.SIZE == Long.BYTES * 8));
+// => SIZE == BYTES * 8: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,6 @@ public static final int BYTES
 
 ## 参见
 
-- {{Jref java.lang.Long#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Long#MIN_VALUE}} —— 同类的字段，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#SIZE}}：位数 `64`
+- {{Jref java.lang.Long#MAX_VALUE}}：一个 `long` 能表示的最大值
+- [`Long`](../index.md)：这个类型的全部成员

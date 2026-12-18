@@ -31,8 +31,9 @@ public class ThreadJob021Handlers {
 
         section("getDefaultUncaughtExceptionHandler-basic");
         Thread.UncaughtExceptionHandler saved = Thread.getDefaultUncaughtExceptionHandler();
+        java.util.concurrent.atomic.AtomicReference<String> seen = new java.util.concurrent.atomic.AtomicReference<>();
         Thread.UncaughtExceptionHandler custom = (thread, error) ->
-                System.out.println("默认处理器收到: " + thread.getName() + " -> " + error);
+                seen.set(thread.getName() + " -> " + error);
         try {
             Thread.setDefaultUncaughtExceptionHandler(custom);
             System.out.println("设置后 getDefaultUncaughtExceptionHandler() == custom -> "
@@ -42,6 +43,7 @@ public class ThreadJob021Handlers {
             }, "default-handler-worker");
             worker.start();
             worker.join();
+            System.out.println("默认处理器收到 -> " + seen.get());
         } finally {
             Thread.setDefaultUncaughtExceptionHandler(saved);
         }

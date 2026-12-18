@@ -1,31 +1,24 @@
 ---
 title: Long(...)
 compat: java.lang.Long#constructors
-generated: true
 ---
 
 # Long(...)
 
-`Long` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`Long` 的构造器重载组，两个重载都分配一个新的 `Long` 对象：`Long(long)` 直接包装给定的 `long` 值；`Long(String)` 把十进制字符串按 `parseLong(s, 10)` 的规则解析成 `long` 后包装。
 
 ```java
 public Long(String string)
 public Long(long value)
 ```
 
-> 规范原文：Constructs a newly allocated Long object that represents the long value indicated by the String parameter. The string is converted to a long value in exactly the manner used by the parseLong method for radix 10
-
-> 其余重载：The value of the Long
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the String to be converted to a Long</dd>
+<dd>要转换为 `Long` 的十进制字符串，解析规则与 `parseLong(string, 10)` 相同，可带前导 `+` 或 `-`，不允许空格和其他进制前缀。</dd>
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>这个 `Long` 对象要表示的 `long` 值。</dd>
 </dl>
 
 ## 返回值
@@ -36,13 +29,49 @@ public Long(long value)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the String does not contain a parsable long | `NumberFormatException` |
+| `string` 不包含可解析的 `long`（为空、含非数字字符、超出 `long` 范围等） | `NumberFormatException` |
+
+## 说明
+
+构造器每次 `new` 都产生新对象，不走装箱缓存；只是想把基本类型装箱时优先用 `valueOf(long)` 或自动装箱，解析文本时也常直接用 `parseLong` 或 `valueOf(String)`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**两个重载的正常用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#constructors-basic -->
+```java
+Long fromLong = new Long(42L);
+Long fromString = new Long("123");
+System.out.println("new Long(42L) = " + fromLong);
+// => new Long(42L) = 42
+System.out.println("new Long(\"123\") = " + fromString);
+// => new Long("123") = 123
+System.out.println("new Long(\"-9223372036854775808\") = " + new Long("-9223372036854775808"));
+// => new Long("-9223372036854775808") = -9223372036854775808
+```
+<!-- /doctest -->
+
+**非法字符串抛 NumberFormatException**
+
+<!-- doctest java/lang/Long/LongJob24.java#constructors-invalid -->
+```java
+try {
+    new Long("abc");
+} catch (NumberFormatException ex) {
+    System.out.println("new Long(\"abc\") -> " + ex.getClass().getName());
+// => new Long("abc") -> java.lang.NumberFormatException
+    System.out.println("message: " + ex.getMessage());
+// => message: For input string: "abc"
+}
+try {
+    new Long("");
+} catch (NumberFormatException ex) {
+    System.out.println("new Long(\"\") -> " + ex.getClass().getName());
+// => new Long("") -> java.lang.NumberFormatException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -50,6 +79,7 @@ public Long(long value)
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#valueOf-long}}：带缓存的装箱工厂
+- {{Jref java.lang.Long#parseLong-String}}：十进制文本解析
+- {{Jref java.lang.Long#decode}}：识别进制前缀的解码
+- [`Long`](../index.md)：这个类型的全部成员

@@ -166,7 +166,6 @@ public class ThreadJob021Runtime {
         Thread thread = new Thread(() -> {}, "to-destroy");
         try {
             thread.destroy();
-            System.out.println("destroy() 正常返回");
         } catch (NoSuchMethodError err) {
             System.out.println("destroy() -> " + err.getClass().getName() + ": " + err.getMessage());
         }

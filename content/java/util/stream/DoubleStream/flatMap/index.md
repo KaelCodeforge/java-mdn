@@ -1,12 +1,11 @@
 ---
 title: flatMap()
 compat: java.util.stream.DoubleStream#flatMap
-generated: true
 ---
 
 # flatMap()
 
-`DoubleStream` 的 `flatMap` 是实例方法，接收 1 个参数，返回 `DoubleStream`。
+`flatMap` 返回一个流，其内容是用给定映射函数对每个元素求值，并把每个元素替换成所得映射流的内容。每个映射流在其内容被放入结果流之后会被关闭；如果映射函数对某个元素返回 `null`，则用空流代替。这是一个中间操作。
 
 ```java
 public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream> mapper)
@@ -14,22 +13,31 @@ public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰、无状态的函数（<code>DoubleFunction&lt;? extends DoubleStream&gt;</code>），对每个元素产生一个由新值组成的 <code>DoubleStream</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `DoubleStream`。
+返回一个新的 `DoubleStream`，包含把每个元素展开后得到的全部值，按原元素顺序依次拼接。映射结果为空流或 `null` 的元素不会贡献任何元素。
+
+它适合把「一个元素变成零个或多个元素」的变换串接起来；如果是一对一映射，用 `map` 即可。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#flatMap-basic -->
+```java
+System.out.println("展开: " + Arrays.toString(DoubleStream.of(1.0, 2.0, 3.0).flatMap(x -> DoubleStream.of(x, -x)).toArray()));
+// => 展开: [1.0, -1.0, 2.0, -2.0, 3.0, -3.0]
+System.out.println("返回 null 当作空流: " + Arrays.toString(DoubleStream.of(1.0, 2.0, 3.0).flatMap(x -> x == 2.0 ? null : DoubleStream.of(x * 10)).toArray()));
+// => 返回 null 当作空流: [10.0, 30.0]
+System.out.println("映射为空流: " + Arrays.toString(DoubleStream.of(1.0, 2.0).flatMap(x -> DoubleStream.empty()).toArray()));
+// => 映射为空流: []
+System.out.println("空流: " + Arrays.toString(DoubleStream.empty().flatMap(x -> DoubleStream.of(x, x)).toArray()));
+// => 空流: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +45,7 @@ public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends
 
 ## 参见
 
-- {{Jref java.util.stream.DoubleStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.DoubleStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.DoubleStream#map}}：一对一映射
+- {{Jref java.util.stream.DoubleStream#concat}}：拼接两个流
+- {{Jref java.util.stream.Stream#flatMap}}：引用类型流的对应方法
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

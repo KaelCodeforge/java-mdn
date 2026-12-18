@@ -1,28 +1,36 @@
 ---
 title: getId()
 compat: java.lang.Thread#getId
-generated: true
 ---
 
 # getId()
 
-`Thread` 的 `getId` 是实例方法，不接收参数，返回 `long`。
+`Thread` 的实例方法 **`getId()`** 返回这个线程的标识符。
 
 ```java
 public long getId()
 ```
 
-> 规范原文：Returns the identifier of this Thread. The thread ID is a positive long number generated when this thread was created. The thread ID is unique and remains unchanged during its lifetime. When a thread is terminated, this thread ID may be reused
-
 ## 返回值
 
-this thread's ID
+返回 `long` 类型的线程 ID。它是在创建线程时生成的正数，在整个生命周期内唯一且保持不变；线程终止之后，这个 ID 可能被后续创建的新线程复用。同一个线程多次调用 `getId()` 得到相同的值，不同存活线程的 ID 不同。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob021Basics.java#getId-basic -->
+```java
+Thread a = new Thread(() -> {}, "id-a");
+Thread b = new Thread(() -> {}, "id-b");
+System.out.println("a.getId() 为正数 -> " + (a.getId() > 0));
+// => a.getId() 为正数 -> true
+System.out.println("同一线程多次调用返回相同 ID -> " + (a.getId() == a.getId()));
+// => 同一线程多次调用返回相同 ID -> true
+System.out.println("不同线程的 ID 不同 -> " + (a.getId() != b.getId()));
+// => 不同线程的 ID 不同 -> true
+System.out.println("当前线程 ID 为正数 -> " + (Thread.currentThread().getId() > 0));
+// => 当前线程 ID 为正数 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ this thread's ID
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Thread#getName}} —— 线程的可读名称（不同线程可能同名）
+- {{Jref java.lang.Thread#currentThread}} —— 取得当前正在执行的线程
 - [`Thread`](../index.md) —— 这个类型的全部成员

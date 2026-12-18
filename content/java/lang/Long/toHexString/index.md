@@ -1,37 +1,47 @@
 ---
 title: toHexString()
 compat: java.lang.Long#toHexString
-generated: true
 ---
 
 # toHexString()
 
-`Long` 的 `toHexString` 是静态方法，接收 1 个参数，返回 `String`。
+把 `long` 参数当作无符号整数，返回它的十六进制（基数 16）字符串表示。
 
 ```java
 public static String toHexString(long value)
 ```
 
-> 规范原文：Returns a string representation of the long argument as an unsigned integer in base 16. The unsigned long value is the argument plus 2&lt;sup&gt;64&lt;/sup&gt; if the argument is negative; otherwise, it is equal to the argument. This value is converted to a string of ASCII digits in hexadecimal (base 16) with no extra leading 0s. The value of the argument can be recovered from the returned string…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a long to be converted to a string</dd>
+<dd>要转成十六进制字符串的 `long` 值，按无符号解释。</dd>
 </dl>
 
 ## 返回值
 
-the string representation of the unsigned long value represented by the argument in hexadecimal (base 16)
+返回无符号 `long` 值的十六进制字符串。参数为负时，无符号值是参数加 2^64；非负时就是参数本身。结果不带多余的十六进制前导 `0`，无符号值为 0 时用单个 `'0'` 表示。
+
+使用的数字字符是小写的 `0123456789abcdef`；需要大写时对结果调用 `toUpperCase()`，例如 `Long.toHexString(n).toUpperCase()`。返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 16)` 还原出原来的 64 位模式。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongExtrasFormat.java#hex-string -->
+```java
+System.out.println("toHexString(255) = " + Long.toHexString(255L));
+// => toHexString(255) = ff
+System.out.println("toHexString(0) = " + Long.toHexString(0L));
+// => toHexString(0) = 0
+System.out.println("toHexString(-1) = " + Long.toHexString(-1L));
+// => toHexString(-1) = ffffffffffffffff
+System.out.println("toHexString(Long.MIN_VALUE) = " + Long.toHexString(Long.MIN_VALUE));
+// => toHexString(Long.MIN_VALUE) = 8000000000000000
+System.out.println("转大写：" + Long.toHexString(255L).toUpperCase());
+// => 转大写：FF
+System.out.println("按无符号解析回来还是 -1：" + (Long.parseUnsignedLong(Long.toHexString(-1L), 16) == -1L));
+// => 按无符号解析回来还是 -1：true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +49,8 @@ the string representation of the unsigned long value represented by the argument
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Long#parseUnsignedLong-String-int}}：按无符号十六进制解析回来
+- {{Jref java.lang.Long#toBinaryString}}：二进制版本
+- {{Jref java.lang.Long#toOctalString}}：八进制版本
+- {{Jref java.lang.Long#toUnsignedString}}：任意进制版本
 - [`Long`](../index.md) —— 这个类型的全部成员

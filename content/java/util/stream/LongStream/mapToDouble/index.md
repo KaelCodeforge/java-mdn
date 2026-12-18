@@ -1,12 +1,11 @@
 ---
 title: mapToDouble()
 compat: java.util.stream.LongStream#mapToDouble
-generated: true
 ---
 
 # mapToDouble()
 
-`LongStream` 的 `mapToDouble` 是实例方法，接收 1 个参数，返回 `DoubleStream`。
+`mapToDouble` 返回一个 `DoubleStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
 
 ```java
 public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction mapper)
@@ -14,22 +13,25 @@ public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰、无状态的函数（<code>LongToDoubleFunction</code>），接收一个 <code>long</code> 元素并返回映射后的 <code>double</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-返回 `DoubleStream`。
+返回一个新的 `DoubleStream`，元素个数和顺序与原流一致。原流不会被修改。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/LongStream/LongStreamJob026.java#mapToDouble-basic -->
+```java
+System.out.println("除以 2: " + Arrays.toString(LongStream.of(1, 2, 3).mapToDouble(x -> x / 2.0).toArray()));
+// => 除以 2: [0.5, 1.0, 1.5]
+System.out.println("空流: " + Arrays.toString(LongStream.empty().mapToDouble(x -> x).toArray()));
+// => 空流: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +39,7 @@ public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.LongStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.LongStream#map}}：保持 <code>long</code> 类型的映射
+- {{Jref java.util.stream.DoubleStream#map}}：继续在 <code>double</code> 流上映射
+- {{Jref java.util.stream.LongStream#asDoubleStream}}：不做映射，直接把每个元素拓宽成 <code>double</code>
 - [`LongStream`](../index.md) —— 这个类型的全部成员

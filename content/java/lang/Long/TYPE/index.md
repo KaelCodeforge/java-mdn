@@ -1,28 +1,34 @@
 ---
 title: TYPE
 compat: java.lang.Long#TYPE
-generated: true
 ---
 
 # TYPE
 
-`Long` 的 `TYPE` 字段，类型 `Class<Long>`，不可变，属于类本身。
+`Long.TYPE` 是基本类型 `long` 自己的 `Class` 对象，等同于 `long.class`。反射里判断「参数是不是基本类型 `long`」时用它；`Long.class` 代表的则是包装类 `Long` 本身，两者不是同一个对象。
 
 ```java
 public static final Class<Long> TYPE
 ```
 
-> 规范原文：A constant holding the maximum value a long can have, 2&lt;sup&gt;63&lt;/sup&gt;-1
-
 ## 字段值
 
-类型 `Class<Long>`。标记为 `final`，赋值后不再改变。
+类型为 `Class<Long>` 的类常量，值是 `long.class`（基本类型的类对象），`getName()` 为 `"long"`，`isPrimitive()` 为 `true`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#field-type -->
+```java
+System.out.println("Long.TYPE == long.class: " + (Long.TYPE == long.class));
+// => Long.TYPE == long.class: true
+System.out.println("Long.TYPE.getName(): " + Long.TYPE.getName());
+// => Long.TYPE.getName(): long
+System.out.println("Long.class.getName(): " + Long.class.getName());
+// => Long.class.getName(): java.lang.Long
+System.out.println("Long.TYPE.isPrimitive(): " + Long.TYPE.isPrimitive());
+// => Long.TYPE.isPrimitive(): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ public static final Class<Long> TYPE
 
 ## 参见
 
-- {{Jref java.lang.Long#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Long#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#SIZE}}：位数 `64`
+- {{Jref java.lang.Long#BYTES}}：字节数 `8`
+- [`Long`](../index.md)：这个类型的全部成员

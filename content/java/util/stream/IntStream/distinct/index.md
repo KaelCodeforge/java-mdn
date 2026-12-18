@@ -1,12 +1,11 @@
 ---
 title: distinct()
 compat: java.util.stream.IntStream#distinct
-generated: true
 ---
 
 # distinct()
 
-`IntStream` 的 `distinct` 是实例方法，不接收参数，返回 `IntStream`。
+`IntStream` 的 **`distinct`** 返回一个由当前流中**不重复**的元素组成的流。这是有状态的中间操作。
 
 ```java
 public abstract IntStream distinct()
@@ -14,13 +13,42 @@ public abstract IntStream distinct()
 
 ## 返回值
 
-返回 `IntStream`。
+返回一个**新的** `IntStream`，其中每个不同的值只保留一次。对有遇到顺序的流，保留下来的元素按**首次出现**的顺序排列；原流不会被修改，延迟执行；空流返回空流。
+
+判断重复依据的是 `int` 的相等性（数值相同即为同一个元素）。去重之后再加 `sorted()` 可以得到升序的不重复元素。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本去重**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#distinct-basic -->
+```java
+int[] distinctArray = IntStream.of(1, 2, 2, 3, 1, 3).distinct().toArray();
+System.out.println("distinct: " + Arrays.toString(distinctArray));
+// => distinct: [1, 2, 3]
+```
+<!-- /doctest -->
+
+**保留首次出现的顺序**
+
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#distinct-order -->
+```java
+int[] distinctOrder = IntStream.of(3, 1, 3, 2, 1, 2).distinct().toArray();
+System.out.println("保留首次出现顺序: " + Arrays.toString(distinctOrder));
+// => 保留首次出现顺序: [3, 1, 2]
+```
+<!-- /doctest -->
+
+输入中 `3`、`1`、`2` 的首次出现顺序是 `3, 1, 2`，去重后保持不变。
+
+**空流**
+
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#distinct-empty -->
+```java
+System.out.println("empty distinct: " + Arrays.toString(IntStream.empty().distinct().toArray()));
+// => empty distinct: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +56,7 @@ public abstract IntStream distinct()
 
 ## 参见
 
-- {{Jref java.util.stream.IntStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.IntStream#anyMatch}} —— 同类的方法，放在一起看更清楚
-- [`IntStream`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.stream.IntStream#sorted}}：排序
+- {{Jref java.util.stream.IntStream#filter}}：按条件过滤
+- {{Jref java.util.stream.IntStream#boxed}}：装箱后可放入 `Set` 或使用 `Collectors`
+- [`IntStream`](../index.md)：这个类型的全部成员

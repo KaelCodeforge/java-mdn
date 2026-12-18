@@ -1,28 +1,32 @@
 ---
 title: SIZE
 compat: java.lang.Long#SIZE
-generated: true
 ---
 
 # SIZE
 
-`Long` 的 `SIZE` 字段，类型 `int`，不可变，属于类本身。
+`Long.SIZE` 是 `long` 值的二进制补码表示所占的位数，恒为 `64`。
 
 ```java
 public static final int SIZE
 ```
 
-> 规范原文：The number of bits used to represent a long value in two's complement binary form
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型为 `int` 的类常量，值为 `64`。`BYTES` 就是 `SIZE / Byte.SIZE`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#field-size -->
+```java
+System.out.println("Long.SIZE = " + Long.SIZE);
+// => Long.SIZE = 64
+System.out.println("Long.SIZE == Long.BYTES * 8: " + (Long.SIZE == Long.BYTES * 8));
+// => Long.SIZE == Long.BYTES * 8: true
+System.out.println("Long.MAX_VALUE 的二进制位数: " + Long.toBinaryString(Long.MAX_VALUE).length());
+// => Long.MAX_VALUE 的二进制位数: 63
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,6 @@ public static final int SIZE
 
 ## 参见
 
-- {{Jref java.lang.Long#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Long#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#BYTES}}：字节数 `8`
+- {{Jref java.lang.Long#MAX_VALUE}}：最大值
+- [`Long`](../index.md)：这个类型的全部成员

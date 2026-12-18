@@ -1,12 +1,11 @@
 ---
 title: toString()
 compat: java.lang.Long#toString
-generated: true
 ---
 
 # toString()
 
-`Long` 的 `toString` 是实例方法，返回 `String`，共 3 个重载。
+把 `Long` 对象或 `long` 数值转成字符串，共 3 个重载：实例版按十进制输出当前值；静态单参版按十进制输出给定值；静态双参版按指定进制输出给定值。
 
 ```java
 public String toString()
@@ -14,34 +13,72 @@ public static String toString(long value)
 public static String toString(long value, int radix)
 ```
 
-> 规范原文：Returns a String object representing this Long's value. The value is converted to signed decimal representation and returned as a string, exactly as if the long value were given as an argument to the java.lang.Long#toString(long) method
-
-> 其余重载：Returns a String object representing the specified long. The argument is converted to signed decimal representation and returned as a string, exactly as if the argument and the radix 10 were given as arguments to the int) method
-
-> 其余重载：Returns a string representation of the first argument in the radix specified by the second argument. If the radix is smaller than Character.MIN_RADIX or larger than Character.MAX_RADIX, then the radix 10 is used instead. If the first argument is negative, the first element of the result is the ASCII…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a long to be converted</dd>
+<dd>要转换的 `long` 值。实例重载没有参数，转换的是对象自身的值。</dd>
 <dt><code>radix</code></dt>
-<dd>the radix to use in the string representation</dd>
+<dd>字符串表示使用的进制。小于 `Character.MIN_RADIX`（2）或大于 `Character.MAX_RADIX`（36）时改用十进制。只有双参数重载有这一项。</dd>
 </dl>
 
 ## 返回值
 
-- a string representation of the value of this object in base 10
-- a string representation of the argument in base 10
-- a string representation of the argument in the specified radix
+三个重载都返回转换后的 `String`：
+
+- `toString()`：当前对象值的有符号十进制字符串，效果等同于 `toString(this.longValue())`。
+- `toString(long value)`：参数的有符号十进制字符串，等同于 `toString(value, 10)`；`Long.MIN_VALUE` 也能正确输出 `-9223372036854775808`。
+- `toString(long value, int radix)`：按指定进制的有符号表示。如果 `radix` 小于 `Character.MIN_RADIX` 或大于 `Character.MAX_RADIX`，按十进制处理（不会抛异常）。参数为负时首字符是 ASCII 的 `-`，非负时不带符号；数值绝对值为 0 时用单个 `'0'` 表示，否则首位不为 `'0'`。数字字符依次取 `0-9a-z`（大写需求可对结果调用 `toUpperCase()`）。
+
+注意：双参版输出的是**带符号**表示，例如 `toString(-1L, 2)` 是 `"-1"`，而不是 64 个 `1`。要按 64 位无符号位模式输出，请用 `toUnsignedString`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**实例版与十进制静态版**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongExtrasFormat.java#to-string -->
+```java
+System.out.println("Long.valueOf(42L).toString() = " + Long.valueOf(42L).toString());
+// => Long.valueOf(42L).toString() = 42
+System.out.println("toString(42L) = " + Long.toString(42L));
+// => toString(42L) = 42
+System.out.println("toString(-42L) = " + Long.toString(-42L));
+// => toString(-42L) = -42
+System.out.println("toString(0L) = " + Long.toString(0L));
+// => toString(0L) = 0
+System.out.println("toString(Long.MAX_VALUE) = " + Long.toString(Long.MAX_VALUE));
+// => toString(Long.MAX_VALUE) = 9223372036854775807
+System.out.println("toString(Long.MIN_VALUE) = " + Long.toString(Long.MIN_VALUE));
+// => toString(Long.MIN_VALUE) = -9223372036854775808
+```
+<!-- /doctest -->
+
+**指定进制**
+
+<!-- doctest java/lang/Long/LongExtrasFormat.java#to-string-radix -->
+```java
+System.out.println("toString(255, 16) = " + Long.toString(255L, 16));
+// => toString(255, 16) = ff
+System.out.println("toString(255, 16) 转大写 = " + Long.toString(255L, 16).toUpperCase());
+// => toString(255, 16) 转大写 = FF
+System.out.println("toString(-255, 16) = " + Long.toString(-255L, 16));
+// => toString(-255, 16) = -ff
+System.out.println("toString(255, 2) = " + Long.toString(255L, 2));
+// => toString(255, 2) = 11111111
+System.out.println("toString(255, 36) = " + Long.toString(255L, 36));
+// => toString(255, 36) = 73
+System.out.println("toString(-1, 2) = " + Long.toString(-1L, 2));
+// => toString(-1, 2) = -1
+System.out.println("toString(0, 16) = " + Long.toString(0L, 16));
+// => toString(0, 16) = 0
+System.out.println("进制 1 不合法，回落到十进制：" + Long.toString(42L, 1));
+// => 进制 1 不合法，回落到十进制：42
+System.out.println("进制 37 不合法，回落到十进制：" + Long.toString(42L, 37));
+// => 进制 37 不合法，回落到十进制：42
+```
+<!-- /doctest -->
+
+进制 1 和 37 都不合法，会静默回落到十进制；负数保留负号，只有数字部分按进制转换。
 
 ## 版本兼容性
 
@@ -49,6 +86,8 @@ public static String toString(long value, int radix)
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Long#toUnsignedString}}：按无符号位模式输出
+- {{Jref java.lang.Long#parseLong}}：反方向，字符串转 `long`
+- {{Jref java.lang.Long#toHexString}}：固定十六进制无符号输出
+- {{Jref java.lang.Long#toBinaryString}}：固定二进制无符号输出
 - [`Long`](../index.md) —— 这个类型的全部成员

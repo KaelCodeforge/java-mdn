@@ -1,12 +1,11 @@
 ---
 title: mapToInt()
 compat: java.util.stream.LongStream#mapToInt
-generated: true
 ---
 
 # mapToInt()
 
-`LongStream` 的 `mapToInt` 是实例方法，接收 1 个参数，返回 `IntStream`。
+`mapToInt` 返回一个 `IntStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
 
 ```java
 public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
@@ -14,22 +13,27 @@ public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰、无状态的函数（<code>LongToIntFunction</code>），接收一个 <code>long</code> 元素并返回映射后的 <code>int</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-返回 `IntStream`。
+返回一个新的 `IntStream`，元素个数和顺序与原流一致。原流不会被修改。
+
+映射函数把 `long` 收窄为 `int` 时会按 Java 的窄化转换截断高位，不会自动做范围检查；需要检测溢出请在函数里自行判断。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/LongStream/LongStreamJob026.java#mapToInt-basic -->
+```java
+System.out.println("强转成 int: " + Arrays.toString(LongStream.of(1, 2, 3).mapToInt(x -> (int) x).toArray()));
+// => 强转成 int: [1, 2, 3]
+System.out.println("截断高位: " + Arrays.toString(LongStream.of(0x1_0000_0001L).mapToInt(x -> (int) x).toArray()));
+// => 截断高位: [1]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +41,6 @@ public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.LongStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.LongStream#map}}：保持 <code>long</code> 类型的映射
+- {{Jref java.util.stream.LongStream#mapToObj}}：映射成对象类型的流
 - [`LongStream`](../index.md) —— 这个类型的全部成员

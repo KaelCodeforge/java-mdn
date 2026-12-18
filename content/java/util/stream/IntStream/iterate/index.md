@@ -1,39 +1,84 @@
 ---
 title: iterate()
 compat: java.util.stream.IntStream#iterate
-generated: true
 ---
 
 # iterate()
 
-`IntStream` 的 `iterate` 是静态方法，接收 2 个参数，返回 `IntStream`。
+`IntStream` 的静态方法 **`iterate`** 返回一个无限的顺序有序 `IntStream`：对初始元素 `seed` 反复应用函数 `function`，得到 `seed`、`function(seed)`、`function(function(seed))` 等元素。
 
 ```java
 public static IntStream iterate(int seed, java.util.function.IntUnaryOperator function)
 ```
 
-> 规范原文：Returns an infinite sequential ordered IntStream produced by iterative application of a function f to an initial element seed, producing a Stream consisting of seed, f(seed), f(f(seed)), etc. The first element (position 0) in the IntStream will be the provided seed. For n &gt; 0, the element at position n, will be the result of applying the function f to the element at position n - 1
+流中位置 `0` 的元素就是传入的 `seed`；对于 `n > 0`，位置 `n` 的元素是 `function` 应用到位置 `n - 1` 的元素上的结果。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>seed</code></dt>
-<dd>the initial element</dd>
+<dd>初始元素，也就是流中第一个元素。</dd>
 <dt><code>function</code></dt>
-<dd>a function to be applied to to the previous element to produce a new element</dd>
+<dd>应用到前一个元素上以产生新元素的一元运算函数（<code>IntUnaryOperator</code>）。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-A new sequential IntStream
+返回一个**新的**无限顺序有序 `IntStream`。流是无限的，通常要配合 `limit` 等方法截断。它是有序的，并且按迭代顺序产生元素，与 `generate` 的无序不同。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `function` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**倍增序列**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#iterate-times-two -->
+```java
+int[] powers = IntStream.iterate(1, value -> value * 2).limit(6).toArray();
+System.out.println("iterate 倍增: " + Arrays.toString(powers));
+// => iterate 倍增: [1, 2, 4, 8, 16, 32]
+```
+<!-- /doctest -->
+
+**递减序列**
+
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#iterate-minus -->
+```java
+int[] countdown = IntStream.iterate(10, value -> value - 3).limit(4).toArray();
+System.out.println("iterate 递减: " + Arrays.toString(countdown));
+// => iterate 递减: [10, 7, 4, 1]
+```
+<!-- /doctest -->
+
+函数可以把值往任意方向变换，例如每次减 3。
+
+**第一个元素就是 seed**
+
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#iterate-seed-first -->
+```java
+System.out.println("iterate 第一个元素就是 seed: " + IntStream.iterate(42, value -> value + 1).findFirst().getAsInt());
+// => iterate 第一个元素就是 seed: 42
+```
+<!-- /doctest -->
+
+位置 0 不经过函数变换，直接是传入的 `seed`。
+
+**函数为 null**
+
+<!-- doctest java/util/stream/IntStream/IntStreamJob023.java#iterate-null -->
+```java
+try {
+    IntStream.iterate(0, null);
+} catch (NullPointerException e) {
+    System.out.println("iterate(0, null): " + e.getClass().getSimpleName());
+// => iterate(0, null): NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +86,7 @@ A new sequential IntStream
 
 ## 参见
 
-- {{Jref java.util.stream.IntStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.IntStream#anyMatch}} —— 同类的方法，放在一起看更清楚
-- [`IntStream`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.stream.IntStream#generate}}：由 supplier 生成无限的、无序的流
+- {{Jref java.util.stream.IntStream#range}}：生成有限整数范围（不含上界）
+- {{Jref java.util.stream.IntStream#rangeClosed}}：生成有限整数范围（含上界）
+- [`IntStream`](../index.md)：这个类型的全部成员

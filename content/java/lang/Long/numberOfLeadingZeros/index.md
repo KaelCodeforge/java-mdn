@@ -1,37 +1,52 @@
 ---
 title: numberOfLeadingZeros()
 compat: java.lang.Long#numberOfLeadingZeros
-generated: true
 ---
 
 # numberOfLeadingZeros()
 
-`Long` 的 `numberOfLeadingZeros` 是静态方法，接收 1 个参数，返回 `int`。
+返回指定 `long` 的二进制补码表示中，最高位（最左侧）的 1 之前有多少个 0。`value` 为 0 时没有 1，返回 64。
 
 ```java
 public static int numberOfLeadingZeros(long value)
 ```
 
-> 规范原文：Returns the number of zero bits preceding the highest-order ("leftmost") one-bit in the two's complement binary representation of the specified long value. Returns 64 if the specified value has no one-bits in its two's complement representation, in other words if it is equal to zero. Note that this method is closely related to the logarithm base 2. For all positive long values x: &lt;ul&gt; &lt;li…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value whose number of leading zeros is to be computed</dd>
+<dd>要计算前导零个数的值。</dd>
 </dl>
 
 ## 返回值
 
-the number of zero bits preceding the highest-order ("leftmost") one-bit in the two's complement binary representation of the specified long value, or 64 if the value is equal to zero
+返回 `int`，范围 0 到 64：最高位 1 之前零位的个数；`value` 为 0 时返回 64。负数（含 `Long.MIN_VALUE`）的最高位是符号位 1，因此结果总是 0。
+
+这个方法与以 2 为底的对数关系密切。对正数 `x`：
+
+- `floor(log2(x)) = 63 - numberOfLeadingZeros(x)`
+- `ceil(log2(x)) = 64 - numberOfLeadingZeros(x - 1)`
+
+常配合 `Long.highestOneBit`、`bitCount` 等位操作使用，也可用来估算需要多少位、多少个十六进制字符才能表示这个数。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongExtrasBits.java#leading-zeros -->
+```java
+System.out.println("numberOfLeadingZeros(1) = " + Long.numberOfLeadingZeros(1L));
+// => numberOfLeadingZeros(1) = 63
+System.out.println("numberOfLeadingZeros(0) = " + Long.numberOfLeadingZeros(0L));
+// => numberOfLeadingZeros(0) = 64
+System.out.println("numberOfLeadingZeros(-1) = " + Long.numberOfLeadingZeros(-1L));
+// => numberOfLeadingZeros(-1) = 0
+System.out.println("numberOfLeadingZeros(Long.MIN_VALUE) = " + Long.numberOfLeadingZeros(Long.MIN_VALUE));
+// => numberOfLeadingZeros(Long.MIN_VALUE) = 0
+System.out.println("numberOfLeadingZeros(1L << 40) = " + Long.numberOfLeadingZeros(1L << 40));
+// => numberOfLeadingZeros(1L << 40) = 23
+System.out.println("由此算 floor(log2(1024)) = " + (63 - Long.numberOfLeadingZeros(1024L)));
+// => 由此算 floor(log2(1024)) = 10
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +54,7 @@ the number of zero bits preceding the highest-order ("leftmost") one-bit in the 
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Long#numberOfTrailingZeros}}：末尾零的个数
+- {{Jref java.lang.Long#bitCount}}：1 的个数
+- {{Jref java.lang.Long#highestOneBit}}：最高位 1 对应的值
 - [`Long`](../index.md) —— 这个类型的全部成员

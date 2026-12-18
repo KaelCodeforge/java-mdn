@@ -37,7 +37,8 @@ public class ThreadJob021Basics {
         System.out.println("默认值等于 NORM_PRIORITY -> " + (normal.getPriority() == Thread.NORM_PRIORITY));
 
         section("constructors-basic");
-        Runnable task = () -> System.out.println("  task.run() 在子线程 " + Thread.currentThread().getName() + " 中执行");
+        java.util.List<String> ranIn = new java.util.ArrayList<>();
+        Runnable task = () -> ranIn.add(Thread.currentThread().getName());
         ThreadGroup group = Thread.currentThread().getThreadGroup();
         Thread t0 = new Thread();
         System.out.println("new Thread() 自动命名以 Thread- 开头 -> " + t0.getName().startsWith("Thread-"));
@@ -59,6 +60,7 @@ public class ThreadJob021Basics {
         t1.join();
         t5.start();
         t5.join();
+        System.out.println("带 target 的线程实际运行在 -> " + ranIn);
         System.out.println("t1 运行结束后 isAlive() -> " + t1.isAlive());
 
         section("constructors-null-name");

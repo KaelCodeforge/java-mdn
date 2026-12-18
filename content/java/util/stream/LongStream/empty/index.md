@@ -1,28 +1,36 @@
 ---
 title: empty()
 compat: java.util.stream.LongStream#empty
-generated: true
 ---
 
 # empty()
 
-`LongStream` 的 `empty` 是静态方法，不接收参数，返回 `LongStream`。
+返回一个空的顺序 `LongStream`。
 
 ```java
 public static LongStream empty()
 ```
 
-> 规范原文：Returns an empty sequential LongStream
-
 ## 返回值
 
-an empty sequential stream
+返回不含任何元素的顺序 `LongStream`。对空流做终结操作得到的都是中性结果：`count()` 为 `0`、`sum()` 为 `0`、`toArray()` 长度为 `0`、`average()` / `min()` / `max()` 返回空的可选值；`allMatch` 和 `noneMatch` 返回 `true`，`anyMatch` 返回 `false`。没有参数，也不会抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/LongStream/LongStreamExtrasCore.java#empty-basic -->
+```java
+System.out.println("count = " + LongStream.empty().count());
+// => count = 0
+System.out.println("toArray 长度 = " + LongStream.empty().toArray().length);
+// => toArray 长度 = 0
+System.out.println("sum = " + LongStream.empty().sum());
+// => sum = 0
+System.out.println("average().isPresent() = " + LongStream.empty().average().isPresent());
+// => average().isPresent() = false
+System.out.println("min().isPresent() = " + LongStream.empty().min().isPresent());
+// => min().isPresent() = false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,7 @@ an empty sequential stream
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.LongStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.LongStream#of}}：由给定元素创建流
+- {{Jref java.util.stream.LongStream#builder}}：空构建器 `build()` 后同样得到空流
+- {{Jref java.util.stream.LongStream#concat}}：与空流拼接不改变内容
 - [`LongStream`](../index.md) —— 这个类型的全部成员

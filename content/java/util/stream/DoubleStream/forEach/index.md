@@ -1,12 +1,11 @@
 ---
 title: forEach()
 compat: java.util.stream.DoubleStream#forEach
-generated: true
 ---
 
 # forEach()
 
-`DoubleStream` 的 `forEach` 是实例方法，接收 1 个参数。
+`forEach` 对本流的每个元素执行给定的动作 `action`。它是终结操作。对于并行流，这个操作**不**保证遵守流的遇到顺序，因为遵守顺序会牺牲并行带来的好处；对任意给定元素，动作可以在库选择的任意时间、任意线程上执行。如果动作访问共享状态，需要由调用方负责提供所需的同步。
 
 ```java
 public abstract void forEach(java.util.function.DoubleConsumer action)
@@ -14,12 +13,12 @@ public abstract void forEach(java.util.function.DoubleConsumer action)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>action</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰的动作（<code>DoubleConsumer</code>），对每个元素执行；若访问共享状态需自行同步。</dd>
 </dl>
+
+需要按遇到顺序执行时用 `forEachOrdered`；需要收集结果时通常更适合用 `collect` 或 `reduce`，避免通过副作用修改外部集合。
 
 ## 返回值
 
@@ -27,9 +26,18 @@ public abstract void forEach(java.util.function.DoubleConsumer action)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#forEach-basic -->
+```java
+List<Double> visited = new ArrayList<Double>();
+DoubleStream.of(1.5, 2.5, 3.5).forEach(visited::add);
+System.out.println("顺序流: " + visited);
+// => 顺序流: [1.5, 2.5, 3.5]
+StringJoiner joiner = new StringJoiner(", ");
+DoubleStream.of(1.0, 2.0).forEach(x -> joiner.add(String.valueOf(x)));
+System.out.println("拼接: " + joiner);
+// => 拼接: 1.0, 2.0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +45,7 @@ public abstract void forEach(java.util.function.DoubleConsumer action)
 
 ## 参见
 
-- {{Jref java.util.stream.DoubleStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.DoubleStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.DoubleStream#forEachOrdered}}：保证按遇到顺序执行动作
+- {{Jref java.util.stream.DoubleStream#peek}}：中间操作中的调试动作
+- {{Jref java.util.stream.DoubleStream#collect}}：把元素收集到容器
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

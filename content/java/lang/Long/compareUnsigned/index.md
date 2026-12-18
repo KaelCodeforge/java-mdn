@@ -1,39 +1,43 @@
 ---
 title: compareUnsigned()
 compat: java.lang.Long#compareUnsigned
-generated: true
 ---
 
 # compareUnsigned()
 
-`Long` 的 `compareUnsigned` 是静态方法，接收 2 个参数，返回 `int`。
+静态工具：把两个 `long` 的 64 位模式**当作无符号数**比较大小。`long` 本身只有有符号类型，负数（最高位为 1）在无符号视角下反而比所有非负数都大。
 
 ```java
 public static int compareUnsigned(long value, long other)
 ```
 
-> 规范原文：Compares two long values numerically treating the values as unsigned
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first long to compare</dd>
+<dd>要比较的第一个 `long` 值，按无符号解释。</dd>
 <dt><code>other</code></dt>
-<dd>the second long to compare</dd>
+<dd>要比较的第二个 `long` 值，按无符号解释。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if x == y; a value less than 0 if x &lt; y as unsigned values; and a value greater than 0 if x &gt; y as unsigned values
+返回 `int`：按无符号数值比较，相等返回 `0`，`value` 较小返回负数，`value` 较大返回正数。例如 `compareUnsigned(-1L, 1L)` 为正（`-1L` 的位模式是全 1，是最大的无符号 64 位数），`compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE)` 也为正（`Long.MIN_VALUE` 的位模式是 `0x8000000000000000`，大于 `0x7fffffffffffffff`）。实现等价于 `compare(value + MIN_VALUE, other + MIN_VALUE)`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Long/LongJob24.java#compareUnsigned-basic -->
+```java
+System.out.println("有符号 compare(-1L, 1L) = " + Long.compare(-1L, 1L));
+// => 有符号 compare(-1L, 1L) = -1
+System.out.println("无符号 compareUnsigned(-1L, 1L) = " + Long.compareUnsigned(-1L, 1L));
+// => 无符号 compareUnsigned(-1L, 1L) = 1
+System.out.println("compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE) = " + Long.compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE));
+// => compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE) = 1
+System.out.println("compareUnsigned(-1L, -1L) = " + Long.compareUnsigned(-1L, -1L));
+// => compareUnsigned(-1L, -1L) = 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +45,7 @@ the value 0 if x == y; a value less than 0 if x &lt; y as unsigned values; and a
 
 ## 参见
 
-- {{Jref java.lang.Long#bitCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Long#byteValue}} —— 同类的方法，放在一起看更清楚
-- [`Long`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Long#compare}}：有符号比较
+- {{Jref java.lang.Long#divideUnsigned}}：无符号除法
+- {{Jref java.lang.Long#parseUnsignedLong-String}}：按无符号解析
+- [`Long`](../index.md)：这个类型的全部成员

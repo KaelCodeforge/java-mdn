@@ -1,12 +1,11 @@
 ---
 title: iterator()
 compat: java.util.stream.DoubleStream#iterator
-generated: true
 ---
 
 # iterator()
 
-`DoubleStream` 的 `iterator` 是实例方法，不接收参数，返回 `PrimitiveIterator.OfDouble`。
+`iterator` 返回一个用于遍历本流元素的基础类型迭代器 `PrimitiveIterator.OfDouble`。它是继承自 `BaseStream` 的终结操作：调用后本流被消费，不能再用于其它终结操作。
 
 ```java
 public abstract PrimitiveIterator.OfDouble iterator()
@@ -14,13 +13,28 @@ public abstract PrimitiveIterator.OfDouble iterator()
 
 ## 返回值
 
-返回 `PrimitiveIterator.OfDouble`。
+返回本流的元素迭代器 `PrimitiveIterator.OfDouble`，可用 `hasNext()`、`nextDouble()`（或 `next()`）逐个取出 `double` 元素，不需要装箱。
+
+迭代器按流的遇到顺序返回元素。若只需要遍历一遍并执行动作，`forEach` 或 `forEachOrdered` 更直接。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/DoubleStream/DoubleStreamJob026.java#iterator-basic -->
+```java
+PrimitiveIterator.OfDouble it = DoubleStream.of(1.5, 2.5, 3.5).iterator();
+while (it.hasNext()) {
+    System.out.println("下一个: " + it.nextDouble());
+// => 下一个: 1.5
+}
+PrimitiveIterator.OfDouble it2 = DoubleStream.of(1.5, 2.5).iterator();
+System.out.println("next: " + it2.next());
+// => 下一个: 2.5
+System.out.println("还有下一个: " + it2.hasNext());
+// => 下一个: 3.5
+// => next: 1.5
+// => 还有下一个: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +42,7 @@ public abstract PrimitiveIterator.OfDouble iterator()
 
 ## 参见
 
-- {{Jref java.util.stream.DoubleStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.DoubleStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.DoubleStream#spliterator}}：返回可拆分的分割迭代器
+- {{Jref java.util.stream.DoubleStream#forEach}}：对每个元素执行动作
+- {{Jref java.util.stream.DoubleStream#toArray}}：收集成 <code>double[]</code>
 - [`DoubleStream`](../index.md) —— 这个类型的全部成员

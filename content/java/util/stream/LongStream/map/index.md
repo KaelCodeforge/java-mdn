@@ -1,12 +1,11 @@
 ---
 title: map()
 compat: java.util.stream.LongStream#map
-generated: true
 ---
 
 # map()
 
-`LongStream` 的 `map` 是实例方法，接收 1 个参数，返回 `LongStream`。
+`map` 返回一个新的流，其元素是把给定函数 `mapper` 逐个应用到当前流元素上得到的结果。这是一个中间操作：调用时不会立即执行，遇到终结操作时才会沿流水线消费元素。
 
 ```java
 public abstract LongStream map(java.util.function.LongUnaryOperator mapper)
@@ -14,22 +13,27 @@ public abstract LongStream map(java.util.function.LongUnaryOperator mapper)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>无干扰、无状态的一元函数（<code>LongUnaryOperator</code>），接收一个 <code>long</code> 元素并返回映射后的 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-返回 `LongStream`。
+返回一个新的 `LongStream`，元素个数和顺序与原流一致，元素类型仍是 `long`。原流不会被修改。若映射结果不是 `long`，用 `mapToInt`、`mapToDouble` 或 `mapToObj`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/LongStream/LongStreamJob026.java#map-basic -->
+```java
+System.out.println("平方: " + Arrays.toString(LongStream.of(1, 2, 3, 4).map(x -> x * x).toArray()));
+// => 平方: [1, 4, 9, 16]
+System.out.println("取绝对值: " + Arrays.toString(LongStream.of(-3, 4, -5).map(Math::abs).toArray()));
+// => 取绝对值: [3, 4, 5]
+System.out.println("空流: " + Arrays.toString(LongStream.empty().map(x -> x + 1).toArray()));
+// => 空流: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +41,7 @@ public abstract LongStream map(java.util.function.LongUnaryOperator mapper)
 
 ## 参见
 
-- {{Jref java.util.stream.LongStream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.LongStream#anyMatch}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.stream.LongStream#mapToInt}}、{{Jref java.util.stream.LongStream#mapToDouble}} 与 {{Jref java.util.stream.LongStream#mapToObj}}：把元素映射成其它类型
+- {{Jref java.util.stream.LongStream#flatMap}}：把每个元素展开成多个元素
+- {{Jref java.util.stream.LongStream#filter}}：只保留满足条件的元素
 - [`LongStream`](../index.md) —— 这个类型的全部成员
