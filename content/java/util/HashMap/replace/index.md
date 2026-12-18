@@ -1,42 +1,68 @@
 ---
 title: replace()
 compat: java.util.HashMap#replace
-generated: true
 ---
 
 # replace()
 
-`HashMap` 的 `replace` 是实例方法，共 2 个重载。
+`HashMap` 的 **`replace`** 有两个重载：`replace(K key, V value)` 在键当前已有映射时把它的值替换为给定值；`replace(K key, V oldValue, V newValue)` 仅在键当前映射到 `oldValue` 时才替换为 `newValue`。
 
 ```java
 public V replace(K key, V value)
 public boolean replace(K key, V oldValue, V newValue)
 ```
 
-## 参数
+单参数值重载只要求键存在映射，不关心旧值是什么：键不存在时什么也不做并返回 `null`。如果键存在但旧值恰好是 `null`，它同样会被替换为新值，返回值也是 `null`，因此不能仅凭返回 `null` 判断是否替换成功。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+三参数重载先比较当前值与 `oldValue` 是否相等（使用 `equals`，允许为 `null`），相等才写入 `newValue` 并返回 `true`，否则不修改并返回 `false`。`HashMap` 允许 `null` 键和 `null` 值，两个重载对这些情况都不会抛出空指针异常。
+
+## 参数
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要替换其关联值的键；可以为 <code>null</code>，按 <code>equals</code> 比较。</dd>
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd><code>replace(K, V)</code> 中要与键关联的新值；可以为 <code>null</code>。</dd>
 <dt><code>oldValue</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd><code>replace(K, V, V)</code> 中期望该键当前关联的值；仅当当前值与它 <code>equals</code> 相等时才替换，可以为 <code>null</code>。</dd>
 <dt><code>newValue</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd><code>replace(K, V, V)</code> 中条件满足时要写入的新值；可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `V` 或 `boolean`。
+`replace(K key, V value)` 返回该键之前关联的值；如果该键没有映射，返回 `null`（返回 `null` 也可能表示之前的值就是 `null`，此时替换仍然发生了）。
+
+`replace(K key, V oldValue, V newValue)` 返回 `boolean`：如果该键存在且当前值与 `oldValue` 相等，替换为 `newValue` 并返回 `true`；否则不修改并返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**两种重载的替换与条件判断**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashMap/HashMapJob047.java#replace-basic -->
+```java
+HashMap<String, Integer> rp = new HashMap<String, Integer>();
+rp.put("a", 1);
+rp.put("nullVal", null);
+System.out.println("replace(a, 10) 返回旧值 -> " + rp.replace("a", 10));
+// => replace(a, 10) 返回旧值 -> 1
+System.out.println("a 现在的值 -> " + rp.get("a"));
+// => a 现在的值 -> 10
+System.out.println("replace 不存在的键 -> " + rp.replace("missing", 5) + "，containsKey -> " + rp.containsKey("missing"));
+// => replace 不存在的键 -> null，containsKey -> false
+System.out.println("replace(nullVal, 3) 返回 null 但会写入 -> " + rp.replace("nullVal", 3) + "，当前值 -> " + rp.get("nullVal"));
+// => replace(nullVal, 3) 返回 null 但会写入 -> null，当前值 -> 3
+System.out.println("replace(a, 10, 20) 两项匹配 -> " + rp.replace("a", 10, 20) + "，当前值 -> " + rp.get("a"));
+// => replace(a, 10, 20) 两项匹配 -> true，当前值 -> 20
+System.out.println("replace(a, 10, 30) 旧值不匹配 -> " + rp.replace("a", 10, 30) + "，当前值仍为 -> " + rp.get("a"));
+// => replace(a, 10, 30) 旧值不匹配 -> false，当前值仍为 -> 20
+System.out.println("replace(missing, 1, 2) -> " + rp.replace("missing", 1, 2));
+// => replace(missing, 1, 2) -> false
+rp.put("n", null);
+System.out.println("replace(n, null, 8) 匹配 null -> " + rp.replace("n", null, 8) + "，当前值 -> " + rp.get("n"));
+// => replace(n, null, 8) 匹配 null -> true，当前值 -> 8
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +70,8 @@ public boolean replace(K key, V oldValue, V newValue)
 
 ## 参见
 
-- {{Jref java.util.HashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.HashMap#replaceAll}} —— 用函数批量替换所有值
+- {{Jref java.util.HashMap#put}} —— 无条件放入或覆盖
+- {{Jref java.util.HashMap#remove}} —— 条件删除
+- {{Jref java.util.Map#replace}} —— `Map` 接口上的通用约定
 - [`HashMap`](../index.md) —— 这个类型的全部成员

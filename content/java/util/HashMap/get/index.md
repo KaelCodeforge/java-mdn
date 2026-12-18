@@ -1,37 +1,55 @@
 ---
 title: get()
 compat: java.util.HashMap#get
-generated: true
 ---
 
 # get()
 
-`HashMap` 的 `get` 是实例方法，接收 1 个参数，返回 `V`。
+`HashMap` 的 **`get`** 返回指定键所映射的值；如果这个 map 中不包含该键的映射，则返回 `null`。
 
 ```java
 public V get(Object key)
 ```
 
-> 规范原文：Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key. More formally, if this map contains a mapping from a key k to a value v such that (key==null ? k==null : key.equals(k)), then this method returns v; otherwise it returns null. (There can be at most one such mapping.) A return value of null does not necessarily indicate that the map contains…
+更形式化地说，如果 map 中存在一个从键 `k` 到值 `v` 的映射，满足 `key == null ? k == null : key.equals(k)`，那么本方法返回 `v`，否则返回 `null`（这样的映射至多只有一个）。
+
+返回 `null` 并不一定说明 map 里没有这个键：也可能是 map 显式地把该键映射到了 `null`。要区分这两种情况，可以配合 {{Jref java.util.HashMap#containsKey}} 使用。`HashMap` 允许 `null` 键和 `null` 值，查找用的键可以是 `null`，也可以是任意与已有键 `equals` 相等的对象，不要求是同一个引用。
+
+在哈希函数把元素均匀分散到桶里的前提下，查找是常数时间操作。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查找其映射值的键；可以为 <code>null</code>，按 <code>equals</code> 比较，不要求与存入时的键是同一个对象。</dd>
 </dl>
 
 ## 返回值
 
-返回 `V`。
+返回与指定键关联的值；如果 map 中没有该键的映射，返回 `null`。返回 `null` 也可能是该键被显式映射到了 `null`，可用 `containsKey` 区分。返回的是 map 中存放的值对象本身，不会复制它。
 
 ## 示例
 
-<!-- 示例待补 -->
+**查找存在的键、缺失的键与 null 键**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashMap/HashMapJob047.java#get-basic -->
+```java
+HashMap<String, Integer> g = new HashMap<String, Integer>();
+g.put("a", 1);
+g.put("nullVal", null);
+g.put(null, 7);
+System.out.println("get(\"a\") -> " + g.get("a"));
+// => get("a") -> 1
+System.out.println("get(\"missing\") -> " + g.get("missing"));
+// => get("missing") -> null
+System.out.println("映射到 null 的键 get -> " + g.get("nullVal") + "，containsKey -> " + g.containsKey("nullVal"));
+// => 映射到 null 的键 get -> null，containsKey -> true
+System.out.println("get(null) -> " + g.get(null));
+// => get(null) -> 7
+System.out.println("相等的 String 键可命中 -> " + g.get(new String("a")));
+// => 相等的 String 键可命中 -> 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +57,8 @@ public V get(Object key)
 
 ## 参见
 
-- {{Jref java.util.HashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.HashMap#getOrDefault}} —— 缺失时返回指定的默认值
+- {{Jref java.util.HashMap#containsKey}} —— 判断键是否存在，可区分「没有映射」与「映射为 null」
+- {{Jref java.util.HashMap#put}} —— 存入键值对
+- {{Jref java.util.HashMap#remove}} —— 删除指定键的映射
 - [`HashMap`](../index.md) —— 这个类型的全部成员

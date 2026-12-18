@@ -1,37 +1,75 @@
 ---
 title: computeIfAbsent()
 compat: java.util.HashMap#computeIfAbsent
-generated: true
 ---
 
 # computeIfAbsent()
 
-`HashMap` 的 `computeIfAbsent` 是实例方法，接收 2 个参数，返回 `V`。
+`HashMap` 的 **`computeIfAbsent`** 在键还没有映射（或者映射到 `null`）时，用给定函数计算一个值并写入 map；如果键已经有非 `null` 的映射，则直接返回现有值，不调用函数。
 
 ```java
 public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends V> mappingFunction)
 ```
 
-## 参数
+如果函数返回 `null`，不会记录任何映射。如果函数本身抛出未受检异常，异常会原样重抛，也不会记录映射。最常见的用法是构造一个新对象作为初始值或缓存记忆化结果，例如 `map.computeIfAbsent(key, k -> new Value(f(k)))`；也常用于实现一个键对应多个值的 `Map<K, Collection<V>>`。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要与计算出的值关联的键；<code>HashMap</code> 允许 <code>null</code> 键。</dd>
 <dt><code>mappingFunction</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>根据键计算值的函数，仅在键没有映射或映射为 <code>null</code> 时调用；返回 <code>null</code> 表示不写入映射。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `V`。
+返回与指定键关联的当前值（已有的或刚计算出来的）；如果函数返回 `null`，则返回 `null`，且不会写入映射。键已有非 `null` 映射时直接返回该值，映射函数不会执行；键映射到 `null` 时按「缺失」处理并执行函数，用计算结果覆盖原来的 `null`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `mappingFunction` 为 `null` | `NullPointerException` |
+| 映射函数抛出未受检异常 | 原样重抛该异常，不记录映射 |
 
 ## 示例
 
-<!-- 示例待补 -->
+**缺失时计算、已有值直接返回**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashMap/HashMapJob047.java#computeIfAbsent-basic -->
+```java
+HashMap<String, Integer> cia = new HashMap<String, Integer>();
+final int[] calls = {0};
+System.out.println("缺失时计算 -> " + cia.computeIfAbsent("a", k -> { calls[0]++; return 10; }));
+// => 缺失时计算 -> 10
+System.out.println("已有非 null 映射不调用函数 -> " + cia.computeIfAbsent("a", k -> { calls[0]++; return 99; }));
+// => 已有非 null 映射不调用函数 -> 10
+System.out.println("函数调用次数 -> " + calls[0]);
+// => 函数调用次数 -> 1
+cia.put("n", null);
+System.out.println("映射为 null 视为缺失并计算 -> " + cia.computeIfAbsent("n", k -> 20));
+// => 映射为 null 视为缺失并计算 -> 20
+System.out.println("函数返回 null 不写入 -> " + cia.computeIfAbsent("z", k -> null) + "，containsKey(z) -> " + cia.containsKey("z"));
+// => 函数返回 null 不写入 -> null，containsKey(z) -> false
+```
+<!-- /doctest -->
+
+**空函数与 null 键**
+
+<!-- doctest java/util/HashMap/HashMapJob047.java#computeIfAbsent-errors -->
+```java
+HashMap<String, String> ciaErr = new HashMap<String, String>();
+try {
+    ciaErr.computeIfAbsent("a", null);
+} catch (NullPointerException ex) {
+    System.out.println("mappingFunction 为 null -> " + ex.getClass().getSimpleName());
+// => mappingFunction 为 null -> NullPointerException
+}
+System.out.println("null 键也可计算 -> " + ciaErr.computeIfAbsent(null, k -> "null-key-value"));
+// => null 键也可计算 -> null-key-value
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +77,8 @@ public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends
 
 ## 参见
 
-- {{Jref java.util.HashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.HashMap#putIfAbsent}} —— 不计算，直接放入给定值
+- {{Jref java.util.HashMap#compute}} —— 无论键是否存在都按旧值重新计算
+- {{Jref java.util.HashMap#computeIfPresent}} —— 只在已有非 `null` 映射时计算
+- {{Jref java.util.Map#computeIfAbsent}} —— `Map` 接口上的通用约定
 - [`HashMap`](../index.md) —— 这个类型的全部成员

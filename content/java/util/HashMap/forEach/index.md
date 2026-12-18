@@ -1,35 +1,63 @@
 ---
 title: forEach()
 compat: java.util.HashMap#forEach
-generated: true
 ---
 
 # forEach()
 
-`HashMap` 的 `forEach` 是实例方法，接收 1 个参数。
+`HashMap` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目都被处理或者操作抛出异常。
 
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
 
-## 参数
+传给 `action` 的两个参数依次是条目的键和值。`action` 抛出的异常会原样传给调用者；如果 `action` 在执行过程中结构性地修改了 map（增删映射），本轮遍历结束后会抛出 `ConcurrentModificationException`。`HashMap` 不保证遍历顺序。它等价于对 `entrySet()` 做增强 `for` 循环并依次调用 `action.accept(entry.getKey(), entry.getValue())`，但写法更紧凑。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>action</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要对每个条目执行的操作，接收键和值两个参数；不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `action` 为 `null` | `NullPointerException` |
+| `action` 抛出的异常 | 原样传给调用者 |
+| 遍历过程中 map 被结构性修改 | `ConcurrentModificationException` |
+
 ## 示例
 
-<!-- 示例待补 -->
+**用 lambda 遍历条目**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashMap/HashMapJob047.java#forEach-basic -->
+```java
+HashMap<String, Integer> fe = new HashMap<String, Integer>();
+fe.put("a", 1);
+fe.put("b", 2);
+fe.put("c", 3);
+Map<String, Integer> collected = new TreeMap<String, Integer>();
+fe.forEach((k, v) -> collected.put(k, v * 10));
+System.out.println("forEach 收集并放大 10 倍 -> " + collected);
+// => forEach 收集并放大 10 倍 -> {a=10, b=20, c=30}
+final int[] sum = {0};
+fe.forEach((k, v) -> sum[0] += v);
+System.out.println("forEach 求和 -> " + sum[0]);
+// => forEach 求和 -> 6
+try {
+    fe.forEach(null);
+} catch (NullPointerException ex) {
+    System.out.println("action 为 null -> " + ex.getClass().getSimpleName());
+// => action 为 null -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +65,8 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 ## 参见
 
-- {{Jref java.util.HashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.HashMap#entrySet}} —— 用增强 `for` 循环遍历条目
+- {{Jref java.util.HashMap#replaceAll}} —— 遍历并替换每个条目的值
+- {{Jref java.util.HashMap#keySet}} —— 只遍历键
+- {{Jref java.util.Map#forEach}} —— `Map` 接口上的通用约定
 - [`HashMap`](../index.md) —— 这个类型的全部成员

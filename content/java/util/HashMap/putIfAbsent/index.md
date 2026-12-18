@@ -1,37 +1,53 @@
 ---
 title: putIfAbsent()
 compat: java.util.HashMap#putIfAbsent
-generated: true
 ---
 
 # putIfAbsent()
 
-`HashMap` 的 `putIfAbsent` 是实例方法，接收 2 个参数，返回 `V`。
+`HashMap` 的 **`putIfAbsent`** 在指定键还没有关联值（不存在映射，或者映射为 `null`）时，把它与给定值关联并返回 `null`；否则不修改 map，返回该键当前的值。
 
 ```java
 public V putIfAbsent(K key, V value)
 ```
 
-## 参数
+它相当于「先 `get`，为 `null` 再 `put`」的原子化写法。注意判断是否缺失的标准是值是否为 `null`，而不是键是否存在：如果键存在但映射为 `null`，会被替换成给定值，并返回旧的 `null`。`HashMap` 允许 `null` 键和 `null` 值，因此两个参数都可以传 `null`。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要与指定值关联的键；可以为 <code>null</code>，按 <code>equals</code> 比较。</dd>
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>当键缺失或映射为 <code>null</code> 时要关联的值；可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `V`。
+如果指定键之前没有映射，或者映射为 `null`，则把 `value` 存入并返回 `null`；如果指定键已有非 `null` 的当前值，则不做修改并返回那个当前值。
 
 ## 示例
 
-<!-- 示例待补 -->
+**缺失时放入、已有时返回旧值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/HashMap/HashMapJob047.java#putIfAbsent-basic -->
+```java
+HashMap<String, Integer> pia = new HashMap<String, Integer>();
+System.out.println("缺失时放入并返回 null -> " + pia.putIfAbsent("a", 1));
+// => 缺失时放入并返回 null -> null
+System.out.println("已有时不覆盖并返回旧值 -> " + pia.putIfAbsent("a", 99));
+// => 已有时不覆盖并返回旧值 -> 1
+System.out.println("a 的值仍为 -> " + pia.get("a"));
+// => a 的值仍为 -> 1
+pia.put("n", null);
+System.out.println("映射为 null 时替换并返回旧值 -> " + pia.putIfAbsent("n", 5));
+// => 映射为 null 时替换并返回旧值 -> null
+System.out.println("n 的值变为 -> " + pia.get("n"));
+// => n 的值变为 -> 5
+System.out.println("null 键可 putIfAbsent -> " + pia.putIfAbsent(null, 7));
+// => null 键可 putIfAbsent -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +55,8 @@ public V putIfAbsent(K key, V value)
 
 ## 参见
 
-- {{Jref java.util.HashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.HashMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.HashMap#put}} —— 无条件放入或覆盖
+- {{Jref java.util.HashMap#computeIfAbsent}} —— 缺失时用函数计算值
+- {{Jref java.util.HashMap#get}} —— 按键取值
+- {{Jref java.util.Map#putIfAbsent}} —— `Map` 接口上的通用约定
 - [`HashMap`](../index.md) —— 这个类型的全部成员
