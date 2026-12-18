@@ -17,27 +17,27 @@ public interface ProcessHandle extends java.lang.Comparable<java.lang.ProcessHan
 
 本机进程 ID 是操作系统分配给进程的标识号。进程 ID 取值范围取决于操作系统，例如嵌入式系统可能使用 16 位值。进程的状态信息从本机系统读取，可能异步变化：进程可能被创建，也可能自行终止。进程终止到该进程 ID 被新进程复用之间的时间不可预测。检查进程状态再对其采取行动之间可能存在竞态条件；使用 `ProcessHandle` 时应避免对底层进程的存活状态或身份做出假设。
 
-每个 `ProcessHandle` 标识并允许控制本机系统中的一个进程。`ProcessHandle` 由工厂方法 {Jref java.lang.ProcessHandle#current}、{Jref java.lang.ProcessHandle#of}、{Jref java.lang.ProcessHandle#children}、{Jref java.lang.ProcessHandle#descendants}、{Jref java.lang.ProcessHandle#parent} 和 {Jref java.lang.ProcessHandle#allProcesses} 返回。由 `ProcessBuilder` 创建的 `Process` 也可以查询到一个描述该进程的 `ProcessHandle`。`ProcessHandle` 引用不应随意分发。
+每个 `ProcessHandle` 标识并允许控制本机系统中的一个进程。`ProcessHandle` 由工厂方法 {{Jref java.lang.ProcessHandle#current}}、{{Jref java.lang.ProcessHandle#of}}、{{Jref java.lang.ProcessHandle#children}}、{{Jref java.lang.ProcessHandle#descendants}}、{{Jref java.lang.ProcessHandle#parent}} 和 {{Jref java.lang.ProcessHandle#allProcesses}} 返回。由 `ProcessBuilder` 创建的 `Process` 也可以查询到一个描述该进程的 `ProcessHandle`。`ProcessHandle` 引用不应随意分发。
 
-从 {Jref java.lang.ProcessHandle#onExit} 获得的 `CompletableFuture` 可用于等待进程终止，并在终止时触发依赖动作。
+从 {{Jref java.lang.ProcessHandle#onExit}} 获得的 `CompletableFuture` 可用于等待进程终止，并在终止时触发依赖动作。
 
 控制进程的能力可能受到本机系统限制；`ProcessHandle` 提供的对本机进程的访问或控制，不会超过本机应用被允许的范围。
 
 实现规范：如果无法支持 `ProcessHandle`，那么各工厂方法必须一致地抛出 `UnsupportedOperationException`。如果操作系统不允许查询或杀死某个进程，相关方法会抛出 `UnsupportedOperationException`。
 
-静态工厂方法返回的实例是值对象、不可变且线程安全的。程序员应把按 {Jref java.lang.ProcessHandle#equals} 判断相等的实例视为可互换，不要把它们用于同步，否则可能出现不可预测的行为。比较 `ProcessHandle` 请使用 {Jref java.lang.ProcessHandle#equals} 或 {Jref java.lang.ProcessHandle#compareTo}。
+静态工厂方法返回的实例是值对象、不可变且线程安全的。程序员应把按 {{Jref java.lang.ProcessHandle#equals}} 判断相等的实例视为可互换，不要把它们用于同步，否则可能出现不可预测的行为。比较 `ProcessHandle` 请使用 {{Jref java.lang.ProcessHandle#equals}} 或 {{Jref java.lang.ProcessHandle#compareTo}}。
 
 典型操作对应关系：
 
 | 想做什么 | 成员 |
 |---|---|
-| 取当前进程 | {Jref java.lang.ProcessHandle#current} |
-| 按 pid 找进程 | {Jref java.lang.ProcessHandle#of} |
-| 枚举可见进程 | {Jref java.lang.ProcessHandle#allProcesses} |
-| 列出子进程或后代 | {Jref java.lang.ProcessHandle#children} / {Jref java.lang.ProcessHandle#descendants} |
-| 读取进程信息 | {Jref java.lang.ProcessHandle#info} / [`Info`](Info-nested/) |
-| 请求终止进程 | {Jref java.lang.ProcessHandle#destroy} / {Jref java.lang.ProcessHandle#destroyForcibly} |
-| 等待进程退出 | {Jref java.lang.ProcessHandle#onExit} |
+| 取当前进程 | {{Jref java.lang.ProcessHandle#current}} |
+| 按 pid 找进程 | {{Jref java.lang.ProcessHandle#of}} |
+| 枚举可见进程 | {{Jref java.lang.ProcessHandle#allProcesses}} |
+| 列出子进程或后代 | {{Jref java.lang.ProcessHandle#children}} / {{Jref java.lang.ProcessHandle#descendants}} |
+| 读取进程信息 | {{Jref java.lang.ProcessHandle#info}} / [`Info`](Info-nested/) |
+| 请求终止进程 | {{Jref java.lang.ProcessHandle#destroy}} / {{Jref java.lang.ProcessHandle#destroyForcibly}} |
+| 等待进程退出 | {{Jref java.lang.ProcessHandle#onExit}} |
 
 ## 示例
 

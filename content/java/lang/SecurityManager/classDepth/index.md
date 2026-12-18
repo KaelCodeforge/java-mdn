@@ -8,7 +8,7 @@ compat: java.lang.SecurityManager#classDepth
 `SecurityManager.classDepth` 返回执行栈上指定类的第一个栈帧深度，也就是离当前执行点最近的那一帧。它是 `protected` 方法，供安全管理器子类在做安全检查时查询“某个类的代码是否正处在当前调用链上”。
 
 ```java
-protected int classDepth(String string)
+protected int classDepth(String name)
 ```
 
 查找按类名匹配栈帧所属的类；同一个类可能在栈上出现多次，方法返回最靠栈顶的那一次。它只读取调用栈，本身不做任何权限检查。子类也可以重写它，改用其他方式判断调用者的位置。
@@ -16,7 +16,7 @@ protected int classDepth(String string)
 ## 参数
 
 <dl class="api-list">
-<dt><code>string</code></dt>
+<dt><code>name</code></dt>
 <dd>要搜索的类的全限定名，例如 <code>java.lang.String</code> 或本类所在的完整类名。</dd>
 </dl>
 

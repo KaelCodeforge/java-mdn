@@ -19,7 +19,7 @@ title: java.util
 | 日期时间 | `Date`、`Calendar`、`TimeZone` | 老 API，新代码一般用 `java.time` |
 | 杂项 | `Optional`、`Random`、`UUID`、`Scanner`、`StringTokenizer`、`BitSet`、`Properties`、`Locale` | 各管一摊 |
 
-范围说明：`java.util.concurrent`、`java.util.function`、`java.util.stream`、`java.util.regex`、`java.util.jar`、`java.util.zip`、`java.util.logging`、`java.util.prefs` 都是 `java.util` 的**子包**，各算一个包，不在本页范围内。`ArrayList` 是 `java.util` 的类，但它的并发版本 `CopyOnWriteArrayList` 在 `java.util.concurrent` 里。
+范围说明：`java.util.concurrent`、[`java.util.function`](./function/index.md)、[`java.util.stream`](./stream/index.md)、`java.util.regex`、`java.util.jar`、`java.util.zip`、`java.util.logging`、`java.util.prefs` 都是 `java.util` 的**子包**，各算一个包，不在本页范围内。`ArrayList` 是 `java.util` 的类，但它的并发版本 `CopyOnWriteArrayList` 在 `java.util.concurrent` 里。
 
 ## 类型清单
 

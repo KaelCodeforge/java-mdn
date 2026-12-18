@@ -10,15 +10,6 @@
  "java.lang.Appendable|public abstract Appendable append(char)": [
   "c"
  ],
- "java.lang.Boolean|public Boolean(boolean)": [
-  "value"
- ],
- "java.lang.Byte|public Byte(byte)": [
-  "value"
- ],
- "java.lang.Byte|public static String toString(byte)": [
-  "b"
- ],
  "java.lang.CharSequence|public abstract CharSequence subSequence(int, int)": [
   "start",
   "end"
@@ -26,14 +17,11 @@
  "java.lang.CharSequence|public abstract char charAt(int)": [
   "index"
  ],
- "java.lang.Character|public Character(char)": [
-  "value"
- ],
  "java.lang.Character|public boolean equals(Object)": [
   "obj"
  ],
- "java.lang.Character|public static char reverseBytes(char)": [
-  "ch"
+ "java.lang.ClassValue|protected abstract T computeValue(Class<?>)": [
+  "type"
  ],
  "java.lang.Class|public A getAnnotation(Class<A>)": [
   "annotationClass"
@@ -56,6 +44,9 @@
  "java.lang.Class|public boolean isInstance(Object)": [
   "obj"
  ],
+ "java.lang.Comparable|public abstract int compareTo(T)": [
+  "o"
+ ],
  "java.lang.Compiler|public static Object command(Object)": [
   "any"
  ],
@@ -65,24 +56,14 @@
  "java.lang.Compiler|public static boolean compileClasses(String)": [
   "string"
  ],
- "java.lang.Double|public Double(double)": [
-  "value"
- ],
  "java.lang.Double|public static double longBitsToDouble(long)": [
   "bits"
  ],
  "java.lang.Double|public static long doubleToRawLongBits(double)": [
   "value"
  ],
- "java.lang.EnumConstantNotPresentException|public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum>, String)": [
-  "enumType",
-  "constantName"
- ],
- "java.lang.Enum|public int compareTo(E)": [
+ "java.lang.Enum|public final int compareTo(E)": [
   "o"
- ],
- "java.lang.Float|public Float(float)": [
-  "value"
  ],
  "java.lang.Float|public static float intBitsToFloat(int)": [
   "bits"
@@ -90,14 +71,8 @@
  "java.lang.Float|public static int floatToRawIntBits(float)": [
   "value"
  ],
- "java.lang.Long|public Long(long)": [
-  "value"
- ],
- "java.lang.Long|public static long highestOneBit(long)": [
-  "i"
- ],
- "java.lang.Math|public static double sin(double)": [
-  "a"
+ "java.lang.Object|public final void wait(long)": [
+  "timeout"
  ],
  "java.lang.Package|public A getAnnotation(Class<A>)": [
   "annotationClass"
@@ -117,23 +92,14 @@
  "java.lang.Readable|public abstract int read(java.nio.CharBuffer)": [
   "cb"
  ],
- "java.lang.RuntimePermission|public RuntimePermission(String)": [
-  "name"
- ],
  "java.lang.Runtime|public void traceInstructions(boolean)": [
   "on"
  ],
  "java.lang.Runtime|public void traceMethodCalls(boolean)": [
   "on"
  ],
- "java.lang.Short|public Short(short)": [
-  "value"
- ],
- "java.lang.Short|public static String toString(short)": [
-  "s"
- ],
- "java.lang.Short|public static short reverseBytes(short)": [
-  "i"
+ "java.lang.SecurityManager|protected int classDepth(String)": [
+  "name"
  ],
  "java.lang.StrictMath|public static double IEEEremainder(double, double)": [
   "f1",
@@ -154,10 +120,6 @@
  ],
  "java.lang.StrictMath|public static double cbrt(double)": [
   "a"
- ],
- "java.lang.StrictMath|public static double copySign(double, double)": [
-  "magnitude",
-  "sign"
  ],
  "java.lang.StrictMath|public static double cos(double)": [
   "a"
@@ -214,9 +176,6 @@
   "start",
   "end"
  ],
- "java.lang.StringBuffer|public StringBuffer append(CharSequence)": [
-  "s"
- ],
  "java.lang.StringBuffer|public StringBuffer append(CharSequence, int, int)": [
   "s",
   "start",
@@ -228,11 +187,14 @@
  "java.lang.StringBuffer|public StringBuffer append(String)": [
   "str"
  ],
- "java.lang.StringBuffer|public StringBuffer append(StringBuffer)": [
-  "sb"
+ "java.lang.StringBuffer|public StringBuffer append(boolean)": [
+  "b"
  ],
  "java.lang.StringBuffer|public StringBuffer append(char)": [
   "c"
+ ],
+ "java.lang.StringBuffer|public StringBuffer append(char[])": [
+  "str"
  ],
  "java.lang.StringBuffer|public StringBuffer append(char[], int, int)": [
   "str",
@@ -379,8 +341,8 @@
  "java.lang.StringBuilder|public StringBuilder append(String)": [
   "str"
  ],
- "java.lang.StringBuilder|public StringBuilder append(StringBuffer)": [
-  "sb"
+ "java.lang.StringBuilder|public StringBuilder append(boolean)": [
+  "b"
  ],
  "java.lang.StringBuilder|public StringBuilder append(char)": [
   "c"
@@ -505,10 +467,6 @@
  "java.lang.Thread|public static void sleep(long)": [
   "millis"
  ],
- "java.lang.TypeNotPresentException|public TypeNotPresentException(String, Throwable)": [
-  "typeName",
-  "cause"
- ],
  "java.util.AbstractCollection|public T[] toArray(T[])": [
   "a"
  ],
@@ -604,8 +562,9 @@
   "index",
   "element"
  ],
- "java.util.ArrayList|public ArrayList(int)": [
-  "initialCapacity"
+ "java.util.ArrayList|protected void removeRange(int, int)": [
+  "fromIndex",
+  "toIndex"
  ],
  "java.util.ArrayList|public List<E> subList(int, int)": [
   "fromIndex",
@@ -648,45 +607,13 @@
   "field",
   "amount"
  ],
- "java.util.Calendar|public void roll(int, int)": [
+ "java.util.Calendar|public abstract void roll(int, boolean)": [
   "field",
-  "amount"
+  "up"
  ],
- "java.util.Collections|public static Map<K, V> checkedMap(java.util.Map<K, V>, Class<K>, Class<V>)": [
-  "m",
-  "keyType",
-  "valueType"
- ],
- "java.util.Collections|public static Map<K, V> synchronizedMap(java.util.Map<K, V>)": [
-  "m"
- ],
- "java.util.Collections|public static Map<K, V> unmodifiableMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
- "java.util.Collections|public static NavigableMap<K, V> checkedNavigableMap(java.util.NavigableMap<K, V>, Class<K>, Class<V>)": [
-  "m",
-  "keyType",
-  "valueType"
- ],
- "java.util.Collections|public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V>)": [
-  "m"
- ],
- "java.util.Collections|public static NavigableMap<K, V> unmodifiableNavigableMap(java.util.NavigableMap<K, ? extends V>)": [
-  "m"
- ],
- "java.util.Collections|public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean>)": [
-  "map"
- ],
- "java.util.Collections|public static SortedMap<K, V> checkedSortedMap(java.util.SortedMap<K, V>, Class<K>, Class<V>)": [
-  "m",
-  "keyType",
-  "valueType"
- ],
- "java.util.Collections|public static SortedMap<K, V> synchronizedSortedMap(java.util.SortedMap<K, V>)": [
-  "m"
- ],
- "java.util.Collections|public static SortedMap<K, V> unmodifiableSortedMap(java.util.SortedMap<K, ? extends V>)": [
-  "m"
+ "java.util.Collections|public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>>, T)": [
+  "list",
+  "key"
  ],
  "java.util.Collection|public abstract T[] toArray(T[])": [
   "a"
@@ -715,26 +642,12 @@
  "java.util.Collection|public abstract boolean retainAll(java.util.Collection<?>)": [
   "c"
  ],
- "java.util.Comparator|public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>)": [
-  "keyExtractor"
- ],
- "java.util.Comparator|public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)": [
-  "keyExtractor",
-  "keyComparator"
- ],
  "java.util.Comparator|public abstract boolean equals(Object)": [
   "obj"
  ],
  "java.util.Comparator|public abstract int compare(T, T)": [
   "o1",
   "o2"
- ],
- "java.util.Comparator|public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>)": [
-  "keyExtractor"
- ],
- "java.util.Comparator|public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)": [
-  "keyExtractor",
-  "keyComparator"
  ],
  "java.util.Deque|public abstract boolean add(E)": [
   "e"
@@ -779,33 +692,8 @@
  "java.util.Dictionary|public abstract V remove(Object)": [
   "key"
  ],
- "java.util.DuplicateFormatFlagsException|public DuplicateFormatFlagsException(String)": [
-  "f"
- ],
- "java.util.EnumMap|public EnumMap(java.util.EnumMap<K, ? extends V>)": [
-  "m"
- ],
- "java.util.EnumMap|public EnumMap(java.util.Map<K, ? extends V>)": [
-  "m"
- ],
  "java.util.EnumMap|public V get(Object)": [
   "key"
- ],
- "java.util.EnumMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
- "java.util.EnumSet|public static EnumSet<E> copyOf(java.util.EnumSet<E>)": [
-  "s"
- ],
- "java.util.EventListenerProxy|public EventListenerProxy(T)": [
-  "listener"
- ],
- "java.util.EventObject|public EventObject(Object)": [
-  "source"
- ],
- "java.util.FormatFlagsConversionMismatchException|public FormatFlagsConversionMismatchException(String, char)": [
-  "f",
-  "c"
  ],
  "java.util.Formattable|public abstract void formatTo(java.util.Formatter, int, int, int)": [
   "formatter",
@@ -819,13 +707,6 @@
  ],
  "java.util.GregorianCalendar|public void setTimeZone(java.util.TimeZone)": [
   "zone"
- ],
- "java.util.HashMap|public HashMap(int, float)": [
-  "initialCapacity",
-  "loadFactor"
- ],
- "java.util.HashMap|public HashMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
  ],
  "java.util.HashMap|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "key",
@@ -871,18 +752,8 @@
  "java.util.HashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
   "action"
  ],
- "java.util.HashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
  "java.util.HashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
- ],
- "java.util.Hashtable|public Hashtable(int, float)": [
-  "initialCapacity",
-  "loadFactor"
- ],
- "java.util.Hashtable|public Hashtable(java.util.Map<? extends K, ? extends V>)": [
-  "t"
  ],
  "java.util.Hashtable|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "key",
@@ -925,14 +796,8 @@
  "java.util.Hashtable|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
   "action"
  ],
- "java.util.Hashtable|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "t"
- ],
  "java.util.Hashtable|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
- ],
- "java.util.IdentityHashMap|public IdentityHashMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
  ],
  "java.util.IdentityHashMap|public V get(Object)": [
   "key"
@@ -940,33 +805,8 @@
  "java.util.IdentityHashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
   "action"
  ],
- "java.util.IdentityHashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
  "java.util.IdentityHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
- ],
- "java.util.IllegalFormatCodePointException|public IllegalFormatCodePointException(int)": [
-  "c"
- ],
- "java.util.IllegalFormatConversionException|public IllegalFormatConversionException(char, Class<?>)": [
-  "c",
-  "arg"
- ],
- "java.util.IllegalFormatFlagsException|public IllegalFormatFlagsException(String)": [
-  "f"
- ],
- "java.util.IllegalFormatPrecisionException|public IllegalFormatPrecisionException(int)": [
-  "p"
- ],
- "java.util.IllegalFormatWidthException|public IllegalFormatWidthException(int)": [
-  "w"
- ],
- "java.util.InvalidPropertiesFormatException|public InvalidPropertiesFormatException(Throwable)": [
-  "cause"
- ],
- "java.util.LinkedHashMap|public LinkedHashMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
  ],
  "java.util.LinkedHashMap|public V get(Object)": [
   "key"
@@ -981,17 +821,13 @@
  "java.util.LinkedHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
  ],
- "java.util.LinkedHashSet|public LinkedHashSet(int, float)": [
-  "initialCapacity",
-  "loadFactor"
- ],
  "java.util.ListIterator|public abstract void add(E)": [
   "e"
  ],
  "java.util.ListIterator|public abstract void set(E)": [
   "e"
  ],
- "java.util.ListResourceBundle|public Object handleGetObject(String)": [
+ "java.util.ListResourceBundle|public final Object handleGetObject(String)": [
   "key"
  ],
  "java.util.List|public abstract E get(int)": [
@@ -1055,23 +891,6 @@
  "java.util.Locale|public boolean equals(Object)": [
   "obj"
  ],
- "java.util.Map|public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
-  "key",
-  "remappingFunction"
- ],
- "java.util.Map|public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)": [
-  "key",
-  "mappingFunction"
- ],
- "java.util.Map|public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
-  "key",
-  "remappingFunction"
- ],
- "java.util.Map|public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)": [
-  "key",
-  "value",
-  "remappingFunction"
- ],
  "java.util.Map|public abstract V get(Object)": [
   "key"
  ],
@@ -1093,23 +912,6 @@
  ],
  "java.util.Map|public abstract void putAll(java.util.Map<? extends K, ? extends V>)": [
   "m"
- ],
- "java.util.Map|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
-  "action"
- ],
- "java.util.Map|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
-  "function"
- ],
- "java.util.MissingFormatArgumentException|public MissingFormatArgumentException(String)": [
-  "s"
- ],
- "java.util.MissingFormatWidthException|public MissingFormatWidthException(String)": [
-  "s"
- ],
- "java.util.MissingResourceException|public MissingResourceException(String, String, String)": [
-  "s",
-  "className",
-  "key"
  ],
  "java.util.NavigableMap|public abstract K ceilingKey(K)": [
   "key"
@@ -1202,9 +1004,6 @@
  "java.util.Optional|public Optional<U> flatMap(java.util.function.Function<? super T, java.util.Optional<U>>)": [
   "mapper"
  ],
- "java.util.Optional|public Optional<U> map(java.util.function.Function<? super T, ? extends U>)": [
-  "mapper"
- ],
  "java.util.PrimitiveIterator|public abstract void forEachRemaining(T_CONS)": [
   "action"
  ],
@@ -1217,20 +1016,14 @@
  "java.util.PropertyResourceBundle|public Object handleGetObject(String)": [
   "key"
  ],
- "java.util.PropertyResourceBundle|public PropertyResourceBundle(java.io.InputStream)": [
-  "stream"
- ],
  "java.util.Queue|public abstract boolean add(E)": [
   "e"
  ],
  "java.util.Queue|public abstract boolean offer(E)": [
   "e"
  ],
- "java.util.ResourceBundle|public boolean containsKey(String)": [
+ "java.util.ResourceBundle|protected abstract Object handleGetObject(String)": [
   "key"
- ],
- "java.util.ServiceConfigurationError|public ServiceConfigurationError(String)": [
-  "msg"
  ],
  "java.util.Set|public abstract T[] toArray(T[])": [
   "a"
@@ -1258,10 +1051,6 @@
  ],
  "java.util.Set|public abstract boolean retainAll(java.util.Collection<?>)": [
   "c"
- ],
- "java.util.SimpleTimeZone|public SimpleTimeZone(int, String)": [
-  "rawOffset",
-  "ID"
  ],
  "java.util.SimpleTimeZone|public boolean inDaylightTime(java.util.Date)": [
   "date"
@@ -1291,9 +1080,6 @@
  ],
  "java.util.Spliterator|public abstract boolean tryAdvance(java.util.function.Consumer<? super T>)": [
   "action"
- ],
- "java.util.Spliterator|public boolean hasCharacteristics(int)": [
-  "characteristics"
  ],
  "java.util.TimeZone|public abstract boolean inDaylightTime(java.util.Date)": [
   "date"
@@ -1357,12 +1143,6 @@
  "java.util.TreeMap|public SortedMap<K, V> tailMap(K)": [
   "fromKey"
  ],
- "java.util.TreeMap|public TreeMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
- "java.util.TreeMap|public TreeMap(java.util.SortedMap<K, ? extends V>)": [
-  "m"
- ],
  "java.util.TreeMap|public V get(Object)": [
   "key"
  ],
@@ -1377,9 +1157,6 @@
  ],
  "java.util.TreeMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
   "action"
- ],
- "java.util.TreeMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "map"
  ],
  "java.util.TreeMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
@@ -1420,18 +1197,12 @@
  "java.util.TreeSet|public SortedSet<E> tailSet(E)": [
   "fromElement"
  ],
- "java.util.UnknownFormatConversionException|public UnknownFormatConversionException(String)": [
-  "s"
- ],
- "java.util.UnknownFormatFlagsException|public UnknownFormatFlagsException(String)": [
-  "f"
+ "java.util.Vector|protected void removeRange(int, int)": [
+  "fromIndex",
+  "toIndex"
  ],
  "java.util.Vector|public ListIterator<E> listIterator(int)": [
   "index"
- ],
- "java.util.Vector|public Vector(int, int)": [
-  "initialCapacity",
-  "capacityIncrement"
  ],
  "java.util.Vector|public boolean removeIf(java.util.function.Predicate<? super E>)": [
   "filter"
@@ -1448,44 +1219,23 @@
  "java.util.WeakHashMap|public V get(Object)": [
   "key"
  ],
- "java.util.WeakHashMap|public WeakHashMap(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
  "java.util.WeakHashMap|public void forEach(java.util.function.BiConsumer<? super K, ? super V>)": [
   "action"
  ],
- "java.util.WeakHashMap|public void putAll(java.util.Map<? extends K, ? extends V>)": [
-  "m"
- ],
  "java.util.WeakHashMap|public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)": [
   "function"
- ],
- "java.util.function.BiConsumer|public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U>)": [
-  "after"
  ],
  "java.util.function.BiConsumer|public abstract void accept(T, U)": [
   "t",
   "u"
  ],
- "java.util.function.BiFunction|public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? extends V>)": [
-  "after"
- ],
  "java.util.function.BiFunction|public abstract R apply(T, U)": [
   "t",
   "u"
  ],
- "java.util.function.BiPredicate|public BiPredicate<T, U> and(java.util.function.BiPredicate<? super T, ? super U>)": [
-  "other"
- ],
- "java.util.function.BiPredicate|public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>)": [
-  "other"
- ],
  "java.util.function.BiPredicate|public abstract boolean test(T, U)": [
   "t",
   "u"
- ],
- "java.util.function.BinaryOperator|public static BinaryOperator<T> minBy(java.util.Comparator<? super T>)": [
-  "comparator"
  ],
  "java.util.function.Consumer|public abstract void accept(T)": [
   "t"
@@ -1511,12 +1261,6 @@
  ],
  "java.util.function.DoubleUnaryOperator|public abstract double applyAsDouble(double)": [
   "operand"
- ],
- "java.util.function.Function|public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V>)": [
-  "after"
- ],
- "java.util.function.Function|public Function<V, R> compose(java.util.function.Function<? super V, ? extends T>)": [
-  "before"
  ],
  "java.util.function.Function|public abstract R apply(T)": [
   "t"
@@ -1603,77 +1347,6 @@
  ],
  "java.util.stream.BaseStream|public abstract S onClose(Runnable)": [
   "closeHandler"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)": [
-  "classifier",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>)": [
-  "classifier"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)": [
-  "keyMapper",
-  "valueMapper"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
-  "keyMapper",
-  "valueMapper",
-  "mergeFunction"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)": [
-  "classifier",
-  "mapFactory",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)": [
-  "classifier",
-  "mapFactory",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)": [
-  "keyMapper",
-  "valueMapper",
-  "mergeFunction",
-  "mapSupplier"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)": [
-  "keyMapper",
-  "valueMapper",
-  "mergeFunction",
-  "mapSupplier"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>)": [
-  "predicate",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)": [
-  "classifier",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K>)": [
-  "classifier"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)": [
-  "keyMapper",
-  "valueMapper"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
-  "keyMapper",
-  "valueMapper",
-  "mergeFunction"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>)": [
-  "mapper",
-  "downstream"
- ],
- "java.util.stream.Collectors|public static Collector<T, ?, U> reducing(U, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)": [
-  "identity",
-  "mapper",
-  "op"
- ],
- "java.util.stream.Collectors|public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>)": [
-  "downstream",
-  "finisher"
  ],
  "java.util.stream.DoubleStream|public abstract DoubleStream filter(java.util.function.DoublePredicate)": [
   "predicate"
@@ -1836,6 +1509,11 @@
  ],
  "java.util.stream.LongStream|public abstract void forEachOrdered(java.util.function.LongConsumer)": [
   "action"
+ ],
+ "java.util.stream.StreamSupport|public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean)": [
+  "supplier",
+  "characteristics",
+  "parallel"
  ],
  "java.util.stream.Stream|public abstract A[] toArray(java.util.function.IntFunction<A[]>)": [
   "generator"

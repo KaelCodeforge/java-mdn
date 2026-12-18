@@ -8,13 +8,13 @@ compat: java.util.ResourceBundle#handleGetObject
 `ResourceBundle` 的 **`handleGetObject`** 抽象方法从**本资源包**中按键取出对象，找不到时返回 `null`。它是子类必须实现的两个方法之一（另一个是 {{Jref java.util.ResourceBundle#getKeys}}），由公开的 {{Jref java.util.ResourceBundle#getObject}} 在内部调用。
 
 ```java
-protected abstract Object handleGetObject(String string)
+protected abstract Object handleGetObject(String key)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>string</code></dt>
+<dt><code>key</code></dt>
 <dd>要查找的键。按规范，为 <code>null</code> 时抛出 <code>NullPointerException</code>。</dd>
 </dl>
 

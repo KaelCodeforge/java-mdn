@@ -163,6 +163,8 @@ const sidebar: Record<string, any[]> = {
   '/java/': packageDomains('java/index.md', '/java/'),
   '/java/lang/': packageDirectory('java.lang'),
   '/java/util/': packageDirectory('java.util'),
+  '/java/util/function/': packageDirectory('java.util.function'),
+  '/java/util/stream/': packageDirectory('java.util.stream'),
 }
 for (const cls of classNames()) sidebar[classBase(cls)] = classDirectory(cls)
 

@@ -10,7 +10,7 @@ compat: java.util.Locale#FilteringMode
 ## 语法
 
 ```java
-public static final enum FilteringMode
+public static enum FilteringMode
 ```
 
 ## 描述

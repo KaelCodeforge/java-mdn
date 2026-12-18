@@ -1037,7 +1037,24 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
+          }
+        ]
       },
       "remove": {
         "kind": "method",
@@ -1120,9 +1137,9 @@
         "signature": "public static class SimpleEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
+        "summary_en": "An Entry maintaining a key and a value. The value may be changed using the <tt>setValue</tt> method. This class facilitates the process of building custom map implementations. For example, it may be convenient to return arrays of <tt>SimpleEntry</tt> instances in method <tt>Map.entrySet().toArray</tt>.",
+        "since": "1.6",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -1136,9 +1153,9 @@
         "signature": "public static class SimpleImmutableEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
+        "summary_en": "An Entry maintaining an immutable key and value. This class does not support method <tt>setValue</tt>. This class may be convenient in methods that return thread-safe snapshots of key-value mappings.",
+        "since": "1.6",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -5324,7 +5341,7 @@
         "signature": "public static int hashCode(boolean[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>long</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Long instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>boolean</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Boolean instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5344,7 +5361,7 @@
         "signature": "public static int hashCode(byte[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two non-null <tt>int</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Integer instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>byte</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Byte instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5364,7 +5381,7 @@
         "signature": "public static int hashCode(char[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>short</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Short instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>char</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Character instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5384,7 +5401,7 @@
         "signature": "public static int hashCode(double[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>char</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Character instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>double</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Double instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5404,7 +5421,7 @@
         "signature": "public static int hashCode(float[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>byte</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Byte instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>float</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Float instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5424,7 +5441,7 @@
         "signature": "public static int hashCode(int[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>boolean</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Boolean instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two non-null <tt>int</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Integer instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5444,13 +5461,13 @@
         "signature": "public static int hashCode(Object[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>float</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Float instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. If the array contains other arrays as elements, the hash code is based on their identities rather than their contents. It is therefore acceptable to invoke this method on an array that contains itself as an element, either directly or indirectly through one or more levels of arrays. <p>For any two arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is equal to the value that would be returned by <tt>Arrays.asList(a).hashCode()</tt>, unless <tt>a</tt> is <tt>null</tt>, in which case <tt>0</tt> is returned.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
           {
             "name": "a",
-            "doc": "the array whose hash value to compute"
+            "doc": "the array whose content-based hash code to compute"
           }
         ],
         "returns": "a content-based hash code for <tt>a</tt>",
@@ -5464,7 +5481,7 @@
         "signature": "public static int hashCode(long[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>double</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Double instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>long</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Long instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
@@ -5484,13 +5501,13 @@
         "signature": "public static int hashCode(short[])",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Returns a hash code based on the contents of the specified array. If the array contains other arrays as elements, the hash code is based on their identities rather than their contents. It is therefore acceptable to invoke this method on an array that contains itself as an element, either directly or indirectly through one or more levels of arrays. <p>For any two arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is equal to the value that would be returned by <tt>Arrays.asList(a).hashCode()</tt>, unless <tt>a</tt> is <tt>null</tt>, in which case <tt>0</tt> is returned.",
+        "summary_en": "Returns a hash code based on the contents of the specified array. For any two <tt>short</tt> arrays <tt>a</tt> and <tt>b</tt> such that <tt>Arrays.equals(a, b)</tt>, it is also the case that <tt>Arrays.hashCode(a) == Arrays.hashCode(b)</tt>. <p>The value returned by this method is the same value that would be obtained by invoking the <tt>hashCode</tt> method on a List containing a sequence of Short instances representing the elements of <tt>a</tt> in the same order. If <tt>a</tt> is <tt>null</tt>, this method returns 0.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [
           {
             "name": "a",
-            "doc": "the array whose content-based hash code to compute"
+            "doc": "the array whose hash value to compute"
           }
         ],
         "returns": "a content-based hash code for <tt>a</tt>",
@@ -7915,9 +7932,9 @@
         "signature": "public static class Decoder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "This class implements a decoder for decoding byte data using the Base64 encoding scheme as specified in RFC 4648 and RFC 2045. <p> The Base64 padding character '=' is accepted and interpreted as the end of the encoded byte data, but is not required. So if the final unit of the encoded byte data only has two or three Base64 characters (without the corresponding padding character(s) padded), they are decoded as if followed by padding character(s). If there is a padding character present in the final unit, the correct number of padding character(s) must be present, otherwise IllegalArgumentException ( IOException when reading from a Base64 stream) is thrown during decoding. <p> Instances of Decoder class are safe for use by multiple concurrent threads. <p> Unless otherwise noted, passing a null argument to a method of this class will cause a NullPointerException to be thrown.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -7931,9 +7948,9 @@
         "signature": "public static class Encoder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "This class implements an encoder for encoding byte data using the Base64 encoding scheme as specified in RFC 4648 and RFC 2045. <p> Instances of Encoder class are safe for use by multiple concurrent threads. <p> Unless otherwise noted, passing a null argument to a method of this class will cause a NullPointerException to be thrown.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -10372,6 +10389,22 @@
         "signature": "public abstract void roll(int, boolean)",
         "returns_type": "void",
         "static": false,
+        "summary_en": "",
+        "since": "1.1",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "roll-int-int": {
+        "kind": "method",
+        "name": "roll",
+        "slug": "roll-int-int",
+        "params": "int, int",
+        "signature": "public void roll(int, int)",
+        "returns_type": "void",
+        "static": false,
         "summary_en": "Adds the specified (signed) amount to the specified calendar field without changing larger fields. A negative amount means to roll down. <p>NOTE: This default implementation on <code>Calendar</code> just repeatedly calls the version of roll() that rolls by one unit. This may not always do the right thing. For example, if the <code>DAY_OF_MONTH</code> field is 31, rolling through February will leave it set to 28. The <code>GregorianCalendar</code> version of this function takes care of this problem. Other subclasses should also provide overrides of this function that do the right thing.",
         "since": "1.2",
         "since_inherited": false,
@@ -10385,22 +10418,6 @@
             "doc": "the signed amount to add to the calendar <code>field</code>."
           }
         ],
-        "returns": null,
-        "throws": [],
-        "abstract": true
-      },
-      "roll-int-int": {
-        "kind": "method",
-        "name": "roll",
-        "slug": "roll-int-int",
-        "params": "int, int",
-        "signature": "public void roll(int, int)",
-        "returns_type": "void",
-        "static": false,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
-        "param_docs": [],
         "returns": null,
         "throws": []
       },
@@ -10737,9 +10754,9 @@
         "signature": "public static class Builder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "Calendar.Builder is used for creating a Calendar from various date-time parameters. <p>There are two ways to set a Calendar to a date-time value. One is to set the instant parameter to a millisecond offset from the <a href=\"Calendar.html#Epoch\">Epoch</a>. The other is to set individual field parameters, such as YEAR, to their desired values. These two ways can't be mixed. Trying to set both the instant and individual fields will cause an IllegalStateException to be thrown. However, it is permitted to override previous values of the instant or field parameters. <p>If no enough field parameters are given for determining date and/or time, calendar specific default values are used when building a Calendar. For example, if the YEAR value isn't given for the Gregorian calendar, 1970 will be used. If there are any conflicts among field parameters, the <a href=\"Calendar.html#resolution\"> resolution rules</a> are applied. Therefore, the order of field setting matters. <p>In addition to the date-time parameters, the locale, zone, definition, and mode parameters can be set. <p><b>Examples</b> <p>The following are sample usages. Sample code assumes that the Calendar constants are statically imported. <p>The following code produces a Calendar with date 2012-12-31 (Gregorian) because Monday is the first day of a week with the <a href=\"GregorianCalendar.html#iso8601_compatible_setting\"> ISO 8601 compatible week parameters</a>. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"iso8601\") .setWeekDate(2013, 1, MONDAY).build();</pre> <p>The following code produces a Japanese Calendar with date 1989-01-08 (Gregorian), assuming that the default ERA is <em>Heisei</em> that started on that day. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"japanese\") .setFields(YEAR, 1, DAY_OF_YEAR, 1).build();</pre>",
+        "since": "1.8",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -11201,30 +11218,12 @@
         "signature": "public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>>, T)",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Searches the specified list for the specified object using the binary search algorithm. The list must be sorted into ascending order according to the ordering of its elements (as by the #sort(List) method) prior to making this call. If it is not sorted, the results are undefined. If the list contains multiple elements equal to the specified object, there is no guarantee which one will be found. <p>This method runs in log(n) time for a \"random access\" list (which provides near-constant-time positional access). If the specified list does not implement the RandomAccess interface and is large, this method will do an iterator-based binary search that performs O(n) link traversals and O(log n) element comparisons.",
+        "summary_en": "",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "<T>",
-            "doc": "the class of the objects in the list"
-          },
-          {
-            "name": "list",
-            "doc": "the list to be searched."
-          },
-          {
-            "name": "key",
-            "doc": "the key to be searched for."
-          }
-        ],
-        "returns": "the index of the search key, if it is contained in the list; otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>. The <i>insertion point</i> is defined as the point at which the key would be inserted into the list: the index of the first element greater than the key, or <tt>list.size()</tt> if all elements in the list are less than the specified key. Note that this guarantees that the return value will be = 0 if and only if the key is found.",
-        "throws": [
-          {
-            "type": "ClassCastException",
-            "doc": "if the list contains elements that are not <i>mutually comparable</i> (for example, strings and integers), or the search key is not mutually comparable with the elements of the list."
-          }
-        ]
+        "param_docs": [],
+        "returns": null,
+        "throws": []
       },
       "binarySearch-List-T-Comparator": {
         "kind": "method",
@@ -11327,11 +11326,32 @@
         "signature": "public static Map<K, V> checkedMap(java.util.Map<K, V>, Class<K>, Class<V>)",
         "returns_type": "Map<K, V>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a dynamically typesafe view of the specified map. Any attempt to insert a mapping whose key or value have the wrong type will result in an immediate ClassCastException. Similarly, any attempt to modify the value currently associated with a key will result in an immediate ClassCastException, whether the modification is attempted directly through the map itself, or through a Map.Entry instance obtained from the map's set view. <p>Assuming a map contains no incorrectly typed keys or values prior to the time a dynamically typesafe view is generated, and that all subsequent access to the map takes place through the view (or one of its collection views), it is <i>guaranteed</i> that the map cannot contain an incorrectly typed key or value. <p>A discussion of the use of dynamically typesafe views may be found in the documentation for the #checkedCollection checkedCollection method. <p>The returned map will be serializable if the specified map is serializable. <p>Since null is considered to be a value of any reference type, the returned map permits insertion of null keys or values whenever the backing map does.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the map for which a dynamically typesafe view is to be returned"
+          },
+          {
+            "name": "keyType",
+            "doc": "the type of key that m is permitted to hold"
+          },
+          {
+            "name": "valueType",
+            "doc": "the type of value that m is permitted to hold"
+          }
+        ],
+        "returns": "a dynamically typesafe view of the specified map",
         "throws": []
       },
       "checkedNavigableMap": {
@@ -11342,11 +11362,32 @@
         "signature": "public static NavigableMap<K, V> checkedNavigableMap(java.util.NavigableMap<K, V>, Class<K>, Class<V>)",
         "returns_type": "NavigableMap<K, V>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a dynamically typesafe view of the specified navigable map. Any attempt to insert a mapping whose key or value have the wrong type will result in an immediate ClassCastException. Similarly, any attempt to modify the value currently associated with a key will result in an immediate ClassCastException, whether the modification is attempted directly through the map itself, or through a Map.Entry instance obtained from the map's set view. <p>Assuming a map contains no incorrectly typed keys or values prior to the time a dynamically typesafe view is generated, and that all subsequent access to the map takes place through the view (or one of its collection views), it is <em>guaranteed</em> that the map cannot contain an incorrectly typed key or value. <p>A discussion of the use of dynamically typesafe views may be found in the documentation for the #checkedCollection checkedCollection method. <p>The returned map will be serializable if the specified map is serializable. <p>Since null is considered to be a value of any reference type, the returned map permits insertion of null keys or values whenever the backing map does.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "type of map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "type of map values"
+          },
+          {
+            "name": "m",
+            "doc": "the map for which a dynamically typesafe view is to be returned"
+          },
+          {
+            "name": "keyType",
+            "doc": "the type of key that m is permitted to hold"
+          },
+          {
+            "name": "valueType",
+            "doc": "the type of value that m is permitted to hold"
+          }
+        ],
+        "returns": "a dynamically typesafe view of the specified map",
         "throws": []
       },
       "checkedNavigableSet": {
@@ -11441,11 +11482,32 @@
         "signature": "public static SortedMap<K, V> checkedSortedMap(java.util.SortedMap<K, V>, Class<K>, Class<V>)",
         "returns_type": "SortedMap<K, V>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a dynamically typesafe view of the specified sorted map. Any attempt to insert a mapping whose key or value have the wrong type will result in an immediate ClassCastException. Similarly, any attempt to modify the value currently associated with a key will result in an immediate ClassCastException, whether the modification is attempted directly through the map itself, or through a Map.Entry instance obtained from the map's set view. <p>Assuming a map contains no incorrectly typed keys or values prior to the time a dynamically typesafe view is generated, and that all subsequent access to the map takes place through the view (or one of its collection views), it is <i>guaranteed</i> that the map cannot contain an incorrectly typed key or value. <p>A discussion of the use of dynamically typesafe views may be found in the documentation for the #checkedCollection checkedCollection method. <p>The returned map will be serializable if the specified map is serializable. <p>Since null is considered to be a value of any reference type, the returned map permits insertion of null keys or values whenever the backing map does.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the map for which a dynamically typesafe view is to be returned"
+          },
+          {
+            "name": "keyType",
+            "doc": "the type of key that m is permitted to hold"
+          },
+          {
+            "name": "valueType",
+            "doc": "the type of value that m is permitted to hold"
+          }
+        ],
+        "returns": "a dynamically typesafe view of the specified map",
         "throws": []
       },
       "checkedSortedSet": {
@@ -12106,12 +12168,26 @@
         "signature": "public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean>)",
         "returns_type": "Set<E>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "Returns a set backed by the specified map. The resulting set displays the same ordering, concurrency, and performance characteristics as the backing map. In essence, this factory method provides a Set implementation corresponding to any Map implementation. There is no need to use this method on a Map implementation that already has a corresponding Set implementation (such as HashMap or TreeMap). <p>Each method invocation on the set returned by this method results in exactly one method invocation on the backing map or its <tt>keySet</tt> view, with one exception. The <tt>addAll</tt> method is implemented as a sequence of <tt>put</tt> invocations on the backing map. <p>The specified map must be empty at the time this method is invoked, and should not be accessed directly after this method returns. These conditions are ensured if the map is created empty, passed directly to this method, and no reference to the map is retained, as illustrated in the following code fragment: <pre> Set Object weakHashSet = Collections.newSetFromMap( new WeakHashMap Object, Boolean ()); </pre>",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<E>",
+            "doc": "the class of the map keys and of the objects in the returned set"
+          },
+          {
+            "name": "map",
+            "doc": "the backing map"
+          }
+        ],
+        "returns": "the set backed by the map",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>map</tt> is not empty"
+          }
+        ]
       },
       "replaceAll": {
         "kind": "method",
@@ -12549,11 +12625,24 @@
         "signature": "public static Map<K, V> synchronizedMap(java.util.Map<K, V>)",
         "returns_type": "Map<K, V>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a synchronized (thread-safe) map backed by the specified map. In order to guarantee serial access, it is critical that <strong>all</strong> access to the backing map is accomplished through the returned map.<p> It is imperative that the user manually synchronize on the returned map when iterating over any of its collection views: <pre> Map m = Collections.synchronizedMap(new HashMap()); ... Set s = m.keySet(); // Needn't be in synchronized block ... synchronized (m) { // Synchronizing on m, not s! Iterator i = s.iterator(); // Must be in synchronized block while (i.hasNext()) foo(i.next()); } </pre> Failure to follow this advice may result in non-deterministic behavior. <p>The returned map will be serializable if the specified map is serializable.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the map to be \"wrapped\" in a synchronized map."
+          }
+        ],
+        "returns": "a synchronized view of the specified map.",
         "throws": []
       },
       "synchronizedNavigableMap": {
@@ -12564,11 +12653,24 @@
         "signature": "public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V>)",
         "returns_type": "NavigableMap<K, V>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a synchronized (thread-safe) navigable map backed by the specified navigable map. In order to guarantee serial access, it is critical that <strong>all</strong> access to the backing navigable map is accomplished through the returned navigable map (or its views).<p> It is imperative that the user manually synchronize on the returned navigable map when iterating over any of its collection views, or the collections views of any of its subMap, headMap or tailMap views. <pre> NavigableMap m = Collections.synchronizedNavigableMap(new TreeMap()); ... Set s = m.keySet(); // Needn't be in synchronized block ... synchronized (m) { // Synchronizing on m, not s! Iterator i = s.iterator(); // Must be in synchronized block while (i.hasNext()) foo(i.next()); } </pre> or: <pre> NavigableMap m = Collections.synchronizedNavigableMap(new TreeMap()); NavigableMap m2 = m.subMap(foo, true, bar, false); ... Set s2 = m2.keySet(); // Needn't be in synchronized block ... synchronized (m) { // Synchronizing on m, not m2 or s2! Iterator i = s.iterator(); // Must be in synchronized block while (i.hasNext()) foo(i.next()); } </pre> Failure to follow this advice may result in non-deterministic behavior. <p>The returned navigable map will be serializable if the specified navigable map is serializable.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the navigable map to be \"wrapped\" in a synchronized navigable map"
+          }
+        ],
+        "returns": "a synchronized view of the specified navigable map.",
         "throws": []
       },
       "synchronizedNavigableSet": {
@@ -12627,11 +12729,24 @@
         "signature": "public static SortedMap<K, V> synchronizedSortedMap(java.util.SortedMap<K, V>)",
         "returns_type": "SortedMap<K, V>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a synchronized (thread-safe) sorted map backed by the specified sorted map. In order to guarantee serial access, it is critical that <strong>all</strong> access to the backing sorted map is accomplished through the returned sorted map (or its views).<p> It is imperative that the user manually synchronize on the returned sorted map when iterating over any of its collection views, or the collections views of any of its <tt>subMap</tt>, <tt>headMap</tt> or <tt>tailMap</tt> views. <pre> SortedMap m = Collections.synchronizedSortedMap(new TreeMap()); ... Set s = m.keySet(); // Needn't be in synchronized block ... synchronized (m) { // Synchronizing on m, not s! Iterator i = s.iterator(); // Must be in synchronized block while (i.hasNext()) foo(i.next()); } </pre> or: <pre> SortedMap m = Collections.synchronizedSortedMap(new TreeMap()); SortedMap m2 = m.subMap(foo, bar); ... Set s2 = m2.keySet(); // Needn't be in synchronized block ... synchronized (m) { // Synchronizing on m, not m2 or s2! Iterator i = s.iterator(); // Must be in synchronized block while (i.hasNext()) foo(i.next()); } </pre> Failure to follow this advice may result in non-deterministic behavior. <p>The returned sorted map will be serializable if the specified sorted map is serializable.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the sorted map to be \"wrapped\" in a synchronized sorted map."
+          }
+        ],
+        "returns": "a synchronized view of the specified sorted map.",
         "throws": []
       },
       "synchronizedSortedSet": {
@@ -12714,11 +12829,24 @@
         "signature": "public static Map<K, V> unmodifiableMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "Map<K, V>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns an unmodifiable view of the specified map. This method allows modules to provide users with \"read-only\" access to internal maps. Query operations on the returned map \"read through\" to the specified map, and attempts to modify the returned map, whether direct or via its collection views, result in an <tt>UnsupportedOperationException</tt>.<p> The returned map will be serializable if the specified map is serializable.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the map for which an unmodifiable view is to be returned."
+          }
+        ],
+        "returns": "an unmodifiable view of the specified map.",
         "throws": []
       },
       "unmodifiableNavigableMap": {
@@ -12729,11 +12857,24 @@
         "signature": "public static NavigableMap<K, V> unmodifiableNavigableMap(java.util.NavigableMap<K, ? extends V>)",
         "returns_type": "NavigableMap<K, V>",
         "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns an unmodifiable view of the specified navigable map. This method allows modules to provide users with \"read-only\" access to internal navigable maps. Query operations on the returned navigable map \"read through\" to the specified navigable map. Attempts to modify the returned navigable map, whether direct, via its collection views, or via its subMap, headMap, or tailMap views, result in an UnsupportedOperationException.<p> The returned navigable map will be serializable if the specified navigable map is serializable.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the navigable map for which an unmodifiable view is to be returned"
+          }
+        ],
+        "returns": "an unmodifiable view of the specified navigable map",
         "throws": []
       },
       "unmodifiableNavigableSet": {
@@ -12792,11 +12933,24 @@
         "signature": "public static SortedMap<K, V> unmodifiableSortedMap(java.util.SortedMap<K, ? extends V>)",
         "returns_type": "SortedMap<K, V>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns an unmodifiable view of the specified sorted map. This method allows modules to provide users with \"read-only\" access to internal sorted maps. Query operations on the returned sorted map \"read through\" to the specified sorted map. Attempts to modify the returned sorted map, whether direct, via its collection views, or via its <tt>subMap</tt>, <tt>headMap</tt>, or <tt>tailMap</tt> views, result in an <tt>UnsupportedOperationException</tt>.<p> The returned sorted map will be serializable if the specified sorted map is serializable.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<K>",
+            "doc": "the class of the map keys"
+          },
+          {
+            "name": "<V>",
+            "doc": "the class of the map values"
+          },
+          {
+            "name": "m",
+            "doc": "the sorted map for which an unmodifiable view is to be returned."
+          }
+        ],
+        "returns": "an unmodifiable view of the specified sorted map.",
         "throws": []
       },
       "unmodifiableSortedSet": {
@@ -12857,6 +13011,39 @@
         "signature": "public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>)",
         "returns_type": "Comparator<T>",
         "static": true,
+        "summary_en": "Accepts a function that extracts a java.lang.Comparable Comparable sort key from a type T, and returns a Comparator<T> that compares by that sort key. <p>The returned comparator is serializable if the specified function is also serializable.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of element to be compared"
+          },
+          {
+            "name": "<U>",
+            "doc": "the type of the Comparable sort key"
+          },
+          {
+            "name": "keyExtractor",
+            "doc": "the function used to extract the Comparable sort key"
+          }
+        ],
+        "returns": "a comparator that compares by an extracted key",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null"
+          }
+        ]
+      },
+      "comparing-FunctionsuperT-extendsU-Comparator": {
+        "kind": "method",
+        "name": "comparing",
+        "slug": "comparing-FunctionsuperT-extendsU-Comparator",
+        "params": "java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>",
+        "signature": "public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)",
+        "returns_type": "Comparator<T>",
+        "static": true,
         "summary_en": "Accepts a function that extracts a sort key from a type T, and returns a Comparator<T> that compares by that sort key using the specified Comparator. <p>The returned comparator is serializable if the specified function and comparator are both serializable.",
         "since": "1.8",
         "since_inherited": false,
@@ -12885,21 +13072,6 @@
             "doc": "if either argument is null"
           }
         ]
-      },
-      "comparing-FunctionsuperT-extendsU-Comparator": {
-        "kind": "method",
-        "name": "comparing",
-        "slug": "comparing-FunctionsuperT-extendsU-Comparator",
-        "params": "java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>",
-        "signature": "public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)",
-        "returns_type": "Comparator<T>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
       },
       "comparingDouble": {
         "kind": "method",
@@ -13140,6 +13312,35 @@
         "signature": "public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>)",
         "returns_type": "Comparator<T>",
         "static": false,
+        "summary_en": "Returns a lexicographic-order comparator with a function that extracts a Comparable sort key.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the type of the Comparable sort key"
+          },
+          {
+            "name": "keyExtractor",
+            "doc": "the function used to extract the Comparable sort key"
+          }
+        ],
+        "returns": "a lexicographic-order comparator composed of this and then the Comparable sort key.",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null."
+          }
+        ]
+      },
+      "thenComparing-FunctionsuperT-extendsU-Comparator": {
+        "kind": "method",
+        "name": "thenComparing",
+        "slug": "thenComparing-FunctionsuperT-extendsU-Comparator",
+        "params": "java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>",
+        "signature": "public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)",
+        "returns_type": "Comparator<T>",
+        "static": false,
         "summary_en": "Returns a lexicographic-order comparator with a function that extracts a key to be compared with the given Comparator.",
         "since": "1.8",
         "since_inherited": false,
@@ -13164,21 +13365,6 @@
             "doc": "if either argument is null."
           }
         ]
-      },
-      "thenComparing-FunctionsuperT-extendsU-Comparator": {
-        "kind": "method",
-        "name": "thenComparing",
-        "slug": "thenComparing-FunctionsuperT-extendsU-Comparator",
-        "params": "java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>",
-        "signature": "public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U>, java.util.Comparator<? super U>)",
-        "returns_type": "Comparator<T>",
-        "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
       },
       "thenComparingDouble": {
         "kind": "method",
@@ -15127,12 +15313,22 @@
         "signature": "public EnumMap(java.util.EnumMap<K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Creates an enum map with the same key type as the specified enum map, initially containing the same mappings (if any).",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the enum map from which to initialize this enum map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>m</tt> is null"
+          }
+        ]
       },
       "EnumMap-MapK-extendsV": {
         "kind": "constructor",
@@ -15142,12 +15338,26 @@
         "signature": "public EnumMap(java.util.Map<K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Creates an enum map initialized from the specified map. If the specified map is an <tt>EnumMap</tt> instance, this constructor behaves identically to #EnumMap(EnumMap). Otherwise, the specified map must contain at least one mapping (in order to determine the new enum map's key type).",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map from which to initialize this enum map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if <tt>m</tt> is not an <tt>EnumMap</tt> instance and contains no mappings"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>m</tt> is null"
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -15336,12 +15546,22 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map. These mappings will replace any mappings that this map had for any of the keys currently in the specified map.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the mappings to be stored in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "the specified map is null, or if one or more keys in the specified map are null"
+          }
+        ]
       },
       "remove": {
         "kind": "method",
@@ -16750,16 +16970,16 @@
         "name": "BigDecimalLayoutForm",
         "slug": "BigDecimalLayoutForm",
         "params": "",
-        "signature": "public static final enum BigDecimalLayoutForm",
+        "signature": "public static enum BigDecimalLayoutForm",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Enum for BigDecimal formatting.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum BigDecimalLayoutForm"
+        "declaration": "public static enum BigDecimalLayoutForm"
       }
     }
   },
@@ -17585,12 +17805,22 @@
         "signature": "public HashMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Constructs a new <tt>HashMap</tt> with the same mappings as the specified <tt>Map</tt>. The <tt>HashMap</tt> is created with default load factor (0.75) and an initial capacity sufficient to hold the mappings in the specified <tt>Map</tt>.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map whose mappings are to be placed in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -17631,11 +17861,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "computeIfAbsent": {
         "kind": "method",
@@ -17646,11 +17877,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "computeIfPresent": {
         "kind": "method",
@@ -17661,11 +17893,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "containsKey": {
         "kind": "method",
@@ -17731,11 +17964,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "get": {
         "kind": "method",
@@ -17807,11 +18041,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "put": {
         "kind": "method",
@@ -17845,12 +18080,22 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map. These mappings will replace any mappings that this map had for any of the keys currently in the specified map.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "mappings to be stored in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "putIfAbsent": {
         "kind": "method",
@@ -17945,11 +18190,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "size": {
         "kind": "method",
@@ -18312,12 +18558,22 @@
         "signature": "public Hashtable(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
+        "summary_en": "Constructs a new hashtable with the same mappings as the given Map. The hashtable is created with an initial capacity sufficient to hold the mappings in the given Map and a default load factor (0.75).",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the map whose mappings are to be placed in this map."
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null."
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -18358,11 +18614,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "computeIfAbsent": {
         "kind": "method",
@@ -18373,11 +18630,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "computeIfPresent": {
         "kind": "method",
@@ -18388,11 +18646,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "contains": {
         "kind": "method",
@@ -18523,11 +18782,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "get": {
         "kind": "method",
@@ -18639,11 +18899,12 @@
         "returns_type": "V",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "put": {
         "kind": "method",
@@ -18677,12 +18938,22 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
+        "summary_en": "Copies all of the mappings from the specified map to this hashtable. These mappings will replace any mappings that this hashtable had for any of the keys currently in the specified map.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "mappings to be stored in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "putIfAbsent": {
         "kind": "method",
@@ -18798,11 +19069,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.0",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "size": {
         "kind": "method",
@@ -18907,12 +19179,22 @@
         "signature": "public IdentityHashMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Constructs a new identity hash map containing the keys-value mappings in the specified map.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map whose mappings are to be placed into this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -19028,11 +19310,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.4",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "get": {
         "kind": "method",
@@ -19126,12 +19409,22 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map. These mappings will replace any mappings that this map had for any of the keys currently in the specified map.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "mappings to be stored in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "remove": {
         "kind": "method",
@@ -19162,11 +19455,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.4",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "size": {
         "kind": "method",
@@ -20081,12 +20375,22 @@
         "signature": "public LinkedHashMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Constructs an insertion-ordered <tt>LinkedHashMap</tt> instance with the same mappings as the specified map. The <tt>LinkedHashMap</tt> instance is created with a default load factor (0.75) and an initial capacity sufficient to hold the mappings in the specified map.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map whose mappings are to be placed in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -20206,11 +20510,16 @@
         "signature": "protected boolean removeEldestEntry(java.util.Map.Entry<K, V>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns <tt>true</tt> if this map should remove its eldest entry. This method is invoked by <tt>put</tt> and <tt>putAll</tt> after inserting a new entry into the map. It provides the implementor with the opportunity to remove the eldest entry each time a new one is added. This is useful if the map represents a cache: it allows the map to reduce memory consumption by deleting stale entries. <p>Sample use: this override will allow the map to grow up to 100 entries and then delete the eldest entry each time a new entry is added, maintaining a steady state of 100 entries. <pre> private static final int MAX_ENTRIES = 100; protected boolean removeEldestEntry(Map.Entry eldest) { return size() MAX_ENTRIES; } </pre> <p>This method typically does not modify the map in any way, instead allowing the map to modify itself as directed by its return value. It <i>is</i> permitted for this method to modify the map directly, but if it does so, it <i>must</i> return <tt>false</tt> (indicating that the map should not attempt any further modification). The effects of returning <tt>true</tt> after modifying the map from within this method are unspecified. <p>This implementation merely returns <tt>false</tt> (so that this map acts like a normal map - the eldest element is never removed).",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "eldest",
+            "doc": "The least recently inserted entry in the map, or if this is an access-ordered map, the least recently accessed entry. This is the entry that will be removed it this method returns <tt>true</tt>. If the map was empty prior to the <tt>put</tt> or <tt>putAll</tt> invocation resulting in this invocation, this will be the entry that was just inserted; in other words, if the map contains a single entry, the eldest entry is also the newest."
+          }
+        ],
+        "returns": "<tt>true</tt> if the eldest entry should be removed from the map; <tt>false</tt> if it should be retained.",
         "throws": [],
         "protected": true
       },
@@ -23263,9 +23572,9 @@
         "signature": "public static final class Builder",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "<code>Builder</code> is used to build instances of <code>Locale</code> from values configured by the setters. Unlike the <code>Locale</code> constructors, the <code>Builder</code> checks if a value configured by a setter satisfies the syntax requirements defined by the <code>Locale</code> class. A <code>Locale</code> object created by a <code>Builder</code> is well-formed and can be transformed to a well-formed IETF BCP 47 language tag without losing information. <p><b>Note:</b> The <code>Locale</code> class does not provide any syntactic restrictions on variant, while BCP 47 requires each variant subtag to be 5 to 8 alphanumerics or a single numeric followed by 3 alphanumerics. The method <code>setVariant</code> throws <code>IllformedLocaleException</code> for a variant that does not satisfy this restriction. If it is necessary to support such a variant, use a Locale constructor. However, keep in mind that a <code>Locale</code> object created this way might lose the variant information when transformed to a BCP 47 language tag. <p>The following example shows how to create a <code>Locale</code> object with the <code>Builder</code>. <blockquote> <pre> Locale aLocale = new Builder().setLanguage(\"sr\").setScript(\"Latn\").setRegion(\"RS\").build(); </pre> </blockquote> <p>Builders can be reused; <code>clear()</code> resets all fields to their default values.",
+        "since": "1.7",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -23276,32 +23585,32 @@
         "name": "Category",
         "slug": "Category",
         "params": "",
-        "signature": "public static final enum Category",
+        "signature": "public static enum Category",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "Enum for locale categories. These locale categories are used to get/set the default locale for the specific functionality represented by the category.",
+        "since": "1.7",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum Category"
+        "declaration": "public static enum Category"
       },
       "FilteringMode": {
         "kind": "nested",
         "name": "FilteringMode",
         "slug": "FilteringMode",
         "params": "",
-        "signature": "public static final enum FilteringMode",
+        "signature": "public static enum FilteringMode",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "This enum provides constants to select a filtering mode for locale matching. Refer to <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 Matching of Language Tags</a> for details. <p>As an example, think of two Language Priority Lists each of which includes only one language range and a set of following language tags: <pre> de (German) de-DE (German, Germany) de-Deva (German, in Devanagari script) de-Deva-DE (German, in Devanagari script, Germany) de-DE-1996 (German, Germany, orthography of 1996) de-Latn-DE (German, in Latin script, Germany) de-Latn-DE-1996 (German, in Latin script, Germany, orthography of 1996) </pre> The filtering method will behave as follows: <table cellpadding=2 summary=\"Filtering method behavior\"> <tr> <th>Filtering Mode</th> <th>Language Priority List: \"de-DE\"</th> <th>Language Priority List: \"de-*-DE\"</th> </tr> <tr> <td valign=top> AUTOSELECT_FILTERING </td> <td valign=top> Performs <em>basic</em> filtering and returns \"de-DE\" and \"de-DE-1996\". </td> <td valign=top> Performs <em>extended</em> filtering and returns \"de-DE\", \"de-Deva-DE\", \"de-DE-1996\", \"de-Latn-DE\", and \"de-Latn-DE-1996\". </td> </tr> <tr> <td valign=top> EXTENDED_FILTERING </td> <td valign=top> Performs <em>extended</em> filtering and returns \"de-DE\", \"de-Deva-DE\", \"de-DE-1996\", \"de-Latn-DE\", and \"de-Latn-DE-1996\". </td> <td valign=top>Same as above.</td> </tr> <tr> <td valign=top> IGNORE_EXTENDED_RANGES </td> <td valign=top> Performs <em>basic</em> filtering and returns \"de-DE\" and \"de-DE-1996\". </td> <td valign=top> Performs <em>basic</em> filtering and returns null because nothing matches. </td> </tr> <tr> <td valign=top> MAP_EXTENDED_RANGES </td> <td valign=top>Same as above.</td> <td valign=top> Performs <em>basic</em> filtering and returns \"de-DE\" and \"de-DE-1996\" because \"de-*-DE\" is mapped to \"de-DE\". </td> </tr> <tr> <td valign=top> REJECT_EXTENDED_RANGES </td> <td valign=top>Same as above.</td> <td valign=top> Throws IllegalArgumentException because \"de-*-DE\" is not a valid basic language range. </td> </tr> </table>",
+        "since": "1.8",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum FilteringMode"
+        "declaration": "public static enum FilteringMode"
       },
       "LanguageRange": {
         "kind": "nested",
@@ -23311,9 +23620,9 @@
         "signature": "public static final class LanguageRange",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "This class expresses a <em>Language Range</em> defined in <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 Matching of Language Tags</a>. A language range is an identifier which is used to select language tag(s) meeting specific requirements by using the mechanisms described in <a href=\"Locale.html#LocaleMatching\">Locale Matching</a>. A list which represents a user's preferences and consists of language ranges is called a <em>Language Priority List</em>. <p>There are two types of language ranges: basic and extended. In RFC 4647, the syntax of language ranges is expressed in <a href=\"http://tools.ietf.org/html/rfc4234\">ABNF</a> as follows: <blockquote> <pre> basic-language-range = (1*8ALPHA *(\"-\" 1*8alphanum)) / \"*\" extended-language-range = (1*8ALPHA / \"*\") *(\"-\" (1*8alphanum / \"*\")) alphanum = ALPHA / DIGIT </pre> </blockquote> For example, \"en\" (English), \"ja-JP\" (Japanese, Japan), \"*\" (special language range which matches any language tag) are basic language ranges, whereas \"*-CH\" (any languages, Switzerland), \"es-*\" (Spanish, any regions), and \"zh-Hant-*\" (Traditional Chinese, any regions) are extended language ranges.",
+        "since": "1.8",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -23538,12 +23847,34 @@
         "signature": "public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "Attempts to compute a mapping for the specified key and its current mapped value (or null if there is no current mapping). For example, to either create or append a String msg to a value mapping: <pre> map.compute(key, (k, v) -> (v == null) ? msg : v.concat(msg))</pre> (Method merge() is often simpler to use for such purposes.) <p>If the function returns null, the mapping is removed (or remains absent if initially absent). If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ]
       },
       "computeIfAbsent": {
         "kind": "method",
@@ -23553,12 +23884,34 @@
         "signature": "public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "If the specified key is not already associated with a value (or is mapped to null), attempts to compute its value using the given mapping function and enters it into this map unless null. <p>If the function returns null no mapping is recorded. If the function itself throws an (unchecked) exception, the exception is rethrown, and no mapping is recorded. The most common usage is to construct a new object serving as an initial mapped value or memoized result, as in: <pre> map.computeIfAbsent(key, k -> new Value(f(k))); </pre> <p>Or to implement a multi-value map, Map<K,Collection<V>>, supporting multiple values per key: <pre> map.computeIfAbsent(key, k -> new HashSet<V>()).add(v); </pre>",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "mappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the current (existing or computed) value associated with the specified key, or null if the computed value is null",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the mappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ]
       },
       "computeIfPresent": {
         "kind": "method",
@@ -23568,12 +23921,34 @@
         "signature": "public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "If the value for the specified key is present and non-null, attempts to compute a new mapping given the key and its current mapped value. <p>If the function returns null, the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ]
       },
       "containsKey": {
         "kind": "method",
@@ -23647,12 +24022,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ]
       },
       "get": {
         "kind": "method",
@@ -23759,12 +24148,38 @@
         "signature": "public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "If the specified key is not already associated with a value or is associated with null, associates it with the given non-null value. Otherwise, replaces the associated value with the results of the given remapping function, or removes if the result is null. This method may be of use when combining multiple mapped values for a key. For example, to either create or append a String msg to a value mapping: <pre> map.merge(key, msg, String::concat) </pre> <p>If the function returns null the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the resulting value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to recompute a value if present"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if no value is associated with the key",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys or the value or remappingFunction is null"
+          }
+        ]
       },
       "put": {
         "kind": "method",
@@ -23990,12 +24405,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ]
       },
       "size": {
         "kind": "method",
@@ -24037,9 +24486,9 @@
         "signature": "public static interface Entry<K, V>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A map entry (key-value pair). The <tt>Map.entrySet</tt> method returns a collection-view of the map, whose elements are of this class. The <i>only</i> way to obtain a reference to a map entry is from the iterator of this collection-view. These <tt>Map.Entry</tt> objects are valid <i>only</i> for the duration of the iteration; more formally, the behavior of a map entry is undefined if the backing map has been modified after the entry was returned by the iterator, except through the <tt>setValue</tt> operation on the map entry.",
         "since": "1.2",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -25566,12 +26015,26 @@
         "signature": "public Optional<U> map(java.util.function.Function<? super T, ? extends U>)",
         "returns_type": "Optional<U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If a value is present, apply the provided mapping function to it, and if the result is non-null, return an Optional describing the result. Otherwise return an empty Optional.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "The type of the result of the mapping function"
+          },
+          {
+            "name": "mapper",
+            "doc": "a mapping function to apply to the value, if present"
+          }
+        ],
+        "returns": "an Optional describing the result of applying a mapping function to the value of this Optional, if a value is present, otherwise an empty Optional",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the mapping function is null"
+          }
+        ]
       },
       "of": {
         "kind": "method",
@@ -26436,22 +26899,12 @@
         "signature": "public abstract void forEachRemaining(T_CONS)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "Performs the given action for each remaining element until all elements have been processed or the action throws an exception. Actions are performed in the order of iteration, if that order is specified. Exceptions thrown by the action are relayed to the caller.",
+        "summary_en": "",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "action",
-            "doc": "The action to be performed for each element"
-          }
-        ],
+        "param_docs": [],
         "returns": null,
-        "throws": [
-          {
-            "type": "NullPointerException",
-            "doc": "if the specified action is null"
-          }
-        ],
+        "throws": [],
         "abstract": true
       },
       "OfDouble": {
@@ -26462,9 +26915,9 @@
         "signature": "public static interface OfDouble extends java.util.PrimitiveIterator<java.lang.Double, java.util.function.DoubleConsumer>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An Iterator specialized for double values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -26479,9 +26932,9 @@
         "signature": "public static interface OfInt extends java.util.PrimitiveIterator<java.lang.Integer, java.util.function.IntConsumer>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An Iterator specialized for int values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -26496,9 +26949,9 @@
         "signature": "public static interface OfLong extends java.util.PrimitiveIterator<java.lang.Long, java.util.function.LongConsumer>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An Iterator specialized for long values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -28734,9 +29187,9 @@
         "signature": "public static class Control",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "<code>ResourceBundle.Control</code> defines a set of callback methods that are invoked by the ResourceBundle.getBundle factory methods during the bundle loading process. In other words, a <code>ResourceBundle.Control</code> collaborates with the factory methods for loading resource bundles. The default implementation of the callback methods provides the information necessary for the factory methods to perform the <a href=\"./ResourceBundle.html#default_behavior\">default behavior</a>. <p>In addition to the callback methods, the toBundleName and toResourceName methods are defined primarily for convenience in implementing the callback methods. However, the <code>toBundleName</code> method could be overridden to provide different conventions in the organization and packaging of localized resources. The <code>toResourceName</code> method is <code>final</code> to avoid use of wrong resource and class name separators. <p>Two factory methods, #getControl(List) and #getNoFallbackControl(List), provide <code>ResourceBundle.Control</code> instances that implement common variations of the default bundle loading process. <p>The formats returned by the Control#getFormats(String) getFormats method and candidate locales returned by the getCandidateLocales method must be consistent in all <code>ResourceBundle.getBundle</code> invocations for the same base bundle. Otherwise, the <code>ResourceBundle.getBundle</code> methods may return unintended bundles. For example, if only <code>\"java.class\"</code> is returned by the <code>getFormats</code> method for the first call to <code>ResourceBundle.getBundle</code> and only <code>\"java.properties\"</code> for the second call, then the second call will return the class-based one that has been cached during the first call. <p>A <code>ResourceBundle.Control</code> instance must be thread-safe if it's simultaneously used by multiple threads. <code>ResourceBundle.getBundle</code> does not synchronize to call the <code>ResourceBundle.Control</code> methods. The default implementations of the methods are thread-safe. <p>Applications can specify <code>ResourceBundle.Control</code> instances returned by the <code>getControl</code> factory methods or created from a subclass of <code>ResourceBundle.Control</code> to customize the bundle loading process. The following are examples of changing the default bundle loading process. <p><b>Example 1</b> <p>The following code lets <code>ResourceBundle.getBundle</code> look up only properties-based resources. <pre> import java.util.*; import static java.util.ResourceBundle.Control.*; ... ResourceBundle bundle = ResourceBundle.getBundle(\"MyResources\", new Locale(\"fr\", \"CH\"), ResourceBundle.Control.getControl(FORMAT_PROPERTIES)); </pre> Given the resource bundles in the <a href=\"./ResourceBundle.html#default_behavior_example\">example</a> in the <code>ResourceBundle.getBundle</code> description, this <code>ResourceBundle.getBundle</code> call loads <code>MyResources_fr_CH.properties</code> whose parent is <code>MyResources_fr.properties</code> whose parent is <code>MyResources.properties</code>. (<code>MyResources_fr_CH.properties</code> is not hidden, but <code>MyResources_fr_CH.class</code> is.) <p><b>Example 2</b> <p>The following is an example of loading XML-based bundles using Properties#loadFromXML(java.io.InputStream) Properties.loadFromXML. <pre> ResourceBundle rb = ResourceBundle.getBundle(\"Messages\", new ResourceBundle.Control() { public List String getFormats(String baseName) { if (baseName == null) throw new NullPointerException(); return Arrays.asList(\"xml\"); } public ResourceBundle newBundle(String baseName, Locale locale, String format, ClassLoader loader, boolean reload) throws IllegalAccessException, InstantiationException, IOException { if (baseName == null || locale == null || format == null || loader == null) throw new NullPointerException(); ResourceBundle bundle = null; if (format.equals(\"xml\")) { String bundleName = toBundleName(baseName, locale); String resourceName = toResourceName(bundleName, format); InputStream stream = null; if (reload) { URL url = loader.getResource(resourceName); if (url != null) { URLConnection connection = url.openConnection(); if (connection != null) { // Disable caches to get fresh data for // reloading. connection.setUseCaches(false); stream = connection.getInputStream(); } } } else { stream = loader.getResourceAsStream(resourceName); } if (stream != null) { BufferedInputStream bis = new BufferedInputStream(stream); bundle = new XMLResourceBundle(bis); bis.close(); } } return bundle; } }); ... private static class XMLResourceBundle extends ResourceBundle { private Properties props; XMLResourceBundle(InputStream stream) throws IOException { props = new Properties(); props.loadFromXML(stream); } protected Object handleGetObject(String key) { return props.getProperty(key); } public Enumeration String getKeys() { ... } } </pre>",
+        "since": "1.6",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32072,9 +32525,9 @@
         "signature": "public static interface OfDouble extends java.util.Spliterator.OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator.OfDouble>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A Spliterator specialized for double values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32089,9 +32542,9 @@
         "signature": "public static interface OfInt extends java.util.Spliterator.OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator.OfInt>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A Spliterator specialized for int values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32106,9 +32559,9 @@
         "signature": "public static interface OfLong extends java.util.Spliterator.OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator.OfLong>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A Spliterator specialized for long values.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32123,10 +32576,23 @@
         "signature": "public static interface OfPrimitive<T, T_CONS, T_SPLITR> extends java.util.Spliterator<T>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A Spliterator specialized for primitive values.",
         "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of elements returned by this Spliterator. The type must be a wrapper type for a primitive type, such as Integer for the primitive int type."
+          },
+          {
+            "name": "<T_CONS>",
+            "doc": "the type of primitive consumer. The type must be a primitive specialization of java.util.function.Consumer for T, such as java.util.function.IntConsumer for Integer."
+          },
+          {
+            "name": "<T_SPLITR>",
+            "doc": "the type of primitive Spliterator. The type must be a primitive specialization of Spliterator for T, such as Spliterator.OfInt for Integer."
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true,
@@ -32244,7 +32710,7 @@
         "signature": "public static PrimitiveIterator.OfDouble iterator(java.util.Spliterator.OfDouble)",
         "returns_type": "PrimitiveIterator.OfDouble",
         "static": true,
-        "summary_en": "Creates an PrimitiveIterator.OfInt from a Spliterator.OfInt. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
+        "summary_en": "Creates an PrimitiveIterator.OfDouble from a Spliterator.OfDouble. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32269,7 +32735,7 @@
         "signature": "public static PrimitiveIterator.OfInt iterator(java.util.Spliterator.OfInt)",
         "returns_type": "PrimitiveIterator.OfInt",
         "static": true,
-        "summary_en": "Creates an PrimitiveIterator.OfLong from a Spliterator.OfLong. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
+        "summary_en": "Creates an PrimitiveIterator.OfInt from a Spliterator.OfInt. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32294,7 +32760,7 @@
         "signature": "public static PrimitiveIterator.OfLong iterator(java.util.Spliterator.OfLong)",
         "returns_type": "PrimitiveIterator.OfLong",
         "static": true,
-        "summary_en": "Creates an PrimitiveIterator.OfDouble from a Spliterator.OfDouble. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
+        "summary_en": "Creates an PrimitiveIterator.OfLong from a Spliterator.OfLong. <p>Traversal of elements should be accomplished through the iterator. The behaviour of traversal is undefined if the spliterator is operated after the iterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32509,7 +32975,7 @@
         "signature": "public static Spliterator.OfDouble spliterator(java.util.PrimitiveIterator.OfDouble, long, int)",
         "returns_type": "Spliterator.OfDouble",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfInt using a given IntStream.IntIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
+        "summary_en": "Creates a Spliterator.OfDouble using a given DoubleStream.DoubleIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32519,7 +32985,7 @@
           },
           {
             "name": "size",
-            "doc": "The number of elements in the source, to be reported as initial estimateSize."
+            "doc": "The number of elements in the source, to be reported as initial estimateSize"
           },
           {
             "name": "characteristics",
@@ -32542,7 +33008,7 @@
         "signature": "public static Spliterator.OfInt spliterator(java.util.PrimitiveIterator.OfInt, long, int)",
         "returns_type": "Spliterator.OfInt",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfLong using a given LongStream.LongIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
+        "summary_en": "Creates a Spliterator.OfInt using a given IntStream.IntIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32575,7 +33041,7 @@
         "signature": "public static Spliterator.OfLong spliterator(java.util.PrimitiveIterator.OfLong, long, int)",
         "returns_type": "Spliterator.OfLong",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfDouble using a given DoubleStream.DoubleIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
+        "summary_en": "Creates a Spliterator.OfLong using a given LongStream.LongIterator as the source of elements, and with a given initially reported size. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned, or the initially reported size is not equal to the actual number of elements in the source.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32585,7 +33051,7 @@
           },
           {
             "name": "size",
-            "doc": "The number of elements in the source, to be reported as initial estimateSize"
+            "doc": "The number of elements in the source, to be reported as initial estimateSize."
           },
           {
             "name": "characteristics",
@@ -32809,7 +33275,7 @@
         "signature": "public static Spliterator.OfDouble spliteratorUnknownSize(java.util.PrimitiveIterator.OfDouble, int)",
         "returns_type": "Spliterator.OfDouble",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfInt using a given IntStream.IntIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
+        "summary_en": "Creates a Spliterator.OfDouble using a given DoubleStream.DoubleIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32838,7 +33304,7 @@
         "signature": "public static Spliterator.OfInt spliteratorUnknownSize(java.util.PrimitiveIterator.OfInt, int)",
         "returns_type": "Spliterator.OfInt",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfLong using a given LongStream.LongIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
+        "summary_en": "Creates a Spliterator.OfInt using a given IntStream.IntIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32867,7 +33333,7 @@
         "signature": "public static Spliterator.OfLong spliteratorUnknownSize(java.util.PrimitiveIterator.OfLong, int)",
         "returns_type": "Spliterator.OfLong",
         "static": true,
-        "summary_en": "Creates a Spliterator.OfDouble using a given DoubleStream.DoubleIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
+        "summary_en": "Creates a Spliterator.OfLong using a given LongStream.LongIterator as the source of elements, with no initial size estimate. <p>The spliterator is not <em><a href=\"Spliterator.html#binding\">late-binding</a></em>, inherits the <em>fail-fast</em> properties of the iterator, and implements trySplit to permit limited parallelism. <p>Traversal of elements should be accomplished through the spliterator. The behaviour of splitting and traversal is undefined if the iterator is operated on after the spliterator is returned.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -32896,9 +33362,9 @@
         "signature": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator.OfDouble",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An abstract Spliterator.OfDouble that implements trySplit to permit limited parallelism. <p>To implement a spliterator an extending class need only implement #tryAdvance(java.util.function.DoubleConsumer) tryAdvance}. The extending class should override #forEachRemaining(java.util.function.DoubleConsumer) forEach} if it can provide a more performant implementation.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32913,9 +33379,9 @@
         "signature": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator.OfInt",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An abstract Spliterator.OfInt that implements trySplit to permit limited parallelism. <p>To implement a spliterator an extending class need only implement #tryAdvance(java.util.function.IntConsumer) tryAdvance}. The extending class should override #forEachRemaining(java.util.function.IntConsumer) forEach} if it can provide a more performant implementation.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32930,9 +33396,9 @@
         "signature": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator.OfLong",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An abstract Spliterator.OfLong that implements trySplit to permit limited parallelism. <p>To implement a spliterator an extending class need only implement #tryAdvance(java.util.function.LongConsumer) tryAdvance}. The extending class should override #forEachRemaining(java.util.function.LongConsumer) forEach} if it can provide a more performant implementation.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -32947,9 +33413,9 @@
         "signature": "public static abstract class AbstractSpliterator<T> implements java.util.Spliterator<T>",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
+        "summary_en": "An abstract Spliterator that implements trySplit to permit limited parallelism. <p>An extending class need only implement tryAdvance. The extending class should override forEach if it can provide a more performant implementation.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -35032,12 +35498,26 @@
         "signature": "public TreeMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Constructs a new tree map containing the same mappings as the given map, ordered according to the <em>natural ordering</em> of its keys. All keys inserted into the new map must implement the Comparable interface. Furthermore, all such keys must be <em>mutually comparable</em>: k1.compareTo(k2) must not throw a ClassCastException for any keys k1 and k2 in the map. This method runs in n*log(n) time.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map whose mappings are to be placed in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the keys in m are not Comparable, or are not mutually comparable"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "TreeMap-SortedMapK-extendsV": {
         "kind": "constructor",
@@ -35047,12 +35527,22 @@
         "signature": "public TreeMap(java.util.SortedMap<K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
+        "summary_en": "Constructs a new tree map containing the same mappings and using the same ordering as the specified sorted map. This method runs in linear time.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the sorted map whose mappings are to be placed in this map, and whose comparator is to be used to sort this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "ceilingEntry": {
         "kind": "method",
@@ -35333,11 +35823,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "get": {
         "kind": "method",
@@ -35651,12 +36142,26 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map. These mappings replace any mappings that this map had for any of the keys currently in the specified map.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "map",
+            "doc": "mappings to be stored in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a key or value in the specified map prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null or the specified map contains a null key and this map does not permit null keys"
+          }
+        ]
       },
       "remove": {
         "kind": "method",
@@ -35728,11 +36233,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "size": {
         "kind": "method",
@@ -38268,12 +38774,22 @@
         "signature": "public WeakHashMap(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
+        "summary_en": "Constructs a new <tt>WeakHashMap</tt> with the same mappings as the specified map. The <tt>WeakHashMap</tt> is created with the default load factor (0.75) and an initial capacity sufficient to hold the mappings in the specified map.",
+        "since": "1.3",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "the map whose mappings are to be placed in this map"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null"
+          }
+        ]
       },
       "clear": {
         "kind": "method",
@@ -38354,11 +38870,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "get": {
         "kind": "method",
@@ -38437,12 +38954,22 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map. These mappings will replace any mappings that this map had for any of the keys currently in the specified map.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "mappings to be stored in this map."
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null."
+          }
+        ]
       },
       "remove": {
         "kind": "method",
@@ -38473,11 +39000,12 @@
         "returns_type": "void",
         "static": false,
         "summary_en": "",
-        "since": "1.2",
+        "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "since_from": "java.util.Map"
       },
       "size": {
         "kind": "method",

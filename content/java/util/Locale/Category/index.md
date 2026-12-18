@@ -10,7 +10,7 @@ compat: java.util.Locale#Category
 ## 语法
 
 ```java
-public static final enum Category
+public static enum Category
 ```
 
 ## 描述

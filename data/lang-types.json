@@ -2004,7 +2004,7 @@
     "name": "UnicodeScript",
     "returns": "enum",
     "static": true,
-    "declaration": "public static final enum UnicodeScript"
+    "declaration": "public static enum UnicodeScript"
    }
   ],
   "since": "1.0",
@@ -9342,7 +9342,7 @@
     "name": "Option",
     "returns": "enum",
     "static": true,
-    "declaration": "public static final enum Option"
+    "declaration": "public static enum Option"
    },
    {
     "kind": "nested",
@@ -11929,7 +11929,7 @@
     "name": "State",
     "returns": "enum",
     "static": true,
-    "declaration": "public static final enum State"
+    "declaration": "public static enum State"
    },
    {
     "kind": "nested",

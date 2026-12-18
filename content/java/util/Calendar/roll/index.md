@@ -8,7 +8,7 @@ compat: java.util.Calendar#roll
 `Calendar` 的 **`roll`** 方法在指定日历字段上加或减若干单位，同时保持比它更大的字段不变：负的 `amount` 表示向下滚动。它有两个重载：`roll(int, boolean)` 是抽象方法，只滚动一个单位；`roll(int, int)` 的默认实现反复调用前者完成指定数量的滚动。
 
 ```java
-public abstract void roll(int field, boolean amount)
+public abstract void roll(int field, boolean increasing)
 public void roll(int field, int amount)
 ```
 
@@ -21,8 +21,10 @@ public void roll(int field, int amount)
 <dl class="api-list">
 <dt><code>field</code></dt>
 <dd>要滚动的日历字段常量，例如 <code>Calendar.DAY_OF_MONTH</code>、<code>Calendar.MONTH</code>。</dd>
+<dt><code>increasing</code></dt>
+<dd><code>roll(int, boolean)</code> 重载的参数：<code>true</code> 表示向上滚动一个单位，<code>false</code> 表示向下滚动一个单位。</dd>
 <dt><code>amount</code></dt>
-<dd>要加到该字段上的有符号数量，负数表示向下滚动；在 <code>roll(int, boolean)</code> 重载中它是布尔值，<code>true</code> 向上滚动一个单位，<code>false</code> 向下滚动一个单位。</dd>
+<dd><code>roll(int, int)</code> 重载的参数：要加到该字段上的有符号数量，负数表示向下滚动。</dd>
 </dl>
 
 ## 返回值

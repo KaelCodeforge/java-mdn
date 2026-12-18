@@ -4527,9 +4527,9 @@
         "signature": "public static class Subset",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Instances of this class represent particular subsets of the Unicode character set. The only family of subsets defined in the Character class is Character.UnicodeBlock. Other portions of the Java API may define other subsets for their own purposes.",
+        "since": "1.2",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -4543,9 +4543,9 @@
         "signature": "public static final class UnicodeBlock extends Character.Subset",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "A family of character subsets representing the character blocks in the Unicode specification. Character blocks generally define characters used for a specific script or purpose. A character is contained by at most one Unicode block.",
+        "since": "1.2",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -4556,16 +4556,16 @@
         "name": "UnicodeScript",
         "slug": "UnicodeScript",
         "params": "",
-        "signature": "public static final enum UnicodeScript",
+        "signature": "public static enum UnicodeScript",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "A family of character subsets representing the character scripts defined in the <a href=\"http://www.unicode.org/reports/tr24/\"> <i>Unicode Standard Annex #24: Script Names</i></a>. Every Unicode character is assigned to a single Unicode script, either a specific script, such as Latin, or one of the following three special values, Inherited, Common or Unknown.",
+        "since": "1.7",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum UnicodeScript"
+        "declaration": "public static enum UnicodeScript"
       }
     }
   },
@@ -15976,9 +15976,9 @@
         "signature": "public static abstract class Redirect",
         "returns_type": "class",
         "static": true,
-        "summary_en": "",
-        "since": "1.5",
-        "since_inherited": true,
+        "summary_en": "Represents a source of subprocess input or a destination of subprocess output. Each Redirect instance is one of the following: <ul> <li>the special value Redirect.PIPE <li>the special value Redirect.INHERIT <li>a redirection to read from a file, created by an invocation of Redirect.from(File) <li>a redirection to write to a file, created by an invocation of Redirect.to(File) <li>a redirection to append to a file, created by an invocation of Redirect.appendTo(File) </ul> <p>Each of the above categories has an associated unique Type.",
+        "since": "1.7",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -20119,13 +20119,13 @@
         "signature": "public String(byte[])",
         "returns_type": null,
         "static": false,
-        "summary_en": "Initializes a newly created String object so that it represents the same sequence of characters as the argument; in other words, the newly created string is a copy of the argument string. Unless an explicit copy of original is needed, use of this constructor is unnecessary since Strings are immutable.",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Constructs a new String by decoding the specified array of bytes using the platform's default charset. The length of the new String is a function of the charset, and hence may not be equal to the length of the byte array. <p> The behavior of this constructor when the given bytes are not valid in the default charset is unspecified. The java.nio.charset.CharsetDecoder class should be used when more control over the decoding process is required.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [
           {
-            "name": "original",
-            "doc": "A String"
+            "name": "bytes",
+            "doc": "The bytes to be decoded into characters"
           }
         ],
         "returns": null,
@@ -20164,28 +20164,28 @@
         "signature": "public String(byte[], int, int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Allocates a new String that contains characters from a subarray of the character array argument. The offset argument is the index of the first character of the subarray and the count argument specifies the length of the subarray. The contents of the subarray are copied; subsequent modification of the character array does not affect the newly created string.",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Constructs a new String by decoding the specified subarray of bytes using the platform's default charset. The length of the new String is a function of the charset, and hence may not be equal to the length of the subarray. <p> The behavior of this constructor when the given bytes are not valid in the default charset is unspecified. The java.nio.charset.CharsetDecoder class should be used when more control over the decoding process is required.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [
           {
-            "name": "value",
-            "doc": "Array that is the source of characters"
+            "name": "bytes",
+            "doc": "The bytes to be decoded into characters"
           },
           {
             "name": "offset",
-            "doc": "The initial offset"
+            "doc": "The index of the first byte to decode"
           },
           {
-            "name": "count",
-            "doc": "The length"
+            "name": "length",
+            "doc": "The number of bytes to decode"
           }
         ],
         "returns": null,
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
-            "doc": "If the offset and count arguments index characters outside the bounds of the value array"
+            "doc": "If the offset and the length arguments index characters outside the bounds of the bytes array"
           }
         ]
       },
@@ -20386,6 +20386,39 @@
         "signature": "public String(char[], int, int)",
         "returns_type": null,
         "static": false,
+        "summary_en": "Allocates a new String that contains characters from a subarray of the character array argument. The offset argument is the index of the first character of the subarray and the count argument specifies the length of the subarray. The contents of the subarray are copied; subsequent modification of the character array does not affect the newly created string.",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "Array that is the source of characters"
+          },
+          {
+            "name": "offset",
+            "doc": "The initial offset"
+          },
+          {
+            "name": "count",
+            "doc": "The length"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "If the offset and count arguments index characters outside the bounds of the value array"
+          }
+        ]
+      },
+      "String-int-int-int": {
+        "kind": "constructor",
+        "name": "String",
+        "slug": "String-int-int-int",
+        "params": "int[], int, int",
+        "signature": "public String(int[], int, int)",
+        "returns_type": null,
+        "static": false,
         "summary_en": "Allocates a new String that contains characters from a subarray of the <a href=\"Character.html#unicode\">Unicode code point</a> array argument. The offset argument is the index of the first code point of the subarray and the count argument specifies the length of the subarray. The contents of the subarray are converted to chars; subsequent modification of the int array does not affect the newly created string.",
         "since": "1.5",
         "since_inherited": false,
@@ -20415,39 +20448,6 @@
           }
         ]
       },
-      "String-int-int-int": {
-        "kind": "constructor",
-        "name": "String",
-        "slug": "String-int-int-int",
-        "params": "int[], int, int",
-        "signature": "public String(int[], int, int)",
-        "returns_type": null,
-        "static": false,
-        "summary_en": "Constructs a new String by decoding the specified subarray of bytes using the platform's default charset. The length of the new String is a function of the charset, and hence may not be equal to the length of the subarray. <p> The behavior of this constructor when the given bytes are not valid in the default charset is unspecified. The java.nio.charset.CharsetDecoder class should be used when more control over the decoding process is required.",
-        "since": "1.1",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "bytes",
-            "doc": "The bytes to be decoded into characters"
-          },
-          {
-            "name": "offset",
-            "doc": "The index of the first byte to decode"
-          },
-          {
-            "name": "length",
-            "doc": "The number of bytes to decode"
-          }
-        ],
-        "returns": null,
-        "throws": [
-          {
-            "type": "IndexOutOfBoundsException",
-            "doc": "If the offset and the length arguments index characters outside the bounds of the bytes array"
-          }
-        ]
-      },
       "String-String": {
         "kind": "constructor",
         "name": "String",
@@ -20456,13 +20456,13 @@
         "signature": "public String(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Constructs a new String by decoding the specified array of bytes using the platform's default charset. The length of the new String is a function of the charset, and hence may not be equal to the length of the byte array. <p> The behavior of this constructor when the given bytes are not valid in the default charset is unspecified. The java.nio.charset.CharsetDecoder class should be used when more control over the decoding process is required.",
-        "since": "1.1",
-        "since_inherited": false,
+        "summary_en": "Initializes a newly created String object so that it represents the same sequence of characters as the argument; in other words, the newly created string is a copy of the argument string. Unless an explicit copy of original is needed, use of this constructor is unnecessary since Strings are immutable.",
+        "since": "1.0",
+        "since_inherited": true,
         "param_docs": [
           {
-            "name": "bytes",
-            "doc": "The bytes to be decoded into characters"
+            "name": "original",
+            "doc": "A String"
           }
         ],
         "returns": null,
@@ -20516,9 +20516,9 @@
         "signature": "public static final Comparator<String> CASE_INSENSITIVE_ORDER",
         "returns_type": "Comparator<String>",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "A Comparator that orders String objects as by compareToIgnoreCase. This comparator is serializable. <p> Note that this Comparator does <em>not</em> take locale into account, and will result in an unsatisfactory ordering for certain locales. The java.text package provides <em>Collators</em> to allow locale-sensitive ordering.",
+        "since": "1.2",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -21882,16 +21882,16 @@
         "signature": "public static String valueOf(char[])",
         "returns_type": "String",
         "static": true,
-        "summary_en": "Returns the string representation of the Object argument.",
+        "summary_en": "Returns the string representation of the char array argument. The contents of the character array are copied; subsequent modification of the character array does not affect the returned string.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "obj",
-            "doc": "an Object."
+            "name": "data",
+            "doc": "the character array."
           }
         ],
-        "returns": "if the argument is null, then a string equal to \"null\"; otherwise, the value of obj.toString() is returned.",
+        "returns": "a String that contains the characters of the character array.",
         "throws": []
       },
       "valueOf-double": {
@@ -21962,16 +21962,16 @@
         "signature": "public static String valueOf(Object)",
         "returns_type": "String",
         "static": true,
-        "summary_en": "Returns the string representation of the char array argument. The contents of the character array are copied; subsequent modification of the character array does not affect the returned string.",
+        "summary_en": "Returns the string representation of the Object argument.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "data",
-            "doc": "the character array."
+            "name": "obj",
+            "doc": "an Object."
           }
         ],
-        "returns": "a String that contains the characters of the character array.",
+        "returns": "if the argument is null, then a string equal to \"null\"; otherwise, the value of obj.toString() is returned.",
         "throws": []
       },
       "valueOf-long": {
@@ -22115,16 +22115,11 @@
         "signature": "public StringBuffer append(boolean)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "Appends the specified StringBuffer to this sequence. <p> The characters of the StringBuffer argument are appended, in order, to the contents of this StringBuffer, increasing the length of this StringBuffer by the length of the argument. If sb is null, then the four characters \"null\" are appended to this StringBuffer. <p> Let <i>n</i> be the length of the old character sequence, the one contained in the StringBuffer just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument sb. <p> This method synchronizes on this, the destination object, but does not synchronize on the source (sb).",
-        "since": "1.4",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "sb",
-            "doc": "the StringBuffer to append."
-          }
-        ],
-        "returns": "a reference to this object.",
+        "summary_en": "",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
         "throws": []
       },
       "append-char": {
@@ -22136,8 +22131,8 @@
         "returns_type": "StringBuffer",
         "static": false,
         "summary_en": "",
-        "since": "1.8",
-        "since_inherited": false,
+        "since": "1.0",
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -22150,16 +22145,11 @@
         "signature": "public StringBuffer append(char[])",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "Appends the specified CharSequence to this sequence. <p> The characters of the CharSequence argument are appended, in order, increasing the length of this sequence by the length of the argument. <p>The result of this method is exactly the same as if it were an invocation of this.append(s, 0, s.length()); <p>This method synchronizes on this, the destination object, but does not synchronize on the source (s). <p>If s is null, then the four characters \"null\" are appended.",
-        "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "s",
-            "doc": "the CharSequence to append."
-          }
-        ],
-        "returns": "a reference to this object.",
+        "summary_en": "",
+        "since": "1.0",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
         "throws": []
       },
       "append-double": {
@@ -22215,13 +22205,17 @@
         "signature": "public StringBuffer append(CharSequence)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
-        "since_from": "java.lang.AbstractStringBuilder"
+        "summary_en": "Appends the specified CharSequence to this sequence. <p> The characters of the CharSequence argument are appended, in order, increasing the length of this sequence by the length of the argument. <p>The result of this method is exactly the same as if it were an invocation of this.append(s, 0, s.length()); <p>This method synchronizes on this, the destination object, but does not synchronize on the source (s). <p>If s is null, then the four characters \"null\" are appended.",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the CharSequence to append."
+          }
+        ],
+        "returns": "a reference to this object.",
+        "throws": []
       },
       "append-Object": {
         "kind": "method",
@@ -22261,13 +22255,17 @@
         "signature": "public StringBuffer append(StringBuffer)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
-        "since_from": "java.lang.AbstractStringBuilder"
+        "summary_en": "Appends the specified StringBuffer to this sequence. <p> The characters of the StringBuffer argument are appended, in order, to the contents of this StringBuffer, increasing the length of this StringBuffer by the length of the argument. If sb is null, then the four characters \"null\" are appended to this StringBuffer. <p> Let <i>n</i> be the length of the old character sequence, the one contained in the StringBuffer just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument sb. <p> This method synchronizes on this, the destination object, but does not synchronize on the source (sb).",
+        "since": "1.4",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "sb",
+            "doc": "the StringBuffer to append."
+          }
+        ],
+        "returns": "a reference to this object.",
+        "throws": []
       },
       "append-long": {
         "kind": "method",
@@ -23087,16 +23085,11 @@
         "signature": "public StringBuilder append(boolean)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "Appends the specified StringBuffer to this sequence. <p> The characters of the StringBuffer argument are appended, in order, to this sequence, increasing the length of this sequence by the length of the argument. If sb is null, then the four characters \"null\" are appended to this sequence. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument sb.",
+        "summary_en": "",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "sb",
-            "doc": "the StringBuffer to append."
-          }
-        ],
-        "returns": "a reference to this object.",
+        "param_docs": [],
+        "returns": null,
         "throws": []
       },
       "append-char": {
@@ -23228,11 +23221,16 @@
         "signature": "public StringBuilder append(StringBuffer)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified StringBuffer to this sequence. <p> The characters of the StringBuffer argument are appended, in order, to this sequence, increasing the length of this sequence by the length of the argument. If sb is null, then the four characters \"null\" are appended to this sequence. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument sb.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "sb",
+            "doc": "the StringBuffer to append."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "since_from": "java.lang.AbstractStringBuilder"
       },
@@ -25469,16 +25467,16 @@
         "name": "State",
         "slug": "State",
         "params": "",
-        "signature": "public static final enum State",
+        "signature": "public static enum State",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "A thread state. A thread can be in one of the following states: <ul> <li>#NEW<br> A thread that has not yet started is in this state. </li> <li>#RUNNABLE<br> A thread executing in the Java virtual machine is in this state. </li> <li>#BLOCKED<br> A thread that is blocked waiting for a monitor lock is in this state. </li> <li>#WAITING<br> A thread that is waiting indefinitely for another thread to perform a particular action is in this state. </li> <li>#TIMED_WAITING<br> A thread that is waiting for another thread to perform an action for up to a specified waiting time is in this state. </li> <li>#TERMINATED<br> A thread that has exited is in this state. </li> </ul> <p> A thread can be in only one state at a given point in time. These states are virtual machine states which do not reflect any operating system thread states.",
+        "since": "1.5",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum State"
+        "declaration": "public static enum State"
       },
       "UncaughtExceptionHandler": {
         "kind": "nested",
@@ -25488,9 +25486,9 @@
         "signature": "public static interface UncaughtExceptionHandler",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Interface for handlers invoked when a <tt>Thread</tt> abruptly terminates due to an uncaught exception. <p>When a thread is about to terminate due to an uncaught exception the Java Virtual Machine will query the thread for its <tt>UncaughtExceptionHandler</tt> using #getUncaughtExceptionHandler and will invoke the handler's <tt>uncaughtException</tt> method, passing the thread and the exception as arguments. If a thread has not had its <tt>UncaughtExceptionHandler</tt> explicitly set, then its <tt>ThreadGroup</tt> object acts as its <tt>UncaughtExceptionHandler</tt>. If the <tt>ThreadGroup</tt> object has no special requirements for dealing with the exception, it can forward the invocation to the handler.",
+        "since": "1.5",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -25667,31 +25665,6 @@
         "signature": "public int enumerate(ThreadGroup[])",
         "returns_type": "int",
         "static": false,
-        "summary_en": "Copies into the specified array every active thread in this thread group and its subgroups. <p> An invocation of this method behaves in exactly the same way as the invocation <blockquote> enumerate(list, true) </blockquote>",
-        "since": "1.0",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "list",
-            "doc": "an array into which to put the list of threads"
-          }
-        ],
-        "returns": "the number of threads put into the array",
-        "throws": [
-          {
-            "type": "SecurityException",
-            "doc": "if checkAccess determines that the current thread cannot access this thread group"
-          }
-        ]
-      },
-      "enumerate-Thread": {
-        "kind": "method",
-        "name": "enumerate",
-        "slug": "enumerate-Thread",
-        "params": "Thread[]",
-        "signature": "public int enumerate(Thread[])",
-        "returns_type": "int",
-        "static": false,
         "summary_en": "Copies into the specified array references to every active subgroup in this thread group and its subgroups. <p> An invocation of this method behaves in exactly the same way as the invocation <blockquote> enumerate(list, true) </blockquote>",
         "since": "1.0",
         "since_inherited": false,
@@ -25709,25 +25682,21 @@
           }
         ]
       },
-      "enumerate-ThreadGroup-boolean": {
+      "enumerate-Thread": {
         "kind": "method",
         "name": "enumerate",
-        "slug": "enumerate-ThreadGroup-boolean",
-        "params": "ThreadGroup[], boolean",
-        "signature": "public int enumerate(ThreadGroup[], boolean)",
+        "slug": "enumerate-Thread",
+        "params": "Thread[]",
+        "signature": "public int enumerate(Thread[])",
         "returns_type": "int",
         "static": false,
-        "summary_en": "Copies into the specified array every active thread in this thread group. If recurse is true, this method recursively enumerates all subgroups of this thread group and references to every active thread in these subgroups are also included. If the array is too short to hold all the threads, the extra threads are silently ignored. <p> An application might use the activeCount method to get an estimate of how big the array should be, however <i>if the array is too short to hold all the threads, the extra threads are silently ignored.</i> If it is critical to obtain every active thread in this thread group, the caller should verify that the returned int value is strictly less than the length of list. <p> Due to the inherent race condition in this method, it is recommended that the method only be used for debugging and monitoring purposes.",
+        "summary_en": "Copies into the specified array every active thread in this thread group and its subgroups. <p> An invocation of this method behaves in exactly the same way as the invocation <blockquote> enumerate(list, true) </blockquote>",
         "since": "1.0",
         "since_inherited": false,
         "param_docs": [
           {
             "name": "list",
             "doc": "an array into which to put the list of threads"
-          },
-          {
-            "name": "recurse",
-            "doc": "if true, recursively enumerate all subgroups of this thread group"
           }
         ],
         "returns": "the number of threads put into the array",
@@ -25738,12 +25707,12 @@
           }
         ]
       },
-      "enumerate-Thread-boolean": {
+      "enumerate-ThreadGroup-boolean": {
         "kind": "method",
         "name": "enumerate",
-        "slug": "enumerate-Thread-boolean",
-        "params": "Thread[], boolean",
-        "signature": "public int enumerate(Thread[], boolean)",
+        "slug": "enumerate-ThreadGroup-boolean",
+        "params": "ThreadGroup[], boolean",
+        "signature": "public int enumerate(ThreadGroup[], boolean)",
         "returns_type": "int",
         "static": false,
         "summary_en": "Copies into the specified array references to every active subgroup in this thread group. If recurse is true, this method recursively enumerates all subgroups of this thread group and references to every active thread group in these subgroups are also included. <p> An application might use the activeGroupCount method to get an estimate of how big the array should be, however <i>if the array is too short to hold all the thread groups, the extra thread groups are silently ignored.</i> If it is critical to obtain every active subgroup in this thread group, the caller should verify that the returned int value is strictly less than the length of list. <p> Due to the inherent race condition in this method, it is recommended that the method only be used for debugging and monitoring purposes.",
@@ -25760,6 +25729,35 @@
           }
         ],
         "returns": "the number of thread groups put into the array",
+        "throws": [
+          {
+            "type": "SecurityException",
+            "doc": "if checkAccess determines that the current thread cannot access this thread group"
+          }
+        ]
+      },
+      "enumerate-Thread-boolean": {
+        "kind": "method",
+        "name": "enumerate",
+        "slug": "enumerate-Thread-boolean",
+        "params": "Thread[], boolean",
+        "signature": "public int enumerate(Thread[], boolean)",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "Copies into the specified array every active thread in this thread group. If recurse is true, this method recursively enumerates all subgroups of this thread group and references to every active thread in these subgroups are also included. If the array is too short to hold all the threads, the extra threads are silently ignored. <p> An application might use the activeCount method to get an estimate of how big the array should be, however <i>if the array is too short to hold all the threads, the extra threads are silently ignored.</i> If it is critical to obtain every active thread in this thread group, the caller should verify that the returned int value is strictly less than the length of list. <p> Due to the inherent race condition in this method, it is recommended that the method only be used for debugging and monitoring purposes.",
+        "since": "1.0",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "list",
+            "doc": "an array into which to put the list of threads"
+          },
+          {
+            "name": "recurse",
+            "doc": "if true, recursively enumerate all subgroups of this thread group"
+          }
+        ],
+        "returns": "the number of threads put into the array",
         "throws": [
           {
             "type": "SecurityException",

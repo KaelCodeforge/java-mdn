@@ -10,7 +10,7 @@ compat: java.lang.Thread#State
 ## 语法
 
 ```java
-public static final enum State
+public static enum State
 ```
 
 ## 描述

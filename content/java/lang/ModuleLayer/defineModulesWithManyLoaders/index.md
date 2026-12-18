@@ -8,18 +8,18 @@ compat: java.lang.ModuleLayer#defineModulesWithManyLoaders
 `ModuleLayer` 的 **`defineModulesWithManyLoaders`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，并为**每个模块各创建一个 `ClassLoader`**，把这些模块分别定义到各自的类加载器里；每个新建类加载器的父加载器都是传入的 `parentLoader`。
 
 ```java
-public ModuleLayer defineModulesWithManyLoaders(java.lang.module.Configuration cf, ClassLoader parentLoader)
-public static ModuleLayer.Controller defineModulesWithManyLoaders(java.lang.module.Configuration cf, java.util.List<java.lang.ModuleLayer> parentLayers, ClassLoader parentLoader)
+public ModuleLayer defineModulesWithManyLoaders(java.lang.module.Configuration configuration, ClassLoader parentLoader)
+public static ModuleLayer.Controller defineModulesWithManyLoaders(java.lang.module.Configuration configuration, java.util.List<java.lang.ModuleLayer> parentLayers, ClassLoader parentLoader)
 ```
 
-两个重载的关系：实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModulesWithManyLoaders(cf, List.of(thisLayer), parentLoader).layer()`；静态重载可以指定多个父层，并返回 `ModuleLayer.Controller`。
+两个重载的关系：实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModulesWithManyLoaders(configuration, List.of(thisLayer), parentLoader).layer()`；静态重载可以指定多个父层，并返回 `ModuleLayer.Controller`。
 
 这些类加载器从模块装载类时实现**直接委托**：`loadClass` 根据类的包名把它映射到模块，再委托给拥有该模块的类加载器，找不到就抛 `ClassNotFoundException`；类不属于任何模块时委托给父加载器。查找资源（`getResource`、`getResources` 等）时，先在类加载器所对应的模块里查找，再搜索父加载器。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>cf</code></dt>
+<dt><code>configuration</code></dt>
 <dd>新层的 <code>Configuration</code>，其中的模块将被定义到虚拟机。</dd>
 <dt><code>parentLoader</code></dt>
 <dd>本方法创建的每个类加载器的父加载器；传 <code>null</code> 表示引导类加载器。</dd>

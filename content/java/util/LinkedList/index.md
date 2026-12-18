@@ -16,7 +16,7 @@ public class LinkedList<E> extends java.util.AbstractSequentialList<E>
         implements java.util.List<E>, java.util.Deque<E>, Cloneable, java.io.Serializable
 ```
 
-所有操作的行为都与双向链表的预期一致。需要按索引访问链表的操作（如 {Jref java.util.LinkedList#get}、{Jref java.util.LinkedList#add-int-T}）会从链表头或链表尾开始遍历，选择离指定下标较近的一端，所以下标越靠近两端访问越快；顺序遍历整条链表则应当使用迭代器或 for-each。
+所有操作的行为都与双向链表的预期一致。需要按索引访问链表的操作（如 {{Jref java.util.LinkedList#get}}、{{Jref java.util.LinkedList#add-int-T}}）会从链表头或链表尾开始遍历，选择离指定下标较近的一端，所以下标越靠近两端访问越快；顺序遍历整条链表则应当使用迭代器或 for-each。
 
 **这个实现不是同步的。** 如果多个线程并发访问一条链表，并且至少有一个线程在结构上修改了它（结构修改指任何增加或删除一个或多个元素的操作；仅仅设置元素的值不算结构修改），就必须在外部做同步。通常的做法是对某个自然封装了这条链表的对象加锁。如果没有这样的对象，应当用 `Collections.synchronizedList` 把链表包装起来，并且最好在创建时就完成包装，以免不小心对未同步的链表做了并发访问：
 
@@ -28,11 +28,11 @@ List list = Collections.synchronizedList(new LinkedList(...));
 
 常用成员可以按用途分组来看：
 
-- **构造与拷贝**：{Jref java.util.LinkedList#LinkedList} 与 {Jref java.util.LinkedList#LinkedList-Collection} 创建空表或从集合复制，{Jref java.util.LinkedList#clone} 做一层浅拷贝。
-- **作为列表增删**：{Jref java.util.LinkedList#add-T} 追加或按索引插入，{Jref java.util.LinkedList#addAll-Collection} 批量添加，{Jref java.util.LinkedList#remove-Object} 或 {Jref java.util.LinkedList#remove-int} 删除元素，{Jref java.util.LinkedList#set} 替换指定位置的元素，{Jref java.util.LinkedList#clear} 清空。
-- **作为双端队列操作两端**：{Jref java.util.LinkedList#addFirst}、{Jref java.util.LinkedList#addLast}、{Jref java.util.LinkedList#offer}、{Jref java.util.LinkedList#offerFirst}、{Jref java.util.LinkedList#offerLast} 在两端添加；{Jref java.util.LinkedList#getFirst}、{Jref java.util.LinkedList#getLast}、{Jref java.util.LinkedList#peek}、{Jref java.util.LinkedList#peekFirst}、{Jref java.util.LinkedList#peekLast}、{Jref java.util.LinkedList#element} 查看两端；{Jref java.util.LinkedList#removeFirst}、{Jref java.util.LinkedList#removeLast}、{Jref java.util.LinkedList#poll}、{Jref java.util.LinkedList#pop} 移除两端。{Jref java.util.LinkedList#push} 则相当于 `addFirst`。
-- **按下标访问与查找**：{Jref java.util.LinkedList#get}、{Jref java.util.LinkedList#getFirst}、{Jref java.util.LinkedList#getLast}，以及按值查找的 {Jref java.util.LinkedList#contains}、{Jref java.util.LinkedList#indexOf}、{Jref java.util.LinkedList#lastIndexOf}。
-- **遍历**：{Jref java.util.LinkedList#listIterator} 提供从指定位置开始的双向迭代器，{Jref java.util.LinkedList#descendingIterator} 提供从尾到头的逆序迭代器，两者都是 fail-fast 的。
+- **构造与拷贝**：{{Jref java.util.LinkedList#LinkedList}} 与 {{Jref java.util.LinkedList#LinkedList-Collection}} 创建空表或从集合复制，{{Jref java.util.LinkedList#clone}} 做一层浅拷贝。
+- **作为列表增删**：{{Jref java.util.LinkedList#add-T}} 追加或按索引插入，{{Jref java.util.LinkedList#addAll-Collection}} 批量添加，{{Jref java.util.LinkedList#remove-Object}} 或 {{Jref java.util.LinkedList#remove-int}} 删除元素，{{Jref java.util.LinkedList#set}} 替换指定位置的元素，{{Jref java.util.LinkedList#clear}} 清空。
+- **作为双端队列操作两端**：{{Jref java.util.LinkedList#addFirst}}、{{Jref java.util.LinkedList#addLast}}、{{Jref java.util.LinkedList#offer}}、{{Jref java.util.LinkedList#offerFirst}}、{{Jref java.util.LinkedList#offerLast}} 在两端添加；{{Jref java.util.LinkedList#getFirst}}、{{Jref java.util.LinkedList#getLast}}、{{Jref java.util.LinkedList#peek}}、{{Jref java.util.LinkedList#peekFirst}}、{{Jref java.util.LinkedList#peekLast}}、{{Jref java.util.LinkedList#element}} 查看两端；{{Jref java.util.LinkedList#removeFirst}}、{{Jref java.util.LinkedList#removeLast}}、{{Jref java.util.LinkedList#poll}}、{{Jref java.util.LinkedList#pop}} 移除两端。{{Jref java.util.LinkedList#push}} 则相当于 `addFirst`。
+- **按下标访问与查找**：{{Jref java.util.LinkedList#get}}、{{Jref java.util.LinkedList#getFirst}}、{{Jref java.util.LinkedList#getLast}}，以及按值查找的 {{Jref java.util.LinkedList#contains}}、{{Jref java.util.LinkedList#indexOf}}、{{Jref java.util.LinkedList#lastIndexOf}}。
+- **遍历**：{{Jref java.util.LinkedList#listIterator}} 提供从指定位置开始的双向迭代器，{{Jref java.util.LinkedList#descendingIterator}} 提供从尾到头的逆序迭代器，两者都是 fail-fast 的。
 
 使用时要记住：需要频繁按下标读写、且以读操作为主的场景，`ArrayList` 通常更合适；需要在两端频繁插入或删除，或者需要队列、栈语义（`Deque`）时，`LinkedList` 才能发挥优势。多线程并发修改时，要么在外部同步，要么使用线程安全的集合实现。
 

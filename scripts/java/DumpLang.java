@@ -165,8 +165,8 @@ public class DumpLang {
         if (Modifier.isPublic(m)) sb.append("public ");
         if (Modifier.isProtected(m)) sb.append("protected ");
         if (Modifier.isStatic(m)) sb.append("static ");
-        if (Modifier.isAbstract(m) && !n.isInterface()) sb.append("abstract ");
-        if (Modifier.isFinal(m)) sb.append("final ");
+        if (Modifier.isAbstract(m) && !n.isInterface() && !n.isEnum()) sb.append("abstract ");
+        if (Modifier.isFinal(m) && !n.isEnum()) sb.append("final ");
         String kw = n.isAnnotation() ? "@interface" : n.isInterface() ? "interface"
                 : n.isEnum() ? "enum" : "class";
         sb.append(kw).append(' ').append(n.getSimpleName());
@@ -230,8 +230,8 @@ public class DumpLang {
         List<String> out = new ArrayList<String>();
         int m = c.getModifiers();
         if (Modifier.isPublic(m)) out.add("public");
-        if (Modifier.isAbstract(m) && !c.isInterface()) out.add("abstract");
-        if (Modifier.isFinal(m)) out.add("final");
+        if (Modifier.isAbstract(m) && !c.isInterface() && !c.isEnum()) out.add("abstract");
+        if (Modifier.isFinal(m) && !c.isEnum()) out.add("final");
         return out;
     }
 

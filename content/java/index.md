@@ -33,8 +33,8 @@ title: java
 | 包 | 内容 |
 |---|---|
 | [`java.util`](./util/index.md) | 集合框架、`Scanner`、`Random`、旧的 `Date`/`Calendar`、[`Arrays`](./util/Arrays/index.md)/`Collections` |
-| `java.util.function` | 函数式接口：`Function`、`Supplier`、`Consumer`、`Predicate` |
-| `java.util.stream` | 流：`Stream`、`Collectors`、`IntStream` |
+| [`java.util.function`](./util/function/index.md) | 函数式接口：`Function`、`Supplier`、`Consumer`、`Predicate` |
+| [`java.util.stream`](./util/stream/index.md) | 流：`Stream`、`Collectors`、`IntStream` |
 | `java.util.concurrent` | 线程池、`Future`、并发容器、`CountDownLatch` 等同步器 |
 | `java.util.concurrent.atomic` | 原子变量与 `LongAdder`，CAS 的落脚点 |
 | `java.util.concurrent.locks` | `Lock`、`ReadWriteLock`、`Condition`、`StampedLock` |

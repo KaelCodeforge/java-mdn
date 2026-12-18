@@ -8,8 +8,8 @@ compat: java.util.stream.Collector#of
 用给定的 supplier、accumulator、combiner（以及可选的 finisher）函数构造一个新的 `Collector`。
 
 ```java
-public static Collector<T, A, R> of(java.util.function.Supplier<A> supplier, java.util.function.BiConsumer<A, T> consumer, java.util.function.BinaryOperator<A> function, java.util.function.Function<A, R> otherFunction, java.util.stream.Collector.Characteristics[] array)
-public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, T> consumer, java.util.function.BinaryOperator<R> function, java.util.stream.Collector.Characteristics[] array)
+public static Collector<T, A, R> of(java.util.function.Supplier<A> supplier, java.util.function.BiConsumer<A, T> accumulator, java.util.function.BinaryOperator<A> combiner, java.util.function.Function<A, R> finisher, java.util.stream.Collector.Characteristics[] characteristics)
+public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, T> accumulator, java.util.function.BinaryOperator<R> combiner, java.util.stream.Collector.Characteristics[] characteristics)
 ```
 
 ## 参数
@@ -17,14 +17,14 @@ public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, jav
 <dl class="api-list">
 <dt><code>supplier</code></dt>
 <dd>新收集器的供应函数：每次调用返回一个新的可变结果容器（相当于 {{Jref java.util.stream.Collector#supplier}}）。</dd>
-<dt><code>consumer</code></dt>
+<dt><code>accumulator</code></dt>
 <dd>新收集器的累加函数：把单个元素并入容器（相当于 {{Jref java.util.stream.Collector#accumulator}}）。</dd>
-<dt><code>function</code></dt>
+<dt><code>combiner</code></dt>
 <dd>新收集器的合并函数：并行时合并两个部分容器（相当于 {{Jref java.util.stream.Collector#combiner}}）。</dd>
-<dt><code>otherFunction</code></dt>
+<dt><code>finisher</code></dt>
 <dd>最终转换函数（即 finisher），把中间容器 <code>A</code> 转换成最终结果 <code>R</code>；只有五参数重载才有这个参数。</dd>
-<dt><code>array</code></dt>
-<dd>收集器的特性，可变参数，可以省略；只传特性参数时它紧跟在 <code>function</code>（或 <code>otherFunction</code>）之后。数组本身不能为 <code>null</code>。</dd>
+<dt><code>characteristics</code></dt>
+<dd>收集器的特性，可变参数，可以省略；只传特性参数时它紧跟在 <code>combiner</code>（或 <code>finisher</code>）之后。数组本身不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值

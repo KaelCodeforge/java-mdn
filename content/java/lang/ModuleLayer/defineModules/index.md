@@ -8,8 +8,8 @@ compat: java.lang.ModuleLayer#defineModules
 `ModuleLayer` 的 **`defineModules`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，是建层方法中最灵活的一个：由调用方提供“模块名到类加载器”的映射函数。创建层会告知虚拟机这些模块里可以加载哪些类，让虚拟机知道每个类属于哪个模块。
 
 ```java
-public static ModuleLayer.Controller defineModules(java.lang.module.Configuration value, java.util.List<java.lang.ModuleLayer> list, java.util.function.Function<java.lang.String, java.lang.ClassLoader> function)
-public ModuleLayer defineModules(java.lang.module.Configuration value, java.util.function.Function<java.lang.String, java.lang.ClassLoader> function)
+public static ModuleLayer.Controller defineModules(java.lang.module.Configuration configuration, java.util.List<java.lang.ModuleLayer> parentLayers, java.util.function.Function<java.lang.String, java.lang.ClassLoader> classLoaderFunction)
+public ModuleLayer defineModules(java.lang.module.Configuration configuration, java.util.function.Function<java.lang.String, java.lang.ClassLoader> classLoaderFunction)
 ```
 
 两个重载的关系：静态重载可以指定多个父层，并返回 `ModuleLayer.Controller` 以便在创建后调整层内模块；实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModules(cf, List.of(thisLayer), clf).layer()`。
@@ -19,11 +19,11 @@ public ModuleLayer defineModules(java.lang.module.Configuration value, java.util
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>configuration</code></dt>
 <dd>新层的 <code>Configuration</code>，其中的模块将被定义到虚拟机。</dd>
-<dt><code>list</code></dt>
+<dt><code>parentLayers</code></dt>
 <dd>静态重载的父层列表，按搜索顺序排列。给定配置的父配置必须与这些层的配置按相同的数量和顺序对应，否则抛 <code>IllegalArgumentException</code>。实例重载隐含 <code>List.of(thisLayer)</code>。</dd>
-<dt><code>function</code></dt>
+<dt><code>classLoaderFunction</code></dt>
 <dd>模块名到类加载器的映射函数，为配置里的每个模块返回定义它的类加载器。不能返回 <code>null</code> 或平台类加载器；函数自身抛出的错误或运行时异常会原样传给本方法的调用方。</dd>
 </dl>
 

@@ -217,6 +217,52 @@
         "signature": "public static Collector<T, R, R> of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics[])",
         "returns_type": "Collector<T, R, R>",
         "static": true,
+        "summary_en": "Returns a new Collector described by the given supplier, accumulator, and combiner functions. The resulting Collector has the Collector.Characteristics.IDENTITY_FINISH characteristic.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "The supplier function for the new collector"
+          },
+          {
+            "name": "accumulator",
+            "doc": "The accumulator function for the new collector"
+          },
+          {
+            "name": "combiner",
+            "doc": "The combiner function for the new collector"
+          },
+          {
+            "name": "characteristics",
+            "doc": "The collector characteristics for the new collector"
+          },
+          {
+            "name": "<T>",
+            "doc": "The type of input elements for the new collector"
+          },
+          {
+            "name": "<R>",
+            "doc": "The type of intermediate accumulation result, and final result, for the new collector"
+          }
+        ],
+        "returns": "the new Collector",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ],
+        "varargs": true
+      },
+      "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics",
+        "params": "java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[]",
+        "signature": "public static Collector<T, A, R> of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[])",
+        "returns_type": "Collector<T, A, R>",
+        "static": true,
         "summary_en": "Returns a new Collector described by the given supplier, accumulator, combiner, and finisher functions.",
         "since": "1.8",
         "since_inherited": true,
@@ -263,22 +309,6 @@
         ],
         "varargs": true
       },
-      "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics": {
-        "kind": "method",
-        "name": "of",
-        "slug": "of-Supplier-BiConsumerA-T-BinaryOperator-FunctionA-R-CollectorCharacteristics",
-        "params": "java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[]",
-        "signature": "public static Collector<T, A, R> of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics[])",
-        "returns_type": "Collector<T, A, R>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
-        "varargs": true
-      },
       "supplier": {
         "kind": "method",
         "name": "supplier",
@@ -300,16 +330,16 @@
         "name": "Characteristics",
         "slug": "Characteristics-nested",
         "params": "",
-        "signature": "public static final enum Characteristics",
+        "signature": "public static enum Characteristics",
         "returns_type": "enum",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Characteristics indicating properties of a Collector, which can be used to optimize reduction implementations.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static final enum Characteristics"
+        "declaration": "public static enum Characteristics"
       }
     }
   },
@@ -401,11 +431,36 @@
         "signature": "public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R>, java.util.function.Function<R, RR>)",
         "returns_type": "Collector<T, A, RR>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Adapts a Collector to perform an additional finishing transformation. For example, one could adapt the #toList() collector to always produce an immutable list with: <pre>List<String> people = people.stream().collect(collectingAndThen(toList(), Collections::unmodifiableList)); </pre>",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<A>",
+            "doc": "intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<R>",
+            "doc": "result type of the downstream collector"
+          },
+          {
+            "name": "<RR>",
+            "doc": "result type of the resulting collector"
+          },
+          {
+            "name": "downstream",
+            "doc": "a collector"
+          },
+          {
+            "name": "finisher",
+            "doc": "a function to be applied to the final result of the downstream collector"
+          }
+        ],
+        "returns": "a collector which performs the action of the downstream collector, followed by an additional finishing step",
         "throws": []
       },
       "counting": {
@@ -435,6 +490,34 @@
         "params": "java.util.function.Function<? super T, ? extends K>",
         "signature": "public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K>)",
         "returns_type": "Collector<T, ?, Map<K, List<T>>>",
+        "static": true,
+        "summary_en": "Returns a Collector implementing a \"group by\" operation on input elements of type T, grouping elements according to a classification function, and returning the results in a Map. <p>The classification function maps elements to some key type K. The collector produces a Map<K, List<T>> whose keys are the values resulting from applying the classification function to the input elements, and whose corresponding values are Lists containing the input elements which map to the associated key under the classification function. <p>There are no guarantees on the type, mutability, serializability, or thread-safety of the Map or List objects returned.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "classifier",
+            "doc": "the classifier function mapping input elements to keys"
+          }
+        ],
+        "returns": "a Collector implementing the group-by operation",
+        "throws": []
+      },
+      "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingBy",
+        "slug": "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, Map<K, D>>",
         "static": true,
         "summary_en": "Returns a Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned. <p>For example, to compute the set of last names of people in each city: <pre>Map<City, Set<String>> namesByCity = people.stream().collect(groupingBy(Person::getCity, mapping(Person::getLastName, toSet()))); </pre>",
         "since": "1.8",
@@ -468,21 +551,6 @@
         "returns": "a Collector implementing the cascaded group-by operation",
         "throws": []
       },
-      "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
-        "kind": "method",
-        "name": "groupingBy",
-        "slug": "groupingBy-FunctionsuperT-extendsK-CollectorsuperT-T-D",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
-        "signature": "public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
-        "returns_type": "Collector<T, ?, Map<K, D>>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
       "groupingBy-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D": {
         "kind": "method",
         "name": "groupingBy",
@@ -491,11 +559,44 @@
         "signature": "public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)",
         "returns_type": "Collector<T, ?, M>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. The Map produced by the Collector is created with the supplied factory function. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>For example, to compute the set of last names of people in each city, where the city names are sorted: <pre>Map<City, Set<String>> namesByCity = people.stream().collect(groupingBy(Person::getCity, TreeMap::new, mapping(Person::getLastName, toSet()))); </pre>",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<D>",
+            "doc": "the result type of the downstream reduction"
+          },
+          {
+            "name": "<M>",
+            "doc": "the type of the resulting Map"
+          },
+          {
+            "name": "classifier",
+            "doc": "a classifier function mapping input elements to keys"
+          },
+          {
+            "name": "downstream",
+            "doc": "a Collector implementing the downstream reduction"
+          },
+          {
+            "name": "mapFactory",
+            "doc": "a function which, when called, produces a new empty Map of the desired type"
+          }
+        ],
+        "returns": "a Collector implementing the cascaded group-by operation",
         "throws": []
       },
       "groupingByConcurrent-FunctionsuperT-extendsK": {
@@ -505,6 +606,34 @@
         "params": "java.util.function.Function<? super T, ? extends K>",
         "signature": "public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>)",
         "returns_type": "Collector<T, ?, ConcurrentMap<K, List<T>>>",
+        "static": true,
+        "summary_en": "Returns a concurrent Collector implementing a \"group by\" operation on input elements of type T, grouping elements according to a classification function. <p>This is a concurrent and unordered Collector. <p>The classification function maps elements to some key type K. The collector produces a ConcurrentMap<K, List<T>> whose keys are the values resulting from applying the classification function to the input elements, and whose corresponding values are Lists containing the input elements which map to the associated key under the classification function. <p>There are no guarantees on the type, mutability, or serializability of the Map or List objects returned, or of the thread-safety of the List objects returned.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "classifier",
+            "doc": "a classifier function mapping input elements to keys"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector implementing the group-by operation",
+        "throws": []
+      },
+      "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
+        "kind": "method",
+        "name": "groupingByConcurrent",
+        "slug": "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, D>>",
         "static": true,
         "summary_en": "Returns a concurrent Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. <p>This is a concurrent and unordered Collector. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>For example, to compute the set of last names of people in each city, where the city names are sorted: <pre>ConcurrentMap<City, Set<String>> namesByCity = people.stream().collect(groupingByConcurrent(Person::getCity, mapping(Person::getLastName, toSet()))); </pre>",
         "since": "1.8",
@@ -538,21 +667,6 @@
         "returns": "a concurrent, unordered Collector implementing the cascaded group-by operation",
         "throws": []
       },
-      "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D": {
-        "kind": "method",
-        "name": "groupingByConcurrent",
-        "slug": "groupingByConcurrent-FunctionsuperT-extendsK-CollectorsuperT-T-D",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>",
-        "signature": "public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
-        "returns_type": "Collector<T, ?, ConcurrentMap<K, D>>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
       "groupingByConcurrent-FunctionsuperT-extendsK-Supplier-CollectorsuperT-T-D": {
         "kind": "method",
         "name": "groupingByConcurrent",
@@ -561,11 +675,44 @@
         "signature": "public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K>, java.util.function.Supplier<M>, java.util.stream.Collector<? super T, A, D>)",
         "returns_type": "Collector<T, ?, M>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a concurrent Collector implementing a cascaded \"group by\" operation on input elements of type T, grouping elements according to a classification function, and then performing a reduction operation on the values associated with a given key using the specified downstream Collector. The ConcurrentMap produced by the Collector is created with the supplied factory function. <p>This is a concurrent and unordered Collector. <p>The classification function maps elements to some key type K. The downstream collector operates on elements of type T and produces a result of type D. The resulting collector produces a Map<K, D>. <p>For example, to compute the set of last names of people in each city, where the city names are sorted: <pre>ConcurrentMap<City, Set<String>> namesByCity = people.stream().collect(groupingBy(Person::getCity, ConcurrentSkipListMap::new, mapping(Person::getLastName, toSet()))); </pre>",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of the keys"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<D>",
+            "doc": "the result type of the downstream reduction"
+          },
+          {
+            "name": "<M>",
+            "doc": "the type of the resulting ConcurrentMap"
+          },
+          {
+            "name": "classifier",
+            "doc": "a classifier function mapping input elements to keys"
+          },
+          {
+            "name": "downstream",
+            "doc": "a Collector implementing the downstream reduction"
+          },
+          {
+            "name": "mapFactory",
+            "doc": "a function which, when called, produces a new empty ConcurrentMap of the desired type"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector implementing the cascaded group-by operation",
         "throws": []
       },
       "joining": {
@@ -639,11 +786,36 @@
         "signature": "public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U>, java.util.stream.Collector<? super U, A, R>)",
         "returns_type": "Collector<T, ?, R>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Adapts a Collector accepting elements of type U to one accepting elements of type T by applying a mapping function to each input element before accumulation.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<U>",
+            "doc": "type of elements accepted by downstream collector"
+          },
+          {
+            "name": "<A>",
+            "doc": "intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<R>",
+            "doc": "result type of collector"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function to be applied to the input elements"
+          },
+          {
+            "name": "downstream",
+            "doc": "a collector which will accept mapped values"
+          }
+        ],
+        "returns": "a collector which applies the mapping function to the input elements and provides the mapped results to the downstream collector",
         "throws": []
       },
       "maxBy": {
@@ -726,11 +898,32 @@
         "signature": "public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T>, java.util.stream.Collector<? super T, A, D>)",
         "returns_type": "Collector<T, ?, Map<Boolean, D>>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a Collector which partitions the input elements according to a Predicate, reduces the values in each partition according to another Collector, and organizes them into a Map<Boolean, D> whose values are the result of the downstream reduction. <p>There are no guarantees on the type, mutability, serializability, or thread-safety of the Map returned.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the downstream collector"
+          },
+          {
+            "name": "<D>",
+            "doc": "the result type of the downstream reduction"
+          },
+          {
+            "name": "predicate",
+            "doc": "a predicate used for classifying input elements"
+          },
+          {
+            "name": "downstream",
+            "doc": "a Collector implementing the downstream reduction"
+          }
+        ],
+        "returns": "a Collector implementing the cascaded partitioning operation",
         "throws": []
       },
       "reducing-BinaryOperator": {
@@ -793,11 +986,32 @@
         "signature": "public static Collector<T, ?, U> reducing(U, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
         "returns_type": "Collector<T, ?, U>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a Collector which performs a reduction of its input elements under a specified mapping function and BinaryOperator. This is a generalization of BinaryOperator) which allows a transformation of the elements before reduction.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<U>",
+            "doc": "the type of the mapped values"
+          },
+          {
+            "name": "identity",
+            "doc": "the identity value for the reduction (also, the value that is returned when there are no input elements)"
+          },
+          {
+            "name": "mapper",
+            "doc": "a mapping function to apply to each input value"
+          },
+          {
+            "name": "op",
+            "doc": "a BinaryOperator<U> used to reduce the mapped values"
+          }
+        ],
+        "returns": "a Collector implementing the map-reduce operation",
         "throws": []
       },
       "summarizingDouble": {
@@ -980,6 +1194,82 @@
         "signature": "public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
         "returns_type": "Collector<T, ?, ConcurrentMap<K, U>>",
         "static": true,
+        "summary_en": "Returns a concurrent Collector that accumulates elements into a ConcurrentMap whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), an IllegalStateException is thrown when the collection operation is performed. If the mapped keys may have duplicates, use BinaryOperator) instead.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "the mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "the mapping function to produce values"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector which collects elements into a ConcurrentMap whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to the input elements",
+        "throws": []
+      },
+      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
+        "kind": "method",
+        "name": "toConcurrentMap",
+        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
+        "signature": "public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "Collector<T, ?, ConcurrentMap<K, U>>",
+        "static": true,
+        "summary_en": "Returns a concurrent Collector that accumulates elements into a ConcurrentMap whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "a mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "a mapping function to produce values"
+          },
+          {
+            "name": "mergeFunction",
+            "doc": "a merge function, used to resolve collisions between values associated with the same key, as supplied to BiFunction)"
+          }
+        ],
+        "returns": "a concurrent, unordered Collector which collects elements into a ConcurrentMap whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
+        "throws": []
+      },
+      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
+        "kind": "method",
+        "name": "toConcurrentMap",
+        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
+        "signature": "public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
+        "returns_type": "Collector<T, ?, M>",
+        "static": true,
         "summary_en": "Returns a concurrent Collector that accumulates elements into a ConcurrentMap whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function. The ConcurrentMap is created by a provided supplier function. <p>This is a concurrent and unordered Collector.",
         "since": "1.8",
         "since_inherited": true,
@@ -1020,36 +1310,6 @@
         "returns": "a concurrent, unordered Collector which collects elements into a ConcurrentMap whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
         "throws": []
       },
-      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
-        "kind": "method",
-        "name": "toConcurrentMap",
-        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
-        "signature": "public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
-        "returns_type": "Collector<T, ?, ConcurrentMap<K, U>>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
-      "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
-        "kind": "method",
-        "name": "toConcurrentMap",
-        "slug": "toConcurrentMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
-        "signature": "public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
-        "returns_type": "Collector<T, ?, M>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
       "toList": {
         "kind": "method",
         "name": "toList",
@@ -1077,6 +1337,82 @@
         "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>",
         "signature": "public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
         "returns_type": "Collector<T, ?, Map<K, U>>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates elements into a Map whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), an IllegalStateException is thrown when the collection operation is performed. If the mapped keys may have duplicates, use BinaryOperator) instead.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "a mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "a mapping function to produce values"
+          }
+        ],
+        "returns": "a Collector which collects elements into a Map whose keys and values are the result of applying mapping functions to the input elements",
+        "throws": []
+      },
+      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
+        "kind": "method",
+        "name": "toMap",
+        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
+        "signature": "public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+        "returns_type": "Collector<T, ?, Map<K, U>>",
+        "static": true,
+        "summary_en": "Returns a Collector that accumulates elements into a Map whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function.",
+        "since": "1.8",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the input elements"
+          },
+          {
+            "name": "<K>",
+            "doc": "the output type of the key mapping function"
+          },
+          {
+            "name": "<U>",
+            "doc": "the output type of the value mapping function"
+          },
+          {
+            "name": "keyMapper",
+            "doc": "a mapping function to produce keys"
+          },
+          {
+            "name": "valueMapper",
+            "doc": "a mapping function to produce values"
+          },
+          {
+            "name": "mergeFunction",
+            "doc": "a merge function, used to resolve collisions between values associated with the same key, as supplied to BiFunction)"
+          }
+        ],
+        "returns": "a Collector which collects elements into a Map whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
+        "throws": []
+      },
+      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
+        "kind": "method",
+        "name": "toMap",
+        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
+        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
+        "signature": "public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
+        "returns_type": "Collector<T, ?, M>",
         "static": true,
         "summary_en": "Returns a Collector that accumulates elements into a Map whose keys and values are the result of applying the provided mapping functions to the input elements. <p>If the mapped keys contains duplicates (according to Object#equals(Object)), the value mapping function is applied to each equal element, and the results are merged using the provided merging function. The Map is created by a provided supplier function.",
         "since": "1.8",
@@ -1116,36 +1452,6 @@
           }
         ],
         "returns": "a Collector which collects elements into a Map whose keys are the result of applying a key mapping function to the input elements, and whose values are the result of applying a value mapping function to all input elements equal to the key and combining them using the merge function",
-        "throws": []
-      },
-      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator": {
-        "kind": "method",
-        "name": "toMap",
-        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>",
-        "signature": "public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
-        "returns_type": "Collector<T, ?, Map<K, U>>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
-      "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier": {
-        "kind": "method",
-        "name": "toMap",
-        "slug": "toMap-FunctionsuperT-extendsK-FunctionsuperT-extendsU-BinaryOperator-Supplier",
-        "params": "java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>",
-        "signature": "public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>, java.util.function.Supplier<M>)",
-        "returns_type": "Collector<T, ?, M>",
-        "static": true,
-        "summary_en": "",
-        "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
         "throws": []
       },
       "toSet": {
@@ -1853,9 +2159,9 @@
         "signature": "public static interface Builder extends java.util.function.DoubleConsumer",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A mutable builder for a DoubleStream. <p>A stream builder has a lifecycle, which starts in a building phase, during which elements can be added, and then transitions to a built phase, after which elements may not be added. The built phase begins when the #build() method is called, which creates an ordered stream whose elements are the elements that were added to the stream builder, in the order they were added.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -2627,9 +2933,9 @@
         "signature": "public static interface Builder extends java.util.function.IntConsumer",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A mutable builder for an IntStream. <p>A stream builder has a lifecycle, which starts in a building phase, during which elements can be added, and then transitions to a built phase, after which elements may not be added. The built phase begins when the #build() method is called, which creates an ordered stream whose elements are the elements that were added to the stream builder, in the order they were added.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -3385,9 +3691,9 @@
         "signature": "public static interface Builder extends java.util.function.LongConsumer",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A mutable builder for a LongStream. <p>A stream builder has a lifecycle, which starts in a building phase, during which elements can be added, and then transitions to a built phase, after which elements may not be added. The built phase begins begins when the #build() method is called, which creates an ordered stream whose elements are the elements that were added to the stream builder, in the order they were added.",
         "since": "1.8",
-        "since_inherited": true,
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -4093,10 +4399,15 @@
         "signature": "public static interface Builder<T> extends java.util.function.Consumer<T>",
         "returns_type": "interface",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A mutable builder for a Stream. This allows the creation of a Stream by generating elements individually and adding them to the Builder (without the copying overhead that comes from using an ArrayList as a temporary buffer.) <p>A stream builder has a lifecycle, which starts in a building phase, during which elements can be added, and then transitions to a built phase, after which elements may not be added. The built phase begins when the #build() method is called, which creates an ordered Stream whose elements are the elements that were added to the stream builder, in the order they were added.",
         "since": "1.8",
-        "since_inherited": true,
-        "param_docs": [],
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true,
@@ -4304,28 +4615,11 @@
         "signature": "public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean)",
         "returns_type": "Stream<T>",
         "static": true,
-        "summary_en": "Creates a new sequential or parallel Stream from a Supplier of Spliterator. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
+        "summary_en": "",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "<T>",
-            "doc": "the type of stream elements"
-          },
-          {
-            "name": "supplier",
-            "doc": "a Supplier of a Spliterator"
-          },
-          {
-            "name": "characteristics",
-            "doc": "Spliterator characteristics of the supplied Spliterator. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
-          },
-          {
-            "name": "parallel",
-            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
-          }
-        ],
-        "returns": "a new sequential or parallel Stream",
+        "param_docs": [],
+        "returns": null,
         "throws": []
       }
     }

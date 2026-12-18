@@ -26,7 +26,7 @@ public static interface Builder extends java.util.function.IntConsumer
 
 因为 `Builder` 继承了 `IntConsumer`，它可以直接当作消费 `int` 的函数式接口使用，例如把 `IntStream` 的元素喂给一个构建器；`accept(int)` 就是 `IntConsumer` 的方法，负责添加元素；`add(int)` 是默认方法，先调用 `accept` 再返回 `this`，所以可以链式调用。
 
-通常不直接 `new` 一个构建器，而是通过静态方法 {Jref java.util.stream.IntStream#builder} 获取。
+通常不直接 `new` 一个构建器，而是通过静态方法 {{Jref java.util.stream.IntStream#builder}} 获取。
 
 ## 示例
 

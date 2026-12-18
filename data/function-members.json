@@ -31,12 +31,22 @@
         "signature": "public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U>)",
         "returns_type": "BiConsumer<T, U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed BiConsumer that performs, in sequence, this operation followed by the after operation. If performing either operation throws an exception, it is relayed to the caller of the composed operation. If performing this operation throws an exception, the after operation will not be performed.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "after",
+            "doc": "the operation to perform after this operation"
+          }
+        ],
+        "returns": "a composed BiConsumer that performs in sequence this operation followed by the after operation",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       }
     }
   },
@@ -56,12 +66,26 @@
         "signature": "public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? extends V>)",
         "returns_type": "BiFunction<T, U, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed function that first applies this function to its input, and then applies the after function to the result. If evaluation of either function throws an exception, it is relayed to the caller of the composed function.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "<V>",
+            "doc": "the type of output of the after function, and of the composed function"
+          },
+          {
+            "name": "after",
+            "doc": "the function to apply after this function is applied"
+          }
+        ],
+        "returns": "a composed function that first applies this function and then applies the after function",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       },
       "apply": {
         "kind": "method",
@@ -97,12 +121,22 @@
         "signature": "public BiPredicate<T, U> and(java.util.function.BiPredicate<? super T, ? super U>)",
         "returns_type": "BiPredicate<T, U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ANDed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
       },
       "negate": {
         "kind": "method",
@@ -127,12 +161,22 @@
         "signature": "public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>)",
         "returns_type": "BiPredicate<T, U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When evaluating the composed predicate, if this predicate is true, then the other predicate is not evaluated. <p>Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "a predicate that will be logically-ORed with this predicate"
+          }
+        ],
+        "returns": "a composed predicate that represents the short-circuiting logical OR of this predicate and the other predicate",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if other is null"
+          }
+        ]
       },
       "test": {
         "kind": "method",
@@ -676,12 +720,26 @@
         "signature": "public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V>)",
         "returns_type": "Function<T, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed function that first applies this function to its input, and then applies the after function to the result. If evaluation of either function throws an exception, it is relayed to the caller of the composed function.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "<V>",
+            "doc": "the type of output of the after function, and of the composed function"
+          },
+          {
+            "name": "after",
+            "doc": "the function to apply after this function is applied"
+          }
+        ],
+        "returns": "a composed function that first applies this function and then applies the after function",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       },
       "apply": {
         "kind": "method",
@@ -707,12 +765,26 @@
         "signature": "public Function<V, R> compose(java.util.function.Function<? super V, ? extends T>)",
         "returns_type": "Function<V, R>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a composed function that first applies the before function to its input, and then applies this function to the result. If evaluation of either function throws an exception, it is relayed to the caller of the composed function.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "<V>",
+            "doc": "the type of input to the before function, and to the composed function"
+          },
+          {
+            "name": "before",
+            "doc": "the function to apply before this function is applied"
+          }
+        ],
+        "returns": "a composed function that first applies the before function and then applies this function",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if before is null"
+          }
+        ]
       },
       "identity": {
         "kind": "method",

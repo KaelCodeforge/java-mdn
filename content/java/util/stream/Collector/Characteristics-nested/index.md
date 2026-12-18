@@ -10,7 +10,7 @@ compat: java.util.stream.Collector#Characteristics-nested
 ## 语法
 
 ```java
-public static final enum Characteristics
+public static enum Characteristics
 ```
 
 ## 描述

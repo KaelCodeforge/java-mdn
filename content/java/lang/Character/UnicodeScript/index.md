@@ -10,7 +10,7 @@ compat: java.lang.Character#UnicodeScript
 ## 语法
 
 ```java
-public static final enum UnicodeScript
+public static enum UnicodeScript
 ```
 
 ## 描述

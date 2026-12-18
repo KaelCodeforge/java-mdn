@@ -8,11 +8,11 @@ compat: java.lang.ModuleLayer#defineModulesWithOneLoader
 `ModuleLayer` 的 **`defineModulesWithOneLoader`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，并**只创建一个 `ClassLoader`**，把配置里的所有模块都定义到这个类加载器；它的父加载器是传入的 `parentLoader`。
 
 ```java
-public ModuleLayer defineModulesWithOneLoader(java.lang.module.Configuration cf, ClassLoader parentLoader)
-public static ModuleLayer.Controller defineModulesWithOneLoader(java.lang.module.Configuration cf, java.util.List<java.lang.ModuleLayer> parentLayers, ClassLoader parentLoader)
+public ModuleLayer defineModulesWithOneLoader(java.lang.module.Configuration configuration, ClassLoader parentLoader)
+public static ModuleLayer.Controller defineModulesWithOneLoader(java.lang.module.Configuration configuration, java.util.List<java.lang.ModuleLayer> parentLayers, ClassLoader parentLoader)
 ```
 
-两个重载的关系：实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModulesWithOneLoader(cf, List.of(thisLayer), parentLoader).layer()`；静态重载可以指定多个父层，并返回 `ModuleLayer.Controller`。
+两个重载的关系：实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModulesWithOneLoader(configuration, List.of(thisLayer), parentLoader).layer()`；静态重载可以指定多个父层，并返回 `ModuleLayer.Controller`。
 
 这个类加载器从模块装载类时实现**直接委托**：`loadClass` 用类的包名把它映射到模块，可能是本层（因此定义在同一个类加载器里）的模块，也可能是父层里向本层模块导出的包；随后把加载委托给拥有该模块的类加载器，找不到则抛 `ClassNotFoundException`。类不属于任何模块时委托给父加载器。查找资源（`getResource`、`getResources` 等）时，先在本层所有模块里查找，再搜索父加载器。
 
@@ -26,7 +26,7 @@ public static ModuleLayer.Controller defineModulesWithOneLoader(java.lang.module
 ## 参数
 
 <dl class="api-list">
-<dt><code>cf</code></dt>
+<dt><code>configuration</code></dt>
 <dd>新层的 <code>Configuration</code>，其中的模块将被定义到虚拟机。</dd>
 <dt><code>parentLoader</code></dt>
 <dd>本方法创建的类加载器的父加载器；传 <code>null</code> 表示引导类加载器。</dd>

@@ -48,6 +48,7 @@ FULL = {
     'expectedMaxSize': 'expectedMaximumSize', 'maxSize': 'maximumSize',
     'toffset': 'offset', 'ooffset': 'otherOffset', 'anObject': 'object', 'anArray': 'array',
     'props': 'properties',
+    'cf': 'configuration', 'clf': 'classLoaderFunction',
     'on': 'enabled', 'up': 'increasing',
 }
 

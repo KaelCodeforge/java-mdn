@@ -8,13 +8,13 @@ compat: java.util.ListResourceBundle#handleGetObject
 `handleGetObject` 是 `ListResourceBundle` 对 `ResourceBundle.handleGetObject` 的最终实现：按给定的键在本包的键值对里查找并返回值，找不到返回 `null`。
 
 ```java
-public final Object handleGetObject(String string)
+public final Object handleGetObject(String key)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>string</code></dt>
+<dt><code>key</code></dt>
 <dd>要查找的键。键为 <code>null</code> 时抛 <code>NullPointerException</code>。</dd>
 </dl>
 
@@ -28,7 +28,7 @@ public final Object handleGetObject(String string)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `string` 为 `null` | `NullPointerException` |
+| `key` 为 `null` | `NullPointerException` |
 | 首次加载时 `getContents()` 中有 `null` 键或 `null` 值 | `NullPointerException` |
 
 ## 示例

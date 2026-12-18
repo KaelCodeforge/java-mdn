@@ -81,6 +81,10 @@ def param_brief(sig_params):
     for p in parts:
         p = re.sub(r'@\w+(\([^)]*\))?', '', p).strip()
         p = re.sub(r'\bfinal\b', '', p).strip()
+        # JDK 早期源码有 `Thread list[]` 这种 C 风格数组声明
+        c_arr = re.match(r'^(.*?[\w\]>])\s+([A-Za-z_$][\w$]*)\s*((?:\[\])+)$', p)
+        if c_arr:
+            p = c_arr.group(1) + c_arr.group(3)
         p = re.sub(r'\s+\w+$', '', p).strip()
         p = re.sub(r'\s*\.\.\.\s*', '[]', p)
         out.append(p)
@@ -89,6 +93,19 @@ def param_brief(sig_params):
 
 def type_key(t):
     """类型比对用的键：去包名、去泛型、保数组维度，类型变量统一成 T"""
+    t = re.sub(r'<[^<>]*>', '', t).replace(' ', '')
+    dims = ''
+    while t.endswith('[]'):
+        dims += '[]'
+        t = t[:-2]
+    t = t.replace('$', '.').split('.')[-1]
+    if len(t) == 1 and t.isupper():
+        t = 'T'
+    return t + dims
+
+
+def _legacy_type_key(t):
+    """历史 slug 用的类型键（不改动已发布页面 URL）。"""
     t = re.sub(r'<[^<>]*>', '', t).replace(' ', '')
     dims = ''
     while t.endswith('[]'):
@@ -103,7 +120,8 @@ def type_key(t):
 def reflect_key(params):
     if not params or not params.strip():
         return []
-    return [type_key(p) for p in params.split(',')]
+    # 必须按括号深度切分：Function<? super K, ? extends V> 里的逗号不是参数分隔符
+    return [type_key(p) for p in param_brief(params)]
 
 
 def _strip_comments(s):
@@ -113,12 +131,14 @@ def _strip_comments(s):
 
 
 def _is_class_doc(text, m):
-    """这段文档注释是不是类注释：注释后、下一个注释前先出现类声明而不是方法签名。"""
+    """这段文档注释是不是顶层类注释：只有文件里第一条 javadoc，且紧跟类型声明。"""
+    first = DOC_RE.search(text)
+    if not first or first.start() != m.start():
+        return False
     nxt = text.find('/**', m.end())
     tail = _strip_comments(text[m.end():min(nxt if nxt != -1 else len(text), m.end() + 800)])
-    decl = re.search(r'(?:^|\s)(?:@interface|class|interface|enum)\s+\w+', tail)
-    sig = SIG_RE.search(tail)
-    return decl is not None and (sig is None or decl.start() < sig.start())
+    head = re.split(r'[;={}(]', tail, 1)[0]
+    return re.search(r'(?:^|\s)(?:@interface|class|interface|enum)\s+\w+', head) is not None
 
 
 def _after_doc(text, m, limit):
@@ -128,6 +148,13 @@ def _after_doc(text, m, limit):
     if nxt != -1 and nxt < end:
         end = nxt
     return text[m.end():end]
+
+
+def slug_key(params):
+    """URL slug 用的参数类型键：沿用历史分隔方式，保证已发布页面地址不变。"""
+    if not params or not params.strip():
+        return []
+    return [_legacy_type_key(p) for p in params.split(',')]
 
 
 def docs_from_source(text):
@@ -227,7 +254,7 @@ def slugs(titles):
         if counts[name] == 1:
             slug = name
         else:
-            keys = [k.replace('[]', '') for k in reflect_key(params)]
+            keys = [k.replace('[]', '') for k in slug_key(params)]
             slug = '-'.join([name] + keys) if keys else name
         slug = re.sub(r'[^A-Za-z0-9_\-]', '', slug)
         base, i = slug, 2
@@ -268,18 +295,30 @@ def list_types(packages, home=JDK8_HOME):
 
 
 def find_doc(docs, used, name, key):
-    """把反射出来的成员和源码里的文档对上：先比类型键，退一步只比参数个数"""
+    """把反射出来的成员和源码里的文档对上：只按类型键精确匹配，不按参数个数瞎配。"""
     for i, (n, k, doc) in enumerate(docs):
         if i in used or n != name:
             continue
         if k == key:
             return i, doc
-    for i, (n, k, doc) in enumerate(docs):
-        if i in used or n != name:
-            continue
-        if len(k) == len(key):
-            return i, doc
     return -1, None
+
+
+def find_type_doc(text, name):
+    """嵌套类型的 javadoc：注释后紧跟 `class NAME` / `interface NAME` / `enum NAME` 等声明。"""
+    pat = re.compile(r'(?:^|\s)(?:@interface|class|interface|enum)\s+%s\b' % re.escape(name))
+    for m in DOC_RE.finditer(text):
+        if _is_class_doc(text, m):
+            continue
+        tail = _strip_comments(_after_doc(text, m, 800))
+        stop = re.search(r'[;={]', tail)
+        head = tail[:stop.start()] if stop else tail
+        if '(' in head:
+            continue
+        head = re.sub(r'@\w+(?:\([^)]*\))?', ' ', head)
+        if pat.search(head):
+            return strip_tags(m.group(0))
+    return None
 
 
 def find_field_doc(text, name):
@@ -348,7 +387,7 @@ def build_members(info, text, class_since, home=JDK8_HOME):
         if kind == 'field':
             doc_text = find_field_doc(text, name)
         elif kind == 'nested':
-            doc_text = None          # 嵌套类型不是方法，别拿方法文档来配
+            doc_text = find_type_doc(text, name)  # 嵌套类型用自身声明的 javadoc 取 @since
         else:
             i, doc = find_doc(docs, used, name, reflect_key(params))
             if i >= 0:

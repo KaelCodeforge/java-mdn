@@ -8,7 +8,7 @@ compat: java.util.LinkedHashMap#removeEldestEntry
 `LinkedHashMap` 的 **`removeEldestEntry`** 决定 map 是否应当移除最旧的条目。`put` 和 `putAll` 在插入新条目之后会调用本方法，给实现者提供一个在每次新增时淘汰最旧条目的机会。该策略适合把 map 当作缓存使用：允许 map 删除陈旧条目以减少内存占用。
 
 ```java
-protected boolean removeEldestEntry(java.util.Map.Entry<K, V> value)
+protected boolean removeEldestEntry(java.util.Map.Entry<K, V> eldest)
 ```
 
 本方法是 `protected` 的，默认实现只返回 `false`（因此 map 表现得像普通映射，永远不会移除最旧的元素），需要自定义淘汰策略时在子类中重写它。典型用法是限制 map 的大小：
@@ -28,7 +28,7 @@ protected boolean removeEldestEntry(Map.Entry eldest) {
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>eldest</code></dt>
 <dd>最旧的条目：对插入顺序的 map 是最久未插入的条目，对访问顺序的 map 是最久未访问的条目；也就是本方法返回 <code>true</code> 时将被移除的条目。如果触发本次调用的 <code>put</code> 或 <code>putAll</code> 之前 map 是空的，那么它就是刚刚插入的条目，即 map 只有一个条目时，最旧的条目同时也是最新的。</dd>
 </dl>
 

@@ -17,14 +17,14 @@ public interface NavigableMap<K, V> extends java.util.SortedMap<K, V>
 
 | 想找什么 | 找键 | 找键值对 |
 |---|---|---|
-| 严格小于给定键的最大键 | {Jref java.util.NavigableMap#lowerKey} | {Jref java.util.NavigableMap#lowerEntry} |
-| 小于或等于给定键的最大键 | {Jref java.util.NavigableMap#floorKey} | {Jref java.util.NavigableMap#floorEntry} |
-| 大于或等于给定键的最小键 | {Jref java.util.NavigableMap#ceilingKey} | {Jref java.util.NavigableMap#ceilingEntry} |
-| 严格大于给定键的最小键 | {Jref java.util.NavigableMap#higherKey} | {Jref java.util.NavigableMap#higherEntry} |
+| 严格小于给定键的最大键 | {{Jref java.util.NavigableMap#lowerKey}} | {{Jref java.util.NavigableMap#lowerEntry}} |
+| 小于或等于给定键的最大键 | {{Jref java.util.NavigableMap#floorKey}} | {{Jref java.util.NavigableMap#floorEntry}} |
+| 大于或等于给定键的最小键 | {{Jref java.util.NavigableMap#ceilingKey}} | {{Jref java.util.NavigableMap#ceilingEntry}} |
+| 严格大于给定键的最小键 | {{Jref java.util.NavigableMap#higherKey}} | {{Jref java.util.NavigableMap#higherEntry}} |
 
-`NavigableMap` 可以按升序或降序访问和遍历。{Jref java.util.NavigableMap#descendingMap} 返回一个「所有关系方法和方向方法的意义都被反转」的视图。升序操作和升序视图的性能通常比降序更好。`subMap`、`headMap` 和 `tailMap` 与 `SortedMap` 中的同名方法不同：它们多了描述上下界是包含还是排除的参数。任何 `NavigableMap` 的子映射（submap）都必须实现 `NavigableMap` 接口。
+`NavigableMap` 可以按升序或降序访问和遍历。{{Jref java.util.NavigableMap#descendingMap}} 返回一个「所有关系方法和方向方法的意义都被反转」的视图。升序操作和升序视图的性能通常比降序更好。`subMap`、`headMap` 和 `tailMap` 与 `SortedMap` 中的同名方法不同：它们多了描述上下界是包含还是排除的参数。任何 `NavigableMap` 的子映射（submap）都必须实现 `NavigableMap` 接口。
 
-这个接口还定义了 {Jref java.util.NavigableMap#firstEntry}、{Jref java.util.NavigableMap#pollFirstEntry}、{Jref java.util.NavigableMap#lastEntry} 和 {Jref java.util.NavigableMap#pollLastEntry}，用于返回并/或移除最小和最大的映射（如果存在），否则返回 `null`。
+这个接口还定义了 {{Jref java.util.NavigableMap#firstEntry}}、{{Jref java.util.NavigableMap#pollFirstEntry}}、{{Jref java.util.NavigableMap#lastEntry}} 和 {{Jref java.util.NavigableMap#pollLastEntry}}，用于返回并/或移除最小和最大的映射（如果存在），否则返回 `null`。
 
 返回条目的方法，其实现应当返回表示「产生那一刻映射快照」的 `Map.Entry` 对，因此通常**不支持**可选的 `Entry.setValue` 方法。不过，仍然可以通过 `put` 修改关联 map 中的映射。
 

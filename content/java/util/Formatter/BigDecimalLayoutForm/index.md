@@ -10,7 +10,7 @@ compat: java.util.Formatter#BigDecimalLayoutForm
 ## 语法
 
 ```java
-public static final enum BigDecimalLayoutForm
+public static enum BigDecimalLayoutForm
 ```
 
 ## 描述

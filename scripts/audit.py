@@ -36,6 +36,7 @@ SIG_RE = re.compile(r'```java\n(.*?)\n```', re.S)
 DT_RE = re.compile(r'<dt><code>([^<]+)</code></dt>')
 COMPAT_RE = re.compile(r'\{\{Compat\s+([^}]+)\}\}')
 JREF_RE = re.compile(r'\{\{Jref\s+([^}]+)\}\}')
+SINGLE_MACRO_RE = re.compile(r'(?<!\{)\{(?:Compat|MemberCompat|Members|Jref|Stats)\b[^}]*\}')
 VERSION_PROSE_RE = re.compile(r'(?:Java|JDK)\s*\d+(?:\.\d+)*')
 DOCTEST_RE = re.compile(r'<!--\s*doctest\s+([^\s>]+)\s*-->(.*?)<!--\s*/doctest\s*-->', re.S)
 LEFTOVER = ('待写', '<!-- javadoc(', 'draft: true')
@@ -223,6 +224,10 @@ def check_page(path, rel, is_draft, issues, stats):
     if refs and len(set(refs)) < len(slugs):
         miss = sorted(set(slugs) - set(refs))
         issues.append((rel, 'error', f'版本表少列了重载：{", ".join(miss)}'))
+
+    # 3b) 宏必须写成双花括号，单花括号会被原样渲染成文本
+    for m in SINGLE_MACRO_RE.finditer(FENCE_RE.sub('', text)):
+        issues.append((rel, 'error', f'宏少了一层花括号：{m.group(0)}'))
 
     # 4) Jref 必须能解析
     for ref in JREF_RE.findall(text):

@@ -10,7 +10,7 @@ compat: java.lang.StackWalker#Option
 ## 语法
 
 ```java
-public static final enum Option
+public static enum Option
 ```
 
 ## 描述
