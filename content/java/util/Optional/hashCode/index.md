@@ -1,28 +1,36 @@
 ---
 title: hashCode()
 compat: java.util.Optional#hashCode
-generated: true
 ---
 
 # hashCode()
 
-`Optional` 的 `hashCode` 是实例方法，不接收参数，返回 `int`。
+`Optional` 的 **`hashCode`** 返回当前值的哈希码；没有值时返回 `0`。
 
 ```java
 public int hashCode()
 ```
 
-> 规范原文：Returns the hash code value of the present value, if any, or 0 (zero) if no value is present
+有值时直接返回该值的 `hashCode()`，所以与持有相等值的 `Optional` 得到相同结果；空 `Optional` 的哈希码固定为 `0`。实现与 {{Jref java.util.Optional#equals}} 一致：两个 `Optional` 相等时它们的哈希码也相等。
 
 ## 返回值
 
-hash code value of the present value or 0 if no value is present
+有值时返回值的 `hashCode()`，没有值时返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Optional/OptionalBasics.java#hashCode-basic -->
+```java
+System.out.println("空 Optional 的 hashCode = " + Optional.<String>empty().hashCode());
+// => 空 Optional 的 hashCode = 0
+String hashValue = "abc";
+Optional<String> hashOpt = Optional.of(hashValue);
+System.out.println("有值时等于值的 hashCode = " + (hashOpt.hashCode() == hashValue.hashCode()));
+// => 有值时等于值的 hashCode = true
+System.out.println("相等的 Optional 哈希相同 = " + (Optional.of("abc").hashCode() == hashOpt.hashCode()));
+// => 相等的 Optional 哈希相同 = true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,5 @@ hash code value of the present value or 0 if no value is present
 
 ## 参见
 
-- {{Jref java.util.Optional#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Optional#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Optional#equals}} —— 两个 `Optional` 是否相等
 - [`Optional`](../index.md) —— 这个类型的全部成员

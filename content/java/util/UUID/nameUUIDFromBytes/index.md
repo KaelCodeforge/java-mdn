@@ -1,37 +1,46 @@
 ---
 title: nameUUIDFromBytes()
 compat: java.util.UUID#nameUUIDFromBytes
-generated: true
 ---
 
 # nameUUIDFromBytes()
 
-`UUID` 的 `nameUUIDFromBytes` 是静态方法，接收 1 个参数，返回 `UUID`。
+静态工厂方法，根据指定的字节数组获取一个类型 3（基于名字）的 UUID。
 
 ```java
 public static UUID nameUUIDFromBytes(byte[] name)
 ```
 
-> 规范原文：Static factory to retrieve a type 3 (name based) UUID based on the specified byte array
+实现上对字节数组计算 MD5 摘要，再把摘要的第 6 个字节高 4 位设为版本 3、第 8 个字节高 2 位设为 IETF 变体。因此这是一个**确定性**的映射：同一个字节数组在任何时候、任何机器上都得到相同的 UUID；数组内容有任何变化，结果就不同。需要随机 UUID 时用 `randomUUID()`；要按“名字空间 + 名字”生成时，调用方自行把这两部分拼进字节数组。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>A byte array to be used to construct a UUID</dd>
+<dd>用于构造 UUID 的字节数组；常用 `String.getBytes(StandardCharsets.UTF_8)` 把名字转成字节。</dd>
 </dl>
 
 ## 返回值
 
-A UUID generated from the specified array
+返回根据指定数组生成的 `UUID`，其 `version()` 为 3、`variant()` 为 2。相同字节数组总是返回相等的 UUID。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/UUID/UuidJob063.java#nameUUIDFromBytes-md5 -->
+```java
+UUID named = UUID.nameUUIDFromBytes("hello".getBytes(StandardCharsets.UTF_8));
+System.out.println("nameUUIDFromBytes(\"hello\") -> " + named);
+// => nameUUIDFromBytes("hello") -> 5d41402a-bc4b-3a76-b971-9d911017c592
+System.out.println("version -> " + named.version() + "，variant -> " + named.variant());
+// => version -> 3，variant -> 2
+UUID again = UUID.nameUUIDFromBytes("hello".getBytes(StandardCharsets.UTF_8));
+System.out.println("同样字节结果相同 -> " + named.equals(again));
+// => 同样字节结果相同 -> true
+UUID another = UUID.nameUUIDFromBytes("hellp".getBytes(StandardCharsets.UTF_8));
+System.out.println("字节不同结果不同 -> " + (!named.equals(another)));
+// => 字节不同结果不同 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +48,6 @@ A UUID generated from the specified array
 
 ## 参见
 
-- {{Jref java.util.UUID#clockSequence}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.UUID#compareTo}} —— 同类的方法，放在一起看更清楚
-- [`UUID`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.UUID#randomUUID}} —— 每次不同的随机 UUID（版本 4）
+- {{Jref java.util.UUID#version}} —— 确认生成结果属于版本 3
+- [`UUID`](../index.md) —— 这个类的全部成员

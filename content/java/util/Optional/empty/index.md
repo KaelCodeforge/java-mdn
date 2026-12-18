@@ -1,30 +1,39 @@
 ---
 title: empty()
 compat: java.util.Optional#empty
-generated: true
 ---
 
 # empty()
 
-拿一个空 Optional，全局共用，不用 new
-
-`Optional` 的 `empty` 是静态方法，不接收参数，返回 `Optional<T>`。
+`Optional` 的静态方法 **`empty`** 返回一个不包含任何值的空 `Optional` 实例。
 
 ```java
 public static Optional<T> empty()
 ```
 
-> 规范原文：Returns an empty Optional instance. No value is present for this Optional
+需要一个「明确没有值」的占位对象时用它，例如方法没有找到结果时返回 `Optional.empty()`。不要用 `==` 去和 `Optional.empty()` 的实例比较来判断某个 `Optional` 是否为空：规范并不保证每次返回的都是同一个单例，应该用 {{Jref java.util.Optional#isPresent}} 或 `equals` 判断。
 
 ## 返回值
 
-an empty Optional
+返回一个空的 `Optional<T>`，其中没有值：`isPresent()` 为 `false`，`get()` 会抛 `NoSuchElementException`。泛型参数 `<T>` 由调用处的目标类型推断，例如 `Optional.<String>empty()`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Optional/OptionalBasics.java#empty -->
+```java
+Optional<String> emptyOpt = Optional.<String>empty();
+System.out.println("isPresent = " + emptyOpt.isPresent());
+// => isPresent = false
+System.out.println("equals(Optional.empty()) = " + emptyOpt.equals(Optional.<String>empty()));
+// => equals(Optional.empty()) = true
+try {
+    emptyOpt.get();
+} catch (NoSuchElementException e) {
+    System.out.println("empty.get() 抛 " + e.getClass().getSimpleName() + ": " + e.getMessage());
+// => empty.get() 抛 NoSuchElementException: No value present
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +41,6 @@ an empty Optional
 
 ## 参见
 
-- {{Jref java.util.Optional#equals}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Optional#filter}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Optional#ofNullable}} —— 传入的值可能为 `null` 时使用
+- {{Jref java.util.Optional#isPresent}} —— 判断是否有值
 - [`Optional`](../index.md) —— 这个类型的全部成员

@@ -1,39 +1,44 @@
 ---
 title: ofNullable()
 compat: java.util.Optional#ofNullable
-generated: true
 ---
 
 # ofNullable()
 
-可能为 null 时用它，null 会得到一个空 Optional
-
-`Optional` 的 `ofNullable` 是静态方法，接收 1 个参数，返回 `Optional<T>`。
+`Optional` 的静态方法 **`ofNullable`** 在值为非 `null` 时返回描述该值的 `Optional`，为 `null` 时返回空的 `Optional`。
 
 ```java
 public static Optional<T> ofNullable(T value)
 ```
 
-> 规范原文：Returns an Optional describing the specified value, if non-null, otherwise returns an empty Optional
+它是 {{Jref java.util.Optional#of}} 的安全版本：接受可能为 `null` 的输入，把 `null` 统一转成「没有值」，不会抛异常。适合包装外部传入、可能缺失的参数或返回值。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the possibly-null value to describe</dd>
+<dd>可能为 <code>null</code> 的值；泛型参数 <code>T</code> 由这个值的类型推断。</dd>
 </dl>
 
 ## 返回值
 
-an Optional with a present value if the specified value is non-null, otherwise an empty Optional
+`value` 非 `null` 时返回包含该值的 `Optional<T>`；`value` 为 `null` 时返回一个空的 `Optional<T>`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Optional/OptionalBasics.java#ofNullable-basic -->
+```java
+Optional<String> nullablePresent = Optional.ofNullable("abc");
+Optional<String> nullValue = Optional.ofNullable((String) null);
+Optional<String> nullableEmpty = Optional.<String>empty();
+System.out.println("非 null: isPresent = " + nullablePresent.isPresent() + ", get() = " + nullablePresent.get());
+// => 非 null: isPresent = true, get() = abc
+System.out.println("null: isPresent = " + nullValue.isPresent());
+// => null: isPresent = false
+System.out.println("null 得到的就是空 Optional = " + nullValue.equals(nullableEmpty));
+// => null 得到的就是空 Optional = true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +46,6 @@ an Optional with a present value if the specified value is non-null, otherwise a
 
 ## 参见
 
-- {{Jref java.util.Optional#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Optional#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Optional#of}} —— 确定非 `null` 时使用，传 `null` 会抛异常
+- {{Jref java.util.Optional#empty}} —— 直接构造空 `Optional`
 - [`Optional`](../index.md) —— 这个类型的全部成员

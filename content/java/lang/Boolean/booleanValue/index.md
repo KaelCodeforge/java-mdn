@@ -1,28 +1,35 @@
 ---
 title: booleanValue()
 compat: java.lang.Boolean#booleanValue
-generated: true
 ---
 
 # booleanValue()
 
-`Boolean` 的 `booleanValue` 是实例方法，不接收参数，返回 `boolean`。
+`booleanValue()` 返回这个 `Boolean` 对象所包装的基本类型 `boolean` 值。它与 `valueOf(boolean)` 互逆；在需要拆箱（把 `Boolean` 当 `boolean` 用）时，编译器自动插入的也正是这个方法。
 
 ```java
 public boolean booleanValue()
 ```
 
-> 规范原文：Returns the value of this Boolean object as a boolean primitive
-
 ## 返回值
 
-the primitive boolean value of this object
+返回 `boolean`：`Boolean.TRUE.booleanValue()` 为 `true`，`Boolean.FALSE.booleanValue()` 为 `false`。返回值来自对象创建时保存的值，与调用多少次无关；如果 `Boolean` 引用本身是 `null`，调用实例方法会抛 `NullPointerException`（自动拆箱同理）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Boolean/BooleanJob060.java#booleanValue-basic -->
+```java
+Boolean truthy = Boolean.valueOf(true);
+Boolean falsy = Boolean.valueOf(false);
+boolean a = truthy.booleanValue();
+System.out.println("TRUE 拆箱: " + a);
+// => TRUE 拆箱: true
+System.out.println("FALSE 拆箱: " + falsy.booleanValue());
+// => FALSE 拆箱: false
+System.out.println("拆箱结果与解析一致: " + (Boolean.parseBoolean("TrUe") == truthy.booleanValue()));
+// => 拆箱结果与解析一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,6 @@ the primitive boolean value of this object
 
 ## 参见
 
-- {{Jref java.lang.Boolean#compare}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Boolean#compareTo}} —— 同类的方法，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#valueOf}}: 把 `boolean` 包装成 `Boolean`
+- {{Jref java.lang.Boolean#parseBoolean}}: 从字符串得到基本类型 `boolean`
+- [`Boolean`](../index.md): 这个类型的全部成员

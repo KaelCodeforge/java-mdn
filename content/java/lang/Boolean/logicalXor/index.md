@@ -1,39 +1,43 @@
 ---
 title: logicalXor()
 compat: java.lang.Boolean#logicalXor
-generated: true
 ---
 
 # logicalXor()
 
-`Boolean` 的 `logicalXor` 是静态方法，接收 2 个参数，返回 `boolean`。
+`logicalXor(boolean, boolean)` 对两个 `boolean` 操作数应用逻辑异或运算并返回结果，等价于 `value ^ other`：当且仅当两个操作数不同时结果为 `true`。它把运算符封装成静态方法，可以当作方法引用传给 `BinaryOperator<Boolean>` 这类函数式接口。
 
 ```java
 public static boolean logicalXor(boolean value, boolean other)
 ```
 
-> 规范原文：Returns the result of applying the logical XOR operator to the specified boolean operands
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first operand</dd>
+<dd>第一个操作数。</dd>
 <dt><code>other</code></dt>
-<dd>the second operand</dd>
+<dd>第二个操作数。</dd>
 </dl>
 
 ## 返回值
 
-the logical XOR of a and b
+返回 `boolean`：两个操作数一个为 `true`、另一个为 `false` 时返回 `true`；两个都为 `true` 或都为 `false` 时返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Boolean/BooleanJob060.java#logicalXor-truth-table -->
+```java
+System.out.println("false ^ false -> " + Boolean.logicalXor(false, false));
+// => false ^ false -> false
+System.out.println("false ^ true  -> " + Boolean.logicalXor(false, true));
+// => false ^ true  -> true
+System.out.println("true  ^ false -> " + Boolean.logicalXor(true, false));
+// => true  ^ false -> true
+System.out.println("true  ^ true  -> " + Boolean.logicalXor(true, true));
+// => true  ^ true  -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +45,6 @@ the logical XOR of a and b
 
 ## 参见
 
-- {{Jref java.lang.Boolean#booleanValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Boolean#compare}} —— 同类的方法，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#logicalAnd}}: 逻辑与运算
+- {{Jref java.lang.Boolean#logicalOr}}: 逻辑或运算
+- [`Boolean`](../index.md): 这个类型的全部成员

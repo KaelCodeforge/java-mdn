@@ -1,28 +1,39 @@
 ---
 title: isEmpty()
 compat: java.util.Set#isEmpty
-generated: true
 ---
 
 # isEmpty()
 
-判断集合是不是空的
-
-`Set` 的 `isEmpty` 是实例方法，不接收参数，返回 `boolean`。
+如果这个 set 不包含任何元素，返回 `true`。
 
 ```java
 public abstract boolean isEmpty()
 ```
 
+它等价于 `size() == 0`，但语义更直接，读起来也更清楚。
+
 ## 返回值
 
-返回 `boolean`。
+这个 set 不包含元素时返回 `true`，否则返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Set/SetJob063.java#isEmpty-basic -->
+```java
+Set<String> emptySet = new LinkedHashSet<String>();
+System.out.println("新建 isEmpty -> " + emptySet.isEmpty());
+// => 新建 isEmpty -> true
+emptySet.add("x");
+System.out.println("add 之后 isEmpty -> " + emptySet.isEmpty());
+// => add 之后 isEmpty -> false
+emptySet.remove("x");
+System.out.println("remove 之后 isEmpty -> " + emptySet.isEmpty());
+// => remove 之后 isEmpty -> true
+System.out.println("与 size() == 0 一致 -> " + (emptySet.size() == 0));
+// => 与 size() == 0 一致 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ public abstract boolean isEmpty()
 
 ## 参见
 
-- {{Jref java.util.Set#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Set#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Set`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Set#size}} —— 元素的个数
+- {{Jref java.util.Set#clear}} —— 清空全部元素
+- [`Set`](../index.md) —— 这个接口的全部成员

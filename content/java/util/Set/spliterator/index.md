@@ -1,30 +1,40 @@
 ---
 title: spliterator()
 compat: java.util.Set#spliterator
-generated: true
 ---
 
 # spliterator()
 
-拿到 Spliterator，注意 Set 这个版本是 DISTINCT 的
-
-`Set` 的 `spliterator` 是实例方法，不接收参数，返回 `Spliterator<E>`。
+创建一个遍历这个 set 中元素的 `Spliterator`。这个 `Spliterator` 会报告 `Spliterator.DISTINCT` 特征（集合的元素互不相等）。实现应当在文档中说明是否还报告其他特征值。
 
 ```java
 public Spliterator<E> spliterator()
 ```
 
-> 规范原文：Creates a Spliterator over the elements in this set. The Spliterator reports Spliterator#DISTINCT. Implementations should document the reporting of additional characteristic values
+默认实现从 set 的 `Iterator` 创建一个**延迟绑定**（late-binding）的 spliterator，它继承 set 迭代器的 fail-fast 属性；此外还报告 `Spliterator.SIZED`（实现备注中说明还会报告 `Spliterator.SUBSIZED`）。具体实现可以覆盖它，例如 `HashSet` 与 `LinkedHashSet` 会直接基于内部表创建 spliterator，同样报告 `DISTINCT` 和 `SIZED`。
 
 ## 返回值
 
-a Spliterator over the elements in this set
+返回一个遍历这个 set 元素的 `Spliterator<E>`，其特征至少包含 `Spliterator.DISTINCT`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Set/SetJob063.java#spliterator-basic -->
+```java
+Set<String> split = new LinkedHashSet<String>(Arrays.asList("a", "b", "c"));
+Spliterator<String> sp = split.spliterator();
+System.out.println("报告 DISTINCT -> " + sp.hasCharacteristics(Spliterator.DISTINCT));
+// => 报告 DISTINCT -> true
+System.out.println("报告 SIZED -> " + sp.hasCharacteristics(Spliterator.SIZED));
+// => 报告 SIZED -> true
+System.out.println("estimateSize -> " + sp.estimateSize());
+// => estimateSize -> 3
+List<String> collected = new ArrayList<String>();
+sp.forEachRemaining(collected::add);
+System.out.println("遍历结果 -> " + collected);
+// => 遍历结果 -> [a, b, c]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +42,6 @@ a Spliterator over the elements in this set
 
 ## 参见
 
-- {{Jref java.util.Set#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Set#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Set`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Set#iterator}} —— 顺序遍历的迭代器
+- `java.util.Spliterator` —— 特征常量与拆分遍历接口
+- [`Set`](../index.md) —— 这个接口的全部成员

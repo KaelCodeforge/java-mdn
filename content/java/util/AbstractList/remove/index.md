@@ -1,44 +1,63 @@
 ---
 title: remove()
 compat: java.util.AbstractList#remove
-generated: true
 ---
 
 # remove()
 
-`AbstractList` 的 `remove` 是实例方法，接收 1 个参数，返回 `E`。
+`remove(int)` 移除列表中指定位置的元素并返回被移除的元素，后续元素整体前移（索引减 1）。`AbstractList` 的默认实现**总是抛出 `UnsupportedOperationException`**；想支持删除的子类必须重写它。
 
 ```java
 public E remove(int index)
 ```
 
-> 规范原文：This implementation always throws an UnsupportedOperationException
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要移除元素的下标，合法范围是 <code>0</code> 到 <code>size() - 1</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `E`。
+返回 `E`：被移除的元素引用本身。默认实现不返回任何值，直接抛 `UnsupportedOperationException`；重写实现必须返回被删掉的那个元素。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `UnsupportedOperationException` |
-| javadoc 只列了类型，没写条件 | `IndexOutOfBoundsException` |
+| 列表不支持删除操作（默认实现总是如此） | `UnsupportedOperationException` |
+| `index < 0` 或 `index >= size()` | `IndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**重写后可正确删除**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`ArrayBacked` 重写了 `remove(int)`：在范围内返回被删元素，越界由底层列表抛出 `IndexOutOfBoundsException`；只读子类沿用默认实现，调用即抛 `UnsupportedOperationException`：
+
+<!-- doctest java/util/AbstractList/AbstractListJob060.java#remove-basic -->
+```java
+ArrayBacked<String> list = new ArrayBacked<String>(Arrays.asList("甲", "乙", "丙"));
+String removed = list.remove(1);
+System.out.println("remove(1) 返回: " + removed + "，剩余: " + list);
+// => remove(1) 返回: 乙，剩余: [甲, 丙]
+try {
+    list.remove(5);
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("remove(5) 抛: " + e.getClass().getSimpleName());
+// => remove(5) 抛: IndexOutOfBoundsException
+}
+ReadOnlyList<String> readOnly = new ReadOnlyList<String>(Arrays.asList("甲", "乙"));
+try {
+    readOnly.remove(0);
+} catch (UnsupportedOperationException e) {
+    System.out.println("只读列表 remove 抛: " + e.getClass().getSimpleName());
+// => 只读列表 remove 抛: UnsupportedOperationException
+}
+System.out.println("只读列表内容不变: " + readOnly);
+// => 只读列表内容不变: [甲, 乙]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +65,7 @@ public E remove(int index)
 
 ## 参见
 
-- {{Jref java.util.AbstractList#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractList#addAll}} —— 同类的方法，放在一起看更清楚
-- [`AbstractList`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.AbstractList#add}}: 在指定位置插入元素
+- {{Jref java.util.AbstractList#removeRange}}: 批量删除一个范围的默认实现
+- {{Jref java.util.AbstractList#iterator}}: 默认迭代器的 `remove()` 会调用本方法
+- [`AbstractList`](../index.md): 这个类型的全部成员

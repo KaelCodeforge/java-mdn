@@ -1,28 +1,38 @@
 ---
 title: TYPE
 compat: java.lang.Boolean#TYPE
-generated: true
 ---
 
 # TYPE
 
-`Boolean` 的 `TYPE` 字段，类型 `Class<Boolean>`，不可变，属于类本身。
+`Boolean.TYPE` 是表示基本类型 `boolean` 的 `Class` 对象，等价于 `boolean.class`。它的泛型参数写成 `Class<Boolean>`，是为了让使用包装类做反射或泛型编程的代码能统一处理。
 
 ```java
 public static final Class<Boolean> TYPE
 ```
 
-> 规范原文：The Boolean object corresponding to the primitive value false
-
 ## 字段值
 
-类型 `Class<Boolean>`。标记为 `final`，赋值后不再改变。
+类型 `Class<Boolean>`，声明为 `public static final`，不可变。它由 `Class.getPrimitiveClass("boolean")` 得到：
+
+- `Boolean.TYPE.getName()` 返回 `"boolean"`，`isPrimitive()` 为 `true`；
+- `Boolean.TYPE == boolean.class` 为 `true`；
+- 不要与 `Boolean.class` 混淆：后者代表包装类 `java.lang.Boolean`，`getName()` 返回 `"java.lang.Boolean"`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Boolean/BooleanJob060.java#TYPE-primitive -->
+```java
+System.out.println("Boolean.TYPE.getName()       -> " + Boolean.TYPE.getName());
+// => Boolean.TYPE.getName()       -> boolean
+System.out.println("Boolean.TYPE.isPrimitive()   -> " + Boolean.TYPE.isPrimitive());
+// => Boolean.TYPE.isPrimitive()   -> true
+System.out.println("Boolean.TYPE == boolean.class -> " + (Boolean.TYPE == boolean.class));
+// => Boolean.TYPE == boolean.class -> true
+System.out.println("Boolean.class.getName()      -> " + Boolean.class.getName());
+// => Boolean.class.getName()      -> java.lang.Boolean
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,6 @@ public static final Class<Boolean> TYPE
 
 ## 参见
 
-- {{Jref java.lang.Boolean#FALSE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Boolean#TRUE}} —— 同类的字段，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#valueOf}}: 基本值与 `Boolean` 对象的互转
+- {{Jref java.lang.Boolean#booleanValue}}: 从对象取出基本值
+- [`Boolean`](../index.md): 这个类型的全部成员

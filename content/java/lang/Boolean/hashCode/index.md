@@ -1,41 +1,57 @@
 ---
 title: hashCode()
 compat: java.lang.Boolean#hashCode
-generated: true
 ---
 
 # hashCode()
 
-`Boolean` 的 `hashCode` 是实例方法，返回 `int`，共 2 个重载。
+`hashCode` 返回 `Boolean` 的哈希码：`true` 对应整数 `1231`，`false` 对应整数 `1237`。无参实例方法把计算委托给静态重载 `hashCode(boolean)`；静态重载则可以直接对基本类型 `boolean` 计算哈希，结果与 `Boolean.hashCode()` 兼容。
 
 ```java
 public int hashCode()
 public static int hashCode(boolean value)
 ```
 
-> 规范原文：Returns a hash code for this Boolean object
-
-> 其余重载：Returns a hash code for a boolean value; compatible with Boolean.hashCode()
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to hash</dd>
+<dd>要计算哈希的 <code>boolean</code> 值，仅静态重载 <code>hashCode(boolean)</code> 接收此参数；无参实例方法使用对象自身保存的值。</dd>
 </dl>
 
 ## 返回值
 
-- the integer 1231 if this object represents true; returns the integer 1237 if this object represents false
-- a hash code value for a boolean value
+返回 `int`：值为 `true` 时返回 `1231`，值为 `false` 时返回 `1237`。两个重载对同一个布尔值返回相同的整数，因此 `equals` 为 `true` 的两个 `Boolean` 对象哈希码必然相等。
 
 ## 示例
 
-<!-- 示例待补 -->
+**实例方法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Boolean/BooleanJob060.java#hashCode-instance -->
+```java
+System.out.println("Boolean.TRUE.hashCode()  -> " + Boolean.TRUE.hashCode());
+// => Boolean.TRUE.hashCode()  -> 1231
+System.out.println("Boolean.FALSE.hashCode() -> " + Boolean.FALSE.hashCode());
+// => Boolean.FALSE.hashCode() -> 1237
+System.out.println("new Boolean(true).hashCode() 与 TRUE 相同: "
+        + (new Boolean(true).hashCode() == Boolean.TRUE.hashCode()));
+// => new Boolean(true).hashCode() 与 TRUE 相同: true
+```
+<!-- /doctest -->
+
+**静态重载**
+
+<!-- doctest java/lang/Boolean/BooleanJob060.java#hashCode-static -->
+```java
+System.out.println("Boolean.hashCode(true)  -> " + Boolean.hashCode(true));
+// => Boolean.hashCode(true)  -> 1231
+System.out.println("Boolean.hashCode(false) -> " + Boolean.hashCode(false));
+// => Boolean.hashCode(false) -> 1237
+System.out.println("与实例方法一致: "
+        + (Boolean.hashCode(true) == Boolean.TRUE.hashCode() && Boolean.hashCode(false) == Boolean.FALSE.hashCode()));
+// => 与实例方法一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +59,6 @@ public static int hashCode(boolean value)
 
 ## 参见
 
-- {{Jref java.lang.Boolean#booleanValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Boolean#compare}} —— 同类的方法，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#equals}}: 与哈希码配套的相等判断
+- {{Jref java.lang.Boolean#booleanValue}}: 取出参与哈希计算的值
+- [`Boolean`](../index.md): 这个类型的全部成员

@@ -1,31 +1,24 @@
 ---
 title: Boolean(...)
 compat: java.lang.Boolean#constructors
-generated: true
 ---
 
 # Boolean(...)
 
-`Boolean` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`Boolean` 有两个公开构造器：`Boolean(boolean)` 把基本类型 `boolean` 值包装成一个对象，`Boolean(String)` 先用 `parseBoolean` 的规则解析字符串，再把结果包装成对象。官方 javadoc 提醒：除非确实需要一个全新的实例，否则应优先使用静态工厂 `valueOf`，它通常能带来显著更好的时间和空间性能。
 
 ```java
 public Boolean(String string)
 public Boolean(boolean value)
 ```
 
-> 规范原文：Allocates a Boolean object representing the value true if the string argument is not null and is equal, ignoring case, to the string "true". Otherwise, allocate a Boolean object representing the value false. Examples: new Boolean("True") produces a Boolean object that represents true.&lt;br&gt; new Boolean("yes") produces a Boolean object that represents false
-
-> 其余重载：The value of the Boolean
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the string to be converted to a Boolean</dd>
+<dd>要转换成 <code>Boolean</code> 的字符串。仅当它非 <code>null</code> 且忽略大小写等于 <code>"true"</code> 时得到 <code>true</code>，其余情况（包括 <code>null</code> 和 <code>"yes"</code>）都得到 <code>false</code>。</dd>
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要包装的 <code>boolean</code> 值。</dd>
 </dl>
 
 ## 返回值
@@ -34,9 +27,42 @@ public Boolean(boolean value)
 
 ## 示例
 
-<!-- 示例待补 -->
+**用字符串构造**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`new Boolean("True")` 得到表示 `true` 的对象，`new Boolean("yes")` 和 `new Boolean((String) null)` 得到表示 `false` 的对象；构造器每次都创建新对象，不会复用 `TRUE` 常量：
+
+<!-- doctest java/lang/Boolean/BooleanJob060.java#constructors-String -->
+```java
+Boolean fromTrue = new Boolean("True");
+System.out.println("new Boolean(\"True\") -> " + fromTrue);
+// => new Boolean("True") -> true
+System.out.println("new Boolean(\"yes\")  -> " + new Boolean("yes"));
+// => new Boolean("yes")  -> false
+System.out.println("new Boolean((String) null) -> " + new Boolean((String) null));
+// => new Boolean((String) null) -> false
+System.out.println("与 Boolean.TRUE 同一对象: " + (fromTrue == Boolean.TRUE));
+// => 与 Boolean.TRUE 同一对象: false
+System.out.println("与 Boolean.TRUE 值相等: " + fromTrue.equals(Boolean.TRUE));
+// => 与 Boolean.TRUE 值相等: true
+```
+<!-- /doctest -->
+
+**用基本类型构造**
+
+<!-- doctest java/lang/Boolean/BooleanJob060.java#constructors-boolean -->
+```java
+Boolean fromTrue = new Boolean(true);
+Boolean fromFalse = new Boolean(false);
+System.out.println("new Boolean(true)  -> " + fromTrue);
+// => new Boolean(true)  -> true
+System.out.println("new Boolean(false) -> " + fromFalse);
+// => new Boolean(false) -> false
+System.out.println("与 valueOf(true) 同一对象: " + (fromTrue == Boolean.valueOf(true)));
+// => 与 valueOf(true) 同一对象: false
+System.out.println("与 valueOf(true) 值相等: " + fromTrue.equals(Boolean.valueOf(true)));
+// => 与 valueOf(true) 值相等: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +70,7 @@ public Boolean(boolean value)
 
 ## 参见
 
-- {{Jref java.lang.Boolean#booleanValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Boolean#compare}} —— 同类的方法，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#valueOf}}：优先使用的静态工厂，返回共享的 `TRUE` / `FALSE` 常量
+- {{Jref java.lang.Boolean#parseBoolean}}：只解析字符串、不创建对象
+- {{Jref java.lang.Boolean#booleanValue}}：取出包装的基本值
+- [`Boolean`](../index.md)：这个类型的全部成员

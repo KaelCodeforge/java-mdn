@@ -1,36 +1,44 @@
 ---
 title: get()
 compat: java.util.Optional#get
-generated: true
 ---
 
 # get()
 
-直接取值，空的时候抛 NoSuchElementException
-
-`Optional` 的 `get` 是实例方法，不接收参数，返回 `T`。
+`Optional` 的 **`get`** 在有值时返回其中包含的值，否则抛出 `NoSuchElementException`。
 
 ```java
 public T get()
 ```
 
-> 规范原文：If a value is present in this Optional, returns the value, otherwise throws NoSuchElementException
+只有确定 `Optional` 非空时才适合调用 `get`；否则应先判断或使用带默认值的 {{Jref java.util.Optional#orElse}}。想在没有值时自定义异常类型，可用 {{Jref java.util.Optional#orElseThrow}}。
 
 ## 返回值
 
-the non-null value held by this Optional
+返回其中包含的非 `null` 值（就是创建时存入的引用本身）；没有值时不会返回，而是抛异常。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if there is no value present | `NoSuchElementException` |
+| 没有值 | `NoSuchElementException`（消息 `No value present`） |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Optional/OptionalBasics.java#get-basic -->
+```java
+Optional<String> getPresent = Optional.of("有值");
+System.out.println("get() = " + getPresent.get());
+// => get() = 有值
+Optional<String> getEmpty = Optional.<String>empty();
+try {
+    getEmpty.get();
+} catch (NoSuchElementException e) {
+    System.out.println("空 Optional 调 get() 抛 " + e.getClass().getSimpleName() + ": " + e.getMessage());
+// => 空 Optional 调 get() 抛 NoSuchElementException: No value present
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -38,6 +46,7 @@ the non-null value held by this Optional
 
 ## 参见
 
-- {{Jref java.util.Optional#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Optional#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Optional#isPresent}} —— 先判断再取值
+- {{Jref java.util.Optional#orElse}} —— 空时给默认值
+- {{Jref java.util.Optional#orElseThrow}} —— 空时抛指定异常
 - [`Optional`](../index.md) —— 这个类型的全部成员

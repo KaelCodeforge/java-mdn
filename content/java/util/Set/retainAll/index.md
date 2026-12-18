@@ -1,14 +1,11 @@
 ---
 title: retainAll()
 compat: java.util.Set#retainAll
-generated: true
 ---
 
 # retainAll()
 
-只留下另一个集合里也有的元素
-
-`Set` 的 `retainAll` 是实例方法，接收 1 个参数，返回 `boolean`。
+只保留这个 set 中同时也包含在指定集合里的元素（可选操作）。换句话说，删除这个 set 中所有不在指定集合里的元素。如果指定集合本身也是一个 set，那么本次操作实际上把这个 set 修改为两个 set 的**交集**。
 
 ```java
 public abstract boolean retainAll(java.util.Collection<?> collection)
@@ -16,22 +13,44 @@ public abstract boolean retainAll(java.util.Collection<?> collection)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>包含要在此 set 中保留的元素的集合。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+如果本次调用改变了这个 set（至少删掉了一个元素），返回 `true`；所有元素都保留下来时返回 `false`。传入空集合会清空当前 set（若 set 本来就非空则返回 `true`）。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 这个 set 不支持 `retainAll` 操作 | `UnsupportedOperationException` |
+| 这个 set 中某个元素的类型与指定集合不兼容（可选） | `ClassCastException` |
+| 这个 set 包含 `null` 元素且指定集合不允许 `null` 元素（可选），或者指定集合本身为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Set/SetJob063.java#retainAll-intersect -->
+```java
+Set<String> keep = new LinkedHashSet<String>(Arrays.asList("a", "b", "c", "d"));
+System.out.println("retainAll [b, d] -> " + keep.retainAll(Arrays.asList("b", "d")) + "，结果 -> " + keep);
+// => retainAll [b, d] -> true，结果 -> [b, d]
+System.out.println("再 retainAll [b, d] -> " + keep.retainAll(Arrays.asList("b", "d")));
+// => 再 retainAll [b, d] -> false
+Set<String> inter = new LinkedHashSet<String>(Arrays.asList("a", "b", "c"));
+inter.retainAll(new LinkedHashSet<String>(Arrays.asList("b", "c", "d")));
+System.out.println("两个 Set 的交集 -> " + inter);
+// => 两个 Set 的交集 -> [b, c]
+try {
+    keep.retainAll(null);
+} catch (NullPointerException ex) {
+    System.out.println("retainAll(null) -> " + ex.getClass().getSimpleName());
+// => retainAll(null) -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +58,7 @@ public abstract boolean retainAll(java.util.Collection<?> collection)
 
 ## 参见
 
-- {{Jref java.util.Set#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Set#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Set`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Set#removeAll}} —— 差集：删掉指定集合里出现过的元素
+- {{Jref java.util.Set#addAll}} —— 并集
+- {{Jref java.util.Set#containsAll}} —— 子集判断
+- [`Set`](../index.md) —— 这个接口的全部成员

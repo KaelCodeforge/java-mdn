@@ -1,39 +1,49 @@
 ---
 title: compare()
 compat: java.lang.Boolean#compare
-generated: true
 ---
 
 # compare()
 
-`Boolean` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
+`compare(boolean, boolean)` 比较两个基本类型 `boolean` 值的大小，定义 `false` 小于 `true`。返回结果与 `Boolean.valueOf(value).compareTo(Boolean.valueOf(other))` 完全一致，适合在排序或比较器里直接使用，免去装箱。
 
 ```java
 public static int compare(boolean value, boolean other)
 ```
 
-> 规范原文：Compares two boolean values. The value returned is identical to what would be returned by: &lt;pre&gt; Boolean.valueOf(x).compareTo(Boolean.valueOf(y)) &lt;/pre&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first boolean to compare</dd>
+<dd>第一个要比较的 <code>boolean</code> 值。</dd>
 <dt><code>other</code></dt>
-<dd>the second boolean to compare</dd>
+<dd>第二个要比较的 <code>boolean</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if x == y; a value less than 0 if !x && y; and a value greater than 0 if x && !y
+返回 `int`（基本类型，不是对象）：
+
+- 两个值相等时返回 `0`；
+- 第一个为 `false`、第二个为 `true` 时返回小于 0 的数（实现为 `-1`）；
+- 第一个为 `true`、第二个为 `false` 时返回大于 0 的数（实现为 `1`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Boolean/BooleanJob060.java#compare-cases -->
+```java
+System.out.println("compare(true, true)   -> " + Boolean.compare(true, true));
+// => compare(true, true)   -> 0
+System.out.println("compare(false, false) -> " + Boolean.compare(false, false));
+// => compare(false, false) -> 0
+System.out.println("compare(false, true)  -> " + Boolean.compare(false, true));
+// => compare(false, true)  -> -1
+System.out.println("compare(true, false)  -> " + Boolean.compare(true, false));
+// => compare(true, false)  -> 1
+System.out.println("与 compareTo 一致: " + (Boolean.compare(false, true) == Boolean.valueOf(false).compareTo(Boolean.valueOf(true))));
+// => 与 compareTo 一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +51,6 @@ the value 0 if x == y; a value less than 0 if !x && y; and a value greater than 
 
 ## 参见
 
-- {{Jref java.lang.Boolean#booleanValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Boolean#compareTo}} —— 同类的方法，放在一起看更清楚
-- [`Boolean`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Boolean#compareTo}}: 实例方法版本，实现 `Comparable<Boolean>`
+- {{Jref java.lang.Boolean#equals}}: 只判断是否相等
+- [`Boolean`](../index.md): 这个类型的全部成员
