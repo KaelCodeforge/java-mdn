@@ -1,40 +1,73 @@
 ---
 title: InputMismatchException(...)
 compat: java.util.InputMismatchException#constructors
-generated: true
 ---
 
 # InputMismatchException(...)
 
-`InputMismatchException` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`InputMismatchException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把错误消息字符串保存下来供 `getMessage()` 读取。
 
 ```java
 public InputMismatchException()
 public InputMismatchException(String string)
 ```
 
-> 规范原文：Thrown by a Scanner to indicate that the token retrieved does not match the pattern for the expected type, or that the token is out of range for the expected type
-
-> 其余重载：Constructs an InputMismatchException, saving a reference to the error message string s for later retrieval by the getMessage method
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the detail message</dd>
+<dd>详细消息，保存在异常对象中供 <code>getMessage()</code> 读取；允许为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`；`Scanner` 抛出的本异常通常就是这种没有消息的形式。
+- `(String string)`：把错误消息字符串保存下来供 `getMessage()` 读取，消息允许为 `null`。
+- 两个构造器创建的异常都继承自 `NoSuchElementException`，属于非受检异常。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器：没有详细消息**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/InputMismatchException/InputMismatchExceptionDemo.java#constructors-no-arg -->
+```java
+InputMismatchException noArg = new InputMismatchException();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+System.out.println("toString()   -> " + noArg);
+// => toString()   -> java.util.InputMismatchException
+```
+<!-- /doctest -->
+
+**指定详细消息**
+
+<!-- doctest java/util/InputMismatchException/InputMismatchExceptionDemo.java#constructors-message -->
+```java
+InputMismatchException withMessage = new InputMismatchException("输入的不是整数");
+System.out.println("getMessage() -> " + withMessage.getMessage());
+// => getMessage() -> 输入的不是整数
+System.out.println("toString()   -> " + withMessage);
+// => toString()   -> java.util.InputMismatchException: 输入的不是整数
+```
+<!-- /doctest -->
+
+**消息允许为 `null`**
+
+<!-- doctest java/util/InputMismatchException/InputMismatchExceptionDemo.java#constructors-null-message -->
+```java
+InputMismatchException nullMessage = new InputMismatchException((String) null);
+System.out.println("getMessage() -> " + nullMessage.getMessage());
+// => getMessage() -> null
+System.out.println("消息允许为 null -> " + (nullMessage.getMessage() == null));
+// => 消息允许为 null -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,3 +76,5 @@ public InputMismatchException(String string)
 ## 参见
 
 - [`InputMismatchException`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- [`Scanner`](../../Scanner/index.md) —— 抛出本异常的扫描器

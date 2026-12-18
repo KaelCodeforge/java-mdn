@@ -1,31 +1,29 @@
 ---
 title: RuntimePermission(...)
 compat: java.lang.RuntimePermission#constructors
-generated: true
 ---
 
 # RuntimePermission(...)
 
-`RuntimePermission` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`RuntimePermission` 的构造器重载组，共 2 个重载：`RuntimePermission(String name)` 只指定名字，`RuntimePermission(String name, String actions)` 额外接收 `actions` 参数，但 `RuntimePermission` 没有动作列表，`actions` 当前未使用、应当传 `null`。
 
 ```java
 public RuntimePermission(String name)
 public RuntimePermission(String name, String actions)
 ```
 
-> 规范原文：This class is for runtime permissions. A RuntimePermission contains a name (also referred to as a "target name") but no actions list; you either have the named permission or you don't. &lt;P&gt; The target name is the name of the runtime permission (see below). The naming convention follows the hierarchical property naming convention. Also, an asterisk may appear at the end of the name, following…
+- `RuntimePermission(String name)`：创建指定名字的 `RuntimePermission`。名字是运行时权限的符号名，例如 `"exitVM"`、`"setFactory"` 等；星号可以出现在名字末尾、跟在 `.` 之后，或者单独出现，表示通配符匹配。
+- `RuntimePermission(String name, String actions)`：同样创建指定名字的权限；`actions` 当前未使用，应当传 `null`。
 
-> 其余重载：Creates a new RuntimePermission object with the specified name. The name is the symbolic name of the RuntimePermission, and the actions String is currently unused and should be null
+两个构造器都会校验 `name`：为 `null` 抛 `NullPointerException`，为空字符串抛 `IllegalArgumentException`。两个构造器构造出的同名权限在 `equals` 和 `hashCode` 上一致，`getActions()` 返回空字符串 `""`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>the name of the RuntimePermission</dd>
+<dd>运行时权限的名字（目标名），例如 <code>"exitVM.*"</code>、<code>"setFactory"</code>；不能为 <code>null</code> 或空字符串。</dd>
 <dt><code>actions</code></dt>
-<dd>should be null</dd>
+<dd>应当传 <code>null</code>。运行时权限没有动作列表，这个参数当前未使用。</dd>
 </dl>
 
 ## 返回值
@@ -36,14 +34,94 @@ public RuntimePermission(String name, String actions)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if name is null | `NullPointerException` |
-| if name is empty | `IllegalArgumentException` |
+| `name` 为 `null` | `NullPointerException` |
+| `name` 为空字符串 | `IllegalArgumentException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**单参构造器**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/RuntimePermission/RuntimePermissionConstructors.java#constructors-name -->
+```java
+RuntimePermission p = new RuntimePermission("exitVM.*");
+System.out.println("getName() -> " + p.getName());
+// => getName() -> exitVM.*
+System.out.println("getActions() -> [" + p.getActions() + "]");
+// => getActions() -> []
+System.out.println("implies(exitVM.0) -> " + p.implies(new RuntimePermission("exitVM.0")));
+// => implies(exitVM.0) -> true
+```
+<!-- /doctest -->
+
+**双参构造器（`actions` 传 `null`）**
+
+<!-- doctest java/lang/RuntimePermission/RuntimePermissionConstructors.java#constructors-name-actions -->
+```java
+RuntimePermission q = new RuntimePermission("setFactory", null);
+System.out.println("getName() -> " + q.getName());
+// => getName() -> setFactory
+System.out.println("getActions() -> [" + q.getActions() + "]");
+// => getActions() -> []
+System.out.println("与单参构造器相等 -> " + q.equals(new RuntimePermission("setFactory")));
+// => 与单参构造器相等 -> true
+System.out.println("implies(setFactory) -> " + q.implies(new RuntimePermission("setFactory")));
+// => implies(setFactory) -> true
+```
+<!-- /doctest -->
+
+**`name` 为 `null`**
+
+<!-- doctest java/lang/RuntimePermission/RuntimePermissionConstructors.java#constructors-null-name -->
+```java
+try {
+    new RuntimePermission(null);
+} catch (NullPointerException e) {
+    System.out.println("单参构造器 name 为 null -> NullPointerException");
+// => 单参构造器 name 为 null -> NullPointerException
+}
+try {
+    new RuntimePermission(null, null);
+} catch (NullPointerException e) {
+    System.out.println("双参构造器 name 为 null -> NullPointerException");
+// => 双参构造器 name 为 null -> NullPointerException
+}
+```
+<!-- /doctest -->
+
+**`name` 为空字符串**
+
+<!-- doctest java/lang/RuntimePermission/RuntimePermissionConstructors.java#constructors-empty-name -->
+```java
+try {
+    new RuntimePermission("");
+} catch (IllegalArgumentException e) {
+    System.out.println("单参构造器 name 为空 -> IllegalArgumentException");
+// => 单参构造器 name 为空 -> IllegalArgumentException
+}
+try {
+    new RuntimePermission("", null);
+} catch (IllegalArgumentException e) {
+    System.out.println("双参构造器 name 为空 -> IllegalArgumentException");
+// => 双参构造器 name 为空 -> IllegalArgumentException
+}
+```
+<!-- /doctest -->
+
+**带通配符的名字**
+
+<!-- doctest java/lang/RuntimePermission/RuntimePermissionConstructors.java#constructors-wildcard -->
+```java
+RuntimePermission wildcard = new RuntimePermission("accessClassInPackage.sun.*");
+System.out.println("getName() -> " + wildcard.getName());
+// => getName() -> accessClassInPackage.sun.*
+System.out.println("implies(accessClassInPackage.sun.misc) -> "
+        + wildcard.implies(new RuntimePermission("accessClassInPackage.sun.misc")));
+// => implies(accessClassInPackage.sun.misc) -> true
+System.out.println("implies(accessClassInPackage.sun) -> "
+        + wildcard.implies(new RuntimePermission("accessClassInPackage.sun")));
+// => implies(accessClassInPackage.sun) -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -52,3 +130,5 @@ public RuntimePermission(String name, String actions)
 ## 参见
 
 - [`RuntimePermission`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.SecurityManager#checkPermission}} —— 使用运行时权限做检查
+- [`SecurityManager`](../../SecurityManager/index.md) —— 安全管理器
