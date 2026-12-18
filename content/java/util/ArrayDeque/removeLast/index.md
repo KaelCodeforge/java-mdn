@@ -1,12 +1,11 @@
 ---
 title: removeLast()
 compat: java.util.ArrayDeque#removeLast
-generated: true
 ---
 
 # removeLast()
 
-`ArrayDeque` 的 `removeLast` 是实例方法，不接收参数，返回 `E`。
+`ArrayDeque` 的 **`removeLast()`** 移除并返回 deque 的最后一个元素（队尾）。它遵循 `Deque.removeLast` 的约定：deque 为空时抛出 `NoSuchElementException`。与 `pollLast()` 的区别只在于空 deque 时的行为。
 
 ```java
 public E removeLast()
@@ -14,19 +13,33 @@ public E removeLast()
 
 ## 返回值
 
-返回 `E`。
+返回被移除的队尾元素，类型为 `E`，是原对象的引用。deque 为空时抛 `NoSuchElementException`，不返回 `null`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| deque 为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**移除并返回队尾**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#removeLast-basic -->
+```java
+ArrayDeque<String> last = new ArrayDeque<>(Arrays.asList("head", "middle", "tail"));
+System.out.println("removeLast() -> " + last.removeLast());
+// => removeLast() -> tail
+System.out.println("剩余 -> " + last);
+// => 剩余 -> [head, middle]
+try {
+    new ArrayDeque<String>().removeLast();
+} catch (NoSuchElementException ex) {
+    System.out.println("空 deque 上 removeLast() -> " + ex.getClass().getName());
+// => 空 deque 上 removeLast() -> java.util.NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +47,6 @@ public E removeLast()
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#removeFirst}}：移除并返回队头
+- {{Jref java.util.ArrayDeque#pollLast}}：空 deque 时返回 `null`
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

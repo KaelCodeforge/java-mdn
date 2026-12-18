@@ -1,18 +1,17 @@
 ---
 title: runFinalization()
 compat: java.lang.System#runFinalization
-generated: true
 ---
 
 # runFinalization()
 
-`System` 的 `runFinalization` 是静态方法，不接收参数。
+`System` 的 **`runFinalization()`** 运行那些等待终结（finalization）的对象的 `finalize` 方法。调用这个方法只是**建议** Java 虚拟机投入精力，运行那些已经被发现丢弃、但 `finalize` 方法尚未执行过的对象的终结方法；方法返回时，虚拟机已经尽最大努力完成所有未决的终结，但不保证具体执行了多少。
 
 ```java
 public static void runFinalization()
 ```
 
-> 规范原文：Runs the finalization methods of any objects pending finalization. Calling this method suggests that the Java Virtual Machine expend effort toward running the finalize methods of objects that have been found to be discarded but whose finalize methods have not yet been run. When control returns from the method call, the Java Virtual Machine has made a best effort to complete all outstanding finaliz…
+`System.runFinalization()` 等价于 `Runtime.getRuntime().runFinalization()`。
 
 ## 返回值
 
@@ -20,9 +19,15 @@ public static void runFinalization()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/System/SystemJob038Examples.java#runFinalization-basic -->
+```java
+System.runFinalization();
+System.out.println("System.runFinalization() 正常返回 -> true");
+// => System.runFinalization() 正常返回 -> true
+System.out.println("调用后虚拟机仍可继续运行 -> " + (Runtime.getRuntime().totalMemory() > 0));
+// => 调用后虚拟机仍可继续运行 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,7 @@ public static void runFinalization()
 
 ## 参见
 
-- {{Jref java.lang.System#arraycopy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.System#clearProperty}} —— 同类的方法，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Runtime#runFinalization}}：转发的目标方法
+- {{Jref java.lang.System#gc}}：建议虚拟机执行垃圾回收
+- {{Jref java.lang.System#runFinalizersOnExit}}：控制退出时是否运行 finalizer（已废弃）
+- [`System`](../index.md)：这个类型的全部成员

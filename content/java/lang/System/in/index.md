@@ -1,28 +1,44 @@
 ---
 title: in
 compat: java.lang.System#in
-generated: true
 ---
 
 # in
 
-`System` 的 `in` 字段，类型 `InputStream`，不可变，属于类本身。
+`System` 的 **`in`** 字段是“标准”输入流。这个流已经打开，可以直接从中读取输入数据。它通常对应键盘输入，或宿主环境、用户指定的其他输入源。
 
 ```java
 public static final InputStream in
 ```
 
-> 规范原文：Don't let anyone instantiate this class
-
 ## 字段值
 
-类型 `InputStream`。标记为 `final`，赋值后不再改变。
+类型为 `InputStream`。它被声明为 `static final`，引用本身不能再被赋值；但可以通过 `System.setIn` 重新指定标准输入流。默认情况下它指向虚拟机启动时的标准输入。
 
 ## 示例
 
-<!-- 示例待补 -->
+下面的示例临时用内存中的字节数组替换标准输入，读取一个字节后恢复原来的流：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/System/SystemJob038Examples.java#in-basic -->
+```java
+System.out.println("System.in 非 null -> " + (System.in != null));
+// => System.in 非 null -> true
+System.out.println("System.in 是 InputStream -> " + (System.in instanceof InputStream));
+// => System.in 是 InputStream -> true
+InputStream savedIn = System.in;
+int firstByte;
+try {
+    System.setIn(new ByteArrayInputStream(new byte[] {'h', 'i'}));
+    firstByte = System.in.read();
+} finally {
+    System.setIn(savedIn);
+}
+System.out.println("重定向后读取第一个字节 -> " + firstByte);
+// => 重定向后读取第一个字节 -> 104
+System.out.println("标准输入流已恢复 -> " + (System.in == savedIn));
+// => 标准输入流已恢复 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,7 @@ public static final InputStream in
 
 ## 参见
 
-- {{Jref java.lang.System#err}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.System#out}} —— 同类的字段，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.System#out}}：标准输出流
+- {{Jref java.lang.System#err}}：标准错误输出流
+- {{Jref java.lang.System#setIn}}：重新指定标准输入流
+- [`System`](../index.md)：这个类型的全部成员

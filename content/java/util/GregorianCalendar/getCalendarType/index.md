@@ -1,28 +1,35 @@
 ---
 title: getCalendarType()
 compat: java.util.GregorianCalendar#getCalendarType
-generated: true
 ---
 
 # getCalendarType()
 
-`GregorianCalendar` 的 `getCalendarType` 是实例方法，不接收参数，返回 `String`。
+`GregorianCalendar` 的 **`getCalendarType`** 返回该日历系统的类型标识，始终是字符串 `"gregory"`。
 
 ```java
 public String getCalendarType()
 ```
 
-> 规范原文：Returns "gregory" as the calendar type
+它覆写 `Calendar.getCalendarType`，用于在 `Calendar.getAvailableCalendarTypes` 等按 CLDR 日历类型标识区分日历系统的场景中识别公历。
 
 ## 返回值
 
-"gregory"
+返回常量字符串 `"gregory"`，类型为 `String`，不会是 `null`，也不会随实例状态变化。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/GregorianCalendar/GregorianCalendarJob039.java#getCalendarType-basic -->
+```java
+GregorianCalendar typeCal = utc();
+System.out.println("getCalendarType() -> " + typeCal.getCalendarType());
+// => getCalendarType() -> gregory
+System.out.println("等于 \"gregory\" -> " + "gregory".equals(typeCal.getCalendarType()));
+// => 等于 "gregory" -> true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+无论日历设置了什么日期或时区，`getCalendarType()` 都返回 `"gregory"`。
 
 ## 版本兼容性
 
@@ -30,6 +37,6 @@ public String getCalendarType()
 
 ## 参见
 
-- {{Jref java.util.GregorianCalendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.GregorianCalendar#clone}} —— 同类的方法，放在一起看更清楚
-- [`GregorianCalendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#getAvailableCalendarTypes}}：可用日历系统的类型标识集合
+- {{Jref java.util.GregorianCalendar#from}}：按 ISO 公历规则从 `ZonedDateTime` 创建实例
+- [`GregorianCalendar`](../index.md)：这个类型的全部成员

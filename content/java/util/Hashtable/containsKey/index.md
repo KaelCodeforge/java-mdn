@@ -1,43 +1,55 @@
 ---
 title: containsKey()
 compat: java.util.Hashtable#containsKey
-generated: true
 ---
 
 # containsKey()
 
-`Hashtable` 的 `containsKey` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Hashtable` 的 **`containsKey(Object key)`** 方法测试指定对象是否是此哈希表中的一个键，键是否相等按 `equals` 方法判定。
 
 ```java
 public boolean containsKey(Object key)
 ```
 
-> 规范原文：Tests if the specified object is a key in this hashtable
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>possible key</dd>
+<dd>要检查是否存在的键，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if and only if the specified object is a key in this hashtable, as determined by the equals method; false otherwise
+当且仅当指定对象按 `equals` 判定是此哈希表中的一个键时返回 `true`，否则返回 `false`。即使表中条目数为 0，传入 `null` 也会抛异常而不是返回 `false`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the key is null | `NullPointerException` |
+| `key` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**按键查找**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Hashtable/HashtableJob036Members.java#containsKey-basic -->
+```java
+Hashtable<String, Integer> table13 = new Hashtable<String, Integer>();
+table13.put("a", 1);
+System.out.println("containsKey(\"a\") -> " + table13.containsKey("a"));
+// => containsKey("a") -> true
+System.out.println("containsKey(\"b\") -> " + table13.containsKey("b"));
+// => containsKey("b") -> false
+System.out.println("containsKey(new String(\"a\")) -> " + table13.containsKey(new String("a")));
+// => containsKey(new String("a")) -> true
+try {
+    table13.containsKey(null);
+} catch (NullPointerException ex) {
+    System.out.println("containsKey(null) -> " + ex.getClass().getName());
+// => containsKey(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +57,7 @@ true if and only if the specified object is a key in this hashtable, as determin
 
 ## 参见
 
-- {{Jref java.util.Hashtable#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Hashtable#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Hashtable#get}} —— 读取键对应的值
+- {{Jref java.util.Hashtable#containsValue}} —— 按值查找
+- {{Jref java.util.Hashtable#put}} —— 放入映射
 - [`Hashtable`](../index.md) —— 这个类型的全部成员

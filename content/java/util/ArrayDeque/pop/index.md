@@ -1,34 +1,60 @@
 ---
 title: pop()
 compat: java.util.ArrayDeque#pop
-generated: true
 ---
 
 # pop()
 
-`ArrayDeque` 的 `pop` 是实例方法，不接收参数，返回 `E`。
+`ArrayDeque` 的 **`pop()`** 从本 deque 所表示的栈中弹出元素：移除并返回 deque 的第一个元素（队头），也就是栈顶。它等价于 `removeFirst()`，与 `push(E)` 互为对偶操作。
 
 ```java
 public E pop()
 ```
 
-> 规范原文：Pops an element from the stack represented by this deque. In other words, removes and returns the first element of this deque. This method is equivalent to #removeFirst()
-
 ## 返回值
 
-the element at the front of this deque (which is the top of the stack represented by this deque)
+返回被移除的队头元素（即栈顶），类型为 `E`。返回的是 deque 中原来的对象引用，不是副本。deque 为空时抛 `NoSuchElementException`，不返回 `null`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| deque 为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**按后进先出弹出**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#pop-basic -->
+```java
+ArrayDeque<String> stack = new ArrayDeque<>();
+stack.push("first");
+stack.push("second");
+stack.push("third");
+System.out.println("push 顺序 first、second、third 后栈顶 -> " + stack.peek());
+// => push 顺序 first、second、third 后栈顶 -> third
+System.out.println("pop() -> " + stack.pop());
+// => pop() -> third
+System.out.println("再 pop() -> " + stack.pop());
+// => 再 pop() -> second
+System.out.println("剩余 -> " + stack);
+// => 剩余 -> [first]
+```
+<!-- /doctest -->
+
+**空 deque 上调用会抛异常**
+
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#pop-empty -->
+```java
+ArrayDeque<String> emptyStack = new ArrayDeque<>();
+try {
+    emptyStack.pop();
+} catch (NoSuchElementException ex) {
+    System.out.println("空 deque 上 pop() -> " + ex.getClass().getName());
+// => 空 deque 上 pop() -> java.util.NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +62,6 @@ the element at the front of this deque (which is the top of the stack represente
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#push}}：把元素压到栈顶（队头）
+- {{Jref java.util.ArrayDeque#removeFirst}}：`pop()` 等价的方法
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

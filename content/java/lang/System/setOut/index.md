@@ -1,26 +1,23 @@
 ---
 title: setOut()
 compat: java.lang.System#setOut
-generated: true
 ---
 
 # setOut()
 
-`System` 的 `setOut` 是静态方法，接收 1 个参数。
+`System` 的 **`setOut`** 把虚拟机的“标准”输出流 `System.out` 替换成指定的 `PrintStream`。之后所有 `System.out.println` 之类的输出都会进入新流，常用于捕获输出或把标准输出写进日志。
 
 ```java
 public static void setOut(java.io.PrintStream outputStream)
 ```
 
-> 规范原文：Reassigns the "standard" output stream. First, if there is a security manager, its checkPermission method is called with a RuntimePermission("setIO") permission to see if it's ok to reassign the "standard" output stream
+重定向是**全局状态**：它改的是 `System.out` 指向的流，进程里任何使用 `System.out` 的代码都会受影响。替换前后最好保存原流，用完及时恢复。如果安装了安全管理器，调用前会先以 `RuntimePermission("setIO")` 检查权限。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>outputStream</code></dt>
-<dd>the new standard output stream</dd>
+<dd>新的标准输出流。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,29 @@ public static void setOut(java.io.PrintStream outputStream)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if a security manager exists and its checkPermission method doesn't al… | `SecurityException` |
+| 存在安全管理器，且其 `checkPermission` 不允许 `RuntimePermission("setIO")` | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**把标准输出重定向到内存缓冲区**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/System/SystemJob039.java#setOut-basic -->
+```java
+PrintStream originalOut = System.out;
+ByteArrayOutputStream outBuffer = new ByteArrayOutputStream();
+PrintStream capturedOut = new PrintStream(outBuffer, true, "UTF-8");
+System.setOut(capturedOut);
+PrintStream redirectedOut = System.out;
+redirectedOut.println("这一行写进了替换后的标准输出");
+System.setOut(originalOut);
+System.out.println("替换流收到的内容 -> " + outBuffer.toString("UTF-8").trim());
+// => 替换流收到的内容 -> 这一行写进了替换后的标准输出
+System.out.println("恢复后 System.out 是原来的流 -> " + (System.out == originalOut));
+// => 恢复后 System.out 是原来的流 -> true
+```
+<!-- /doctest -->
+
+替换期间从 `System.out` 写出的一行内容进到了 `ByteArrayOutputStream`；恢复原流后，`System.out` 重新指向调用前保存的原始流。
 
 ## 版本兼容性
 
@@ -45,6 +58,7 @@ public static void setOut(java.io.PrintStream outputStream)
 
 ## 参见
 
-- {{Jref java.lang.System#arraycopy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.System#clearProperty}} —— 同类的方法，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.System#out}}：标准输出流本身
+- {{Jref java.lang.System#setErr}}：重定向标准错误输出流
+- {{Jref java.lang.System#setIn}}：重定向标准输入流
+- [`System`](../index.md)：这个类型的全部成员

@@ -1,28 +1,40 @@
 ---
 title: keySet()
 compat: java.util.Hashtable#keySet
-generated: true
 ---
 
 # keySet()
 
-`Hashtable` 的 `keySet` 是实例方法，不接收参数，返回 `Set<K>`。
+`Hashtable` 的 **`keySet()`** 方法返回此映射中键的 `Set` 视图。这个集合由映射支持：对映射的修改会反映到集合中，反之亦然。
 
 ```java
 public Set<K> keySet()
 ```
 
-> 规范原文：Returns a Set view of the keys contained in this map. The set is backed by the map, so changes to the map are reflected in the set, and vice-versa. If the map is modified while an iteration over the set is in progress (except through the iterator's own remove operation), the results of the iteration are undefined. The set supports element removal, which removes the corresponding mapping from the m…
+在迭代集合的过程中修改映射（除非通过迭代器自己的 `remove` 操作），迭代结果是未定义的。集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，这些操作会删除映射中对应的条目；不支持 `add` 或 `addAll` 操作。
 
 ## 返回值
 
-返回 `Set<K>`。
+返回此映射键的 `Set<K>` 视图，从不返回 `null`；遍历顺序未指定。对视图执行删除会同步删除哈希表中的映射。
 
 ## 示例
 
-<!-- 示例待补 -->
+**遍历键视图并同步删除**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Hashtable/HashtableJob036Members.java#keySet-basic -->
+```java
+Hashtable<String, Integer> table23 = new Hashtable<String, Integer>();
+table23.put("b", 2);
+table23.put("a", 1);
+System.out.println("排序后的 keySet -> " + new TreeSet<String>(table23.keySet()));
+// => 排序后的 keySet -> [a, b]
+System.out.println("keySet().contains(\"a\") -> " + table23.keySet().contains("a"));
+// => keySet().contains("a") -> true
+table23.keySet().remove("a");
+System.out.println("经 keySet 删除后 table.containsKey(\"a\") -> " + table23.containsKey("a"));
+// => 经 keySet 删除后 table.containsKey("a") -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,7 @@ public Set<K> keySet()
 
 ## 参见
 
-- {{Jref java.util.Hashtable#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Hashtable#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Hashtable#entrySet}} —— 键值对的集合视图
+- {{Jref java.util.Hashtable#values}} —— 值的集合视图
+- {{Jref java.util.Hashtable#keys}} —— 旧式的键枚举器
 - [`Hashtable`](../index.md) —— 这个类型的全部成员

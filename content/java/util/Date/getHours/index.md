@@ -1,28 +1,39 @@
 ---
 title: getHours()
 compat: java.util.Date#getHours
-generated: true
 ---
 
 # getHours()
 
-`Date` 的 `getHours` 是实例方法，不接收参数，返回 `int`。
+`Date` 的 **`getHours()`** 返回本 `Date` 对象表示的小时。返回值是 `0` 到 `23` 的数字，表示包含该时刻（或以该时刻开始）的那一天中的小时，按**本地时区**解释。
 
 ```java
 public int getHours()
 ```
 
-> 规范原文：Returns the hour represented by this Date object. The returned value is a number (0 through 23) representing the hour within the day that contains or begins with the instant in time represented by this Date object, as interpreted in the local time zone
+它是 24 小时制：午夜到凌晨 1 点的小时是 `0`，正午到下午 1 点的小时是 `12`。结果取决于当前默认时区。该方法已废弃，官方建议改用 `Calendar.get(Calendar.HOUR_OF_DAY)`。
 
 ## 返回值
 
-the hour represented by this date
+返回 `int`，即本地时区下的小时，范围 `0` 到 `23`，不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取小时并观察时区影响**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#getHours-basic -->
+```java
+TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+Date time = new Date(124, 2, 15, 13, 45, 30);
+System.out.println("2024-03-15 13:45:30 UTC 的 getHours() -> " + time.getHours());
+// => 2024-03-15 13:45:30 UTC 的 getHours() -> 13
+Date lateEvening = new Date(124, 2, 15, 23, 30, 0);
+TimeZone.setDefault(TimeZone.getTimeZone("GMT+08:00"));
+System.out.println("23:30 UTC 在 GMT+08 下的 getHours() -> " + lateEvening.getHours());
+// => 23:30 UTC 在 GMT+08 下的 getHours() -> 7
+TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,7 @@ the hour represented by this date
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#getMinutes}}：分钟
+- {{Jref java.util.Date#getSeconds}}：秒
+- {{Jref java.util.Date#setHours}}：设置小时
+- [`Date`](../index.md)：这个类型的全部成员

@@ -1,37 +1,46 @@
 ---
 title: equals()
 compat: java.util.Date#equals
-generated: true
 ---
 
 # equals()
 
-`Date` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Date` 的 **`equals(Object)`** 比较两个日期是否相等。当且仅当参数不为 `null`、是一个 `Date` 对象，并且表示的瞬间与本对象相同（精确到毫秒）时返回 `true`。也就是说，两个 `Date` 相等当且仅当二者的 `getTime()` 返回相同的 `long` 值。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares two dates for equality. The result is true if and only if the argument is not null and is a Date object that represents the same point in time, to the millisecond, as this object. Thus, two Date objects are equal if and only if the getTime method returns the same long value for both
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the object to compare with</dd>
+<dd>要与本对象比较的对象，可以是任意类型，也可以是 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if the objects are the same; false otherwise
+返回 `boolean`：参数是 `Date` 且毫秒时间值与本对象相同时为 `true`；参数为 `null`、不是 `Date`、或时间值不同时为 `false`。方法不会抛出异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**按毫秒时间点判等**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#equals-basic -->
+```java
+Date a = new Date(123456789L);
+Date b = new Date(123456789L);
+Date c = new Date(123456790L);
+System.out.println("a.equals(b) -> " + a.equals(b));
+// => a.equals(b) -> true
+System.out.println("a.equals(c) -> " + a.equals(c));
+// => a.equals(c) -> false
+System.out.println("a.equals(null) -> " + a.equals(null));
+// => a.equals(null) -> false
+System.out.println("a.equals(\"123456789\") -> " + a.equals("123456789"));
+// => a.equals("123456789") -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +48,7 @@ true if the objects are the same; false otherwise
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#hashCode}}：与 `equals` 一致的哈希值
+- {{Jref java.util.Date#getTime}}：判等依据的时间值
+- {{Jref java.util.Date#compareTo}}：排序比较
+- [`Date`](../index.md)：这个类型的全部成员

@@ -1,26 +1,23 @@
 ---
 title: setHours()
 compat: java.util.Date#setHours
-generated: true
 ---
 
 # setHours()
 
-`Date` 的 `setHours` 是实例方法，接收 1 个参数。
+`Date` 的 **`setHours(int)`** 把本 `Date` 对象的小时设为指定值。对象会被修改为这一天中指定小时之内的时间点，年、月、日、分、秒保持原样，按**本地时区**解释。
 
 ```java
 public void setHours(int hours)
 ```
 
-> 规范原文：Sets the hour of this Date object to the specified value. This Date object is modified so that it represents a point in time within the specified hour of the day, with the year, month, date, minute, and second the same as before, as interpreted in the local time zone
+该方法已废弃，官方建议改用 `Calendar.set(Calendar.HOUR_OF_DAY, hours)`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>hours</code></dt>
-<dd>the hour value</dd>
+<dd>要设置的小时值，取值 0 到 23（24 小时制）。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,20 @@ public void setHours(int hours)
 
 ## 示例
 
-<!-- 示例待补 -->
+**修改小时且其余字段不变**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#setHours-basic -->
+```java
+TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+Date timed = new Date(124, 2, 15, 10, 20, 30);
+timed.setHours(23);
+System.out.println("setHours(23) 后 -> " + fields(timed));
+// => setHours(23) 后 -> 124/3/15 23:20:30
+System.out.println("日期与分秒不变 -> " + (timed.getYear() == 124 && timed.getMonth() == 2
+        && timed.getDate() == 15 && timed.getMinutes() == 20 && timed.getSeconds() == 30));
+// => 日期与分秒不变 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ public void setHours(int hours)
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#getHours}}：读取小时
+- {{Jref java.util.Date#setMinutes}}：设置分钟
+- {{Jref java.util.Date#setDate}}：设置该月的第几天
+- [`Date`](../index.md)：这个类型的全部成员

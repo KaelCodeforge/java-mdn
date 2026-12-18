@@ -1,28 +1,33 @@
 ---
 title: console()
 compat: java.lang.System#console
-generated: true
 ---
 
 # console()
 
-`System` 的 `console` 是静态方法，不接收参数，返回 `Console`。
+`System` 的 **`console()`** 返回与当前 Java 虚拟机关联的唯一 `Console` 对象；如果当前运行环境没有可用的控制台（例如标准输入输出被重定向到管道或文件），返回 `null`。
 
 ```java
 public static Console console()
 ```
 
-> 规范原文：Returns the unique Console object associated with the current Java virtual machine, if any
-
 ## 返回值
 
-The system console, if any, otherwise null
+返回系统控制台对象 `java.io.Console`；不存在时返回 `null`。同一个虚拟机中多次调用返回同一个结果（有控制台时是同一个对象，没有时都是 `null`）。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/System/SystemJob038Examples.java#console-basic -->
+```java
+java.io.Console console = System.console();
+System.out.println("当前运行环境是否连接控制台 -> " + (console != null));
+// => 当前运行环境是否连接控制台 -> false
+System.out.println("多次调用返回同一结果 -> " + (System.console() == System.console()));
+// => 多次调用返回同一结果 -> true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+在自动化测试或输出被重定向的进程里，标准输入输出不是终端，通常得到 `null`；只有连接到真实终端时才可能拿到非 `null` 的控制台对象。
 
 ## 版本兼容性
 
@@ -30,6 +35,7 @@ The system console, if any, otherwise null
 
 ## 参见
 
-- {{Jref java.lang.System#arraycopy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.System#clearProperty}} —— 同类的方法，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.System#in}}：标准输入流
+- {{Jref java.lang.System#out}}：标准输出流
+- {{Jref java.lang.System#inheritedChannel}}：从创建虚拟机的实体继承的通道
+- [`System`](../index.md)：这个类型的全部成员

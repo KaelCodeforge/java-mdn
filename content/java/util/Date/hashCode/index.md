@@ -1,28 +1,37 @@
 ---
 title: hashCode()
 compat: java.util.Date#hashCode
-generated: true
 ---
 
 # hashCode()
 
-`Date` 的 `hashCode` 是实例方法，不接收参数，返回 `int`。
+`Date` 的 **`hashCode()`** 返回本对象的哈希码。结果是 `getTime()` 返回的 `long` 值两半的按位异或：`(int)(this.getTime() ^ (this.getTime() >>> 32))`。
 
 ```java
 public int hashCode()
 ```
 
-> 规范原文：Returns a hash code value for this object. The result is the exclusive OR of the two halves of the primitive long value returned by the Date#getTime method. That is, the hash code is the value of the expression: &lt;blockquote&gt;&lt;pre&gt;(int)(this.getTime()^(this.getTime() &gt;&gt;&gt; 32)) &lt;/pre&gt;&lt;/blockquote&gt;
-
 ## 返回值
 
-a hash code value for this object
+返回 `int` 哈希码，由毫秒时间戳的高 32 位与低 32 位异或得到。`equals` 相等的两个 `Date` 必然返回相同的哈希码；方法不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**与公式一致，且等值对象哈希相同**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#hashCode-basic -->
+```java
+long millis = 1234567890123L;
+Date hashed = new Date(millis);
+int expected = (int) (millis ^ (millis >>> 32));
+System.out.println("hashCode() -> " + hashed.hashCode());
+// => hashCode() -> 1912276436
+System.out.println("按公式计算 -> " + expected);
+// => 按公式计算 -> 1912276436
+System.out.println("与等值 Date 的哈希相同 -> " + (hashed.hashCode() == new Date(millis).hashCode()));
+// => 与等值 Date 的哈希相同 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ a hash code value for this object
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#equals}}：与哈希一致的相等判断
+- {{Jref java.util.Date#getTime}}：哈希的输入
+- [`Date`](../index.md)：这个类型的全部成员

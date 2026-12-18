@@ -1,18 +1,17 @@
 ---
 title: rehash()
 compat: java.util.Hashtable#rehash
-generated: true
 ---
 
 # rehash()
 
-`Hashtable` 的 `rehash` 是实例方法，不接收参数。
+`Hashtable` 的 **`rehash`** 扩大内部桶数组的容量并重新排列所有条目，让存取更高效。它由 `Hashtable` 在键的数量超过「容量乘以加载因子」时自动调用，一般不需要手动调用。
 
 ```java
 protected void rehash()
 ```
 
-> 规范原文：The maximum size of array to allocate. Some VMs reserve some header words in an array. Attempts to allocate larger arrays may result in OutOfMemoryError: Requested array size exceeds VM limit
+`protected` 可见性意味着只有 `Hashtable` 自身及其子类能调用它。默认实现会分配一个两倍再加一的新数组，把所有现有条目按新容量重新计算桶下标后搬过去，条目本身（键值对）不变。
 
 ## 返回值
 
@@ -20,9 +19,25 @@ protected void rehash()
 
 ## 示例
 
-<!-- 示例待补 -->
+**通过子类触发重新哈希**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Hashtable/HashtableJob037.java#rehash-basic -->
+```java
+ExposedHashtable table = new ExposedHashtable();
+table.put("a", 1);
+table.put("b", 2);
+table.put("c", 3);
+table.forceRehash();
+System.out.println("rehash 后 size：" + table.size() + "，a=" + table.get("a") + "，c=" + table.get("c"));
+// => rehash 后 size：3，a=1，c=3
+ExposedHashtable empty = new ExposedHashtable();
+empty.forceRehash();
+System.out.println("空表 rehash 后 size：" + empty.size());
+// => 空表 rehash 后 size：0
+```
+<!-- /doctest -->
+
+`rehash` 前后条目数和键值对应关系保持不变；空表调用也安全。
 
 ## 版本兼容性
 
@@ -30,6 +45,6 @@ protected void rehash()
 
 ## 参见
 
-- {{Jref java.util.Hashtable#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Hashtable#clone}} —— 同类的方法，放在一起看更清楚
 - [`Hashtable`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Hashtable#size}} —— 查看当前条目数
+- {{Jref java.util.Hashtable#put}} —— 插入条目时可能自动触发扩容

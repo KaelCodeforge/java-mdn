@@ -1,28 +1,38 @@
 ---
 title: getTime()
 compat: java.util.Date#getTime
-generated: true
 ---
 
 # getTime()
 
-`Date` 的 `getTime` 是实例方法，不接收参数，返回 `long`。
+`Date` 的 **`getTime()`** 返回本 `Date` 对象所表示的自 1970 年 1 月 1 日 00:00:00 GMT 起的毫秒数。
 
 ```java
 public long getTime()
 ```
 
-> 规范原文：Returns the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this Date object
+`Date` 在内部只保存这样一个毫秒时间点，所有字段读取方法（`getYear`、`getHours` 等）都是基于它和默认时区换算出来的，所以 `getTime()` 的结果不受时区影响，也不涉及闰秒。
 
 ## 返回值
 
-the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this date
+返回 `long`，即距离 epoch 的毫秒数。epoch 本身是 `0`，早于 epoch 的时间是负数。方法只读，不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取毫秒时间戳**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#getTime-basic -->
+```java
+System.out.println("new Date(0L).getTime() -> " + new Date(0L).getTime());
+// => new Date(0L).getTime() -> 0
+System.out.println("new Date(1234567890123L).getTime() -> " + new Date(1234567890123L).getTime());
+// => new Date(1234567890123L).getTime() -> 1234567890123
+Date mutable = new Date(0L);
+mutable.setTime(42L);
+System.out.println("setTime(42L) 后 getTime() -> " + mutable.getTime());
+// => setTime(42L) 后 getTime() -> 42
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by th
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#setTime}}：修改时间点
+- {{Jref java.util.Date#Date-long}}：用毫秒值构造
+- {{Jref java.util.Date#hashCode}}：由这个值推导出的哈希
+- [`Date`](../index.md)：这个类型的全部成员

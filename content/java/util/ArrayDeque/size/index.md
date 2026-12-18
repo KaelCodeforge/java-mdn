@@ -1,28 +1,40 @@
 ---
 title: size()
 compat: java.util.ArrayDeque#size
-generated: true
 ---
 
 # size()
 
-`ArrayDeque` 的 `size` 是实例方法，不接收参数，返回 `int`。
+`ArrayDeque` 的 **`size()`** 返回 deque 中当前的元素个数。
 
 ```java
 public int size()
 ```
 
-> 规范原文：Returns the number of elements in this deque
-
 ## 返回值
 
-the number of elements in this deque
+返回 `int`，即 deque 中的元素数量。空 deque 返回 `0`；只要没有增删元素，结果就是稳定的，不会返回负数。
 
 ## 示例
 
-<!-- 示例待补 -->
+**随增删变化**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#size-basic -->
+```java
+ArrayDeque<Integer> sized = new ArrayDeque<>();
+System.out.println("空 deque 的 size() -> " + sized.size());
+// => 空 deque 的 size() -> 0
+sized.addLast(1);
+sized.addLast(2);
+sized.push(0);
+System.out.println("加入 3 个元素后 size() -> " + sized.size());
+// => 加入 3 个元素后 size() -> 3
+sized.removeFirst();
+sized.pollLast();
+System.out.println("移除 2 个元素后 size() -> " + sized.size());
+// => 移除 2 个元素后 size() -> 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,6 @@ the number of elements in this deque
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#isEmpty}}：判断是否为空
+- {{Jref java.util.ArrayDeque#toArray}}：把全部元素导出为数组
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

@@ -1,26 +1,21 @@
 ---
 title: push()
 compat: java.util.ArrayDeque#push
-generated: true
 ---
 
 # push()
 
-`ArrayDeque` 的 `push` 是实例方法，接收 1 个参数。
+`ArrayDeque` 的 **`push(E)`** 把元素压入本 deque 所表示的栈：换句话说，就是把元素插入 deque 的队头。它等价于 `addFirst(E)`，与 `pop()` 互为对偶操作。
 
 ```java
 public void push(E element)
 ```
 
-> 规范原文：Pushes an element onto the stack represented by this deque. In other words, inserts the element at the front of this deque. This method is equivalent to #addFirst
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to push</dd>
+<dd>要压入栈的元素，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +26,29 @@ public void push(E element)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element is null | `NullPointerException` |
+| `element` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**压入的元素成为新的队头**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#push-basic -->
+```java
+ArrayDeque<String> pushed = new ArrayDeque<>();
+pushed.push("a");
+pushed.push("b");
+System.out.println("push(\"a\") 再 push(\"b\") -> " + pushed);
+// => push("a") 再 push("b") -> [b, a]
+System.out.println("队头 peekFirst() -> " + pushed.peekFirst());
+// => 队头 peekFirst() -> b
+try {
+    pushed.push(null);
+} catch (NullPointerException ex) {
+    System.out.println("push(null) -> " + ex.getClass().getName());
+// => push(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +56,6 @@ public void push(E element)
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#pop}}：弹出栈顶元素
+- {{Jref java.util.ArrayDeque#addFirst}}：`push(E)` 等价的方法
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

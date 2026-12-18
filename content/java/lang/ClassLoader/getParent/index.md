@@ -1,34 +1,43 @@
 ---
 title: getParent()
 compat: java.lang.ClassLoader#getParent
-generated: true
 ---
 
 # getParent()
 
-`ClassLoader` 的 `getParent` 是实例方法，不接收参数，返回 `ClassLoader`。
+`ClassLoader` 的 **`getParent`** 返回用于委派的父类加载器。如果存在安全管理器，并且调用方的类加载器非 `null` 且不是当前加载器的祖先，会先用 `RuntimePermission("getClassLoader")` 权限做检查。
 
 ```java
 public final ClassLoader getParent()
 ```
 
-> 规范原文：Returns the parent class loader for delegation. Some implementations may use null to represent the bootstrap class loader. This method will return null in such implementations if this class loader's parent is the bootstrap class loader. If a security manager is present, and the invoker's class loader is not null and is not an ancestor of this class loader, then this method invokes the security man…
+方法是 `final` 的，不能重写。某些实现会用 `null` 表示引导类加载器，因此当父加载器是引导类加载器时，本方法返回 `null`。
 
 ## 返回值
 
-The parent ClassLoader
+返回父 `ClassLoader`；父加载器是引导类加载器（或构造时显式传入 `null`）时返回 `null`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If a security manager exists and its checkPermission method doesn't al… | `SecurityException` |
+| 存在安全管理器且其 `checkPermission` 不允许访问父类加载器 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**系统类加载器、默认构造与显式传 `null` 的父级**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#getParent-basic -->
+```java
+ClassLoader system = ClassLoader.getSystemClassLoader();
+System.out.println("系统加载器非 null：" + (system != null));
+// => 系统加载器非 null：true
+System.out.println("无参构造的父加载器就是系统加载器：" + (new DemoLoader().getParent() == system));
+// => 无参构造的父加载器就是系统加载器：true
+System.out.println("parent 传 null 时返回：" + new DemoLoader(null).getParent());
+// => parent 传 null 时返回：null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +45,6 @@ The parent ClassLoader
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- [`ClassLoader(...)`](../constructors/index.md) —— 创建时确定父加载器
+- {{Jref java.lang.ClassLoader#getSystemClassLoader}} —— 默认构造器使用的父加载器
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

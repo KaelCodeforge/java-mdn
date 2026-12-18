@@ -1,37 +1,44 @@
 ---
 title: getGreatestMinimum()
 compat: java.util.GregorianCalendar#getGreatestMinimum
-generated: true
 ---
 
 # getGreatestMinimum()
 
-`GregorianCalendar` 的 `getGreatestMinimum` 是实例方法，接收 1 个参数，返回 `int`。
+`GregorianCalendar` 的 **`getGreatestMinimum`** 返回该日历系统中指定字段**最高可能的最小值**：也就是在所有可能的时间值上调用 `getActualMinimum(field)` 能得到的结果里的最大值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
 
 ```java
 public int getGreatestMinimum(int field)
 ```
 
-> 规范原文：Returns the highest minimum value for the given calendar field of this GregorianCalendar instance. The highest minimum value is defined as the largest value returned by #getActualMinimum(int) for any possible time value, taking into consideration the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods
+对大多数字段来说，它等于 `getMinimum(field)`；当一个字段的最小值会随时间（例如改历日期造成的日期跳跃）变化时，它给出这些最小值中的上界。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>the calendar field</dd>
+<dd>要查询的日历字段。</dd>
 </dl>
 
 ## 返回值
 
-the highest minimum value for the given calendar field
+返回给定日历字段的最高最小可能值，类型为 `int`。对于大多数字段与 `getMinimum(field)` 相同。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/GregorianCalendar/GregorianCalendarJob039.java#getGreatestMinimum-basic -->
+```java
+GregorianCalendar greatestCal = utc();
+System.out.println("DAY_OF_MONTH getGreatestMinimum -> " + greatestCal.getGreatestMinimum(Calendar.DAY_OF_MONTH)
+        + "，getMinimum -> " + greatestCal.getMinimum(Calendar.DAY_OF_MONTH));
+// => DAY_OF_MONTH getGreatestMinimum -> 1，getMinimum -> 1
+System.out.println("MONTH getGreatestMinimum -> " + greatestCal.getGreatestMinimum(Calendar.MONTH)
+        + "，getMinimum -> " + greatestCal.getMinimum(Calendar.MONTH));
+// => MONTH getGreatestMinimum -> 0，getMinimum -> 0
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+对 `DAY_OF_MONTH` 和 `MONTH`，示例中 `getGreatestMinimum` 与 `getMinimum` 给出的值一致。
 
 ## 版本兼容性
 
@@ -39,6 +46,8 @@ the highest minimum value for the given calendar field
 
 ## 参见
 
-- {{Jref java.util.GregorianCalendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.GregorianCalendar#clone}} —— 同类的方法，放在一起看更清楚
-- [`GregorianCalendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.GregorianCalendar#getMinimum}}：字段的理论最小值
+- {{Jref java.util.GregorianCalendar#getActualMinimum}}：指定时间值下的实际最小值
+- {{Jref java.util.GregorianCalendar#getLeastMaximum}}：所有时间下实际最大值的下界
+- {{Jref java.util.GregorianCalendar#getMaximum}}：字段的理论最大值
+- [`GregorianCalendar`](../index.md)：这个类型的全部成员

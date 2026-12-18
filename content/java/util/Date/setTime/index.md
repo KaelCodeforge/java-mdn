@@ -1,26 +1,23 @@
 ---
 title: setTime()
 compat: java.util.Date#setTime
-generated: true
 ---
 
 # setTime()
 
-`Date` 的 `setTime` 是实例方法，接收 1 个参数。
+`Date` 的 **`setTime(long time)`** 方法把此 `Date` 对象设置为表示 `time` 毫秒之后的时间点，起点是 1970 年 1 月 1 日 00:00:00 GMT。它直接修改当前对象内部保存的时间戳。
 
 ```java
 public void setTime(long time)
 ```
 
-> 规范原文：Sets this Date object to represent a point in time that is time milliseconds after January 1, 1970 00:00:00 GMT
+`time` 为负数表示起点之前的时刻，也可以传任意 `long` 值；方法本身不做范围检查。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>time</code></dt>
-<dd>the number of milliseconds</dd>
+<dd>自 1970 年 1 月 1 日 00:00:00 GMT 起的毫秒数，负数表示更早的时间。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,23 @@ public void setTime(long time)
 
 ## 示例
 
-<!-- 示例待补 -->
+**用毫秒时间戳设置时刻**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob036Methods.java#setTime-basic -->
+```java
+Date mutable = new Date(0L);
+System.out.println("new Date(0L).getTime() -> " + mutable.getTime());
+// => new Date(0L).getTime() -> 0
+mutable.setTime(1234567890123L);
+System.out.println("setTime(1234567890123L).getTime() -> " + mutable.getTime());
+// => setTime(1234567890123L).getTime() -> 1234567890123
+System.out.println("返回 void，修改的是原对象 -> " + fields(mutable));
+// => 返回 void，修改的是原对象 -> 109/2/13 23:31:30
+mutable.setTime(-1000L);
+System.out.println("setTime(-1000L) 后 -> " + java.time.Instant.ofEpochMilli(mutable.getTime()));
+// => setTime(-1000L) 后 -> 1969-12-31T23:59:59Z
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +50,6 @@ public void setTime(long time)
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Date#getTime}} —— 读回毫秒时间戳
+- {{Jref java.util.Date#toInstant}} —— 转成 `Instant`
 - [`Date`](../index.md) —— 这个类型的全部成员

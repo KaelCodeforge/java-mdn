@@ -1,28 +1,37 @@
 ---
 title: clone()
 compat: java.util.Date#clone
-generated: true
 ---
 
 # clone()
 
-`Date` 的 `clone` 是实例方法，不接收参数，返回 `Object`。
+`Date` 的 **`clone()`** 返回本对象的一个副本：新对象与原对象表示同一个毫秒时间点，但两者是不同的实例，之后各自修改互不影响。
 
 ```java
 public Object clone()
 ```
 
-> 规范原文：Return a copy of this object
-
 ## 返回值
 
-返回 `Object`。
+返回一个新的 `Date` 对象，声明类型是 `Object`，使用时通常写成 `(Date) d.clone()`。新对象的 `getTime()` 与原对象相同，但 `clone != d`；修改副本不会改变原对象。
 
 ## 示例
 
-<!-- 示例待补 -->
+**得到独立的副本**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#clone-basic -->
+```java
+Date original = new Date(1000L);
+Date copy = (Date) original.clone();
+System.out.println("copy.getTime() -> " + copy.getTime());
+// => copy.getTime() -> 1000
+System.out.println("copy 与 original 不是同一对象 -> " + (copy != original));
+// => copy 与 original 不是同一对象 -> true
+copy.setTime(5000L);
+System.out.println("修改 copy 不影响 original -> " + original.getTime());
+// => 修改 copy 不影响 original -> 1000
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public Object clone()
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#getTime}}：副本保持一致的时间值
+- {{Jref java.util.Date#equals}}：副本与原对象相等
+- [`Date`](../index.md)：这个类型的全部成员

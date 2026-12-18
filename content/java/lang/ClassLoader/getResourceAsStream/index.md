@@ -1,37 +1,43 @@
 ---
 title: getResourceAsStream()
 compat: java.lang.ClassLoader#getResourceAsStream
-generated: true
 ---
 
 # getResourceAsStream()
 
-`ClassLoader` 的 `getResourceAsStream` 是实例方法，接收 1 个参数，返回 `InputStream`。
+`ClassLoader` 的 **`getResourceAsStream`** 找到指定资源并打开输入流，方便直接读取资源内容。它的查找顺序与 `getResource` 完全相同：先父加载器，再 `findResource`。
 
 ```java
 public InputStream getResourceAsStream(String name)
 ```
 
-> 规范原文：Returns an input stream for reading the specified resource. The search order is described in the documentation for #getResource(String)
+实现上先调用 `getResource(name)` 拿到 `URL`，再打开流；如果资源不存在或打开流时发生 I/O 异常，都返回 `null` 而不抛异常。调用方负责关闭返回的流。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>The resource name</dd>
+<dd>资源名，用 <code>/</code> 分隔，例如 <code>config.properties</code>。</dd>
 </dl>
 
 ## 返回值
 
-An input stream for reading the resource, or null if the resource could not be found
+返回用于读取资源的 `InputStream`；资源找不到（或打开失败）时返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取 classpath 上的资源流，不存在时返回 `null`**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#getResourceAsStream-basic -->
+```java
+InputStream stream = system.getResourceAsStream("ClassLoaderJob037.class");
+byte[] fromStream = readAll(stream);
+System.out.println("读到的流非空：" + (fromStream.length == classBytes.length) + "，与原始字节一致：" + Arrays.equals(fromStream, classBytes));
+// => 读到的流非空：true，与原始字节一致：true
+System.out.println("不存在的资源返回：" + system.getResourceAsStream("no/such/resource.txt"));
+// => 不存在的资源返回：null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ An input stream for reading the resource, or null if the resource could not be f
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#getResource}} —— 本方法内部使用同样的查找顺序
+- {{Jref java.lang.ClassLoader#getSystemResourceAsStream}} —— 从系统类加载器路径打开流
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

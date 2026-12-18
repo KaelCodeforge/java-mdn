@@ -1,18 +1,17 @@
 ---
 title: clearAssertionStatus()
 compat: java.lang.ClassLoader#clearAssertionStatus
-generated: true
 ---
 
 # clearAssertionStatus()
 
-`ClassLoader` 的 `clearAssertionStatus` 是实例方法，不接收参数。
+`ClassLoader` 的 **`clearAssertionStatus`** 把这个类加载器的默认断言状态重置为 `false`，并丢弃所有已设置的包级和类级断言状态，让加载器回到「干净状态」，忽略命令行或持久化保存的断言设置。
 
 ```java
 public void clearAssertionStatus()
 ```
 
-> 规范原文：Sets the default assertion status for this class loader to false and discards any package defaults or class assertion status settings associated with the class loader. This method is provided so that class loaders can be made to ignore any command line or persistent assertion status settings and "start with a clean slate."
+典型用途是在启动或初始化类加载器时只采用自己的断言配置，不受外部 `-ea`、`-da` 参数或之前调用 `setDefaultAssertionStatus`、`setPackageAssertionStatus`、`setClassAssertionStatus` 留下的设置影响。
 
 ## 返回值
 
@@ -20,9 +19,21 @@ public void clearAssertionStatus()
 
 ## 示例
 
-<!-- 示例待补 -->
+**清除断言设置前后的效果**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#clearAssertionStatus-basic -->
+```java
+DemoLoader assertions = new DemoLoader(null);
+assertions.setDefaultAssertionStatus(true);
+assertions.setClassAssertionStatus("ClassLoaderJob037", true);
+Class<?> asserted = assertions.defineClassPublic("ClassLoaderJob037", classBytes, 0, classBytes.length);
+System.out.println("清除前断言状态：" + asserted.desiredAssertionStatus());
+// => 清除前断言状态：true
+assertions.clearAssertionStatus();
+System.out.println("清除后断言状态：" + asserted.desiredAssertionStatus());
+// => 清除后断言状态：false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,7 @@ public void clearAssertionStatus()
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#definePackage}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#setDefaultAssertionStatus}} —— 设置默认断言状态
+- {{Jref java.lang.ClassLoader#setPackageAssertionStatus}} —— 按包设置断言状态
+- {{Jref java.lang.ClassLoader#setClassAssertionStatus}} —— 按类设置断言状态
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

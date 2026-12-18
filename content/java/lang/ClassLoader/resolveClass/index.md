@@ -1,26 +1,21 @@
 ---
 title: resolveClass()
 compat: java.lang.ClassLoader#resolveClass
-generated: true
 ---
 
 # resolveClass()
 
-`ClassLoader` 的 `resolveClass` 是实例方法，接收 1 个参数。
+`ClassLoader` 的 **`resolveClass(Class<?> type)`** 用于链接（link）指定的类。这个名字容易引起误解：它做的是“链接”而不是“解析符号”。类加载器在定义类之后可以调用它；如果指定的类已经链接过，方法直接返回，否则按 Java 语言规范“执行”一章的描述完成链接。实际加载类时，`loadClass` 等方法也会在需要时自动完成链接。
 
 ```java
 protected final void resolveClass(Class<?> type)
 ```
 
-> 规范原文：Links the specified class. This (misleadingly named) method may be used by a class loader to link a class. If the class c has already been linked, then this method simply returns. Otherwise, the class is linked as described in the "Execution" chapter of &lt;cite&gt;The Java Language Specification&lt;/cite&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>type</code></dt>
-<dd>The class to link</dd>
+<dd>要链接的类对象。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +26,27 @@ protected final void resolveClass(Class<?> type)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If c is null | `NullPointerException` |
+| `type` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+自定义的 `ClassLoader` 子类可以在类内部暴露一个方法，用来调用受保护的 `resolveClass`：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob038Examples.java#resolveClass-basic -->
+```java
+IsolatedJob038 resolveLoader = new IsolatedJob038();
+Class<?> resolvedClass = resolveLoader.loadClass(targetName);
+resolveLoader.resolve(resolvedClass);
+System.out.println("resolveClass 对已链接的类调用后正常返回 -> true");
+// => resolveClass 对已链接的类调用后正常返回 -> true
+try {
+    resolveLoader.resolve(null);
+} catch (NullPointerException e) {
+    System.out.println("resolveClass(null) -> " + e.getClass().getSimpleName());
+// => resolveClass(null) -> NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +54,6 @@ protected final void resolveClass(Class<?> type)
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
-- [`ClassLoader`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ClassLoader#defineClass-String-byte-int-int}}：定义类后通常紧接着链接
+- {{Jref java.lang.ClassLoader#findLoadedClass}}：查找已经由该加载器加载的类
+- [`ClassLoader`](../index.md)：这个类型的全部成员

@@ -1,26 +1,23 @@
 ---
 title: setMinutes()
 compat: java.util.Date#setMinutes
-generated: true
 ---
 
 # setMinutes()
 
-`Date` 的 `setMinutes` 是实例方法，接收 1 个参数。
+`Date` 的 **`setMinutes(int)`** 把本 `Date` 对象的分钟设为指定值。对象会被修改为这一小时内指定分钟之内的时间点，年、月、日、时、秒保持原样，按**本地时区**解释。
 
 ```java
 public void setMinutes(int minutes)
 ```
 
-> 规范原文：Sets the minutes of this Date object to the specified value. This Date object is modified so that it represents a point in time within the specified minute of the hour, with the year, month, date, hour, and second the same as before, as interpreted in the local time zone
+该方法已废弃，官方建议改用 `Calendar.set(Calendar.MINUTE, minutes)`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>minutes</code></dt>
-<dd>the value of the minutes</dd>
+<dd>要设置的分钟值，取值 0 到 59。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,20 @@ public void setMinutes(int minutes)
 
 ## 示例
 
-<!-- 示例待补 -->
+**修改分钟且其余字段不变**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#setMinutes-basic -->
+```java
+TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+Date minutesDate = new Date(124, 2, 15, 10, 20, 30);
+minutesDate.setMinutes(59);
+System.out.println("setMinutes(59) 后 -> " + fields(minutesDate));
+// => setMinutes(59) 后 -> 124/3/15 10:59:30
+System.out.println("时分秒外的字段不变 -> " + (minutesDate.getYear() == 124 && minutesDate.getMonth() == 2
+        && minutesDate.getDate() == 15 && minutesDate.getHours() == 10 && minutesDate.getSeconds() == 30));
+// => 时分秒外的字段不变 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ public void setMinutes(int minutes)
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#getMinutes}}：读取分钟
+- {{Jref java.util.Date#setHours}}：设置小时
+- {{Jref java.util.Date#setDate}}：设置该月的第几天
+- [`Date`](../index.md)：这个类型的全部成员

@@ -1,35 +1,38 @@
 ---
 title: inheritedChannel()
 compat: java.lang.System#inheritedChannel
-generated: true
 ---
 
 # inheritedChannel()
 
-`System` 的 `inheritedChannel` 是静态方法，不接收参数，返回 `Channel`。
+`System` 的 **`inheritedChannel()`** 返回从创建当前 Java 虚拟机的实体那里继承来的通道。它返回的通道是通过调用系统级默认 `java.nio.channels.spi.SelectorProvider` 对象的 `inheritedChannel` 方法获得的。除了 `SelectorProvider.inheritedChannel` 中描述的网络通道之外，这个方法将来也可能返回其他种类的通道。
 
 ```java
-public static Channel inheritedChannel()
+public static Channel inheritedChannel() throws IOException
 ```
-
-> 规范原文：Returns the channel inherited from the entity that created this Java virtual machine. This method returns the channel obtained by invoking the java.nio.channels.spi.SelectorProvider#inheritedChannel inheritedChannel method of the system-wide default java.nio.channels.spi.SelectorProvider object. In addition to the network-oriented channels described in java.nio.channels.spi.SelectorProvider#inheri…
 
 ## 返回值
 
-The inherited channel, if any, otherwise null
+返回继承的通道 `java.nio.channels.Channel`；如果没有继承的通道，返回 `null`。普通方式启动的虚拟机通常没有继承通道。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If an I/O error occurs | `IOException` |
-| If a security manager is present and it does not permit access to the… | `SecurityException` |
+| 发生 I/O 错误 | `IOException` |
+| 存在安全管理器，且它不允许访问该通道 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/System/SystemJob038Examples.java#inheritedChannel-basic -->
+```java
+Channel channel = System.inheritedChannel();
+System.out.println("inheritedChannel() 返回 -> " + channel);
+// => inheritedChannel() 返回 -> null
+System.out.println("没有继承通道时结果为 null -> " + (channel == null));
+// => 没有继承通道时结果为 null -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +40,6 @@ The inherited channel, if any, otherwise null
 
 ## 参见
 
-- {{Jref java.lang.System#arraycopy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.System#clearProperty}} —— 同类的方法，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.System#console}}：当前虚拟机关联的控制台
+- {{Jref java.lang.System#in}}：标准输入流
+- [`System`](../index.md)：这个类型的全部成员

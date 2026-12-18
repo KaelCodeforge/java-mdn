@@ -1,26 +1,21 @@
 ---
 title: exit()
 compat: java.lang.System#exit
-generated: true
 ---
 
 # exit()
 
-`System` 的 `exit` 是静态方法，接收 1 个参数。
+`System` 的 **`exit(int status)`** 终止当前正在运行的 Java 虚拟机。参数用作状态码：按照约定，非零状态码表示异常终止。此方法调用 `Runtime` 类的 `exit` 方法，永远不会正常返回；`System.exit(n)` 等价于 `Runtime.getRuntime().exit(n)`。
 
 ```java
 public static void exit(int status)
 ```
 
-> 规范原文：Terminates the currently running Java Virtual Machine. The argument serves as a status code; by convention, a nonzero status code indicates abnormal termination. This method calls the exit method in class Runtime. This method never returns normally. The call System.exit(n) is effectively equivalent to the call: &lt;blockquote&gt;&lt;pre&gt; Runtime.getRuntime().exit(n) &lt;/pre&gt;&lt;/blockquote&…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>status</code></dt>
-<dd>exit status</dd>
+<dd>退出状态码。<code>0</code> 通常表示正常终止，非零值表示异常终止。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +26,31 @@ public static void exit(int status)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if a security manager exists and its checkExit method doesn't allow ex… | `SecurityException` |
+| 存在安全管理器，且它的 `checkExit` 方法不允许以指定状态码退出 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+直接调用 `System.exit` 会结束当前虚拟机，所以示例安装了一个自定义的 `SecurityManager`，在 `checkExit` 中抛出 `SecurityException` 来拦截退出请求，然后恢复正常的安全管理器：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/System/SystemJob038Examples.java#exit-intercepted -->
+```java
+RecordingSecurityManager exitManager = new RecordingSecurityManager();
+SecurityManager savedForExit = System.getSecurityManager();
+try {
+    System.setSecurityManager(exitManager);
+    System.exit(7);
+} catch (SecurityException e) {
+    System.out.println("System.exit(7) 被安全管理器拦截 -> " + e.getClass().getSimpleName());
+// => System.exit(7) 被安全管理器拦截 -> SecurityException
+} finally {
+    System.setSecurityManager(savedForExit);
+}
+System.out.println("checkExit 收到的状态码 -> " + exitManager.exitStatus);
+// => checkExit 收到的状态码 -> 7
+System.out.println("安全管理器已恢复 -> " + (System.getSecurityManager() == savedForExit));
+// => 安全管理器已恢复 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +58,7 @@ public static void exit(int status)
 
 ## 参见
 
-- {{Jref java.lang.System#arraycopy}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.System#clearProperty}} —— 同类的方法，放在一起看更清楚
-- [`System`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Runtime#exit}}：实际执行退出的方法
+- {{Jref java.lang.SecurityManager#checkExit}}：安全管理器对退出的检查
+- {{Jref java.lang.System#runFinalizersOnExit}}：控制退出时是否运行 finalizer
+- [`System`](../index.md)：这个类型的全部成员

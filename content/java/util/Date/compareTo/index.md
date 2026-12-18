@@ -1,37 +1,62 @@
 ---
 title: compareTo()
 compat: java.util.Date#compareTo
-generated: true
 ---
 
 # compareTo()
 
-`Date` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
+`Date` 的 **`compareTo(Date)`** 比较两个日期的先后顺序，实现 `Comparable<Date>` 的自然排序。比较依据是两边的毫秒时间点，与 `equals` 保持一致。
 
 ```java
 public int compareTo(java.util.Date anotherDate)
 ```
 
-> 规范原文：Compares two Dates for ordering
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>anotherDate</code></dt>
-<dd>the Date to be compared</dd>
+<dd>用来比较的 <code>Date</code>，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if the argument Date is equal to this Date; a value less than 0 if this Date is before the Date argument; and a value greater than 0 if this Date is after the Date argument
+返回 `int`：
+
+- 参数日期与本日期相等时返回 `0`；
+- 本日期早于参数日期时返回小于 `0` 的值；
+- 本日期晚于参数日期时返回大于 `0` 的值。
+
+只需要判断正负号，返回值的大小不代表具体差多少毫秒。`anotherDate` 为 `null` 时抛 `NullPointerException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `anotherDate` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**相等、更早、更晚**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#compareTo-basic -->
+```java
+Date base = new Date(1000L);
+Date same = new Date(1000L);
+Date later = new Date(2000L);
+System.out.println("相等 -> " + base.compareTo(same));
+// => 相等 -> 0
+System.out.println("更早 -> " + Integer.signum(base.compareTo(later)));
+// => 更早 -> -1
+System.out.println("更晚 -> " + Integer.signum(later.compareTo(base)));
+// => 更晚 -> 1
+try {
+    base.compareTo(null);
+} catch (NullPointerException ex) {
+    System.out.println("compareTo(null) -> " + ex.getClass().getName());
+// => compareTo(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +64,7 @@ the value 0 if the argument Date is equal to this Date; a value less than 0 if t
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#after}}：严格晚于判断
+- {{Jref java.util.Date#before}}：严格早于判断
+- {{Jref java.util.Date#equals}}：相等判断
+- [`Date`](../index.md)：这个类型的全部成员

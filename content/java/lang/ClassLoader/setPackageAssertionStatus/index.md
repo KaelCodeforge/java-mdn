@@ -1,28 +1,29 @@
 ---
 title: setPackageAssertionStatus()
 compat: java.lang.ClassLoader#setPackageAssertionStatus
-generated: true
 ---
 
 # setPackageAssertionStatus()
 
-`ClassLoader` 的 `setPackageAssertionStatus` 是实例方法，接收 2 个参数。
+`ClassLoader` 的 **`setPackageAssertionStatus(String packageName, boolean enabled)`** 为指定包设置包级别的默认断言状态。该默认值决定了今后初始化的、属于该包及其任何“子包”的类使用什么断言状态。
 
 ```java
 public void setPackageAssertionStatus(String packageName, boolean enabled)
 ```
 
-> 规范原文：Sets the package default assertion status for the named package. The package default assertion status determines the assertion status for classes initialized in the future that belong to the named package or any of its "subpackages". A subpackage of a package named p is any package whose name begins with "p.". For example, javax.swing.text is a subpackage of javax.swing, and both java.util and jav…
+一个名为 p 的包的子包，是指名字以 `p.` 开头的任何包。例如 `javax.swing.text` 是 `javax.swing` 的子包，而 `java.util` 和 `java.lang.reflect` 都是 `java` 的子包。
+
+当多个包默认值同时适用于某个类时，最具体（名字最长）的那个包默认值优先。例如 `javax.lang` 和 `javax.lang.reflect` 都设置了包默认值，则 `javax.lang.reflect` 中的类适用后者的设置。
+
+包默认值的优先级高于类加载器的默认断言状态，并且可以被 `setClassAssertionStatus` 按类覆盖。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>packageName</code></dt>
-<dd>The name of the package whose package default assertion status is to be set. A null value…</dd>
+<dd>要设置包级别断言状态的包名。<code>null</code> 表示未命名包（默认包）。</dd>
 <dt><code>enabled</code></dt>
-<dd>true if classes loaded by this classloader and belonging to the named package or any of it…</dd>
+<dd><code>true</code> 表示由该类加载器加载、属于此包或其子包的类默认启用断言，<code>false</code> 表示默认禁用断言。</dd>
 </dl>
 
 ## 返回值
@@ -31,9 +32,24 @@ public void setPackageAssertionStatus(String packageName, boolean enabled)
 
 ## 示例
 
-<!-- 示例待补 -->
+示例中的类位于未命名包，所以传入的包名是 `null`；同时演示了包默认值优先于类加载器默认值：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob038Examples.java#setPackageAssertionStatus-basic -->
+```java
+IsolatedJob038 packageOnLoader = new IsolatedJob038();
+packageOnLoader.setDefaultAssertionStatus(false);
+packageOnLoader.setPackageAssertionStatus(null, true);
+Class<?> packageOnClass = packageOnLoader.loadClass(targetName);
+System.out.println("未命名包默认开启断言 -> " + packageOnClass.desiredAssertionStatus());
+// => 未命名包默认开启断言 -> true
+IsolatedJob038 packageOffLoader = new IsolatedJob038();
+packageOffLoader.setDefaultAssertionStatus(true);
+packageOffLoader.setPackageAssertionStatus(null, false);
+Class<?> packageOffClass = packageOffLoader.loadClass(targetName);
+System.out.println("未命名包默认关闭（覆盖加载器默认开启）-> " + packageOffClass.desiredAssertionStatus());
+// => 未命名包默认关闭（覆盖加载器默认开启）-> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +57,7 @@ public void setPackageAssertionStatus(String packageName, boolean enabled)
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
-- [`ClassLoader`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ClassLoader#setClassAssertionStatus}}：按类覆盖包默认值
+- {{Jref java.lang.ClassLoader#setDefaultAssertionStatus}}：类加载器级默认断言状态
+- {{Jref java.lang.ClassLoader#clearAssertionStatus}}：清空所有断言设置
+- [`ClassLoader`](../index.md)：这个类型的全部成员

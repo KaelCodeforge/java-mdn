@@ -1,43 +1,52 @@
 ---
 title: getSystemResources()
 compat: java.lang.ClassLoader#getSystemResources
-generated: true
 ---
 
 # getSystemResources()
 
-`ClassLoader` 的 `getSystemResources` 是静态方法，接收 1 个参数，返回 `Enumeration<URL>`。
+`ClassLoader` 的 **`getSystemResources`** 在加载类所用的搜索路径中查找所有指定名字的资源，返回 `URL` 对象的枚举。它通过系统类加载器定位资源（见 `getSystemClassLoader`）；搜索顺序与 `getSystemResource` 相同。
 
 ```java
 public static Enumeration<URL> getSystemResources(String name)
 ```
 
-> 规范原文：Finds all resources of the specified name from the search path used to load classes. The resources thus found are returned as an Enumeration of URL objects. The search order is described in the documentation for #getSystemResource(String)
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>The resource name</dd>
+<dd>资源名，用 <code>/</code> 分隔，例如 <code>config.properties</code>。</dd>
 </dl>
 
 ## 返回值
 
-An enumeration of resource URL objects
+返回资源 `URL` 对象的 `Enumeration`；没有任何匹配资源时返回空枚举。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If I/O errors occur | `IOException` |
+| 查找时发生 I/O 错误 | `IOException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**枚举系统路径上的同名资源**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#getSystemResources-basic -->
+```java
+Enumeration<URL> sysResources = ClassLoader.getSystemResources("ClassLoaderJob037.class");
+int sysCount = 0;
+while (sysResources.hasMoreElements()) {
+    sysResources.nextElement();
+    sysCount++;
+}
+System.out.println("系统资源枚举个数：" + sysCount);
+// => 系统资源枚举个数：1
+System.out.println("不存在的系统资源枚举为空："
+        + !ClassLoader.getSystemResources("no/such/resource.txt").hasMoreElements());
+// => 不存在的系统资源枚举为空：true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +54,6 @@ An enumeration of resource URL objects
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#getSystemResource}} —— 只取一个系统资源
+- {{Jref java.lang.ClassLoader#getResources}} —— 通过普通类加载器枚举资源
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

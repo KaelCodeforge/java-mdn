@@ -1,37 +1,43 @@
 ---
 title: getSystemResourceAsStream()
 compat: java.lang.ClassLoader#getSystemResourceAsStream
-generated: true
 ---
 
 # getSystemResourceAsStream()
 
-`ClassLoader` 的 `getSystemResourceAsStream` 是静态方法，接收 1 个参数，返回 `InputStream`。
+`ClassLoader` 的 **`getSystemResourceAsStream`** 从加载类所用的搜索路径中打开指定名字的资源，返回用于读取的输入流。它通过系统类加载器定位资源（见 `getSystemClassLoader`），等价于对 `getSystemResource(name)` 的结果打开流。
 
 ```java
 public static InputStream getSystemResourceAsStream(String name)
 ```
 
-> 规范原文：Open for reading, a resource of the specified name from the search path used to load classes. This method locates the resource through the system class loader (see #getSystemClassLoader())
+资源不存在或打开流时发生 I/O 异常，都会返回 `null` 而不抛出异常；调用方负责关闭返回的流。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>The resource name</dd>
+<dd>资源名，用 <code>/</code> 分隔，例如 <code>config.properties</code>。</dd>
 </dl>
 
 ## 返回值
 
-An input stream for reading the resource, or null if the resource could not be found
+返回用于读取资源的 `InputStream`；资源找不到（或打开失败）时返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取系统路径上的资源流**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#getSystemResourceAsStream-basic -->
+```java
+InputStream sysStream = ClassLoader.getSystemResourceAsStream("ClassLoaderJob037.class");
+byte[] sysBytes = readAll(sysStream);
+System.out.println("系统资源流字节数一致：" + (sysBytes.length == classBytes.length));
+// => 系统资源流字节数一致：true
+System.out.println("不存在的系统资源流返回：" + ClassLoader.getSystemResourceAsStream("no/such/resource.txt"));
+// => 不存在的系统资源流返回：null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ An input stream for reading the resource, or null if the resource could not be f
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#getSystemResource}} —— 先拿到资源 URL
+- {{Jref java.lang.ClassLoader#getResourceAsStream}} —— 通过普通类加载器打开流
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员

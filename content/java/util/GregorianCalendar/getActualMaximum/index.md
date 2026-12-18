@@ -1,37 +1,47 @@
 ---
 title: getActualMaximum()
 compat: java.util.GregorianCalendar#getActualMaximum
-generated: true
 ---
 
 # getActualMaximum()
 
-`GregorianCalendar` 的 `getActualMaximum` 是实例方法，接收 1 个参数，返回 `int`。
+`GregorianCalendar` 的 **`getActualMaximum`** 返回指定日历字段在当前日历时间值下**可能的最大值**。它会结合当前时间值以及 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange`、`getTimeZone` 的设置来计算，而不是只给理论上的固定上限。
 
 ```java
 public int getActualMaximum(int field)
 ```
 
-> 规范原文：Returns the maximum value that this calendar field could have, taking into consideration the given time value and the current values of the getFirstDayOfWeek, getMinimalDaysInFirstWeek, getGregorianChange and getTimeZone methods. For example, if the date of this instance is February 1, 2004, the actual maximum value of the DAY_OF_MONTH field is 29 because 2004 is a leap year, and if the date of th…
+例如当前日期是 2004 年 2 月 1 日时，`DAY_OF_MONTH` 的实际最大值是 29（2004 年是闰年）；如果是 2005 年 2 月 1 日则是 28。需要注意：`WEEK_OF_YEAR` 的最大值是按 `YEAR`（日历年）而不是按 week year 计算的，要取得当前 week year 的周数请使用 `getWeeksInWeekYear()`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>field</code></dt>
-<dd>the calendar field</dd>
+<dd>要查询的日历字段，例如 <code>Calendar.DAY_OF_MONTH</code>、<code>Calendar.MONTH</code>。</dd>
 </dl>
 
 ## 返回值
 
-the maximum of the given field for the time value of this GregorianCalendar
+返回当前 `GregorianCalendar` 时间值下给定字段的实际最大值，类型为 `int`。对于 `ERA`、`DAY_OF_WEEK`、`HOUR`、`AM_PM`、`HOUR_OF_DAY`、`MINUTE`、`SECOND`、`MILLISECOND`、`ZONE_OFFSET`、`DST_OFFSET` 这些固定范围的字段，结果与 `getMaximum(field)` 相同。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/GregorianCalendar/GregorianCalendarJob039.java#getActualMaximum-basic -->
+```java
+GregorianCalendar maxCal = utc();
+maxCal.set(2004, Calendar.FEBRUARY, 1);
+System.out.println("2004 年 2 月 DAY_OF_MONTH 实际上限 -> " + maxCal.getActualMaximum(Calendar.DAY_OF_MONTH));
+// => 2004 年 2 月 DAY_OF_MONTH 实际上限 -> 29
+maxCal.clear();
+maxCal.set(2005, Calendar.FEBRUARY, 1);
+System.out.println("2005 年 2 月 DAY_OF_MONTH 实际上限 -> " + maxCal.getActualMaximum(Calendar.DAY_OF_MONTH));
+// => 2005 年 2 月 DAY_OF_MONTH 实际上限 -> 28
+System.out.println("MONTH 实际上限 -> " + maxCal.getActualMaximum(Calendar.MONTH));
+// => MONTH 实际上限 -> 11
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+同样是 2 月的 `DAY_OF_MONTH`，闰年 2004 年的实际上限是 29，平年 2005 年是 28；`MONTH` 的实际上限是 11（月份从 0 开始）。
 
 ## 版本兼容性
 
@@ -39,6 +49,8 @@ the maximum of the given field for the time value of this GregorianCalendar
 
 ## 参见
 
-- {{Jref java.util.GregorianCalendar#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.GregorianCalendar#clone}} —— 同类的方法，放在一起看更清楚
-- [`GregorianCalendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.GregorianCalendar#getActualMinimum}}：给定时间值下的实际最小值
+- {{Jref java.util.GregorianCalendar#getMaximum}}：字段理论上的最大值
+- {{Jref java.util.GregorianCalendar#getLeastMaximum}}：所有时间下实际最大值的下界
+- {{Jref java.util.GregorianCalendar#getWeeksInWeekYear}}：按 week year 计算的周数
+- [`GregorianCalendar`](../index.md)：这个类型的全部成员

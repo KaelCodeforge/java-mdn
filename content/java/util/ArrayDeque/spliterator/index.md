@@ -1,28 +1,71 @@
 ---
 title: spliterator()
 compat: java.util.ArrayDeque#spliterator
-generated: true
 ---
 
 # spliterator()
 
-`ArrayDeque` 的 `spliterator` 是实例方法，不接收参数，返回 `Spliterator<E>`。
+`ArrayDeque` 的 **`spliterator()`** 为 deque 中的元素创建一个**延迟绑定**（late-binding）且**快速失败**（fail-fast）的 `Spliterator`。它报告四个特征值：`SIZED`、`SUBSIZED`、`ORDERED` 和 `NONNULL`。
 
 ```java
 public Spliterator<E> spliterator()
 ```
 
-> 规范原文：Creates a &lt;a href="Spliterator.html#binding"&gt;late-binding&lt;/a&gt; and fail-fast Spliterator over the elements in this deque. The Spliterator reports Spliterator#SIZED, Spliterator#SUBSIZED, Spliterator#ORDERED, and Spliterator#NONNULL. Overriding implementations should document the reporting of additional characteristic values
+延迟绑定意味着迭代器在创建时并不固定元素列表，而是到第一次遍历、第一次切分或第一次查询 `estimateSize()` 时才与 deque 绑定；快速失败意味着创建之后只要 deque 被结构性修改（除通过该 `Spliterator` 自身操作外），继续遍历通常抛 `ConcurrentModificationException`。与其他集合一样，快速失败只是尽力检测 bug 的机制，不能依赖它来保证正确性。
 
 ## 返回值
 
-a Spliterator over the elements in this deque
+返回一个覆盖本 deque 元素的 `Spliterator<E>`，不为 `null`。它的特征包括：
+
+| 特征 | 含义 |
+|---|---|
+| `ORDERED` | 按 deque 的顺序（从队头到队尾）遍历 |
+| `SIZED` | `estimateSize()` 在遍历前给出准确的数量 |
+| `SUBSIZED` | `trySplit()` 切出的各个子 `Spliterator` 也都是 `SIZED` |
+| `NONNULL` | 元素都不为 `null`（`ArrayDeque` 禁止 `null`） |
+
+如果子类重写此方法，文档约定应说明是否报告了额外的特征值。
 
 ## 示例
 
-<!-- 示例待补 -->
+**特征值与遍历**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#spliterator-basic -->
+```java
+ArrayDeque<String> source = new ArrayDeque<>(Arrays.asList("a", "b", "c"));
+Spliterator<String> spliterator = source.spliterator();
+System.out.println("ORDERED -> " + spliterator.hasCharacteristics(Spliterator.ORDERED));
+// => ORDERED -> true
+System.out.println("SIZED -> " + spliterator.hasCharacteristics(Spliterator.SIZED));
+// => SIZED -> true
+System.out.println("SUBSIZED -> " + spliterator.hasCharacteristics(Spliterator.SUBSIZED));
+// => SUBSIZED -> true
+System.out.println("NONNULL -> " + spliterator.hasCharacteristics(Spliterator.NONNULL));
+// => NONNULL -> true
+System.out.println("estimateSize() -> " + spliterator.estimateSize());
+// => estimateSize() -> 3
+StringBuilder visited = new StringBuilder();
+spliterator.forEachRemaining(visited::append);
+System.out.println("遍历顺序 -> " + visited);
+// => 遍历顺序 -> abc
+```
+<!-- /doctest -->
+
+**切分**
+
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob035.java#spliterator-split -->
+```java
+ArrayDeque<String> splitSource = new ArrayDeque<>(Arrays.asList("a", "b", "c", "d"));
+Spliterator<String> right = splitSource.spliterator();
+Spliterator<String> left = right.trySplit();
+System.out.println("trySplit() 是否切分 -> " + (left != null));
+// => trySplit() 是否切分 -> true
+System.out.println("切分后 part 的 estimateSize() -> " + left.estimateSize());
+// => 切分后 part 的 estimateSize() -> 2
+System.out.println("切分后剩余 part 的 estimateSize() -> " + right.estimateSize());
+// => 切分后剩余 part 的 estimateSize() -> 2
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +73,6 @@ a Spliterator over the elements in this deque
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#iterator}}：普通的迭代器
+- {{Jref java.util.ArrayDeque#toArray}}：把元素导出为数组
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

@@ -1,46 +1,95 @@
 ---
 title: remove()
 compat: java.util.Hashtable#remove
-generated: true
 ---
 
 # remove()
 
-`Hashtable` 的 `remove` 是实例方法，共 2 个重载。
+`Hashtable` 的 **`remove`** 有两个重载，都是同步方法：`remove(key)` 无条件删除键并返回它原来的值；`remove(key, value)` 只在当前映射的值等于给定值时才删除，返回是否删除成功。
 
 ```java
 public V remove(Object key)
 public boolean remove(Object key, Object value)
 ```
 
-> 规范原文：Removes the key (and its corresponding value) from this hashtable. This method does nothing if the key is not in the hashtable
+- `remove(Object key)`：从表中移除该键及其对应值；键不存在时什么都不做。
+- `remove(Object key, Object value)`：条件删除，对应 `Map` 接口的同名方法，`Hashtable` 用 `synchronized` 重写，把「比较值」和「删除」合并成一个原子操作。键不存在，或键存在但值不相等时返回 `false` 且不修改表。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>the key that needs to be removed</dd>
+<dd>要移除的键。不能为 <code>null</code>。</dd>
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>仅 <code>remove(Object, Object)</code> 使用：期望该键当前映射到的值。不能为 <code>null</code>；值不相等时不删除。</dd>
 </dl>
 
 ## 返回值
 
-the value to which the key had been mapped in this hashtable, or null if the key did not have a mapping
+- `remove(Object key)`：返回该键之前映射的值；键没有映射时返回 `null`。由于 `Hashtable` 不允许 `null` 值，`null` 可以明确表示「键原本不在表里」。
+- `remove(Object key, Object value)`：删除了条目返回 `true`；键不存在或当前值不等于 `value` 返回 `false`。
+- 两种重载都不返回原对象本身。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the key is null | `NullPointerException` |
+| `remove(Object)` 的 `key` 为 `null` | `NullPointerException` |
+| `remove(Object, Object)` 的 `key` 为 `null` | `NullPointerException` |
+| `remove(Object, Object)` 的 `value` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**`remove(key)` 删除并返回旧值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Hashtable/HashtableJob037.java#remove-basic -->
+```java
+Hashtable<String, Integer> rem = new Hashtable<>();
+rem.put("a", 1);
+System.out.println("remove(Object) 返回被删的值：" + rem.remove("a"));
+// => remove(Object) 返回被删的值：1
+System.out.println("再次删除不存在的键返回：" + rem.remove("a"));
+// => 再次删除不存在的键返回：null
+System.out.println("删除后 containsKey：" + rem.containsKey("a"));
+// => 删除后 containsKey：false
+```
+<!-- /doctest -->
+
+**`remove(key, value)` 只在值匹配时删除**
+
+<!-- doctest java/util/Hashtable/HashtableJob037.java#remove-key-value -->
+```java
+Hashtable<String, Integer> rem2 = new Hashtable<>();
+rem2.put("a", 1);
+System.out.println("值与键不匹配返回：" + rem2.remove("a", 2) + "，仍在 map 里：" + rem2.containsKey("a"));
+// => 值与键不匹配返回：false，仍在 map 里：true
+System.out.println("值与键匹配返回：" + rem2.remove("a", 1) + "，还在吗：" + rem2.containsKey("a"));
+// => 值与键匹配返回：true，还在吗：false
+System.out.println("键不存在返回：" + rem2.remove("missing", 1));
+// => 键不存在返回：false
+```
+<!-- /doctest -->
+
+**`null` 键或 `null` 值的异常**
+
+<!-- doctest java/util/Hashtable/HashtableJob037.java#remove-null -->
+```java
+Hashtable<String, Integer> remNull = new Hashtable<>();
+remNull.put("a", 1);
+try {
+    remNull.remove(null);
+} catch (NullPointerException e) {
+    System.out.println("remove(null) 抛：" + e.getClass().getSimpleName());
+// => remove(null) 抛：NullPointerException
+}
+try {
+    remNull.remove("a", null);
+} catch (NullPointerException e) {
+    System.out.println("remove(key, null) 抛：" + e.getClass().getSimpleName() + "，a 仍存在：" + remNull.containsKey("a"));
+// => remove(key, null) 抛：NullPointerException，a 仍存在：true
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +97,7 @@ the value to which the key had been mapped in this hashtable, or null if the key
 
 ## 参见
 
-- {{Jref java.util.Hashtable#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Hashtable#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Hashtable#put}} —— 写入或覆盖映射
+- {{Jref java.util.Hashtable#get}} —— 按键取值
+- {{Jref java.util.Hashtable#clear}} —— 清空整张表
 - [`Hashtable`](../index.md) —— 这个类型的全部成员

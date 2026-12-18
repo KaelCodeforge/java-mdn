@@ -1,28 +1,37 @@
 ---
 title: getSeconds()
 compat: java.util.Date#getSeconds
-generated: true
 ---
 
 # getSeconds()
 
-`Date` 的 `getSeconds` 是实例方法，不接收参数，返回 `int`。
+`Date` 的 **`getSeconds()`** 返回本日期在分钟内的秒数。返回值在 `0` 到 `61` 之间；数值 `60` 和 `61` 只会在把闰秒考虑在内的那些虚拟机上出现。
 
 ```java
 public int getSeconds()
 ```
 
-> 规范原文：Returns the number of seconds past the minute represented by this date. The value returned is between 0 and 61. The values 60 and 61 can only occur on those Java Virtual Machines that take leap seconds into account
+该方法已废弃，官方建议改用 `Calendar.get(Calendar.SECOND)`。
 
 ## 返回值
 
-the number of seconds past the minute represented by this date
+返回 `int`，即本地时区下该时刻秒字段的值，通常为 `0` 到 `59`；闰秒时可能出现 `60` 或 `61`。不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取秒字段**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Date/DateJob035.java#getSeconds-basic -->
+```java
+TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+System.out.println("13:45:30 的 getSeconds() -> " + new Date(124, 2, 15, 13, 45, 30).getSeconds());
+// => 13:45:30 的 getSeconds() -> 30
+System.out.println("13:45:59 的 getSeconds() -> " + new Date(124, 2, 15, 13, 45, 59).getSeconds());
+// => 13:45:59 的 getSeconds() -> 59
+System.out.println("13:45:00 的 getSeconds() -> " + new Date(124, 2, 15, 13, 45, 0).getSeconds());
+// => 13:45:00 的 getSeconds() -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ the number of seconds past the minute represented by this date
 
 ## 参见
 
-- {{Jref java.util.Date#UTC}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Date#after}} —— 同类的方法，放在一起看更清楚
-- [`Date`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Date#getMinutes}}：分钟
+- {{Jref java.util.Date#getHours}}：小时
+- [`Date`](../index.md)：这个类型的全部成员

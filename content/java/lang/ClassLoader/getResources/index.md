@@ -1,43 +1,52 @@
 ---
 title: getResources()
 compat: java.lang.ClassLoader#getResources
-generated: true
 ---
 
 # getResources()
 
-`ClassLoader` 的 `getResources` 是实例方法，接收 1 个参数，返回 `Enumeration<URL>`。
+`ClassLoader` 的 **`getResources`** 查找所有给定名字的资源，返回 `URL` 的枚举。和 `getResource` 只取一个结果不同，它会把父加载器（或引导类加载器路径）的结果与当前加载器 `findResources` 的结果按顺序合并起来。
 
 ```java
 public Enumeration<URL> getResources(String name)
 ```
 
-> 规范原文：Finds all the resources with the given name. A resource is some data (images, audio, text, etc) that can be accessed by class code in a way that is independent of the location of the code. The name of a resource is a /-separated path name that identifies the resource. The search order is described in the documentation for #getResource(String)
+搜索顺序与 `getResource` 一致：父加载器优先。重写本方法时，官方建议让委派行为与 `getResource` 保持一致，确保枚举的第一个元素就是 `getResource` 返回的那个资源。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>The resource name</dd>
+<dd>资源名，用 <code>/</code> 分隔，例如 <code>config.properties</code>。</dd>
 </dl>
 
 ## 返回值
 
-An enumeration of URL objects for the resource. If no resources could be found, the enumeration will be empty. Resources that the class loader doesn't have access to will not be in the enumeration
+返回 `Enumeration<URL>`，每个元素对应一个同名资源；找不到任何资源时返回空枚举，加载器无权访问的资源不会出现在结果里。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If I/O errors occur | `IOException` |
+| 查找时发生 I/O 错误 | `IOException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**枚举 classpath 上的全部同名资源**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ClassLoader/ClassLoaderJob037.java#getResources-basic -->
+```java
+Enumeration<URL> resources = system.getResources("ClassLoaderJob037.class");
+List<String> files = new ArrayList<>();
+while (resources.hasMoreElements()) {
+    files.add(new File(resources.nextElement().getFile()).getName());
+}
+System.out.println("找到的资源个数：" + files.size() + "，第一个：" + files.get(0));
+// => 找到的资源个数：1，第一个：ClassLoaderJob037.class
+System.out.println("不存在的资源枚举为空：" + !system.getResources("no/such/resource.txt").hasMoreElements());
+// => 不存在的资源枚举为空：true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +54,6 @@ An enumeration of URL objects for the resource. If no resources could be found, 
 
 ## 参见
 
-- {{Jref java.lang.ClassLoader#clearAssertionStatus}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ClassLoader#defineClass-String-ByteBuffer-ProtectionDomain}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ClassLoader#getResource}} —— 只返回一个资源
+- {{Jref java.lang.ClassLoader#findResources}} —— 当前加载器自己的资源枚举
 - [`ClassLoader`](../index.md) —— 这个类型的全部成员
