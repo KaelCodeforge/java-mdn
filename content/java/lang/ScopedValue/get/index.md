@@ -12,7 +12,7 @@ generated: true
 public T get()
 ```
 
-> 规范原文：{@return the value of the scoped value if bound in the current thread}
+> 规范原文：the value of the scoped value if bound in the current thread
 
 ## 返回值
 

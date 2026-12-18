@@ -12,7 +12,7 @@ generated: true
 public boolean isBound()
 ```
 
-> 规范原文：{@return true if this scoped value is bound in the current thread}
+> 规范原文：true if this scoped value is bound in the current thread
 
 ## 返回值
 

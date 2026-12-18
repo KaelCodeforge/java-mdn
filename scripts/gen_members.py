@@ -92,6 +92,7 @@ def clean(s):
         return ''
     s = INLINE_CODE.sub(r'`\1`', s)
     s = INLINE_LINK.sub(lambda m: m.group(1).split()[-1].rstrip(')').split('.')[-1], s)
+    s = re.sub(r'\{@\w+\s*([^}]*)\}', r'\1', s)
     s = JAVADOC_TAGS.sub('', s)
     s = s.replace('{@inheritDoc}', '').replace('&lt;', '<').replace('&gt;', '>')
     # 正文不许出现版本话术（守卫会拦），javadoc 原文里带的也一并中和掉

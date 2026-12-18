@@ -1,20 +1,16 @@
 ---
-title: info()
-compat: java.lang.ProcessHandle#info
+title: Info
+compat: java.lang.ProcessHandle#Info
 generated: true
 ---
 
-# info()
+# Info
 
-`ProcessHandle` 的 `info` 是实例方法，不接收参数，返回 `ProcessHandle.Info`。
+`ProcessHandle` 里声明的嵌套接口 `Info`。
 
 ```java
-public abstract ProcessHandle.Info info()
+public static interface Info
 ```
-
-## 返回值
-
-返回 `ProcessHandle.Info`。
 
 ## 示例
 
@@ -24,7 +20,7 @@ public abstract ProcessHandle.Info info()
 
 ## 版本兼容性
 
-{{Compat java.lang.ProcessHandle#info}}
+{{Compat java.lang.ProcessHandle#Info}}
 
 ## 参见
 
