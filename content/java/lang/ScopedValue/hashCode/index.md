@@ -1,28 +1,33 @@
 ---
 title: hashCode()
 compat: java.lang.ScopedValue#hashCode
-generated: true
 ---
 
 # hashCode()
 
-`ScopedValue` 的 `hashCode` 是实例方法，不接收参数，返回 `int`。
+返回该 `ScopedValue` 对象的哈希码。
 
 ```java
 public int hashCode()
 ```
 
-> 规范原文：A value that may be safely and efficiently shared to methods without using method parameters. In the Java programming language, data is usually passed to a method by means of a method parameter. The data may need to be passed through a sequence of many methods to get to the method that makes use of the data. Every method in the sequence of calls needs to declare the parameter and every method has…
-
 ## 返回值
 
-返回 `int`。
+返回 `int` 类型的哈希码。哈希码由对象本身决定，与当前线程是否绑定了它、绑定了什么值无关；同一对象重复调用 `hashCode()` 结果稳定。`ScopedValue` 不重写 `equals`，按对象身份比较，因此通过 {{Jref java.lang.ScopedValue#newInstance}} 分别创建的两个对象即使绑定相同的值也不相等。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ScopedValue/ScopedValueJob073.java#hashCode -->
+```java
+ScopedValue<String> h = ScopedValue.newInstance();
+int before = h.hashCode();
+ScopedValue.where(h, "v").run(() -> System.out.println("绑定前后哈希码不变 -> " + (before == h.hashCode())));
+// => 绑定前后哈希码不变 -> true
+System.out.println("重复调用结果稳定 -> " + (h.hashCode() == h.hashCode()));
+// => 重复调用结果稳定 -> true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
 
 ## 版本兼容性
 
@@ -30,6 +35,6 @@ public int hashCode()
 
 ## 参见
 
-- {{Jref java.lang.ScopedValue#get}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ScopedValue#isBound}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ScopedValue#newInstance}} —— 创建作用域值对象
+- {{Jref java.lang.Object#equals}} —— `ScopedValue` 沿用对象身份判等
 - [`ScopedValue`](../index.md) —— 这个类型的全部成员

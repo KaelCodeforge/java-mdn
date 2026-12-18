@@ -36,6 +36,7 @@ BLOCK = re.compile(
 SECTION_CALL = re.compile(r'section\("([^"]+)"\);')
 PRINT = re.compile(r'System\.out\.print(?:ln|f)?\(')
 REQUIRE = re.compile(r'^\s*//\s*@require-jdk\s+(\d+)', re.M)
+PREVIEW = re.compile(r'^\s*//\s*@enable-preview', re.M)
 
 MAC_CANDIDATES = [
     '/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home',
@@ -118,13 +119,19 @@ def run_example(ref_file: str) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     cls = src.stem
 
-    javac = subprocess.run([java_bin(home, 'javac'), '-encoding', 'UTF-8',
-                            '-d', str(out_dir), str(src)], capture_output=True, text=True)
+    preview = bool(PREVIEW.search(text))
+    javac_cmd = [java_bin(home, 'javac'), '-encoding', 'UTF-8']
+    java_cmd = [java_bin(home, 'java'), '-Dfile.encoding=UTF-8']
+    if preview:
+        javac_cmd += ['--enable-preview', '--release', str(version_num(home))]
+        java_cmd.append('--enable-preview')
+    javac = subprocess.run(javac_cmd + ['-d', str(out_dir), str(src)],
+                           capture_output=True, text=True)
     if javac.returncode != 0:
         raise SystemExit(f'❌ 编译失败：{ref_file}\n{javac.stderr.strip()}')
 
-    run = subprocess.run([java_bin(home, 'java'), '-Dfile.encoding=UTF-8',
-                          '-cp', str(out_dir), cls], capture_output=True, text=True)
+    run = subprocess.run(java_cmd + ['-cp', str(out_dir), cls],
+                         capture_output=True, text=True)
     if run.returncode != 0:
         raise SystemExit(f'❌ 运行失败：{ref_file}\n{run.stderr.strip()}')
 

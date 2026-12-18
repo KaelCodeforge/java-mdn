@@ -1,28 +1,36 @@
 ---
 title: getLineNumber()
 compat: java.lang.StackTraceElement#getLineNumber
-generated: true
 ---
 
 # getLineNumber()
 
-`StackTraceElement` 的 `getLineNumber` 是实例方法，不接收参数，返回 `int`。
+返回包含该栈帧元素所表示执行点的源代码行号。通常派生自相关类文件的 `LineNumberTable` 属性（见《Java Virtual Machine Specification》4.7.8 节）。
 
 ```java
 public int getLineNumber()
 ```
 
-> 规范原文：Returns the line number of the source line containing the execution point represented by this stack trace element. Generally, this is derived from the LineNumberTable attribute of the relevant class file (as per The Java Virtual Machine Specification, Section 4.7.8)
-
 ## 返回值
 
-the line number of the source line containing the execution point represented by this stack trace element, or a negative number if this information is unavailable
+包含该执行点的源代码行号，类型为 `int`；信息不可用时返回负数。其中 `-2` 是一个特殊值，表示该方法是 native 方法，此时 {{Jref java.lang.StackTraceElement#isNativeMethod}} 返回 `true`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**手工构造与真实栈帧的行号**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StackTraceElement/StackTraceElementJob073.java#getLineNumber -->
+```java
+StackTraceElement lineEl = new StackTraceElement("com.example.Demo", "run", "Demo.java", 42);
+System.out.println("getLineNumber() -> " + lineEl.getLineNumber());
+// => getLineNumber() -> 42
+System.out.println("不可用传负数 -> " + new StackTraceElement("com.example.Demo", "run", "Demo.java", -1).getLineNumber());
+// => 不可用传负数 -> -1
+StackTraceElement realLineEl = new RuntimeException("x").getStackTrace()[0];
+System.out.println("真实栈帧行号为正 -> " + (realLineEl.getLineNumber() > 0));
+// => 真实栈帧行号为正 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ the line number of the source line containing the execution point represented by
 
 ## 参见
 
-- {{Jref java.lang.StackTraceElement#equals}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StackTraceElement#getClassName}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StackTraceElement#isNativeMethod}} —— 判断 `-2` 所表示的 native 方法
+- {{Jref java.lang.StackTraceElement#getFileName}} —— 源文件名
 - [`StackTraceElement`](../index.md) —— 这个类型的全部成员

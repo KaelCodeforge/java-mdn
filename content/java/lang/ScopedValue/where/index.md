@@ -1,39 +1,42 @@
 ---
 title: where()
 compat: java.lang.ScopedValue#where
-generated: true
 ---
 
 # where()
 
-`ScopedValue` 的 `where` 是静态方法，接收 2 个参数，返回 `ScopedValue.Carrier`。
+创建一个新的 `Carrier`，其中只包含一个从 `key` 到 `value` 的映射。
 
 ```java
 public static ScopedValue.Carrier where(ScopedValue<T> key, T value)
 ```
 
-> 规范原文：Returns a new Carrier with the mappings from this carrier plus a new mapping from key to value. If this carrier already has a mapping for the scoped value key then it will map to the new value. The current carrier is immutable, so it is not changed by this method
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>the ScopedValue key</dd>
+<dd>作用域值键，不能为 <code>null</code>；传入 <code>null</code> 会抛出 <code>NullPointerException</code>。</dd>
 <dt><code>value</code></dt>
-<dd>the value, can be null</dd>
+<dd>要绑定的值，可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-a new Carrier with the mappings from this carrier plus the new mapping
+返回一个新的 {{Jref java.lang.ScopedValue#Carrier}}，其中只包含 `key` 到 `value` 的一个映射。`Carrier` 用来累积多个映射，以便在全部作用域值都绑定到各自的值的情况下执行一个操作；例如 `ScopedValue.where(k1, v1).where(k2, v2).run(() -> ...)` 会让 `k1` 绑定（或重新绑定）到 `v1`，同时让 `k2` 绑定（或重新绑定）到 `v2`。`Carrier` 是不可变的，后续的 `where` 调用会返回新的 `Carrier`，不会修改已有的映射；单次 `where` 调用返回的 `Carrier` 同样可以被安全地共享。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ScopedValue/ScopedValueJob073.java#where -->
+```java
+ScopedValue.where(NAME, "duke").run(() -> System.out.println("绑定后 get -> " + NAME.get()));
+// => 绑定后 get -> duke
+System.out.println("run 结束后恢复未绑定 -> " + !NAME.isBound());
+// => run 结束后恢复未绑定 -> true
+ScopedValue.where(NAME, null).run(() -> System.out.println("value 为 null 也可以绑定 -> " + NAME.isBound()));
+// => value 为 null 也可以绑定 -> true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
 
 ## 版本兼容性
 
@@ -41,6 +44,7 @@ a new Carrier with the mappings from this carrier plus the new mapping
 
 ## 参见
 
-- {{Jref java.lang.ScopedValue#get}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ScopedValue#hashCode}} —— 同类的方法，放在一起看更清楚
+- [`Carrier`](../Carrier/index.md) —— 返回的映射载体，提供 `where`、`get`、`call`、`run`
+- {{Jref java.lang.ScopedValue#newInstance}} —— 创建作用域值键
+- {{Jref java.lang.ScopedValue#get}} —— 在绑定的作用域内读取值
 - [`ScopedValue`](../index.md) —— 这个类型的全部成员

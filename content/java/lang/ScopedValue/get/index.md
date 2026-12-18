@@ -1,34 +1,41 @@
 ---
 title: get()
 compat: java.lang.ScopedValue#get
-generated: true
 ---
 
 # get()
 
-`ScopedValue` 的 `get` 是实例方法，不接收参数，返回 `T`。
+返回当前线程中该作用域值所绑定的值；若当前线程没有绑定该作用域值，则抛出 `NoSuchElementException`。
 
 ```java
 public T get()
 ```
 
-> 规范原文：the value of the scoped value if bound in the current thread
-
 ## 返回值
 
-返回 `T`。
+返回类型为 `T`，即当前线程中绑定到该 `ScopedValue` 上的值。值本身允许为 `null`：把作用域值绑定到 `null` 时，`get()` 返回 `null` 而不会抛异常，判断是否已绑定要用 {{Jref java.lang.ScopedValue#isBound}}。若当前线程未绑定该作用域值，则抛出 `NoSuchElementException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the scoped value is not bound | `NoSuchElementException` |
+| 当前线程未绑定该作用域值 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ScopedValue/ScopedValueJob073.java#get -->
+```java
+ScopedValue.where(NAME, "duke").run(() -> System.out.println("get -> " + greet()));
+// => get -> hello duke
+try {
+    NAME.get();
+} catch (NoSuchElementException ex) {
+    System.out.println("未绑定调用 get -> " + ex.getClass().getSimpleName());
+// => 未绑定调用 get -> NoSuchElementException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
 
 ## 版本兼容性
 
@@ -36,6 +43,7 @@ public T get()
 
 ## 参见
 
-- {{Jref java.lang.ScopedValue#hashCode}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ScopedValue#isBound}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ScopedValue#isBound}} —— 先判断是否绑定，再决定是否调用 `get()`
+- {{Jref java.lang.ScopedValue#orElse}} —— 未绑定时返回默认值而不抛异常
+- {{Jref java.lang.ScopedValue#where}} —— 建立绑定
 - [`ScopedValue`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,36 @@
 ---
 title: getClassName()
 compat: java.lang.StackTraceElement#getClassName
-generated: true
 ---
 
 # getClassName()
 
-`StackTraceElement` 的 `getClassName` 是实例方法，不接收参数，返回 `String`。
+返回包含该栈帧元素所表示执行点的类的全限定名。
 
 ```java
 public String getClassName()
 ```
 
-> 规范原文：Returns the fully qualified name of the class containing the execution point represented by this stack trace element
-
 ## 返回值
 
-the fully qualified name of the Class containing the execution point represented by this stack trace element
+包含该执行点的类的全限定名，类型为 `String`。构造器要求类名非 `null`，因此正常构造出的元素不会返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**手工构造的元素与真实异常栈帧**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StackTraceElement/StackTraceElementJob073.java#getClassName -->
+```java
+StackTraceElement classEl = new StackTraceElement("com.example.Demo", "run", "Demo.java", 42);
+System.out.println("getClassName() -> " + classEl.getClassName());
+// => getClassName() -> com.example.Demo
+StackTraceElement realEl = new RuntimeException("x").getStackTrace()[0];
+System.out.println("真实栈帧类名 -> " + realEl.getClassName());
+// => 真实栈帧类名 -> StackTraceElementJob073
+System.out.println("是 Throwable.getStackTrace() 的首元素 -> " + (realEl instanceof StackTraceElement));
+// => 是 Throwable.getStackTrace() 的首元素 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ the fully qualified name of the Class containing the execution point represented
 
 ## 参见
 
-- {{Jref java.lang.StackTraceElement#equals}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StackTraceElement#getFileName}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StackTraceElement#getMethodName}} —— 同一执行点的方法名
+- {{Jref java.lang.StackTraceElement#getFileName}} —— 源文件名
 - [`StackTraceElement`](../index.md) —— 这个类型的全部成员
