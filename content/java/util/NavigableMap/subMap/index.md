@@ -16,9 +16,9 @@ public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K to
 
 <dl class="api-list">
 <dt><code>fromKey</code></dt>
-<dd>视图的键下界。单参数对版本的 <code>fromKey</code> 默认**包含**；四参数版本由 <code>fromInclusive</code> 决定。</dd>
+<dd>视图的键下界。单参数对版本的 <code>fromKey</code> 默认<strong>包含</strong>；四参数版本由 <code>fromInclusive</code> 决定。</dd>
 <dt><code>toKey</code></dt>
-<dd>视图的键上界。单参数对版本的 <code>toKey</code> 默认**不包含**；四参数版本由 <code>toInclusive</code> 决定。</dd>
+<dd>视图的键上界。单参数对版本的 <code>toKey</code> 默认<strong>不包含</strong>；四参数版本由 <code>toInclusive</code> 决定。</dd>
 <dt><code>fromInclusive</code></dt>
 <dd><code>true</code> 时下界 <code>fromKey</code> 本身包含在视图内；<code>false</code> 时视图只包含严格大于 <code>fromKey</code> 的键。</dd>
 <dt><code>toInclusive</code></dt>

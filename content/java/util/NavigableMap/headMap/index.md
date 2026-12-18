@@ -16,7 +16,7 @@ public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 
 <dl class="api-list">
 <dt><code>toKey</code></dt>
-<dd>返回视图的键上界。单参数版本把它当作**不包含**的上界；双参数版本由 <code>inclusive</code> 决定是否包含它。</dd>
+<dd>返回视图的键上界。单参数版本把它当作<strong>不包含</strong>的上界；双参数版本由 <code>inclusive</code> 决定是否包含它。</dd>
 <dt><code>inclusive</code></dt>
 <dd><code>true</code> 时上界 <code>toKey</code> 本身包含在视图内；<code>false</code> 时视图只包含严格小于 <code>toKey</code> 的键。</dd>
 </dl>

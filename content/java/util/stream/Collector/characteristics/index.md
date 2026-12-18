@@ -13,7 +13,7 @@ public abstract Set<Collector.Characteristics> characteristics()
 
 ## 返回值
 
-返回一个不可修改的 `Set<Collector.Characteristics>`，可能为空。常见取值来自 `Collector.Characteristics` 枚举：`CONCURRENT`（容器可被多个线程并发累加）、`UNORDERED`（归约与元素顺序无关）、`IDENTITY_FINISH`（累加容器的类型就是最终结果类型，可省略收尾转换）。调用方不应尝试修改返回的集合，否则会抛 `UnsupportedOperationException`。
+返回一个 `Set<Collector.Characteristics>`，表示该收集器声明的特性，可能为空；接口约定这个集合应当是**不可变**的，调用方不应尝试修改它（修改会抛 `UnsupportedOperationException`）。常见取值来自 `Collector.Characteristics` 枚举：`CONCURRENT`（结果容器可被多个线程对同一个容器并发累加）、`UNORDERED`（不承诺保留输入元素的遇到顺序）、`IDENTITY_FINISH`（收尾函数是恒等变换，可省略，此时累加类型 `A` 必须能无检查地转换成结果类型 `R`）。
 
 ## 示例
 

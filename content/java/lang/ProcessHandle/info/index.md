@@ -13,7 +13,7 @@ public abstract ProcessHandle.Info info()
 
 ## 返回值
 
-返回一个非 null 的 `ProcessHandle.Info` 快照。各个访问器（`command()`、`arguments()`、`commandLine()`、`startInstant()`、`user()`、`totalCpuDuration()`）都返回 `Optional`，在当前平台或权限不足、进程已退出时可能为空；实现细节以具体操作系统为准。`Info` 的相等性只比较各字段是否相等，并不要求来自同一个进程句柄。
+返回一个非 null 的 `ProcessHandle.Info` 快照。`Info` 实例的各个访问器（`command()`、`arguments()`、`commandLine()`、`startInstant()`、`user()`、`totalCpuDuration()`）在信息可用时返回对应的值，返回类型都是 `Optional`；属性是否可得取决于操作系统与权限，不可得时返回空 `Optional`。
 
 ## 示例
 

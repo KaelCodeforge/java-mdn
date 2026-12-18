@@ -18,7 +18,7 @@ public boolean addAll(int index, java.util.Collection<? extends E> collection)
 
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>要并入的集合。拿来的是它的**元素**，不是它的引用——搬完之后两个集合互不影响。参数类型是 <code>Collection&lt;? extends E&gt;</code>，所以 <code>ArrayList&lt;Number&gt;</code> 可以并入 <code>List&lt;Integer&gt;</code>。</dd>
+<dd>要并入的集合。拿来的是它的<strong>元素</strong>，不是它的引用——搬完之后两个集合互不影响。参数类型是 <code>Collection&lt;? extends E&gt;</code>，所以 <code>ArrayList&lt;Number&gt;</code> 可以并入 <code>List&lt;Integer&gt;</code>。</dd>
 <dt><code>index</code></dt>
 <dd>第一个被插入元素的位置，取值 <code>0..size()</code>。源集合里的元素按迭代顺序占 <code>index</code>、<code>index+1</code>……</dd>
 </dl>
