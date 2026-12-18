@@ -1,14 +1,11 @@
 ---
 title: pollLast()
 compat: java.util.Deque#pollLast
-generated: true
 ---
 
 # pollLast()
 
-从尾部出队，空返回 null
-
-`Deque` 的 `pollLast` 是实例方法，不接收参数，返回 `E`。
+`Deque` 的 **`pollLast`** 取出并移除双端队列的**尾部（最后一个）元素**；如果双端队列为空，返回 `null`。它与 {{Jref java.util.Deque#removeLast}} 的唯一区别是：空队列时 `pollLast` 返回 `null`，而 `removeLast` 抛 `NoSuchElementException`。
 
 ```java
 public abstract E pollLast()
@@ -16,13 +13,26 @@ public abstract E pollLast()
 
 ## 返回值
 
-返回 `E`。
+返回被移除的尾部元素，类型为 `E`；队列为空时返回 `null`。调用后队列少一个元素。
 
 ## 示例
 
-<!-- 示例待补 -->
+从尾部出队，空队列返回 `null`：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Deque/DequeJob041.java#pollLast-basic -->
+```java
+{
+Deque<String> d = dequeOf("a", "b");
+System.out.println("{a,b} pollLast() -> " + d.pollLast() + "（从尾部出队）");
+// => {a,b} pollLast() -> b（从尾部出队）
+System.out.println("调用后 -> " + d);
+// => 调用后 -> [a]
+Deque<String> empty = new ArrayDeque<>();
+System.out.println("空双端队列 pollLast() -> " + empty.pollLast());
+// => 空双端队列 pollLast() -> null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ public abstract E pollLast()
 
 ## 参见
 
-- {{Jref java.util.Deque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Deque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`Deque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Deque#removeLast}}：空队列抛 `NoSuchElementException` 的版本
+- {{Jref java.util.Deque#pollFirst}}：从头部出队
+- {{Jref java.util.Deque#peekLast}}：只看不取
+- [`Deque`](../index.md)：这个类型的全部成员

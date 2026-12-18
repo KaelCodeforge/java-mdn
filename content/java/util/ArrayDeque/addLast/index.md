@@ -1,26 +1,23 @@
 ---
 title: addLast()
 compat: java.util.ArrayDeque#addLast
-generated: true
 ---
 
 # addLast()
 
-`ArrayDeque` 的 `addLast` 是实例方法，接收 1 个参数。
+`ArrayDeque` 的 **`addLast`** 把指定元素插入双端队列的**末尾（队尾）**，等价于 `add`。队列不允许 `null` 元素。
 
 ```java
 public void addLast(E element)
 ```
 
-> 规范原文：Inserts the specified element at the end of this deque. This method is equivalent to #add
+它没有返回值，与 `add` 的区别仅在于签名：`add` 返回 `boolean` 以符合 `Collection.add` 的约定，`addLast` 是 `Deque` 接口定义的 void 方法。队列没有容量上限，插入总会成功。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to add</dd>
+<dd>要追加到队尾的元素，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,31 @@ public void addLast(E element)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element is null | `NullPointerException` |
+| `element` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#addLast-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>();
+deque.addLast("a");
+deque.addLast("b");
+deque.addLast("c");
+System.out.println("addLast 依次加入 -> " + deque);
+// => addLast 依次加入 -> [a, b, c]
+System.out.println("尾部 -> " + deque.peekLast());
+// => 尾部 -> c
+try {
+    deque.addLast(null);
+} catch (NullPointerException ex) {
+    System.out.println("addLast(null) -> " + ex.getClass().getName());
+// => addLast(null) -> java.lang.NullPointerException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +60,7 @@ public void addLast(E element)
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#add}}：等价的尾部插入方法，返回 `true`
+- {{Jref java.util.ArrayDeque#addFirst}}：插入队头
+- {{Jref java.util.ArrayDeque#offerLast}}：带返回值版本的队尾插入
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

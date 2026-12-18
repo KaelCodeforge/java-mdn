@@ -1,12 +1,11 @@
 ---
 title: comparator()
 compat: java.util.TreeSet#comparator
-generated: true
 ---
 
 # comparator()
 
-`TreeSet` 的 `comparator` 是实例方法，不接收参数，返回 `Comparator<? super E>`。
+`TreeSet` 的 **`comparator`** 返回给集合元素排序所用的比较器；如果集合使用元素的自然顺序，则返回 `null`。
 
 ```java
 public Comparator<? super E> comparator()
@@ -14,13 +13,28 @@ public Comparator<? super E> comparator()
 
 ## 返回值
 
-返回 `Comparator<? super E>`。
+返回构造集合时传入的比较器；集合使用自然顺序（`Comparable`）时返回 `null`。同一集合的多次调用返回同一个比较器引用。即使两个集合的元素顺序相同，只要一个用的是自然顺序、另一个传入的是等价的比较器，前者返回 `null`，后者返回该比较器。
 
 ## 示例
 
-<!-- 示例待补 -->
+**查看集合使用的比较器**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeSet/TreeSetJob043.java#comparator-basic -->
+```java
+TreeSet<Integer> naturalSet = new TreeSet<>();
+System.out.println("自然顺序 comparator() -> " + naturalSet.comparator());
+// => 自然顺序 comparator() -> null
+Comparator<Integer> reverse = Collections.reverseOrder();
+TreeSet<Integer> customSet = new TreeSet<>(reverse);
+customSet.add(1);
+customSet.add(3);
+customSet.add(2);
+System.out.println("自定义比较器 -> " + customSet);
+// => 自定义比较器 -> [3, 2, 1]
+System.out.println("返回构造时传入的比较器 -> " + (customSet.comparator() == reverse));
+// => 返回构造时传入的比较器 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +42,6 @@ public Comparator<? super E> comparator()
 
 ## 参见
 
-- {{Jref java.util.TreeSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeSet#addAll}} —— 同类的方法，放在一起看更清楚
+- [TreeSet(...)](../constructors/) —— 通过构造器指定比较器
+- {{Jref java.util.TreeSet#descendingSet}} —— 逆序视图的比较器等于 `Collections.reverseOrder(comparator())`
 - [`TreeSet`](../index.md) —— 这个类型的全部成员

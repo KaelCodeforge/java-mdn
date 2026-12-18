@@ -1,26 +1,36 @@
 ---
 title: peekFirst()
 compat: java.util.ArrayDeque#peekFirst
-generated: true
 ---
 
 # peekFirst()
 
-`ArrayDeque` 的 `peekFirst` 是实例方法，不接收参数，返回 `E`。
+`ArrayDeque` 的 **`peekFirst`** 取出（但不移除）双端队列的第一个元素（队头）；如果队列为空则返回 `null`。
 
 ```java
 public E peekFirst()
 ```
 
+它与 `getFirst` 的区别是：空队列时 `peekFirst` 返回 `null` 而不抛异常。因为队列不允许 `null` 元素，所以返回 `null` 明确表示队列为空。它等价于 `peek`。
+
 ## 返回值
 
-返回 `E`。
+返回队头元素，元素保留在队列中；队列为空时返回 `null`。只读操作，不修改队列。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#peekFirst-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>(Arrays.asList("a", "b"));
+System.out.println("peekFirst() -> " + deque.peekFirst() + "，队列仍为 " + deque);
+// => peekFirst() -> a，队列仍为 [a, b]
+System.out.println("空队列 peekFirst() -> " + new ArrayDeque<String>().peekFirst());
+// => 空队列 peekFirst() -> null
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +38,7 @@ public E peekFirst()
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#peekLast}}：查看队尾元素
+- {{Jref java.util.ArrayDeque#peek}}：等价的 `Queue` 方法
+- {{Jref java.util.ArrayDeque#getFirst}}：空队列时抛异常的版本
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

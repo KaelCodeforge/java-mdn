@@ -1,32 +1,47 @@
 ---
 title: getLast()
 compat: java.util.ArrayDeque#getLast
-generated: true
 ---
 
 # getLast()
 
-`ArrayDeque` 的 `getLast` 是实例方法，不接收参数，返回 `E`。
+`ArrayDeque` 的 **`getLast`** 取出（但不移除）双端队列的**最后一个元素**（队尾）。它与 `peekLast` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
 
 ```java
 public E getLast()
 ```
 
+元素仍留在队列中，调用不会改变队列。注意它与 `descendingIterator` 的第一次 `next()` 取到的是同一个元素。
+
 ## 返回值
 
-返回 `E`。
+返回队尾元素，元素保留在队列中。队列为空时没有可返回的元素，抛出 `NoSuchElementException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| 双端队列为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#getLast-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>(Arrays.asList("a", "b"));
+System.out.println("getLast() -> " + deque.getLast() + "，队列仍为 " + deque);
+// => getLast() -> b，队列仍为 [a, b]
+deque.clear();
+try {
+    deque.getLast();
+} catch (NoSuchElementException ex) {
+    System.out.println("空队列 getLast() -> " + ex.getClass().getName());
+// => 空队列 getLast() -> java.util.NoSuchElementException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +49,7 @@ public E getLast()
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#peekLast}}：不抛异常的版本，空队列返回 `null`
+- {{Jref java.util.ArrayDeque#getFirst}}：取队头元素
+- {{Jref java.util.ArrayDeque#descendingIterator}}：从队尾到队头遍历
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

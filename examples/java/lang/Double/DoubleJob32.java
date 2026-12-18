@@ -8,10 +8,12 @@ public class DoubleJob32 {
     public static void main(String[] args) {
 
         section("isFinite-basic");
-        double[] finiteValues = {0.0, -0.0, 1.5, -1.5, Double.MAX_VALUE, Double.MIN_VALUE};
-        for (double value : finiteValues) {
-            System.out.println("Double.isFinite(" + value + ") = " + Double.isFinite(value));
-        }
+        System.out.println("Double.isFinite(0.0) = " + Double.isFinite(0.0));
+        System.out.println("Double.isFinite(-0.0) = " + Double.isFinite(-0.0));
+        System.out.println("Double.isFinite(1.5) = " + Double.isFinite(1.5));
+        System.out.println("Double.isFinite(-1.5) = " + Double.isFinite(-1.5));
+        System.out.println("Double.isFinite(MAX_VALUE) = " + Double.isFinite(Double.MAX_VALUE));
+        System.out.println("Double.isFinite(MIN_VALUE) = " + Double.isFinite(Double.MIN_VALUE));
         System.out.println("Double.isFinite(NaN) = " + Double.isFinite(Double.NaN));
         System.out.println("Double.isFinite(Infinity) = " + Double.isFinite(Double.POSITIVE_INFINITY));
         System.out.println("Double.isFinite(-Infinity) = " + Double.isFinite(Double.NEGATIVE_INFINITY));

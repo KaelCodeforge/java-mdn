@@ -1,26 +1,23 @@
 ---
 title: or()
 compat: java.util.BitSet#or
-generated: true
 ---
 
 # or()
 
-`BitSet` 的 `or` 是实例方法，接收 1 个参数。
+`BitSet` 的 **`or`** 对当前位集与参数位集做逻辑 **OR**，结果直接写回当前位集。
 
 ```java
 public void or(java.util.BitSet set)
 ```
 
-> 规范原文：Performs a logical OR of this bit set with the bit set argument. This bit set is modified so that a bit in it has the value true if and only if it either already had the value true or the corresponding bit in the bit set argument has the value true
+修改后，当前位集中的某一位为 `true`，当且仅当它**原本就是 `true`**，或者参数 `set` 中对应的位是 `true`。结果原地写入当前位集。参数 `set` 不会被修改。和自己做 `or` 不会改变任何位。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>set</code></dt>
-<dd>a bit set</dd>
+<dd>参与逻辑或运算的另一个位集，不会被修改。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,24 @@ public void or(java.util.BitSet set)
 
 ## 示例
 
-<!-- 示例待补 -->
+两个位集求并集、与空位集求并，以及和自己 OR：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/BitSet/BitSetJob040.java#or-basic -->
+```java
+BitSet orA = of(0, 2);
+orA.or(of(1, 2));
+System.out.println("{0,2} or {1,2} -> " + orA);
+// => {0,2} or {1,2} -> {0, 1, 2}
+BitSet orEmpty = of(3);
+orEmpty.or(new BitSet());
+System.out.println("{3} or 空 -> " + orEmpty);
+// => {3} or 空 -> {3}
+BitSet orSelf = of(0, 7);
+orSelf.or(orSelf);
+System.out.println("和自己 OR 不变 -> " + orSelf);
+// => 和自己 OR 不变 -> {0, 7}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +51,7 @@ public void or(java.util.BitSet set)
 
 ## 参见
 
-- {{Jref java.util.BitSet#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.BitSet#andNot}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.BitSet#and}} —— 逻辑与
+- {{Jref java.util.BitSet#xor}} —— 逻辑异或
+- {{Jref java.util.BitSet#andNot}} —— 逻辑与非
 - [`BitSet`](../index.md) —— 这个类型的全部成员

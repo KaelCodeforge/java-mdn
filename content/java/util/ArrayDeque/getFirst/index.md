@@ -1,32 +1,47 @@
 ---
 title: getFirst()
 compat: java.util.ArrayDeque#getFirst
-generated: true
 ---
 
 # getFirst()
 
-`ArrayDeque` 的 `getFirst` 是实例方法，不接收参数，返回 `E`。
+`ArrayDeque` 的 **`getFirst`** 取出（但不移除）双端队列的**第一个元素**（队头）。它与 `peekFirst` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
 
 ```java
 public E getFirst()
 ```
 
+它不会改变队列内容，可以反复调用得到同一个队头元素；等价的 `Queue` 风格方法见 `element`。
+
 ## 返回值
 
-返回 `E`。
+返回队头元素，元素保留在队列中。队列为空时没有可返回的元素，抛出 `NoSuchElementException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| 双端队列为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#getFirst-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>(Arrays.asList("a", "b"));
+System.out.println("getFirst() -> " + deque.getFirst() + "，队列仍为 " + deque);
+// => getFirst() -> a，队列仍为 [a, b]
+deque.clear();
+try {
+    deque.getFirst();
+} catch (NoSuchElementException ex) {
+    System.out.println("空队列 getFirst() -> " + ex.getClass().getName());
+// => 空队列 getFirst() -> java.util.NoSuchElementException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +49,7 @@ public E getFirst()
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#peekFirst}}：不抛异常的版本，空队列返回 `null`
+- {{Jref java.util.ArrayDeque#getLast}}：取队尾元素
+- {{Jref java.util.ArrayDeque#element}}：等价的 `Queue` 方法
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

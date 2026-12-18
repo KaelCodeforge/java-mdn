@@ -44,7 +44,7 @@ public class StreamJob034 {
         List<Integer> nums = Arrays.asList(5, 2, 9, 1, 7);
         System.out.println("最小值 -> " + nums.stream().min(Comparator.naturalOrder()).get());
         System.out.println("空流 min -> " + Stream.<Integer>empty().min(Comparator.naturalOrder()));
-        System.out.println("isEmpty -> " + Stream.<Integer>empty().min(Comparator.naturalOrder()).isEmpty());
+        System.out.println("isEmpty -> " + !Stream.<Integer>empty().min(Comparator.naturalOrder()).isPresent());
 
         section("noneMatch-basic");
         System.out.println("都不为负 -> " + Stream.of(1, 2, 3).noneMatch(n -> n < 0));

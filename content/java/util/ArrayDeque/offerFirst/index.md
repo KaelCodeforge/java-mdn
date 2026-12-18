@@ -1,43 +1,56 @@
 ---
 title: offerFirst()
 compat: java.util.ArrayDeque#offerFirst
-generated: true
 ---
 
 # offerFirst()
 
-`ArrayDeque` 的 `offerFirst` 是实例方法，接收 1 个参数，返回 `boolean`。
+`ArrayDeque` 的 **`offerFirst`** 在容量允许的情况下立即把指定元素插入双端队列的前端（队头），成功返回 `true`。它是 `Deque` 接口定义的队列风格队头插入方法。
 
 ```java
 public boolean offerFirst(E element)
 ```
 
-> 规范原文：Inserts the specified element at the front of this deque
+对于有容量限制的双端队列，`offerFirst` 在空间不足时返回 `false`，比会抛 `IllegalStateException` 的 `addFirst` 更适合「可能插不进去」的场景；`ArrayDeque` 没有容量上限，因此它总是插入成功并返回 `true`。队列不允许 `null` 元素。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to add</dd>
+<dd>要插入到队头的元素，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true (as specified by Deque#offerFirst)
+返回 `boolean`：插入成功返回 `true`（按 `Deque.offerFirst` 约定）；`ArrayDeque` 不限制容量，不会出现返回 `false` 的情况。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element is null | `NullPointerException` |
+| `element` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#offerFirst-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>();
+deque.offer("b");
+System.out.println("offerFirst(a) -> " + deque.offerFirst("a"));
+// => offerFirst(a) -> true
+System.out.println("结果 -> " + deque);
+// => 结果 -> [a, b]
+try {
+    deque.offerFirst(null);
+} catch (NullPointerException ex) {
+    System.out.println("offerFirst(null) -> " + ex.getClass().getName());
+// => offerFirst(null) -> java.lang.NullPointerException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +58,7 @@ true (as specified by Deque#offerFirst)
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#offerLast}}：插入队尾
+- {{Jref java.util.ArrayDeque#offer}}：插入队尾，等价于 `offerLast`
+- {{Jref java.util.ArrayDeque#addFirst}}：不返回值的队头插入
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

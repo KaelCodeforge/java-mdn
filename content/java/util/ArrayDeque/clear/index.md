@@ -1,18 +1,17 @@
 ---
 title: clear()
 compat: java.util.ArrayDeque#clear
-generated: true
 ---
 
 # clear()
 
-`ArrayDeque` 的 `clear` 是实例方法，不接收参数。
+`ArrayDeque` 的 **`clear`** 移除双端队列中的所有元素，调用返回后队列为空（`isEmpty()` 为 `true`、`size()` 为 0）。
 
 ```java
 public void clear()
 ```
 
-> 规范原文：Removes all of the elements from this deque. The deque will be empty after this call returns
+实现上会把内部数组的槽位逐个置空，便于垃圾回收，并把头尾下标复位；清空后的队列可以继续正常使用。
 
 ## 返回值
 
@@ -20,9 +19,19 @@ public void clear()
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#clear-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>(Arrays.asList("a", "b", "c"));
+System.out.println("clear 前 -> " + deque + "，size=" + deque.size());
+// => clear 前 -> [a, b, c]，size=3
+deque.clear();
+System.out.println("clear 后 -> " + deque + "，size=" + deque.size() + "，isEmpty=" + deque.isEmpty());
+// => clear 后 -> []，size=0，isEmpty=true
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ public void clear()
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#isEmpty}}：判断队列是否为空
+- {{Jref java.util.ArrayDeque#poll}}：逐个移除并返回元素
+- {{Jref java.util.ArrayDeque#size}}：队列中的元素个数
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

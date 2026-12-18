@@ -1,28 +1,61 @@
 ---
 title: element()
 compat: java.util.Deque#element
-generated: true
 ---
 
 # element()
 
-看队头但不取，队列空抛 NoSuchElementException
-
-`Deque` 的 `element` 是实例方法，不接收参数，返回 `E`。
+`Deque` 的 **`element`** 查看这个双端队列所表示的队列的头部（即双端队列的第一个元素），但**不移除**它。它与 {{Jref java.util.Deque#peek}} 的唯一区别是：队列为空时 `element` 抛 `NoSuchElementException`，而 `peek` 返回 `null`。
 
 ```java
 public abstract E element()
 ```
 
+该方法等价于 {{Jref java.util.Deque#getFirst}}。
+
 ## 返回值
 
-返回 `E`。
+返回双端队列头部（第一个）元素，类型为 `E`；队列内容不变。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 双端队列为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+非空时查看队头：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Deque/DequeJob041.java#element-basic -->
+```java
+{
+Deque<String> d = dequeOf("a", "b");
+System.out.println("{a,b} element() -> " + d.element() + "（看队头，不移除）");
+// => {a,b} element() -> a（看队头，不移除）
+System.out.println("调用后仍为 -> " + d);
+// => 调用后仍为 -> [a, b]
+}
+```
+<!-- /doctest -->
+
+空队列时抛异常，对照 `peek()`：
+
+<!-- doctest java/util/Deque/DequeJob041.java#element-empty -->
+```java
+{
+Deque<String> empty = new ArrayDeque<>();
+try {
+    empty.element();
+} catch (NoSuchElementException ex) {
+    System.out.println("空双端队列 element() -> " + ex.getClass().getName());
+// => 空双端队列 element() -> java.util.NoSuchElementException
+}
+System.out.println("对比 peek() 返回 -> " + empty.peek());
+// => 对比 peek() 返回 -> null
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +63,7 @@ public abstract E element()
 
 ## 参见
 
-- {{Jref java.util.Deque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Deque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`Deque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Deque#peek}}：空队列返回 `null` 的版本
+- {{Jref java.util.Deque#getFirst}}：等价的方法
+- {{Jref java.util.Deque#remove}}：查看并移除头部
+- [`Deque`](../index.md)：这个类型的全部成员

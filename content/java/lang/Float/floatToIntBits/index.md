@@ -1,37 +1,70 @@
 ---
 title: floatToIntBits()
 compat: java.lang.Float#floatToIntBits
-generated: true
 ---
 
 # floatToIntBits()
 
-`Float` 的 `floatToIntBits` 是静态方法，接收 1 个参数，返回 `int`。
+`Float.floatToIntBits(float)` 按 IEEE 754「single format」位布局返回 `float` 参数的位表示，结果是一个 `int`。它是 `intBitsToFloat(int)` 的反向操作，也是 `Float.equals` 和 `Float.hashCode` 的判定依据。
 
 ```java
 public static int floatToIntBits(float value)
 ```
 
-> 规范原文：Returns a representation of the specified floating-point value according to the IEEE 754 floating-point "single format" bit layout. Bit 31 (the bit that is selected by the mask 0x80000000) represents the sign of the floating-point number. Bits 30-23 (the bits that are selected by the mask 0x7f800000) represent the exponent. Bits 22-0 (the bits that are selected by the mask 0x007fffff) represent th…
+32 位的划分：
+
+| 位 | 掩码 | 含义 |
+|---|---|---|
+| 第 31 位（最高位） | `0x80000000` | 符号位：0 为正，1 为负 |
+| 第 30–23 位 | `0x7f800000` | 指数位 |
+| 第 22–0 位 | `0x007fffff` | 尾数（significand） |
+
+特殊值的结果是固定的：
+
+- 正无穷 `POSITIVE_INFINITY` 返回 `0x7f800000`。
+- 负无穷 `NEGATIVE_INFINITY` 返回 `0xff800000`。
+- 任何 `NaN` 都返回规范值 `0x7fc00000`，不同载荷的 NaN 位模式在这里被**折叠成同一个值**。
+
+因此对任意 `value`，把结果交给 `intBitsToFloat` 都能还原出与参数相同的浮点值（只是所有 NaN 都会变成规范 NaN）。想保留不同 NaN 的原始位模式，应使用 `Float.floatToRawIntBits(float)`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a floating-point number</dd>
+<dd>要取位表示的浮点数。</dd>
 </dl>
 
 ## 返回值
 
-the bits that represent the floating-point number
+返回 `int`：表示该 `float` 的 32 位位模式。正无穷为 `0x7f800000`，负无穷为 `0xff800000`，`NaN` 一律为 `0x7fc00000`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Float/FloatJob32.java#floatToIntBits-basic -->
+```java
+System.out.println("1.0f -> 0x" + Integer.toHexString(Float.floatToIntBits(1.0f)));
+// => 1.0f -> 0x3f800000
+System.out.println("-1.0f -> 0x" + Integer.toHexString(Float.floatToIntBits(-1.0f)));
+// => -1.0f -> 0xbf800000
+System.out.println("1.5f -> 0x" + Integer.toHexString(Float.floatToIntBits(1.5f)));
+// => 1.5f -> 0x3fc00000
+System.out.println("0.0f -> 0x" + Integer.toHexString(Float.floatToIntBits(0.0f)));
+// => 0.0f -> 0x0
+System.out.println("-0.0f -> 0x" + Integer.toHexString(Float.floatToIntBits(-0.0f)));
+// => -0.0f -> 0x80000000
+System.out.println("Infinity -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.POSITIVE_INFINITY)));
+// => Infinity -> 0x7f800000
+System.out.println("-Infinity -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.NEGATIVE_INFINITY)));
+// => -Infinity -> 0xff800000
+System.out.println("NaN -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.NaN)));
+// => NaN -> 0x7fc00000
+float payloadNaN1 = Float.intBitsToFloat(0x7fc00001);
+System.out.println("带载荷的 NaN -> 0x" + Integer.toHexString(Float.floatToIntBits(payloadNaN1)));
+// => 带载荷的 NaN -> 0x7fc00000
+System.out.println("十进制: floatToIntBits(1.0f) = " + Float.floatToIntBits(1.0f));
+// => 十进制: floatToIntBits(1.0f) = 1065353216
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +72,7 @@ the bits that represent the floating-point number
 
 ## 参见
 
-- {{Jref java.lang.Float#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Float#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Float#intBitsToFloat}}：把位模式还原成 `float`
+- {{Jref java.lang.Float#floatToRawIntBits}}：保留 NaN 原始位模式的版本
+- {{Jref java.lang.Float#hashCode-float}}：直接返回同样的位模式
 - [`Float`](../index.md) —— 这个类型的全部成员

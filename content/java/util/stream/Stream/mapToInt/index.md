@@ -1,37 +1,44 @@
 ---
 title: mapToInt()
 compat: java.util.stream.Stream#mapToInt
-generated: true
 ---
 
 # mapToInt()
 
-映射成 int 流，后面能直接用 sum/average
-
-`Stream` 的 `mapToInt` 是实例方法，接收 1 个参数，返回 `IntStream`。
+`Stream` 的 **`mapToInt`** 把每个元素经给定函数映射成一个 `int`，得到一条 `IntStream`。后面可以直接调用 `IntStream` 的 `sum`、`average`、`max` 等聚合方法，全程不产生装箱开销。
 
 ```java
 public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
 
-## 参数
+这是**中间操作**：调用时并不会执行 `mapper`，等终结操作触发时元素才逐个转换；它返回新的流，原流保持不变。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+需要其他原始类型时见 {{Jref java.util.stream.Stream#mapToDouble}}、{{Jref java.util.stream.Stream#mapToLong}}；保留为对象流见 {{Jref java.util.stream.Stream#map}}。
+
+## 参数
 
 <dl class="api-list">
 <dt><code>mapper</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>对每个元素应用、产生 <code>int</code> 结果的函数（<code>ToIntFunction&lt;? super T&gt;</code>）。应为非干扰、无状态的函数，常见写法是方法引用如 <code>String::length</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `IntStream`。
+返回一条新的 `IntStream`，按原流顺序包含每个元素映射后的 `int` 结果。原流未被消费或修改；结果流是延迟执行的。原流为空时得到空的 `IntStream`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/stream/Stream/StreamJob034.java#mapToInt-basic -->
+```java
+IntStream lengths = Stream.of("apple", "kiwi", "banana").mapToInt(String::length);
+System.out.println("toArray -> " + Arrays.toString(lengths.toArray()));
+// => toArray -> [5, 4, 6]
+System.out.println("sum     -> " + Stream.of("apple", "kiwi", "banana").mapToInt(String::length).sum());
+// => sum     -> 15
+System.out.println("max     -> " + Stream.of("apple", "kiwi", "banana").mapToInt(String::length).max().getAsInt());
+// => max     -> 6
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,8 @@ public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T> m
 
 ## 参见
 
-- {{Jref java.util.stream.Stream#allMatch}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.stream.Stream#anyMatch}} —— 同类的方法，放在一起看更清楚
-- [`Stream`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.stream.Stream#mapToDouble}}：映射成 `double` 流
+- {{Jref java.util.stream.Stream#mapToLong}}：映射成 `long` 流
+- {{Jref java.util.stream.Stream#map}}：映射成任意对象流
+- [`IntStream`](../IntStream/index.md)：`int` 原始类型流
+- [`Stream`](../index.md)：这个类型的全部成员

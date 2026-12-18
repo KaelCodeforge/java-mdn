@@ -1,39 +1,58 @@
 ---
 title: compare()
 compat: java.lang.Float#compare
-generated: true
 ---
 
 # compare()
 
-`Float` 的 `compare` 是静态方法，接收 2 个参数，返回 `int`。
+静态方法，比较两个 `float` 值的大小。返回整数的**符号**与 `Float.valueOf(value).compareTo(Float.valueOf(other))` 相同。
 
 ```java
 public static int compare(float value, float other)
 ```
 
-> 规范原文：Compares the two specified float values. The sign of the integer value returned is the same as that of the integer that would be returned by the call: &lt;pre&gt; new Float(f1).compareTo(new Float(f2)) &lt;/pre&gt;
+它与直接用 `<`、`>`、`==` 比较原始 `float` 有两点不同，恰好覆盖运算符无法处理的情况：
+
+- `NaN` 被视为**等于自身**，并且**大于其他所有 `float` 值**（包括 `Float.POSITIVE_INFINITY`）。所以 `compare(NaN, NaN)` 是 `0`，`compare(NaN, 1.0f)` 是正数。
+- `0.0f` 被视为**大于** `-0.0f`，所以 `compare(0.0f, -0.0f)` 是正数，而 `0.0f == -0.0f` 是 `true`。
+
+这些规则让 `Float` 的自然顺序与 `equals` 保持一致，因此排序、`TreeSet`、`TreeMap` 或 `Comparator.comparingDouble` 用 `Float.compare` 时不会出现「`equals` 为 true 但比较结果不为 0」的矛盾。实现上先按数值比较，无法区分（相等、带符号零或 `NaN`）时再比较 `floatToIntBits` 的位模式。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first float to compare</dd>
+<dd>要比较的第一个 <code>float</code> 值。</dd>
 <dt><code>other</code></dt>
-<dd>the second float to compare</dd>
+<dd>要比较的第二个 <code>float</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if f1 is numerically equal to f2; a value less than 0 if f1 is numerically less than f2; and a value greater than 0 if f1 is numerically greater than f2
+返回 `int`：`value` 与 `other` 数值相等时为 `0`；`value` 小于 `other` 时为负数（实现返回 `-1`）；`value` 大于 `other` 时为正数（实现返回 `1`）。`NaN` 视为等于自身且大于一切非 `NaN` 值，`0.0f` 大于 `-0.0f`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Float/FloatJob32.java#compare-basic -->
+```java
+System.out.println("Float.compare(1.0f, 2.0f) = " + Float.compare(1.0f, 2.0f));
+// => Float.compare(1.0f, 2.0f) = -1
+System.out.println("Float.compare(2.0f, 1.0f) = " + Float.compare(2.0f, 1.0f));
+// => Float.compare(2.0f, 1.0f) = 1
+System.out.println("Float.compare(1.5f, 1.5f) = " + Float.compare(1.5f, 1.5f));
+// => Float.compare(1.5f, 1.5f) = 0
+System.out.println("Float.compare(NaN, Infinity) = " + Float.compare(Float.NaN, Float.POSITIVE_INFINITY));
+// => Float.compare(NaN, Infinity) = 1
+System.out.println("Float.compare(Infinity, NaN) = " + Float.compare(Float.POSITIVE_INFINITY, Float.NaN));
+// => Float.compare(Infinity, NaN) = -1
+System.out.println("Float.compare(NaN, NaN) = " + Float.compare(Float.NaN, Float.NaN));
+// => Float.compare(NaN, NaN) = 0
+System.out.println("Float.compare(0.0f, -0.0f) = " + Float.compare(0.0f, -0.0f));
+// => Float.compare(0.0f, -0.0f) = 1
+System.out.println("Float.compare(-0.0f, 0.0f) = " + Float.compare(-0.0f, 0.0f));
+// => Float.compare(-0.0f, 0.0f) = -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +60,7 @@ the value 0 if f1 is numerically equal to f2; a value less than 0 if f1 is numer
 
 ## 参见
 
-- {{Jref java.lang.Float#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Float#compareTo}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Float#compareTo}}：实例方法版本，比较两个 `Float` 对象
+- {{Jref java.lang.Float#equals}}：判断两个对象是否相等
+- {{Jref java.lang.Double#compare}}：`double` 版本的比较方法
 - [`Float`](../index.md) —— 这个类型的全部成员

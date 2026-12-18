@@ -1,12 +1,11 @@
 ---
 title: toString()
 compat: java.lang.StringBuffer#toString
-generated: true
 ---
 
 # toString()
 
-`StringBuffer` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`StringBuffer` 的 **`toString`** 返回当前字符序列对应的 `String`。返回的是调用那一刻的内容快照：之后继续修改缓冲区，不会影响已经拿到的字符串。
 
 ```java
 public String toString()
@@ -14,13 +13,34 @@ public String toString()
 
 ## 返回值
 
-返回 `String`。
+返回一个内容等于当前缓冲区字符序列的 `String`；缓冲区为空时返回 `""`。返回值是新的字符串值，与 `StringBuffer` 不是同一个对象，也不随后续 `append`、`insert`、`setLength` 等修改而变化。每次需要字符串时都可以调用它，修改缓冲区后应重新调用以取得最新内容。
 
 ## 示例
 
-<!-- 示例待补 -->
+**取得当前内容的字符串快照**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StringBuffer/StringBufferJob043.java#toString-basic -->
+```java
+StringBuffer text = new StringBuffer("abc");
+String first = text.toString();
+System.out.println("toString() -> " + first);
+// => toString() -> abc
+System.out.println("是 String 实例 -> " + (first instanceof String));
+// => 是 String 实例 -> true
+text.append("def");
+String second = text.toString();
+System.out.println("append 后 toString() -> " + second);
+// => append 后 toString() -> abcdef
+System.out.println("之前的字符串快照不变 -> " + first);
+// => 之前的字符串快照不变 -> abc
+System.out.println("两个结果内容不同 -> " + !first.equals(second));
+// => 两个结果内容不同 -> true
+System.out.println("空缓冲区 toString() -> [" + new StringBuffer().toString() + "]");
+// => 空缓冲区 toString() -> []
+System.out.println("再次 toString() 内容相等 -> " + second.equals(text.toString()));
+// => 再次 toString() 内容相等 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +48,7 @@ public String toString()
 
 ## 参见
 
-- {{Jref java.lang.StringBuffer#append-CharSequence}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StringBuffer#appendCodePoint}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StringBuffer#append}} —— 修改缓冲区内容
+- {{Jref java.lang.StringBuffer#length}} —— 快照的字符数等于它
+- {{Jref java.lang.StringBuffer#substring}} —— 只取其中一段
 - [`StringBuffer`](../index.md) —— 这个类型的全部成员

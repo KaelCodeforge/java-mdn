@@ -1,37 +1,50 @@
 ---
 title: equals()
 compat: java.util.BitSet#equals
-generated: true
 ---
 
 # equals()
 
-`BitSet` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`BitSet` 的 **`equals`** 比较当前对象与指定对象是否"置位完全相同"。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares this object against the specified object. The result is true if and only if the argument is not null and is a Bitset object that has exactly the same set of bits set to true as this bit set. That is, for every nonnegative int index k, &lt;pre&gt;((BitSet)obj).get(k) == this.get(k)&lt;/pre&gt; must be true. The current sizes of the two bit sets are not compared
+结果为 `true` 当且仅当参数不为 `null`、是一个 `BitSet` 对象，并且它置为 `true` 的位集合与当前位集完全一致。也就是说，对每个非负 `int` 下标 `k`，都满足 `((BitSet) obj).get(k) == this.get(k)`。**两个位集的当前大小（`size()`）不参与比较**：一个刚刚构造的 `BitSet()` 和一个 `new BitSet(1024)` 只要置位相同就相等。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the object to compare with</dd>
+<dd>要比较的对象；为 <code>null</code> 或不是 <code>BitSet</code> 时结果为 <code>false</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if the objects are the same; false otherwise
+如果两个对象置位相同返回 `true`，否则返回 `false`。与 `null` 或非 `BitSet` 对象比较返回 `false`，不会抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+容量不同但置位相同、置位不同、与 `null` 及非 `BitSet` 对象比较：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/BitSet/BitSetJob040.java#equals-basic -->
+```java
+BitSet eqA = new BitSet();
+eqA.set(3);
+BitSet eqB = new BitSet(500);
+eqB.set(3);
+System.out.println("容量不同、置位相同 -> " + eqA.equals(eqB));
+// => 容量不同、置位相同 -> true
+eqB.set(4);
+System.out.println("多置一位 -> " + eqA.equals(eqB));
+// => 多置一位 -> false
+System.out.println("和 null 比 -> " + eqA.equals(null));
+// => 和 null 比 -> false
+System.out.println("和非 BitSet 比 -> " + eqA.equals("{3}"));
+// => 和非 BitSet 比 -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +52,6 @@ true if the objects are the same; false otherwise
 
 ## 参见
 
-- {{Jref java.util.BitSet#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.BitSet#andNot}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.BitSet#hashCode}} —— 配套的哈希值，只由置位决定
+- {{Jref java.util.BitSet#size}} —— 大小不参与 `equals` 比较
 - [`BitSet`](../index.md) —— 这个类型的全部成员

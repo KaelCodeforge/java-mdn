@@ -1,44 +1,64 @@
 ---
 title: remove()
 compat: java.util.TreeSet#remove
-generated: true
 ---
 
 # remove()
 
-`TreeSet` 的 `remove` 是实例方法，接收 1 个参数，返回 `boolean`。
+`TreeSet` 的 **`remove`** 移除集合中的指定元素（如果存在）。更形式化地说，若集合中存在满足 `(o == null ? e == null : o.equals(e))` 的元素 `e` 就把它移除；不过实际查找走的是排序比较路径，比较结果为 0 即视为命中。
 
 ```java
 public boolean remove(Object object)
 ```
 
-> 规范原文：Removes the specified element from this set if it is present. More formally, removes an element e such that (o==null ? e==null : o.equals(e)), if this set contains such an element. Returns true if this set contained the element (or equivalently, if this set changed as a result of the call). (This set will not contain the element once the call returns.)
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>object to be removed from this set, if present</dd>
+<dd>要从集合中移除的对象（如果存在）。</dd>
 </dl>
 
 ## 返回值
 
-true if this set contained the specified element
+如果集合原本包含这个元素，返回 `true`（等价于这次调用改变了集合）；否则返回 `false`。调用返回后集合里不再包含该元素。移除失败（元素不存在）时集合保持不变，不会抛 `NoSuchElementException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified object cannot be compared with the elements currently… | `ClassCastException` |
-| if the specified element is null and this set uses natural ordering, o… | `NullPointerException` |
+| 指定对象无法与集合中现有的元素比较 | `ClassCastException` |
+| 指定元素为 `null`，且集合使用自然顺序，或比较器不允许 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**移除元素与异常情况**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeSet/TreeSetJob043.java#remove-basic -->
+```java
+TreeSet<String> removeSet = new TreeSet<>();
+removeSet.addAll(Arrays.asList("a", "b", "c"));
+System.out.println("remove(\"b\") -> " + removeSet.remove("b"));
+// => remove("b") -> true
+System.out.println("remove(\"z\") 不存在 -> " + removeSet.remove("z"));
+// => remove("z") 不存在 -> false
+System.out.println("移除后 -> " + removeSet);
+// => 移除后 -> [a, c]
+try {
+    removeSet.remove(null);
+} catch (NullPointerException ex) {
+    System.out.println("自然顺序下 remove(null) -> " + ex.getClass().getSimpleName());
+// => 自然顺序下 remove(null) -> NullPointerException
+}
+TreeSet<Object> removeMixed = new TreeSet<>();
+removeMixed.add("a");
+try {
+    removeMixed.remove(Integer.valueOf(1));
+} catch (ClassCastException ex) {
+    System.out.println("不可比较的类型 -> " + ex.getClass().getSimpleName());
+// => 不可比较的类型 -> ClassCastException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +66,7 @@ true if this set contained the specified element
 
 ## 参见
 
-- {{Jref java.util.TreeSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeSet#addAll}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TreeSet#add}} —— 加入元素
+- {{Jref java.util.TreeSet#contains}} —— 判断元素是否存在
+- {{Jref java.util.TreeSet#pollFirst}} —— 取出并移除最小元素
 - [`TreeSet`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,47 @@
 ---
 title: descendingIterator()
 compat: java.util.Deque#descendingIterator
-generated: true
 ---
 
 # descendingIterator()
 
-从尾到头倒着遍历的迭代器
-
-`Deque` 的 `descendingIterator` 是实例方法，不接收参数，返回 `Iterator<E>`。
+`Deque` 的 **`descendingIterator`** 返回一个按**逆序**遍历队列的迭代器：元素从尾部（最后一个）依次返回到头部（第一个）。
 
 ```java
 public abstract Iterator<E> descendingIterator()
 ```
 
+普通的 {{Jref java.util.Deque#iterator}} 是从头到尾；两者都不修改队列，只是观察方向相反。
+
 ## 返回值
 
-返回 `Iterator<E>`。
+返回一个 `Iterator<E>`，遍历顺序是从队尾到队头。迭代器只读地观察当前队列，不会移除元素；队列为空时 `hasNext()` 为 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+从尾到头遍历，并确认原队列不变：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Deque/DequeJob041.java#descendingIterator-basic -->
+```java
+{
+Deque<String> d = dequeOf("a", "b", "c");
+StringBuilder sb = new StringBuilder();
+Iterator<String> it = d.descendingIterator();
+while (it.hasNext()) {
+    if (sb.length() > 0) {
+        sb.append(", ");
+    }
+    sb.append(it.next());
+}
+System.out.println("{a,b,c} descendingIterator -> " + sb + "（从尾到头）");
+// => {a,b,c} descendingIterator -> c, b, a（从尾到头）
+System.out.println("原双端队列不变 -> " + d);
+// => 原双端队列不变 -> [a, b, c]
+System.out.println("空双端队列 hasNext -> " + new ArrayDeque<String>().descendingIterator().hasNext());
+// => 空双端队列 hasNext -> false
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +49,6 @@ public abstract Iterator<E> descendingIterator()
 
 ## 参见
 
-- {{Jref java.util.Deque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Deque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`Deque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Deque#iterator}}：从头到尾的正向迭代器
+- {{Jref java.util.Deque#pollLast}}：从尾部逐个取出元素
+- [`Deque`](../index.md)：这个类型的全部成员

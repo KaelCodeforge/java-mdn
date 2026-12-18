@@ -1,43 +1,57 @@
 ---
 title: offer()
 compat: java.util.ArrayDeque#offer
-generated: true
 ---
 
 # offer()
 
-`ArrayDeque` 的 `offer` 是实例方法，接收 1 个参数，返回 `boolean`。
+`ArrayDeque` 的 **`offer`** 把指定元素插入双端队列的末尾（队尾），等价于 `offerLast`。它是 `Queue` 接口约定的「尝试插入」方法：插入成功返回 `true`，失败返回 `false`（对于有容量限制的队列）。
 
 ```java
 public boolean offer(E element)
 ```
 
-> 规范原文：Inserts the specified element at the end of this deque. This method is equivalent to #offerLast
+`ArrayDeque` 容量不受限制，只要有元素就能插入，所以成功时总是返回 `true`，不会走「队列已满返回 `false`」的分支；唯一会失败的情况是传入 `null`，此时抛出 `NullPointerException`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to add</dd>
+<dd>要插入到队尾的元素，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true (as specified by Queue#offer)
+返回 `boolean`：元素成功插入时返回 `true`（按 `Queue.offer` 约定）；`ArrayDeque` 无容量限制，因此每次都返回 `true`。返回的是成功标志，不是元素。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element is null | `NullPointerException` |
+| `element` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#offer-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>();
+System.out.println("offer(a) -> " + deque.offer("a"));
+// => offer(a) -> true
+System.out.println("offer(b) -> " + deque.offer("b"));
+// => offer(b) -> true
+System.out.println("结果 -> " + deque);
+// => 结果 -> [a, b]
+try {
+    deque.offer(null);
+} catch (NullPointerException ex) {
+    System.out.println("offer(null) -> " + ex.getClass().getName());
+// => offer(null) -> java.lang.NullPointerException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +59,7 @@ true (as specified by Queue#offer)
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#offerLast}}：等价的队尾插入
+- {{Jref java.util.ArrayDeque#offerFirst}}：插入队头
+- {{Jref java.util.ArrayDeque#add}}：可能抛异常的尾部插入
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

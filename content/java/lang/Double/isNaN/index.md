@@ -1,41 +1,50 @@
 ---
 title: isNaN()
 compat: java.lang.Double#isNaN
-generated: true
 ---
 
 # isNaN()
 
-`Double` 的 `isNaN` 是实例方法，返回 `boolean`，共 2 个重载。
+判断一个 `double` 值是否为 **NaN**（Not-a-Number，非数）。有两个重载：无参实例方法判断 `Double` 对象包装的值，静态方法判断传入的原始 `double`。
 
 ```java
 public boolean isNaN()
 public static boolean isNaN(double value)
 ```
 
-> 规范原文：Returns true if this Double value is a Not-a-Number (NaN), false otherwise
-
-> 其余重载：Returns true if the specified number is a Not-a-Number (NaN) value, false otherwise
+NaN 是无效运算的结果，例如 `0.0 / 0.0`、`Infinity - Infinity` 或 `Math.sqrt(-1)`。它最特殊的性质是**不等于自身**：`Double.NaN == Double.NaN` 为 `false`，所以判断 NaN 必须用 `isNaN` 或等价的 `value != value`，不能用 `==`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to be tested</dd>
+<dd>静态重载要检验的 <code>double</code> 值；无参实例重载没有参数，检验的是对象自身包装的值。</dd>
 </dl>
 
 ## 返回值
 
-- true if the value represented by this object is NaN; false otherwise
-- true if the value of the argument is NaN; false otherwise
+返回 `boolean`：值为 `NaN` 时返回 `true`，否则（包括正负无穷和有限的数）返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Double/DoubleJob32.java#isNaN-basic -->
+```java
+System.out.println("new Double(NaN).isNaN() = " + new Double(Double.NaN).isNaN());
+// => new Double(NaN).isNaN() = true
+System.out.println("new Double(1.0).isNaN() = " + new Double(1.0).isNaN());
+// => new Double(1.0).isNaN() = false
+System.out.println("Double.isNaN(NaN) = " + Double.isNaN(Double.NaN));
+// => Double.isNaN(NaN) = true
+System.out.println("Double.isNaN(0.0 / 0.0) = " + Double.isNaN(0.0 / 0.0));
+// => Double.isNaN(0.0 / 0.0) = true
+System.out.println("Double.isNaN(Infinity - Infinity) = " + Double.isNaN(Double.POSITIVE_INFINITY - Double.POSITIVE_INFINITY));
+// => Double.isNaN(Infinity - Infinity) = true
+System.out.println("Double.isNaN(0.0) = " + Double.isNaN(0.0));
+// => Double.isNaN(0.0) = false
+System.out.println("NaN != NaN: " + (Double.NaN != Double.NaN));
+// => NaN != NaN: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,6 +52,8 @@ public static boolean isNaN(double value)
 
 ## 参见
 
-- {{Jref java.lang.Double#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Double#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Double#NaN}}：`NaN` 常量
+- {{Jref java.lang.Double#isFinite}}：判断是否为有限值
+- {{Jref java.lang.Double#isInfinite-double}}：判断是否为无穷大
+- {{Jref java.lang.Double#compare}}：把 `NaN` 视为等于自身且大于一切
 - [`Double`](../index.md) —— 这个类型的全部成员

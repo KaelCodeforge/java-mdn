@@ -1,12 +1,11 @@
 ---
 title: last()
 compat: java.util.TreeSet#last
-generated: true
 ---
 
 # last()
 
-`TreeSet` 的 `last` 是实例方法，不接收参数，返回 `E`。
+`TreeSet` 的 **`last`** 返回集合中当前最大的元素（按自然顺序或构造时传入的比较器）。它只读取，不移除元素。
 
 ```java
 public E last()
@@ -14,19 +13,34 @@ public E last()
 
 ## 返回值
 
-返回 `E`。
+返回集合中的最后一个（最大）元素；集合非空时返回的就是集合中已有的那个元素对象。集合为空时抛 `NoSuchElementException`。如果只是想取出并同时移除最大元素、且能接受空集合返回 `null`，用 `pollLast`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NoSuchElementException` |
+| 集合为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**取最大元素与空集合异常**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeSet/TreeSetJob043.java#last-basic -->
+```java
+TreeSet<String> lastSet = new TreeSet<>();
+lastSet.add("b");
+lastSet.add("a");
+lastSet.add("c");
+System.out.println("last() -> " + lastSet.last());
+// => last() -> c
+try {
+    new TreeSet<String>().last();
+} catch (NoSuchElementException ex) {
+    System.out.println("空集合 last() -> " + ex.getClass().getSimpleName());
+// => 空集合 last() -> NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -34,6 +48,7 @@ public E last()
 
 ## 参见
 
-- {{Jref java.util.TreeSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeSet#addAll}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TreeSet#first}} —— 最小元素
+- {{Jref java.util.TreeSet#pollLast}} —— 取出并移除最大元素
+- {{Jref java.util.TreeSet#isEmpty}} —— 判断是否为空
 - [`TreeSet`](../index.md) —— 这个类型的全部成员

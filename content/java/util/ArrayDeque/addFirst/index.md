@@ -1,26 +1,23 @@
 ---
 title: addFirst()
 compat: java.util.ArrayDeque#addFirst
-generated: true
 ---
 
 # addFirst()
 
-`ArrayDeque` 的 `addFirst` 是实例方法，接收 1 个参数。
+`ArrayDeque` 的 **`addFirst`** 把指定元素插入双端队列的**前端（队头）**。它和 `push` 作用相同，是双端队列头部的插入操作；队列不允许 `null` 元素。
 
 ```java
 public void addFirst(E element)
 ```
 
-> 规范原文：Inserts the specified element at the front of this deque
+`ArrayDeque` 没有容量限制，所以 `addFirst` 不会因空间不足失败。要插到末尾用 `addLast`；如果按 `Deque` 接口的「容量受限队列」习惯，更推荐用 `offerFirst`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>the element to add</dd>
+<dd>要插入队头的元素，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,30 @@ public void addFirst(E element)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified element is null | `NullPointerException` |
+| `element` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#addFirst-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>();
+deque.add("b");
+deque.addFirst("a");
+System.out.println("addFirst(a) 后 -> " + deque);
+// => addFirst(a) 后 -> [a, b]
+System.out.println("头部 -> " + deque.peekFirst());
+// => 头部 -> a
+try {
+    deque.addFirst(null);
+} catch (NullPointerException ex) {
+    System.out.println("addFirst(null) -> " + ex.getClass().getName());
+// => addFirst(null) -> java.lang.NullPointerException
+}
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +59,7 @@ public void addFirst(E element)
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addLast}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#addLast}}：插入队尾
+- {{Jref java.util.ArrayDeque#offerFirst}}：带返回值版本的队头插入
+- {{Jref java.util.ArrayDeque#push}}：栈风格的入栈，等价于 `addFirst`
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

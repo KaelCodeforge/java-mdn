@@ -1,37 +1,45 @@
 ---
 title: contains()
 compat: java.util.ArrayDeque#contains
-generated: true
 ---
 
 # contains()
 
-`ArrayDeque` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
+`ArrayDeque` 的 **`contains`** 判断双端队列中是否包含指定元素：当且仅当队列中至少存在一个元素 `e` 满足 `o.equals(e)` 时返回 `true`。
 
 ```java
 public boolean contains(Object object)
 ```
 
-> 规范原文：Returns true if this deque contains the specified element. More formally, returns true if and only if this deque contains at least one element e such that o.equals(e)
+由于 `ArrayDeque` 禁止 `null` 元素，传入 `null` 直接返回 `false`，不会抛异常。判断是线性扫描：它按队列顺序逐个用 `equals` 比较（是给定参数调用元素的 `equals`，不是反过来），所以时间复杂度与队列长度成正比。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>object to be checked for containment in this deque</dd>
+<dd>要检查是否在队列中的对象，对应 javadoc 中的 <code>o</code>；可以为 <code>null</code>，此时总是返回 <code>false</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if this deque contains the specified element
+返回 `boolean`：队列中存在与参数 `equals` 的元素时返回 `true`，否则返回 `false`（`null` 参数也返回 `false`）。它只做判断，不修改队列，不返回元素本身。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ArrayDeque/ArrayDequeJob034.java#contains-basic -->
+```java
+{
+ArrayDeque<String> deque = new ArrayDeque<>(Arrays.asList("a", "b", "c"));
+System.out.println("contains(b)    -> " + deque.contains("b"));
+// => contains(b)    -> true
+System.out.println("contains(z)    -> " + deque.contains("z"));
+// => contains(z)    -> false
+System.out.println("contains(null) -> " + deque.contains(null));
+// => contains(null) -> false
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ true if this deque contains the specified element
 
 ## 参见
 
-- {{Jref java.util.ArrayDeque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ArrayDeque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`ArrayDeque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.ArrayDeque#remove-Object}}：删除指定元素的一个实例
+- {{Jref java.util.ArrayDeque#isEmpty}}：判断队列是否为空
+- {{Jref java.util.ArrayDeque#iterator}}：遍历队列元素
+- [`ArrayDeque`](../index.md)：这个类型的全部成员

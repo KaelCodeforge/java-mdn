@@ -1,12 +1,11 @@
 ---
 title: substring()
 compat: java.lang.StringBuffer#substring
-generated: true
 ---
 
 # substring()
 
-`StringBuffer` 的 `substring` 是实例方法，返回 `String`，共 2 个重载。
+`StringBuffer` 的 **`substring`** 从当前字符序列中截取一段，返回新的 `String`。单参数版从 `start` 截到末尾；双参数版截取左闭右开区间 `[start, end)`。它只读取缓冲区，不修改缓冲区本身。
 
 ```java
 public String substring(int start)
@@ -15,30 +14,89 @@ public String substring(int start, int end)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>start</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>起始下标（含），从 0 开始。</dd>
 <dt><code>end</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>结束下标（不含），范围是 `0` 到 `length()`。单参数版等价于把 `end` 取为 `length()`。</dd>
 </dl>
 
 ## 返回值
 
-返回 `String`。
+返回截取出的新 `String`，与缓冲区不共享存储：之后再通过 `append` 等方法修改 `StringBuffer`，已经返回的字符串不会变化。区间里没有字符时（`start == end`）返回空字符串 `""`。返回值的类型是 `String`，不是 `StringBuffer` 本身。
 
 ## 异常
 
+以下情况都抛 `StringIndexOutOfBoundsException`：
+
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `StringIndexOutOfBoundsException` |
+| `start < 0` | `StringIndexOutOfBoundsException` |
+| `end < 0` | `StringIndexOutOfBoundsException` |
+| `end > length()` | `StringIndexOutOfBoundsException` |
+| `start > end`（单参数时即 `start > length()`） | `StringIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**按下标截取**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StringBuffer/StringBufferJob043.java#substring-basic -->
+```java
+StringBuffer sb = new StringBuffer("Hello, World");
+System.out.println("substring(7)    -> " + sb.substring(7));
+// => substring(7)    -> World
+System.out.println("substring(0, 5) -> " + sb.substring(0, 5));
+// => substring(0, 5) -> Hello
+System.out.println("空区间 substring(5, 5) -> [" + sb.substring(5, 5) + "]");
+// => 空区间 substring(5, 5) -> []
+System.out.println("substring(length()) -> [" + sb.substring(sb.length()) + "]");
+// => substring(length()) -> []
+System.out.println("原缓冲区不变 -> " + sb);
+// => 原缓冲区不变 -> Hello, World
+String cut = sb.substring(0, 5);
+sb.append("!");
+System.out.println("之后修改缓冲区，截取结果仍是 -> " + cut);
+// => 之后修改缓冲区，截取结果仍是 -> Hello
+```
+<!-- /doctest -->
+
+**越界抛 StringIndexOutOfBoundsException**
+
+<!-- doctest java/lang/StringBuffer/StringBufferJob043.java#substring-bounds -->
+```java
+StringBuffer bounds = new StringBuffer("abc");
+try {
+    bounds.substring(-1);
+} catch (StringIndexOutOfBoundsException ex) {
+    System.out.println("start < 0 -> " + ex.getClass().getSimpleName());
+// => start < 0 -> StringIndexOutOfBoundsException
+}
+try {
+    bounds.substring(4);
+} catch (StringIndexOutOfBoundsException ex) {
+    System.out.println("start > length() -> " + ex.getClass().getSimpleName());
+// => start > length() -> StringIndexOutOfBoundsException
+}
+try {
+    bounds.substring(0, 4);
+} catch (StringIndexOutOfBoundsException ex) {
+    System.out.println("end > length() -> " + ex.getClass().getSimpleName());
+// => end > length() -> StringIndexOutOfBoundsException
+}
+try {
+    bounds.substring(2, 1);
+} catch (StringIndexOutOfBoundsException ex) {
+    System.out.println("start > end -> " + ex.getClass().getSimpleName());
+// => start > end -> StringIndexOutOfBoundsException
+}
+try {
+    bounds.substring(0, -1);
+} catch (StringIndexOutOfBoundsException ex) {
+    System.out.println("end < 0 -> " + ex.getClass().getSimpleName());
+// => end < 0 -> StringIndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +104,7 @@ public String substring(int start, int end)
 
 ## 参见
 
-- {{Jref java.lang.StringBuffer#append-CharSequence}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StringBuffer#appendCodePoint}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StringBuffer#subSequence}} —— 返回 `CharSequence` 视图，区间规则相同
+- {{Jref java.lang.StringBuffer#length}} —— 下标上限来自它
+- {{Jref java.lang.StringBuffer#toString}} —— 取整个缓冲区的字符串快照
 - [`StringBuffer`](../index.md) —— 这个类型的全部成员

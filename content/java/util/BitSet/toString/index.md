@@ -1,28 +1,45 @@
 ---
 title: toString()
 compat: java.util.BitSet#toString
-generated: true
 ---
 
 # toString()
 
-`BitSet` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`BitSet` 的 **`toString`** 返回这个位集的字符串形式：把所有置为 `true` 的下标按从小到大的顺序列出来，用英文逗号和空格 `", "` 分隔，首尾各加一个花括号，形如集合的数学写法 `{2, 4, 10}`。
 
 ```java
 public String toString()
 ```
 
-> 规范原文：Returns a string representation of this bit set. For every index for which this BitSet contains a bit in the set state, the decimal representation of that index is included in the result. Such indices are listed in order from lowest to highest, separated by ", " (a comma and a space) and surrounded by braces, resulting in the usual mathematical notation for a set of integers. Example: &lt;pre&gt…
+没有置位的位集得到 `"{}"`。`BitSet` 并没有把位本身画成 0/1 串，要看某一位的值用 {{Jref java.util.BitSet#get}}。
 
 ## 返回值
 
-a string representation of this bit set
+返回表示置位下标的字符串（`String`），格式为 `{i1, i2, ...}`，下标升序排列；没有任何置位时返回 `"{}"`。每次调用都会生成新字符串，不返回缓存对象。
 
 ## 示例
 
-<!-- 示例待补 -->
+空位集、逐步置位以及高位下标：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/BitSet/BitSetJob041.java#toString-basic -->
+```java
+{
+BitSet drPepper = new BitSet();
+System.out.println("空 BitSet toString() -> " + drPepper.toString());
+// => 空 BitSet toString() -> {}
+drPepper.set(2);
+System.out.println("set(2) 后 -> " + drPepper.toString());
+// => set(2) 后 -> {2}
+drPepper.set(4);
+drPepper.set(10);
+System.out.println("再 set(4)、set(10) -> " + drPepper.toString());
+// => 再 set(4)、set(10) -> {2, 4, 10}
+BitSet high = of(0, 1, 63, 64);
+System.out.println("{0,1,63,64} -> " + high);
+// => {0,1,63,64} -> {0, 1, 63, 64}
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +47,7 @@ a string representation of this bit set
 
 ## 参见
 
-- {{Jref java.util.BitSet#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.BitSet#andNot}} —— 同类的方法，放在一起看更清楚
-- [`BitSet`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.BitSet#stream}}：以流的形式给出所有置位下标
+- {{Jref java.util.BitSet#cardinality}}：置位的个数
+- {{Jref java.util.BitSet#get}}：查询单个下标是 `true` 还是 `false`
+- [`BitSet`](../index.md)：这个类型的全部成员

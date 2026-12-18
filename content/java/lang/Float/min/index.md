@@ -1,39 +1,65 @@
 ---
 title: min()
 compat: java.lang.Float#min
-generated: true
 ---
 
 # min()
 
-`Float` 的 `min` 是静态方法，接收 2 个参数，返回 `float`。
+`Float` 的静态方法 **`min(float, float)`** 返回两个 `float` 值中较小的一个，行为与调用 `Math.min(float, float)` 相同。
 
 ```java
 public static float min(float value, float other)
 ```
 
-> 规范原文：Returns the smaller of two float values as if by calling Math.min
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the first operand</dd>
+<dd>第一个操作数。</dd>
 <dt><code>other</code></dt>
-<dd>the second operand</dd>
+<dd>第二个操作数。</dd>
 </dl>
 
 ## 返回值
 
-the smaller of a and b
+返回 `value` 与 `other` 中较小的那个 `float`。特殊值规则与 `Math.min` 一致：
+
+- 任一参数为 `NaN` 时结果为 `NaN`；
+- `-0.0f` 严格小于 `0.0f`，所以 `min(-0.0f, 0.0f)` 返回负零 `-0.0f`；
+- 两个参数相等时返回该值。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本比较**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Float/FloatJob033.java#min-basic -->
+```java
+System.out.println("Float.min(1.5f, 2.5f) = " + Float.min(1.5f, 2.5f));
+// => Float.min(1.5f, 2.5f) = 1.5
+System.out.println("Float.min(-1.5f, -2.5f) = " + Float.min(-1.5f, -2.5f));
+// => Float.min(-1.5f, -2.5f) = -2.5
+System.out.println("Float.min(3.0f, 3.0f) = " + Float.min(3.0f, 3.0f));
+// => Float.min(3.0f, 3.0f) = 3.0
+```
+<!-- /doctest -->
+
+**NaN 与正负零**
+
+<!-- doctest java/lang/Float/FloatJob033.java#min-special -->
+```java
+System.out.println("Float.min(Float.NaN, 1.0f) = " + Float.min(Float.NaN, 1.0f));
+// => Float.min(Float.NaN, 1.0f) = NaN
+System.out.println("Float.min(1.0f, Float.NaN) = " + Float.min(1.0f, Float.NaN));
+// => Float.min(1.0f, Float.NaN) = NaN
+System.out.println("Float.min(-0.0f, 0.0f) = " + Float.min(-0.0f, 0.0f));
+// => Float.min(-0.0f, 0.0f) = -0.0
+System.out.println("Float.min(-0.0f, 0.0f) 的符号: 1.0f / 结果 = "
+        + (1.0f / Float.min(-0.0f, 0.0f)));
+// => Float.min(-0.0f, 0.0f) 的符号: 1.0f / 结果 = -Infinity
+```
+<!-- /doctest -->
+
+`NaN` 参与比较时结果仍是 `NaN`；负零比正零小，可以用 `1.0f / 结果` 是负无穷大来确认返回的是负零。
 
 ## 版本兼容性
 
@@ -41,6 +67,7 @@ the smaller of a and b
 
 ## 参见
 
-- {{Jref java.lang.Float#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Float#compare}} —— 同类的方法，放在一起看更清楚
-- [`Float`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Float#max}}：取较大值
+- {{Jref java.lang.Float#compare}}：完整的三路比较，包括 `NaN` 与正负零的顺序
+- {{Jref java.lang.Float#sum}}：把两个值相加
+- [`Float`](../index.md)：这个类型的全部成员

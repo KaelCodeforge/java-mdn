@@ -1,26 +1,23 @@
 ---
 title: andNot()
 compat: java.util.BitSet#andNot
-generated: true
 ---
 
 # andNot()
 
-`BitSet` 的 `andNot` 是实例方法，接收 1 个参数。
+`BitSet` 的 **`andNot`** 清除当前位集中所有在参数位集里对应位置为 `true` 的位，相当于"当前位集 AND NOT 参数位集"。
 
 ```java
 public void andNot(java.util.BitSet set)
 ```
 
-> 规范原文：Clears all of the bits in this BitSet whose corresponding bit is set in the specified BitSet
+结果原地写入当前位集。参数 `set` 不会被修改。当前位集里那些在 `set` 中未置位的位保持原样。用自己作为参数调用 `andNot` 会把所有位清零。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>set</code></dt>
-<dd>the BitSet with which to mask this BitSet</dd>
+<dd>用作掩码的位集：它的置位会从当前位集中被清除。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,20 @@ public void andNot(java.util.BitSet set)
 
 ## 示例
 
-<!-- 示例待补 -->
+从 `{0,1,2,3}` 中清掉 `{1,3}` 这两个位，以及自己减去自己的边界情况：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/BitSet/BitSetJob040.java#andNot-basic -->
+```java
+BitSet mask = of(0, 1, 2, 3);
+mask.andNot(of(1, 3));
+System.out.println("{0,1,2,3} andNot {1,3} -> " + mask);
+// => {0,1,2,3} andNot {1,3} -> {0, 2}
+BitSet clearAll = of(0, 1, 2);
+clearAll.andNot(clearAll);
+System.out.println("自己 andNot 自己 -> " + clearAll);
+// => 自己 andNot 自己 -> {}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,6 @@ public void andNot(java.util.BitSet set)
 
 ## 参见
 
-- {{Jref java.util.BitSet#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.BitSet#cardinality}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.BitSet#and}} —— 逻辑与
+- {{Jref java.util.BitSet#clear-int-int}} —— 按区间清除位
 - [`BitSet`](../index.md) —— 这个类型的全部成员

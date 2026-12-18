@@ -1,28 +1,45 @@
 ---
 title: descendingIterator()
 compat: java.util.TreeSet#descendingIterator
-generated: true
 ---
 
 # descendingIterator()
 
-`TreeSet` 的 `descendingIterator` 是实例方法，不接收参数，返回 `Iterator<E>`。
+`TreeSet` 的 **`descendingIterator`** 返回一个按**降序**（从大到小）遍历集合元素的迭代器，效果等价于 `descendingSet().iterator()`。
 
 ```java
 public Iterator<E> descendingIterator()
 ```
 
-> 规范原文：Returns an iterator over the elements in this set in descending order
-
 ## 返回值
 
-an iterator over the elements in this set in descending order
+返回一个按降序访问集合元素的 `Iterator<E>`，首个 `next()` 给出集合中的最大元素。返回的是新的迭代器对象，不是集合本身；迭代器也支持 `remove()` 移除当前元素，且是 fail-fast 的：迭代器创建后若集合被修改（除了通过迭代器自己的 `remove`），继续迭代会抛 `ConcurrentModificationException`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**降序迭代与迭代器移除**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TreeSet/TreeSetJob043.java#descendingIterator-basic -->
+```java
+TreeSet<Integer> descIterSet = new TreeSet<>();
+descIterSet.addAll(Arrays.asList(1, 2, 3));
+Iterator<Integer> it = descIterSet.descendingIterator();
+StringBuilder order = new StringBuilder();
+while (it.hasNext()) {
+    order.append(it.next());
+    if (it.hasNext()) {
+        order.append(", ");
+    }
+}
+System.out.println("降序迭代 -> " + order);
+// => 降序迭代 -> 3, 2, 1
+Iterator<Integer> removeIt = descIterSet.descendingIterator();
+removeIt.next();
+removeIt.remove();
+System.out.println("用迭代器移除首个（最大）元素后 -> " + descIterSet);
+// => 用迭代器移除首个（最大）元素后 -> [1, 2]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +47,6 @@ an iterator over the elements in this set in descending order
 
 ## 参见
 
-- {{Jref java.util.TreeSet#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TreeSet#addAll}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TreeSet#iterator}} —— 升序迭代器
+- {{Jref java.util.TreeSet#descendingSet}} —— 逆序视图，`descendingIterator()` 等价于它的 `iterator()`
 - [`TreeSet`](../index.md) —— 这个类型的全部成员

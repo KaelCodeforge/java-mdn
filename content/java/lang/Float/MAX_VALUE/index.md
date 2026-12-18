@@ -1,28 +1,37 @@
 ---
 title: MAX_VALUE
 compat: java.lang.Float#MAX_VALUE
-generated: true
 ---
 
 # MAX_VALUE
 
-`Float` 的 `MAX_VALUE` 字段，类型 `float`，不可变，属于类本身。
+`Float.MAX_VALUE` 是 `float` 类型能表示的**最大正有限值**，数学上等于 `(2 - 2^-23) · 2^127`，十进制约为 `3.4028235E38`。
 
 ```java
 public static final float MAX_VALUE
 ```
 
-> 规范原文：A constant holding the largest positive finite value of type float, (2-2&lt;sup&gt;-23&lt;/sup&gt;) 2&lt;sup&gt;127&lt;/sup&gt;. It is equal to the hexadecimal floating-point literal 0x1.fffffeP+127f and also equal to Float.intBitsToFloat(0x7f7fffff)
+它等于十六进制浮点字面量 `0x1.fffffeP+127f`，也等于 `Float.intBitsToFloat(0x7f7fffff)`。注意它是有限值：再往上就会溢出为正无穷 `Float.POSITIVE_INFINITY`，例如 `Float.MAX_VALUE * 2` 得到 `Infinity`。
 
 ## 字段值
 
-类型 `float`。标记为 `final`，赋值后不再改变。
+类型 `float`，`static final`，值为 `3.4028235E38`（`0x1.fffffeP+127f`，位模式 `0x7f7fffff`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Float/FloatJob32.java#field-MAX_VALUE -->
+```java
+System.out.println("Float.MAX_VALUE = " + Float.MAX_VALUE);
+// => Float.MAX_VALUE = 3.4028235E38
+System.out.println("等于十六进制字面量 0x1.fffffeP+127f: " + (Float.MAX_VALUE == 0x1.fffffeP+127f));
+// => 等于十六进制字面量 0x1.fffffeP+127f: true
+System.out.println("等于 intBitsToFloat(0x7f7fffff): "
+        + (Float.MAX_VALUE == Float.intBitsToFloat(0x7f7fffff)));
+// => 等于 intBitsToFloat(0x7f7fffff): true
+System.out.println("乘以 2 = " + (Float.MAX_VALUE * 2));
+// => 乘以 2 = Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,8 @@ public static final float MAX_VALUE
 
 ## 参见
 
-- {{Jref java.lang.Float#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Float#MAX_EXPONENT}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Float#MIN_VALUE}}：最小的正非零值
+- {{Jref java.lang.Float#POSITIVE_INFINITY}}：溢出后的结果
+- {{Jref java.lang.Float#MAX_EXPONENT}}：最大有限值的指数
+- {{Jref java.lang.Float#MIN_NORMAL}}：最小的正规格化值
 - [`Float`](../index.md) —— 这个类型的全部成员

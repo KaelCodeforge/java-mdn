@@ -156,8 +156,8 @@ public class FloatJob32 {
                 + Double.isNaN(new Float(Float.NaN).doubleValue()));
         System.out.println("new Float(Infinity).doubleValue() = "
                 + new Float(Float.POSITIVE_INFINITY).doubleValue());
-        double negativeZero = new Float(-0.0f).doubleValue();
-        System.out.println("new Float(-0.0f).doubleValue() -> 1.0 / 它 = " + (1.0 / negativeZero));
+        double negativeZeroDouble = new Float(-0.0f).doubleValue();
+        System.out.println("new Float(-0.0f).doubleValue() -> 1.0 / 它 = " + (1.0 / negativeZeroDouble));
 
         section("equals-basic");
         System.out.println("1.5f equals 1.5f: " + Float.valueOf(1.5f).equals(Float.valueOf(1.5f)));
@@ -177,8 +177,8 @@ public class FloatJob32 {
         System.out.println("Infinity -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.POSITIVE_INFINITY)));
         System.out.println("-Infinity -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.NEGATIVE_INFINITY)));
         System.out.println("NaN -> 0x" + Integer.toHexString(Float.floatToIntBits(Float.NaN)));
-        float payloadNaN = Float.intBitsToFloat(0x7fc00001);
-        System.out.println("带载荷的 NaN -> 0x" + Integer.toHexString(Float.floatToIntBits(payloadNaN)));
+        float payloadNaN1 = Float.intBitsToFloat(0x7fc00001);
+        System.out.println("带载荷的 NaN -> 0x" + Integer.toHexString(Float.floatToIntBits(payloadNaN1)));
         System.out.println("十进制: floatToIntBits(1.0f) = " + Float.floatToIntBits(1.0f));
 
         section("floatToRawIntBits-basic");
@@ -187,9 +187,9 @@ public class FloatJob32 {
         System.out.println("-0.0f -> 0x" + Integer.toHexString(Float.floatToRawIntBits(-0.0f)));
         System.out.println("Infinity -> 0x" + Integer.toHexString(Float.floatToRawIntBits(Float.POSITIVE_INFINITY)));
         System.out.println("NaN -> 0x" + Integer.toHexString(Float.floatToRawIntBits(Float.NaN)));
-        float payloadNaN = Float.intBitsToFloat(0x7fc00001);
-        System.out.println("保留 NaN 载荷: 0x" + Integer.toHexString(Float.floatToRawIntBits(payloadNaN)));
-        System.out.println("对照 floatToIntBits 折叠为: 0x" + Integer.toHexString(Float.floatToIntBits(payloadNaN)));
+        float payloadNaN2 = Float.intBitsToFloat(0x7fc00001);
+        System.out.println("保留 NaN 载荷: 0x" + Integer.toHexString(Float.floatToRawIntBits(payloadNaN2)));
+        System.out.println("对照 floatToIntBits 折叠为: 0x" + Integer.toHexString(Float.floatToIntBits(payloadNaN2)));
         System.out.println("往返: floatToRawIntBits(intBitsToFloat(0x3fc00000)) = 0x"
                 + Integer.toHexString(Float.floatToRawIntBits(Float.intBitsToFloat(0x3fc00000))));
 
@@ -200,8 +200,8 @@ public class FloatJob32 {
                 + (new Float(Float.MAX_VALUE).floatValue() == Float.MAX_VALUE));
         System.out.println("new Float(Float.NaN).floatValue() isNaN: "
                 + Float.isNaN(new Float(Float.NaN).floatValue()));
-        float negativeZero = new Float(-0.0f).floatValue();
-        System.out.println("new Float(-0.0f).floatValue() -> 1.0f / 它 = " + (1.0f / negativeZero));
+        float negativeZeroFloat = new Float(-0.0f).floatValue();
+        System.out.println("new Float(-0.0f).floatValue() -> 1.0f / 它 = " + (1.0f / negativeZeroFloat));
 
         section("hashCode-basic");
         System.out.println("new Float(1.0f).hashCode() = " + new Float(1.0f).hashCode());
@@ -222,8 +222,8 @@ public class FloatJob32 {
         System.out.println("0x7f800001 isNaN = " + Float.isNaN(Float.intBitsToFloat(0x7f800001)));
         System.out.println("0xffffffff isNaN = " + Float.isNaN(Float.intBitsToFloat(0xffffffff)));
         System.out.println("0x00000000 -> " + Float.intBitsToFloat(0));
-        float negativeZero = Float.intBitsToFloat(0x80000000);
-        System.out.println("0x80000000 -> " + negativeZero + "，1.0f / 它 = " + (1.0f / negativeZero));
+        float negativeZeroInt = Float.intBitsToFloat(0x80000000);
+        System.out.println("0x80000000 -> " + negativeZeroInt + "，1.0f / 它 = " + (1.0f / negativeZeroInt));
         System.out.println("0x00000001 == Float.MIN_VALUE: "
                 + (Float.intBitsToFloat(0x00000001) == Float.MIN_VALUE));
     }

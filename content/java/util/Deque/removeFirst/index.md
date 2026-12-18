@@ -1,28 +1,50 @@
 ---
 title: removeFirst()
 compat: java.util.Deque#removeFirst
-generated: true
 ---
 
 # removeFirst()
 
-删掉并返回头部，空的时候抛 NoSuchElementException
-
-`Deque` 的 `removeFirst` 是实例方法，不接收参数，返回 `E`。
+`Deque` 的 **`removeFirst`** 取出并移除双端队列的**第一个元素（头部）**。它与 {{Jref java.util.Deque#pollFirst}} 的唯一区别是：队列为空时 `removeFirst` 抛 `NoSuchElementException`，而 `pollFirst` 返回 `null`。
 
 ```java
 public abstract E removeFirst()
 ```
 
+它与库里的栈操作 `pop()`、无参 `remove()` 都等价。
+
 ## 返回值
 
-返回 `E`。
+返回被移除的头部元素，类型为 `E`。调用后队列少一个元素。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 双端队列为空 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+删除并返回头部，以及空队列时的异常：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Deque/DequeJob041.java#removeFirst-basic -->
+```java
+{
+Deque<String> d = dequeOf("a", "b");
+System.out.println("{a,b} removeFirst() -> " + d.removeFirst());
+// => {a,b} removeFirst() -> a
+System.out.println("调用后 -> " + d);
+// => 调用后 -> [b]
+Deque<String> empty = new ArrayDeque<>();
+try {
+    empty.removeFirst();
+} catch (NoSuchElementException ex) {
+    System.out.println("空双端队列 removeFirst() -> " + ex.getClass().getName());
+// => 空双端队列 removeFirst() -> java.util.NoSuchElementException
+}
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +52,8 @@ public abstract E removeFirst()
 
 ## 参见
 
-- {{Jref java.util.Deque#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Deque#addFirst}} —— 同类的方法，放在一起看更清楚
-- [`Deque`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Deque#pollFirst}}：空队列返回 `null` 的版本
+- {{Jref java.util.Deque#removeLast}}：删除并返回尾部
+- {{Jref java.util.Deque#getFirst}}：只查看不删除
+- {{Jref java.util.Deque#pop}}：等价的栈操作
+- [`Deque`](../index.md)：这个类型的全部成员
