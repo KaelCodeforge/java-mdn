@@ -198,7 +198,7 @@ scripts/
 - **设计令牌**在 `.vitepress/theme/custom.css` 顶部：`:root` 的 `--jr-*` 映射到 VitePress 的 `--vp-c-*`，
   组件与代码复制按钮会自动跟随。
 - **代码高亮**：shiki 双主题 `vitesse-light` / `vitesse-dark`（当前只用 light）。
-- **导航**：顶部只在 logo 右侧放知识域入口（当前为 `JAVA` → `/java/`，后续 Python / AI 等平行扩展）；站内搜索用 VitePress 本地索引（`themeConfig.search`）。
+- **导航**：顶部只在 logo 右侧放知识域入口：`JAVA` → `/java/`，以及规划中的 `AI` 专题下拉（`/ai/` 专题页 + 工具链 / 概念 / 实践三组题目）。还没写的菜单项由 `plannedNavItem()` 拼上「待写」徽标并留空 `link`，VitePress 渲染成 `<span>`，天然不可点击；灰色禁用样式在 `custom.css` 的 `.VPMenu .VPLink:not(.link)`。后续 Python 等平行扩展同理；站内搜索用 VitePress 本地索引（`themeConfig.search`）。
 - **页面粒度影响性能**：拆页后每个成员页的客户端 chunk 都很小，但左栏一屏就有几十个成员链接，
   所以仍然关掉全站 `router.prefetchLinks`（不让每个访客在空闲时被动下载几十个页）。
 - **动效**：`.vitepress/theme/index.ts` 用 `IntersectionObserver` 给正文块做交错入场（首屏元素不动画）；
