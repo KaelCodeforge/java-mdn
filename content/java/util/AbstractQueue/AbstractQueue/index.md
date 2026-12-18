@@ -1,18 +1,17 @@
 ---
 title: AbstractQueue(...)
 compat: java.util.AbstractQueue#AbstractQueue
-generated: true
 ---
 
 # AbstractQueue(...)
 
-`AbstractQueue` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+供子类使用的受保护构造器。子类构造器会隐式或显式地通过 `super()` 调用它，完成队列骨架的初始化。
 
 ```java
 protected AbstractQueue()
 ```
 
-> 规范原文：This class provides skeletal implementations of some Queue operations. The implementations in this class are appropriate when the base implementation does not allow null elements. Methods add, remove, and element are based on offer, poll, and peek, respectively, but throw exceptions instead of indicating failure via false or null returns. A Queue implementation that extends this class must minimal…
+`AbstractQueue` 是抽象类，不能直接 `new`；这个构造器是 `protected` 的，只有继承它的子类能调用。构造器本身不做额外工作，子类需要自己维护存储结构并实现 `offer`、`peek`、`poll`、`size`、`iterator`。
 
 ## 返回值
 
@@ -20,9 +19,19 @@ protected AbstractQueue()
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/AbstractQueue/AbstractQueueBasics.java#constructor -->
+```java
+// BoundedQueue 继承 AbstractQueue，它的构造器会自动调用 AbstractQueue 的 protected 无参构造器
+BoundedQueue<Integer> numbers = new BoundedQueue<Integer>(2);
+System.out.println("子类构造器调用 protected 的 super(), 初始为空: " + numbers.isEmpty());
+// => 子类构造器调用 protected 的 super(), 初始为空: true
+numbers.add(1);
+System.out.println("入队后: " + numbers);
+// => 入队后: [1]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`BoundedQueue` 的构造器没有写 `super()`，编译器会自动调用 `AbstractQueue` 的 `protected` 无参构造器。创建出来的队列初始为空，第一次 `add` 后可以正常入队。
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ protected AbstractQueue()
 
 ## 参见
 
-- {{Jref java.util.AbstractQueue#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractQueue#addAll}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.AbstractQueue#add}} —— 依赖子类 `offer` 的入队方法
+- {{Jref java.util.AbstractQueue#element}} / {{Jref java.util.AbstractQueue#remove}} —— 依赖子类 `peek` / `poll` 的取队头方法
 - [`AbstractQueue`](../index.md) —— 这个类型的全部成员

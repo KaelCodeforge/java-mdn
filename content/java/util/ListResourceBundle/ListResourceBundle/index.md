@@ -1,18 +1,15 @@
 ---
 title: ListResourceBundle(...)
 compat: java.util.ListResourceBundle#ListResourceBundle
-generated: true
 ---
 
 # ListResourceBundle(...)
 
-`ListResourceBundle` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`ListResourceBundle` 唯一的构造器：通常由子类构造器隐式调用（`super()`），创建一个尚未加载键值对的资源包实例。
 
 ```java
 public ListResourceBundle()
 ```
-
-> 规范原文：ListResourceBundle is an abstract subclass of ResourceBundle that manages resources for a locale in a convenient and easy to use list. See ResourceBundle for more information about resource bundles in general. &lt;P&gt; Subclasses must override getContents and provide an array, where each item in the array is a pair of objects. The first element of each pair is the key, which must be a String, and…
 
 ## 返回值
 
@@ -20,9 +17,22 @@ public ListResourceBundle()
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ListResourceBundle/ListResourceBundleBasics.java#constructor-basic -->
+```java
+Messages created = new Messages();
+System.out.println("隐式调用 super() 构造的资源包可用 -> " + created.getString("greeting"));
+// => 隐式调用 super() 构造的资源包可用 -> Hello
+ResourceBundle anonymous = new ListResourceBundle() {
+    protected Object[][] getContents() {
+        return new Object[][] {{"only", "one"}};
+    }
+};
+System.out.println("匿名子类 -> " + anonymous.getString("only"));
+// => 匿名子类 -> one
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+构造器只负责初始化对象本身，键值对在第一次访问时才通过 `getContents()` 懒加载。
 
 ## 版本兼容性
 
@@ -30,6 +40,6 @@ public ListResourceBundle()
 
 ## 参见
 
-- {{Jref java.util.ListResourceBundle#getContents}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ListResourceBundle#getKeys}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.ListResourceBundle#getContents}} —— 子类提供键值对数组的入口
+- {{Jref java.util.ListResourceBundle#getKeys}} —— 枚举资源包及其父包的键
 - [`ListResourceBundle`](../index.md) —— 这个类型的全部成员

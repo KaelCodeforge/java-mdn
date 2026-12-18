@@ -1,28 +1,43 @@
 ---
 title: toString()
 compat: java.util.StringJoiner#toString
-generated: true
 ---
 
 # toString()
 
-`StringJoiner` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`StringJoiner.toString()` 返回当前值：由前缀、到目前为止添加的若干元素（以分隔符相隔）和后缀组成。
 
 ```java
 public String toString()
 ```
 
-> 规范原文：Returns the current value, consisting of the prefix, the values added so far separated by the delimiter, and the suffix, unless no elements have been added in which case, the prefix + suffix or the emptyValue characters are returned
+如果还没有添加任何元素，则返回 `prefix + suffix`，或者在调用过 {{Jref java.util.StringJoiner#setEmptyValue}} 的情况下返回设定的 `emptyValue`。
 
 ## 返回值
 
-the string representation of this StringJoiner
+返回 `String`：这个 `StringJoiner` 当前的字符串表示。每次调用都会根据当前已添加的元素重新拼出结果。
 
 ## 示例
 
-<!-- 示例待补 -->
+**有元素、无元素以及设定空值后的输出**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/StringJoiner/StringJoinerJob084.java#toString-basic -->
+```java
+StringJoiner out = new StringJoiner(" | ", "<", ">");
+System.out.println("空: " + out);
+// => 空: <>
+out.add("x");
+System.out.println("一个元素: " + out);
+// => 一个元素: <x>
+out.add("y").add("z");
+System.out.println("三个元素: " + out);
+// => 三个元素: <x | y | z>
+StringJoiner withEmpty = new StringJoiner(", ");
+withEmpty.setEmptyValue("(none)");
+System.out.println("setEmptyValue 后: " + withEmpty);
+// => setEmptyValue 后: (none)
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +45,6 @@ the string representation of this StringJoiner
 
 ## 参见
 
-- {{Jref java.util.StringJoiner#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.StringJoiner#length}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.StringJoiner#add}} —— 添加元素
+- {{Jref java.util.StringJoiner#length}} —— 直接取得该字符串的长度
 - [`StringJoiner`](../index.md) —— 这个类型的全部成员

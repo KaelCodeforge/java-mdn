@@ -1,12 +1,11 @@
 ---
 title: handleGetObject()
 compat: java.util.ListResourceBundle#handleGetObject
-generated: true
 ---
 
 # handleGetObject()
 
-`ListResourceBundle` 的 `handleGetObject` 是实例方法，接收 1 个参数，返回 `Object`。
+`handleGetObject` 是 `ListResourceBundle` 对 `ResourceBundle.handleGetObject` 的最终实现：按给定的键在本包的键值对里查找并返回值，找不到返回 `null`。
 
 ```java
 public final Object handleGetObject(String string)
@@ -14,22 +13,51 @@ public final Object handleGetObject(String string)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查找的键。键为 <code>null</code> 时抛 <code>NullPointerException</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `Object`。
+返回该键关联的值，类型是 `Object`（不限于字符串）；键不存在时返回 `null`。本方法只查本包自己的内容，不会沿父链查找，父包的自动查找由 `ResourceBundle.getObject` 等上层方法完成。
+
+首次调用会先通过 `getContents()` 建立查找表；如果 `getContents()` 返回的数对里键或值为 `null`，会抛 `NullPointerException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `string` 为 `null` | `NullPointerException` |
+| 首次加载时 `getContents()` 中有 `null` 键或 `null` 值 | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ListResourceBundle/ListResourceBundleBasics.java#handleGetObject-basic -->
+```java
+Messages raw = new Messages();
+System.out.println("存在的键 greeting -> " + raw.handleGetObject("greeting"));
+// => 存在的键 greeting -> Hello
+System.out.println("非字符串值 answer -> " + raw.handleGetObject("answer"));
+// => 非字符串值 answer -> 42
+System.out.println("不存在的键 -> " + raw.handleGetObject("missing"));
+// => 不存在的键 -> null
+try {
+    raw.handleGetObject(null);
+} catch (NullPointerException ex) {
+    System.out.println("键为 null -> " + ex.getClass().getSimpleName());
+// => 键为 null -> NullPointerException
+}
+try {
+    new NullValueBundle().getString("bad");
+} catch (NullPointerException ex) {
+    System.out.println("contents 里有 null 值 -> " + ex.getClass().getSimpleName());
+// => contents 里有 null 值 -> NullPointerException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+因为这个方法是 `final` 的，子类不能重写它，只能通过 `getContents()` 提供数据。
 
 ## 版本兼容性
 
@@ -37,6 +65,6 @@ public final Object handleGetObject(String string)
 
 ## 参见
 
-- {{Jref java.util.ListResourceBundle#getContents}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ListResourceBundle#getKeys}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.ListResourceBundle#getContents}} —— 键值对的数据来源
+- {{Jref java.util.ListResourceBundle#getKeys}} —— 枚举全部键
 - [`ListResourceBundle`](../index.md) —— 这个类型的全部成员

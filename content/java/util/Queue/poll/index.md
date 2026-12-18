@@ -1,28 +1,37 @@
 ---
 title: poll()
 compat: java.util.Queue#poll
-generated: true
 ---
 
 # poll()
 
-出队，空的时候返回 null
-
-`Queue` 的 `poll` 是实例方法，不接收参数，返回 `E`。
+`poll()` 取出并移除队列的队头；如果队列为空，则返回 `null`。
 
 ```java
 public abstract E poll()
 ```
 
+它与 {{Jref java.util.Queue#remove}} 的唯一区别在于队列为空时的行为：`poll()` 不抛异常，而是返回 `null`。
+
 ## 返回值
 
-返回 `E`。
+返回 `E`：队列非空时返回队头元素并把它从队列中移除；队列为空时返回 `null`。由于 `null` 被用作「队列为空」的特殊返回值，不应该向队列中插入 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Queue/QueueJob083.java#poll-basic -->
+```java
+Queue<String> queue = new LinkedList<String>();
+queue.offer("甲");
+queue.offer("乙");
+System.out.println("poll 取出: " + queue.poll() + "，剩余: " + queue);
+// => poll 取出: 甲，剩余: [乙]
+System.out.println("再 poll: " + queue.poll() + "，剩余: " + queue);
+// => 再 poll: 乙，剩余: []
+System.out.println("空队列 poll: " + queue.poll());
+// => 空队列 poll: null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ public abstract E poll()
 
 ## 参见
 
-- {{Jref java.util.Queue#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Queue#element}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Queue#remove}}：队列为空时抛出 `NoSuchElementException`
+- {{Jref java.util.Queue#peek}}：只查看队头而不移除
+- {{Jref java.util.Queue#offer}}：与 `poll` 对应的「返回特殊值」插入操作
 - [`Queue`](../index.md) —— 这个类型的全部成员

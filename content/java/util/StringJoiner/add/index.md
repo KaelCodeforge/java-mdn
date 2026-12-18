@@ -1,37 +1,44 @@
 ---
 title: add()
 compat: java.util.StringJoiner#add
-generated: true
 ---
 
 # add()
 
-`StringJoiner` 的 `add` 是实例方法，接收 1 个参数，返回 `StringJoiner`。
+`StringJoiner.add(CharSequence)` 把给定值的副本作为下一个元素追加到拼接器中；传入 `null` 时会添加字符串 `"null"`。
 
 ```java
 public StringJoiner add(CharSequence newElement)
 ```
 
-> 规范原文：Adds a copy of the given CharSequence value as the next element of the StringJoiner value. If newElement is null, then "null" is added
+新元素与前一个元素之间会自动插入分隔符。由于方法返回自身，多个元素可以链式添加：`sj.add("a").add("b")`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>newElement</code></dt>
-<dd>The element to add</dd>
+<dd>要添加的元素。可以为 <code>null</code>，此时加入的是字符串 <code>"null"</code>；空字符串 <code>""</code> 也是一个正常元素。</dd>
 </dl>
 
 ## 返回值
 
-a reference to this StringJoiner
+返回**这个 `StringJoiner` 本身**（同一个对象引用，不是新对象），因此可以继续链式调用 `add`、`merge`、`setEmptyValue` 等方法。
 
 ## 示例
 
-<!-- 示例待补 -->
+**链式添加，以及 null 与空串的处理**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/StringJoiner/StringJoinerJob084.java#add-basic -->
+```java
+StringJoiner joiner = new StringJoiner(", ");
+StringJoiner returned = joiner.add("one");
+System.out.println("add 返回自身 -> " + (returned == joiner));
+// => add 返回自身 -> true
+joiner.add("two").add(null).add("");
+System.out.println("含 null 与空串 -> [" + joiner + "]");
+// => 含 null 与空串 -> [one, two, null, ]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,6 @@ a reference to this StringJoiner
 
 ## 参见
 
-- {{Jref java.util.StringJoiner#length}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.StringJoiner#merge}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.StringJoiner#merge}} —— 把另一个 `StringJoiner` 的内容整体作为一个元素并入
+- {{Jref java.util.StringJoiner#toString}} —— 查看添加完成后的结果
 - [`StringJoiner`](../index.md) —— 这个类型的全部成员

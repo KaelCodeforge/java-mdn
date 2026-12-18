@@ -1,18 +1,17 @@
 ---
 title: reload()
 compat: java.util.ServiceLoader#reload
-generated: true
 ---
 
 # reload()
 
-`ServiceLoader` 的 `reload` 是实例方法，不接收参数。
+`reload` 清空这个加载器的提供者缓存，使所有提供者都会被重新加载。
 
 ```java
 public void reload()
 ```
 
-> 规范原文：Clear this loader's provider cache so that all providers will be reloaded. After invoking this method, subsequent invocations of the iterator method will lazily look up and instantiate providers from scratch, just as is done by a newly-created loader. This method is intended for use in situations in which new providers can be installed into a running Java virtual machine
+调用本方法之后，再次调用 `iterator` 方法会从头懒加载并实例化提供者，就像刚创建的新加载器一样。这个方法适用于运行中的 Java 虚拟机里可能新安装了提供者的场景：清空缓存后，先前缓存中的实例不再复用，迭代时重新解析配置文件并创建新实例。
 
 ## 返回值
 
@@ -20,9 +19,28 @@ public void reload()
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/ServiceLoader/ServiceLoaderBasics.java#reload-basic -->
+```java
+ServiceLoader<Greeter> reloaded = ServiceLoader.load(Greeter.class, providerLoader());
+Iterator<Greeter> firstIt = reloaded.iterator();
+Greeter a = firstIt.next();
+Greeter b = firstIt.next();
+System.out.println("加载顺序 -> " + a.greet() + "、" + b.greet());
+// => 加载顺序 -> hello、bonjour
+System.out.println("reload 前再次遍历命中缓存 -> " + (reloaded.iterator().next() == a));
+// => reload 前再次遍历命中缓存 -> true
+reloaded.reload();
+Iterator<Greeter> secondIt = reloaded.iterator();
+Greeter c = secondIt.next();
+Greeter d = secondIt.next();
+System.out.println("reload 后重新实例化 -> " + (c != a) + "，" + (d != b));
+// => reload 后重新实例化 -> true，true
+System.out.println("重新加载的内容不变 -> " + c.greet() + "、" + d.greet());
+// => 重新加载的内容不变 -> hello、bonjour
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`reload()` 本身不立刻实例化任何提供者，它只清除缓存并把查找迭代器重置为初始状态。
 
 ## 版本兼容性
 
@@ -30,6 +48,6 @@ public void reload()
 
 ## 参见
 
-- {{Jref java.util.ServiceLoader#iterator}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.ServiceLoader#load-Class}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.ServiceLoader#iterator}} —— 从缓存或重新加载提供者
+- {{Jref java.util.ServiceLoader#load-Class}} —— 创建新的服务加载器
 - [`ServiceLoader`](../index.md) —— 这个类型的全部成员

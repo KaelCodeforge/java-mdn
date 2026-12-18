@@ -1,28 +1,39 @@
 ---
 title: countTokens()
 compat: java.util.StringTokenizer#countTokens
-generated: true
 ---
 
 # countTokens()
 
-`StringTokenizer` 的 `countTokens` 是实例方法，不接收参数，返回 `int`。
+`StringTokenizer.countTokens()` 计算在当前分隔符集合下，还能连续调用多少次 `nextToken()` 而不产生异常。
 
 ```java
 public int countTokens()
 ```
 
-> 规范原文：Calculates the number of times that this tokenizer's nextToken method can be called before it generates an exception. The current position is not advanced
+这个方法只做统计，**不会推进当前位置**：调用前后分词器的状态不变，随后照常调用 `nextToken()` 会从原来的位置继续取 token。
 
 ## 返回值
 
-the number of tokens remaining in the string using the current delimiter set
+返回 `int`：在当前分隔符集合下，从当前位置算起还剩余的 token 数量。全部取完后返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**统计剩余数量，且不推进当前位置**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/StringTokenizer/StringTokenizerJob084.java#countTokens-basic -->
+```java
+StringTokenizer counter = new StringTokenizer("one two three");
+System.out.println("初始 countTokens=" + counter.countTokens());
+// => 初始 countTokens=3
+System.out.println("nextToken=" + counter.nextToken());
+// => nextToken=one
+System.out.println("读取一个后 countTokens=" + counter.countTokens());
+// => 读取一个后 countTokens=2
+System.out.println("再读一个=" + counter.nextToken() + "，剩余=" + counter.countTokens());
+// => 再读一个=two，剩余=1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ the number of tokens remaining in the string using the current delimiter set
 
 ## 参见
 
-- {{Jref java.util.StringTokenizer#hasMoreElements}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.StringTokenizer#hasMoreTokens}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.StringTokenizer#nextToken}} —— 取出下一个 token
+- {{Jref java.util.StringTokenizer#hasMoreTokens}} —— 只判断是否至少还有一个 token
 - [`StringTokenizer`](../index.md) —— 这个类型的全部成员

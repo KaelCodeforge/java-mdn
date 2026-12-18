@@ -1,37 +1,43 @@
 ---
 title: push()
 compat: java.util.Stack#push
-generated: true
 ---
 
 # push()
 
-`Stack` 的 `push` 是实例方法，接收 1 个参数，返回 `E`。
+`push()` 把一个元素压入栈顶。它的效果与 `addElement(item)` 完全相同，并把传入的参数作为返回值。
 
 ```java
 public E push(E item)
 ```
 
-> 规范原文：Pushes an item onto the top of this stack. This has exactly the same effect as: &lt;blockquote&gt;&lt;pre&gt; addElement(item)&lt;/pre&gt;&lt;/blockquote&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>item</code></dt>
-<dd>the item to be pushed onto this stack</dd>
+<dd>要压入此栈的元素。</dd>
 </dl>
 
 ## 返回值
 
-the item argument
+返回 `E`，就是传入的 `item` 参数本身（同一个对象引用），不是栈中其他元素。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Stack/StackJob083.java#push-basic -->
+```java
+Stack<String> stack = new Stack<String>();
+String item = "甲";
+String returned = stack.push(item);
+System.out.println("push 返回原参数: " + (returned == item));
+// => push 返回原参数: true
+System.out.println("push 等同 addElement，首个元素: " + stack.firstElement());
+// => push 等同 addElement，首个元素: 甲
+stack.push("乙");
+System.out.println("栈顶是后进元素: " + stack.peek());
+// => 栈顶是后进元素: 乙
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,7 @@ the item argument
 
 ## 参见
 
-- {{Jref java.util.Stack#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Stack#peek}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Stack#pop}}：移除并返回栈顶
+- {{Jref java.util.Stack#peek}}：查看栈顶
+- {{Jref java.util.Stack#search}}：查找元素距栈顶的距离
 - [`Stack`](../index.md) —— 这个类型的全部成员

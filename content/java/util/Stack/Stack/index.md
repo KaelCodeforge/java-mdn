@@ -1,18 +1,15 @@
 ---
 title: Stack(...)
 compat: java.util.Stack#Stack
-generated: true
 ---
 
 # Stack(...)
 
-`Stack` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`Stack()` 构造器创建一个空栈，刚创建时栈中不包含任何元素。
 
 ```java
 public Stack()
 ```
-
-> 规范原文：The Stack class represents a last-in-first-out (LIFO) stack of objects. It extends class Vector with five operations that allow a vector to be treated as a stack. The usual push and pop operations are provided, as well as a method to peek at the top item on the stack, a method to test for whether the stack is empty, and a method to search the stack for an item and discover how far it is from the t…
 
 ## 返回值
 
@@ -20,9 +17,15 @@ public Stack()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Stack/StackJob083.java#Stack-constructor -->
+```java
+Stack<String> stack = new Stack<String>();
+System.out.println("新建 stack empty(): " + stack.empty());
+// => 新建 stack empty(): true
+System.out.println("新建 stack size(): " + stack.size());
+// => 新建 stack size(): 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +33,6 @@ public Stack()
 
 ## 参见
 
-- {{Jref java.util.Stack#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Stack#peek}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Stack#empty}}：判断栈中是否还有元素
+- {{Jref java.util.Stack#push}}：向空栈压入元素
 - [`Stack`](../index.md) —— 这个类型的全部成员

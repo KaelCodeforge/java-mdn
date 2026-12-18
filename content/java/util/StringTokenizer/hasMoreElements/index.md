@@ -1,28 +1,38 @@
 ---
 title: hasMoreElements()
 compat: java.util.StringTokenizer#hasMoreElements
-generated: true
 ---
 
 # hasMoreElements()
 
-`StringTokenizer` 的 `hasMoreElements` 是实例方法，不接收参数，返回 `boolean`。
+`StringTokenizer.hasMoreElements()` 返回与 {{Jref java.util.StringTokenizer#hasMoreTokens}} 相同的值，它存在的目的是让本类能够实现 `Enumeration` 接口。
 
 ```java
 public boolean hasMoreElements()
 ```
 
-> 规范原文：Returns the same value as the hasMoreTokens method. It exists so that this class can implement the Enumeration interface
-
 ## 返回值
 
-true if there are more tokens; false otherwise
+返回 `boolean`：还有 token 时为 `true`，否则为 `false`。结果与 `hasMoreTokens()` 完全一致。
 
 ## 示例
 
-<!-- 示例待补 -->
+**与 `hasMoreTokens` 保持一致，配合 `nextElement` 遍历**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/StringTokenizer/StringTokenizerJob084.java#hasMoreElements-basic -->
+```java
+StringTokenizer elems = new StringTokenizer("red green");
+System.out.println("初始 hasMoreElements=" + elems.hasMoreElements() + "，hasMoreTokens=" + elems.hasMoreTokens());
+// => 初始 hasMoreElements=true，hasMoreTokens=true
+System.out.println("取出=" + elems.nextElement());
+// => 取出=red
+System.out.println("还剩=" + elems.hasMoreElements());
+// => 还剩=true
+elems.nextElement();
+System.out.println("取完后 hasMoreElements=" + elems.hasMoreElements());
+// => 取完后 hasMoreElements=false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ true if there are more tokens; false otherwise
 
 ## 参见
 
-- {{Jref java.util.StringTokenizer#countTokens}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.StringTokenizer#hasMoreTokens}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.StringTokenizer#hasMoreTokens}} —— 语义相同的方法
+- {{Jref java.util.StringTokenizer#nextElement}} —— 与它配对的取元素方法
+- [`Enumeration`](../../Enumeration/index.md) —— 本方法实现的接口
 - [`StringTokenizer`](../index.md) —— 这个类型的全部成员
