@@ -1,26 +1,21 @@
 ---
 title: EventListenerProxy(...)
 compat: java.util.EventListenerProxy#EventListenerProxy
-generated: true
 ---
 
 # EventListenerProxy(...)
 
-`EventListenerProxy` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+为指定的监听器创建一个包装代理，把监听器引用保存到代理对象中，供子类附加自己的参数。
 
 ```java
 public EventListenerProxy(T listener)
 ```
 
-> 规范原文：An abstract wrapper class for an EventListener class which associates a set of additional parameters with the listener. Subclasses must provide the storage and accessor methods for the additional arguments or parameters. For example, a bean which supports named properties would have a two argument method signature for adding a PropertyChangeListener for a property: &lt;pre&gt; public void addPrope…
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>listener</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>被包装的监听器对象。代理只保存它的引用，不复制也不克隆；之后可通过 <code>getListener()</code> 取回。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +24,22 @@ public EventListenerProxy(T listener)
 
 ## 示例
 
-<!-- 示例待补 -->
+通过子类构造器调用 `super(listener)`，验证代理确实持有传入的那个监听器对象。
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/EventListenerProxy/EventListenerProxyBasics.java#EventListenerProxy-ctor -->
+```java
+final GreetingListener ctorTarget = new GreetingListener() {
+    public String greet(String who) {
+        return "Hello, " + who;
+    }
+};
+EventListenerProxy<GreetingListener> proxy = new GreetingListenerProxy("en", ctorTarget);
+System.out.println("构造后 getListener() 是传入的监听器: " + (proxy.getListener() == ctorTarget));
+// => 构造后 getListener() 是传入的监听器: true
+System.out.println("附加参数: " + ((GreetingListenerProxy) proxy).getLanguage());
+// => 附加参数: en
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 

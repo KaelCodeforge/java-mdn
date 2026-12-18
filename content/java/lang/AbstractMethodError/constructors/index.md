@@ -1,40 +1,78 @@
 ---
 title: AbstractMethodError(...)
 compat: java.lang.AbstractMethodError#constructors
-generated: true
 ---
 
 # AbstractMethodError(...)
 
-`AbstractMethodError` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`AbstractMethodError` 的构造器重载组，共 2 个：无参构造器创建没有明细消息的错误，带 `String` 参数的构造器把该字符串作为明细消息。
 
 ```java
 public AbstractMethodError()
 public AbstractMethodError(String string)
 ```
 
-> 规范原文：Thrown when an application tries to call an abstract method. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of some class has incompatibly changed since the currently executing method was last compiled
-
-> 其余重载：Constructs an AbstractMethodError with the specified detail message
+两个构造器都只是把参数（或没有消息）交给父类 `IncompatibleClassChangeError` 的构造器，实例的 `getMessage()` 分别是 `null` 和传入的字符串。这个错误通常由虚拟机在执行链接或调用时抛出，业务代码里创建它多见于测试和模拟。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the detail message</dd>
+<dd>明细消息（detail message），之后可通过 <code>getMessage()</code> 取到；只属于带参构造器，无参构造器没有消息，<code>getMessage()</code> 返回 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+构造器本身不抛出异常。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/AbstractMethodError/AbstractMethodErrorBasics.java#intro -->
+```java
+AbstractMethodError e1 = new AbstractMethodError();
+System.out.println("无参构造的消息: " + e1.getMessage());
+// => 无参构造的消息: null
+System.out.println("是 Error 吗: " + (e1 instanceof Error));
+// => 是 Error 吗: true
+System.out.println("是 Throwable 吗: " + (e1 instanceof Throwable));
+// => 是 Throwable 吗: true
+```
+<!-- /doctest -->
+
+无参构造出的实例 `getMessage()` 为 `null`，它继承自 `Error` 与 `Throwable`。
+
+**带明细消息构造**
+
+<!-- doctest java/lang/AbstractMethodError/AbstractMethodErrorBasics.java#message -->
+```java
+AbstractMethodError e2 = new AbstractMethodError("实现类没有覆盖新加的抽象方法");
+System.out.println("带消息构造: " + e2.getMessage());
+// => 带消息构造: 实现类没有覆盖新加的抽象方法
+System.out.println("类名: " + e2.getClass().getName());
+// => 类名: java.lang.AbstractMethodError
+```
+<!-- /doctest -->
+
+**作为 Error 抛出与捕获**
+
+<!-- doctest java/lang/AbstractMethodError/AbstractMethodErrorBasics.java#catch-as-error -->
+```java
+try {
+    throw new AbstractMethodError("模拟调用到抽象方法");
+} catch (Error e) {
+    System.out.println("按 Error 捕获: " + e.getClass().getSimpleName() + "，消息: " + e.getMessage());
+// => 按 Error 捕获: AbstractMethodError，消息: 模拟调用到抽象方法
+}
+```
+<!-- /doctest -->
+
+它是非受检错误，可以用 `catch (Error e)` 或精确的 `catch (AbstractMethodError e)` 捕获。
 
 ## 版本兼容性
 

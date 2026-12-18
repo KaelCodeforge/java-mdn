@@ -1,28 +1,32 @@
 ---
 title: typeName()
 compat: java.lang.TypeNotPresentException#typeName
-generated: true
 ---
 
 # typeName()
 
-`TypeNotPresentException` 的 `typeName` 是实例方法，不接收参数，返回 `String`。
+返回找不到定义的那个类型的全限定名，也就是构造异常时传入的 `typeName`。
 
 ```java
 public String typeName()
 ```
 
-> 规范原文：Returns the fully qualified name of the unavailable type
-
 ## 返回值
 
-the fully qualified name of the unavailable type
+返回不可用类型的全限定名，类型为 `String`。它不会从异常消息里反解析，而是直接返回构造器保存下来的那个字符串引用，因此多次调用得到的是同一个对象。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/TypeNotPresentException/TypeNotPresentExceptionBasics.java#typeName-basic -->
+```java
+TypeNotPresentException missing = new TypeNotPresentException("java.util.MissingList", null);
+System.out.println("typeName(): " + missing.typeName());
+// => typeName(): java.util.MissingList
+String name = missing.typeName();
+System.out.println("多次调用返回同一个字符串引用: " + (name == missing.typeName()));
+// => 多次调用返回同一个字符串引用: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 

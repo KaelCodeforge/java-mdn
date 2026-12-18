@@ -1,12 +1,11 @@
 ---
 title: AssertionError(...)
 compat: java.lang.AssertionError#constructors
-generated: true
 ---
 
 # AssertionError(...)
 
-`AssertionError` 的构造器重载组，共 9 个重载，参数形状见下面的签名块。
+`AssertionError` 的构造器重载组，共 9 个：无参构造器不带详细消息；`Object` 与六个基本类型 `boolean`、`char`、`int`、`long`、`float`、`double` 的单参数构造器把实参转换成字符串作为详细消息；`(String, Throwable)` 同时指定详细消息与根因。
 
 ```java
 public AssertionError()
@@ -17,38 +16,111 @@ public AssertionError(char detailMessage)
 public AssertionError(double detailMessage)
 public AssertionError(float detailMessage)
 public AssertionError(int detailMessage)
+public AssertionError(long detailMessage)
 ```
-
-共 9 个重载，上面列的是前 8 个，其余形状同类。
-
-> 规范原文：Thrown to indicate that an assertion has failed. The seven one-argument public constructors provided by this class ensure that the assertion error returned by the invocation: &lt;pre&gt; new AssertionError(expression) &lt;/pre&gt; has as its detail message the string conversion of expression (as defined in section 15.18.1.1 of &lt;cite&gt;The Java Language Specification&lt;/cite&gt;), regardless o…
-
-> 其余重载：Constructs an AssertionError with its detail message derived from the specified object, which is converted to a string as defined in section 15.18.1.1 of &lt;cite&gt;The Java Language Specification&lt;/cite&gt;. If the specified object is an instance of Throwable, it becomes the cause of the newly c…
-
-> 其余重载：Constructs a new AssertionError with the specified detail message and cause. Note that the detail message associated with cause is not automatically incorporated in this error's detail message
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>detailMessage</code></dt>
-<dd>value to be used in constructing detail message</dd>
+<dd>用于构造详细消息的值：传入基本类型时按其字符串转换结果保存；传入 <code>Object</code> 时用 <code>String.valueOf(object)</code>，值为 <code>null</code> 时得到字符串 <code>null</code>。</dd>
 <dt><code>message</code></dt>
-<dd>the detail message, may be null</dd>
+<dd>详细消息，允许为 <code>null</code>。</dd>
 <dt><code>cause</code></dt>
-<dd>the cause, may be null</dd>
+<dd>导致本错误的根因，允许为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(Object detailMessage)`：详细消息取该对象的字符串转换结果。如果对象是 `Throwable` 的实例，它还会成为新错误的 cause，可以通过 `getCause()` 读取。
+- `(boolean)`、`(char)`、`(int)`、`(long)`、`(float)`、`(double)`：把基本类型实参转换成字符串作为详细消息，分别使用 `String.valueOf` 对应重载的转换结果。
+- `(String message, Throwable cause)`：同时指定详细消息与 cause，两者都允许为 `null`。注意 cause 自带的详细消息**不会**自动并入本错误的详细消息。
+- 九个构造器创建的对象都继承自 `Error`，属于非受检错误。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器：没有详细消息**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/AssertionError/AssertionErrorConstructors.java#constructors-no-arg -->
+```java
+AssertionError noArg = new AssertionError();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+System.out.println("toString()   -> " + noArg);
+// => toString()   -> java.lang.AssertionError
+```
+<!-- /doctest -->
+
+**对象参数：转换为字符串**
+
+<!-- doctest java/lang/AssertionError/AssertionErrorConstructors.java#constructors-object -->
+```java
+AssertionError fromString = new AssertionError((Object) "断言失败：x 必须为正数");
+System.out.println("getMessage() -> " + fromString.getMessage());
+// => getMessage() -> 断言失败：x 必须为正数
+AssertionError fromNull = new AssertionError((Object) null);
+System.out.println("对象为 null 时 getMessage() -> " + fromNull.getMessage());
+// => 对象为 null 时 getMessage() -> null
+System.out.println("对象为 null 时 getCause() -> " + fromNull.getCause());
+// => 对象为 null 时 getCause() -> null
+```
+<!-- /doctest -->
+
+**基本类型参数：转换为字符串**
+
+<!-- doctest java/lang/AssertionError/AssertionErrorConstructors.java#constructors-primitives -->
+```java
+System.out.println("boolean -> " + new AssertionError(true).getMessage());
+// => boolean -> true
+System.out.println("char    -> " + new AssertionError('x').getMessage());
+// => char    -> x
+System.out.println("int     -> " + new AssertionError(42).getMessage());
+// => int     -> 42
+System.out.println("long    -> " + new AssertionError(42L).getMessage());
+// => long    -> 42
+System.out.println("float   -> " + new AssertionError(1.5f).getMessage());
+// => float   -> 1.5
+System.out.println("double  -> " + new AssertionError(2.5d).getMessage());
+// => double  -> 2.5
+```
+<!-- /doctest -->
+
+**对象参数是 `Throwable`：同时成为 cause**
+
+<!-- doctest java/lang/AssertionError/AssertionErrorConstructors.java#constructors-object-throwable -->
+```java
+IllegalStateException root = new IllegalStateException("底层失败");
+AssertionError withThrowable = new AssertionError((Object) root);
+System.out.println("getMessage() -> " + withThrowable.getMessage());
+// => getMessage() -> java.lang.IllegalStateException: 底层失败
+System.out.println("getCause() == root -> " + (withThrowable.getCause() == root));
+// => getCause() == root -> true
+```
+<!-- /doctest -->
+
+**同时指定消息与根因**
+
+<!-- doctest java/lang/AssertionError/AssertionErrorConstructors.java#constructors-message-cause -->
+```java
+AssertionError withCause = new AssertionError("断言失败", root);
+System.out.println("getMessage() -> " + withCause.getMessage());
+// => getMessage() -> 断言失败
+System.out.println("getCause() == root -> " + (withCause.getCause() == root));
+// => getCause() == root -> true
+AssertionError nulls = new AssertionError(null, null);
+System.out.println("都为 null 时 getMessage() -> " + nulls.getMessage());
+// => 都为 null 时 getMessage() -> null
+System.out.println("都为 null 时 getCause() -> " + nulls.getCause());
+// => 都为 null 时 getCause() -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -57,3 +129,5 @@ public AssertionError(int detailMessage)
 ## 参见
 
 - [`AssertionError`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- {{Jref java.lang.Throwable#getCause}} —— 读取根因

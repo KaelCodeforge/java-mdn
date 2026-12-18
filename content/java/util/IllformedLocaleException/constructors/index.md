@@ -1,12 +1,11 @@
 ---
 title: IllformedLocaleException(...)
 compat: java.util.IllformedLocaleException#constructors
-generated: true
 ---
 
 # IllformedLocaleException(...)
 
-`IllformedLocaleException` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
+`IllformedLocaleException` 的三个构造器：无参构造、只给详细消息、以及同时给出详细消息与错误索引。无参和只带消息的构造器把错误索引置为 `-1`；带索引的构造器在索引非负时会把 ` [at index N]` 追加到消息末尾。
 
 ```java
 public IllformedLocaleException()
@@ -14,21 +13,13 @@ public IllformedLocaleException(String message)
 public IllformedLocaleException(String message, int errorIndex)
 ```
 
-> 规范原文：Thrown by methods in Locale and Locale.Builder to indicate that an argument is not a well-formed BCP 47 tag
-
-> 其余重载：Constructs a new IllformedLocaleException with the given message and -1 as the error index
-
-> 其余重载：Constructs a new IllformedLocaleException with the given message and the error index. The error index is the approximate offset from the start of the ill-formed value to the point where the parse first detected an error. A negative error index value indicates either the error index is not applicable…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>message</code></dt>
-<dd>the message</dd>
+<dd>异常的详细消息。使用带错误索引的构造器且索引非负时，消息末尾会自动追加 <code> [at index N]</code>；索引为负时消息保持原样。</dd>
 <dt><code>errorIndex</code></dt>
-<dd>the index</dd>
+<dd>从被解析值开头算起、到解析首次检测到错误处的近似偏移量，也就是 <code>getErrorIndex()</code> 会返回的值。负数表示错误索引不适用或未知。</dd>
 </dl>
 
 ## 返回值
@@ -37,9 +28,32 @@ public IllformedLocaleException(String message, int errorIndex)
 
 ## 示例
 
-<!-- 示例待补 -->
+依次使用三个构造器，观察 `getMessage()` 的后缀拼接规则和 `getErrorIndex()` 的默认值。
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IllformedLocaleException/IllformedLocaleExceptionBasics.java#constructors-basic -->
+```java
+IllformedLocaleException noArg = new IllformedLocaleException();
+System.out.println("无参 getMessage(): " + noArg.getMessage());
+// => 无参 getMessage(): null
+System.out.println("无参 getErrorIndex(): " + noArg.getErrorIndex());
+// => 无参 getErrorIndex(): -1
+IllformedLocaleException messageOnly = new IllformedLocaleException("语言标签不合法");
+System.out.println("带消息 getMessage(): " + messageOnly.getMessage());
+// => 带消息 getMessage(): 语言标签不合法
+System.out.println("带消息 getErrorIndex(): " + messageOnly.getErrorIndex());
+// => 带消息 getErrorIndex(): -1
+IllformedLocaleException withIndex = new IllformedLocaleException("空子标签", 3);
+System.out.println("带索引 getMessage(): " + withIndex.getMessage());
+// => 带索引 getMessage(): 空子标签 [at index 3]
+System.out.println("带索引 getErrorIndex(): " + withIndex.getErrorIndex());
+// => 带索引 getErrorIndex(): 3
+IllformedLocaleException negative = new IllformedLocaleException("索引未知", -1);
+System.out.println("负索引 getMessage(): " + negative.getMessage());
+// => 负索引 getMessage(): 索引未知
+System.out.println("负索引 getErrorIndex(): " + negative.getErrorIndex());
+// => 负索引 getErrorIndex(): -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
