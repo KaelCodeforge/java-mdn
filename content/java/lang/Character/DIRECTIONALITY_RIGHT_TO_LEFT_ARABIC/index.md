@@ -1,28 +1,40 @@
 ---
 title: DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 compat: java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
-generated: true
 ---
 
 # DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 
-`Character` 的 `DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC` 字段，类型 `byte`，不可变，属于类本身。
+Unicode 双向类别 `AL`（Arabic Letter，阿拉伯字母）的常量，属于强类型（Strong）。阿拉伯字母等字符按从右到左的阿拉伯书写方向排列，`Character.getDirectionality('\u0627')` 返回这个值。它与 `DIRECTIONALITY_RIGHT_TO_LEFT`（类别 `R`）同属从右到左的强类型，但 `AL` 专用于阿拉伯文等字符，在双向算法中处理数字的规则与 `R` 不同。
 
 ```java
 public static final byte DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 ```
 
-> 规范原文：Strong bidirectional character type "R" in the Unicode specification
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `2`，表示双向类别 `AL`。判断字符是否属于该类时，把 `Character.getDirectionality(ch)` 的返回值与它比较。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldBidiExamples.java#directionality-right-to-left-arabic-basic -->
+```java
+char al = '\u0627';
+System.out.println("DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC = "
+        + Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC);
+// => DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC = 2
+System.out.println(String.format("U+%04X 的 getDirectionality = ", (int) al)
+        + Character.getDirectionality(al));
+// => U+0627 的 getDirectionality = 2
+System.out.println("getDirectionality(AL) == DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> "
+        + (Character.getDirectionality(al) == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC));
+// => getDirectionality(AL) == DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> true
+System.out.println("'A' 的 getDirectionality = " + Character.getDirectionality('A')
+        + "，是 AL -> "
+        + (Character.getDirectionality('A') == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC));
+// => 'A' 的 getDirectionality = 0，是 AL -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,6 @@ public static final byte DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getDirectionality}}：取字符的双向类别，与本常量比较
+- {{Jref java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT}}：另一类从右到左的强方向类别
+- [`Character`](../index.md)：这个类型的全部成员

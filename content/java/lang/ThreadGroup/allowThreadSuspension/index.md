@@ -1,37 +1,38 @@
 ---
 title: allowThreadSuspension()
 compat: java.lang.ThreadGroup#allowThreadSuspension
-generated: true
 ---
 
 # allowThreadSuspension()
 
-`ThreadGroup` 的 `allowThreadSuspension` 是实例方法，接收 1 个参数，返回 `boolean`。
+`allowThreadSuspension(boolean)` 供虚拟机在内存不足时控制是否允许隐式挂起线程。该方法**已废弃**：它的行为依赖同样已废弃的 {{Jref java.lang.ThreadGroup#suspend}}，而且从未被精确规范过，新代码不应使用。
 
 ```java
 public boolean allowThreadSuspension(boolean value)
 ```
 
-> 规范原文：Used by VM to control lowmem implicit suspension
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>boolean to allow or disallow suspension</dd>
+<dd>布尔开关：<code>true</code> 表示允许虚拟机挂起线程，<code>false</code> 表示不允许。</dd>
 </dl>
 
 ## 返回值
 
-true on success
+`boolean`：规范约定成功时返回 `true`。实现会把开关值记录到本线程组，并在传入 `false` 时通知虚拟机恢复部分被挂起的线程，然后总是返回 `true`；不会返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ThreadGroup/ThreadGroupBasics.java#allowThreadSuspension-basic -->
+```java
+ThreadGroup suspension = new ThreadGroup("suspension-flag");
+System.out.println("allowThreadSuspension(true) -> " + suspension.allowThreadSuspension(true));
+// => allowThreadSuspension(true) -> true
+System.out.println("allowThreadSuspension(false) -> " + suspension.allowThreadSuspension(false));
+// => allowThreadSuspension(false) -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +40,6 @@ true on success
 
 ## 参见
 
-- {{Jref java.lang.ThreadGroup#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadGroup#activeGroupCount}} —— 同类的方法，放在一起看更清楚
-- [`ThreadGroup`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ThreadGroup#suspend}}：已废弃的挂起操作，本方法的语义依赖它
+- {{Jref java.lang.ThreadGroup#resume}}：已废弃的恢复操作
+- [`ThreadGroup`](../index.md)：这个类型的全部成员

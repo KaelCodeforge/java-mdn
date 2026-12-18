@@ -1,28 +1,85 @@
 ---
 title: activeCount()
 compat: java.lang.ThreadGroup#activeCount
-generated: true
 ---
 
 # activeCount()
 
-`ThreadGroup` 的 `activeCount` 是实例方法，不接收参数，返回 `int`。
+`activeCount()` 返回本线程组及其所有子组中**活动线程数量的估计值**：它会递归遍历本组的所有子组，把各组的活动线程数加起来。
 
 ```java
 public int activeCount()
 ```
 
-> 规范原文：Returns an estimate of the number of active threads in this thread group and its subgroups. Recursively iterates over all subgroups in this thread group. The value returned is only an estimate because the number of threads may change dynamically while this method traverses internal data structures, and might be affected by the presence of certain system threads. This method is intended primarily f…
+结果只是估计，不是精确快照：遍历内部数据结构期间可能有线程启动或结束，数量随时会变，系统线程的存在也可能影响计数。这个方法主要用于调试和监控，不适合用来做同步或容量判断；要拿到线程本身，见 {{Jref java.lang.ThreadGroup#enumerate}}。
 
 ## 返回值
 
-an estimate of the number of active threads in this thread group and in any other thread group that has this thread group as an ancestor
+`int`：本线程组以及所有以本组为祖先的线程组中活动线程数量的估计值。没有活动线程时返回 `0`；线程组销毁后也返回 `0`。返回值是计数，不是线程集合，也不返回任何线程引用。
 
 ## 示例
 
-<!-- 示例待补 -->
+**单个组：启动前、运行中、结束后的计数**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ThreadGroup/ThreadGroupThreads.java#activeCount-running -->
+```java
+ThreadGroup group = new ThreadGroup("count-group");
+CountDownLatch started = new CountDownLatch(1);
+Thread worker = new Thread(group, () -> {
+    started.countDown();
+    try {
+        Thread.sleep(60000);
+    } catch (InterruptedException e) {
+        // 被主线程 interrupt 后退出
+    }
+}, "worker");
+System.out.println("启动前 activeCount() -> " + group.activeCount());
+// => 启动前 activeCount() -> 0
+worker.start();
+started.await();
+System.out.println("运行中 activeCount() -> " + group.activeCount());
+// => 运行中 activeCount() -> 1
+worker.interrupt();
+worker.join();
+System.out.println("结束后 activeCount() -> " + group.activeCount());
+// => 结束后 activeCount() -> 0
+```
+<!-- /doctest -->
+
+**子组里的线程也会被计入**
+
+<!-- doctest java/lang/ThreadGroup/ThreadGroupThreads.java#activeCount-subgroups -->
+```java
+ThreadGroup root = new ThreadGroup("count-root");
+ThreadGroup child = new ThreadGroup(root, "count-child");
+CountDownLatch gate = new CountDownLatch(1);
+Thread rootWorker = new Thread(root, () -> {
+    try {
+        gate.await();
+    } catch (InterruptedException e) {
+        // 结束
+    }
+}, "root-worker");
+Thread childWorker = new Thread(child, () -> {
+    try {
+        gate.await();
+    } catch (InterruptedException e) {
+        // 结束
+    }
+}, "child-worker");
+rootWorker.start();
+childWorker.start();
+System.out.println("root.activeCount()（含子组）-> " + root.activeCount());
+// => root.activeCount()（含子组）-> 2
+System.out.println("child.activeCount() -> " + child.activeCount());
+// => child.activeCount() -> 1
+gate.countDown();
+rootWorker.join();
+childWorker.join();
+System.out.println("线程结束后 root.activeCount() -> " + root.activeCount());
+// => 线程结束后 root.activeCount() -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +87,7 @@ an estimate of the number of active threads in this thread group and in any othe
 
 ## 参见
 
-- {{Jref java.lang.ThreadGroup#activeGroupCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadGroup#allowThreadSuspension}} —— 同类的方法，放在一起看更清楚
-- [`ThreadGroup`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ThreadGroup#activeGroupCount}}：线程组数量的估计
+- {{Jref java.lang.ThreadGroup#enumerate}}：把线程或子组的引用复制到数组
+- {{Jref java.lang.ThreadGroup#list}}：打印整棵线程组树，便于调试
+- [`ThreadGroup`](../index.md)：这个类型的全部成员

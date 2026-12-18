@@ -1,28 +1,41 @@
 ---
 title: DIRECTIONALITY_UNDEFINED
 compat: java.lang.Character#DIRECTIONALITY_UNDEFINED
-generated: true
 ---
 
 # DIRECTIONALITY_UNDEFINED
 
-`Character` 的 `DIRECTIONALITY_UNDEFINED` 字段，类型 `byte`，不可变，属于类本身。
+未定义双向类别的标志值。方向类别在 Unicode 规范中没有定义的 `char` 值，`Character.getDirectionality` 会返回这个常量，而不是某个有效类别。
 
 ```java
 public static final byte DIRECTIONALITY_UNDEFINED
 ```
 
-> 规范原文：Error flag. Use int (code point) to avoid confusion with U+FFFF
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `-1`。它充当错误或未知标记；未分配码点如 U+FFFF 的 `getDirectionality` 返回它。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldBidiExamples.java#directionality-undefined-basic -->
+```java
+char undef = '\uFFFF';
+System.out.println("DIRECTIONALITY_UNDEFINED = " + Character.DIRECTIONALITY_UNDEFINED);
+// => DIRECTIONALITY_UNDEFINED = -1
+System.out.println(String.format("U+%04X 的 getDirectionality = ", (int) undef)
+        + Character.getDirectionality(undef));
+// => U+FFFF 的 getDirectionality = -1
+System.out.println("getDirectionality(U+FFFF) == DIRECTIONALITY_UNDEFINED -> "
+        + (Character.getDirectionality(undef) == Character.DIRECTIONALITY_UNDEFINED));
+// => getDirectionality(U+FFFF) == DIRECTIONALITY_UNDEFINED -> true
+System.out.println("getDirectionality(U+10FFFF) = " + Character.getDirectionality(0x10FFFF));
+// => getDirectionality(U+10FFFF) = -1
+System.out.println("'A' 的 getDirectionality = " + Character.getDirectionality('A')
+        + "，是 UNDEFINED -> "
+        + (Character.getDirectionality('A') == Character.DIRECTIONALITY_UNDEFINED));
+// => 'A' 的 getDirectionality = 0，是 UNDEFINED -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +43,6 @@ public static final byte DIRECTIONALITY_UNDEFINED
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getDirectionality}}：取字符的双向类别，与本常量比较
+- {{Jref java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT}}：一个有效的强方向类别，可作对照
+- [`Character`](../index.md)：这个类型的全部成员

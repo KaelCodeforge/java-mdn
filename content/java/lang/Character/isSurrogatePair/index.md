@@ -1,39 +1,45 @@
 ---
 title: isSurrogatePair()
 compat: java.lang.Character#isSurrogatePair
-generated: true
 ---
 
 # isSurrogatePair()
 
-`Character` 的 `isSurrogatePair` 是静态方法，接收 2 个参数，返回 `boolean`。
+判断指定的一对 `char` 值是否是有效的 Unicode 代理对。该方法等价于表达式 `isHighSurrogate(high) && isLowSurrogate(low)`：第一个字符必须是高代理项，第二个必须是低代理项，顺序颠倒则返回 `false`。
 
 ```java
 public static boolean isSurrogatePair(char high, char low)
 ```
 
-> 规范原文：Determines whether the specified pair of char values is a valid &lt;a href="http://www.unicode.org/glossary/#surrogate_pair"&gt; Unicode surrogate pair&lt;/a&gt;. This method is equivalent to the expression: &lt;blockquote&gt;&lt;pre&gt;isHighSurrogate(high) && isLowSurrogate(low) &lt;/pre&gt;&lt;/blockquote&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>high</code></dt>
-<dd>the high-surrogate code value to be tested</dd>
+<dd>要测试的高代理项代码值。</dd>
 <dt><code>low</code></dt>
-<dd>the low-surrogate code value to be tested</dd>
+<dd>要测试的低代理项代码值。</dd>
 </dl>
 
 ## 返回值
 
-true if the specified high and low-surrogate code values represent a valid surrogate pair; false otherwise
+两个字符构成有效代理对时返回 `true`，否则返回 `false`。返回布尔值，不会把这对 `char` 转换成码点；转换请用 `toCodePoint`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterCategoryChecks004.java#isSurrogatePair-basic -->
+```java
+System.out.println("emoji 对            -> " + Character.isSurrogatePair(emoji[0], emoji[1]));
+// => emoji 对            -> true
+System.out.println("顺序颠倒            -> " + Character.isSurrogatePair(emoji[1], emoji[0]));
+// => 顺序颠倒            -> false
+System.out.println("高代理 + 'a'        -> " + Character.isSurrogatePair((char) 0xD800, 'a'));
+// => 高代理 + 'a'        -> false
+System.out.println("'a' + 低代理        -> " + Character.isSurrogatePair('a', (char) 0xDC00));
+// => 'a' + 低代理        -> false
+System.out.println("'a' + 'b'           -> " + Character.isSurrogatePair('a', 'b'));
+// => 'a' + 'b'           -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +47,7 @@ true if the specified high and low-surrogate code values represent a valid surro
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isHighSurrogate}} —— 单独判断高代理项
+- {{Jref java.lang.Character#isLowSurrogate}} —— 单独判断低代理项
+- {{Jref java.lang.Character#toCodePoint}} —— 把有效代理对合成码点
 - [`Character`](../index.md) —— 这个类型的全部成员

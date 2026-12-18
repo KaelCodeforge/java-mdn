@@ -1,42 +1,52 @@
 ---
 title: isLetter()
 compat: java.lang.Character#isLetter
-generated: true
 ---
 
 # isLetter()
 
-`Character` 的 `isLetter` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+判断指定字符是否是字母。只要 `Character.getType(ch)` 返回的一般类别是下列之一，该字符就算作字母：`UPPERCASE_LETTER`、`LOWERCASE_LETTER`、`TITLECASE_LETTER`、`MODIFIER_LETTER`、`OTHER_LETTER`。并非所有字母都有大小写之分，很多字符是字母但既不是大写、也不是小写或标题格式。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ```java
 public static boolean isLetter(char character)
 public static boolean isLetter(int codePoint)
 ```
 
-> 规范原文：Determines if the specified character is a letter. A character is considered to be a letter if its general category type, provided by Character.getType(ch), is any of the following: &lt;ul&gt; &lt;li&gt; UPPERCASE_LETTER &lt;li&gt; LOWERCASE_LETTER &lt;li&gt; TITLECASE_LETTER &lt;li&gt; MODIFIER_LETTER &lt;li&gt; OTHER_LETTER &lt;/ul&gt; Not all letters have case. Many characters are letters but a…
-
-> 其余重载：Determines if the specified character (Unicode code point) is a letter. A character is considered to be a letter if its general category type, provided by getType(codePoint), is any of the following: &lt;ul&gt; &lt;li&gt; UPPERCASE_LETTER &lt;li&gt; LOWERCASE_LETTER &lt;li&gt; TITLECASE_LETTER &lt;l…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be tested</dd>
+<dd>要测试的字符（单个 UTF-16 代码单元）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be tested</dd>
+<dd>要测试的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-true if the character is a letter; false otherwise
+字符是字母时返回 `true`，否则返回 `false`。拉丁字母、汉字以及增补平面的字母（如 `0x10400`）返回 `true`；数字、标记字符（如组合重音 `0x0301`）、带圈字母等字母数字（如罗马数字 `0x216B`）返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterIdentifierChecks004.java#isLetter-basic -->
+```java
+System.out.println("isLetter('a')       -> " + Character.isLetter('a'));
+// => isLetter('a')       -> true
+System.out.println("isLetter('Z')       -> " + Character.isLetter('Z'));
+// => isLetter('Z')       -> true
+System.out.println("isLetter('中')      -> " + Character.isLetter('中'));
+// => isLetter('中')      -> true
+System.out.println("isLetter('1')       -> " + Character.isLetter('1'));
+// => isLetter('1')       -> false
+System.out.println("isLetter('_')       -> " + Character.isLetter('_'));
+// => isLetter('_')       -> false
+System.out.println("isLetter(0x10400)   -> " + Character.isLetter(0x10400));
+// => isLetter(0x10400)   -> true
+System.out.println("isLetter(0x216B)    -> " + Character.isLetter(0x216B));
+// => isLetter(0x216B)    -> false
+System.out.println("isLetter(0x0301)    -> " + Character.isLetter(0x0301));
+// => isLetter(0x0301)    -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +54,8 @@ true if the character is a letter; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isDigit-char}} —— 判断是否为数字
+- {{Jref java.lang.Character#isLetterOrDigit-char}} —— 判断是否为字母或数字
+- {{Jref java.lang.Character#isJavaIdentifierStart-char}} —— 判断能否作为 Java 标识符首字符
+- {{Jref java.lang.Character#isLowerCase-char}} —— 判断小写字母
 - [`Character`](../index.md) —— 这个类型的全部成员

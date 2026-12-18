@@ -1,28 +1,39 @@
 ---
 title: DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 compat: java.lang.Character#DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
-generated: true
 ---
 
 # DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 
-`Character` 的 `DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR` 字段，类型 `byte`，不可变，属于类本身。
+Unicode 双向类别 `ES`（European Number Separator，欧洲数字分隔符）的常量，属于弱类型（Weak）。正号 `+`、负号 `-` 等紧邻欧洲数字的符号双向类别是 `ES`，`Character.getDirectionality('+')` 返回这个值。
 
 ```java
 public static final byte DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 ```
 
-> 规范原文：Weak bidirectional character type "EN" in the Unicode specification
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `4`，表示双向类别 `ES`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterConstants.java#directionality-european-number-separator-basic -->
+```java
+char es = '+';
+System.out.println("DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR = "
+        + Character.DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR);
+// => DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR = 4
+System.out.println("'+' 的 getDirectionality = " + Character.getDirectionality(es));
+// => '+' 的 getDirectionality = 4
+System.out.println("getDirectionality('+') == DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR -> "
+        + (Character.getDirectionality(es) == Character.DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR));
+// => getDirectionality('+') == DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR -> true
+System.out.println("'0' 的 getDirectionality = " + Character.getDirectionality('0')
+        + "，是 ES -> "
+        + (Character.getDirectionality('0') == Character.DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR));
+// => '0' 的 getDirectionality = 3，是 ES -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ public static final byte DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getDirectionality}}：取字符的双向类别，与本常量比较
+- {{Jref java.lang.Character#DIRECTIONALITY_COMMON_NUMBER_SEPARATOR}}：通用数字分隔符的双向类别
+- [`Character`](../index.md)：这个类型的全部成员

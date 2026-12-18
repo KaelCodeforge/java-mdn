@@ -1,51 +1,103 @@
 ---
 title: codePointCount()
 compat: java.lang.Character#codePointCount
-generated: true
 ---
 
 # codePointCount()
 
-`Character` 的 `codePointCount` 是静态方法，接收 3 个参数，返回 `int`，共 2 个重载。
+`Character` 的 **`codePointCount`** 方法统计指定范围里的 Unicode 码点个数：合法代理对算作 1 个码点，不成对的代理项也各自算 1 个码点。
 
 ```java
 public static int codePointCount(CharSequence sequence, int beginIndex, int endIndex)
 public static int codePointCount(char[] array, int offset, int count)
 ```
 
-> 规范原文：Returns the number of Unicode code points in the text range of the specified char sequence. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. Thus the length (in chars) of the text range is endIndex-beginIndex. Unpaired surrogates within the text range count as one code point each
-
-> 其余重载：Returns the number of Unicode code points in a subarray of the char array argument. The offset argument is the index of the first char of the subarray and the count argument specifies the length of the subarray in chars. Unpaired surrogates within the subarray count as one code point each
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>sequence</code></dt>
-<dd>the char sequence</dd>
+<dd>要统计的字符序列（<code>CharSequence</code>，例如 <code>String</code>）。</dd>
 <dt><code>beginIndex</code></dt>
-<dd>the index to the first char of the text range</dd>
+<dd>范围中第一个 <code>char</code> 的下标（包含）。</dd>
 <dt><code>endIndex</code></dt>
-<dd>the index after the last char of the text range</dd>
+<dd>范围中最后一个 <code>char</code> 之后的下标（不包含）。范围内 <code>char</code> 的个数为 <code>endIndex - beginIndex</code>。</dd>
 <dt><code>array</code></dt>
-<dd>the char array</dd>
+<dd>要统计的 <code>char</code> 数组。</dd>
 <dt><code>offset</code></dt>
-<dd>the index of the first char in the given char array</dd>
+<dd>子数组第一个 <code>char</code> 的下标（包含）。</dd>
 <dt><code>count</code></dt>
-<dd>the length of the subarray in chars</dd>
+<dd>子数组的长度，以 <code>char</code> 为单位。</dd>
 </dl>
 
 ## 返回值
 
-- the number of Unicode code points in the specified text range
-- the number of Unicode code points in the specified subarray
+返回 `int`，指定范围内的 Unicode 码点个数。返回值是基本类型，不涉及返回原对象。
+
+- 字符序列重载统计半开区间 `[beginIndex, endIndex)`。
+- 数组重载统计子数组 `[offset, offset + count)`。
+- 范围内的合法代理对合并计为 1 个码点；不成对的代理项每个单独计 1。
+- 范围为空（`beginIndex == endIndex` 或 `count == 0`）时返回 `0`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `sequence` 或 `array` 为 `null` | `NullPointerException` |
+| 序列重载：`beginIndex < 0`，或 `endIndex > sequence.length()`，或 `beginIndex > endIndex` | `IndexOutOfBoundsException` |
+| 数组重载：`offset < 0`，或 `count < 0`，或 `offset + count > array.length` | `IndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**统计码点个数**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob003CodePoints.java#codePointCount-basic -->
+```java
+String text3 = "A\uD83D\uDE00B";
+System.out.println("text3.length()                -> " + text3.length());
+// => text3.length()                -> 4
+System.out.println("codePointCount(text3, 0, 4)   -> " + Character.codePointCount(text3, 0, 4));
+// => codePointCount(text3, 0, 4)   -> 3
+System.out.println("codePointCount(text3, 0, 2)   -> " + Character.codePointCount(text3, 0, 2)
+        + "（范围截断，高代理单独算一个）");
+// => codePointCount(text3, 0, 2)   -> 2（范围截断，高代理单独算一个）
+System.out.println("codePointCount(text3, 1, 3)   -> " + Character.codePointCount(text3, 1, 3)
+        + "（完整代理对算一个）");
+// => codePointCount(text3, 1, 3)   -> 1（完整代理对算一个）
+System.out.println("codePointCount(text3, 1, 1)   -> " + Character.codePointCount(text3, 1, 1));
+// => codePointCount(text3, 1, 1)   -> 0
+char[] array3 = text3.toCharArray();
+System.out.println("codePointCount(array3, 0, 4)  -> " + Character.codePointCount(array3, 0, 4));
+// => codePointCount(array3, 0, 4)  -> 3
+System.out.println("codePointCount(array3, 1, 2)  -> " + Character.codePointCount(array3, 1, 2));
+// => codePointCount(array3, 1, 2)  -> 1
+```
+<!-- /doctest -->
+
+**越界参数**
+
+<!-- doctest java/lang/Character/CharacterJob003CodePoints.java#codePointCount-out-of-bounds -->
+```java
+try {
+    Character.codePointCount("abc", 2, 1);
+} catch (IndexOutOfBoundsException ex) {
+    System.out.println("beginIndex 大于 endIndex -> " + ex.getClass().getName());
+// => beginIndex 大于 endIndex -> java.lang.IndexOutOfBoundsException
+}
+try {
+    Character.codePointCount("abc", 0, 4);
+} catch (IndexOutOfBoundsException ex) {
+    System.out.println("endIndex 大于 length     -> " + ex.getClass().getName());
+// => endIndex 大于 length     -> java.lang.IndexOutOfBoundsException
+}
+try {
+    char[] arrayCount = {'a', 'b', 'c'};
+    Character.codePointCount(arrayCount, 2, 2);
+} catch (IndexOutOfBoundsException ex) {
+    System.out.println("offset + count 超界      -> " + ex.getClass().getName());
+// => offset + count 超界      -> java.lang.IndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -53,6 +105,8 @@ public static int codePointCount(char[] array, int offset, int count)
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#codePointAt}} —— 按下标取码点
+- {{Jref java.lang.Character#codePointBefore}} —— 取下标之前的码点
+- {{Jref java.lang.Character#charCount}} —— 单个码点占几个 `char`
+- {{Jref java.lang.Character#offsetByCodePoints}} —— 按码点数移动下标
 - [`Character`](../index.md) —— 这个类型的全部成员

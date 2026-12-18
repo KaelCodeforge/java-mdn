@@ -1,42 +1,47 @@
 ---
 title: isDefined()
 compat: java.lang.Character#isDefined
-generated: true
 ---
 
 # isDefined()
 
-`Character` 的 `isDefined` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+判断字符在 Unicode 中是否有定义：只要它在 UnicodeData 文件中有条目，或落在 UnicodeData 文件定义的区间内，就认为它有定义。`char` 重载作用于单个 UTF-16 代码单元，无法处理增补字符；要判断任意 Unicode 码点，用 `int` 重载。
 
 ```java
 public static boolean isDefined(char character)
 public static boolean isDefined(int codePoint)
 ```
 
-> 规范原文：Determines if a character is defined in Unicode. A character is defined if at least one of the following is true: &lt;ul&gt; &lt;li&gt;It has an entry in the UnicodeData file. &lt;li&gt;It has a value in a range defined by the UnicodeData file. &lt;/ul&gt; Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, includin…
-
-> 其余重载：Determines if a character (Unicode code point) is defined in Unicode. A character is defined if at least one of the following is true: &lt;ul&gt; &lt;li&gt;It has an entry in the UnicodeData file. &lt;li&gt;It has a value in a range defined by the UnicodeData file. &lt;/ul&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be tested</dd>
+<dd>要测试的字符（单个 UTF-16 代码单元）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be tested</dd>
+<dd>要测试的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-true if the character has a defined meaning in Unicode; false otherwise
+字符在 Unicode 中有定义的含义时返回 `true`，否则返回 `false`。未分配的码位（类型为 `UNASSIGNED`）返回 `false`；代理项等已分配码位返回 `true`。两个重载都只返回布尔值，不返回字符本身。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterCategoryChecks004.java#isDefined-basic -->
+```java
+System.out.println("isDefined('a')       -> " + Character.isDefined('a'));
+// => isDefined('a')       -> true
+System.out.println("isDefined(0x4E2D)    -> " + Character.isDefined(0x4E2D));
+// => isDefined(0x4E2D)    -> true
+System.out.println("isDefined(0x0378)    -> " + Character.isDefined(0x0378));
+// => isDefined(0x0378)    -> false
+System.out.println("isDefined(0x1F600)   -> " + Character.isDefined(0x1F600));
+// => isDefined(0x1F600)   -> true
+char high = Character.toChars(0x1F600)[0];
+System.out.println("char 重载传代理项高半    -> " + Character.isDefined(high));
+// => char 重载传代理项高半    -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +49,7 @@ true if the character has a defined meaning in Unicode; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#getType-char}} —— 查看字符的一般类别，`UNASSIGNED` 即未定义
+- {{Jref java.lang.Character#isAlphabetic}} —— 进一步判断是否为字母类字符
+- {{Jref java.lang.Character#isDigit-char}} —— 判断是否为十进制数字
 - [`Character`](../index.md) —— 这个类型的全部成员

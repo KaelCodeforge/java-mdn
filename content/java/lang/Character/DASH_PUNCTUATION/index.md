@@ -1,28 +1,37 @@
 ---
 title: DASH_PUNCTUATION
 compat: java.lang.Character#DASH_PUNCTUATION
-generated: true
 ---
 
 # DASH_PUNCTUATION
 
-`Character` 的 `DASH_PUNCTUATION` 字段，类型 `byte`，不可变，属于类本身。
+Unicode 通用类别 `Pd`（Punctuation, dash，破折号标点）的类别常量。连字符 `-` 等用于连接或表示范围的短横属于这一类，`Character.getType('-')` 返回这个值。
 
 ```java
 public static final byte DASH_PUNCTUATION
 ```
 
-> 规范原文：General category "Co" in the Unicode specification
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `20`，表示通用类别 `Pd`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterConstants.java#dash-punctuation-basic -->
+```java
+char pd = '-';
+System.out.println("DASH_PUNCTUATION = " + Character.DASH_PUNCTUATION);
+// => DASH_PUNCTUATION = 20
+System.out.println("'-' 的 getType = " + Character.getType(pd));
+// => '-' 的 getType = 20
+System.out.println("getType('-') == DASH_PUNCTUATION -> "
+        + (Character.getType(pd) == Character.DASH_PUNCTUATION));
+// => getType('-') == DASH_PUNCTUATION -> true
+System.out.println("'_' 的 getType = " + Character.getType('_')
+        + "，是 Pd -> " + (Character.getType('_') == Character.DASH_PUNCTUATION));
+// => '_' 的 getType = 23，是 Pd -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public static final byte DASH_PUNCTUATION
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getType}}：取字符的通用类别，与本常量比较
+- {{Jref java.lang.Character#CONNECTOR_PUNCTUATION}}：另一类标点：连接标点
+- [`Character`](../index.md)：这个类型的全部成员

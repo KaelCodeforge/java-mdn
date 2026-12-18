@@ -1,37 +1,82 @@
 ---
 title: Character(...)
 compat: java.lang.Character#Character
-generated: true
 ---
 
 # Character(...)
 
-`Character` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`Character` 的构造器只有一个重载：接收一个 `char` 原始值，返回一个包装了该值的 `Character` 对象。
 
 ```java
 public Character(char value)
 ```
 
-> 规范原文：The value of the Character
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要由这个 `Character` 对象表示的 `char` 值。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+构造器会新分配一个 `Character` 对象，每次 `new Character('A')` 都是独立的对象，即使值相同用 `==` 比较也为 `false`。如果只需要表示常见字符的包装对象，优先用静态工厂 `Character.valueOf(char)`，它会复用缓存，空间和时间开销更小。
+
 ## 示例
 
-<!-- 示例待补 -->
+**构造与拆箱**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterConstructorBasics.java#character-constructor-basic -->
+```java
+Character c = new Character('A');
+System.out.println("new Character('A') -> " + c);
+// => new Character('A') -> A
+System.out.println("charValue()         -> " + c.charValue());
+// => charValue()         -> A
+System.out.println("toString()          -> " + c.toString());
+// => toString()          -> A
+System.out.println("equals(Character.valueOf('A')) -> " + c.equals(Character.valueOf('A')));
+// => equals(Character.valueOf('A')) -> true
+```
+<!-- /doctest -->
+
+**每次 new 都是新对象**
+
+<!-- doctest java/lang/Character/CharacterConstructorBasics.java#character-constructor-identity -->
+```java
+Character a = new Character('A');
+Character b = new Character('A');
+System.out.println("new Character('A') == new Character('A') -> " + (a == b));
+// => new Character('A') == new Character('A') -> false
+System.out.println("a.equals(b) -> " + a.equals(b));
+// => a.equals(b) -> true
+System.out.println("new Character('A') == Character.valueOf('A') -> "
+        + (a == Character.valueOf('A')));
+// => new Character('A') == Character.valueOf('A') -> false
+System.out.println("Character.valueOf('A') == Character.valueOf('A') -> "
+        + (Character.valueOf('A') == Character.valueOf('A')));
+// => Character.valueOf('A') == Character.valueOf('A') -> true
+```
+<!-- /doctest -->
+
+**取出原始 char 值**
+
+<!-- doctest java/lang/Character/CharacterConstructorBasics.java#character-constructor-charvalue -->
+```java
+Character digit = new Character('7');
+char raw = digit.charValue();
+System.out.println("charValue() -> " + raw);
+// => charValue() -> 7
+System.out.println("Character.getNumericValue(raw) -> " + Character.getNumericValue(raw));
+// => Character.getNumericValue(raw) -> 7
+System.out.println("Character.digit(raw, 10) -> " + Character.digit(raw, 10));
+// => Character.digit(raw, 10) -> 7
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +84,6 @@ public Character(char value)
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#valueOf}}：静态工厂，复用缓存对象
+- {{Jref java.lang.Character#charValue}}：取出包装的 `char` 值
+- [`Character`](../index.md)：这个类型的全部成员

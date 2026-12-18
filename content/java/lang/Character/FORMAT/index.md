@@ -1,28 +1,37 @@
 ---
 title: FORMAT
 compat: java.lang.Character#FORMAT
-generated: true
 ---
 
 # FORMAT
 
-`Character` 的 `FORMAT` 字段，类型 `byte`，不可变，属于类本身。
+Unicode 通用类别 `Cf`（Format，格式字符）的类别常量。格式字符本身通常不显示，用于影响文本的排版或解析，例如零宽空格 U+200B 和软连字符 U+00AD，`Character.getType('\u200B')` 返回这个值。
 
 ```java
 public static final byte FORMAT
 ```
 
-> 规范原文：General category "Zp" in the Unicode specification
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `16`，表示通用类别 `Cf`。双向格式控制符如 U+202B 也属于 `Cf`，所以不能用通用类别判断字符是否可见。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldCategoryExamples.java#format-basic -->
+```java
+char cf = '\u200B';
+System.out.println("FORMAT = " + Character.FORMAT);
+// => FORMAT = 16
+System.out.println(String.format("U+%04X 的 getType = ", (int) cf) + Character.getType(cf));
+// => U+200B 的 getType = 16
+System.out.println("getType(U+200B) == FORMAT -> "
+        + (Character.getType(cf) == Character.FORMAT));
+// => getType(U+200B) == FORMAT -> true
+System.out.println("' ' 的 getType = " + Character.getType(' ')
+        + "，是 Cf -> " + (Character.getType(' ') == Character.FORMAT));
+// => ' ' 的 getType = 12，是 Cf -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public static final byte FORMAT
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getType}}：取字符的通用类别，与本常量比较
+- {{Jref java.lang.Character#CONTROL}}：另一类控制字符 Cc
+- [`Character`](../index.md)：这个类型的全部成员

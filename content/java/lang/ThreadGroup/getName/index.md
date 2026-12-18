@@ -1,28 +1,34 @@
 ---
 title: getName()
 compat: java.lang.ThreadGroup#getName
-generated: true
 ---
 
 # getName()
 
-`ThreadGroup` 的 `getName` 是实例方法，不接收参数，返回 `String`。
+`getName()` 返回本线程组的名称，也就是构造时传入的 `name`。
 
 ```java
 public final String getName()
 ```
 
-> 规范原文：Returns the name of this thread group
+名称在构造后不会改变，同一个组内可以有任意多个同名线程组，名称不要求唯一。
 
 ## 返回值
 
-the name of this thread group
+`String`：构造本线程组时给定的名称。返回的是保存的名称字符串本身，不会拷贝或格式化。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ThreadGroup/ThreadGroupBasics.java#getName-basic -->
+```java
+ThreadGroup named = new ThreadGroup("worker-group");
+System.out.println("getName() -> " + named.getName());
+// => getName() -> worker-group
+ThreadGroup other = new ThreadGroup("另一组");
+System.out.println("不同组返回各自名字 -> " + other.getName());
+// => 不同组返回各自名字 -> 另一组
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ the name of this thread group
 
 ## 参见
 
-- {{Jref java.lang.ThreadGroup#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadGroup#activeGroupCount}} —— 同类的方法，放在一起看更清楚
-- [`ThreadGroup`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ThreadGroup#toString}}：包含名称和最大优先级的字符串表示
+- {{Jref java.lang.ThreadGroup#getParent}}：查看本组的父组
+- [`ThreadGroup`](../index.md)：这个类型的全部成员

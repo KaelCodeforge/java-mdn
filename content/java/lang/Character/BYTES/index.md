@@ -1,28 +1,34 @@
 ---
 title: BYTES
 compat: java.lang.Character#BYTES
-generated: true
 ---
 
 # BYTES
 
-`Character` 的 `BYTES` 字段，类型 `int`，不可变，属于类本身。
+`char` 的字节数常量：一个 `char` 占 16 位，按无符号二进制表示即 2 个字节。
 
 ```java
 public static final int BYTES
 ```
 
-> 规范原文：The number of bits used to represent a char value in unsigned binary form, constant 16
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，编译期常量，值为 `2`，定义式为 `SIZE / Byte.SIZE`（`16 / 8`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterConstants.java#bytes-basic -->
+```java
+System.out.println("Character.BYTES   = " + Character.BYTES);
+// => Character.BYTES   = 2
+System.out.println("Character.SIZE    = " + Character.SIZE);
+// => Character.SIZE    = 16
+System.out.println("SIZE / Byte.SIZE  = " + (Character.SIZE / Byte.SIZE));
+// => SIZE / Byte.SIZE  = 2
+System.out.println("BYTES == 2        -> " + (Character.BYTES == 2));
+// => BYTES == 2        -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ public static final int BYTES
 
 ## 参见
 
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#CONNECTOR_PUNCTUATION}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#SIZE}}：同类的位宽常量，`char` 为 16 位
+- {{Jref java.lang.Character#getType}}：按字符取通用类别
+- [`Character`](../index.md)：这个类型的全部成员

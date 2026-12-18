@@ -1,28 +1,40 @@
 ---
 title: checkAccess()
 compat: java.lang.ThreadGroup#checkAccess
-generated: true
 ---
 
 # checkAccess()
 
-`ThreadGroup` 的 `checkAccess` 是实例方法，不接收参数。
+`checkAccess()` 检查当前运行的线程是否有权限修改本线程组。方法没有返回值：通过检查就直接返回；启用安全管理器时，它会调用安全管理器的 `checkAccess(this)`，检查 `RuntimePermission("modifyThreadGroup")` 权限，权限不足会抛 `SecurityException`。
 
 ```java
 public final void checkAccess()
 ```
 
-> 规范原文：Determines if the currently running thread has permission to modify this thread group. If there is a security manager, its checkAccess method is called with this thread group as its argument. This may result in throwing a SecurityException
+`setDaemon`、`destroy`、`interrupt`、`getParent` 等修改或访问线程组的方法内部都会先调用它。没有安装安全管理器时，这个方法什么都不做，直接返回。
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前线程没有 `modifyThreadGroup` 权限，被安全管理器拒绝 | `SecurityException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ThreadGroup/ThreadGroupBasics.java#checkAccess-basic -->
+```java
+ThreadGroup access = new ThreadGroup("access-check");
+access.checkAccess();
+System.out.println("没有安全管理器时 checkAccess() 直接返回");
+// => 没有安全管理器时 checkAccess() 直接返回
+System.out.println("SecurityManager -> " + System.getSecurityManager());
+// => SecurityManager -> null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,7 @@ public final void checkAccess()
 
 ## 参见
 
-- {{Jref java.lang.ThreadGroup#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadGroup#activeGroupCount}} —— 同类的方法，放在一起看更清楚
-- [`ThreadGroup`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ThreadGroup#getParent}}：访问父组前也会调用 `checkAccess()`
+- {{Jref java.lang.ThreadGroup#setDaemon}}：修改守护状态前先做权限检查
+- {{Jref java.lang.ThreadGroup#destroy}}：销毁线程组前先做权限检查
+- [`ThreadGroup`](../index.md)：这个类型的全部成员

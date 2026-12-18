@@ -1,28 +1,40 @@
 ---
 title: toString()
 compat: java.util.OptionalDouble#toString
-generated: true
 ---
 
 # toString()
 
-`OptionalDouble` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`OptionalDouble` 的 **`toString`** 返回适合调试的非空字符串表示：有值时包含具体的值，空实例有另一种写法，两者能够明确区分。
 
 ```java
 public String toString()
 ```
 
-> 规范原文：Returns a non-empty string representation of this object suitable for debugging. The exact presentation format is unspecified and may vary between implementations and versions
-
 ## 返回值
 
-the string representation of this instance
+返回一个非空字符串。有值时结果必须包含所持有值的字符串表示；空实例的结果与有值实例明确不同。当前实现下，有值实例形如 `OptionalDouble[1.5]`，空实例是 `OptionalDouble.empty`。
+
+规范没有固定确切的输出格式，它可能随不同实现或版本变化，所以这个返回值只适合用于调试和日志，不要解析它来判断有没有值或做业务逻辑。
 
 ## 示例
 
-<!-- 示例待补 -->
+**有值与空值的字符串表示**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/OptionalDouble/OptionalDoubleOps.java#to-string -->
+```java
+OptionalDouble tsPresent = OptionalDouble.of(1.5);
+OptionalDouble tsAbsent = OptionalDouble.empty();
+System.out.println("有值: " + tsPresent);
+// => 有值: OptionalDouble[1.5]
+System.out.println("空值: " + tsAbsent);
+// => 空值: OptionalDouble.empty
+System.out.println("都不为空串: " + (!tsPresent.toString().isEmpty() && !tsAbsent.toString().isEmpty()));
+// => 都不为空串: true
+System.out.println("两者不同: " + !tsPresent.toString().equals(tsAbsent.toString()));
+// => 两者不同: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,7 @@ the string representation of this instance
 
 ## 参见
 
-- {{Jref java.util.OptionalDouble#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.OptionalDouble#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.OptionalDouble#isPresent}} —— 判断有没有值应该用它，而不是解析字符串
+- {{Jref java.util.OptionalDouble#of}} —— 创建有值实例
+- {{Jref java.util.OptionalDouble#empty}} —— 创建空实例
 - [`OptionalDouble`](../index.md) —— 这个类型的全部成员

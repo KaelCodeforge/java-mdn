@@ -1,37 +1,43 @@
 ---
 title: orElse()
 compat: java.util.OptionalDouble#orElse
-generated: true
 ---
 
 # orElse()
 
-`OptionalDouble` 的 `orElse` 是实例方法，接收 1 个参数，返回 `double`。
+`OptionalDouble` 的 **`orElse`** 在有值时返回保存的值，空实例则返回调用方传来的 `other`。它把「取值 + 兜底」合成一行，不需要先调 `isPresent()`。
 
 ```java
 public double orElse(double other)
 ```
 
-> 规范原文：Return the value if present, otherwise return other
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>other</code></dt>
-<dd>the value to be returned if there is no value present</dd>
+<dd>空实例时要返回的默认值。它是普通的 <code>double</code> 参数，调用时总会先求值，即使实例里有值也一样；默认值的计算代价高、或依赖的状态不该被提前访问时，改用 <code>orElseGet</code>。</dd>
 </dl>
 
 ## 返回值
 
-the value, if present, otherwise other
+有值时返回实例保存的 `double` 值；空实例返回 `other`。返回的是基本类型 `double`，不存在原对象身份的问题。
 
 ## 示例
 
-<!-- 示例待补 -->
+**有值取本值，空值取默认值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/OptionalDouble/OptionalDoubleOps.java#or-else -->
+```java
+OptionalDouble orPresent = OptionalDouble.of(7.5);
+OptionalDouble orAbsent = OptionalDouble.empty();
+System.out.println("有值: " + orPresent.orElse(0.0));
+// => 有值: 7.5
+System.out.println("空值: " + orAbsent.orElse(0.0));
+// => 空值: 0.0
+System.out.println("空值时换一个默认值: " + orAbsent.orElse(-1.0));
+// => 空值时换一个默认值: -1.0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,7 @@ the value, if present, otherwise other
 
 ## 参见
 
-- {{Jref java.util.OptionalDouble#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.OptionalDouble#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.OptionalDouble#orElseGet}} —— 默认值需要现算时用它
+- {{Jref java.util.OptionalDouble#orElseThrow}} —— 空值时直接抛异常
+- {{Jref java.util.OptionalDouble#getAsDouble}} —— 确定有值、直接取
 - [`OptionalDouble`](../index.md) —— 这个类型的全部成员

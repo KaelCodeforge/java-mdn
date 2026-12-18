@@ -1,30 +1,34 @@
 ---
 title: negate()
 compat: java.util.function.IntPredicate#negate
-generated: true
 ---
 
 # negate()
 
-把判断结果反过来
-
-`IntPredicate` 的 `negate` 是实例方法，不接收参数，返回 `IntPredicate`。
+返回一个新的 `IntPredicate`，其判断结果与当前判断**正好相反**。
 
 ```java
 public IntPredicate negate()
 ```
 
-> 规范原文：Returns a predicate that represents the logical negation of this predicate
-
 ## 返回值
 
-a predicate that represents the logical negation of this predicate
+返回一个**新的** `IntPredicate`，当前判断本身不受影响。对任意 `int` 值，新判断的 `test` 返回 `!当前判断.test(值)`：原判断为 `true` 时得 `false`，原判断为 `false` 时得 `true`。
+
+当前判断抛出的异常不会被吞掉，会在求值新判断时原样传给调用方。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/IntPredicate/IntPredicateBasics.java#negate-basic -->
+```java
+IntPredicate isEvenNegate = value -> value % 2 == 0;
+IntPredicate isOdd = isEvenNegate.negate();
+System.out.println("原判断(4): " + isEvenNegate.test(4) + "，取反(4): " + isOdd.test(4));
+// => 原判断(4): true，取反(4): false
+System.out.println("原判断(3): " + isEvenNegate.test(3) + "，取反(3): " + isOdd.test(3));
+// => 原判断(3): false，取反(3): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +36,7 @@ a predicate that represents the logical negation of this predicate
 
 ## 参见
 
-- {{Jref java.util.function.IntPredicate#and}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.IntPredicate#or}} —— 同类的方法，放在一起看更清楚
-- [`IntPredicate`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.IntPredicate#and}} —— 短路逻辑与
+- {{Jref java.util.function.IntPredicate#or}} —— 短路逻辑或
+- {{Jref java.util.function.IntPredicate#test}} —— 单个判断本身
+- [`IntPredicate`](../index.md) —— 这个接口的全部成员

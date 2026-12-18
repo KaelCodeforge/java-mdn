@@ -1,28 +1,34 @@
 ---
 title: isDaemon()
 compat: java.lang.ThreadGroup#isDaemon
-generated: true
 ---
 
 # isDaemon()
 
-`ThreadGroup` 的 `isDaemon` 是实例方法，不接收参数，返回 `boolean`。
+`isDaemon()` 测试本线程组是否为守护线程组。守护线程组会在它的最后一个线程停止、或最后一个子组销毁时自动销毁。
 
 ```java
 public final boolean isDaemon()
 ```
 
-> 规范原文：Tests if this thread group is a daemon thread group. A daemon thread group is automatically destroyed when its last thread is stopped or its last thread group is destroyed
+新创建的线程组继承父组的 daemon 状态，可以用 {{Jref java.lang.ThreadGroup#setDaemon}} 修改。
 
 ## 返回值
 
-true if this thread group is a daemon thread group; false otherwise
+`boolean`：本线程组是守护线程组时返回 `true`，否则返回 `false`。普通新组默认是 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ThreadGroup/ThreadGroupBasics.java#isDaemon-basic -->
+```java
+ThreadGroup daemonGroup = new ThreadGroup("daemon-check");
+System.out.println("默认 -> " + daemonGroup.isDaemon());
+// => 默认 -> false
+daemonGroup.setDaemon(true);
+System.out.println("setDaemon(true) 后 -> " + daemonGroup.isDaemon());
+// => setDaemon(true) 后 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ true if this thread group is a daemon thread group; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.ThreadGroup#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ThreadGroup#activeGroupCount}} —— 同类的方法，放在一起看更清楚
-- [`ThreadGroup`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ThreadGroup#setDaemon}}：修改守护状态
+- {{Jref java.lang.ThreadGroup#destroy}}：手动销毁线程组
+- [`ThreadGroup`](../index.md)：这个类型的全部成员

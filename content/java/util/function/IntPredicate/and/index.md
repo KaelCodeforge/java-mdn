@@ -1,45 +1,78 @@
 ---
 title: and()
 compat: java.util.function.IntPredicate#and
-generated: true
 ---
 
 # and()
 
-两个条件都成立才算过
-
-`IntPredicate` 的 `and` 是实例方法，接收 1 个参数，返回 `IntPredicate`。
+返回一个新的 `IntPredicate`，表示当前判断与 `other` 的**短路逻辑与**：当前判断为 `false` 时，不再求值 `other`。
 
 ```java
 public IntPredicate and(java.util.function.IntPredicate other)
 ```
 
-> 规范原文：Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When evaluating the composed predicate, if this predicate is false, then the other predicate is not evaluated. Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this predicate throws an exception, the other predicate will not be evaluated
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>other</code></dt>
-<dd>a predicate that will be logically-ANDed with this predicate</dd>
+<dd>要与当前判断做逻辑与的另一个判断。调用 <code>and</code> 时即检查它是否非 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-a composed predicate that represents the short-circuiting logical AND of this predicate and the other predicate
+返回一个**新的**组合 `IntPredicate`，当前判断本身不受影响。对某个 `int` 求值时，组合判断先调用当前判断：结果为 `false` 就直接返回 `false`，`other` 不会被求值；当前判断为 `true` 时才调用 `other` 并返回其结果。
+
+求值过程中任一判断抛出的异常都会原样传给调用方；如果当前判断抛了异常，`other` 同样不会被求值。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if other is null | `NullPointerException` |
+| `other` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/function/IntPredicate/IntPredicateBasics.java#and-basic -->
+```java
+IntPredicate positive = value -> value > 0;
+IntPredicate even = value -> value % 2 == 0;
+IntPredicate positiveEven = positive.and(even);
+System.out.println("and.test(4): " + positiveEven.test(4));
+// => and.test(4): true
+System.out.println("and.test(3): " + positiveEven.test(3));
+// => and.test(3): false
+System.out.println("and.test(-2): " + positiveEven.test(-2));
+// => and.test(-2): false
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+短路行为可以通过记录 `other` 的调用次数来观察：左侧已经是 `false` 时，右侧一次也不会被调用。
+
+<!-- doctest java/util/function/IntPredicate/IntPredicateBasics.java#and-short-circuit -->
+```java
+final int[] calls = {0};
+IntPredicate counting = value -> {
+    calls[0]++;
+    return value % 2 == 0;
+};
+IntPredicate alwaysFalse = value -> false;
+IntPredicate andComposed = alwaysFalse.and(counting);
+System.out.println("and 短路结果: " + andComposed.test(2) + "，右侧调用次数: " + calls[0]);
+// => and 短路结果: false，右侧调用次数: 0
+```
+<!-- /doctest -->
+
+<!-- doctest java/util/function/IntPredicate/IntPredicateBasics.java#and-null -->
+```java
+IntPredicate nonNull = value -> value > 0;
+try {
+    nonNull.and(null);
+} catch (NullPointerException e) {
+    System.out.println("and(null) 抛出: " + e.getClass().getSimpleName());
+// => and(null) 抛出: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -47,6 +80,7 @@ a composed predicate that represents the short-circuiting logical AND of this pr
 
 ## 参见
 
-- {{Jref java.util.function.IntPredicate#negate}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.IntPredicate#or}} —— 同类的方法，放在一起看更清楚
-- [`IntPredicate`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.IntPredicate#or}} —— 短路逻辑或
+- {{Jref java.util.function.IntPredicate#negate}} —— 结果取反
+- {{Jref java.util.function.IntPredicate#test}} —— 单个判断本身
+- [`IntPredicate`](../index.md) —— 这个接口的全部成员

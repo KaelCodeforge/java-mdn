@@ -1,37 +1,65 @@
 ---
 title: charCount()
 compat: java.lang.Character#charCount
-generated: true
 ---
 
 # charCount()
 
-`Character` 的 `charCount` 是静态方法，接收 1 个参数，返回 `int`。
+`Character` 的 **`charCount`** 方法返回表示指定码点需要多少个 `char`（UTF-16 代码单元）：增补字符需要 2 个，其余情况返回 1。
 
 ```java
 public static int charCount(int codePoint)
 ```
 
-> 规范原文：Determines the number of char values needed to represent the specified character (Unicode code point). If the specified character is equal to or greater than 0x10000, then the method returns 2. Otherwise, the method returns 1. This method doesn't validate the specified character to be a valid Unicode code point. The caller must validate the character value using isValidCodePoint if necessary
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be tested</dd>
+<dd>要检测的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-2 if the character is a valid supplementary character; 1 otherwise
+返回 `int`：
+
+- 码点大于或等于 `0x10000`（增补字符范围）时返回 `2`。
+- 其余情况返回 `1`。
+
+方法**不校验**传入值是不是合法 Unicode 码点：`charCount(-1)` 仍返回 `1`，`charCount(0x110000)` 仍返回 `2`。如果输入可能来自外部，应先用 {{Jref java.lang.Character#isValidCodePoint}} 校验。方法不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
+**BMP 内与 BMP 外的区别**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob003CodePoints.java#charCount-basic -->
+```java
+System.out.println("charCount('A')            -> " + Character.charCount('A'));
+// => charCount('A')            -> 1
+System.out.println("charCount(0xFFFF)         -> " + Character.charCount(0xFFFF));
+// => charCount(0xFFFF)         -> 1
+System.out.println("charCount(0x10000)        -> " + Character.charCount(0x10000));
+// => charCount(0x10000)        -> 2
+System.out.println("charCount(0x1F600)        -> " + Character.charCount(0x1F600));
+// => charCount(0x1F600)        -> 2
+System.out.println("isValidCodePoint(0x1F600) -> " + Character.isValidCodePoint(0x1F600));
+// => isValidCodePoint(0x1F600) -> true
+```
+<!-- /doctest -->
+
+**不做合法性校验**
+
+<!-- doctest java/lang/Character/CharacterJob003CodePoints.java#charCount-no-validation -->
+```java
+System.out.println("charCount(-1)             -> " + Character.charCount(-1));
+// => charCount(-1)             -> 1
+System.out.println("isValidCodePoint(-1)      -> " + Character.isValidCodePoint(-1));
+// => isValidCodePoint(-1)      -> false
+System.out.println("charCount(0x110000)       -> " + Character.charCount(0x110000));
+// => charCount(0x110000)       -> 2
+System.out.println("isValidCodePoint(0x110000) -> " + Character.isValidCodePoint(0x110000));
+// => isValidCodePoint(0x110000) -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +67,7 @@ public static int charCount(int codePoint)
 
 ## 参见
 
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#codePointAt-CharSequence-int}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isValidCodePoint}} —— 判断码点是否落在合法范围
+- {{Jref java.lang.Character#isSupplementaryCodePoint}} —— 判断是否为增补字符
+- {{Jref java.lang.Character#isBmpCodePoint}} —— 判断是否在基本多文种平面内
 - [`Character`](../index.md) —— 这个类型的全部成员

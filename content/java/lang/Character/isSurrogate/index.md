@@ -1,37 +1,45 @@
 ---
 title: isSurrogate()
 compat: java.lang.Character#isSurrogate
-generated: true
 ---
 
 # isSurrogate()
 
-`Character` 的 `isSurrogate` 是静态方法，接收 1 个参数，返回 `boolean`。
+判断给定的 `char` 是否是 Unicode 代理项代码单元（surrogate code unit）。代理项本身不代表字符，只在 UTF-16 编码中用来表示增补字符。一个 `char` 是代理项代码单元，当且仅当它是低代理项或高代理项。
 
 ```java
 public static boolean isSurrogate(char character)
 ```
 
-> 规范原文：Determines if the given char value is a Unicode surrogate code unit. Such values do not represent characters by themselves, but are used in the representation of &lt;a href="#supplementary"&gt;supplementary characters&lt;/a&gt; in the UTF-16 encoding. A char value is a surrogate code unit if and only if it is either a unit or a unit
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the char value to be tested</dd>
+<dd>要测试的 `char` 值。</dd>
 </dl>
 
 ## 返回值
 
-true if the char value is between #MIN_SURROGATE and #MAX_SURROGATE inclusive; false otherwise
+`char` 值落在 `MIN_SURROGATE`（`0xD800`）到 `MAX_SURROGATE`（`0xDFFF`）之间（含两端）时返回 `true`，否则返回 `false`。它等价于 `isLowSurrogate(ch) || isHighSurrogate(ch)`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterCategoryChecks004.java#isSurrogate-basic -->
+```java
+System.out.println("isSurrogate(0xD800)  -> " + Character.isSurrogate((char) 0xD800));
+// => isSurrogate(0xD800)  -> true
+System.out.println("isSurrogate(0xDBFF)  -> " + Character.isSurrogate((char) 0xDBFF));
+// => isSurrogate(0xDBFF)  -> true
+System.out.println("isSurrogate(0xDC00)  -> " + Character.isSurrogate((char) 0xDC00));
+// => isSurrogate(0xDC00)  -> true
+System.out.println("isSurrogate(0xDFFF)  -> " + Character.isSurrogate((char) 0xDFFF));
+// => isSurrogate(0xDFFF)  -> true
+System.out.println("isSurrogate(0xE000)  -> " + Character.isSurrogate((char) 0xE000));
+// => isSurrogate(0xE000)  -> false
+System.out.println("isSurrogate('a')     -> " + Character.isSurrogate('a'));
+// => isSurrogate('a')     -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ true if the char value is between #MIN_SURROGATE and #MAX_SURROGATE inclusive; f
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isHighSurrogate}} —— 区分高代理项
+- {{Jref java.lang.Character#isLowSurrogate}} —— 区分低代理项
+- {{Jref java.lang.Character#isSurrogatePair}} —— 判断一对高低代理项是否有效
 - [`Character`](../index.md) —— 这个类型的全部成员

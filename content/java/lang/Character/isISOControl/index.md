@@ -1,42 +1,52 @@
 ---
 title: isISOControl()
 compat: java.lang.Character#isISOControl
-generated: true
 ---
 
 # isISOControl()
 
-`Character` 的 `isISOControl` 是静态方法，接收 1 个参数，返回 `boolean`，共 2 个重载。
+判断指定字符是否是 ISO 控制字符。一个字符的码值落在 `\u0000` 到 `\u001F` 或 `\u007F` 到 `\u009F` 范围内时，就被认为是 ISO 控制字符。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
 
 ```java
 public static boolean isISOControl(char character)
 public static boolean isISOControl(int codePoint)
 ```
 
-> 规范原文：Determines if the specified character is an ISO control character. A character is considered to be an ISO control character if its code is in the range '\u005Cu0000' through '\u005Cu001F' or in the range '\u005Cu007F' through '\u005Cu009F'. Note: This method cannot handle &lt;a href="#supplementary"&gt; supplementary characters&lt;/a&gt;. To support all Unicode characters, including supplementary…
-
-> 其余重载：Determines if the referenced character (Unicode code point) is an ISO control character. A character is considered to be an ISO control character if its code is in the range '\u005Cu0000' through '\u005Cu001F' or in the range '\u005Cu007F' through '\u005Cu009F'
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be tested</dd>
+<dd>要测试的字符（单个 UTF-16 代码单元）。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be tested</dd>
+<dd>要测试的字符（Unicode 码点）。</dd>
 </dl>
 
 ## 返回值
 
-true if the character is an ISO control character; false otherwise
+字符是 ISO 控制字符时返回 `true`，否则返回 `false`。制表符 `\t`、换行 `\n` 等落在 `0x00` 到 `0x1F` 内的控制字符返回 `true`；空格 `' '`（`0x20`）和不间断空格（`0xA0`）返回 `false`。返回值是布尔值。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterCategoryChecks004.java#isISOControl-basic -->
+```java
+System.out.println("isISOControl('\\t')   -> " + Character.isISOControl('\t'));
+// => isISOControl('\t')   -> true
+System.out.println("isISOControl((char)0x1F) -> " + Character.isISOControl((char) 0x1F));
+// => isISOControl((char)0x1F) -> true
+System.out.println("isISOControl((char)0x7F) -> " + Character.isISOControl((char) 0x7F));
+// => isISOControl((char)0x7F) -> true
+System.out.println("isISOControl((char)0x9F) -> " + Character.isISOControl((char) 0x9F));
+// => isISOControl((char)0x9F) -> true
+System.out.println("isISOControl((char)0xA0) -> " + Character.isISOControl((char) 0xA0));
+// => isISOControl((char)0xA0) -> false
+System.out.println("isISOControl(' ')     -> " + Character.isISOControl(' '));
+// => isISOControl(' ')     -> false
+System.out.println("isISOControl(0x9F)    -> " + Character.isISOControl(0x9F));
+// => isISOControl(0x9F)    -> true
+System.out.println("isISOControl(0x100)   -> " + Character.isISOControl(0x100));
+// => isISOControl(0x100)   -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +54,7 @@ true if the character is an ISO control character; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isWhitespace-char}} —— 判断是否为 Java 空白字符
+- {{Jref java.lang.Character#isSpaceChar-char}} —— 判断是否为 Unicode 空格字符
+- {{Jref java.lang.Character#isIdentifierIgnorable-char}} —— 判断是否可作为标识符中可忽略的控制字符
 - [`Character`](../index.md) —— 这个类型的全部成员

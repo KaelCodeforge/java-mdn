@@ -1,28 +1,40 @@
 ---
 title: DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 compat: java.lang.Character#DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
-generated: true
 ---
 
 # DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 
-`Character` 的 `DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING` 字段，类型 `byte`，不可变，属于类本身。
+Unicode 双向类别 `LRE`（Left-to-Right Embedding，从左到右嵌入）的常量，属于强类型（Strong）。格式化字符 U+202A 的双向类别是 `LRE`，`Character.getDirectionality('\u202A')` 返回这个值。
 
 ```java
 public static final byte DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 ```
 
-> 规范原文：Neutral bidirectional character type "ON" in the Unicode specification
-
 ## 字段值
 
-类型 `byte`。标记为 `final`，赋值后不再改变。
+类型 `byte`，值为 `14`，表示双向类别 `LRE`。它是双向算法的格式控制字符，用来在文本中临时嵌入一段从左到右的文本，效果一直持续到对应的 `PDF`（U+202C）为止。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterConstants.java#directionality-left-to-right-embedding-basic -->
+```java
+char lre = '\u202A';
+System.out.println("DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING = "
+        + Character.DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING);
+// => DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING = 14
+System.out.println(String.format("U+%04X 的 getDirectionality = ", (int) lre)
+        + Character.getDirectionality(lre));
+// => U+202A 的 getDirectionality = 14
+System.out.println("getDirectionality(LRE) == DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING -> "
+        + (Character.getDirectionality(lre) == Character.DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING));
+// => getDirectionality(LRE) == DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING -> true
+System.out.println("'A' 的 getDirectionality = " + Character.getDirectionality('A')
+        + "，是 LRE -> "
+        + (Character.getDirectionality('A') == Character.DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING));
+// => 'A' 的 getDirectionality = 0，是 LRE -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,6 @@ public static final byte DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#getDirectionality}}：取字符的双向类别，与本常量比较
+- {{Jref java.lang.Character#DIRECTIONALITY_POP_DIRECTIONAL_FORMAT}}：结束嵌入的格式控制字符
+- [`Character`](../index.md)：这个类型的全部成员

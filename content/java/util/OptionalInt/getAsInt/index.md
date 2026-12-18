@@ -1,34 +1,48 @@
 ---
 title: getAsInt()
 compat: java.util.OptionalInt#getAsInt
-generated: true
 ---
 
 # getAsInt()
 
-`OptionalInt` 的 `getAsInt` 是实例方法，不接收参数，返回 `int`。
+`OptionalInt` 的 **`getAsInt`** 取出实例里保存的 `int` 值；如果它是空实例，则抛 `NoSuchElementException`。
 
 ```java
 public int getAsInt()
 ```
 
-> 规范原文：If a value is present in this OptionalInt, returns the value, otherwise throws NoSuchElementException
-
 ## 返回值
 
-the value held by this OptionalInt
+有值时返回实例持有的 `int` 值（基本类型，不经过 `Integer` 装箱）。空实例不返回值，而是抛出 `NoSuchElementException`。
+
+调用前不确定是否为空时，先用 `isPresent()` 判断，或者改用 `orElse` 给默认值、用 `orElseThrow` 抛出自定义的异常。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if there is no value present | `NoSuchElementException` |
+| 空实例（没有值存在） | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**有值时取值，空值时抛异常**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/OptionalInt/OptionalIntOps.java#get-as-int -->
+```java
+OptionalInt getPresent = OptionalInt.of(13);
+System.out.println("有值: " + getPresent.getAsInt());
+// => 有值: 13
+OptionalInt getMissing = OptionalInt.empty();
+String gotGet;
+try {
+    gotGet = "返回: " + getMissing.getAsInt();
+} catch (NoSuchElementException e) {
+    gotGet = "空时抛 " + e.getClass().getName() + "，消息: " + e.getMessage();
+}
+System.out.println(gotGet);
+// => 空时抛 java.util.NoSuchElementException，消息: No value present
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +50,7 @@ the value held by this OptionalInt
 
 ## 参见
 
-- {{Jref java.util.OptionalInt#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.OptionalInt#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.OptionalInt#isPresent}} —— 取值前先判断
+- {{Jref java.util.OptionalInt#orElse}} —— 空值时给默认值而不是抛异常
+- {{Jref java.util.OptionalInt#orElseThrow}} —— 空值时抛自定义异常
 - [`OptionalInt`](../index.md) —— 这个类型的全部成员

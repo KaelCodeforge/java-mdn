@@ -1,37 +1,75 @@
 ---
 title: compareTo()
 compat: java.lang.Character#compareTo
-generated: true
 ---
 
 # compareTo()
 
-`Character` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
+`Character` 的实例方法 **`compareTo`** 按数值比较两个 `Character` 对象，是 `Comparable<Character>` 的实现。
 
 ```java
 public int compareTo(Character anotherCharacter)
 ```
 
-> 规范原文：Compares two Character objects numerically
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>anotherCharacter</code></dt>
-<dd>the Character to be compared</dd>
+<dd>要与之比较的 <code>Character</code> 对象。</dd>
 </dl>
 
 ## 返回值
 
-the value 0 if the argument Character is equal to this Character; a value less than 0 if this Character is numerically less than the Character argument; and a value greater than 0 if this Character is numerically greater than the Character argument (unsigned comparison). Note that this is strictly a…
+返回 `int`，也就是两个对象所表示的 `char` 数值之差：
+
+- 两者相等返回 `0`。
+- 当前对象数值上小于参数返回小于 `0` 的值。
+- 当前对象数值上大于参数返回大于 `0` 的值。
+
+比较按无符号数值进行（`char` 本身是无符号 16 位），严格按数值比较，不受区域设置影响。方法不返回原对象。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `anotherCharacter` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**比较两个 Character 对象**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob003Classification.java#compareTo-basic -->
+```java
+Character a = Character.valueOf('a');
+Character c = Character.valueOf('c');
+System.out.println("'a'.compareTo('c') -> " + a.compareTo(c));
+// => 'a'.compareTo('c') -> -2
+System.out.println("'c'.compareTo('a') -> " + c.compareTo(a));
+// => 'c'.compareTo('a') -> 2
+System.out.println("'a'.compareTo('a') -> " + a.compareTo(Character.valueOf('a')));
+// => 'a'.compareTo('a') -> 0
+System.out.println("'Z'.compareTo('a') -> "
+        + Character.valueOf('Z').compareTo(Character.valueOf('a')));
+// => 'Z'.compareTo('a') -> -7
+System.out.println("与 Character.compare 结果一致 -> "
+        + (Character.valueOf('A').compareTo(Character.valueOf('z'))
+                == Character.compare('A', 'z')));
+// => 与 Character.compare 结果一致 -> true
+```
+<!-- /doctest -->
+
+**传入 null**
+
+<!-- doctest java/lang/Character/CharacterJob003Classification.java#compareTo-null -->
+```java
+try {
+    Character.valueOf('a').compareTo(null);
+} catch (NullPointerException ex) {
+    System.out.println("compareTo(null) -> " + ex.getClass().getName());
+// => compareTo(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +77,7 @@ the value 0 if the argument Character is equal to this Character; a value less t
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#compare}} —— 直接比较两个 `char` 的静态方法
+- {{Jref java.lang.Character#charValue}} —— 取出参与比较的 `char` 值
+- {{Jref java.lang.Character#equals}} —— 判断两个 `Character` 是否相等
 - [`Character`](../index.md) —— 这个类型的全部成员

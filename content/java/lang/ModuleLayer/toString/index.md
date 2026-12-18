@@ -1,28 +1,36 @@
 ---
 title: toString()
 compat: java.lang.ModuleLayer#toString
-generated: true
 ---
 
 # toString()
 
-`ModuleLayer` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`ModuleLayer` 的 **`toString`** 方法返回描述这个模块层的字符串：实现上把本层模块的名字用 `", "` 连接起来。
 
 ```java
 public String toString()
 ```
 
-> 规范原文：Returns a string describing this module layer
-
 ## 返回值
 
-A possibly empty string describing this module layer
+返回描述本层的字符串。空层没有模块，所以返回空字符串 `""`；只有一两个模块的层返回用 `", "` 分隔的模块名字；模块较多时顺序取决于集合迭代顺序，不要依赖它做解析。这个字符串**只包含本层的模块**，不包括父层的模块。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/ModuleLayer/ModuleLayerTour.java#toString -->
+```java
+ModuleLayer emptyToString = ModuleLayer.empty();
+System.out.println("空层: [" + emptyToString.toString() + "]");
+// => 空层: []
+Configuration toStringCf = ModuleLayer.boot().configuration()
+        .resolve(ModuleFinder.of(), ModuleFinder.ofSystem(), Set.of("jdk.jcmd"));
+ModuleLayer singleLayer = ModuleLayer.boot().defineModulesWithOneLoader(toStringCf, ClassLoader.getSystemClassLoader());
+System.out.println("单模块层: " + singleLayer.toString());
+// => 单模块层: jdk.jcmd
+System.out.println("boot 层的描述包含 java.base: " + ModuleLayer.boot().toString().contains("java.base"));
+// => boot 层的描述包含 java.base: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ A possibly empty string describing this module layer
 
 ## 参见
 
-- {{Jref java.lang.ModuleLayer#boot}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ModuleLayer#configuration}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.ModuleLayer#modules}} —— 本层模块的集合
+- {{Jref java.lang.ModuleLayer#empty}} —— `toString()` 为空串的空层
 - [`ModuleLayer`](../index.md) —— 这个类型的全部成员

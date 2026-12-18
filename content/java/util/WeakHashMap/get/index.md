@@ -1,37 +1,47 @@
 ---
 title: get()
 compat: java.util.WeakHashMap#get
-generated: true
 ---
 
 # get()
 
-`WeakHashMap` 的 `get` 是实例方法，接收 1 个参数，返回 `V`。
+返回指定键映射到的值，或者当本 map 不包含该键的映射时返回 `null`。更形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射，使得 `key == null ? k == null : key.equals(k)`，则返回 `v`，否则返回 `null`（这样的映射最多只有一个）。
 
 ```java
 public V get(Object key)
 ```
 
-> 规范原文：Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key. More formally, if this map contains a mapping from a key k to a value v such that (key==null ? k==null : key.equals(k)), then this method returns v; otherwise it returns null. (There can be at most one such mapping.) A return value of null does not necessarily indicate that the map contains…
+返回 `null` **不一定**表示 map 中没有该键的映射：也可能 map 显式地把该键映射到了 `null`。要区分这两种情况，可以配合 `containsKey` 判断。`WeakHashMap` 支持 `null` 键与 `null` 值。查找时会顺便清理已失效的弱引用条目；如果某个键已不再被强引用而被回收，它的映射会被当作不存在，`get` 返回 `null`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查找其关联值的键。可以是 <code>null</code>；相等的判断使用该键的 <code>equals</code> 方法。</dd>
 </dl>
 
 ## 返回值
 
-返回 `V`。
+返回 `V`：与该键关联的值；没有该键的映射时返回 `null`。返回 `null` 有两种可能：键不存在，或者键显式映射到 `null`，用 `containsKey` 可以区分。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/WeakHashMap/WeakHashMapBasics.java#get-basic -->
+```java
+WeakHashMap<String, Integer> map = new WeakHashMap<String, Integer>();
+map.put("甲", 1);
+map.put(null, 99);
+map.put("空", null);
+System.out.println("get(甲): " + map.get("甲"));
+// => get(甲): 1
+System.out.println("get(丙): " + map.get("丙"));
+// => get(丙): null
+System.out.println("get(null): " + map.get(null));
+// => get(null): 99
+System.out.println("get(空): " + map.get("空") + "，但 containsKey(空): " + map.containsKey("空"));
+// => get(空): null，但 containsKey(空): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +49,7 @@ public V get(Object key)
 
 ## 参见
 
-- {{Jref java.util.WeakHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.WeakHashMap#containsKey}} —— 同类的方法，放在一起看更清楚
-- [`WeakHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.WeakHashMap#containsKey}}：区分“没有映射”和“映射到 null”
+- {{Jref java.util.WeakHashMap#put}}：写入映射
+- {{Jref java.util.WeakHashMap#remove}}：删除映射并返回旧值
+- [`WeakHashMap`](../index.md)：这个类型的全部成员

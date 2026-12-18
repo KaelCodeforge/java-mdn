@@ -1,28 +1,45 @@
 ---
 title: MIN_RADIX
 compat: java.lang.Character#MIN_RADIX
-generated: true
 ---
 
 # MIN_RADIX
 
-`Character` 的 `MIN_RADIX` 字段，类型 `int`，不可变，属于类本身。
+`Character` 的 **`MIN_RADIX`** 常量是字符串与数字互转时允许使用的最小进制，固定为 `2`。
 
 ```java
 public static final int MIN_RADIX
 ```
 
-> 规范原文：The minimum radix available for conversion to and from strings. The constant value of this field is the smallest value permitted for the radix argument in radix-conversion methods such as the digit method, the forDigit method, and the toString method of class Integer
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，编译期常量，值为 `2`。
+
+`Character.digit`、`Character.forDigit` 以及 `Integer.toString(int, int)` 这类带 `radix` 参数的进制转换方法只接受 `MIN_RADIX` 到 {{Jref java.lang.Character#MAX_RADIX}}（`36`）之间的进制。最小进制取 `2`，因为二进制是能表示数字的最小进位制；在进制 `2` 下，只有 `0` 和 `1` 是有效数字，`Character.digit('2', MIN_RADIX)` 返回 `-1`，`Character.forDigit(2, MIN_RADIX)` 返回 `'\u0000'`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldConstants.java#min-radix-basic -->
+```java
+System.out.println("MIN_RADIX = " + Character.MIN_RADIX);
+// => MIN_RADIX = 2
+System.out.println("Integer.toString(10, MIN_RADIX) -> "
+        + Integer.toString(10, Character.MIN_RADIX));
+// => Integer.toString(10, MIN_RADIX) -> 1010
+System.out.println("Character.digit('1', MIN_RADIX) -> "
+        + Character.digit('1', Character.MIN_RADIX));
+// => Character.digit('1', MIN_RADIX) -> 1
+System.out.println("Character.digit('2', MIN_RADIX) -> "
+        + Character.digit('2', Character.MIN_RADIX));
+// => Character.digit('2', MIN_RADIX) -> -1
+System.out.println("Character.forDigit(1, MIN_RADIX) -> "
+        + Character.forDigit(1, Character.MIN_RADIX));
+// => Character.forDigit(1, MIN_RADIX) -> 1
+System.out.println("Character.forDigit(2, MIN_RADIX) 的 int 值 -> "
+        + (int) Character.forDigit(2, Character.MIN_RADIX));
+// => Character.forDigit(2, MIN_RADIX) 的 int 值 -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +47,7 @@ public static final int MIN_RADIX
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#MAX_RADIX}}：允许的最大进制 `36`
+- {{Jref java.lang.Character#digit-char-int}}：按给定进制把字符转成数值
+- {{Jref java.lang.Character#forDigit}}：把数值按给定进制转成字符
+- [`Character`](../index.md)：这个类型的全部成员

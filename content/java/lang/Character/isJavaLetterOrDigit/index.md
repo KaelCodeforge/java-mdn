@@ -1,37 +1,45 @@
 ---
 title: isJavaLetterOrDigit()
 compat: java.lang.Character#isJavaLetterOrDigit
-generated: true
 ---
 
 # isJavaLetterOrDigit()
 
-`Character` 的 `isJavaLetterOrDigit` 是静态方法，接收 1 个参数，返回 `boolean`。
+判断指定字符能否作为 Java 标识符中除第一个字符以外的部分。只要满足下列任一条件即可：是字母；是货币符号（如 `'$'`）；是连接标点（如 `'_'`）；是数字；是数字字母（如罗马数字字符）；是组合标记；是非间距标记；或 `isIdentifierIgnorable` 对它返回 `true`。该方法已废弃，等价于 `isJavaIdentifierPart(char)`，新代码应直接调用后者。
 
 ```java
 public static boolean isJavaLetterOrDigit(char character)
 ```
 
-> 规范原文：Determines if the specified character may be part of a Java identifier as other than the first character. A character may be part of a Java identifier if and only if any of the following are true: &lt;ul&gt; &lt;li&gt; it is a letter &lt;li&gt; it is a currency symbol (such as '$') &lt;li&gt; it is a connecting punctuation character (such as '_') &lt;li&gt; it is a digit &lt;li&gt; it is a numeric…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be tested</dd>
+<dd>要测试的字符（单个 UTF-16 代码单元）。</dd>
 </dl>
 
 ## 返回值
 
-true if the character may be part of a Java identifier; false otherwise
+字符可以出现在 Java 标识符的首字符之后时返回 `true`，否则返回 `false`。结果与 `isJavaIdentifierPart(char)` 相同：字母、数字、`'_'`、`'$'` 返回 `true`，`'-'` 和空格返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterIdentifierChecks004.java#isJavaLetterOrDigit-basic -->
+```java
+System.out.println("isJavaLetterOrDigit('a')  -> " + Character.isJavaLetterOrDigit('a'));
+// => isJavaLetterOrDigit('a')  -> true
+System.out.println("isJavaLetterOrDigit('1')  -> " + Character.isJavaLetterOrDigit('1'));
+// => isJavaLetterOrDigit('1')  -> true
+System.out.println("isJavaLetterOrDigit('_')  -> " + Character.isJavaLetterOrDigit('_'));
+// => isJavaLetterOrDigit('_')  -> true
+System.out.println("isJavaLetterOrDigit('$')  -> " + Character.isJavaLetterOrDigit('$'));
+// => isJavaLetterOrDigit('$')  -> true
+System.out.println("isJavaLetterOrDigit('-')  -> " + Character.isJavaLetterOrDigit('-'));
+// => isJavaLetterOrDigit('-')  -> false
+System.out.println("isJavaLetterOrDigit(' ')  -> " + Character.isJavaLetterOrDigit(' '));
+// => isJavaLetterOrDigit(' ')  -> false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ true if the character may be part of a Java identifier; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#isJavaIdentifierPart-char}} —— 推荐的替代方法
+- {{Jref java.lang.Character#isJavaLetter}} —— 已废弃的标识符首字符判断
+- {{Jref java.lang.Character#isLetterOrDigit-char}} —— 判断是否为字母或数字
 - [`Character`](../index.md) —— 这个类型的全部成员

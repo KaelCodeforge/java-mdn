@@ -1,14 +1,13 @@
 ---
 title: applyAsLong()
 compat: java.util.function.LongUnaryOperator#applyAsLong
-generated: true
 ---
 
 # applyAsLong()
 
-一个 long 算出另一个 long
+对给定的 `long` 操作数执行运算，返回另一个 `long` 结果。
 
-`LongUnaryOperator` 的 `applyAsLong` 是实例方法，接收 1 个参数，返回 `long`。
+`applyAsLong` 是 `LongUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `x -> x * 2` 就是在实现这个方法。
 
 ```java
 public abstract long applyAsLong(long operand)
@@ -16,22 +15,30 @@ public abstract long applyAsLong(long operand)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>operand</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>传给这次运算的 <code>long</code> 操作数。</dd>
 </dl>
 
 ## 返回值
 
-返回 `long`。
+返回对 `operand` 运算后的 `long` 结果。具体怎么算由实现决定，接口本身不限制输入范围，也不规定必须抛出的异常；实现里抛出的异常会原样传给调用方。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/function/LongUnaryOperator/LongUnaryOperatorBasics.java#apply-as-long-basic -->
+```java
+LongUnaryOperator square = x -> x * x;
+System.out.println("applyAsLong(3000000000L): " + square.applyAsLong(3000000000L));
+// => applyAsLong(3000000000L): 9000000000000000000
+LongUnaryOperator increment = x -> x + 1;
+System.out.println("applyAsLong(3000000000L): " + increment.applyAsLong(3000000000L));
+// => applyAsLong(3000000000L): 3000000001
+LongUnaryOperator abs = x -> x < 0 ? -x : x;
+System.out.println("applyAsLong(-5000000000L): " + abs.applyAsLong(-5000000000L));
+// => applyAsLong(-5000000000L): 5000000000
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,7 @@ public abstract long applyAsLong(long operand)
 
 ## 参见
 
-- {{Jref java.util.function.LongUnaryOperator#andThen}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.function.LongUnaryOperator#compose}} —— 同类的方法，放在一起看更清楚
-- [`LongUnaryOperator`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.function.LongUnaryOperator#andThen}} —— 先算自己，再把结果交给下一个运算符
+- {{Jref java.util.function.LongUnaryOperator#compose}} —— 先算传入的运算符，再把结果交给自己
+- {{Jref java.util.function.LongUnaryOperator#identity}} —— 原样返回输入的恒等运算符
+- [`LongUnaryOperator`](../index.md) —— 这个接口的全部成员

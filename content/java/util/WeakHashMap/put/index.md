@@ -1,39 +1,47 @@
 ---
 title: put()
 compat: java.util.WeakHashMap#put
-generated: true
 ---
 
 # put()
 
-`WeakHashMap` 的 `put` 是实例方法，接收 2 个参数，返回 `V`。
+把指定值与指定键关联到本 map 中。如果 map 之前已经包含该键的映射，旧值会被替换。
 
 ```java
 public V put(K key, V value)
 ```
 
-> 规范原文：Associates the specified value with the specified key in this map. If the map previously contained a mapping for this key, the old value is replaced
+键是弱引用：新条目以弱引用的形式指向键，一旦键不再被普通强引用指向，它就可能被垃圾回收器回收，条目随之自动消失。`WeakHashMap` 同时支持 `null` 键和 `null` 值；键相等按 `key == null ? k == null : key.equals(k)` 判断。写入时会顺带清理已失效的弱引用条目。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>key with which the specified value is to be associated</dd>
+<dd>与指定值关联的键。可以是 <code>null</code>；注意调用方应保证在需要这条映射期间，该键仍有强引用可达，否则条目可能随时被回收。</dd>
 <dt><code>value</code></dt>
-<dd>value to be associated with the specified key</dd>
+<dd>与指定键关联的值。可以是 <code>null</code>。值被强引用持有，不应直接或间接反向强引用自己的键，否则键无法被回收。</dd>
 </dl>
 
 ## 返回值
 
-the previous value associated with key, or null if there was no mapping for key. (A null return can also indicate that the map previously associated null with key.)
+返回 `V`：该键之前关联的值；如果之前没有该键的映射则返回 `null`。返回 `null` 也可能表示之前显式关联的值就是 `null`，两种情况无法仅靠返回值区分。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/WeakHashMap/WeakHashMapBasics.java#put-basic -->
+```java
+WeakHashMap<String, Integer> map = new WeakHashMap<String, Integer>();
+System.out.println("首次 put 返回: " + map.put("甲", 1));
+// => 首次 put 返回: null
+System.out.println("覆盖 put 返回旧值: " + map.put("甲", 2) + "，新值: " + map.get("甲"));
+// => 覆盖 put 返回旧值: 1，新值: 2
+System.out.println("put(null, 0) 返回: " + map.put(null, 0) + "，get(null): " + map.get(null));
+// => put(null, 0) 返回: null，get(null): 0
+map.put("空", null);
+System.out.println("把 null 值覆盖成 5，put 返回: " + map.put("空", 5));
+// => 把 null 值覆盖成 5，put 返回: null
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +49,7 @@ the previous value associated with key, or null if there was no mapping for key.
 
 ## 参见
 
-- {{Jref java.util.WeakHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.WeakHashMap#containsKey}} —— 同类的方法，放在一起看更清楚
-- [`WeakHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.WeakHashMap#get}}：读取映射的值
+- {{Jref java.util.WeakHashMap#putAll}}：批量写入另一个 map 的映射
+- {{Jref java.util.WeakHashMap#remove}}：删除映射并返回旧值
+- [`WeakHashMap`](../index.md)：这个类型的全部成员

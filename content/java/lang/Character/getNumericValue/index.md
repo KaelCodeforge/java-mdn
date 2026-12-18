@@ -1,42 +1,57 @@
 ---
 title: getNumericValue()
 compat: java.lang.Character#getNumericValue
-generated: true
 ---
 
 # getNumericValue()
 
-`Character` 的 `getNumericValue` 是静态方法，接收 1 个参数，返回 `int`，共 2 个重载。
+`Character` 的 **`getNumericValue`** 方法返回字符所代表的数值：数字字符返回对应数字，罗马数字等有数值的字符也返回其数值，拉丁字母 `A` 到 `Z`（含大小写与全角形式）按约定返回 10 到 35；没有数值返回 `-1`，数值不是非负整数（如分数）返回 `-2`。
 
 ```java
 public static int getNumericValue(char character)
 public static int getNumericValue(int codePoint)
 ```
 
-> 规范原文：Returns the int value that the specified Unicode character represents. For example, the character '\u005Cu216C' (the roman numeral fifty) will return an int with a value of 50. The letters A-Z in their uppercase ('\u005Cu0041' through '\u005Cu005A'), lowercase ('\u005Cu0061' through '\u005Cu007A'), and full width variant ('\u005CuFF21' through '\u005CuFF3A' and '\u005CuFF41' through '\u005CuFF5A')…
-
-> 其余重载：Returns the int value that the specified character (Unicode code point) represents. For example, the character '\u005Cu216C' (the Roman numeral fifty) will return an int with a value of 50. The letters A-Z in their uppercase ('\u005Cu0041' through '\u005Cu005A'), lowercase ('\u005Cu0061' through '\u…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>character</code></dt>
-<dd>the character to be converted</dd>
+<dd>要转换的 <code>char</code>。</dd>
 <dt><code>codePoint</code></dt>
-<dd>the character (Unicode code point) to be converted</dd>
+<dd>要转换的字符（Unicode 码点），可以表示增补字符。</dd>
 </dl>
 
 ## 返回值
 
-the numeric value of the character, as a nonnegative int value; -2 if the character has a numeric value that is not a nonnegative integer; -1 if the character has no numeric value
+返回 `int`，即该字符代表的数值，取值规则：
+
+- 字符有可表示为非负整数的数值时，返回该数值。例如 `'7'` 返回 `7`，罗马数字五十 `'\u216C'` 返回 `50`。
+- 大写 `A` 到 `Z`、小写 `a` 到 `z` 以及全角变体（`\uFF21` 到 `\uFF3A`、`\uFF41` 到 `\uFF5A`）的数值为 `10` 到 `35`；这是 Java 的约定，Unicode 规范本身并未给这些字母分配数值。
+- 字符没有数值时返回 `-1`。
+- 字符有数值但不能表示为非负整数（例如 `'\u00BD'` 这样的分数）时返回 `-2`。
+
+返回值是基本类型，不涉及返回原对象。注意 `char` 重载不能处理增补字符，要支持所有 Unicode 字符请用 `int` 重载。方法不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterJob003Classification.java#getNumericValue-basic -->
+```java
+System.out.println("getNumericValue('7')       -> " + Character.getNumericValue('7'));
+// => getNumericValue('7')       -> 7
+System.out.println("getNumericValue('A')       -> " + Character.getNumericValue('A'));
+// => getNumericValue('A')       -> 10
+System.out.println("getNumericValue('z')       -> " + Character.getNumericValue('z'));
+// => getNumericValue('z')       -> 35
+System.out.println("getNumericValue('\\u216C')  -> " + Character.getNumericValue('\u216C'));
+// => getNumericValue('\u216C')  -> 50
+System.out.println("getNumericValue('\\u00BD')  -> " + Character.getNumericValue('\u00BD'));
+// => getNumericValue('\u00BD')  -> -2
+System.out.println("getNumericValue('!')       -> " + Character.getNumericValue('!'));
+// => getNumericValue('!')       -> -1
+System.out.println("getNumericValue(0x1D7CE)   -> " + Character.getNumericValue(0x1D7CE));
+// => getNumericValue(0x1D7CE)   -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +59,7 @@ the numeric value of the character, as a nonnegative int value; -2 if the charac
 
 ## 参见
 
-- {{Jref java.lang.Character#charCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Character#charValue}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Character#digit}} —— 按进制取字符的数字值
+- {{Jref java.lang.Character#forDigit}} —— 数值转字符
+- {{Jref java.lang.Character#isDigit}} —— 判断是否为十进制数字
 - [`Character`](../index.md) —— 这个类型的全部成员

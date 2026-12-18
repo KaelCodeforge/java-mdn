@@ -1,28 +1,39 @@
 ---
 title: TYPE
 compat: java.lang.Character#TYPE
-generated: true
 ---
 
 # TYPE
 
-`Character` 的 `TYPE` 字段，类型 `Class<Character>`，不可变，属于类本身。
+`Character` 的 **`TYPE`** 常量是表示基本类型 `char` 的 `Class<Character>` 对象，等同于 `char.class`。
 
 ```java
 public static final Class<Character> TYPE
 ```
 
-> 规范原文：The constant value of this field is the largest value of type char, '\u005CuFFFF'
-
 ## 字段值
 
-类型 `Class<Character>`。标记为 `final`，赋值后不再改变。
+类型 `Class<Character>`，编译期常量，值就是 `char.class`：`Character.TYPE.getName()` 为 `"char"`，`isPrimitive()` 为 `true`。
+
+注意它和包装类 `Character` 的类对象 `Character.class` 不是同一个东西，`Character.TYPE == Character.class` 为 `false`；自动装箱得到的对象 `Character.valueOf('a').getClass()` 才是 `Character.class`。在反射里需要把基本类型 `char` 与包装类型 `Character` 区分开时使用它。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldConstants.java#type-basic -->
+```java
+System.out.println("Character.TYPE == char.class -> " + (Character.TYPE == char.class));
+// => Character.TYPE == char.class -> true
+System.out.println("Character.TYPE.getName() -> " + Character.TYPE.getName());
+// => Character.TYPE.getName() -> char
+System.out.println("Character.TYPE.isPrimitive() -> " + Character.TYPE.isPrimitive());
+// => Character.TYPE.isPrimitive() -> true
+System.out.println("Character.TYPE == Character.class -> " + (Character.TYPE == Character.class));
+// => Character.TYPE == Character.class -> false
+System.out.println("Character.valueOf('a').getClass() == Character.class -> "
+        + (Character.valueOf('a').getClass() == Character.class));
+// => Character.valueOf('a').getClass() == Character.class -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ public static final Class<Character> TYPE
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#valueOf}}：把 `char` 装箱成 `Character` 对象
+- {{Jref java.lang.Character#charValue}}：取出 `Character` 里的 `char` 值
+- [`Character`](../index.md)：这个类型的全部成员

@@ -1,37 +1,60 @@
 ---
 title: equals()
 compat: java.util.OptionalInt#equals
-generated: true
 ---
 
 # equals()
 
-`OptionalInt` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`OptionalInt` 的 **`equals`** 判断另一个对象是否与本实例「相等」。比较的是有没有值以及值本身，而不是引用身份。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Indicates whether some other object is "equal to" this OptionalInt. The other object is considered equal if: &lt;ul&gt; &lt;li&gt;it is also an OptionalInt and; &lt;li&gt;both instances have no value present or; &lt;li&gt;the present values are "equal to" each other via ==. &lt;/ul&gt;
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>an object to be tested for equality</dd>
+<dd>要测试相等性的对象，可以是任意类型，也可以是 <code>null</code>；只有它本身也是 <code>OptionalInt</code> 时才可能相等。</dd>
 </dl>
 
 ## 返回值
 
-{code true} if the other object is "equal to" this object otherwise false
+另一个对象被认为是相等的，当且仅当它也是 `OptionalInt`，并且满足以下条件之一：
+
+- 两个实例都没有值；
+- 两个实例都有值，且两个 `int` 值用 `==` 比较相等。
+
+其余情况（包括 `object` 为 `null` 或不是 `OptionalInt`）返回 `false`。
+
+持有 `0` 的实例与空实例不相等：前者有值，后者没有值。该实现与 {{Jref java.util.OptionalInt#hashCode}} 保持一致：`equals` 为 `true` 的两个实例哈希码相同。
 
 ## 示例
 
-<!-- 示例待补 -->
+**空值、相同值、值为 0 与空值的区别，以及不同类型**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/OptionalInt/OptionalIntOps.java#equals -->
+```java
+OptionalInt eqAbsent1 = OptionalInt.empty();
+OptionalInt eqAbsent2 = OptionalInt.empty();
+System.out.println("两个空值: " + eqAbsent1.equals(eqAbsent2));
+// => 两个空值: true
+OptionalInt eqPresent1 = OptionalInt.of(42);
+OptionalInt eqPresent2 = OptionalInt.of(42);
+System.out.println("相同值: " + eqPresent1.equals(eqPresent2));
+// => 相同值: true
+System.out.println("不同值: " + eqPresent1.equals(OptionalInt.of(43)));
+// => 不同值: false
+System.out.println("有值与空值: " + eqPresent1.equals(eqAbsent1));
+// => 有值与空值: false
+System.out.println("值为 0 与空值: " + OptionalInt.of(0).equals(eqAbsent1));
+// => 值为 0 与空值: false
+System.out.println("与其他类型: " + eqPresent1.equals(Integer.valueOf(42)));
+// => 与其他类型: false
+System.out.println("与 null: " + eqPresent1.equals(null));
+// => 与 null: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +62,7 @@ public boolean equals(Object object)
 
 ## 参见
 
-- {{Jref java.util.OptionalInt#empty}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.OptionalInt#getAsInt}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.OptionalInt#hashCode}} —— 与 `equals` 配套的哈希约定
+- {{Jref java.util.OptionalInt#of}} —— 创建有值实例
+- {{Jref java.util.OptionalInt#empty}} —— 创建空实例
 - [`OptionalInt`](../index.md) —— 这个类型的全部成员

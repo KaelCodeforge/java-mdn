@@ -1,28 +1,37 @@
 ---
 title: SIZE
 compat: java.lang.Character#SIZE
-generated: true
 ---
 
 # SIZE
 
-`Character` 的 `SIZE` 字段，类型 `int`，不可变，属于类本身。
+`Character` 的 **`SIZE`** 常量是 `char` 值按无符号二进制表示时所使用的位数，固定为 `16`。
 
 ```java
 public static final int SIZE
 ```
 
-> 规范原文：The number of bits used to represent a char value in unsigned binary form, constant 16
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，编译期常量，值为 `16`。
+
+一个 `char` 是一个 16 位的 UTF-16 码元，能表示 `0` 到 `65535`，所以比特数为 `16`，与 `Short.SIZE` 相等。想按字节算，一个 `char` 占 `SIZE / Byte.SIZE` 即 `2` 个字节，对应 {{Jref java.lang.Character#BYTES}}。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Character/CharacterFieldConstants.java#size-basic -->
+```java
+System.out.println("Character.SIZE = " + Character.SIZE);
+// => Character.SIZE = 16
+System.out.println("SIZE == Short.SIZE -> " + (Character.SIZE == Short.SIZE));
+// => SIZE == Short.SIZE -> true
+System.out.println("(1 << SIZE) - 1 == 0xFFFF -> "
+        + (((1 << Character.SIZE) - 1) == 0xFFFF));
+// => (1 << SIZE) - 1 == 0xFFFF -> true
+System.out.println("SIZE / Byte.SIZE -> " + (Character.SIZE / Byte.SIZE));
+// => SIZE / Byte.SIZE -> 2
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ public static final int SIZE
 
 ## 参见
 
-- {{Jref java.lang.Character#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Character#COMBINING_SPACING_MARK}} —— 同类的字段，放在一起看更清楚
-- [`Character`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Character#BYTES}}：一个 `char` 占用的字节数 `2`
+- {{Jref java.lang.Character#MAX_VALUE}}：16 位无符号最大值 `'\uFFFF'`
+- [`Character`](../index.md)：这个类型的全部成员
