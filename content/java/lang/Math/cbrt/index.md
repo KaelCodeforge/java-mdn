@@ -1,37 +1,64 @@
 ---
 title: cbrt()
 compat: java.lang.Math#cbrt
-generated: true
 ---
 
 # cbrt()
 
-`Math` 的 `cbrt` 是静态方法，接收 1 个参数，返回 `double`。
+返回参数的立方根。对正有限值 x 有 `cbrt(-x) == -cbrt(x)`，也就是说负数的立方根等于其绝对值立方根的相反数。
 
 ```java
 public static double cbrt(double value)
 ```
 
-> 规范原文：Returns the cube root of a double value. For positive finite x, cbrt(-x) == -cbrt(x); that is, the cube root of a negative value is the negative of the cube root of that value's magnitude. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is an infinity with the same sign as the argument. &lt;li&gt;If the argu…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要求立方根的值。</dd>
 </dl>
 
 ## 返回值
 
-the cube root of a
+返回 `double` 类型的立方根。特殊情况：参数为 NaN 时返回 NaN；参数为无穷大时返回同符号的无穷大；参数为零时返回同符号的零。计算误差在精确结果的 1 ulp 以内。
 
 ## 示例
 
-<!-- 示例待补 -->
+**正数、负数与零**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#cbrt-basic -->
+```java
+{
+    System.out.println("cbrt(8) -> " + Math.cbrt(8.0));
+// => cbrt(8) -> 2.0
+    System.out.println("cbrt(-8) -> " + Math.cbrt(-8.0));
+// => cbrt(-8) -> -2.0
+    System.out.println("cbrt(0) -> " + Math.cbrt(0.0));
+// => cbrt(0) -> 0.0
+    System.out.println("cbrt(2.0) 立方的回代接近 2 -> " + (Math.abs(Math.cbrt(2.0) * Math.abs(Math.cbrt(2.0)) * Math.cbrt(2.0) - 2.0) < 1e-12));
+// => cbrt(2.0) 立方的回代接近 2 -> true
+    System.out.println("cbrt(27) -> " + fmt(Math.cbrt(27.0)));
+// => cbrt(27) -> 3.000000
+}
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/Math/MathJob015.java#cbrt-special -->
+```java
+{
+    System.out.println("cbrt(-0.0) 的倒数 -> " + (1.0 / Math.cbrt(-0.0)));
+// => cbrt(-0.0) 的倒数 -> -Infinity
+    System.out.println("cbrt(+Infinity) -> " + Math.cbrt(Double.POSITIVE_INFINITY));
+// => cbrt(+Infinity) -> Infinity
+    System.out.println("cbrt(-Infinity) -> " + Math.cbrt(Double.NEGATIVE_INFINITY));
+// => cbrt(-Infinity) -> -Infinity
+    System.out.println("cbrt(NaN) -> " + Math.cbrt(Double.NaN));
+// => cbrt(NaN) -> NaN
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +66,6 @@ the cube root of a
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#sqrt}} —— 平方根
+- {{Jref java.lang.Math#pow}} —— 任意次幂
 - [`Math`](../index.md) —— 这个类型的全部成员

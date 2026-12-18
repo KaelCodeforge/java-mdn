@@ -1,35 +1,60 @@
 ---
 title: atan()
 compat: java.lang.StrictMath#atan
-generated: true
 ---
 
 # atan()
 
-`StrictMath` 的 `atan` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath.atan` 返回一个值的反正切（arctan），结果位于 `-π/2` 到 `π/2` 之间。
 
 ```java
 public static double atan(double value)
 ```
 
-## 参数
+它是 {{Jref java.lang.StrictMath#tan}} 在区间 `(-π/2, π/2)` 上的反函数。只有一个参数，无法区分象限；要根据纵、横坐标的符号还原完整角度（范围 `-π` 到 `π`），用 {{Jref java.lang.StrictMath#atan2}}。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>正切值，任意 <code>double</code> 值都有效。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回 `double`，范围 `-π/2` 到 `π/2`。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` | `NaN` |
+| 零 | 与参数同号的零 |
+| 正无穷 / 负无穷 | 约等于 `π/2` / `-π/2` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#atan-basic -->
+```java
+System.out.println("atan(0.0)  -> " + StrictMath.atan(0.0));
+// => atan(0.0)  -> 0.0
+System.out.println("atan(1.0)  -> " + StrictMath.atan(1.0));
+// => atan(1.0)  -> 0.7853981633974483
+System.out.println("atan(-1.0) -> " + StrictMath.atan(-1.0));
+// => atan(-1.0) -> -0.7853981633974483
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#atan-basic-special -->
+```java
+System.out.println("atan(Double.NaN) -> " + StrictMath.atan(Double.NaN));
+// => atan(Double.NaN) -> NaN
+System.out.println("atan(-0.0) -> " + StrictMath.atan(-0.0));
+// => atan(-0.0) -> -0.0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +62,7 @@ public static double atan(double value)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#tan}} —— 正切函数
+- {{Jref java.lang.StrictMath#atan2}} —— 按坐标象限求角度
+- {{Jref java.lang.StrictMath#asin}} —— 反正弦函数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

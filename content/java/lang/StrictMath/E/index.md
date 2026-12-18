@@ -1,28 +1,32 @@
 ---
 title: E
 compat: java.lang.StrictMath#E
-generated: true
 ---
 
 # E
 
-`StrictMath` 的 `E` 字段，类型 `double`，不可变，属于类本身。
+`StrictMath.E` 是自然对数的底数 *e*（约 2.718281828）最接近的 `double` 常量。
 
 ```java
 public static final double E
 ```
 
-> 规范原文：The class StrictMath contains methods for performing basic numeric operations such as the elementary exponential, logarithm, square root, and trigonometric functions. To help ensure portability of Java programs, the definitions of some of the numeric functions in this package require that they produce the same results as certain published algorithms. These algorithms are available from the well-kn…
-
 ## 字段值
 
-类型 `double`。标记为 `final`，赋值后不再改变。
+`double` 常量，值为 `2.718281828459045`。它标记为 `static final`，是 `StrictMath` 类本身提供的数学常数，和 {{Jref java.lang.StrictMath#PI}} 一样可以当编译期常量使用。自然指数 {{Jref java.lang.StrictMath#exp}} 与自然对数 {{Jref java.lang.StrictMath#log}} 都以它为底：`log(E)` 精确等于 `1.0`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取常量并验证它与 log 的关系**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#E-value -->
+```java
+System.out.println("StrictMath.E -> " + StrictMath.E);
+// => StrictMath.E -> 2.718281828459045
+System.out.println("StrictMath.log(StrictMath.E) -> " + StrictMath.log(StrictMath.E));
+// => StrictMath.log(StrictMath.E) -> 1.0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,5 +34,7 @@ public static final double E
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#PI}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.StrictMath#PI}} —— 圆周率常量
+- {{Jref java.lang.StrictMath#exp}} —— 计算 e 的幂
+- {{Jref java.lang.StrictMath#log}} —— 以 e 为底的自然对数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

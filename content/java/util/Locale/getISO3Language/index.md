@@ -1,28 +1,70 @@
 ---
 title: getISO3Language()
 compat: java.util.Locale#getISO3Language
-generated: true
 ---
 
 # getISO3Language()
 
-`Locale` 的 `getISO3Language` 是实例方法，不接收参数，返回 `String`。
+返回该 `Locale` 的语言对应的 ISO 639-2/T 三位小写字母缩写。语言是 ISO 639-1 两字母代码时换成对应的三位代码；构造时本来就给了三字母语言则原样返回；没有指定语言时返回空字符串。
 
 ```java
 public String getISO3Language()
 ```
 
-> 规范原文：Returns a three-letter abbreviation of this locale's language. If the language matches an ISO 639-1 two-letter code, the corresponding ISO 639-2/T three-letter lowercase code is returned. The ISO 639-2 language codes can be found on-line, see "Codes for the Representation of Names of Languages Part 2: Alpha-3 Code". If the locale specifies a three-letter language, the language is returned as is. I…
-
 ## 返回值
 
-A three-letter abbreviation of this locale's language
+返回三位小写字母的语言代码，类型是 `String`。`Locale.ENGLISH` 返回 `"eng"`，`Locale.CHINESE` 返回 `"zho"`，`Locale.JAPANESE` 返回 `"jpn"`。`new Locale("fil").getISO3Language()` 这种三字母语言直接返回 `"fil"`。`Locale.ROOT` 或只指定了国家/地区的 `new Locale("", "GB")` 返回 `""`。
+
+语言代码没有对应的三位缩写时抛 `MissingResourceException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前 Locale 的语言代码找不到对应的三位字母缩写 | `MissingResourceException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**常见语言的三位代码**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob015.java#getISO3Language-basic -->
+```java
+{
+    System.out.println("ENGLISH -> " + Locale.ENGLISH.getISO3Language());
+// => ENGLISH -> eng
+    System.out.println("CHINESE -> " + Locale.CHINESE.getISO3Language());
+// => CHINESE -> zho
+    System.out.println("JAPANESE -> " + Locale.JAPANESE.getISO3Language());
+// => JAPANESE -> jpn
+    System.out.println("FRENCH -> " + Locale.FRENCH.getISO3Language());
+// => FRENCH -> fra
+    System.out.println("三字母语言 fil -> " + new Locale("fil").getISO3Language());
+// => 三字母语言 fil -> fil
+    System.out.println("ROOT（无语言） -> [" + Locale.ROOT.getISO3Language() + "]");
+// => ROOT（无语言） -> []
+    System.out.println("_GB（无语言） -> [" + new Locale("", "GB").getISO3Language() + "]");
+// => _GB（无语言） -> []
+}
+```
+<!-- /doctest -->
+
+**未知语言代码抛 MissingResourceException**
+
+<!-- doctest java/util/Locale/LocaleJob015.java#getISO3Language-unknown -->
+```java
+{
+    try {
+        System.out.println(new Locale("xx").getISO3Language());
+// => 异常类型 -> java.util.MissingResourceException
+        System.out.println("未抛异常");
+// => 异常消息 -> Couldn't find 3-letter language code for xx
+    } catch (MissingResourceException ex) {
+        System.out.println("异常类型 -> " + ex.getClass().getName());
+        System.out.println("异常消息 -> " + ex.getMessage());
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +72,6 @@ A three-letter abbreviation of this locale's language
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getLanguage}} —— 两位语言代码
+- {{Jref java.util.Locale#getISO3Country}} —— 国家/地区的三位代码
 - [`Locale`](../index.md) —— 这个类型的全部成员

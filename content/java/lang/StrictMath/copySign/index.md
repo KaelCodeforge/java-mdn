@@ -1,43 +1,50 @@
 ---
 title: copySign()
 compat: java.lang.StrictMath#copySign
-generated: true
 ---
 
 # copySign()
 
-`StrictMath` 的 `copySign` 是静态方法，接收 2 个参数，共 2 个重载。
+`StrictMath.copySign` 取第一个参数的绝对值（数量级），配上第二个参数的符号返回。
 
 ```java
 public static double copySign(double magnitude, double sign)
 public static float copySign(float magnitude, float sign)
 ```
 
-> 规范原文：Returns the natural logarithm of the sum of the argument and 1. Note that for small values x, the result of log1p(x) is much closer to the true result of ln(1 + x) than the floating-point evaluation of log(1.0+x). Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN or less than -1, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity.…
-
-> 其余重载：Returns the first floating-point argument with the sign of the second floating-point argument. For this method, a NaN sign argument is always treated as if it were positive
+它对符号参数为 `NaN` 有特别约定：`NaN` 的符号一律按正号处理，所以 `copySign(2.5, NaN)` 得到正数 `2.5`。负零也算负号，`copySign(2.5, -0.0)` 得到 `-2.5`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>magnitude</code></dt>
-<dd>a value</dd>
+<dd>提供结果数量级（绝对值）的参数。</dd>
 <dt><code>sign</code></dt>
-<dd>the parameter providing the sign of the result</dd>
+<dd>提供结果符号的参数；为 <code>NaN</code> 时按正号处理。</dd>
 </dl>
 
 ## 返回值
 
-- the value ln(x + 1), the natural log of x + 1
-- a value with the magnitude of magnitude and the sign of sign
+返回与 `magnitude` 同类型（`double` 或 `float`）的值：绝对值取自 `magnitude`，符号取自 `sign`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法与符号参数的特殊情况**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#copySign-basic -->
+```java
+System.out.println("copySign(2.5, -1.0)  -> " + StrictMath.copySign(2.5, -1.0));
+// => copySign(2.5, -1.0)  -> -2.5
+System.out.println("copySign(-2.5, 1.0)  -> " + StrictMath.copySign(-2.5, 1.0));
+// => copySign(-2.5, 1.0)  -> 2.5
+System.out.println("copySign(2.5f, -1.0f) -> " + StrictMath.copySign(2.5f, -1.0f));
+// => copySign(2.5f, -1.0f) -> -2.5
+System.out.println("copySign(2.5, Double.NaN) -> " + StrictMath.copySign(2.5, Double.NaN));
+// => copySign(2.5, Double.NaN) -> 2.5
+System.out.println("copySign(2.5, -0.0) -> " + StrictMath.copySign(2.5, -0.0));
+// => copySign(2.5, -0.0) -> -2.5
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +52,6 @@ public static float copySign(float magnitude, float sign)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#abs}} —— 取绝对值
+- {{Jref java.lang.StrictMath#signum}} —— 求符号函数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

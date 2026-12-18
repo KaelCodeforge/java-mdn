@@ -1,37 +1,62 @@
 ---
 title: asin()
 compat: java.lang.Math#asin
-generated: true
 ---
 
 # asin()
 
-`Math` 的 `asin` 是静态方法，接收 1 个参数，返回 `double`。
+返回参数的反正弦值（arcsin），即正弦值等于该参数的角度，结果在 -π/2 到 π/2 之间。
 
 ```java
 public static double asin(double value)
 ```
 
-> 规范原文：Returns the arc sine of a value; the returned angle is in the range -pi/2 through pi/2. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or its absolute value is greater than 1, then the result is NaN. &lt;li&gt;If the argument is zero, then the result is a zero with the same sign as the argument.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be sem…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value whose arc sine is to be returned</dd>
+<dd>要求反正弦的值（定义域为 -1 到 1）。</dd>
 </dl>
 
 ## 返回值
 
-the arc sine of the argument
+返回 `double` 类型的角度，单位为弧度，范围 `-Math.PI / 2` 到 `Math.PI / 2`。参数为 NaN 或其绝对值大于 1 时返回 NaN；参数为零时返回同符号的零（`asin(-0.0)` 是 `-0.0`）。计算误差在精确结果的 1 ulp 以内，结果半单调。
 
 ## 示例
 
-<!-- 示例待补 -->
+**常见取值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#asin-basic -->
+```java
+{
+    System.out.println("asin(0) -> " + Math.asin(0.0));
+// => asin(0) -> 0.0
+    System.out.println("asin(1) 约等于 PI/2 -> " + fmt(Math.asin(1.0)));
+// => asin(1) 约等于 PI/2 -> 1.570796
+    System.out.println("asin(-1) 约等于 -PI/2 -> " + fmt(Math.asin(-1.0)));
+// => asin(-1) 约等于 -PI/2 -> -1.570796
+    System.out.println("asin(0.5) 约等于 PI/6 -> " + fmt(Math.asin(0.5)));
+// => asin(0.5) 约等于 PI/6 -> 0.523599
+}
+```
+<!-- /doctest -->
+
+**超出定义域与零的符号**
+
+<!-- doctest java/lang/Math/MathJob015.java#asin-special -->
+```java
+{
+    System.out.println("asin(2) 超出定义域 -> " + Math.asin(2.0));
+// => asin(2) 超出定义域 -> NaN
+    System.out.println("asin(NaN) -> " + Math.asin(Double.NaN));
+// => asin(NaN) -> NaN
+    System.out.println("asin(-0.0) 的倒数 -> " + (1.0 / Math.asin(-0.0)));
+// => asin(-0.0) 的倒数 -> -Infinity
+    System.out.println("asin(0.0) 的倒数 -> " + (1.0 / Math.asin(0.0)));
+// => asin(0.0) 的倒数 -> Infinity
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +64,7 @@ the arc sine of the argument
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#sin}} —— 正弦函数
+- {{Jref java.lang.Math#acos}} —— 反余弦
+- {{Jref java.lang.Math#atan}} —— 反正切
 - [`Math`](../index.md) —— 这个类型的全部成员

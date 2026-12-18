@@ -1,12 +1,11 @@
 ---
 title: holdsLock()
 compat: java.lang.Thread#holdsLock
-generated: true
 ---
 
 # holdsLock()
 
-`Thread` 的 `holdsLock` 是静态方法，接收 1 个参数，返回 `boolean`。
+当且仅当当前正在执行的线程持有指定对象的监视器锁（monitor lock，即 `synchronized` 取得的锁）时返回 `true`。它常用于断言当前线程已经持有某个锁，例如 `assert Thread.holdsLock(obj);`。
 
 ```java
 public static boolean holdsLock(Object object)
@@ -14,22 +13,42 @@ public static boolean holdsLock(Object object)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要检测锁所有权的对象。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+如果当前线程持有 `object` 的监视器锁，返回 `true`；否则返回 `false`。检测的对象是调用本方法的线程，而不是某个特定的线程对象。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `object` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob022Examples.java#holdsLock-basic -->
+```java
+Object lock = new Object();
+System.out.println("加锁前 -> " + Thread.holdsLock(lock));
+// => 加锁前 -> false
+synchronized (lock) {
+    System.out.println("synchronized 块内 -> " + Thread.holdsLock(lock));
+// => synchronized 块内 -> true
+}
+System.out.println("释放后 -> " + Thread.holdsLock(lock));
+// => 释放后 -> false
+try {
+    Thread.holdsLock(null);
+} catch (NullPointerException ex) {
+    System.out.println("holdsLock(null) -> " + ex.getClass().getName());
+// => holdsLock(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +56,5 @@ public static boolean holdsLock(Object object)
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- [`Thread`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Thread#currentThread}}：被检测的是它持有的锁
+- [`Thread`](../index.md)：这个类型的全部成员

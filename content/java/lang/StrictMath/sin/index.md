@@ -1,35 +1,62 @@
 ---
 title: sin()
 compat: java.lang.StrictMath#sin
-generated: true
 ---
 
 # sin()
 
-`StrictMath` 的 `sin` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath` 的 **`sin(double)`** 返回一个角的正弦值，角度以弧度为单位。
 
 ```java
 public static double sin(double value)
 ```
 
-## 参数
+它按 `fdlibm` 算法计算，结果跨平台逐位一致。常见的 `90°`、`30°` 这样的角度在 `Double` 里无法精确表示，所以非平凡角度的结果通常会有末位误差；只有 `sin(0.0)`、`sin(±π/2)` 这类特殊点才有精确值。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>以弧度表示的角度。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回参数的三角正弦值，类型为 `double`。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` 或无穷 | `NaN` |
+| `+0.0` | `+0.0` |
+| `-0.0` | `-0.0`（与参数同符号的零） |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathLogTrigDemo.java#sin-basic -->
+```java
+System.out.println("StrictMath.sin(0.0)           -> " + StrictMath.sin(0.0));
+// => StrictMath.sin(0.0)           -> 0.0
+System.out.println("StrictMath.sin(StrictMath.PI / 2) -> " + StrictMath.sin(StrictMath.PI / 2));
+// => StrictMath.sin(StrictMath.PI / 2) -> 1.0
+System.out.println("StrictMath.sin(StrictMath.PI / 6) -> " + StrictMath.sin(StrictMath.PI / 6));
+// => StrictMath.sin(StrictMath.PI / 6) -> 0.49999999999999994
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/StrictMath/StrictMathLogTrigDemo.java#sin-special -->
+```java
+System.out.println("StrictMath.sin(-0.0) -> " + StrictMath.sin(-0.0));
+// => StrictMath.sin(-0.0) -> -0.0
+System.out.println("StrictMath.sin(Double.NaN) -> " + StrictMath.sin(Double.NaN));
+// => StrictMath.sin(Double.NaN) -> NaN
+System.out.println("StrictMath.sin(Double.POSITIVE_INFINITY) -> " + StrictMath.sin(Double.POSITIVE_INFINITY));
+// => StrictMath.sin(Double.POSITIVE_INFINITY) -> NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +64,7 @@ public static double sin(double value)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#cos}} —— 余弦
+- {{Jref java.lang.StrictMath#tan}} —— 正切
+- {{Jref java.lang.StrictMath#asin}} —— 反正弦
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

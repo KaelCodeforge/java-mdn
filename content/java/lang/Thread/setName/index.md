@@ -1,37 +1,52 @@
 ---
 title: setName()
 compat: java.lang.Thread#setName
-generated: true
 ---
 
 # setName()
 
-`Thread` 的 `setName` 是实例方法，接收 1 个参数。
+将该线程的名称修改为参数 `name` 的值。方法会先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`。
 
 ```java
 public final void setName(String name)
 ```
 
-> 规范原文：Changes the name of this thread to be equal to the argument name. First the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>name</code></dt>
-<dd>the new name for this thread</dd>
+<dd>该线程的新名称。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前线程无权修改该线程 | `SecurityException` |
+| `name` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob022Examples.java#setName-basic -->
+```java
+Thread nameDemo = new Thread(() -> {}, "before-name");
+System.out.println("初始名称 -> " + nameDemo.getName());
+// => 初始名称 -> before-name
+nameDemo.setName("worker-1");
+System.out.println("setName 后 -> " + nameDemo.getName());
+// => setName 后 -> worker-1
+try {
+    nameDemo.setName(null);
+} catch (NullPointerException ex) {
+    System.out.println("setName(null) -> " + ex.getClass().getName());
+// => setName(null) -> java.lang.NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +54,6 @@ public final void setName(String name)
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- [`Thread`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Thread#getName}}：读取线程名称
+- {{Jref java.lang.Thread#setPriority}}：调整线程优先级
+- [`Thread`](../index.md)：这个类型的全部成员

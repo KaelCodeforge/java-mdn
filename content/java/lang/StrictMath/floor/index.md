@@ -1,37 +1,52 @@
 ---
 title: floor()
 compat: java.lang.StrictMath#floor
-generated: true
 ---
 
 # floor()
 
-`StrictMath` 的 `floor` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath.floor` 返回不大于参数的最大 `double` 值，且该值等于某个数学整数，也就是向下取整。
 
 ```java
 public static double floor(double value)
 ```
 
-> 规范原文：Returns the largest (closest to positive infinity) double value that is less than or equal to the argument and is equal to a mathematical integer. Special cases: &lt;ul&gt;&lt;li&gt;If the argument value is already equal to a mathematical integer, then the result is the same as the argument. &lt;li&gt;If the argument is NaN or an infinity or positive zero or negative zero, then the result is the s…
+结果是 `double` 类型。它与 {{Jref java.lang.StrictMath#ceil}} 方向相反：`floor(1.2)` 得 `1.0`，`floor(-1.2)` 得 `-2.0`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要向下取整的 <code>double</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-the largest (closest to positive infinity) floating-point value that less than or equal to the argument and is equal to a mathematical integer
+返回 `double`，不大于参数的最大整数值。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| 已经是数学整数 | 原样返回 |
+| `NaN`、无穷、正零或负零 | 原样返回 |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#floor-basic -->
+```java
+System.out.println("floor(1.2)   -> " + StrictMath.floor(1.2));
+// => floor(1.2)   -> 1.0
+System.out.println("floor(-1.2)  -> " + StrictMath.floor(-1.2));
+// => floor(-1.2)  -> -2.0
+System.out.println("floor(3.0)   -> " + StrictMath.floor(3.0));
+// => floor(3.0)   -> 3.0
+System.out.println("floor(-0.0)  -> " + StrictMath.floor(-0.0));
+// => floor(-0.0)  -> -0.0
+System.out.println("floor(Double.NEGATIVE_INFINITY) -> " + StrictMath.floor(Double.NEGATIVE_INFINITY));
+// => floor(Double.NEGATIVE_INFINITY) -> -Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +54,7 @@ the largest (closest to positive infinity) floating-point value that less than o
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#ceil}} —— 向上取整
+- {{Jref java.lang.StrictMath#rint}} —— 取最近的整数
+- {{Jref java.lang.StrictMath#floorDiv}} —— 整数除法向下取整
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

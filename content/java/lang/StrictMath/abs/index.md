@@ -1,12 +1,11 @@
 ---
 title: abs()
 compat: java.lang.StrictMath#abs
-generated: true
 ---
 
 # abs()
 
-`StrictMath` 的 `abs` 是静态方法，接收 1 个参数，共 4 个重载。
+`StrictMath.abs` 返回参数的绝对值：参数非负时原样返回，为负时返回它的相反数。
 
 ```java
 public static double abs(double value)
@@ -15,30 +14,59 @@ public static int abs(int value)
 public static long abs(long value)
 ```
 
-> 规范原文：Returns the absolute value of a double value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is positive zero or negative zero, the result is positive zero. &lt;li&gt;If the argument is infinite, the result is positive infinity. &lt;li&gt;If the argument is NaN, the…
-
-> 其余重载：Returns the absolute value of a float value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is positive zero or negative zero, the result is positive zero. &lt;li&gt…
-
-> 其余重载：Returns the absolute value of an int value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Note that if the argument is equal to the value of Integer#MIN_VALUE, the most negative representable int value, the result is…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the argument whose absolute value is to be determined</dd>
+<dd>要求绝对值的参数，可以是 <code>int</code>、<code>long</code>、<code>float</code> 或 <code>double</code>。</dd>
 </dl>
 
 ## 返回值
 
-the absolute value of the argument
+返回与参数同类型的绝对值。各类型的特殊情况不同：
+
+| 参数 | 行为 |
+|---|---|
+| `int` / `long` 的 `MIN_VALUE` | 返回同一个值，仍然是负数（最小负数的相反数溢出） |
+| `float` / `double` 的正零或负零 | 返回正零 `0.0` |
+| 无穷 | 返回正无穷 |
+| `NaN` | 返回 `NaN` |
+
+对 `float` 和 `double` 来说，效果等价于把符号位清零：`Float.intBitsToFloat(0x7fffffff & Float.floatToIntBits(a))`（浮点数版本对应 `Double.longBitsToDouble((Double.doubleToLongBits(a) << 1) >>> 1)`）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**各重载的基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#abs-basic -->
+```java
+System.out.println("abs(-5)     -> " + StrictMath.abs(-5));
+// => abs(-5)     -> 5
+System.out.println("abs(5L)     -> " + StrictMath.abs(5L));
+// => abs(5L)     -> 5
+System.out.println("abs(-2.5f)  -> " + StrictMath.abs(-2.5f));
+// => abs(-2.5f)  -> 2.5
+System.out.println("abs(-3.25)  -> " + StrictMath.abs(-3.25));
+// => abs(-3.25)  -> 3.25
+```
+<!-- /doctest -->
+
+**特殊值与最小负数**
+
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#abs-special -->
+```java
+System.out.println("abs(-0.0)   -> " + StrictMath.abs(-0.0));
+// => abs(-0.0)   -> 0.0
+System.out.println("abs(Double.NaN) -> " + StrictMath.abs(Double.NaN));
+// => abs(Double.NaN) -> NaN
+System.out.println("abs(Double.NEGATIVE_INFINITY) -> " + StrictMath.abs(Double.NEGATIVE_INFINITY));
+// => abs(Double.NEGATIVE_INFINITY) -> Infinity
+System.out.println("abs(Integer.MIN_VALUE) -> " + StrictMath.abs(Integer.MIN_VALUE));
+// => abs(Integer.MIN_VALUE) -> -2147483648
+```
+<!-- /doctest -->
+
+注意最后一行 `abs(Integer.MIN_VALUE)` 仍是 `-2147483648`：`int` 能表示的正数最大到 `2147483647`，装不下它的相反数，所以不会抛异常而是原样返回负数。
 
 ## 版本兼容性
 
@@ -46,6 +74,7 @@ the absolute value of the argument
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#acos}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#max}} —— 取两个数的较大者
+- {{Jref java.lang.StrictMath#min}} —— 取两个数的较小者
+- {{Jref java.lang.StrictMath#copySign}} —— 只取符号位
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

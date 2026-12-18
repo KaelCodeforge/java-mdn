@@ -1,28 +1,41 @@
 ---
 title: toString()
 compat: java.util.Vector#toString
-generated: true
 ---
 
 # toString()
 
-`Vector` 的 `toString` 是实例方法，不接收参数，返回 `String`。
+`Vector.toString` 返回本 `Vector` 的字符串表示，其中包含每个元素的字符串表示。
 
 ```java
 public String toString()
 ```
 
-> 规范原文：Returns a string representation of this Vector, containing the String representation of each element
+它沿用 `AbstractCollection` 的约定：按迭代顺序把每个元素用 `String.valueOf(element)` 转成字符串，再用 `", "` 连接，并在首尾加上方括号，例如 `[甲, 乙, 丙]`。`Vector` 的迭代顺序就是下标顺序，即从下标 0 到 `size() - 1`。
 
 ## 返回值
 
-返回 `String`。
+返回 `String`，表示该 `Vector` 当前的内容，格式为 `[元素1, 元素2, ...]`；空 `Vector` 返回 `"[]"`。返回的是新构造的字符串，不返回原对象。
 
 ## 示例
 
-<!-- 示例待补 -->
+**空 Vector 与普通内容的格式**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob019.java#toString-basic -->
+```java
+Vector<String> names = new Vector<String>();
+System.out.println("空 Vector: [" + names + "]");
+// => 空 Vector: [[]]
+names.add("甲");
+names.add("乙");
+names.add("丙");
+String text = names.toString();
+System.out.println("toString() -> " + text);
+// => toString() -> [甲, 乙, 丙]
+System.out.println("与方括号拼接一致: " + text.equals("[甲, 乙, 丙]"));
+// => 与方括号拼接一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +43,6 @@ public String toString()
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#elements}} —— 按顺序枚举全部元素
+- {{Jref java.util.Vector#toArray}} —— 取出全部元素组成的数组
 - [`Vector`](../index.md) —— 这个类型的全部成员

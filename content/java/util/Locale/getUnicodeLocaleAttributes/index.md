@@ -1,28 +1,55 @@
 ---
 title: getUnicodeLocaleAttributes()
 compat: java.util.Locale#getUnicodeLocaleAttributes
-generated: true
 ---
 
 # getUnicodeLocaleAttributes()
 
-`Locale` 的 `getUnicodeLocaleAttributes` 是实例方法，不接收参数，返回 `Set<String>`。
+返回该 `Locale` 携带的 Unicode 区域属性（Unicode locale attributes）集合，没有属性时返回空集合。
 
 ```java
 public Set<String> getUnicodeLocaleAttributes()
 ```
 
-> 规范原文：Returns the set of unicode locale attributes associated with this locale, or the empty set if it has no attributes. The returned set is unmodifiable
-
 ## 返回值
 
-The set of attributes
+返回 `Set<String>`：属性是 3 到 8 位字母数字的子标签，全部小写（例如 `en-US-u-attr1-attr2` 里的 `attr1`、`attr2`）。没有属性或没有任何扩展时返回空集合。返回的集合**不可修改**，调用 `add` 会抛 `UnsupportedOperationException`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取扩展里的属性**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob015.java#getUnicodeLocaleAttributes-basic -->
+```java
+{
+    Locale loc = Locale.forLanguageTag("en-US-u-attr1-attr2-co-phonebk");
+    System.out.println("attributes -> " + new TreeSet<>(loc.getUnicodeLocaleAttributes()));
+// => attributes -> [attr1, attr2]
+    System.out.println("keys -> " + new TreeSet<>(loc.getUnicodeLocaleKeys()));
+// => keys -> [co]
+    System.out.println("US -> " + Locale.US.getUnicodeLocaleAttributes());
+// => US -> []
+    System.out.println("ROOT -> " + Locale.ROOT.getUnicodeLocaleAttributes());
+// => ROOT -> []
+}
+```
+<!-- /doctest -->
+
+**返回的集合不可修改**
+
+<!-- doctest java/util/Locale/LocaleJob015.java#getUnicodeLocaleAttributes-unmodifiable -->
+```java
+{
+    Locale loc = Locale.forLanguageTag("en-US-u-attr1");
+    try {
+        loc.getUnicodeLocaleAttributes().add("attr2");
+    } catch (UnsupportedOperationException ex) {
+        System.out.println("attributes 不可修改 -> " + ex.getClass().getName());
+// => attributes 不可修改 -> java.lang.UnsupportedOperationException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +57,8 @@ The set of attributes
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getUnicodeLocaleKeys}} —— 扩展里的关键字集合
+- {{Jref java.util.Locale#getUnicodeLocaleType}} —— 按关键字取类型值
+- {{Jref java.util.Locale#getExtension}} —— 按单字符键取原始扩展串
+- {{Jref java.util.Locale#hasExtensions}} —— 是否带扩展
 - [`Locale`](../index.md) —— 这个类型的全部成员

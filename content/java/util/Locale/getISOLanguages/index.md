@@ -1,28 +1,47 @@
 ---
 title: getISOLanguages()
 compat: java.util.Locale#getISOLanguages
-generated: true
 ---
 
 # getISOLanguages()
 
-`Locale` 的 `getISOLanguages` 是静态方法，不接收参数，返回 `String[]`。
+静态方法，返回全部 ISO 639 两字母语言代码的列表，可以直接拿来构造 `Locale`。
 
 ```java
 public static String[] getISOLanguages()
 ```
 
-> 规范原文：Returns a list of all 2-letter language codes defined in ISO 639. Can be used to create Locales. Note: &lt;ul&gt; &lt;li&gt;ISO 639 is not a stable standard some languages' codes have changed. The list this function returns includes both the new and the old codes for the languages whose codes have changed. &lt;li&gt;The Locale class also supports language codes up to 8 characters in length. Theref…
-
 ## 返回值
 
-Am array of ISO 639 two-letter language codes
+返回 `String[]`，每个元素是两位小写字母的语言代码。每次调用都返回一个新数组，修改数组内容不会影响下一次调用。
+
+有两点值得留意：
+
+- ISO 639 不是稳定标准，有些语言的代码变过。返回的列表同时包含新旧两种代码（例如 `"iw"` 与 `"he"`），方便老代码继续使用。
+- `Locale` 支持最长达 8 个字符的语言代码，所以这个两字母列表并不包含所有可用于构造 `Locale` 的合法语言代码。
 
 ## 示例
 
-<!-- 示例待补 -->
+**返回的语言代码列表**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob015.java#getISOLanguages-basic -->
+```java
+{
+    String[] languages = Locale.getISOLanguages();
+    List<String> list = Arrays.asList(languages);
+    System.out.println("数量 -> " + languages.length);
+// => 数量 -> 188
+    System.out.println("包含 en -> " + list.contains("en"));
+// => 包含 en -> true
+    System.out.println("包含 zh -> " + list.contains("zh"));
+// => 包含 zh -> true
+    System.out.println("包含 ja -> " + list.contains("ja"));
+// => 包含 ja -> true
+    System.out.println("包含旧代码 iw（Hebrew） -> " + list.contains("iw"));
+// => 包含旧代码 iw（Hebrew） -> true
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +49,7 @@ Am array of ISO 639 two-letter language codes
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getISOCountries}} —— 两字母国家/地区代码列表
+- {{Jref java.util.Locale#getLanguage}} —— 取出某个 Locale 的语言代码
+- {{Jref java.util.Locale#forLanguageTag}} —— 从 BCP 47 语言标签构造 Locale
 - [`Locale`](../index.md) —— 这个类型的全部成员

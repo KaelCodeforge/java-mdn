@@ -1,35 +1,53 @@
 ---
 title: cosh()
 compat: java.lang.StrictMath#cosh
-generated: true
 ---
 
 # cosh()
 
-`StrictMath` 的 `cosh` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath.cosh` 返回一个 `double` 值的双曲余弦值，定义为 `(eˣ + e⁻ˣ) / 2`。
 
 ```java
 public static double cosh(double value)
 ```
 
-## 参数
+双曲余弦是偶函数，所以 `cosh(-x)` 与 `cosh(x)` 相等；它的最小值是 `1.0`，在 `x = 0` 时取得。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要求双曲余弦的值。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回 `double`，`value` 的双曲余弦。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` | `NaN` |
+| 正无穷或负无穷 | 正无穷 |
+| 零 | `1.0` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法与特殊值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#cosh-basic -->
+```java
+System.out.println("cosh(0.0)  -> " + StrictMath.cosh(0.0));
+// => cosh(0.0)  -> 1.0
+System.out.println("cosh(1.0)  -> " + StrictMath.cosh(1.0));
+// => cosh(1.0)  -> 1.543080634815244
+System.out.println("cosh(-1.0) -> " + StrictMath.cosh(-1.0));
+// => cosh(-1.0) -> 1.543080634815244
+System.out.println("cosh(Double.POSITIVE_INFINITY) -> " + StrictMath.cosh(Double.POSITIVE_INFINITY));
+// => cosh(Double.POSITIVE_INFINITY) -> Infinity
+System.out.println("cosh(Double.NaN) -> " + StrictMath.cosh(Double.NaN));
+// => cosh(Double.NaN) -> NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +55,7 @@ public static double cosh(double value)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#sinh}} —— 双曲正弦
+- {{Jref java.lang.StrictMath#tanh}} —— 双曲正切
+- {{Jref java.lang.StrictMath#exp}} —— 指数函数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

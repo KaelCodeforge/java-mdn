@@ -1,48 +1,72 @@
 ---
 title: floorMod()
 compat: java.lang.StrictMath#floorMod
-generated: true
 ---
 
 # floorMod()
 
-`StrictMath` 的 `floorMod` 是静态方法，接收 2 个参数，共 2 个重载。
+`StrictMath.floorMod` 返回整数参数的取模（floor modulus），定义为 `x - (floorDiv(x, y) * y)`，结果与除数 `y` 同号，并落在 `-abs(y)` 与 `+abs(y)` 之间。
 
 ```java
 public static int floorMod(int dividend, int divisor)
 public static long floorMod(long dividend, long divisor)
 ```
 
-> 规范原文：Returns the floor modulus of the int arguments. The floor modulus is x - (floorDiv(x, y) * y), has the same sign as the divisor y, and is in the range of -abs(y) &lt; r &lt; +abs(y). The relationship between floorDiv and floorMod is such that: &lt;ul&gt; &lt;li&gt;floorDiv(x, y) * y + floorMod(x, y) == x &lt;/ul&gt; See Math.floorMod for examples and a comparison to the % operator
-
-> 其余重载：Returns the floor modulus of the long arguments. The floor modulus is x - (floorDiv(x, y) * y), has the same sign as the divisor y, and is in the range of -abs(y) &lt; r &lt; +abs(y). The relationship between floorDiv and floorMod is such that: &lt;ul&gt; &lt;li&gt;floorDiv(x, y) * y + floorMod(x, y…
+它和 `%` 运算符的区别在于负数：`-7 % 3` 得 `-1`（符号跟随被除数），而 `floorMod(-7, 3)` 得 `2`（符号跟随除数）。两者满足 `floorDiv(x, y) * y + floorMod(x, y) == x`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>dividend</code></dt>
-<dd>the dividend</dd>
+<dd>被除数。</dd>
 <dt><code>divisor</code></dt>
-<dd>the divisor</dd>
+<dd>除数，不能为零。</dd>
 </dl>
 
 ## 返回值
 
-the floor modulus x - (floorDiv(x, y) * y)
+返回与参数同类型（`int` 或 `long`）的余数 `dividend - (floorDiv(dividend, divisor) * divisor)`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the divisor y is zero | `ArithmeticException` |
+| 除数 `divisor` 为零 | `ArithmeticException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**与 `%` 运算符的对比**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#floorMod-basic -->
+```java
+System.out.println("floorMod(7, 3)   -> " + StrictMath.floorMod(7, 3));
+// => floorMod(7, 3)   -> 1
+System.out.println("floorMod(-7, 3)  -> " + StrictMath.floorMod(-7, 3));
+// => floorMod(-7, 3)  -> 2
+System.out.println("floorMod(7, -3)  -> " + StrictMath.floorMod(7, -3));
+// => floorMod(7, -3)  -> -2
+System.out.println("-7 % 3 (余数运算符) -> " + (-7 % 3));
+// => -7 % 3 (余数运算符) -> -1
+System.out.println("floorMod(7L, 3L) -> " + StrictMath.floorMod(7L, 3L));
+// => floorMod(7L, 3L) -> 1
+```
+<!-- /doctest -->
+
+**除数为零与边界值**
+
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#floorMod-special -->
+```java
+try {
+    StrictMath.floorMod(1, 0);
+} catch (ArithmeticException ex) {
+    System.out.println("floorMod(1, 0) -> " + ex.getClass().getName() + ": " + ex.getMessage());
+// => floorMod(1, 0) -> java.lang.ArithmeticException: / by zero
+}
+System.out.println("floorMod(-1, Integer.MIN_VALUE) -> "
+        + StrictMath.floorMod(-1, Integer.MIN_VALUE));
+// => floorMod(-1, Integer.MIN_VALUE) -> -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -50,6 +74,6 @@ the floor modulus x - (floorDiv(x, y) * y)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#floorDiv}} —— 与之配套的向下取整除法
+- {{Jref java.lang.StrictMath#abs}} —— 计算范围的边界来源
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

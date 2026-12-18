@@ -1,43 +1,70 @@
 ---
 title: toIntExact()
 compat: java.lang.StrictMath#toIntExact
-generated: true
 ---
 
 # toIntExact()
 
-`StrictMath` 的 `toIntExact` 是静态方法，接收 1 个参数，返回 `int`。
+`StrictMath` 的 **`toIntExact(long)`** 把 `long` 参数的值作为 `int` 返回，如果值超出 `int` 的表示范围就抛出 `ArithmeticException`。
 
 ```java
 public static int toIntExact(long value)
 ```
 
-> 规范原文：Returns the value of the long argument; throwing an exception if the value overflows an int
+直接写 `(int) longValue` 会把高位截掉，得到一个完全不同的数；需要安全地把 `long` 收窄成 `int` 时用 `toIntExact`，越界会以异常报出。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the long value</dd>
+<dd>要转成 <code>int</code> 的 <code>long</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-the argument as an int
+返回与 `value` 数值相等的 `int`，类型为 `int`。`value` 落在 `[Integer.MIN_VALUE, Integer.MAX_VALUE]` 内时正常返回（边界值本身也在范围内），否则抛出 `ArithmeticException`，不会截断回绕。
 
 ## 异常
 
-| 情况 | 抛出的异常 |
+| 情况 | 异常 |
 |---|---|
-| if the argument overflows an int | `ArithmeticException` |
+| `value` 超出 `int` 的表示范围 | `ArithmeticException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**正常收窄**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathExactDemo.java#toIntExact-basic -->
+```java
+System.out.println("StrictMath.toIntExact(42L)           -> " + StrictMath.toIntExact(42L));
+// => StrictMath.toIntExact(42L)           -> 42
+System.out.println("StrictMath.toIntExact(-42L)          -> " + StrictMath.toIntExact(-42L));
+// => StrictMath.toIntExact(-42L)          -> -42
+System.out.println("StrictMath.toIntExact(Integer.MAX_VALUE) -> " + StrictMath.toIntExact(Integer.MAX_VALUE));
+// => StrictMath.toIntExact(Integer.MAX_VALUE) -> 2147483647
+System.out.println("StrictMath.toIntExact(Integer.MIN_VALUE) -> " + StrictMath.toIntExact(Integer.MIN_VALUE));
+// => StrictMath.toIntExact(Integer.MIN_VALUE) -> -2147483648
+```
+<!-- /doctest -->
+
+**越界抛 ArithmeticException**
+
+<!-- doctest java/lang/StrictMath/StrictMathExactDemo.java#toIntExact-overflow -->
+```java
+try {
+    StrictMath.toIntExact(Integer.MAX_VALUE + 1L);
+} catch (ArithmeticException ex) {
+    System.out.println("超出 int 上界 -> " + ex.getClass().getName() + ": " + ex.getMessage());
+// => 超出 int 上界 -> java.lang.ArithmeticException: integer overflow
+}
+try {
+    StrictMath.toIntExact(Integer.MIN_VALUE - 1L);
+} catch (ArithmeticException ex) {
+    System.out.println("低于 int 下界 -> " + ex.getClass().getName() + ": " + ex.getMessage());
+// => 低于 int 下界 -> java.lang.ArithmeticException: integer overflow
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +72,7 @@ the argument as an int
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#addExact-int-int}} —— 精确加法，溢出时抛异常
+- {{Jref java.lang.StrictMath#subtractExact-int-int}} —— 精确减法，溢出时抛异常
+- {{Jref java.lang.StrictMath#multiplyExact-int-int}} —— 精确乘法，溢出时抛异常
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

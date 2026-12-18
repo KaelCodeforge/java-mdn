@@ -1,37 +1,63 @@
 ---
 title: cosh()
 compat: java.lang.Math#cosh
-generated: true
 ---
 
 # cosh()
 
-`Math` 的 `cosh` 是静态方法，接收 1 个参数，返回 `double`。
+返回参数的双曲余弦值。x 的双曲余弦定义为 `(e^x + e^-x) / 2`，其中 e 是 {{Jref java.lang.Math#E}}。
 
 ```java
 public static double cosh(double value)
 ```
 
-> 规范原文：Returns the hyperbolic cosine of a double value. The hyperbolic cosine of x is defined to be (e&lt;sup&gt;x&lt;/sup&gt; + e&lt;sup&gt;-x&lt;/sup&gt;)/2 where e is number. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is positive infinity. &lt;li&gt;If the argument is zero, then the result is 1.0. &lt;/ul&g…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>The number whose hyperbolic cosine is to be returned</dd>
+<dd>要求双曲余弦的数。</dd>
 </dl>
 
 ## 返回值
 
-The hyperbolic cosine of x
+返回 `double` 类型的双曲余弦值。特殊情况：参数为 NaN 时返回 NaN；参数为正负无穷大时都返回正无穷大；参数为零时返回 `1.0`。计算误差在精确结果的 2.5 ulp 以内。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本取值与定义式**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#cosh-basic -->
+```java
+{
+    System.out.println("cosh(0) -> " + Math.cosh(0.0));
+// => cosh(0) -> 1.0
+    System.out.println("cosh(1) 约等于 1.543081 -> " + fmt(Math.cosh(1.0)));
+// => cosh(1) 约等于 1.543081 -> 1.543081
+    System.out.println("cosh(-1) == cosh(1) -> " + (Math.cosh(-1.0) == Math.cosh(1.0)));
+// => cosh(-1) == cosh(1) -> true
+    System.out.println("cosh(1) 与 (e + e^-1)/2 一致 -> "
+            + (Math.abs(Math.cosh(1.0) - (Math.E + 1 / Math.E) / 2) < 1e-15));
+// => cosh(1) 与 (e + e^-1)/2 一致 -> true
+}
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/Math/MathJob015.java#cosh-special -->
+```java
+{
+    System.out.println("cosh(NaN) -> " + Math.cosh(Double.NaN));
+// => cosh(NaN) -> NaN
+    System.out.println("cosh(+Infinity) -> " + Math.cosh(Double.POSITIVE_INFINITY));
+// => cosh(+Infinity) -> Infinity
+    System.out.println("cosh(-Infinity) -> " + Math.cosh(Double.NEGATIVE_INFINITY));
+// => cosh(-Infinity) -> Infinity
+    System.out.println("cosh(-0.0) -> " + Math.cosh(-0.0));
+// => cosh(-0.0) -> 1.0
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +65,7 @@ The hyperbolic cosine of x
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#sinh}} —— 双曲正弦
+- {{Jref java.lang.Math#tanh}} —— 双曲正切
+- {{Jref java.lang.Math#exp}} —— 指数函数
 - [`Math`](../index.md) —— 这个类型的全部成员

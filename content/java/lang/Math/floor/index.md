@@ -1,37 +1,66 @@
 ---
 title: floor()
 compat: java.lang.Math#floor
-generated: true
 ---
 
 # floor()
 
-`Math` 的 `floor` 是静态方法，接收 1 个参数，返回 `double`。
+向下取整：返回小于或等于参数、且等于某个数学整数的最大 `double` 值（最接近正无穷的那个）。
 
 ```java
 public static double floor(double value)
 ```
 
-> 规范原文：Returns the largest (closest to positive infinity) double value that is less than or equal to the argument and is equal to a mathematical integer. Special cases: &lt;ul&gt;&lt;li&gt;If the argument value is already equal to a mathematical integer, then the result is the same as the argument. &lt;li&gt;If the argument is NaN or an infinity or positive zero or negative zero, then the result is the s…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要向下取整的值。</dd>
 </dl>
 
 ## 返回值
 
-the largest (closest to positive infinity) floating-point value that less than or equal to the argument and is equal to a mathematical integer
+返回 `double` 类型的最大整数值。特殊情况：参数本身已经是数学整数时返回原值；参数为 NaN、无穷大、正零或负零时也原样返回。
 
 ## 示例
 
-<!-- 示例待补 -->
+**正数与负数的取整**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#floor-basic -->
+```java
+{
+    System.out.println("floor(2.9) -> " + Math.floor(2.9));
+// => floor(2.9) -> 2.0
+    System.out.println("floor(2.0) -> " + Math.floor(2.0));
+// => floor(2.0) -> 2.0
+    System.out.println("floor(-2.1) -> " + Math.floor(-2.1));
+// => floor(-2.1) -> -3.0
+    System.out.println("floor(-2.0) -> " + Math.floor(-2.0));
+// => floor(-2.0) -> -2.0
+    System.out.println("floor(1.0 / 3) -> " + Math.floor(1.0 / 3));
+// => floor(1.0 / 3) -> 0.0
+}
+```
+<!-- /doctest -->
+
+**负零、极小负数与特殊值**
+
+<!-- doctest java/lang/Math/MathJob015.java#floor-special -->
+```java
+{
+    System.out.println("floor(-0.0) 的倒数 -> " + (1.0 / Math.floor(-0.0)));
+// => floor(-0.0) 的倒数 -> -Infinity
+    System.out.println("floor(-1e-10) -> " + Math.floor(-1e-10));
+// => floor(-1e-10) -> -1.0
+    System.out.println("floor(NaN) -> " + Math.floor(Double.NaN));
+// => floor(NaN) -> NaN
+    System.out.println("floor(-Infinity) -> " + Math.floor(Double.NEGATIVE_INFINITY));
+// => floor(-Infinity) -> -Infinity
+    System.out.println("floor(5) -> " + Math.floor(5.0));
+// => floor(5) -> 5.0
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +68,7 @@ the largest (closest to positive infinity) floating-point value that less than o
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#ceil}} —— 向上取整
+- {{Jref java.lang.Math#rint}} —— 取最接近的整数
+- {{Jref java.lang.Math#floorDiv-int-int}} —— 整数版的向下取整除法
 - [`Math`](../index.md) —— 这个类型的全部成员

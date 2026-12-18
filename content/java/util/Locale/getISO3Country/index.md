@@ -1,28 +1,67 @@
 ---
 title: getISO3Country()
 compat: java.util.Locale#getISO3Country
-generated: true
 ---
 
 # getISO3Country()
 
-`Locale` 的 `getISO3Country` 是实例方法，不接收参数，返回 `String`。
+返回该 `Locale` 的国家/地区对应的 ISO 3166-1 alpha-3 三位大写字母缩写：国家代码能对上 ISO 3166-1 alpha-2 两字母代码时，返回对应的三位代码；没指定国家/地区时返回空字符串。
 
 ```java
 public String getISO3Country()
 ```
 
-> 规范原文：Returns a three-letter abbreviation for this locale's country. If the country matches an ISO 3166-1 alpha-2 code, the corresponding ISO 3166-1 alpha-3 uppercase code is returned. If the locale doesn't specify a country, this will be the empty string. The ISO 3166-1 codes can be found on-line
-
 ## 返回值
 
-A three-letter abbreviation of this locale's country
+返回三位大写字母的国家/地区代码，类型是 `String`。例如 `Locale.US.getISO3Country()` 是 `"USA"`，`Locale.CHINA.getISO3Country()` 是 `"CHN"`，`Locale.FRANCE.getISO3Country()` 是 `"FRA"`。`Locale.ENGLISH`、`Locale.ROOT` 这类没有国家/地区的 Locale 返回 `""`。
+
+国家代码不在 ISO 3166-1 表里（比如 `new Locale("en", "ZZ")`）时找不到对应的三位代码，抛 `MissingResourceException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前 Locale 的国家/地区代码找不到对应的三位字母缩写 | `MissingResourceException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**常见国家的三位代码与缺失国家**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob015.java#getISO3Country-basic -->
+```java
+{
+    System.out.println("US -> " + Locale.US.getISO3Country());
+// => US -> USA
+    System.out.println("CHINA -> " + Locale.CHINA.getISO3Country());
+// => CHINA -> CHN
+    System.out.println("JAPAN -> " + Locale.JAPAN.getISO3Country());
+// => JAPAN -> JPN
+    System.out.println("FRANCE -> " + Locale.FRANCE.getISO3Country());
+// => FRANCE -> FRA
+    System.out.println("ENGLISH（无国家） -> [" + Locale.ENGLISH.getISO3Country() + "]");
+// => ENGLISH（无国家） -> []
+    System.out.println("ROOT -> [" + Locale.ROOT.getISO3Country() + "]");
+// => ROOT -> []
+}
+```
+<!-- /doctest -->
+
+**未知国家代码抛 MissingResourceException**
+
+<!-- doctest java/util/Locale/LocaleJob015.java#getISO3Country-missing -->
+```java
+{
+    try {
+        System.out.println(new Locale("en", "ZZ").getISO3Country());
+// => 异常类型 -> java.util.MissingResourceException
+    } catch (MissingResourceException ex) {
+        System.out.println("异常类型 -> " + ex.getClass().getName());
+// => 异常消息 -> Couldn't find 3-letter country code for ZZ
+        System.out.println("异常消息 -> " + ex.getMessage());
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +69,7 @@ A three-letter abbreviation of this locale's country
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getCountry}} —— 两位国家/地区代码
+- {{Jref java.util.Locale#getISO3Language}} —— 语言的三位代码
+- {{Jref java.util.Locale#getDisplayCountry}} —— 给人看的国家名称
 - [`Locale`](../index.md) —— 这个类型的全部成员

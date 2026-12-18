@@ -1,26 +1,21 @@
 ---
 title: setDaemon()
 compat: java.lang.Thread#setDaemon
-generated: true
 ---
 
 # setDaemon()
 
-`Thread` 的 `setDaemon` 是实例方法，接收 1 个参数。
+将该线程标记为守护线程（daemon thread）或用户线程。当 Java Virtual Machine 中正在运行的线程只剩下守护线程时，虚拟机就会退出。本方法必须在启动线程之前调用。
 
 ```java
 public final void setDaemon(boolean enabled)
 ```
 
-> 规范原文：Marks this thread as either a daemon thread or a user thread. The Java Virtual Machine exits when the only threads running are all daemon threads. This method must be invoked before the thread is started
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>enabled</code></dt>
-<dd>if true, marks this thread as a daemon thread</dd>
+<dd>为 <code>true</code> 时把该线程标记为守护线程，为 <code>false</code> 时标记为用户线程。</dd>
 </dl>
 
 ## 返回值
@@ -31,14 +26,36 @@ public final void setDaemon(boolean enabled)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this thread is alive | `IllegalThreadStateException` |
-| if #checkAccess determines that the current thread cannot modify this… | `SecurityException` |
+| 线程已经存活（已启动且尚未结束） | `IllegalThreadStateException` |
+| `checkAccess` 判定当前线程无权修改该线程 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob022Examples.java#setDaemon-basic -->
+```java
+final CountDownLatch daemonRelease = new CountDownLatch(1);
+Thread daemonDemo = new Thread(() -> {
+    try {
+        daemonRelease.await();
+    } catch (InterruptedException ignored) {
+    }
+}, "daemon-demo");
+daemonDemo.setDaemon(true);
+System.out.println("setDaemon(true) 后 isDaemon -> " + daemonDemo.isDaemon());
+// => setDaemon(true) 后 isDaemon -> true
+daemonDemo.start();
+try {
+    daemonDemo.setDaemon(false);
+} catch (IllegalThreadStateException ex) {
+    System.out.println("运行中 setDaemon -> " + ex.getClass().getName());
+// => 运行中 setDaemon -> java.lang.IllegalThreadStateException
+}
+daemonRelease.countDown();
+daemonDemo.join();
+System.out.println("设置后一直保持 daemon -> " + daemonDemo.isDaemon());
+// => 设置后一直保持 daemon -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +63,6 @@ public final void setDaemon(boolean enabled)
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- [`Thread`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Thread#isDaemon}}：查询线程是否为守护线程
+- {{Jref java.lang.Thread#start}}：启动线程，启动后不能再修改守护属性
+- [`Thread`](../index.md)：这个类型的全部成员

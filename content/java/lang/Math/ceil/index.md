@@ -1,37 +1,67 @@
 ---
 title: ceil()
 compat: java.lang.Math#ceil
-generated: true
 ---
 
 # ceil()
 
-`Math` 的 `ceil` 是静态方法，接收 1 个参数，返回 `double`。
+向上取整：返回大于或等于参数、且等于某个数学整数的最小 `double` 值（最接近负无穷的那个）。
 
 ```java
 public static double ceil(double value)
 ```
 
-> 规范原文：Returns the smallest (closest to negative infinity) double value that is greater than or equal to the argument and is equal to a mathematical integer. Special cases: &lt;ul&gt;&lt;li&gt;If the argument value is already equal to a mathematical integer, then the result is the same as the argument. &lt;li&gt;If the argument is NaN or an infinity or positive zero or negative zero, then the result is t…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要向上取整的值。</dd>
 </dl>
 
 ## 返回值
 
-the smallest (closest to negative infinity) floating-point value that is greater than or equal to the argument and is equal to a mathematical integer
+返回 `double` 类型的最小整数值。特殊情况：参数本身已经是数学整数时返回原值；参数为 NaN、无穷大、正零或负零时也原样返回；参数在 -1.0 与 0 之间（不含 -1.0）时返回负零。`Math.ceil(x)` 恒等于 `-Math.floor(-x)`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**正数与负数的取整**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#ceil-basic -->
+```java
+{
+    System.out.println("ceil(2.1) -> " + Math.ceil(2.1));
+// => ceil(2.1) -> 3.0
+    System.out.println("ceil(2.0) -> " + Math.ceil(2.0));
+// => ceil(2.0) -> 2.0
+    System.out.println("ceil(-2.1) -> " + Math.ceil(-2.1));
+// => ceil(-2.1) -> -2.0
+    System.out.println("ceil(-2.9) -> " + Math.ceil(-2.9));
+// => ceil(-2.9) -> -2.0
+    System.out.println("ceil(1.0 / 3) 约等于 1 -> " + fmt(Math.ceil(1.0 / 3)));
+// => ceil(1.0 / 3) 约等于 1 -> 1.000000
+}
+```
+<!-- /doctest -->
+
+**负零与特殊值**
+
+<!-- doctest java/lang/Math/MathJob015.java#ceil-special -->
+```java
+{
+    System.out.println("ceil(-0.5) 是负零，倒数 -> " + (1.0 / Math.ceil(-0.5)));
+// => ceil(-0.5) 是负零，倒数 -> -Infinity
+    System.out.println("ceil(-0.0) 的倒数 -> " + (1.0 / Math.ceil(-0.0)));
+// => ceil(-0.0) 的倒数 -> -Infinity
+    System.out.println("ceil(NaN) -> " + Math.ceil(Double.NaN));
+// => ceil(NaN) -> NaN
+    System.out.println("ceil(Infinity) -> " + Math.ceil(Double.POSITIVE_INFINITY));
+// => ceil(Infinity) -> Infinity
+    System.out.println("ceil(x) == -floor(-x) -> "
+            + (Math.ceil(2.3) == -Math.floor(-2.3)));
+// => ceil(x) == -floor(-x) -> true
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +69,7 @@ the smallest (closest to negative infinity) floating-point value that is greater
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#floor}} —— 向下取整
+- {{Jref java.lang.Math#rint}} —— 取最接近的整数
+- {{Jref java.lang.Math#round-double}} —— 四舍五入到整数
 - [`Math`](../index.md) —— 这个类型的全部成员

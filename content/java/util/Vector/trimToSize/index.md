@@ -1,18 +1,17 @@
 ---
 title: trimToSize()
 compat: java.util.Vector#trimToSize
-generated: true
 ---
 
 # trimToSize()
 
-`Vector` 的 `trimToSize` 是实例方法，不接收参数。
+`Vector.trimToSize` 把本 `Vector` 的容量调整为当前大小。若当前容量大于大小，就用一个更小的数组替换内部数据数组（字段 `elementData`），从而释放多余存储。
 
 ```java
 public void trimToSize()
 ```
 
-> 规范原文：Trims the capacity of this vector to be the vector's current size. If the capacity of this vector is larger than its current size, then the capacity is changed to equal the size by replacing its internal data array, kept in the field elementData, with a smaller one. An application can use this operation to minimize the storage of a vector
+应用程序可以用它把 `Vector` 的存储空间压缩到最小。调整的只是**容量**，元素和大小 `size()` 都不变；之后继续 `add` 元素时仍会按正常规则自动扩容。
 
 ## 返回值
 
@@ -20,9 +19,28 @@ public void trimToSize()
 
 ## 示例
 
-<!-- 示例待补 -->
+**压缩容量后继续添加元素**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob019.java#trimToSize-basic -->
+```java
+Vector<Integer> nums = new Vector<Integer>(10);
+nums.add(1);
+nums.add(2);
+System.out.println("添加 2 个元素后 size=" + nums.size() + "，capacity=" + nums.capacity());
+// => 添加 2 个元素后 size=2，capacity=10
+nums.trimToSize();
+System.out.println("trimToSize 后 size=" + nums.size() + "，capacity=" + nums.capacity());
+// => trimToSize 后 size=2，capacity=2
+nums.trimToSize();
+System.out.println("再次 trimToSize 不变: capacity=" + nums.capacity());
+// => 再次 trimToSize 不变: capacity=2
+nums.add(3);
+System.out.println("继续添加仍可用: " + nums);
+// => 继续添加仍可用: [1, 2, 3]
+```
+<!-- /doctest -->
+
+构造时指定了初始容量 10，加入 2 个元素后 `size=2`、`capacity=10`；调用 `trimToSize()` 后容量变成 2，再次调用没有变化，之后继续 `add` 仍然可用。
 
 ## 版本兼容性
 
@@ -30,6 +48,6 @@ public void trimToSize()
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#capacity}} —— 查询当前容量
+- {{Jref java.util.Vector#ensureCapacity}} —— 提前扩容，与压缩相反
 - [`Vector`](../index.md) —— 这个类型的全部成员

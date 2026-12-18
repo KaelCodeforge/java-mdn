@@ -1,28 +1,44 @@
 ---
 title: resume()
 compat: java.lang.Thread#resume
-generated: true
 ---
 
 # resume()
 
-`Thread` 的 `resume` 是实例方法，不接收参数。
+恢复一个此前被 `suspend` 挂起的线程。首先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`；如果线程存活且处于挂起状态，它会被恢复并允许继续执行。
 
 ```java
 public final void resume()
 ```
 
-> 规范原文：Resumes a suspended thread. First, the checkAccess method of this thread is called with no arguments. This may result in throwing a SecurityException (in the current thread). If the thread is alive but suspended, it is resumed and is permitted to make progress in its execution
-
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+本方法已废弃，它只为同样已废弃的 `suspend` 而存在：挂起线程时如果目标线程正持有某个锁，其他线程将无法访问该资源；而负责恢复它的线程如果在调用 `resume` 之前试图获取这个锁，就会发生死锁。新代码不应使用 `suspend`/`resume` 组合，改用标志变量或 `interrupt` 让线程有序地暂停或退出。
+
+对没有被挂起的线程（例如尚未启动的线程）调用 `resume` 不会产生副作用。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前线程无权修改该线程 | `SecurityException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob022Examples.java#resume-basic -->
+```java
+Thread resumeDemo = new Thread(() -> {}, "resume-demo");
+resumeDemo.resume();
+resumeDemo.start();
+resumeDemo.join();
+System.out.println("对未挂起的线程调用 resume 无副作用 -> " + !resumeDemo.isAlive());
+// => 对未挂起的线程调用 resume 无副作用 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +46,6 @@ public final void resume()
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- [`Thread`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Thread#suspend}}：挂起线程（同样已废弃）
+- {{Jref java.lang.Thread#interrupt}}：推荐的替代协作方式
+- [`Thread`](../index.md)：这个类型的全部成员

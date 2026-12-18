@@ -1,37 +1,62 @@
 ---
 title: acos()
 compat: java.lang.Math#acos
-generated: true
 ---
 
 # acos()
 
-`Math` 的 `acos` 是静态方法，接收 1 个参数，返回 `double`。
+返回参数的反余弦值（arccos），即余弦值等于该参数的角度，结果在 `0.0` 到 π 之间。
 
 ```java
 public static double acos(double value)
 ```
 
-> 规范原文：Returns the arc cosine of a value; the returned angle is in the range 0.0 through pi. Special case: &lt;ul&gt;&lt;li&gt;If the argument is NaN or its absolute value is greater than 1, then the result is NaN.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be semi-monotonic
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value whose arc cosine is to be returned</dd>
+<dd>要求反余弦的值（弧度制下的余弦值，定义域为 -1 到 1）。</dd>
 </dl>
 
 ## 返回值
 
-the arc cosine of the argument
+返回 `double` 类型的角度，单位为弧度，范围 `0.0` 到 `Math.PI`。参数为 NaN 或其绝对值大于 1 时返回 NaN。计算误差在精确结果的 1 ulp 以内，且结果半单调（semi-monotonic）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**常见取值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#acos-basic -->
+```java
+{
+    System.out.println("acos(1) -> " + Math.acos(1.0));
+// => acos(1) -> 0.0
+    System.out.println("acos(0) 约等于 PI/2 -> " + fmt(Math.acos(0.0)));
+// => acos(0) 约等于 PI/2 -> 1.570796
+    System.out.println("acos(-1) 约等于 PI -> " + fmt(Math.acos(-1.0)));
+// => acos(-1) 约等于 PI -> 3.141593
+    System.out.println("acos(0.5) 约等于 PI/3 -> " + fmt(Math.acos(0.5)));
+// => acos(0.5) 约等于 PI/3 -> 1.047198
+}
+```
+<!-- /doctest -->
+
+**超出定义域与 NaN**
+
+<!-- doctest java/lang/Math/MathJob015.java#acos-special -->
+```java
+{
+    System.out.println("acos(2) 超出定义域 -> " + Math.acos(2.0));
+// => acos(2) 超出定义域 -> NaN
+    System.out.println("acos(-2) 超出定义域 -> " + Math.acos(-2.0));
+// => acos(-2) 超出定义域 -> NaN
+    System.out.println("acos(NaN) -> " + Math.acos(Double.NaN));
+// => acos(NaN) -> NaN
+    System.out.println("结果在 [0, PI] 内 -> " + (Math.acos(-0.5) >= 0 && Math.acos(-0.5) <= Math.PI));
+// => 结果在 [0, PI] 内 -> true
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +64,7 @@ the arc cosine of the argument
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#cos}} —— 余弦函数
+- {{Jref java.lang.Math#asin}} —— 反正弦
+- {{Jref java.lang.Math#atan2}} —— 两参数反正切
 - [`Math`](../index.md) —— 这个类型的全部成员

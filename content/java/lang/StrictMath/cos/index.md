@@ -1,35 +1,45 @@
 ---
 title: cos()
 compat: java.lang.StrictMath#cos
-generated: true
 ---
 
 # cos()
 
-`StrictMath` 的 `cos` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath.cos` 返回一个角度的余弦值，角度以弧度为单位。
 
 ```java
 public static double cos(double value)
 ```
 
-## 参数
+结果在 `-1.0` 到 `1.0` 之间。要把角度转成弧度，用 `Math.toRadians` 或相应的换算方法。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>角度，单位为弧度。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回 `double`，参数角度的余弦值。特殊情况：参数为 `NaN` 或无穷时返回 `NaN`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法与特殊值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#cos-basic -->
+```java
+System.out.println("cos(0.0)  -> " + StrictMath.cos(0.0));
+// => cos(0.0)  -> 1.0
+System.out.println("cos(StrictMath.PI) -> " + StrictMath.cos(StrictMath.PI));
+// => cos(StrictMath.PI) -> -1.0
+System.out.println("cos(Double.NaN) -> " + StrictMath.cos(Double.NaN));
+// => cos(Double.NaN) -> NaN
+System.out.println("cos(Double.POSITIVE_INFINITY) -> " + StrictMath.cos(Double.POSITIVE_INFINITY));
+// => cos(Double.POSITIVE_INFINITY) -> NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +47,7 @@ public static double cos(double value)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#sin}} —— 正弦函数
+- {{Jref java.lang.StrictMath#tan}} —— 正切函数
+- {{Jref java.lang.StrictMath#acos}} —— 反余弦函数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

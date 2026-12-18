@@ -1,37 +1,64 @@
 ---
 title: exp()
 compat: java.lang.Math#exp
-generated: true
 ---
 
 # exp()
 
-`Math` 的 `exp` 是静态方法，接收 1 个参数，返回 `double`。
+返回自然对数的底数 e 的 `value` 次幂（即 e^value），是 {{Jref java.lang.Math#log}} 的反函数。
 
 ```java
 public static double exp(double exponent)
 ```
 
-> 规范原文：Returns Euler's number e raised to the power of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN, the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is negative infinity, then the result is positive zero.&lt;/ul&gt; The computed result must be within 1 ulp of the exact result. Results must be s…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>exponent</code></dt>
-<dd>the exponent to raise e to</dd>
+<dd>e 的指数。</dd>
 </dl>
 
 ## 返回值
 
-the value e&lt;sup&gt;a&lt;/sup&gt;, where e is the base of the natural logarithms
+返回 `double` 类型的 e^exponent。特殊情况：参数为 NaN 时返回 NaN；参数为正无穷大时返回正无穷大；参数为负无穷大时返回正零；结果超出 `double` 范围时溢出为正无穷大。计算误差在精确结果的 1 ulp 以内，结果半单调。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本取值**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#exp-basic -->
+```java
+{
+    System.out.println("exp(0) -> " + Math.exp(0.0));
+// => exp(0) -> 1.0
+    System.out.println("exp(1) 约等于 E -> " + fmt(Math.exp(1.0)));
+// => exp(1) 约等于 E -> 2.718282
+    System.out.println("exp(-1) 约等于 0.367879 -> " + fmt(Math.exp(-1.0)));
+// => exp(-1) 约等于 0.367879 -> 0.367879
+    System.out.println("exp(2) 约等于 7.389056 -> " + fmt(Math.exp(2.0)));
+// => exp(2) 约等于 7.389056 -> 7.389056
+    System.out.println("exp(1) == Math.E -> " + (Math.exp(1.0) == Math.E));
+// => exp(1) == Math.E -> true
+}
+```
+<!-- /doctest -->
+
+**无穷大、NaN 与溢出**
+
+<!-- doctest java/lang/Math/MathJob015.java#exp-special -->
+```java
+{
+    System.out.println("exp(-Infinity) -> " + Math.exp(Double.NEGATIVE_INFINITY));
+// => exp(-Infinity) -> 0.0
+    System.out.println("exp(+Infinity) -> " + Math.exp(Double.POSITIVE_INFINITY));
+// => exp(+Infinity) -> Infinity
+    System.out.println("exp(NaN) -> " + Math.exp(Double.NaN));
+// => exp(NaN) -> NaN
+    System.out.println("exp(1000) 溢出为无穷 -> " + Math.exp(1000));
+// => exp(1000) 溢出为无穷 -> Infinity
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +66,7 @@ the value e&lt;sup&gt;a&lt;/sup&gt;, where e is the base of the natural logarith
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#log}} —— 自然对数
+- {{Jref java.lang.Math#expm1}} —— 高精度的 e^x - 1
+- {{Jref java.lang.Math#E}} —— 自然对数的底数
 - [`Math`](../index.md) —— 这个类型的全部成员

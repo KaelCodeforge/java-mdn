@@ -1,12 +1,11 @@
 ---
 title: abs()
 compat: java.lang.Math#abs
-generated: true
 ---
 
 # abs()
 
-`Math` 的 `abs` 是静态方法，接收 1 个参数，共 4 个重载。
+返回参数的绝对值：参数非负时原样返回，参数为负时返回其相反数。有 `double`、`float`、`int`、`long` 四个重载。
 
 ```java
 public static double abs(double value)
@@ -15,30 +14,63 @@ public static int abs(int value)
 public static long abs(long value)
 ```
 
-> 规范原文：Returns the absolute value of a double value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is positive zero or negative zero, the result is positive zero. &lt;li&gt;If the argument is infinite, the result is positive infinity. &lt;li&gt;If the argument is NaN, the…
-
-> 其余重载：Returns the absolute value of a float value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is positive zero or negative zero, the result is positive zero. &lt;li&gt…
-
-> 其余重载：Returns the absolute value of an int value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned. Note that if the argument is equal to the value of Integer#MIN_VALUE, the most negative representable int value, the result is…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the argument whose absolute value is to be determined</dd>
+<dd>要求绝对值的参数。</dd>
 </dl>
 
 ## 返回值
 
-the absolute value of the argument
+返回同类型的绝对值，重载分别返回 `double`、`float`、`int`、`long`。
+
+- 浮点重载：参数是正零或负零时结果为正零；参数是无穷大时结果为正无穷大；参数是 NaN 时结果为 NaN（等价于把符号位清零）。
+- 整数重载的边界：如果参数等于 `Integer.MIN_VALUE` 或 `Long.MIN_VALUE`，取负会发生溢出，结果仍是同一个负数（`Math.abs(Integer.MIN_VALUE) == Integer.MIN_VALUE`）。需要在这时抛异常的话用 {{Jref java.lang.Math#negateExact-int}} / `negateExact(long)`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**各重载的基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#abs-basic -->
+```java
+{
+    System.out.println("abs(int -5) -> " + Math.abs(-5));
+// => abs(int -5) -> 5
+    System.out.println("abs(int 5) -> " + Math.abs(5));
+// => abs(int 5) -> 5
+    System.out.println("abs(long -100L) -> " + Math.abs(-100L));
+// => abs(long -100L) -> 100
+    System.out.println("abs(double -3.5) -> " + Math.abs(-3.5));
+// => abs(double -3.5) -> 3.5
+    System.out.println("abs(float -1.25f) -> " + Math.abs(-1.25f));
+// => abs(float -1.25f) -> 1.25
+}
+```
+<!-- /doctest -->
+
+**特殊值与整数最小值溢出**
+
+<!-- doctest java/lang/Math/MathJob015.java#abs-special -->
+```java
+{
+    System.out.println("abs(-0.0) 的倒数 -> " + (1.0 / Math.abs(-0.0)));
+// => abs(-0.0) 的倒数 -> Infinity
+    System.out.println("abs(float -0.0f) 的倒数 -> " + (1.0f / Math.abs(-0.0f)));
+// => abs(float -0.0f) 的倒数 -> Infinity
+    System.out.println("abs(-Infinity) -> " + Math.abs(Double.NEGATIVE_INFINITY));
+// => abs(-Infinity) -> Infinity
+    System.out.println("abs(NaN) -> " + Math.abs(Double.NaN));
+// => abs(NaN) -> NaN
+    System.out.println("abs(Integer.MIN_VALUE) 溢出后仍是负数 -> "
+            + (Math.abs(Integer.MIN_VALUE) == Integer.MIN_VALUE));
+// => abs(Integer.MIN_VALUE) 溢出后仍是负数 -> true
+    System.out.println("abs(Long.MIN_VALUE) 溢出后仍是负数 -> "
+            + (Math.abs(Long.MIN_VALUE) == Long.MIN_VALUE));
+// => abs(Long.MIN_VALUE) 溢出后仍是负数 -> true
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +78,8 @@ the absolute value of the argument
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#acos}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#max-double-double}} —— 取较大值
+- {{Jref java.lang.Math#min-double-double}} —— 取较小值
+- {{Jref java.lang.Math#signum-double}} —— 符号函数
+- {{Jref java.lang.Math#negateExact-int}} —— 溢出时抛异常的取负
 - [`Math`](../index.md) —— 这个类型的全部成员

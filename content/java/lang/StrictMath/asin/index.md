@@ -1,35 +1,59 @@
 ---
 title: asin()
 compat: java.lang.StrictMath#asin
-generated: true
 ---
 
 # asin()
 
-`StrictMath` 的 `asin` 是静态方法，接收 1 个参数，返回 `double`。
+`StrictMath.asin` 返回一个值的反正弦（arcsin），结果位于 `-π/2` 到 `π/2` 之间。
 
 ```java
 public static double asin(double value)
 ```
 
-## 参数
+它是 {{Jref java.lang.StrictMath#sin}} 在区间 `[-π/2, π/2]` 上的反函数。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>正弦值，有效范围是 <code>-1.0</code> 到 <code>1.0</code>；超出范围或为 <code>NaN</code> 时结果为 <code>NaN</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回 `double`，范围 `-π/2` 到 `π/2`。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN`，或绝对值大于 `1` | `NaN` |
+| 零 | 与参数同号的零 |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#asin-basic -->
+```java
+System.out.println("asin(0.0)  -> " + StrictMath.asin(0.0));
+// => asin(0.0)  -> 0.0
+System.out.println("asin(1.0)  -> " + StrictMath.asin(1.0));
+// => asin(1.0)  -> 1.5707963267948966
+System.out.println("asin(-1.0) -> " + StrictMath.asin(-1.0));
+// => asin(-1.0) -> -1.5707963267948966
+```
+<!-- /doctest -->
+
+**超出定义域返回 NaN**
+
+<!-- doctest java/lang/StrictMath/StrictMathJob019.java#asin-domain -->
+```java
+System.out.println("asin(2.0)  -> " + StrictMath.asin(2.0));
+// => asin(2.0)  -> NaN
+System.out.println("asin(-1.5) -> " + StrictMath.asin(-1.5));
+// => asin(-1.5) -> NaN
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +61,7 @@ public static double asin(double value)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#sin}} —— 正弦函数
+- {{Jref java.lang.StrictMath#acos}} —— 反余弦函数
+- {{Jref java.lang.StrictMath#atan}} —— 反正切函数
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

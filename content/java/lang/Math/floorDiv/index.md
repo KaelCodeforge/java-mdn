@@ -1,49 +1,92 @@
 ---
 title: floorDiv()
 compat: java.lang.Math#floorDiv
-generated: true
 ---
 
 # floorDiv()
 
-`Math` 的 `floorDiv` 是静态方法，接收 2 个参数，共 2 个重载。
+返回小于或等于两参数代数商的最大整数，也就是向下取整（向负无穷取整）的整数除法。有 `int` 和 `long` 两个重载。
 
 ```java
 public static int floorDiv(int dividend, int divisor)
 public static long floorDiv(long dividend, long divisor)
 ```
 
-> 规范原文：Returns the largest (closest to positive infinity) int value that is less than or equal to the algebraic quotient. There is one special case, if the dividend is the Integer.MIN_VALUE and the divisor is -1, then integer overflow occurs and the result is equal to the Integer.MIN_VALUE. Normal integer division operates under the round to zero rounding mode (truncation). This operation instead acts un…
-
-> 其余重载：Returns the largest (closest to positive infinity) long value that is less than or equal to the algebraic quotient. There is one special case, if the dividend is the Long.MIN_VALUE and the divisor is -1, then integer overflow occurs and the result is equal to the Long.MIN_VALUE. Normal integer divis…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>dividend</code></dt>
-<dd>the dividend</dd>
+<dd>被除数。</dd>
 <dt><code>divisor</code></dt>
-<dd>the divisor</dd>
+<dd>除数。</dd>
 </dl>
 
 ## 返回值
 
-- the largest (closest to positive infinity) int value that is less than or equal to the algebraic quotient
-- the largest (closest to positive infinity) long value that is less than or equal to the algebraic quotient
+返回小于或等于代数商的最大 `int` / `long` 值。普通的 `/` 向零截断，`floorDiv` 向负无穷取整，因此两参数异号且不能整除时结果不同：
+
+- 两参数同号时与 `/` 结果相同，例如 `floorDiv(4, 3) == 1`、`4 / 3 == 1`。
+- 两参数异号时商会是负数，`floorDiv` 返回小于或等于商的那个更小的整数，例如 `floorDiv(-4, 3) == -2`，而 `-4 / 3 == -1`。
+
+有一个特殊情况：被除数为 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）且除数为 `-1` 时发生整数溢出，结果是 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）。除数为 0 时抛 `ArithmeticException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the divisor y is zero | `ArithmeticException` |
+| 除数 `divisor` 为 0 | `ArithmeticException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**与 `/` 运算符对比**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathJob015.java#floorDiv-basic -->
+```java
+{
+    System.out.println("floorDiv(4, 3) -> " + Math.floorDiv(4, 3) + "，4 / 3 -> " + (4 / 3));
+// => floorDiv(4, 3) -> 1，4 / 3 -> 1
+    System.out.println("floorDiv(-4, 3) -> " + Math.floorDiv(-4, 3) + "，-4 / 3 -> " + (-4 / 3));
+// => floorDiv(-4, 3) -> -2，-4 / 3 -> -1
+    System.out.println("floorDiv(4, -3) -> " + Math.floorDiv(4, -3) + "，4 / -3 -> " + (4 / -3));
+// => floorDiv(4, -3) -> -2，4 / -3 -> -1
+    System.out.println("floorDiv(-4, -3) -> " + Math.floorDiv(-4, -3));
+// => floorDiv(-4, -3) -> 1
+    System.out.println("floorDiv(6, 3) -> " + Math.floorDiv(6, 3));
+// => floorDiv(6, 3) -> 2
+    System.out.println("floorDiv(7L, 2L) -> " + Math.floorDiv(7L, 2L));
+// => floorDiv(7L, 2L) -> 3
+    System.out.println("floorDiv(-7L, 2L) -> " + Math.floorDiv(-7L, 2L));
+// => floorDiv(-7L, 2L) -> -4
+}
+```
+<!-- /doctest -->
+
+**溢出边界与除零**
+
+<!-- doctest java/lang/Math/MathJob015.java#floorDiv-special -->
+```java
+{
+    System.out.println("floorDiv(Integer.MIN_VALUE, -1) 溢出得 MIN_VALUE -> "
+            + (Math.floorDiv(Integer.MIN_VALUE, -1) == Integer.MIN_VALUE));
+// => floorDiv(Integer.MIN_VALUE, -1) 溢出得 MIN_VALUE -> true
+    System.out.println("floorDiv(Long.MIN_VALUE, -1L) 溢出得 MIN_VALUE -> "
+            + (Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE));
+// => floorDiv(Long.MIN_VALUE, -1L) 溢出得 MIN_VALUE -> true
+    try {
+        Math.floorDiv(1, 0);
+    } catch (ArithmeticException ex) {
+        System.out.println("除数为 0 -> " + ex.getClass().getName() + ": " + ex.getMessage());
+// => 除数为 0 -> java.lang.ArithmeticException: / by zero
+    }
+    try {
+        Math.floorDiv(1L, 0L);
+    } catch (ArithmeticException ex) {
+        System.out.println("long 除数为 0 -> " + ex.getClass().getName() + ": " + ex.getMessage());
+// => long 除数为 0 -> java.lang.ArithmeticException: / by zero
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -51,6 +94,6 @@ public static long floorDiv(long dividend, long divisor)
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#floorMod-int-int}} —— 配套的向下取模
+- {{Jref java.lang.Math#floor}} —— 浮点数的向下取整
 - [`Math`](../index.md) —— 这个类型的全部成员

@@ -1,26 +1,21 @@
 ---
 title: setContextClassLoader()
 compat: java.lang.Thread#setContextClassLoader
-generated: true
 ---
 
 # setContextClassLoader()
 
-`Thread` 的 `setContextClassLoader` 是实例方法，接收 1 个参数。
+设置该线程的上下文类加载器（context ClassLoader）。上下文类加载器可以在线程创建时设置，使线程的创建者能够通过 `getContextClassLoader` 为该线程中运行的代码提供合适的类加载器，用来加载类和资源。
 
 ```java
 public void setContextClassLoader(ClassLoader classLoader)
 ```
 
-> 规范原文：Sets the context ClassLoader for this Thread. The context ClassLoader can be set when a thread is created, and allows the creator of the thread to provide the appropriate class loader, through getContextClassLoader, to code running in the thread when loading classes and resources. If a security manager is present, its checkPermission method is invoked with a RuntimePermission("setContextClassLoade…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>classLoader</code></dt>
-<dd>the context ClassLoader for this Thread, or null indicating the system class loader (or, f…</dd>
+<dd>该线程的上下文类加载器；传入 <code>null</code> 表示使用系统类加载器（若不存在则使用引导类加载器）。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +26,26 @@ public void setContextClassLoader(ClassLoader classLoader)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the current thread cannot set the context ClassLoader | `SecurityException` |
+| 当前线程无权设置该线程的上下文类加载器 | `SecurityException` |
+
+存在安全管理器时，会以 `RuntimePermission("setContextClassLoader")` 调用其 `checkPermission` 进行检查。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Thread/ThreadJob022Examples.java#setContextClassLoader-basic -->
+```java
+ClassLoader original = Thread.currentThread().getContextClassLoader();
+Thread clDemo = new Thread(() -> {}, "cl-demo");
+System.out.println("新线程默认继承当前线程的上下文类加载器 -> " + (clDemo.getContextClassLoader() == original));
+// => 新线程默认继承当前线程的上下文类加载器 -> true
+clDemo.setContextClassLoader(null);
+System.out.println("设为 null 后 getContextClassLoader() -> " + clDemo.getContextClassLoader());
+// => 设为 null 后 getContextClassLoader() -> null
+clDemo.setContextClassLoader(original);
+System.out.println("恢复后与原加载器相同 -> " + (clDemo.getContextClassLoader() == original));
+// => 恢复后与原加载器相同 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +53,5 @@ public void setContextClassLoader(ClassLoader classLoader)
 
 ## 参见
 
-- {{Jref java.lang.Thread#activeCount}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Thread#checkAccess}} —— 同类的方法，放在一起看更清楚
-- [`Thread`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Thread#getContextClassLoader}}：读取上下文的类加载器
+- [`Thread`](../index.md)：这个类型的全部成员

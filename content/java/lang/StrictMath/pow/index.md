@@ -1,37 +1,95 @@
 ---
 title: pow()
 compat: java.lang.StrictMath#pow
-generated: true
 ---
 
 # pow()
 
-`StrictMath` 的 `pow` 是静态方法，接收 2 个参数，返回 `double`。
+`StrictMath` 的 **`pow`** 返回第一个参数的第二个参数次幂，即 `value` 的 `other` 次方（a^b）。
 
 ```java
 public static double pow(double value, double other)
 ```
 
-## 参数
+两个参数都是 `double`，返回值也是 `double`。它按 `fdlibm` 算法计算，结果跨平台逐位一致。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，下表列出了完整的规则。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>底数 a。</dd>
 <dt><code>other</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>指数 b。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`。
+返回 `value` 的 `other` 次幂 a^b，类型为 `double`。特殊情况：
+
+| 情况 | 结果 |
+|---|---|
+| `other` 为 `+0.0` 或 `-0.0` | 恒为 `1.0`（包括 `pow(0.0, 0.0)`） |
+| `other` 为 `1.0` | 等于 `value` |
+| `other` 为 `NaN` | `NaN` |
+| `value` 为 `NaN` 且 `other` 非零 | `NaN` |
+| `value` 的绝对值大于 1 且 `other` 为正无穷，或绝对值小于 1 且 `other` 为负无穷 | `+Infinity` |
+| `value` 的绝对值大于 1 且 `other` 为负无穷，或绝对值小于 1 且 `other` 为正无穷 | `+0.0` |
+| `value` 的绝对值为 1 且 `other` 为无穷 | `NaN` |
+| `value` 为正零且 `other` 大于 0，或 `value` 为正无穷且 `other` 小于 0 | `+0.0` |
+| `value` 为正零且 `other` 小于 0，或 `value` 为正无穷且 `other` 大于 0 | `+Infinity` |
+| `value` 为负零，`other` 大于 0 但不是有限奇整数 | `+0.0` |
+| `value` 为负零，`other` 是正有限奇整数 | `-0.0` |
+| `value` 为负零，`other` 小于 0 但不是有限奇整数 | `+Infinity` |
+| `value` 为负零，`other` 是负有限奇整数 | `-Infinity` |
+| `value` 为负无穷，`other` 小于 0 但不是有限奇整数 | `+0.0` |
+| `value` 为负无穷，`other` 是负有限奇整数 | `-0.0` |
+| `value` 为负无穷，`other` 大于 0 但不是有限奇整数 | `+Infinity` |
+| `value` 为负无穷，`other` 是正有限奇整数 | `-Infinity` |
+| 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `pow(-value, other)`，即绝对值的该次幂 |
+| 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `pow(-value, other)` |
+| 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |
+
+表中的“整数”指有限且为 `ceil` 方法不动点的值（等价于 `floor` 的不动点）。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StrictMath/StrictMathLogTrigDemo.java#pow-basic -->
+```java
+System.out.println("StrictMath.pow(2.0, 10.0) -> " + StrictMath.pow(2.0, 10.0));
+// => StrictMath.pow(2.0, 10.0) -> 1024.0
+System.out.println("StrictMath.pow(9.0, 0.5)  -> " + StrictMath.pow(9.0, 0.5));
+// => StrictMath.pow(9.0, 0.5)  -> 3.0
+System.out.println("StrictMath.pow(2.0, -2.0) -> " + StrictMath.pow(2.0, -2.0));
+// => StrictMath.pow(2.0, -2.0) -> 0.25
+System.out.println("StrictMath.pow(10.0, 3.0) -> " + StrictMath.pow(10.0, 3.0));
+// => StrictMath.pow(10.0, 3.0) -> 1000.0
+```
+<!-- /doctest -->
+
+**特殊值与边界**
+
+<!-- doctest java/lang/StrictMath/StrictMathLogTrigDemo.java#pow-special -->
+```java
+System.out.println("StrictMath.pow(2.0, 0.0)  -> " + StrictMath.pow(2.0, 0.0));
+// => StrictMath.pow(2.0, 0.0)  -> 1.0
+System.out.println("StrictMath.pow(0.0, 0.0)  -> " + StrictMath.pow(0.0, 0.0));
+// => StrictMath.pow(0.0, 0.0)  -> 1.0
+System.out.println("StrictMath.pow(-2.0, 3.0) -> " + StrictMath.pow(-2.0, 3.0));
+// => StrictMath.pow(-2.0, 3.0) -> -8.0
+System.out.println("StrictMath.pow(-2.0, 2.0) -> " + StrictMath.pow(-2.0, 2.0));
+// => StrictMath.pow(-2.0, 2.0) -> 4.0
+System.out.println("StrictMath.pow(-2.0, 0.5) -> " + StrictMath.pow(-2.0, 0.5));
+// => StrictMath.pow(-2.0, 0.5) -> NaN
+System.out.println("StrictMath.pow(1.0, Double.POSITIVE_INFINITY) -> " + StrictMath.pow(1.0, Double.POSITIVE_INFINITY));
+// => StrictMath.pow(1.0, Double.POSITIVE_INFINITY) -> NaN
+System.out.println("StrictMath.pow(2.0, Double.POSITIVE_INFINITY) -> " + StrictMath.pow(2.0, Double.POSITIVE_INFINITY));
+// => StrictMath.pow(2.0, Double.POSITIVE_INFINITY) -> Infinity
+System.out.println("StrictMath.pow(0.5, Double.POSITIVE_INFINITY) -> " + StrictMath.pow(0.5, Double.POSITIVE_INFINITY));
+// => StrictMath.pow(0.5, Double.POSITIVE_INFINITY) -> 0.0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +97,7 @@ public static double pow(double value, double other)
 
 ## 参见
 
-- {{Jref java.lang.StrictMath#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StrictMath#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.StrictMath#exp}} —— 以 e 为底的指数
+- {{Jref java.lang.StrictMath#sqrt}} —— 平方根，等价于指数为 `0.5` 的幂（非负底数）
+- {{Jref java.lang.StrictMath#log}} —— 对数，与 `pow` 互为逆运算
 - [`StrictMath`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,47 @@
 ---
 title: getUnicodeLocaleKeys()
 compat: java.util.Locale#getUnicodeLocaleKeys
-generated: true
 ---
 
 # getUnicodeLocaleKeys()
 
-`Locale` 的 `getUnicodeLocaleKeys` 是实例方法，不接收参数，返回 `Set<String>`。
+返回该 `Locale` 定义的 Unicode 区域关键字（Unicode locale keys）集合，没有关键字时返回空集合。
 
 ```java
 public Set<String> getUnicodeLocaleKeys()
 ```
 
-> 规范原文：Returns the set of Unicode locale keys defined by this locale, or the empty set if this locale has none. The returned set is immutable. Keys are all lower case
-
 ## 返回值
 
-The set of Unicode locale keys, or the empty set if this locale has no Unicode locale keywords
+返回 `Set<String>`，元素是两位小写字母 / 数字的关键字（例如 `th-TH-u-nu-thai-ca-buddhist` 里的 `nu`、`ca`）。没有 Unicode 区域关键字或没有扩展时返回空集合。返回的集合不可修改，调用 `add` 会抛 `UnsupportedOperationException`。
 
 ## 示例
 
-<!-- 示例待补 -->
+**读取关键字与空集合**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob015.java#getUnicodeLocaleKeys-basic -->
+```java
+{
+    Locale loc = Locale.forLanguageTag("th-TH-u-nu-thai-ca-buddhist");
+    System.out.println("keys -> " + new TreeSet<>(loc.getUnicodeLocaleKeys()));
+// => keys -> [ca, nu]
+    System.out.println("new Locale(\"en\", \"US\") -> " + Locale.US.getUnicodeLocaleKeys());
+// => new Locale("en", "US") -> []
+    System.out.println("只有属性没有关键字 -> "
+            + Locale.forLanguageTag("en-US-u-attr1").getUnicodeLocaleKeys());
+// => 只有属性没有关键字 -> []
+    Locale built = new Locale.Builder().setLanguage("ja").setUnicodeLocaleKeyword("nu", "fullwide").build();
+    System.out.println("Builder keys -> " + new TreeSet<>(built.getUnicodeLocaleKeys()));
+// => Builder keys -> [nu]
+    try {
+        built.getUnicodeLocaleKeys().add("x");
+    } catch (UnsupportedOperationException ex) {
+        System.out.println("keys 不可修改 -> " + ex.getClass().getName());
+// => keys 不可修改 -> java.lang.UnsupportedOperationException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +49,8 @@ The set of Unicode locale keys, or the empty set if this locale has no Unicode l
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getUnicodeLocaleType}} —— 按关键字取类型值
+- {{Jref java.util.Locale#getUnicodeLocaleAttributes}} —— 扩展里的属性集合
+- {{Jref java.util.Locale#getExtension}} —— 按单字符键取原始扩展串
+- {{Jref java.util.Locale#hasExtensions}} —— 是否带扩展
 - [`Locale`](../index.md) —— 这个类型的全部成员
