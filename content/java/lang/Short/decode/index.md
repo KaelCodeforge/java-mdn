@@ -1,43 +1,72 @@
 ---
 title: decode()
 compat: java.lang.Short#decode
-generated: true
 ---
 
 # decode()
 
-`Short` 的 `decode` 是静态方法，接收 1 个参数，返回 `Short`。
+`Short` 的静态方法 **`decode(String)`** 把字符串解码成 `Short` 对象，能自动识别十进制、十六进制（`0x`、`0X`、`#` 前缀）和八进制（前导 `0`）写法。
 
 ```java
 public static Short decode(String numberString)
 ```
 
-> 规范原文：Decodes a String into a Short. Accepts decimal, hexadecimal, and octal numbers given by the following grammar: &lt;blockquote&gt; &lt;dl&gt; &lt;dt&gt;DecodableString: &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; DecimalNumeral &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0x HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; 0X HexDigits &lt;dd&gt;Sign&lt;sub&gt;opt&lt;/sub&gt; # HexDigits &lt;dd&gt;Sign&…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>numberString</code></dt>
-<dd>the String to decode</dd>
+<dd>要解码的字符串。可带一个 `+` 或 `-` 号，后接十进制数、`0x`/`0X`/`#` 开头的十六进制数，或 `0` 开头的八进制数。</dd>
 </dl>
 
 ## 返回值
 
-a Short object holding the short value represented by nm
+返回 `Short` 对象，保存解码得到的 `short` 值。前缀之后的数字按对应进制解析（十进制 10、十六进制 16、八进制 8）；数字部分必须表示一个非负值，如果整个字符串以 `-` 开头则结果取负。字符串中不允许出现空白字符，数字之间也不接受下划线。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the String does not contain a parsable short | `NumberFormatException` |
+| 字符串无法按上述语法解析（如非法字符、空串、含空白或下划线、进制前缀后没有数字） | `NumberFormatException` |
+| 解析出的数值超出 `short` 范围（例如 `"32768"` 或 `"0x8000"`） | `NumberFormatException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#decode-basic -->
+```java
+System.out.println("decode(\"123\") = " + Short.decode("123"));
+// => decode("123") = 123
+System.out.println("decode(\"0x1F\") = " + Short.decode("0x1F"));
+// => decode("0x1F") = 31
+System.out.println("decode(\"#1F\") = " + Short.decode("#1F"));
+// => decode("#1F") = 31
+System.out.println("decode(\"010\")（八进制） = " + Short.decode("010"));
+// => decode("010")（八进制） = 8
+System.out.println("decode(\"-0x10\") = " + Short.decode("-0x10"));
+// => decode("-0x10") = -16
+System.out.println("decode(\"-32768\") = " + Short.decode("-32768"));
+// => decode("-32768") = -32768
+try {
+    Short.decode("32768");
+} catch (NumberFormatException e) {
+    System.out.println("decode(\"32768\") -> " + e.getClass().getSimpleName());
+// => decode("32768") -> NumberFormatException
+    System.out.println("消息: " + e.getMessage());
+// => 消息: Value 32768 out of range from input 32768
+}
+try {
+    Short.decode("1_0");
+} catch (NumberFormatException e) {
+    System.out.println("decode(\"1_0\") -> " + e.getClass().getSimpleName());
+// => decode("1_0") -> NumberFormatException
+}
+try {
+    Short.decode(" 12");
+} catch (NumberFormatException e) {
+    System.out.println("decode(\" 12\") -> " + e.getClass().getSimpleName());
+// => decode(" 12") -> NumberFormatException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +74,6 @@ a Short object holding the short value represented by nm
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#parseShort}} —— 按指定进制解析为原始 `short`
+- {{Jref java.lang.Short#toString}} —— 转回十进制字符串
 - [`Short`](../index.md) —— 这个类型的全部成员

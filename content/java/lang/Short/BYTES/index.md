@@ -1,28 +1,32 @@
 ---
 title: BYTES
 compat: java.lang.Short#BYTES
-generated: true
 ---
 
 # BYTES
 
-`Short` 的 `BYTES` 字段，类型 `int`，不可变，属于类本身。
+`Short` 的 **`BYTES`** 常量表示一个 `short` 值在二进制补码形式下占用的字节数，值为 `2`（等于 `Short.SIZE / Byte.SIZE`）。
 
 ```java
 public static final int BYTES
 ```
 
-> 规范原文：The number of bits used to represent a short value in two's complement binary form
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，值为 `2`。标记为 `static final`，属于类本身，是编译期常量。一个 `short` 占 16 位，即 `SIZE / 8` 个字节。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#BYTES-basic -->
+```java
+System.out.println("Short.BYTES = " + Short.BYTES);
+// => Short.BYTES = 2
+System.out.println("Short.SIZE  = " + Short.SIZE);
+// => Short.SIZE  = 16
+System.out.println("BYTES * 8 == SIZE: " + (Short.BYTES * 8 == Short.SIZE));
+// => BYTES * 8 == SIZE: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,6 @@ public static final int BYTES
 
 ## 参见
 
-- {{Jref java.lang.Short#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Short#MIN_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Short#SIZE}} —— 位数，`BYTES * 8 == SIZE`
+- {{Jref java.lang.Byte#BYTES}} —— `byte` 的字节数
 - [`Short`](../index.md) —— 这个类型的全部成员

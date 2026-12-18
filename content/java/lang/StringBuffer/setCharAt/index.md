@@ -1,26 +1,25 @@
 ---
 title: setCharAt()
 compat: java.lang.StringBuffer#setCharAt
-generated: true
 ---
 
 # setCharAt()
 
-`StringBuffer` 的 `setCharAt` 是实例方法，接收 2 个参数。
+`StringBuffer` 的 **`setCharAt`** 把指定下标处的字符改成给定的 `ch`：序列其余部分保持不变，只替换 `index` 位置上的那一个 `char`。
 
 ```java
 public void setCharAt(int index, char character)
 ```
 
-## 参数
+`index` 必须大于等于 `0` 且小于 `length()`。方法是原地修改：传入的 `ch` 覆盖原来的字符，序列长度不变。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要修改的字符下标，范围是 <code>0</code> 到 <code>length() - 1</code>。</dd>
 <dt><code>character</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要写入该位置的新字符。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +30,49 @@ public void setCharAt(int index, char character)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `IndexOutOfBoundsException` |
+| `index < 0` 或 `index >= length()` | `IndexOutOfBoundsException`（实际抛出其子类 `StringIndexOutOfBoundsException`） |
 
 ## 示例
 
-<!-- 示例待补 -->
+**原地修改指定位置的字符**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/StringBuffer/StringBufferJob042Core.java#setCharAt-basic -->
+```java
+{
+StringBuffer sb = new StringBuffer("hello");
+sb.setCharAt(0, 'H');
+sb.setCharAt(4, '!');
+System.out.println("修改后 -> " + sb);
+// => 修改后 -> Hell!
+try {
+    sb.setCharAt(5, 'x');
+} catch (IndexOutOfBoundsException ex) {
+    System.out.println("index == length -> " + ex.getClass().getName());
+// => index == length -> java.lang.StringIndexOutOfBoundsException
+}
+
+}
+```
+<!-- /doctest -->
+
+**非法下标的异常**
+
+<!-- doctest java/lang/StringBuffer/StringBufferJob042Core.java#setCharAt-invalid -->
+```java
+{
+StringBuffer sb = new StringBuffer("hi");
+try {
+    sb.setCharAt(-1, 'x');
+} catch (IndexOutOfBoundsException ex) {
+    System.out.println("index < 0 -> " + ex.getClass().getSimpleName());
+// => index < 0 -> StringIndexOutOfBoundsException
+}
+System.out.println("不变 -> " + sb);
+// => 不变 -> hi
+
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +80,7 @@ public void setCharAt(int index, char character)
 
 ## 参见
 
-- {{Jref java.lang.StringBuffer#append-CharSequence}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.StringBuffer#appendCodePoint}} —— 同类的方法，放在一起看更清楚
-- [`StringBuffer`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.StringBuffer#charAt}}：读取指定位置的字符
+- {{Jref java.lang.StringBuffer#deleteCharAt}}：删除指定位置的字符
+- {{Jref java.lang.StringBuffer#replace}}：用字符串替换一段内容
+- [`StringBuffer`](../index.md)：这个类型的全部成员

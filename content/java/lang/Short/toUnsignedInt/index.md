@@ -1,37 +1,43 @@
 ---
 title: toUnsignedInt()
 compat: java.lang.Short#toUnsignedInt
-generated: true
 ---
 
 # toUnsignedInt()
 
-`Short` 的 `toUnsignedInt` 是静态方法，接收 1 个参数，返回 `int`。
+`Short` 的静态方法 **`toUnsignedInt(short)`** 把参数按无符号转换得到 `int`：结果的高 16 位全为 0，低 16 位与参数的位模式相同。
 
 ```java
 public static int toUnsignedInt(short value)
 ```
 
-> 规范原文：Converts the argument to an int by an unsigned conversion. In an unsigned conversion to an int, the high-order 16 bits of the int are zero and the low-order 16 bits are equal to the bits of the short argument. Consequently, zero and positive short values are mapped to a numerically equal int value and negative short values are mapped to an int value equal to the input plus 2&lt;sup&gt;16&lt;/sup&g…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to convert to an unsigned int</dd>
+<dd>要按无符号数转换为 <code>int</code> 的值。</dd>
 </dl>
 
 ## 返回值
 
-the argument converted to int by an unsigned conversion
+返回 `int`。零和正的 `short` 映射为数值相同的 `int`；负的 `short` 映射为原值加 2<sup>16</sup> 的结果，范围落在 `32768` 到 `65535`。例如 `-1` 变成 `65535`，`MIN_VALUE`（`-32768`）变成 `32768`。它等价于 `((int) value) & 0xFFFF`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#toUnsignedInt-basic -->
+```java
+System.out.println("toUnsignedInt((short) -1) = " + Short.toUnsignedInt((short) -1));
+// => toUnsignedInt((short) -1) = 65535
+System.out.println("toUnsignedInt(Short.MIN_VALUE) = " + Short.toUnsignedInt(Short.MIN_VALUE));
+// => toUnsignedInt(Short.MIN_VALUE) = 32768
+System.out.println("toUnsignedInt((short) 32767) = " + Short.toUnsignedInt((short) 32767));
+// => toUnsignedInt((short) 32767) = 32767
+System.out.println("toUnsignedInt((short) 0) = " + Short.toUnsignedInt((short) 0));
+// => toUnsignedInt((short) 0) = 0
+System.out.println("对比普通拓宽 (int) (short) -1 = " + (int) (short) -1);
+// => 对比普通拓宽 (int) (short) -1 = -1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ the argument converted to int by an unsigned conversion
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#toUnsignedLong}} —— 按无符号数转成 `long`
+- {{Jref java.lang.Short#intValue}} —— 按有符号数拓宽为 `int`
 - [`Short`](../index.md) —— 这个类型的全部成员

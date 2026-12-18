@@ -1,28 +1,33 @@
 ---
 title: shortValue()
 compat: java.lang.Short#shortValue
-generated: true
 ---
 
 # shortValue()
 
-`Short` 的 `shortValue` 是实例方法，不接收参数，返回 `short`。
+`Short` 的实例方法 **`shortValue()`** 返回当前对象保存的原始 `short` 值，是自动拆箱的底层方法。
 
 ```java
 public short shortValue()
 ```
 
-> 规范原文：Returns the value of this Short as a short
-
 ## 返回值
 
-返回 `short`。
+返回 `short`，与对象包装的值完全相同，不做任何转换或截断。自动拆箱（把 `Short` 赋给 `short`）调用的就是它。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#shortValue-basic -->
+```java
+Short s = Short.valueOf((short) -12345);
+System.out.println("shortValue() = " + s.shortValue());
+// => shortValue() = -12345
+System.out.println("shortValue() == -12345: " + (s.shortValue() == -12345));
+// => shortValue() == -12345: true
+System.out.println("shortValue() == s（自动拆箱）: " + (s.shortValue() == s));
+// => shortValue() == s（自动拆箱）: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,6 @@ public short shortValue()
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#intValue}} —— 拓宽为 `int`
+- {{Jref java.lang.Short#byteValue}} —— 窄化为 `byte`
 - [`Short`](../index.md) —— 这个类型的全部成员

@@ -1,40 +1,45 @@
 ---
 title: toString()
 compat: java.lang.Short#toString
-generated: true
 ---
 
 # toString()
 
-`Short` 的 `toString` 是实例方法，返回 `String`，共 2 个重载。
+`Short` 的 **`toString`** 把值转为十进制有符号字符串：实例方法输出当前对象的值，静态方法输出指定 `short` 的值。
 
 ```java
 public String toString()
 public static String toString(short value)
 ```
 
-> 规范原文：Returns a String object representing this Short's value. The value is converted to signed decimal representation and returned as a string, exactly as if the short value were given as an argument to the java.lang.Short#toString(short) method
-
-> 其余重载：A constant holding the maximum value a short can have, 2&lt;sup&gt;15&lt;/sup&gt;-1
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要转换的 <code>short</code> 值，仅静态重载使用。</dd>
 </dl>
 
 ## 返回值
 
-a string representation of the value of this object in base 10
+返回 `String`。两个重载都按十进制有符号形式输出，不带前导 `+`，与 `Integer.toString` 的结果一致：实例方法的结果等于 `Short.toString(shortValue())`；静态方法返回一个表示指定 `short` 值的新字符串。字符串拼接（`"值=" + s`）会自动调用实例方法。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#toString-basic -->
+```java
+Short ts = Short.valueOf((short) -123);
+System.out.println("ts.toString() = " + ts.toString());
+// => ts.toString() = -123
+System.out.println("Short.toString((short) 32767) = " + Short.toString((short) 32767));
+// => Short.toString((short) 32767) = 32767
+System.out.println("Short.toString(Short.MIN_VALUE) = " + Short.toString(Short.MIN_VALUE));
+// => Short.toString(Short.MIN_VALUE) = -32768
+System.out.println("Short.toString((short) 0) = " + Short.toString((short) 0));
+// => Short.toString((short) 0) = 0
+System.out.println("字符串拼接自动调用 toString: " + ("值=" + ts));
+// => 字符串拼接自动调用 toString: 值=-123
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -42,6 +47,6 @@ a string representation of the value of this object in base 10
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#parseShort}} —— 反向操作：字符串解析为 `short`
+- {{Jref java.lang.Short#decode}} —— 支持多种进制的解析
 - [`Short`](../index.md) —— 这个类型的全部成员

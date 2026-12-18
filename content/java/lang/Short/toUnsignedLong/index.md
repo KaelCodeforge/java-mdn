@@ -1,37 +1,43 @@
 ---
 title: toUnsignedLong()
 compat: java.lang.Short#toUnsignedLong
-generated: true
 ---
 
 # toUnsignedLong()
 
-`Short` 的 `toUnsignedLong` 是静态方法，接收 1 个参数，返回 `long`。
+`Short` 的静态方法 **`toUnsignedLong(short)`** 把参数按无符号转换得到 `long`：结果的高 48 位全为 0，低 16 位与参数的位模式相同。
 
 ```java
 public static long toUnsignedLong(short value)
 ```
 
-> 规范原文：Converts the argument to a long by an unsigned conversion. In an unsigned conversion to a long, the high-order 48 bits of the long are zero and the low-order 16 bits are equal to the bits of the short argument. Consequently, zero and positive short values are mapped to a numerically equal long value and negative short values are mapped to a long value equal to the input plus 2&lt;sup&gt;16&lt;/sup…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the value to convert to an unsigned long</dd>
+<dd>要按无符号数转换为 <code>long</code> 的值。</dd>
 </dl>
 
 ## 返回值
 
-the argument converted to long by an unsigned conversion
+返回 `long`。零和正的 `short` 映射为数值相同的 `long`；负的 `short` 映射为原值加 2<sup>16</sup> 的结果，范围落在 `32768L` 到 `65535L`。例如 `-1` 变成 `65535L`，`MIN_VALUE`（`-32768`）变成 `32768L`。它等价于 `((long) value) & 0xFFFFL`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#toUnsignedLong-basic -->
+```java
+System.out.println("toUnsignedLong((short) -1) = " + Short.toUnsignedLong((short) -1));
+// => toUnsignedLong((short) -1) = 65535
+System.out.println("toUnsignedLong(Short.MIN_VALUE) = " + Short.toUnsignedLong(Short.MIN_VALUE));
+// => toUnsignedLong(Short.MIN_VALUE) = 32768
+System.out.println("toUnsignedLong((short) 32767) = " + Short.toUnsignedLong((short) 32767));
+// => toUnsignedLong((short) 32767) = 32767
+System.out.println("结果类型: " + ((Object) Short.toUnsignedLong((short) -1)).getClass().getSimpleName());
+// => 结果类型: Long
+System.out.println("等于 value & 0xFFFFL: " + (Short.toUnsignedLong((short) -1) == ((short) -1 & 0xFFFFL)));
+// => 等于 value & 0xFFFFL: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ the argument converted to long by an unsigned conversion
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#toUnsignedInt}} —— 按无符号数转成 `int`
+- {{Jref java.lang.Short#longValue}} —— 按有符号数拓宽为 `long`
 - [`Short`](../index.md) —— 这个类型的全部成员

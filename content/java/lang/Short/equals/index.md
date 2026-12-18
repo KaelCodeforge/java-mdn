@@ -1,37 +1,48 @@
 ---
 title: equals()
 compat: java.lang.Short#equals
-generated: true
 ---
 
 # equals()
 
-`Short` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Short` 的 **`equals(Object)`** 比较当前对象与指定对象：当且仅当参数不为 `null`、且是一个数值相同的 `Short` 对象时返回 `true`。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares this object to the specified object. The result is true if and only if the argument is not null and is a Short object that contains the same short value as this object
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the object to compare with</dd>
+<dd>要与之比较的对象。</dd>
 </dl>
 
 ## 返回值
 
-true if the objects are the same; false otherwise
+参数是 `Short` 且保存的 `short` 值与当前对象相等时返回 `true`；参数为 `null`、是其他类型（包括 `Integer` 等其它包装类）或数值不同时返回 `false`。比较的是数值，因此 `new Short((short) 5)` 与另一个 `new Short((short) 5)` 也相等。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#equals-basic -->
+```java
+Short a = new Short((short) 5);
+Short b = new Short((short) 5);
+Short c = new Short((short) 6);
+System.out.println("a.equals(b) = " + a.equals(b));
+// => a.equals(b) = true
+System.out.println("a.equals(c) = " + a.equals(c));
+// => a.equals(c) = false
+System.out.println("a.equals(null) = " + a.equals(null));
+// => a.equals(null) = false
+System.out.println("a.equals(Integer.valueOf(5)) = " + a.equals(Integer.valueOf(5)));
+// => a.equals(Integer.valueOf(5)) = false
+System.out.println("a.equals(\"5\") = " + a.equals("5"));
+// => a.equals("5") = false
+System.out.println("a == b: " + (a == b));
+// => a == b: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +50,6 @@ true if the objects are the same; false otherwise
 
 ## 参见
 
-- {{Jref java.lang.Short#byteValue}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Short#compare}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Short#hashCode}} —— 与 `equals` 配套的哈希值
+- {{Jref java.lang.Short#compareTo}} —— 需要大小关系时用它
 - [`Short`](../index.md) —— 这个类型的全部成员

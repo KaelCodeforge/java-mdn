@@ -1,28 +1,39 @@
 ---
 title: MIN_VALUE
 compat: java.lang.Short#MIN_VALUE
-generated: true
 ---
 
 # MIN_VALUE
 
-`Short` 的 `MIN_VALUE` 字段，类型 `short`，不可变，属于类本身。
+`Short` 的 **`MIN_VALUE`** 常量保存 `short` 能表示的最小值，即 -2<sup>15</sup>，等于 `-32768`。
 
 ```java
 public static final short MIN_VALUE
 ```
 
-> 规范原文：The Short class wraps a value of primitive type short in an object. An object of type Short contains a single field whose type is short. In addition, this class provides several methods for converting a short to a String and a String to a short, as well as other constants and methods useful when dealing with a short
-
 ## 字段值
 
-类型 `short`。标记为 `final`，赋值后不再改变。
+类型 `short`，值为 `-32768`。标记为 `static final`，属于类本身，是编译期常量。它比正数一侧的绝对值大 1：`-32768` 没有对应的正 `short` 值。
+
+`short` 的算术会回绕：`MIN_VALUE - 1` 以 `int` 计算得到 `-32769`，强转回 `short` 后变成 `MAX_VALUE`。由于 `Math.abs` 接收 `int`，`Math.abs((int) MIN_VALUE)` 得到 `32768`，再强转回 `short` 仍是 `-32768`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#MIN_VALUE-basic -->
+```java
+System.out.println("Short.MIN_VALUE = " + Short.MIN_VALUE);
+// => Short.MIN_VALUE = -32768
+short wrappedMin = (short) (Short.MIN_VALUE - 1);
+System.out.println("(short) (MIN_VALUE - 1) = " + wrappedMin);
+// => (short) (MIN_VALUE - 1) = 32767
+System.out.println("回绕后等于 MAX_VALUE: " + (wrappedMin == Short.MAX_VALUE));
+// => 回绕后等于 MAX_VALUE: true
+System.out.println("Math.abs((int) MIN_VALUE) = " + Math.abs((int) Short.MIN_VALUE));
+// => Math.abs((int) MIN_VALUE) = 32768
+System.out.println("(short) Math.abs(MIN_VALUE) = " + (short) Math.abs(Short.MIN_VALUE));
+// => (short) Math.abs(MIN_VALUE) = -32768
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ public static final short MIN_VALUE
 
 ## 参见
 
-- {{Jref java.lang.Short#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Short#MAX_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Short#MAX_VALUE}} —— `short` 的最大值
+- {{Jref java.lang.Short#toUnsignedInt}} —— 把 `MIN_VALUE` 按无符号数解释
 - [`Short`](../index.md) —— 这个类型的全部成员

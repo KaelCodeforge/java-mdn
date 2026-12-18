@@ -1,28 +1,35 @@
 ---
 title: MAX_VALUE
 compat: java.lang.Short#MAX_VALUE
-generated: true
 ---
 
 # MAX_VALUE
 
-`Short` 的 `MAX_VALUE` 字段，类型 `short`，不可变，属于类本身。
+`Short` 的 **`MAX_VALUE`** 常量保存 `short` 能表示的最大值，即 2<sup>15</sup> - 1，等于 `32767`。
 
 ```java
 public static final short MAX_VALUE
 ```
 
-> 规范原文：The Short class wraps a value of primitive type short in an object. An object of type Short contains a single field whose type is short. In addition, this class provides several methods for converting a short to a String and a String to a short, as well as other constants and methods useful when dealing with a short
-
 ## 字段值
 
-类型 `short`。标记为 `final`，赋值后不再改变。
+类型 `short`，值为 `32767`。标记为 `static final`，属于类本身，是编译期常量。它与 {{Jref java.lang.Short#MIN_VALUE}} 一起界定了 `short` 的取值范围 `-32768` 到 `32767`。
+
+`short` 的算术会回绕：`MAX_VALUE + 1` 以 `int` 计算得到 `32768`，强转回 `short` 后变成 `MIN_VALUE`，不抛异常。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Short/ShortJob046.java#MAX_VALUE-basic -->
+```java
+System.out.println("Short.MAX_VALUE = " + Short.MAX_VALUE);
+// => Short.MAX_VALUE = 32767
+short wrappedMax = (short) (Short.MAX_VALUE + 1);
+System.out.println("(short) (MAX_VALUE + 1) = " + wrappedMax);
+// => (short) (MAX_VALUE + 1) = -32768
+System.out.println("回绕后等于 MIN_VALUE: " + (wrappedMax == Short.MIN_VALUE));
+// => 回绕后等于 MIN_VALUE: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,6 @@ public static final short MAX_VALUE
 
 ## 参见
 
-- {{Jref java.lang.Short#BYTES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.lang.Short#MIN_VALUE}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.lang.Short#MIN_VALUE}} —— `short` 的最小值
+- {{Jref java.lang.Short#SIZE}} —— 位数
 - [`Short`](../index.md) —— 这个类型的全部成员
