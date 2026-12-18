@@ -1,12 +1,11 @@
 ---
 title: isAlive()
 compat: java.lang.ProcessHandle#isAlive
-generated: true
 ---
 
 # isAlive()
 
-`ProcessHandle` 的 `isAlive` 是实例方法，不接收参数，返回 `boolean`。
+`ProcessHandle` 的 **`isAlive`** 判断该 `ProcessHandle` 所代表的进程是否仍然存活。
 
 ```java
 public abstract boolean isAlive()
@@ -14,13 +13,25 @@ public abstract boolean isAlive()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：进程尚未终止时返回 `true`，否则返回 `false`。
+
+进程终止的判定与实现及操作系统相关；只要进程 ID 仍然有效，进程就被视为存活。进程可能在检查之后立刻终止，因此不要把返回值当作长期保证。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#isAlive -->
+```java
+ProcessHandle selfAlive = ProcessHandle.current();
+System.out.println("当前进程 isAlive() -> " + selfAlive.isAlive());
+// => 当前进程 isAlive() -> true
+Process finishedProcess = new ProcessBuilder("/bin/echo", "done").start();
+finishedProcess.waitFor();
+System.out.println("已结束进程 isAlive() -> " + finishedProcess.toHandle().isAlive());
+// => 已结束进程 isAlive() -> false
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+进程状态会异步变化；刚调用 `destroy` 之后 `isAlive()` 可能仍短暂返回 `true`，别把它当成立即完成的确认。
 
 ## 版本兼容性
 
@@ -28,6 +39,7 @@ public abstract boolean isAlive()
 
 ## 参见
 
-- {{Jref java.lang.ProcessHandle#allProcesses}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ProcessHandle#children}} —— 同类的方法，放在一起看更清楚
-- [`ProcessHandle`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ProcessHandle#onExit}}：真正等待进程终止
+- {{Jref java.lang.ProcessHandle#destroy}} / {{Jref java.lang.ProcessHandle#destroyForcibly}}：请求终止进程
+- {{Jref java.lang.ProcessHandle#pid}}：进程 ID；只要 ID 有效就视为存活
+- [`ProcessHandle`](../index.md) —— 这个接口的全部成员

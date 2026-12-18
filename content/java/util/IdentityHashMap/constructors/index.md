@@ -1,12 +1,11 @@
 ---
 title: IdentityHashMap(...)
 compat: java.util.IdentityHashMap#constructors
-generated: true
 ---
 
 # IdentityHashMap(...)
 
-`IdentityHashMap` 的构造器重载组，共 3 个重载，参数形状见下面的签名块。
+创建空的或带初始内容的 `IdentityHashMap`。有三个重载：无参构造器用默认的期望最大容量（21）；带 `int` 的构造器指定期望最大容量；带 `Map` 的构造器把另一个 map 的键值映射复制进来。
 
 ```java
 public IdentityHashMap()
@@ -14,19 +13,15 @@ public IdentityHashMap(java.util.Map<? extends K, ? extends V> map)
 public IdentityHashMap(int expectedMaximumSize)
 ```
 
-> 规范原文：Constructs a new, empty identity hash map with a default expected maximum size (21)
-
-> 其余重载：Constructs a new, empty map with the specified expected maximum size. Putting more than the expected number of key-value mappings into the map may cause the internal data structure to grow, which may be somewhat time-consuming
+传入的期望最大容量只是性能调优参数，不影响语义：内部会据此决定哈希表初始的桶数。如果之后放入的键值映射数明显超过期望最大容量，桶数会增加（再哈希）。在已有 map 上构造时，传入 map 中的键引用会被直接使用，不会复制键或值对象。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>map</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要复制进新 map 的键值映射所在的 map。复制的是键和值的引用，不是对象本身。</dd>
 <dt><code>expectedMaximumSize</code></dt>
-<dd>the expected maximum size of the map</dd>
+<dd>map 预期最多持有的键值映射数量。取值只是性能提示，可以小于实际要放入的条目数。</dd>
 </dl>
 
 ## 返回值
@@ -37,13 +32,38 @@ public IdentityHashMap(int expectedMaximumSize)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if expectedMaxSize is negative | `IllegalArgumentException` |
+| `expectedMaximumSize` 为负数 | `IllegalArgumentException` |
+| 传入的 `map` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#constructors -->
+```java
+IdentityHashMap<String, String> empty = new IdentityHashMap<String, String>();
+System.out.println("构造器默认 size: " + empty.size());
+// => 构造器默认 size: 0
+IdentityHashMap<String, String> sized = new IdentityHashMap<String, String>(64);
+System.out.println("指定期望容量 size: " + sized.size());
+// => 指定期望容量 size: 0
+Map<String, String> src = new HashMap<String, String>();
+src.put("k", "v");
+IdentityHashMap<String, String> copied = new IdentityHashMap<String, String>(src);
+System.out.println("从 Map 构造 size: " + copied.size());
+// => 从 Map 构造 size: 1
+try {
+    new IdentityHashMap<String, String>(-1);
+} catch (IllegalArgumentException e) {
+    System.out.println("负数容量抛: " + e.getClass().getSimpleName() + "，消息 " + e.getMessage());
+// => 负数容量抛: IllegalArgumentException，消息 expectedMaxSize is negative: -1
+}
+try {
+    new IdentityHashMap<String, String>((Map<String, String>) null);
+} catch (NullPointerException e) {
+    System.out.println("null map 抛: " + e.getClass().getSimpleName());
+// => null map 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -51,6 +71,6 @@ public IdentityHashMap(int expectedMaximumSize)
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#put}}：向新建的 map 放入键值
+- {{Jref java.util.IdentityHashMap#putAll}}：批量复制另一个 map 的映射
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

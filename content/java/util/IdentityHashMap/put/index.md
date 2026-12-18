@@ -1,39 +1,46 @@
 ---
 title: put()
 compat: java.util.IdentityHashMap#put
-generated: true
 ---
 
 # put()
 
-`IdentityHashMap` 的 `put` 是实例方法，接收 2 个参数，返回 `V`。
+在 identity hash map 中把指定值与指定键关联。如果 map 此前已经包含该键的映射（键按引用相等判断），旧值会被替换。内容相等但引用不同的另一个对象会被当作不同的键，各自保存一条映射。
 
 ```java
 public V put(K key, V value)
 ```
 
-> 规范原文：Associates the specified value with the specified key in this identity hash map. If the map previously contained a mapping for the key, the old value is replaced
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>the key with which the specified value is to be associated</dd>
+<dd>与指定值关联的键；按对象身份（==）与已有键比较。</dd>
 <dt><code>value</code></dt>
-<dd>the value to be associated with the specified key</dd>
+<dd>与指定键关联的值。</dd>
 </dl>
 
 ## 返回值
 
-the previous value associated with key, or null if there was no mapping for key. (A null return can also indicate that the map previously associated null with key.)
+返回该键此前关联的值；如果此前没有该键的映射则返回 `null`。返回 `null` 也可能表示该键此前被显式映射到 `null`。返回的是值引用本身，不做复制。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#put -->
+```java
+String p1 = new String("a");
+String p2 = new String("a");
+IdentityHashMap<String, String> putMap = new IdentityHashMap<String, String>();
+System.out.println("首次 put 返回: " + putMap.put(p1, "1"));
+// => 首次 put 返回: null
+System.out.println("同引用再 put 返回旧值: " + putMap.put(p1, "2"));
+// => 同引用再 put 返回旧值: 1
+System.out.println("相等但不同引用 put 返回: " + putMap.put(p2, "3"));
+// => 相等但不同引用 put 返回: null
+System.out.println("size: " + putMap.size() + ", p1 -> " + putMap.get(p1) + ", p2 -> " + putMap.get(p2));
+// => size: 2, p1 -> 2, p2 -> 3
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -41,6 +48,6 @@ the previous value associated with key, or null if there was no mapping for key.
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#get}}：按键取值
+- {{Jref java.util.IdentityHashMap#remove}}：移除键的映射并返回旧值
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

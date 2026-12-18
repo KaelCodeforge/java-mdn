@@ -1,12 +1,11 @@
 ---
 title: putAll()
 compat: java.util.IdentityHashMap#putAll
-generated: true
 ---
 
 # putAll()
 
-`IdentityHashMap` 的 `putAll` 是实例方法，接收 1 个参数。
+把指定 map 中的所有键值映射复制到当前 map。当前 map 中与参数 map 键引用相同的那些映射会被参数里的值替换；只复制键和值的引用，不复制对象本身。
 
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
@@ -14,22 +13,41 @@ public void putAll(java.util.Map<? extends K, ? extends V> map)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>map</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要复制进当前 map 的键值映射所在的 map。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的 `map` 为 `null` | `NullPointerException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#put-all -->
+```java
+String pk = new String("k");
+Map<String, String> source = new HashMap<String, String>();
+source.put(pk, "from-src");
+IdentityHashMap<String, String> target = new IdentityHashMap<String, String>();
+target.put(pk, "old");
+target.putAll(source);
+System.out.println("同引用键被覆盖: " + target.get(pk) + ", size: " + target.size());
+// => 同引用键被覆盖: from-src, size: 1
+try {
+    target.putAll(null);
+} catch (NullPointerException e) {
+    System.out.println("null map 抛: " + e.getClass().getSimpleName());
+// => null map 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +55,6 @@ public void putAll(java.util.Map<? extends K, ? extends V> map)
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#put}}：写入单个键值映射
+- {{Jref java.util.IdentityHashMap#IdentityHashMap}}：从已有 map 构造新的 identity hash map
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

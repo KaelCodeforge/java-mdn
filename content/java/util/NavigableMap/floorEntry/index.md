@@ -1,12 +1,11 @@
 ---
 title: floorEntry()
 compat: java.util.NavigableMap#floorEntry
-generated: true
 ---
 
 # floorEntry()
 
-`NavigableMap` 的 `floorEntry` 是实例方法，接收 1 个参数，返回 `Map.Entry<K, V>`。
+`NavigableMap` 的 **`floorEntry`** 返回与「小于或等于给定键的最大键」关联的键值对条目；没有这样的键时返回 `null`。
 
 ```java
 public abstract Map.Entry<K, V> floorEntry(K key)
@@ -14,22 +13,37 @@ public abstract Map.Entry<K, V> floorEntry(K key)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>搜索目标键。它不必存在于 map 中，方法按 map 的排序规则向下查找。</dd>
 </dl>
-
 ## 返回值
 
-返回 `Map.Entry<K, V>`。
+返回键 `<= key` 的最大键对应的 `Map.Entry<K, V>`；没有这样的键时返回 `null`。键恰好等于 `key` 时返回该键自己的条目。
 
+条目是映射在产生那一刻的快照，通常不支持 `Entry.setValue`；要修改映射请直接调用 `put`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的键无法与 map 中的键比较 | `ClassCastException` |
+| 指定的键为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/NavigableMap/NavigableMapJob059.java#floorEntry -->
+```java
+NavigableMap<Integer, String> mapFloorEntry = sample();
+System.out.println("floorEntry(25) -> " + mapFloorEntry.floorEntry(25));
+// => floorEntry(25) -> 20=b
+System.out.println("floorEntry(20) -> " + mapFloorEntry.floorEntry(20));
+// => floorEntry(20) -> 20=b
+System.out.println("floorEntry(5) -> " + mapFloorEntry.floorEntry(5));
+// => floorEntry(5) -> null
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`floorEntry(25)` 向下取到 `20=b`；它允许键相等，严格小于给定键的最大条目见 {{Jref java.util.NavigableMap#lowerEntry}}，向大的一侧找见 {{Jref java.util.NavigableMap#ceilingEntry}}。
 
 ## 版本兼容性
 
@@ -37,6 +51,7 @@ public abstract Map.Entry<K, V> floorEntry(K key)
 
 ## 参见
 
-- {{Jref java.util.NavigableMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
-- [`NavigableMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableMap#floorKey}}：只返回键，不返回键值对
+- {{Jref java.util.NavigableMap#lowerEntry}}：严格小于给定键的最大条目
+- {{Jref java.util.NavigableMap#ceilingEntry}}：大于或等于给定键的最小条目
+- [`NavigableMap`](../index.md) —— 这个接口的全部成员

@@ -1,18 +1,19 @@
 ---
 title: runFinalization()
 compat: java.lang.Runtime#runFinalization
-generated: true
 ---
 
 # runFinalization()
 
-`Runtime` 的 `runFinalization` 是实例方法，不接收参数。
+`Runtime` 的 **`runFinalization()`** 运行任何等待终结的对象的终结方法（`finalize`）。
 
 ```java
 public void runFinalization()
 ```
 
-> 规范原文：Runs the finalization methods of any objects pending finalization. Calling this method suggests that the Java virtual machine expend effort toward running the finalize methods of objects that have been found to be discarded but whose finalize methods have not yet been run. When control returns from the method call, the virtual machine has made a best effort to complete all outstanding finalization…
+调用本方法**建议** Java 虚拟机投入精力去运行那些已经被判定为可丢弃、但 `finalize` 方法尚未运行的对象。当方法返回时，虚拟机已经尽力完成所有未决的终结。即使不显式调用，虚拟机也会在需要时由单独的线程自动执行终结过程。
+
+`System.runFinalization()` 是调用本方法的常规便捷方式。`finalize` 机制已被废弃，新代码不应依赖它来释放资源，应使用 `try-with-resources` 或显式关闭。
 
 ## 返回值
 
@@ -20,9 +21,16 @@ public void runFinalization()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Runtime/RuntimeJob056.java#runFinalization-basic -->
+```java
+Runtime finRuntime = Runtime.getRuntime();
+finRuntime.runFinalization();
+System.out.println("runFinalization() 调用完成");
+// => runFinalization() 调用完成
+System.out.println("调用后 freeMemory() 非负 -> " + (finRuntime.freeMemory() >= 0));
+// => 调用后 freeMemory() 非负 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ public void runFinalization()
 
 ## 参见
 
-- {{Jref java.lang.Runtime#addShutdownHook}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Runtime#availableProcessors}} —— 同类的方法，放在一起看更清楚
-- [`Runtime`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Runtime#gc}}：建议运行垃圾回收器
+- {{Jref java.lang.Runtime#runFinalizersOnExit}}：控制退出时是否运行 finalizer（已废弃）
+- [`Runtime`](../index.md)：这个类型的全部成员

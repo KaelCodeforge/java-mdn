@@ -1,30 +1,34 @@
 ---
 title: stream()
 compat: java.util.Collection#stream
-generated: true
 ---
 
 # stream()
 
-转成顺序流，接着写 filter/map 这些操作
-
-`Collection` 的 `stream` 是实例方法，不接收参数，返回 `Stream<E>`。
+返回以当前集合为源的一个顺序 `Stream`。
 
 ```java
 public Stream<E> stream()
 ```
 
-> 规范原文：Returns a sequential Stream with this collection as its source. This method should be overridden when the #spliterator() method cannot return a spliterator that is IMMUTABLE, CONCURRENT, or late-binding. (See #spliterator() for details.)
+当 `spliterator()` 无法返回 `IMMUTABLE`、`CONCURRENT` 或**延迟绑定**的 spliterator 时，应当覆写这个方法（细节见 `spliterator()`）。默认实现从集合的 `Spliterator` 创建一个顺序流。
 
 ## 返回值
 
-a sequential Stream over the elements in this collection
+返回以这个集合元素为源、可能按集合迭代顺序处理的顺序 `Stream<E>`。流是惰性的，中途修改集合会影响终止操作看到的内容（取决于 spliterator 的绑定策略）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#stream -->
+```java
+Collection<String> src = Arrays.asList("a", "b", "c");
+List<String> upper = src.stream().map(String::toUpperCase).collect(Collectors.toList());
+System.out.println("stream map: " + upper);
+// => stream map: [A, B, C]
+System.out.println("stream filter count: " + src.stream().filter(s -> s.compareTo("b") > 0).count());
+// => stream filter count: 1
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -32,6 +36,6 @@ a sequential Stream over the elements in this collection
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#parallelStream}}：可能并行的流
+- {{Jref java.util.Collection#spliterator}}：流底层使用的可切分迭代器
+- [`Collection`](../index.md)：这个接口的全部成员

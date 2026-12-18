@@ -1,12 +1,11 @@
 ---
 title: ceilingKey()
 compat: java.util.NavigableMap#ceilingKey
-generated: true
 ---
 
 # ceilingKey()
 
-`NavigableMap` 的 `ceilingKey` 是实例方法，接收 1 个参数，返回 `K`。
+`NavigableMap` 的 **`ceilingKey`** 返回大于或等于给定键的最小键；没有这样的键时返回 `null`。
 
 ```java
 public abstract K ceilingKey(K key)
@@ -14,22 +13,35 @@ public abstract K ceilingKey(K key)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>搜索目标键。它不必存在于 map 中，方法按 map 的排序规则查找大于或等于它的最小键。</dd>
 </dl>
-
 ## 返回值
 
-返回 `K`。
+返回类型为 `K` 的键本身（不是 `Map.Entry`），即 map 中 `>= key` 的最小键；不存在这样的键时返回 `null`。`key` 本身就在 map 中时返回该键。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的键无法与 map 中的键比较 | `ClassCastException` |
+| 指定的键为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/NavigableMap/NavigableMapJob059.java#ceilingKey -->
+```java
+NavigableMap<Integer, String> mapCeilingKey = sample();
+System.out.println("ceilingKey(25) -> " + mapCeilingKey.ceilingKey(25));
+// => ceilingKey(25) -> 30
+System.out.println("ceilingKey(30) -> " + mapCeilingKey.ceilingKey(30));
+// => ceilingKey(30) -> 30
+System.out.println("ceilingKey(50) -> " + mapCeilingKey.ceilingKey(50));
+// => ceilingKey(50) -> null
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+只要键、不要值时用本方法；查找规则与 {{Jref java.util.NavigableMap#ceilingEntry}} 相同。
 
 ## 版本兼容性
 
@@ -37,6 +49,7 @@ public abstract K ceilingKey(K key)
 
 ## 参见
 
-- {{Jref java.util.NavigableMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableMap#descendingKeySet}} —— 同类的方法，放在一起看更清楚
-- [`NavigableMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableMap#ceilingEntry}}：返回对应条目与值
+- {{Jref java.util.NavigableMap#higherKey}}：严格大于给定键的最小键
+- {{Jref java.util.NavigableMap#floorKey}}：小于或等于给定键的最大键
+- [`NavigableMap`](../index.md) —— 这个接口的全部成员

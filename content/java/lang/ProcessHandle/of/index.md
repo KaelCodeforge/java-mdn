@@ -1,43 +1,49 @@
 ---
 title: of()
 compat: java.lang.ProcessHandle#of
-generated: true
 ---
 
 # of()
 
-`ProcessHandle` 的 `of` 是静态方法，接收 1 个参数，返回 `Optional<ProcessHandle>`。
+`ProcessHandle` 的 **`of`** 按本机进程 ID 查找已存在的进程，返回包含其 `ProcessHandle` 的 `Optional`；进程不存在时返回空 `Optional`。
 
 ```java
 public static Optional<ProcessHandle> of(long value)
 ```
 
-> 规范原文：Returns the native process ID of the process. The native process ID is an identification number that the operating system assigns to the process. The operating system may reuse the process ID after a process terminates. Use equals or compareTo to compare ProcessHandles
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要查找的本机进程 ID（操作系统赋予进程的编号）。</dd>
 </dl>
-
 ## 返回值
 
-the native process ID of the process
+返回 `Optional<ProcessHandle>`：给定 pid 对应的进程存在时包含代表它的句柄，不存在时为空 `Optional`（不抛异常）。
+
+进程可能随时退出或被复用，查到的句柄不代表进程会一直存活；可再用 {{Jref java.lang.ProcessHandle#isAlive}} 检查。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the implementation does not support this operation | `UnsupportedOperationException` |
-
+| 实现不支持此操作 | `UnsupportedOperationException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#of -->
+```java
+long currentPid = ProcessHandle.current().pid();
+Optional<ProcessHandle> foundByPid = ProcessHandle.of(currentPid);
+System.out.println("of(当前 pid) 非空 -> " + foundByPid.isPresent());
+// => of(当前 pid) 非空 -> true
+System.out.println("of 返回的句柄 pid 一致 -> " + (foundByPid.get().pid() == currentPid));
+// => of 返回的句柄 pid 一致 -> true
+System.out.println("of(Long.MAX_VALUE) 为空 -> " + !ProcessHandle.of(Long.MAX_VALUE).isPresent());
+// => of(Long.MAX_VALUE) 为空 -> true
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`of` 只按 pid 查找，不会创建进程；当前进程自己的 pid 也能查到。不存在的进程返回 `Optional.empty()`，而不是 `null`。
 
 ## 版本兼容性
 
@@ -45,6 +51,7 @@ the native process ID of the process
 
 ## 参见
 
-- {{Jref java.lang.ProcessHandle#allProcesses}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ProcessHandle#children}} —— 同类的方法，放在一起看更清楚
-- [`ProcessHandle`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ProcessHandle#pid}}：从句柄取回 pid
+- {{Jref java.lang.ProcessHandle#current}}：直接取得当前进程的句柄
+- {{Jref java.lang.ProcessHandle#allProcesses}}：枚举当前可见的全部进程
+- [`ProcessHandle`](../index.md) —— 这个接口的全部成员

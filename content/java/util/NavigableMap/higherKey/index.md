@@ -1,12 +1,11 @@
 ---
 title: higherKey()
 compat: java.util.NavigableMap#higherKey
-generated: true
 ---
 
 # higherKey()
 
-`NavigableMap` 的 `higherKey` 是实例方法，接收 1 个参数，返回 `K`。
+`NavigableMap` 的 **`higherKey`** 返回严格大于给定键的最小键；没有这样的键时返回 `null`。
 
 ```java
 public abstract K higherKey(K key)
@@ -14,22 +13,35 @@ public abstract K higherKey(K key)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>搜索目标键。它不必存在于 map 中，方法按 map 的排序规则查找严格大于它的最小键。</dd>
 </dl>
-
 ## 返回值
 
-返回 `K`。
+返回类型为 `K` 的键本身，即 map 中 `> key` 的最小键；没有这样的键时返回 `null`。`key` 本身存在于 map 中时也会被跳过。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的键无法与 map 中的键比较 | `ClassCastException` |
+| 指定的键为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/NavigableMap/NavigableMapJob059.java#higherKey -->
+```java
+NavigableMap<Integer, String> mapHigherKey = sample();
+System.out.println("higherKey(25) -> " + mapHigherKey.higherKey(25));
+// => higherKey(25) -> 30
+System.out.println("higherKey(30) -> " + mapHigherKey.higherKey(30));
+// => higherKey(30) -> 40
+System.out.println("higherKey(40) -> " + mapHigherKey.higherKey(40));
+// => higherKey(40) -> null
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+只取键、不取值时用本方法；查找规则与 {{Jref java.util.NavigableMap#higherEntry}} 相同。
 
 ## 版本兼容性
 
@@ -37,6 +49,7 @@ public abstract K higherKey(K key)
 
 ## 参见
 
-- {{Jref java.util.NavigableMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
-- [`NavigableMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableMap#higherEntry}}：返回对应条目与值
+- {{Jref java.util.NavigableMap#ceilingKey}}：大于或等于给定键的最小键
+- {{Jref java.util.NavigableMap#lowerKey}}：严格小于给定键的最大键
+- [`NavigableMap`](../index.md) —— 这个接口的全部成员

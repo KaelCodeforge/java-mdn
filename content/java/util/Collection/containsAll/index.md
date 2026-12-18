@@ -1,14 +1,11 @@
 ---
 title: containsAll()
 compat: java.util.Collection#containsAll
-generated: true
 ---
 
 # containsAll()
 
-判断另一个集合的元素是不是全在里面
-
-`Collection` 的 `containsAll` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断这个集合是否包含指定集合中的全部元素。对参数集合里的每个元素，都相当于调用一次 `contains`。
 
 ```java
 public abstract boolean containsAll(java.util.Collection<?> collection)
@@ -16,22 +13,39 @@ public abstract boolean containsAll(java.util.Collection<?> collection)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要检查是否被当前集合全部包含的集合。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+当前集合包含指定集合里的所有元素时返回 `true`，否则返回 `false`。指定集合为空时返回 `true`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定集合中有一个或多个元素的类型与当前集合不兼容（可选行为） | `ClassCastException` |
+| 指定集合包含 `null` 元素而当前集合不允许 `null`（可选行为），或指定集合本身为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#contains-all -->
+```java
+Collection<String> all = new ArrayList<String>(Arrays.asList("a", "b", "c"));
+System.out.println("containsAll [a, c]: " + all.containsAll(Arrays.asList("a", "c")));
+// => containsAll [a, c]: true
+System.out.println("containsAll [a, z]: " + all.containsAll(Arrays.asList("a", "z")));
+// => containsAll [a, z]: false
+try {
+    all.containsAll(null);
+} catch (NullPointerException e) {
+    System.out.println("参数为 null 抛: " + e.getClass().getSimpleName());
+// => 参数为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +53,6 @@ public abstract boolean containsAll(java.util.Collection<?> collection)
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#contains}}：检查单个元素
+- {{Jref java.util.Collection#retainAll}}：只保留两个集合的交集
+- [`Collection`](../index.md)：这个接口的全部成员

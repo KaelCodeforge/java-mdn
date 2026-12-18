@@ -1,12 +1,11 @@
 ---
 title: forEach()
 compat: java.util.IdentityHashMap#forEach
-generated: true
 ---
 
 # forEach()
 
-`IdentityHashMap` 的 `forEach` 是实例方法，接收 1 个参数。
+对 map 中的每个条目执行给定的操作，直到所有条目都被处理或操作抛出异常为止。异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；如果在遍历期间 map 被结构修改，会抛出 `ConcurrentModificationException`。条目的处理顺序没有保证。
 
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
@@ -14,22 +13,43 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>action</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>对每个条目执行的操作，接收当前条目的键和值。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的 `action` 为 `null` | `NullPointerException` |
+| 遍历过程中发现 map 被结构修改 | `ConcurrentModificationException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#for-each -->
+```java
+String f1 = new String("a");
+String f2 = new String("b");
+IdentityHashMap<String, Integer> fm = new IdentityHashMap<String, Integer>();
+fm.put(f1, 1);
+fm.put(f2, 2);
+Map<String, Integer> seen = new TreeMap<String, Integer>();
+fm.forEach((k, val) -> seen.put(k, val));
+System.out.println("forEach 收集结果: " + seen);
+// => forEach 收集结果: {a=1, b=2}
+try {
+    fm.forEach(null);
+} catch (NullPointerException e) {
+    System.out.println("action 为 null 抛: " + e.getClass().getSimpleName());
+// => action 为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +57,6 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#entrySet}}：显式迭代条目集合
+- {{Jref java.util.IdentityHashMap#replaceAll}}：按函数批量替换每个条目的值
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

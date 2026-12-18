@@ -1,37 +1,40 @@
 ---
 title: containsValue()
 compat: java.util.IdentityHashMap#containsValue
-generated: true
 ---
 
 # containsValue()
 
-`IdentityHashMap` 的 `containsValue` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断指定的对象引用是否是这个 identity hash map 中的值。判断同样按引用相等（==），而不是 `equals`。与 `containsKey` 不同，这个方法需要线性扫描整个表。
 
 ```java
 public boolean containsValue(Object value)
 ```
 
-> 规范原文：Tests whether the specified object reference is a value in this identity hash map
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>value whose presence in this map is to be tested</dd>
+<dd>要测试是否存在于 map 中的值，按引用相等比较。</dd>
 </dl>
 
 ## 返回值
 
-true if this map maps one or more keys to the specified object reference
+map 把一个或多个键映射到这个指定的对象引用时返回 `true`，否则返回 `false`。内容相等但引用不同的对象不算命中。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#contains-value -->
+```java
+String value = new String("v");
+IdentityHashMap<String, String> cv = new IdentityHashMap<String, String>();
+cv.put(new String("k"), value);
+System.out.println("同一引用值: " + cv.containsValue(value));
+// => 同一引用值: true
+System.out.println("相等但不同引用值: " + cv.containsValue(new String("v")));
+// => 相等但不同引用值: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +42,6 @@ true if this map maps one or more keys to the specified object reference
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#containsKey}}：判断某个对象引用是否是键
+- {{Jref java.util.IdentityHashMap#values}}：值的集合视图
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

@@ -1,12 +1,11 @@
 ---
 title: isEmpty()
 compat: java.util.AbstractMap#isEmpty
-generated: true
 ---
 
 # isEmpty()
 
-`AbstractMap` 的 `isEmpty` 是实例方法，不接收参数，返回 `boolean`。
+判断 map 是否**不包含任何键值映射**。`AbstractMap` 的默认实现就是 `size() == 0`。
 
 ```java
 public boolean isEmpty()
@@ -14,13 +13,22 @@ public boolean isEmpty()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：map 不含任何映射时返回 `true`，否则返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
+空 map 返回 `true`，加入一个条目后变为 `false`：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/AbstractMap/AbstractMapBasics.java#isEmpty -->
+```java
+SimpleMap<String, Integer> empty = new SimpleMap<String, Integer>();
+System.out.println("空 map isEmpty: " + empty.isEmpty());
+// => 空 map isEmpty: true
+empty.entries.add(new AbstractMap.SimpleEntry<String, Integer>("x", 1));
+System.out.println("加一个元素后 isEmpty: " + empty.isEmpty());
+// => 加一个元素后 isEmpty: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -28,6 +36,6 @@ public boolean isEmpty()
 
 ## 参见
 
-- {{Jref java.util.AbstractMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.AbstractMap#size}} —— 返回具体的映射数量
+- {{Jref java.util.AbstractMap#clear}} —— 清空 map
 - [`AbstractMap`](../index.md) —— 这个类型的全部成员

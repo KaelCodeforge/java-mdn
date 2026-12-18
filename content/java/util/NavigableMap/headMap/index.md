@@ -1,12 +1,11 @@
 ---
 title: headMap()
 compat: java.util.NavigableMap#headMap
-generated: true
 ---
 
 # headMap()
 
-`NavigableMap` 的 `headMap` 是实例方法，共 2 个重载。
+`NavigableMap` 的 **`headMap`** 返回键值某上界的视图：键严格小于 `toKey`，或在 `inclusive` 为 `true` 时小于或等于 `toKey`（因此包含 `toKey`）。
 
 ```java
 public abstract SortedMap<K, V> headMap(K toKey)
@@ -15,24 +14,57 @@ public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>toKey</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>返回视图的键上界。单参数版本把它当作**不包含**的上界；双参数版本由 `inclusive` 决定是否包含它。</dd>
 <dt><code>inclusive</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>`true` 时上界 `toKey` 本身包含在视图内；`false` 时视图只包含严格小于 `toKey` 的键。</dd>
 </dl>
-
 ## 返回值
 
-返回 `SortedMap<K, V>` 或 `NavigableMap<K, V>`。
+返回 map 的头部范围视图：单参数 `headMap(toKey)` 等价于 `headMap(toKey, false)`，返回类型为 `SortedMap<K, V>`；双参数版本返回 `NavigableMap<K, V>`，上界的开闭由 `inclusive` 决定。
 
+返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`。对受限子范围再取范围时，端点越界也抛 `IllegalArgumentException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `toKey` 无法与 map 的比较器兼容（或 map 无比较器且 `toKey` 未实现 `Comparable`） | `ClassCastException` |
+| `toKey` 为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
+| map 本身已有受限范围，而 `toKey` 落在该范围之外 | `IllegalArgumentException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/NavigableMap/NavigableMapJob059.java#headMap -->
+```java
+NavigableMap<Integer, String> mapHead = sample();
+System.out.println("headMap(30) -> " + mapHead.headMap(30));
+// => headMap(30) -> {10=a, 20=b}
+System.out.println("headMap(30, false) -> " + mapHead.headMap(30, false));
+// => headMap(30, false) -> {10=a, 20=b}
+System.out.println("headMap(30, true) -> " + mapHead.headMap(30, true));
+// => headMap(30, true) -> {10=a, 20=b, 30=c}
+System.out.println("headMap(10, false) -> " + mapHead.headMap(10, false));
+// => headMap(10, false) -> {}
+mapHead.headMap(30).put(5, "e");
+System.out.println("通过 headMap 视图 put(5, e) 后原 map -> " + mapHead);
+// => 通过 headMap 视图 put(5, e) 后原 map -> {5=e, 10=a, 20=b, 30=c, 40=d}
+try {
+    mapHead.headMap(30).put(30, "x");
+} catch (IllegalArgumentException ex) {
+    System.out.println("headMap 视图拒绝越界写入 -> " + ex.getClass().getSimpleName());
+// => headMap 视图拒绝越界写入 -> IllegalArgumentException
+}
+try {
+    mapHead.headMap(30).headMap(35);
+} catch (IllegalArgumentException ex) {
+    System.out.println("受限视图再取越界 headMap -> " + ex.getClass().getSimpleName());
+// => 受限视图再取越界 headMap -> IllegalArgumentException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`headMap(30)` 不包含 `30`，`headMap(30, true)` 才包含；视图是活的，越界写入会被拒绝。
 
 ## 版本兼容性
 
@@ -40,6 +72,7 @@ public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 
 ## 参见
 
-- {{Jref java.util.NavigableMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
-- [`NavigableMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableMap#tailMap}}：对称的尾部范围视图
+- {{Jref java.util.NavigableMap#subMap}}：同时指定上下界的范围视图
+- {{Jref java.util.NavigableMap#descendingMap}}：逆序视图上的 `headMap` 对应原 map 的尾部
+- [`NavigableMap`](../index.md) —— 这个接口的全部成员

@@ -1,12 +1,11 @@
 ---
 title: supportsNormalTermination()
 compat: java.lang.ProcessHandle#supportsNormalTermination
-generated: true
 ---
 
 # supportsNormalTermination()
 
-`ProcessHandle` 的 `supportsNormalTermination` 是实例方法，不接收参数，返回 `boolean`。
+`ProcessHandle` 的 **`supportsNormalTermination`** 判断该实现中的 `destroy` 是否会对进程执行「正常终止」。
 
 ```java
 public abstract boolean supportsNormalTermination()
@@ -14,13 +13,27 @@ public abstract boolean supportsNormalTermination()
 
 ## 返回值
 
-返回 `boolean`。
+返回 `true` 表示该实现调用 {{Jref java.lang.ProcessHandle#destroy}} 时会**正常终止**进程；返回 `false` 表示 `destroy` 会强制、立即地终止进程。正常终止允许进程干净地关闭，强制终止则是立即结束进程。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#supportsNormalTermination -->
+```java
+ProcessHandle selfNormal = ProcessHandle.current();
+System.out.println("当前进程 supportsNormalTermination -> " + selfNormal.supportsNormalTermination());
+// => 当前进程 supportsNormalTermination -> true
+Process normalProcess = new ProcessBuilder("/bin/sleep", "30").start();
+try {
+    System.out.println("子进程 supportsNormalTermination -> " + normalProcess.toHandle().supportsNormalTermination());
+// => 子进程 supportsNormalTermination -> true
+} finally {
+    normalProcess.destroyForcibly();
+    normalProcess.waitFor();
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+它描述的是 `destroy()` 的行为，而不是某个进程的状态：结果取决于实现和操作系统。
 
 ## 版本兼容性
 
@@ -28,6 +41,7 @@ public abstract boolean supportsNormalTermination()
 
 ## 参见
 
-- {{Jref java.lang.ProcessHandle#allProcesses}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ProcessHandle#children}} —— 同类的方法，放在一起看更清楚
-- [`ProcessHandle`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ProcessHandle#destroy}}：请求终止进程，行为由本方法描述
+- {{Jref java.lang.ProcessHandle#destroyForcibly}}：总是请求强制终止
+- {{Jref java.lang.ProcessHandle#onExit}}：进程终止时完成的 future
+- [`ProcessHandle`](../index.md) —— 这个接口的全部成员

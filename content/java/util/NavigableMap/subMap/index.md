@@ -1,12 +1,11 @@
 ---
 title: subMap()
 compat: java.util.NavigableMap#subMap
-generated: true
 ---
 
 # subMap()
 
-`NavigableMap` 的 `subMap` 是实例方法，共 2 个重载。
+`NavigableMap` 的 **`subMap`** 返回键落在 `fromKey` 与 `toKey` 之间（两端是否包含可指定）的范围视图。
 
 ```java
 public abstract SortedMap<K, V> subMap(K fromKey, K toKey)
@@ -15,28 +14,65 @@ public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K to
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>fromKey</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>视图的键下界。单参数对版本的 `fromKey` 默认**包含**；四参数版本由 `fromInclusive` 决定。</dd>
 <dt><code>toKey</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>视图的键上界。单参数对版本的 `toKey` 默认**不包含**；四参数版本由 `toInclusive` 决定。</dd>
 <dt><code>fromInclusive</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>`true` 时下界 `fromKey` 本身包含在视图内；`false` 时视图只包含严格大于 `fromKey` 的键。</dd>
 <dt><code>toInclusive</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>`true` 时上界 `toKey` 本身包含在视图内；`false` 时视图只包含严格小于 `toKey` 的键。</dd>
 </dl>
-
 ## 返回值
 
-返回 `SortedMap<K, V>` 或 `NavigableMap<K, V>`。
+返回键位于 `[fromKey, toKey]` 区间（端点开闭由参数决定）的 `NavigableMap<K, V>` 视图。两参数版本 `subMap(fromKey, toKey)` 等价于 `subMap(fromKey, true, toKey, false)`（下界包含、上界不包含），返回类型为 `SortedMap<K, V>`。
 
+如果 `fromKey` 与 `toKey` 相等，返回的 map 为空，除非 `fromInclusive` 和 `toInclusive` 同时为 `true`（此时只包含该键这一个映射）。
+
+返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`；在受限视图上再构造端点越界的子范围也会抛 `IllegalArgumentException`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `fromKey` 与 `toKey` 无法用 map 的比较器（或自然顺序）互相比较 | `ClassCastException` |
+| `fromKey` 或 `toKey` 为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
+| `fromKey` 大于 `toKey`；或 map 本身已有受限范围，而 `fromKey` 或 `toKey` 落在范围之外 | `IllegalArgumentException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/NavigableMap/NavigableMapJob059.java#subMap -->
+```java
+NavigableMap<Integer, String> mapSub = sample();
+System.out.println("subMap(15, 35) -> " + mapSub.subMap(15, 35));
+// => subMap(15, 35) -> {20=b, 30=c}
+System.out.println("subMap(20, true, 30, true) -> " + mapSub.subMap(20, true, 30, true));
+// => subMap(20, true, 30, true) -> {20=b, 30=c}
+System.out.println("subMap(20, false, 30, false) -> " + mapSub.subMap(20, false, 30, false));
+// => subMap(20, false, 30, false) -> {}
+System.out.println("subMap(20, true, 20, true) -> " + mapSub.subMap(20, true, 20, true));
+// => subMap(20, true, 20, true) -> {20=b}
+System.out.println("subMap(20, true, 20, false) -> " + mapSub.subMap(20, true, 20, false));
+// => subMap(20, true, 20, false) -> {}
+mapSub.subMap(15, 35).put(25, "e");
+System.out.println("通过 subMap 视图 put(25, e) 后原 map -> " + mapSub);
+// => 通过 subMap 视图 put(25, e) 后原 map -> {10=a, 20=b, 25=e, 30=c, 40=d}
+try {
+    mapSub.subMap(30, 10);
+} catch (IllegalArgumentException ex) {
+    System.out.println("fromKey > toKey 的 subMap -> " + ex.getClass().getSimpleName());
+// => fromKey > toKey 的 subMap -> IllegalArgumentException
+}
+try {
+    mapSub.subMap(15, 35).put(5, "x");
+} catch (IllegalArgumentException ex) {
+    System.out.println("subMap 视图拒绝越界写入 -> " + ex.getClass().getSimpleName());
+// => subMap 视图拒绝越界写入 -> IllegalArgumentException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+两参数版本是「左闭右开」；需要闭区间时用四参数版本。`fromKey > toKey` 会直接抛异常，不是返回空视图。
 
 ## 版本兼容性
 
@@ -44,6 +80,7 @@ public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K to
 
 ## 参见
 
-- {{Jref java.util.NavigableMap#ceilingEntry}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.NavigableMap#ceilingKey}} —— 同类的方法，放在一起看更清楚
-- [`NavigableMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.NavigableMap#headMap}}：只有上界的范围视图
+- {{Jref java.util.NavigableMap#tailMap}}：只有下界的范围视图
+- {{Jref java.util.NavigableMap#descendingMap}}：逆序视图
+- [`NavigableMap`](../index.md) —— 这个接口的全部成员

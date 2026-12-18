@@ -1,14 +1,11 @@
 ---
 title: contains()
 compat: java.util.Collection#contains
-generated: true
 ---
 
 # contains()
 
-判断某个元素在不在里面（按 equals 比）
-
-`Collection` 的 `contains` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断这个集合是否包含指定元素。更正式地说，当且仅当集合中存在至少一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。
 
 ```java
 public abstract boolean contains(Object object)
@@ -16,22 +13,35 @@ public abstract boolean contains(Object object)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要检查是否存在于集合中的元素。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+集合包含指定元素时返回 `true`，否则返回 `false`。实现为了优化可以先比较哈希值，因此不保证一定会对每个元素调用 `equals`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定元素的类型与集合不兼容（可选行为） | `ClassCastException` |
+| 指定元素为 `null` 且集合不允许 `null` 元素（可选行为） | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#contains -->
+```java
+Collection<String> c = new ArrayList<String>(Arrays.asList("a", "b"));
+System.out.println("contains b: " + c.contains("b"));
+// => contains b: true
+System.out.println("contains z: " + c.contains("z"));
+// => contains z: false
+System.out.println("contains null: " + c.contains(null));
+// => contains null: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +49,6 @@ public abstract boolean contains(Object object)
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#containsAll}}：判断另一个集合的元素是否全部包含在内
+- {{Jref java.util.Collection#add}}：向集合里添加元素
+- [`Collection`](../index.md)：这个接口的全部成员

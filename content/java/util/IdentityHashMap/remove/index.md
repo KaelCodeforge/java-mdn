@@ -1,37 +1,43 @@
 ---
 title: remove()
 compat: java.util.IdentityHashMap#remove
-generated: true
 ---
 
 # remove()
 
-`IdentityHashMap` 的 `remove` 是实例方法，接收 1 个参数，返回 `V`。
+如果存在该键的映射（键按引用相等判断），就从 map 中移除它。
 
 ```java
 public V remove(Object key)
 ```
 
-> 规范原文：Removes the mapping for this key from this map if present
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>key whose mapping is to be removed from the map</dd>
+<dd>要从中移除映射的键，按对象身份（==）匹配。</dd>
 </dl>
 
 ## 返回值
 
-the previous value associated with key, or null if there was no mapping for key. (A null return can also indicate that the map previously associated null with key.)
+返回该键此前关联的值；如果此前没有该键的映射则返回 `null`。返回 `null` 也可能表示该键此前被显式映射到 `null`，此时调用后该键确实已被移除（可用 `containsKey` 确认）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#remove -->
+```java
+String rk = new String("k");
+IdentityHashMap<String, String> rm = new IdentityHashMap<String, String>();
+rm.put(rk, "v");
+System.out.println("remove 返回旧值: " + rm.remove(rk));
+// => remove 返回旧值: v
+System.out.println("再次 remove: " + rm.remove(rk));
+// => 再次 remove: null
+rm.put(rk, null);
+System.out.println("映射为 null 时 remove 返回: " + rm.remove(rk) + ", 之后 containsKey: " + rm.containsKey(rk));
+// => 映射为 null 时 remove 返回: null, 之后 containsKey: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ the previous value associated with key, or null if there was no mapping for key.
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#put}}：写入映射
+- {{Jref java.util.IdentityHashMap#clear}}：清空所有映射
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

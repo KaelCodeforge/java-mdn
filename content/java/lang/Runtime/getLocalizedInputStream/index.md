@@ -1,37 +1,43 @@
 ---
 title: getLocalizedInputStream()
 compat: java.lang.Runtime#getLocalizedInputStream
-generated: true
 ---
 
 # getLocalizedInputStream()
 
-`Runtime` 的 `getLocalizedInputStream` 是实例方法，接收 1 个参数，返回 `InputStream`。
+`Runtime` 的 **`getLocalizedInputStream(InputStream)`** 创建一个本地化的输入流：从流中按本地字符集读取字符时，自动从本地字符集转换为 Unicode。
 
 ```java
 public InputStream getLocalizedInputStream(java.io.InputStream inputStream)
 ```
 
-> 规范原文：Creates a localized version of an input stream. This method takes an InputStream and returns an InputStream equivalent to the argument in all respects except that it is localized: as characters in the local character set are read from the stream, they are automatically converted from the local character set to Unicode. If the argument is already a localized stream, it may be returned as the result
+该方法接受一个 `InputStream`，返回一个除了「本地化」之外与原参数完全等价的 `InputStream`。如果传入的已经是本地化流，则可能直接返回它。
+
+本方法**已废弃**，本质上只是把参数原样返回；如今把本地编码的字节流转成 Unicode 字符流的推荐做法是使用 `InputStreamReader` 和 `BufferedReader`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>inputStream</code></dt>
-<dd>InputStream to localize</dd>
+<dd>要本地化的输入流。</dd>
 </dl>
 
 ## 返回值
 
-a localized input stream
+返回一个本地化的输入流。当前实现直接返回传入的 `inputStream` 本身，因此返回对象与参数是同一个实例（`==` 成立）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Runtime/RuntimeJob056.java#getLocalizedInputStream-basic -->
+```java
+InputStream originalIn = new ByteArrayInputStream(new byte[] {65, 66, 67});
+InputStream localized = Runtime.getRuntime().getLocalizedInputStream(originalIn);
+System.out.println("返回的就是原流（身份相同） -> " + (localized == originalIn));
+// => 返回的就是原流（身份相同） -> true
+System.out.println("读取第一个字节 -> " + (char) localized.read());
+// => 读取第一个字节 -> A
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +45,6 @@ a localized input stream
 
 ## 参见
 
-- {{Jref java.lang.Runtime#addShutdownHook}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Runtime#availableProcessors}} —— 同类的方法，放在一起看更清楚
-- [`Runtime`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Runtime#getLocalizedOutputStream}}：对应的输出流版本
+- `InputStreamReader`：推荐的字节流到字符流转换方式
+- [`Runtime`](../index.md)：这个类型的全部成员

@@ -1,14 +1,11 @@
 ---
 title: iterator()
 compat: java.util.Collection#iterator
-generated: true
 ---
 
 # iterator()
 
-拿到迭代器，想边遍历边删只能用它的 remove
-
-`Collection` 的 `iterator` 是实例方法，不接收参数，返回 `Iterator<E>`。
+返回一个遍历该集合元素的迭代器。除非该集合所属的类另有保证，否则不保证元素返回的顺序。
 
 ```java
 public abstract Iterator<E> iterator()
@@ -16,13 +13,27 @@ public abstract Iterator<E> iterator()
 
 ## 返回值
 
-返回 `Iterator<E>`。
+返回遍历这个集合元素的 `Iterator<E>`。迭代器自身提供了 `hasNext`、`next`、`remove`，边遍历边删除时应当调用迭代器的 `remove`，而不是直接改集合。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#iterator -->
+```java
+Collection<String> letters = new ArrayList<String>(Arrays.asList("a", "b", "c"));
+Iterator<String> it = letters.iterator();
+while (it.hasNext()) {
+    System.out.println("遍历到: " + it.next());
+// => 遍历到: a
+}
+Iterator<String> it2 = letters.iterator();
+it2.next();
+it2.remove();
+System.out.println("迭代器 remove 后: " + letters);
+// => 遍历到: b
+// => 遍历到: c
+// => 迭代器 remove 后: [b, c]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +41,6 @@ public abstract Iterator<E> iterator()
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#remove}}：按值删除一个元素
+- {{Jref java.util.Collection#stream}}：把集合转成流来遍历
+- [`Collection`](../index.md)：这个接口的全部成员

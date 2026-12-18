@@ -1,14 +1,11 @@
 ---
 title: clear()
 compat: java.util.Collection#clear
-generated: true
 ---
 
 # clear()
 
-清空所有元素
-
-`Collection` 的 `clear` 是实例方法，不接收参数。
+移除当前集合中的所有元素（可选操作）。方法返回后集合为空。
 
 ```java
 public abstract void clear()
@@ -18,11 +15,22 @@ public abstract void clear()
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前集合不支持 `clear` 操作 | `UnsupportedOperationException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#clear -->
+```java
+Collection<String> gone = new ArrayList<String>(Arrays.asList("a", "b"));
+gone.clear();
+System.out.println("clear 后 isEmpty: " + gone.isEmpty() + ", size: " + gone.size());
+// => clear 后 isEmpty: true, size: 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,6 @@ public abstract void clear()
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#isEmpty}}：判断集合是否为空
+- {{Jref java.util.Collection#remove}}：只删一个元素
+- [`Collection`](../index.md)：这个接口的全部成员

@@ -1,42 +1,55 @@
 ---
 title: containsValue()
 compat: java.util.AbstractMap#containsValue
-generated: true
 ---
 
 # containsValue()
 
-`AbstractMap` 的 `containsValue` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断 map 中**是否至少有一个键映射到指定的值**。`AbstractMap` 的默认实现线性遍历 `entrySet()`，逐个用值的 `equals` 比较；时间复杂度是 O(n)，除非具体实现另有索引，一般难以更快。
 
 ```java
 public boolean containsValue(Object value)
 ```
 
-## 参数
+默认实现对 `value == null` 单独处理：检查是否存在 `getValue() == null` 的条目。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要检查是否存在的值，可以传 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：存在某个映射的值等于给定值时返回 `true`，否则返回 `false`。只要有一个条目匹配就立即返回，不要求唯一。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `ClassCastException` |
-| javadoc 只列了类型，没写条件 | `NullPointerException` |
+| `value` 的类型不被此 map 允许（例如值类型受限的 map） | `ClassCastException`（可选） |
+| `value` 为 `null` 且此 map 不允许 `null` 值 | `NullPointerException`（可选） |
+
+`AbstractMap` 的默认实现本身会容忍 `null`，不抛这两个异常；异常是接口约定允许具体实现抛出的。
 
 ## 示例
 
-<!-- 示例待补 -->
+普通值、不存在的值以及 `null` 值：
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/AbstractMap/AbstractMapBasics.java#containsValue -->
+```java
+ModifiableMap<String, Integer> cv = new ModifiableMap<String, Integer>();
+cv.put("a", 1);
+cv.put("b", null);
+System.out.println("containsValue(1): " + cv.containsValue(1));
+// => containsValue(1): true
+System.out.println("containsValue(2): " + cv.containsValue(2));
+// => containsValue(2): false
+System.out.println("containsValue(null): " + cv.containsValue(null));
+// => containsValue(null): true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -44,6 +57,6 @@ public boolean containsValue(Object value)
 
 ## 参见
 
-- {{Jref java.util.AbstractMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.AbstractMap#clone}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.AbstractMap#containsKey}} —— 判断键是否存在
+- {{Jref java.util.AbstractMap#values}} —— 取得全部值的视图
 - [`AbstractMap`](../index.md) —— 这个类型的全部成员

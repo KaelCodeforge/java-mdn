@@ -1,18 +1,15 @@
 ---
 title: clear()
 compat: java.util.IdentityHashMap#clear
-generated: true
 ---
 
 # clear()
 
-`IdentityHashMap` 的 `clear` 是实例方法，不接收参数。
+移除这个 map 中的所有键值映射。方法返回后 map 为空。
 
 ```java
 public void clear()
 ```
-
-> 规范原文：Removes all of the mappings from this map. The map will be empty after this call returns
 
 ## 返回值
 
@@ -20,9 +17,16 @@ public void clear()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#clear -->
+```java
+IdentityHashMap<String, String> cl = new IdentityHashMap<String, String>();
+cl.put(new String("a"), "1");
+cl.put(new String("b"), "2");
+cl.clear();
+System.out.println("clear 后 size: " + cl.size() + ", isEmpty: " + cl.isEmpty());
+// => clear 后 size: 0, isEmpty: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,6 @@ public void clear()
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#containsKey}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#isEmpty}}：判断 map 是否为空
+- {{Jref java.util.IdentityHashMap#remove}}：只删一个键的映射
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

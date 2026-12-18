@@ -1,28 +1,37 @@
 ---
 title: size()
 compat: java.util.IdentityHashMap#size
-generated: true
 ---
 
 # size()
 
-`IdentityHashMap` 的 `size` 是实例方法，不接收参数，返回 `int`。
+返回这个 identity hash map 中键值映射的数量。键按引用相等，因此同一个对象引用重复 `put` 只会覆盖，不算两个映射；内容相等但引用不同的两个对象则算两个键。
 
 ```java
 public int size()
 ```
 
-> 规范原文：Returns the number of key-value mappings in this identity hash map
-
 ## 返回值
 
-the number of key-value mappings in this map
+返回 map 中键值映射的数量 `int`；空 map 返回 `0`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#size -->
+```java
+IdentityHashMap<String, String> m = new IdentityHashMap<String, String>();
+System.out.println("初始 size: " + m.size());
+// => 初始 size: 0
+String a = new String("a");
+m.put(a, "1");
+m.put(a, "2");
+System.out.println("同引用覆盖后 size: " + m.size());
+// => 同引用覆盖后 size: 1
+m.put(new String("a"), "3");
+System.out.println("放入相等但不同引用后 size: " + m.size());
+// => 放入相等但不同引用后 size: 2
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ the number of key-value mappings in this map
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#isEmpty}}：判断是否没有任何映射
+- {{Jref java.util.IdentityHashMap#clear}}：清空全部映射
+- [`IdentityHashMap`](../index.md)：这个类的全部成员

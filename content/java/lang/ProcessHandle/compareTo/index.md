@@ -1,12 +1,11 @@
 ---
 title: compareTo()
 compat: java.lang.ProcessHandle#compareTo
-generated: true
 ---
 
 # compareTo()
 
-`ProcessHandle` 的 `compareTo` 是实例方法，接收 1 个参数，返回 `int`。
+`ProcessHandle` 的 **`compareTo`** 将该句柄与另一个 `ProcessHandle` 比较顺序。
 
 ```java
 public abstract int compareTo(ProcessHandle value)
@@ -14,22 +13,42 @@ public abstract int compareTo(ProcessHandle value)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要比较的另一个 `ProcessHandle`。</dd>
 </dl>
-
 ## 返回值
 
-返回 `int`。
+返回 `int`：当前对象小于、等于或大于指定对象时分别返回负数、零或正数。
 
+顺序本身没有规定，但必须与 {{Jref java.lang.ProcessHandle#equals}} 一致：只有当两个句柄属于同一实现且代表同一个系统进程时，`compareTo` 才返回 `0`。比较只支持同一实现的 `ProcessHandle` 之间进行。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 指定的对象为 `null` | `NullPointerException` |
+| 指定的对象与本对象不是同一个实现类 | `ClassCastException` |
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#compareTo -->
+```java
+ProcessHandle selfCompare = ProcessHandle.current();
+ProcessHandle sameCompare = ProcessHandle.of(selfCompare.pid()).get();
+System.out.println("compareTo(自己) -> " + selfCompare.compareTo(selfCompare));
+// => compareTo(自己) -> 0
+System.out.println("compareTo(同 pid 句柄) -> " + selfCompare.compareTo(sameCompare));
+// => compareTo(同 pid 句柄) -> 0
+try {
+    selfCompare.compareTo(null);
+} catch (NullPointerException ex) {
+    System.out.println("compareTo(null) -> " + ex.getClass().getSimpleName());
+// => compareTo(null) -> NullPointerException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+比较顺序未规定，只保证与 `equals` 一致；不要根据返回值正负推断「哪个进程更早/更晚」。
 
 ## 版本兼容性
 
@@ -37,6 +56,7 @@ public abstract int compareTo(ProcessHandle value)
 
 ## 参见
 
-- {{Jref java.lang.ProcessHandle#allProcesses}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.ProcessHandle#children}} —— 同类的方法，放在一起看更清楚
-- [`ProcessHandle`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.ProcessHandle#equals}}：与之保持一致的相等判断
+- {{Jref java.lang.ProcessHandle#hashCode}}：相等句柄的哈希码相同
+- {{Jref java.lang.ProcessHandle#pid}}：进程 ID
+- [`ProcessHandle`](../index.md) —— 这个接口的全部成员

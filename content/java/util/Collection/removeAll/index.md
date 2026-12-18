@@ -1,14 +1,11 @@
 ---
 title: removeAll()
 compat: java.util.Collection#removeAll
-generated: true
 ---
 
 # removeAll()
 
-删掉另一个集合里出现过的所有元素
-
-`Collection` 的 `removeAll` 是实例方法，接收 1 个参数，返回 `boolean`。
+移除当前集合中那些也存在于指定集合里的所有元素（可选操作）。调用返回后，当前集合与指定集合不再有任何共同元素。
 
 ```java
 public abstract boolean removeAll(java.util.Collection<?> collection)
@@ -16,22 +13,32 @@ public abstract boolean removeAll(java.util.Collection<?> collection)
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>包含要从当前集合中移除的元素的集合。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+调用导致当前集合发生变化时返回 `true`，否则返回 `false`。注意重复元素会被全部移除，这一点与单元素版的 `remove` 不同。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前集合不支持 `removeAll` 操作 | `UnsupportedOperationException` |
+| 当前集合中一个或多个元素的类型与指定集合不兼容（可选行为） | `ClassCastException` |
+| 当前集合包含 `null` 元素而指定集合不支持 `null`（可选行为），或指定集合本身为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Collection/CollectionJob058.java#remove-all -->
+```java
+Collection<String> mixed = new ArrayList<String>(Arrays.asList("a", "b", "c", "a"));
+System.out.println("removeAll [a, c]: " + mixed.removeAll(Arrays.asList("a", "c")) + ", 结果 " + mixed);
+// => removeAll [a, c]: true, 结果 [b]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +46,6 @@ public abstract boolean removeAll(java.util.Collection<?> collection)
 
 ## 参见
 
-- {{Jref java.util.Collection#add}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Collection#addAll}} —— 同类的方法，放在一起看更清楚
-- [`Collection`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Collection#remove}}：只移除一个匹配元素
+- {{Jref java.util.Collection#retainAll}}：反过来，只保留交集
+- [`Collection`](../index.md)：这个接口的全部成员

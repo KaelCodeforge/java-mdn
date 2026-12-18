@@ -1,26 +1,29 @@
 ---
 title: addShutdownHook()
 compat: java.lang.Runtime#addShutdownHook
-generated: true
 ---
 
 # addShutdownHook()
 
-`Runtime` 的 `addShutdownHook` 是实例方法，接收 1 个参数。
+`Runtime` 的 **`addShutdownHook(Thread)`** 注册一个虚拟机关闭钩子：当 JVM 开始关闭时，所有已注册的钩子线程会被启动并并发执行。
 
 ```java
 public void addShutdownHook(Thread hook)
 ```
 
-> 规范原文：Registers a new virtual-machine shutdown hook. The Java virtual machine shuts down in response to two kinds of events: &lt;ul&gt; &lt;li&gt; The program exits normally, when the last non-daemon thread exits or when the exit (equivalently, System.exit) method is invoked, or &lt;li&gt; The virtual machine is terminated in response to a user interrupt, such as typing ^C, or a system-wide event, such…
+JVM 会在两种情况下关闭：程序正常退出（最后一个非守护线程结束，或调用了 `exit` / `System.exit`），或者虚拟机收到外部终止（如用户按下 `^C`、系统注销或关机）。所谓关闭钩子，就是一个**已初始化但尚未启动**的 `Thread`。关闭序列开始时，JVM 会以不保证的顺序启动所有已注册的钩子，等它们全部结束后再运行未执行的 finalizer（如果启用了退出时终结），最后停机。
+
+一旦关闭序列开始，就无法再注册或注销钩子，调用本方法或 {{Jref java.lang.Runtime#removeShutdownHook}} 都会抛 `IllegalStateException`；只有 {{Jref java.lang.Runtime#halt}} 能强行中止关闭过程。
+
+钩子运行在 JVM 生命周期的敏感时刻，编写时要防御性：保证线程安全、尽量避免死锁、不要依赖可能自己也在关闭的服务（例如 AWT 事件分发线程），也不要在钩子里做用户交互或耗时计算。钩子里未捕获的异常按普通线程处理：交给线程组的 `uncaughtException`，默认打印堆栈，不会导致 JVM 退出或停机。
+
+如果 JVM 是非正常中止（例如 Unix 上收到 `SIGKILL`，或本地方法破坏了内部数据结构），则无法保证钩子是否会被执行。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>hook</code></dt>
-<dd>An initialized but unstarted Thread object</dd>
+<dd>一个已初始化但尚未启动的 <code>Thread</code> 对象。传入正在运行或已经运行过的线程、或者已经注册过的同一个钩子，都会抛异常。</dd>
 </dl>
 
 ## 返回值
@@ -31,15 +34,62 @@ public void addShutdownHook(Thread hook)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If the specified hook has already been registered, or if it can be det… | `IllegalArgumentException` |
-| If the virtual machine is already in the process of shutting down | `IllegalStateException` |
-| If a security manager is present and it denies RuntimePermission("shut… | `SecurityException` |
+| 指定的钩子已经注册过，或者可以确定它已经在运行或已经运行结束 | `IllegalArgumentException` |
+| 虚拟机已经处于关闭过程中 | `IllegalStateException` |
+| 存在安全管理器，且它拒绝 `RuntimePermission("shutdownHooks")` 权限 | `SecurityException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**注册与注销**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Runtime/RuntimeJob056.java#addShutdownHook-register -->
+```java
+Runtime hookRuntime = Runtime.getRuntime();
+Thread hook = new Thread("job056-hook");
+hookRuntime.addShutdownHook(hook);
+System.out.println("注册后立即注销 -> " + hookRuntime.removeShutdownHook(hook));
+// => 注册后立即注销 -> true
+System.out.println("再次注销同一个 hook -> " + hookRuntime.removeShutdownHook(hook));
+// => 再次注销同一个 hook -> false
+```
+<!-- /doctest -->
+
+**重复注册同一个钩子**
+
+<!-- doctest java/lang/Runtime/RuntimeJob056.java#addShutdownHook-duplicate -->
+```java
+Runtime dupRuntime = Runtime.getRuntime();
+Thread dupHook = new Thread();
+dupRuntime.addShutdownHook(dupHook);
+try {
+    dupRuntime.addShutdownHook(dupHook);
+} catch (IllegalArgumentException e) {
+    System.out.println("重复注册同一个 hook -> " + e.getClass().getSimpleName());
+// => 重复注册同一个 hook -> IllegalArgumentException
+} finally {
+    dupRuntime.removeShutdownHook(dupHook);
+}
+```
+<!-- /doctest -->
+
+**在子进程正常退出时观察钩子执行**
+
+下面启动一个子进程，它注册钩子后让 `main` 正常返回；JVM 退出前会自动运行钩子线程，所以输出里能看到钩子打印的那一行。
+
+<!-- doctest java/lang/Runtime/RuntimeJob056.java#addShutdownHook-child -->
+```java
+Process hookChild = new ProcessBuilder(
+        System.getProperty("java.home") + "/bin/java",
+        "-Dfile.encoding=UTF-8",
+        "-cp", System.getProperty("java.class.path"),
+        "RuntimeJob056$HookChild")
+        .redirectErrorStream(true).start();
+printChild(hookChild);
+
+// => 子进程输出 -> 主流程结束 | shutdown hook 已执行
+// => 子进程退出码 -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -47,6 +97,6 @@ public void addShutdownHook(Thread hook)
 
 ## 参见
 
-- {{Jref java.lang.Runtime#availableProcessors}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Runtime#exec-String}} —— 同类的方法，放在一起看更清楚
-- [`Runtime`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Runtime#removeShutdownHook}}：注销已注册的钩子
+- {{Jref java.lang.Runtime#exit}}：启动正常的关闭序列，钩子会被执行
+- {{Jref java.lang.Runtime#halt}}：强行停机，钩子不会被执行

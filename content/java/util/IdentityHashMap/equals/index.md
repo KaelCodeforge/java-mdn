@@ -1,37 +1,50 @@
 ---
 title: equals()
 compat: java.util.IdentityHashMap#equals
-generated: true
 ---
 
 # equals()
 
-`IdentityHashMap` 的 `equals` 是实例方法，接收 1 个参数，返回 `boolean`。
+将指定对象与当前 map 比较是否相等。当且仅当指定对象也是 map 且两个 map 表示完全相同的对象引用映射时返回 `true`。更正式地说，当且仅当 `this.entrySet().equals(m.entrySet())` 时，当前 map 与另一个 map `m` 相等。
 
 ```java
 public boolean equals(Object object)
 ```
 
-> 规范原文：Compares the specified object with this map for equality. Returns true if the given object is also a map and the two maps represent identical object-reference mappings. More formally, this map is equal to another map m if and only if this.entrySet().equals(m.entrySet()). Owing to the reference-equality-based semantics of this map it is possible that the symmetry and transitivity requirements of th…
+由于这个 map 以引用相等来比较键值，当 `IdentityHashMap` 与普通 map 比较时，可能违反 `Object.equals` 约定的对称性和传递性；不过在多个 `IdentityHashMap` 实例之间，`Object.equals` 的约定是保证成立的。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>object to be compared for equality with this map</dd>
+<dd>与当前 map 比较是否相等的对象。</dd>
 </dl>
 
 ## 返回值
 
-true if the specified object is equal to this map
+指定对象与当前 map 相等时返回 `true`，否则返回 `false`。与自身比较返回 `true`；与 `null` 或非 map 对象比较返回 `false`。键或值内容相等但引用不同时，两个 map 不相等。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/IdentityHashMap/IdentityHashMapJob058.java#equals -->
+```java
+String ek = new String("k");
+IdentityHashMap<String, String> ea = new IdentityHashMap<String, String>();
+IdentityHashMap<String, String> eb = new IdentityHashMap<String, String>();
+ea.put(ek, "v");
+eb.put(ek, "v");
+System.out.println("同一键值引用: " + ea.equals(eb));
+// => 同一键值引用: true
+IdentityHashMap<String, String> ec = new IdentityHashMap<String, String>();
+ec.put(new String("k"), "v");
+System.out.println("相等但不同键引用: " + ea.equals(ec));
+// => 相等但不同键引用: false
+System.out.println("自己和自己: " + ea.equals(ea));
+// => 自己和自己: true
+System.out.println("与 null: " + ea.equals(null));
+// => 与 null: false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +52,6 @@ true if the specified object is equal to this map
 
 ## 参见
 
-- {{Jref java.util.IdentityHashMap#clear}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.IdentityHashMap#clone}} —— 同类的方法，放在一起看更清楚
-- [`IdentityHashMap`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.IdentityHashMap#hashCode}}：与 `equals` 配套的哈希约定
+- {{Jref java.util.IdentityHashMap#entrySet}}：相等性基于条目集合
+- [`IdentityHashMap`](../index.md)：这个类的全部成员
