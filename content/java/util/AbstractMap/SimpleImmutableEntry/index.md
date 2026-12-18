@@ -10,7 +10,7 @@ compat: java.util.AbstractMap#SimpleImmutableEntry
 ## 语法
 
 ```java
-public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable
+public static class SimpleImmutableEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable
 ```
 
 ## 描述

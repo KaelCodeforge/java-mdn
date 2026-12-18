@@ -8,7 +8,7 @@ compat: java.lang.SafeVarargs
 **`@SafeVarargs`** 是程序员做出的断言：被标注的方法或构造器的方法体不会对其可变参数做可能不安全的操作。应用它之后，编译器会抑制关于不可具体化（non-reifiable）可变参数类型的未检查告警，以及调用点上关于参数化数组创建的未检查告警。
 
 ```java
-public @interface SafeVarargs extends java.lang.annotation.Annotation
+public @interface SafeVarargs
 ```
 
 ## 描述

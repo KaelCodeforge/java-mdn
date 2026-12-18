@@ -8,7 +8,7 @@ compat: java.lang.Override
 **`@Override`** 声明一个方法意在重写父类型中的方法；如果实际并没有重写或实现父类型里的任何方法，编译器会直接报错。
 
 ```java
-public @interface Override extends java.lang.annotation.Annotation
+public @interface Override
 ```
 
 ## 描述

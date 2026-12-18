@@ -177,13 +177,13 @@ public class DumpLang {
             sb.append('<').append(join(names)).append('>');
         }
         if (n.getGenericSuperclass() != null && !n.isInterface() && !n.isEnum()) {
-            String sup = tidy(n.getGenericSuperclass());
+            String sup = sourceType(n.getGenericSuperclass());
             if (!sup.equals("Object")) sb.append(" extends ").append(sup);
         }
         Type[] ifs = n.getGenericInterfaces();
-        if (ifs.length > 0) {
+        if (ifs.length > 0 && !n.isAnnotation()) {
             List<String> list = new ArrayList<String>();
-            for (Type t : ifs) list.add(tidy(t));
+            for (Type t : ifs) list.add(sourceType(t));
             sb.append(n.isInterface() ? " extends " : " implements ").append(join(list));
         }
         return sb.toString();
@@ -270,13 +270,13 @@ public class DumpLang {
             for (TypeVariable<?> v : vars) names.add(v.getName());
             sb.append('<').append(join(names)).append('>');
         }
-        if (c.getGenericSuperclass() != null && !c.isInterface() && c != Object.class) {
-            sb.append(" extends ").append(tidy(c.getGenericSuperclass()));
+        if (c.getGenericSuperclass() != null && !c.isInterface() && !c.isEnum() && c != Object.class) {
+            sb.append(" extends ").append(sourceType(c.getGenericSuperclass()));
         }
         Type[] ifs = c.getGenericInterfaces();
-        if (ifs.length > 0) {
+        if (ifs.length > 0 && !c.isAnnotation()) {
             List<String> list = new ArrayList<String>();
-            for (Type t : ifs) list.add(tidy(t));
+            for (Type t : ifs) list.add(sourceType(t));
             sb.append(c.isInterface() ? " extends " : " implements ").append(join(list));
         }
         return sb.toString();
@@ -295,6 +295,11 @@ public class DumpLang {
         String rest = n.substring("java.lang.".length());
         // 只有 java.lang 的直接成员才去前缀；java.lang.reflect.X 这类子包保留全名
         return rest.indexOf('.') < 0 ? rest : n;
+    }
+
+    /** 展示用类型名：在 tidy 之上把反射的嵌套类分隔符 $ 换成源码里的 . */
+    private static String sourceType(Type t) {
+        return tidy(t).replace('$', '.');
     }
 
     private static List<String> strArray(List<String> items) {

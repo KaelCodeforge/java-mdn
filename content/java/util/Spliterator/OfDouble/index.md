@@ -10,7 +10,7 @@ compat: java.util.Spliterator#OfDouble
 ## 语法
 
 ```java
-public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>
+public static interface OfDouble extends java.util.Spliterator.OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator.OfDouble>
 ```
 
 ## 描述

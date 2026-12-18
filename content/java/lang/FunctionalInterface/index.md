@@ -8,7 +8,7 @@ compat: java.lang.FunctionalInterface
 **`@FunctionalInterface`** 是提示性的注解，表明一个接口类型的声明意图上是函数式接口；如果被标注的接口不满足函数式接口的定义，编译器会报错。
 
 ```java
-public @interface FunctionalInterface extends java.lang.annotation.Annotation
+public @interface FunctionalInterface
 ```
 
 ## 描述

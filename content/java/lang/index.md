@@ -185,8 +185,8 @@ title: java.lang
 ## 本包已收录
 
 - **107 个类型全部有页面**，菜单结构一致：概述 + 字段 / 构造函数 / 实例方法 / 嵌套类型
-- [`String`](./String/index.md) —— 唯一写全了正文的类页：1 个字段、15 个构造重载、80 个方法重载全在这一页里（57 个成员小节，同名重载共用一个）；旧成员页地址会跳回页内锚点
-- 其余 106 个是骨架页：类型声明、成员清单、版本兼容表都是从 JDK 反射出来的真数据，用法与示例待补（页内「描述」小节写明了这一点）
+- 每个类页都带成员一览与版本兼容表；每个成员页都有中文定义、签名、参数 / 返回值、真实 doctest 示例与版本兼容性
+- 类型覆盖 `String`、包装类、`Math` / `StrictMath`、线程与运行时、异常体系，以及 `Module`、`Record`、`ScopedValue` 等较新的类型
 
 ## 示例
 
@@ -223,4 +223,4 @@ System.out.println(new java.util.ArrayList<String>());
 ## 参见
 
 - {{Jref java.lang.String#length}} —— 本包最常用的类：`String`
-- 本包 107 个类型都有页面，`String` 之外是骨架页；[`java.util`](../util/index.md) 已开写：[`Arrays`](../util/Arrays/index.md)（数组工具箱）
+- 本包 107 个类型都有页面；[`java.util`](../util/index.md) —— 工具包，105 个类型也都已收录

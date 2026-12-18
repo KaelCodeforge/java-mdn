@@ -10,7 +10,7 @@ compat: java.util.Spliterators#AbstractLongSpliterator
 ## 语法
 
 ```java
-public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong
+public static abstract class AbstractLongSpliterator implements java.util.Spliterator.OfLong
 ```
 
 ## 描述

@@ -10,7 +10,7 @@ compat: java.util.Spliterator#OfInt
 ## 语法
 
 ```java
-public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>
+public static interface OfInt extends java.util.Spliterator.OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator.OfInt>
 ```
 
 ## 描述

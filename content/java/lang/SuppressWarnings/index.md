@@ -8,7 +8,7 @@ compat: java.lang.SuppressWarnings
 **`@SuppressWarnings`** 指示编译器抑制被标注元素（以及被标注元素内部包含的所有程序元素）中指定名称的编译告警。
 
 ```java
-public @interface SuppressWarnings extends java.lang.annotation.Annotation
+public @interface SuppressWarnings
 ```
 
 ## 描述

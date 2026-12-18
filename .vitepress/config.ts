@@ -45,8 +45,9 @@ function memberStatusBadges(
   group: ReadonlyArray<{ removed?: boolean; deprecated?: boolean }>
 ): string {
   const classRemoved = !!compatClass(cls).removed
+  const classDeprecated = !!compatClass(cls).deprecated
   const removed = group.map((m) => !!m.removed || classRemoved)
-  const deprecated = group.map((m) => !!m.deprecated)
+  const deprecated = group.map((m) => !!m.deprecated || classDeprecated)
   const allRemoved = removed.every(Boolean)
   let out = ''
   if (allRemoved) out += STATUS_BADGE.removed
@@ -107,7 +108,8 @@ function packageDirectory(pkg: string) {
   const nodes: any[] = []
   for (const [kind, text] of TYPE_GROUPS) {
     const items = classNames()
-      .filter((cls) => cls.startsWith(prefix) && compatClass(cls).kind === kind)
+      // 只看本包的直接成员，别把 java.util.function / stream 这些子包的类型混进来
+      .filter((cls) => cls.startsWith(prefix) && cls.indexOf('.', prefix.length) < 0 && compatClass(cls).kind === kind)
       // 数据齐了但页面还没开的类型只显示名字，不做成链接（否则是死链）
       .map((cls) => {
         const text = escapeHtml(simpleName(cls)) + classStatusBadges(cls)

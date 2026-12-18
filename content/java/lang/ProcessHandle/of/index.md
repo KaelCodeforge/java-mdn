@@ -8,13 +8,13 @@ compat: java.lang.ProcessHandle#of
 `ProcessHandle` 的 **`of`** 按本机进程 ID 查找已存在的进程，返回包含其 `ProcessHandle` 的 `Optional`；进程不存在时返回空 `Optional`。
 
 ```java
-public static Optional<ProcessHandle> of(long value)
+public static Optional<ProcessHandle> of(long pid)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>pid</code></dt>
 <dd>要查找的本机进程 ID（操作系统赋予进程的编号）。</dd>
 </dl>
 ## 返回值

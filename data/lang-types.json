@@ -1997,7 +1997,7 @@
     "name": "UnicodeBlock",
     "returns": "class",
     "static": true,
-    "declaration": "public static final class UnicodeBlock extends Character$Subset"
+    "declaration": "public static final class UnicodeBlock extends Character.Subset"
    },
    {
     "kind": "nested",
@@ -3159,7 +3159,7 @@
   "interfaces": [
    "java.lang.annotation.Annotation"
   ],
-  "declaration": "public @interface Deprecated extends java.lang.annotation.Annotation",
+  "declaration": "public @interface Deprecated",
   "visible": [
    "annotationType",
    "equals",
@@ -4176,7 +4176,7 @@
   "interfaces": [
    "java.lang.annotation.Annotation"
   ],
-  "declaration": "public @interface FunctionalInterface extends java.lang.annotation.Annotation",
+  "declaration": "public @interface FunctionalInterface",
   "visible": [
    "annotationType",
    "equals",
@@ -7384,7 +7384,7 @@
   "interfaces": [
    "java.lang.annotation.Annotation"
   ],
-  "declaration": "public @interface Override extends java.lang.annotation.Annotation",
+  "declaration": "public @interface Override",
   "visible": [
    "annotationType",
    "equals",
@@ -8426,7 +8426,7 @@
   "interfaces": [
    "java.lang.annotation.Annotation"
   ],
-  "declaration": "public @interface SafeVarargs extends java.lang.annotation.Annotation",
+  "declaration": "public @interface SafeVarargs",
   "visible": [
    "annotationType",
    "equals",
@@ -11262,7 +11262,7 @@
   "interfaces": [
    "java.lang.annotation.Annotation"
   ],
-  "declaration": "public @interface SuppressWarnings extends java.lang.annotation.Annotation",
+  "declaration": "public @interface SuppressWarnings",
   "visible": [
    "annotationType",
    "equals",
@@ -11995,7 +11995,7 @@
   "interfaces": [
    "Thread$UncaughtExceptionHandler"
   ],
-  "declaration": "public class ThreadGroup implements Thread$UncaughtExceptionHandler",
+  "declaration": "public class ThreadGroup implements Thread.UncaughtExceptionHandler",
   "visible": [
    "activeCount",
    "activeGroupCount",

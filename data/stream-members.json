@@ -1250,11 +1250,11 @@
         "signature": "public static DoubleStream.Builder builder()",
         "returns_type": "DoubleStream.Builder",
         "static": true,
-        "summary_en": "Returns an OptionalDouble describing some element of the stream, or an empty OptionalDouble if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
+        "summary_en": "Returns a builder for a DoubleStream.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "an OptionalDouble describing some element of this stream, or an empty OptionalDouble if the stream is empty",
+        "returns": "a stream builder",
         "throws": []
       },
       "collect": {
@@ -1976,11 +1976,11 @@
         "signature": "public static IntStream.Builder builder()",
         "returns_type": "IntStream.Builder",
         "static": true,
-        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
+        "summary_en": "Returns a builder for an IntStream.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
+        "returns": "a stream builder",
         "throws": []
       },
       "collect": {
@@ -2734,11 +2734,11 @@
         "signature": "public static LongStream.Builder builder()",
         "returns_type": "LongStream.Builder",
         "static": true,
-        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
+        "summary_en": "Returns a builder for a LongStream.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
+        "returns": "a stream builder",
         "throws": []
       },
       "collect": {
@@ -3444,17 +3444,17 @@
         "signature": "public static Stream.Builder<T> builder()",
         "returns_type": "Stream.Builder<T>",
         "static": true,
-        "summary_en": "Returns an Optional describing some element of the stream, or an empty Optional if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
+        "summary_en": "Returns a builder for a Stream.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": "an Optional describing some element of this stream, or an empty Optional if the stream is empty",
-        "throws": [
+        "param_docs": [
           {
-            "type": "NullPointerException",
-            "doc": "if the element selected is null"
+            "name": "<T>",
+            "doc": "type of elements"
           }
-        ]
+        ],
+        "returns": "a stream builder",
+        "throws": []
       },
       "collect-CollectorsuperT-T-R": {
         "kind": "method",

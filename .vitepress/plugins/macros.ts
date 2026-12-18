@@ -57,8 +57,13 @@ function lookup(key: string): CompatEntry & { cls: string } {
     if (!sameName.length) throw new Error(`[macro] ${cls} 没有成员：${member}`)
     m = sameName.find((e) => e.java8) || sameName[0]
   }
-  // 整个类被移除时，成员自然也不再可用（Compiler 下的方法都标「已删除」）
-  return { ...m, removed: !!m.removed || !!klass.removed, cls }
+  // 整个类被移除或标为废弃时，成员自然也跟着不可用 / 过时（SecurityManager 下的方法都标「已废弃」）
+  return {
+    ...m,
+    removed: !!m.removed || !!klass.removed,
+    deprecated: !!m.deprecated || !!klass.deprecated,
+    cls,
+  }
 }
 
 /** 版本号比较用：[1, 8] / [21, 0] */
@@ -132,11 +137,13 @@ function renderMembers(cls: string) {
     out.push(`\n<h3 class="api-group" id="${indexAnchor(groupId)}">${groupLabel}</h3>\n<dl class="api-list">`)
     for (const { group, primary } of rows) {
       const classRemoved = !!compat()[cls].removed
+      const classDeprecated = !!compat()[cls].deprecated
       const removedFlags = group.map((g) => !!g.removed || classRemoved)
+      const deprecatedFlags = group.map((g) => !!g.deprecated || classDeprecated)
       const allRemoved = removedFlags.every(Boolean)
       const anyRemoved = removedFlags.some(Boolean)
-      const allDeprecated = group.every((g) => g.deprecated)
-      const anyDeprecated = group.some((g) => g.deprecated)
+      const allDeprecated = deprecatedFlags.every(Boolean)
+      const anyDeprecated = deprecatedFlags.some(Boolean)
       const noneJava8 = group.every((g) => !g.java8)
       const onlyProtected = group.every((g) => g.protected)
       const since = group.find((g) => g.since)?.since
@@ -257,10 +264,12 @@ function breadcrumbs(relPath: string) {
   parts.forEach((seg, i) => {
     const dirs = parts.slice(0, i + 1)
     const isCurrent = i === parts.length - 1
+    // -nested 是目录里为避开大小写冲突加的内部后缀，面包屑显示回原始类型名
+    const shown = seg.endsWith('-nested') ? seg.slice(0, -'-nested'.length) : seg
     crumbs.push(
       !isCurrent && hasIndexPage(dirs)
-        ? `<a href="${href(dirs.join('/') + '/')}">${seg}</a>`
-        : `<span>${seg}</span>`
+        ? `<a href="${href(dirs.join('/') + '/')}">${shown}</a>`
+        : `<span>${shown}</span>`
     )
   })
   return `<nav class="crumbs">${crumbs.join(sep)}</nav>\n\n`

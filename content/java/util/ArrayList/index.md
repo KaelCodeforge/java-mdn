@@ -62,4 +62,4 @@ public class ArrayList<E> extends AbstractList<E>
 - [`java.util`](../index.md) —— 本包全部类型
 - [Arrays](../Arrays/index.md) —— `Arrays.asList(...)` 得来的固定列表常拿来 `new ArrayList<>(...)`
 - [Objects](../Objects/index.md) —— 存进去的元素判空、比较、算哈希都用得上
-- `LinkedList` —— 中间插入删除多时它更合适，但按下标取值要一步步走（页面待写）
+- [`LinkedList`](../LinkedList/index.md) —— 中间插入删除多时它更合适，但按下标取值要一步步走

@@ -8,7 +8,7 @@ compat: java.lang.Module#canRead
 `Module` 的 **`canRead(Module)`** 判断本模块是否读取指定模块。
 
 ```java
-public boolean canRead(Module value)
+public boolean canRead(Module other)
 ```
 
 以下情况返回 `true`：本模块是未命名模块（未命名模块读取所有模块）；本模块读取自己；本模块在模块图中读取了该模块；或者通过 {{Jref java.lang.Module#addReads}} 之类的方式添加过读取关系。
@@ -16,19 +16,19 @@ public boolean canRead(Module value)
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>other</code></dt>
 <dd>要检查的另一个模块。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-本模块读取 `value` 时返回 `true`，否则返回 `false`。本模块是未命名模块、或者 `value` 就是本模块自身时总是返回 `true`。
+本模块读取 `other` 时返回 `true`，否则返回 `false`。本模块是未命名模块、或者 `other` 就是本模块自身时总是返回 `true`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `value` 为 `null` | `NullPointerException` |
+| `other` 为 `null` | `NullPointerException` |
 
 ## 示例
 

@@ -8,7 +8,7 @@ compat: java.lang.Deprecated
 **`@Deprecated`** 是标记程序元素已弃用的注解：被标注的元素不鼓励再被使用，编译器会在使用或覆盖它的非弃用代码处给出警告。
 
 ```java
-public @interface Deprecated extends java.lang.annotation.Annotation
+public @interface Deprecated
 ```
 
 ## 描述

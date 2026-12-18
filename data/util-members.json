@@ -15,9 +15,9 @@
         "signature": "protected AbstractCollection()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides a skeletal implementation of the <tt>Collection</tt> interface, to minimize the effort required to implement this interface. <p> To implement an unmodifiable collection, the programmer needs only to extend this class and provide implementations for the <tt>iterator</tt> and <tt>size</tt> methods. (The iterator returned by the <tt>iterator</tt> method must implement <tt>hasNext</tt> and <tt>next</tt>.)<p> To implement a modifiable collection, the programmer must additionally override this class's <tt>add</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by the <tt>iterator</tt> method must additionally implement its <tt>remove</tt> method.<p> The programmer should generally provide a void (no argument) and <tt>Collection</tt> constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.2",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -171,11 +171,11 @@
         "signature": "public boolean isEmpty()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "Returns an iterator over the elements contained in this collection.",
+        "summary_en": "<p>This implementation returns <tt>size() == 0</tt>.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "an iterator over the elements contained in this collection",
+        "returns": null,
         "throws": []
       },
       "iterator": {
@@ -366,9 +366,9 @@
         "signature": "protected AbstractList()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides a skeletal implementation of the List interface to minimize the effort required to implement this interface backed by a \"random access\" data store (such as an array). For sequential access data (such as a linked list), AbstractSequentialList should be used in preference to this class. <p>To implement an unmodifiable list, the programmer needs only to extend this class and provide implementations for the #get(int) and size() methods. <p>To implement a modifiable list, the programmer must additionally override the E) method (which otherwise throws an UnsupportedOperationException). If the list is variable-size the programmer must additionally override the E) and #remove(int) methods. <p>The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the Collection interface specification. <p>Unlike the other abstract collection implementations, the programmer does <i>not</i> have to provide an iterator implementation; the iterator and list iterator are implemented by this class, on top of the \"random access\" methods: #get(int), E), E) and #remove(int). <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the collection being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.2",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -382,7 +382,7 @@
         "signature": "protected int modCount",
         "returns_type": "int",
         "static": false,
-        "summary_en": "Index of element returned by most recent call to next or previous. Reset to -1 if this element is deleted by a call to remove.",
+        "summary_en": "The number of times this list has been <i>structurally modified</i>. Structural modifications are those that change the size of the list, or otherwise perturb it in such a fashion that iterations in progress may yield incorrect results. <p>This field is used by the iterator and list iterator implementation returned by the iterator and listIterator methods. If the value of this field changes unexpectedly, the iterator (or list iterator) will throw a ConcurrentModificationException in response to the next, remove, previous, set or add operations. This provides <i>fail-fast</i> behavior, rather than non-deterministic behavior in the face of concurrent modification during iteration. <p><b>Use of this field by subclasses is optional.</b> If a subclass wishes to provide fail-fast iterators (and list iterators), then it merely has to increment this field in its add(int, E) and remove(int) methods (and any other methods that it overrides that result in structural modifications to the list). A single call to add(int, E) or remove(int) must add no more than one to this field, or the iterators (and list iterators) will throw bogus ConcurrentModificationExceptions. If an implementation does not wish to provide fail-fast iterators, this field may be ignored.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -725,12 +725,28 @@
         "signature": "public E set(int, E)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>This implementation always throws an UnsupportedOperationException.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
+          },
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
@@ -779,19 +795,10 @@
         "signature": "protected AbstractMap()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides a skeletal implementation of the <tt>Map</tt> interface, to minimize the effort required to implement this interface. <p>To implement an unmodifiable map, the programmer needs only to extend this class and provide an implementation for the <tt>entrySet</tt> method, which returns a set-view of the map's mappings. Typically, the returned set will, in turn, be implemented atop <tt>AbstractSet</tt>. This set should not support the <tt>add</tt> or <tt>remove</tt> methods, and its iterator should not support the <tt>remove</tt> method. <p>To implement a modifiable map, the programmer must additionally override this class's <tt>put</tt> method (which otherwise throws an <tt>UnsupportedOperationException</tt>), and the iterator returned by <tt>entrySet().iterator()</tt> must additionally implement its <tt>remove</tt> method. <p>The programmer should generally provide a void (no argument) and map constructor, as per the recommendation in the <tt>Map</tt> interface specification. <p>The documentation for each non-abstract method in this class describes its implementation in detail. Each of these methods may be overridden if the map being implemented admits a more efficient implementation. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.2",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<K>",
-            "doc": "the type of keys maintained by this map"
-          },
-          {
-            "name": "<V>",
-            "doc": "the type of mapped values"
-          }
-        ],
+        "since_inherited": true,
+        "param_docs": [],
         "returns": null,
         "throws": [],
         "protected": true
@@ -1110,7 +1117,7 @@
         "name": "SimpleEntry",
         "slug": "SimpleEntry",
         "params": "",
-        "signature": "public static class SimpleEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable",
+        "signature": "public static class SimpleEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -1119,14 +1126,14 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static class SimpleEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable"
+        "declaration": "public static class SimpleEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable"
       },
       "SimpleImmutableEntry": {
         "kind": "nested",
         "name": "SimpleImmutableEntry",
         "slug": "SimpleImmutableEntry",
         "params": "",
-        "signature": "public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable",
+        "signature": "public static class SimpleImmutableEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -1135,7 +1142,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "declaration": "public static class SimpleImmutableEntry<K, V> implements java.util.Map$Entry<K, V>, java.io.Serializable"
+        "declaration": "public static class SimpleImmutableEntry<K, V> implements java.util.Map.Entry<K, V>, java.io.Serializable"
       }
     }
   },
@@ -1155,15 +1162,10 @@
         "signature": "protected AbstractQueue()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides skeletal implementations of some Queue operations. The implementations in this class are appropriate when the base implementation does <em>not</em> allow <tt>null</tt> elements. Methods add, remove, and element are based on offer, poll, and peek, respectively, but throw exceptions instead of indicating failure via <tt>false</tt> or <tt>null</tt> returns. <p>A <tt>Queue</tt> implementation that extends this class must minimally define a method Queue#offer which does not permit insertion of <tt>null</tt> elements, along with methods Queue#peek, Queue#poll, Collection#size, and Collection#iterator. Typically, additional methods will be overridden as well. If these requirements cannot be met, consider instead subclassing AbstractCollection. <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Constructor for use by subclasses.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<E>",
-            "doc": "the type of elements held in this collection"
-          }
-        ],
+        "since_inherited": true,
+        "param_docs": [],
         "returns": null,
         "throws": [],
         "protected": true
@@ -1315,9 +1317,9 @@
         "signature": "protected AbstractSequentialList()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides a skeletal implementation of the <tt>List</tt> interface to minimize the effort required to implement this interface backed by a \"sequential access\" data store (such as a linked list). For random access data (such as an array), <tt>AbstractList</tt> should be used in preference to this class.<p> This class is the opposite of the <tt>AbstractList</tt> class in the sense that it implements the \"random access\" methods (<tt>get(int index)</tt>, <tt>set(int index, E element)</tt>, <tt>add(int index, E element)</tt> and <tt>remove(int index)</tt>) on top of the list's list iterator, instead of the other way around.<p> To implement a list the programmer needs only to extend this class and provide implementations for the <tt>listIterator</tt> and <tt>size</tt> methods. For an unmodifiable list, the programmer need only implement the list iterator's <tt>hasNext</tt>, <tt>next</tt>, <tt>hasPrevious</tt>, <tt>previous</tt> and <tt>index</tt> methods.<p> For a modifiable list the programmer should additionally implement the list iterator's <tt>set</tt> method. For a variable-size list the programmer should additionally implement the list iterator's <tt>remove</tt> and <tt>add</tt> methods.<p> The programmer should generally provide a void (no argument) and collection constructor, as per the recommendation in the <tt>Collection</tt> interface specification.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.2",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -1524,15 +1526,10 @@
         "signature": "protected AbstractSet()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class provides a skeletal implementation of the <tt>Set</tt> interface to minimize the effort required to implement this interface. <p> The process of implementing a set by extending this class is identical to that of implementing a Collection by extending AbstractCollection, except that all of the methods and constructors in subclasses of this class must obey the additional constraints imposed by the <tt>Set</tt> interface (for instance, the add method must not permit addition of multiple instances of an object to a set).<p> Note that this class does not override any of the implementations from the <tt>AbstractCollection</tt> class. It merely adds implementations for <tt>equals</tt> and <tt>hashCode</tt>.<p> This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.2",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<E>",
-            "doc": "the type of elements maintained by this set"
-          }
-        ],
+        "since_inherited": true,
+        "param_docs": [],
         "returns": null,
         "throws": [],
         "protected": true
@@ -2342,12 +2339,22 @@
         "signature": "public ArrayList(int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "The array buffer into which the elements of the ArrayList are stored. The capacity of the ArrayList is the length of this array buffer. Any empty ArrayList with elementData == DEFAULTCAPACITY_EMPTY_ELEMENTDATA will be expanded to DEFAULT_CAPACITY when the first element is added.",
+        "summary_en": "Constructs an empty list with the specified initial capacity.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "initialCapacity",
+            "doc": "the initial capacity of the list"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the specified initial capacity is negative"
+          }
+        ]
       },
       "ArrayList-Collection": {
         "kind": "constructor",
@@ -8800,7 +8807,7 @@
         "signature": "public static final int AM",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the thirteenth month of the year. Although <code>GregorianCalendar</code> does not use this value, lunar calendars do.",
+        "summary_en": "Value of the #AM_PM field indicating the period of the day from midnight to just before noon.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8816,7 +8823,7 @@
         "signature": "public static final int AM_PM",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the ordinal number of the day of the week within the current month. Together with the <code>DAY_OF_WEEK</code> field, this uniquely specifies a day within a month. Unlike <code>WEEK_OF_MONTH</code> and <code>WEEK_OF_YEAR</code>, this field's value does <em>not</em> depend on <code>getFirstDayOfWeek()</code> or <code>getMinimalDaysInFirstWeek()</code>. <code>DAY_OF_MONTH 1</code> through <code>7</code> always correspond to <code>DAY_OF_WEEK_IN_MONTH 1</code>; <code>8</code> through <code>14</code> correspond to <code>DAY_OF_WEEK_IN_MONTH 2</code>, and so on. <code>DAY_OF_WEEK_IN_MONTH 0</code> indicates the week before <code>DAY_OF_WEEK_IN_MONTH 1</code>. Negative values count back from the end of the month, so the last Sunday of a month is specified as <code>DAY_OF_WEEK = SUNDAY, DAY_OF_WEEK_IN_MONTH = -1</code>. Because negative values count backward they will usually be aligned differently within the month than positive values. For example, if a month has 31 days, <code>DAY_OF_WEEK_IN_MONTH -1</code> will overlap <code>DAY_OF_WEEK_IN_MONTH 5</code> and the end of <code>4</code>.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating whether the <code>HOUR</code> is before or after noon. E.g., at 10:04:15.250 PM the <code>AM_PM</code> is <code>PM</code>.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8832,7 +8839,7 @@
         "signature": "public static final int APRIL",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the third month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the fourth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8848,7 +8855,7 @@
         "signature": "public static final int AUGUST",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the seventh month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the eighth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8864,7 +8871,7 @@
         "signature": "public static final int DATE",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the week number within the current month. The first week of the month, as defined by <code>getFirstDayOfWeek()</code> and <code>getMinimalDaysInFirstWeek()</code>, has value 1. Subclasses define the value of <code>WEEK_OF_MONTH</code> for days before the first week of the month.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the day of the month. This is a synonym for <code>DAY_OF_MONTH</code>. The first day of the month has value 1.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8880,7 +8887,7 @@
         "signature": "public static final int DAY_OF_MONTH",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the day of the month. This is a synonym for <code>DAY_OF_MONTH</code>. The first day of the month has value 1.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the day of the month. This is a synonym for <code>DATE</code>. The first day of the month has value 1.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8928,7 +8935,7 @@
         "signature": "public static final int DAY_OF_YEAR",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the day of the month. This is a synonym for <code>DATE</code>. The first day of the month has value 1.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the day number within the current year. The first day of the year has value 1.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8944,7 +8951,7 @@
         "signature": "public static final int DECEMBER",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the eleventh month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the twelfth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -8992,7 +8999,7 @@
         "signature": "public static final int FEBRUARY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the first month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the second month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9008,7 +9015,7 @@
         "signature": "public static final int FIELD_COUNT",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the daylight saving offset in milliseconds. <p> This field reflects the correct daylight saving offset value of the time zone of this <code>Calendar</code> if the <code>TimeZone</code> implementation subclass supports historical Daylight Saving Time schedule changes.",
+        "summary_en": "The number of distinct fields recognized by <code>get</code> and <code>set</code>. Field numbers range from <code>0..FIELD_COUNT-1</code>.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9024,7 +9031,7 @@
         "signature": "public static final int FRIDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Wednesday.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Friday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9056,7 +9063,7 @@
         "signature": "public static final int HOUR_OF_DAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the hour of the morning or afternoon. <code>HOUR</code> is used for the 12-hour clock (0 - 11). Noon and midnight are represented by 0, not by 12. E.g., at 10:04:15.250 PM the <code>HOUR</code> is 10.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the hour of the day. <code>HOUR_OF_DAY</code> is used for the 24-hour clock. E.g., at 10:04:15.250 PM the <code>HOUR_OF_DAY</code> is 22.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9072,7 +9079,7 @@
         "signature": "public static final int JANUARY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Friday.",
+        "summary_en": "Value of the #MONTH field indicating the first month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9088,7 +9095,7 @@
         "signature": "public static final int JULY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the fifth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the seventh month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9104,7 +9111,7 @@
         "signature": "public static final int JUNE",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the fourth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the sixth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9120,7 +9127,7 @@
         "signature": "public static final int LONG",
         "returns_type": "int",
         "static": true,
-        "summary_en": "A style specifier for getDisplayName and getDisplayNames equivalent to #SHORT_FORMAT.",
+        "summary_en": "A style specifier for getDisplayName and getDisplayNames equivalent to #LONG_FORMAT.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
@@ -9168,7 +9175,7 @@
         "signature": "public static final int MARCH",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the second month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the third month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9184,7 +9191,7 @@
         "signature": "public static final int MAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the third month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the fifth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9200,7 +9207,7 @@
         "signature": "public static final int MILLISECOND",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the second within the minute. E.g., at 10:04:15.250 PM the <code>SECOND</code> is 15.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the millisecond within the second. E.g., at 10:04:15.250 PM the <code>MILLISECOND</code> is 250.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9216,7 +9223,7 @@
         "signature": "public static final int MINUTE",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the hour of the day. <code>HOUR_OF_DAY</code> is used for the 24-hour clock. E.g., at 10:04:15.250 PM the <code>HOUR_OF_DAY</code> is 22.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the minute within the hour. E.g., at 10:04:15.250 PM the <code>MINUTE</code> is 4.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9232,7 +9239,7 @@
         "signature": "public static final int MONDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "The number of distinct fields recognized by <code>get</code> and <code>set</code>. Field numbers range from <code>0..FIELD_COUNT-1</code>.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Monday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9296,7 +9303,7 @@
         "signature": "public static final int NOVEMBER",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the tenth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the eleventh month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9312,7 +9319,7 @@
         "signature": "public static final int OCTOBER",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the ninth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the tenth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9328,7 +9335,7 @@
         "signature": "public static final int PM",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the thirteenth month of the year. Although <code>GregorianCalendar</code> does not use this value, lunar calendars do.",
+        "summary_en": "Value of the #AM_PM field indicating the period of the day from noon to just before midnight.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9344,7 +9351,7 @@
         "signature": "public static final int SATURDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Thursday.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Saturday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9360,7 +9367,7 @@
         "signature": "public static final int SECOND",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the minute within the hour. E.g., at 10:04:15.250 PM the <code>MINUTE</code> is 4.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the second within the minute. E.g., at 10:04:15.250 PM the <code>SECOND</code> is 15.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9376,7 +9383,7 @@
         "signature": "public static final int SEPTEMBER",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the eighth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the ninth month of the year in the Gregorian and Julian calendars.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9440,7 +9447,7 @@
         "signature": "public static final int SUNDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the daylight saving offset in milliseconds. <p> This field reflects the correct daylight saving offset value of the time zone of this <code>Calendar</code> if the <code>TimeZone</code> implementation subclass supports historical Daylight Saving Time schedule changes.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Sunday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9456,7 +9463,7 @@
         "signature": "public static final int THURSDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Tuesday.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Thursday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9472,7 +9479,7 @@
         "signature": "public static final int TUESDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Sunday.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Tuesday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9488,7 +9495,7 @@
         "signature": "public static final int UNDECIMBER",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #MONTH field indicating the twelfth month of the year in the Gregorian and Julian calendars.",
+        "summary_en": "Value of the #MONTH field indicating the thirteenth month of the year. Although <code>GregorianCalendar</code> does not use this value, lunar calendars do.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9504,7 +9511,7 @@
         "signature": "public static final int WEDNESDAY",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #DAY_OF_WEEK field indicating Monday.",
+        "summary_en": "Value of the #DAY_OF_WEEK field indicating Wednesday.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9552,7 +9559,7 @@
         "signature": "public static final int YEAR",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the era, e.g., AD or BC in the Julian calendar. This is a calendar-specific value; see subclass documentation.",
+        "summary_en": "Field number for <code>get</code> and <code>set</code> indicating the year. This is a calendar-specific value; see subclass documentation.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9600,9 +9607,9 @@
         "signature": "protected int[] fields",
         "returns_type": "int[]",
         "static": false,
-        "summary_en": "Calendar.Builder is used for creating a Calendar from various date-time parameters. <p>There are two ways to set a Calendar to a date-time value. One is to set the instant parameter to a millisecond offset from the <a href=\"Calendar.html#Epoch\">Epoch</a>. The other is to set individual field parameters, such as YEAR, to their desired values. These two ways can't be mixed. Trying to set both the instant and individual fields will cause an IllegalStateException to be thrown. However, it is permitted to override previous values of the instant or field parameters. <p>If no enough field parameters are given for determining date and/or time, calendar specific default values are used when building a Calendar. For example, if the YEAR value isn't given for the Gregorian calendar, 1970 will be used. If there are any conflicts among field parameters, the <a href=\"Calendar.html#resolution\"> resolution rules</a> are applied. Therefore, the order of field setting matters. <p>In addition to the date-time parameters, the locale, zone, definition, and mode parameters can be set. <p><b>Examples</b> <p>The following are sample usages. Sample code assumes that the Calendar constants are statically imported. <p>The following code produces a Calendar with date 2012-12-31 (Gregorian) because Monday is the first day of a week with the <a href=\"GregorianCalendar.html#iso8601_compatible_setting\"> ISO 8601 compatible week parameters</a>. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"iso8601\") .setWeekDate(2013, 1, MONDAY).build();</pre> <p>The following code produces a Japanese Calendar with date 1989-01-08 (Gregorian), assuming that the default ERA is <em>Heisei</em> that started on that day. <pre> Calendar cal = new Calendar.Builder().setCalendarType(\"japanese\") .setFields(YEAR, 1, DAY_OF_YEAR, 1).build();</pre>",
-        "since": "1.8",
-        "since_inherited": false,
+        "summary_en": "The calendar field values for the currently set time for this calendar. This is an array of <code>FIELD_COUNT</code> integers, with index values <code>ERA</code> through <code>DST_OFFSET</code>.",
+        "since": "1.1",
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -9616,19 +9623,10 @@
         "signature": "protected boolean[] isSet",
         "returns_type": "boolean[]",
         "static": false,
-        "summary_en": "Constructs a calendar with the specified time zone and locale.",
+        "summary_en": "The flags which tell if a specified calendar field for the calendar is set. A new object has no fields set. After the first call to a method which generates the fields, they all remain set after that. This is an array of <code>FIELD_COUNT</code> booleans, with index values <code>ERA</code> through <code>DST_OFFSET</code>.",
         "since": "1.1",
         "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "zone",
-            "doc": "the time zone to use"
-          },
-          {
-            "name": "aLocale",
-            "doc": "the locale for the week data"
-          }
-        ],
+        "param_docs": [],
         "returns": null,
         "throws": [],
         "protected": true
@@ -9641,7 +9639,7 @@
         "signature": "protected boolean isTimeSet",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "The currently set time for this calendar, expressed in milliseconds after January 1, 1970, 0:00:00 GMT.",
+        "summary_en": "True if then the value of <code>time</code> is valid. The time is made invalid by a change to an item of <code>field[]</code>.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -9657,7 +9655,7 @@
         "signature": "protected long time",
         "returns_type": "long",
         "static": false,
-        "summary_en": "Pseudo-time-stamps which specify when each field was set. There are two special values, UNSET and COMPUTED. Values from MINIMUM_USER_SET to Integer.MAX_VALUE are legal user set values.",
+        "summary_en": "The currently set time for this calendar, expressed in milliseconds after January 1, 1970, 0:00:00 GMT.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -10210,11 +10208,11 @@
         "signature": "public final Date getTime()",
         "returns_type": "Date",
         "static": false,
-        "summary_en": "Converts the current millisecond time value #time to calendar field values in fields[]. This allows you to sync up the calendar field values with a new time that is set for the calendar. The time is <em>not</em> recomputed first; to recompute the time, then the fields, call the #complete() method.",
+        "summary_en": "Returns a <code>Date</code> object representing this <code>Calendar</code>'s time value (millisecond offset from the <a href=\"#Epoch\">Epoch</a>\").",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a <code>Date</code> representing the time value.",
         "throws": [],
         "final": true
       },
@@ -11089,16 +11087,11 @@
         "signature": "public static final List EMPTY_LIST",
         "returns_type": "List",
         "static": true,
-        "summary_en": "Returns an empty navigable set (immutable). This set is serializable. <p>This example illustrates the type-safe way to obtain an empty navigable set: <pre> NavigableSet<String> s = Collections.emptyNavigableSet(); </pre>",
-        "since": "1.8",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<E>",
-            "doc": "type of elements, if there were any, in the set"
-          }
-        ],
-        "returns": "the empty navigable set",
+        "summary_en": "The empty list (immutable). This list is serializable.",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
         "throws": [],
         "final": true
       },
@@ -13107,16 +13100,11 @@
         "signature": "public Comparator<T> reversed()",
         "returns_type": "Comparator<T>",
         "static": false,
-        "summary_en": "Indicates whether some other object is equal to this comparator. This method must obey the general contract of Object#equals(Object). Additionally, this method can return <tt>true</tt> <i>only</i> if the specified object is also a comparator and it imposes the same ordering as this comparator. Thus, <code>comp1.equals(comp2)</code> implies that <tt>sgn(comp1.compare(o1, o2))==sgn(comp2.compare(o1, o2))</tt> for every object reference <tt>o1</tt> and <tt>o2</tt>.<p> Note that it is <i>always</i> safe <i>not</i> to override <tt>Object.equals(Object)</tt>. However, overriding this method may, in some cases, improve performance by allowing programs to determine that two distinct comparators impose the same order.",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "obj",
-            "doc": "the reference object with which to compare."
-          }
-        ],
-        "returns": "<code>true</code> only if the specified object is also a comparator and it imposes the same ordering as this comparator.",
+        "summary_en": "Returns a comparator that imposes the reverse ordering of this comparator.",
+        "since": "1.8",
+        "since_inherited": false,
+        "param_docs": [],
+        "returns": "a comparator that imposes the reverse ordering of this comparator.",
         "throws": []
       },
       "thenComparing-Comparator": {
@@ -13285,9 +13273,9 @@
         "signature": "public ConcurrentModificationException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This exception may be thrown by methods that have detected concurrent modification of an object when such modification is not permissible. <p> For example, it is not generally permissible for one thread to modify a Collection while another thread is iterating over it. In general, the results of the iteration are undefined under these circumstances. Some Iterator implementations (including those of all the general purpose collection implementations provided by the JRE) may choose to throw this exception if this behavior is detected. Iterators that do this are known as <i>fail-fast</i> iterators, as they fail quickly and cleanly, rather that risking arbitrary, non-deterministic behavior at an undetermined time in the future. <p> Note that this exception does not always indicate that an object has been concurrently modified by a <i>different</i> thread. If a single thread issues a sequence of method invocations that violates the contract of an object, the object may throw this exception. For example, if a thread modifies a collection directly while it is iterating over the collection with a fail-fast iterator, the iterator will throw this exception. <p>Note that fail-fast behavior cannot be guaranteed as it is, generally speaking, impossible to make any hard guarantees in the presence of unsynchronized concurrent modification. Fail-fast operations throw ConcurrentModificationException on a best-effort basis. Therefore, it would be wrong to write a program that depended on this exception for its correctness: <i>ConcurrentModificationException should be used only to detect bugs.</i>",
+        "summary_en": "Constructs a ConcurrentModificationException with no detail message.",
         "since": "1.2",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -14727,9 +14715,9 @@
         "signature": "public Dictionary()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The <code>Dictionary</code> class is the abstract parent of any class, such as <code>Hashtable</code>, which maps keys to values. Every key and every value is an object. In any one <tt>Dictionary</tt> object, every key is associated with at most one value. Given a <tt>Dictionary</tt> and a key, the associated element can be looked up. Any non-<code>null</code> object can be used as a key and as a value. <p> As a rule, the <code>equals</code> method should be used by implementations of this class to decide if two keys are the same. <p> <strong>NOTE: This class is obsolete. New implementations should implement the Map interface, rather than extending this class.</strong>",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -14864,9 +14852,9 @@
         "signature": "public DoubleSummaryStatistics()",
         "returns_type": null,
         "static": false,
-        "summary_en": "A state object for collecting statistics such as count, min, max, sum, and average. <p>This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of doubles with: <pre> DoubleSummaryStatistics stats = doubleStream.collect(DoubleSummaryStatistics::new, DoubleSummaryStatistics::accept, DoubleSummaryStatistics::combine); </pre> <p>DoubleSummaryStatistics can be used as a reduction target for a stream. For example: <pre> DoubleSummaryStatistics stats = people.stream() .collect(Collectors.summarizingDouble(Person::getWeight)); </pre> This computes, in a single pass, the count of people, as well as the minimum, maximum, sum, and average of their weights.",
+        "summary_en": "Construct an empty instance with zero count, zero sum, Double.POSITIVE_INFINITY min, Double.NEGATIVE_INFINITY max and zero average.",
         "since": "1.8",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -15029,10 +15017,15 @@
         "signature": "public DuplicateFormatFlagsException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when duplicate flags are provided in the format specifier. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified flags.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "The set of format flags which contain a duplicate flag."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -15084,9 +15077,9 @@
         "signature": "public EmptyStackException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Thrown by methods in the <code>Stack</code> class to indicate that the stack is empty.",
+        "summary_en": "Constructs a new <code>EmptyStackException</code> with <tt>null</tt> as its error message string.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -15299,11 +15292,11 @@
         "signature": "public Set<K> keySet()",
         "returns_type": "Set<K>",
         "static": false,
-        "summary_en": "This field is initialized to contain an instance of the entry set view the first time this view is requested. The view is stateless, so there's no reason to create more than one.",
+        "summary_en": "Returns a Set view of the keys contained in this map. The returned set obeys the general contract outlined in Map#keySet(). The set's iterator will return the keys in their natural order (the order in which the enum constants are declared).",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a set view of the keys contained in this enum map",
         "throws": []
       },
       "put": {
@@ -15447,11 +15440,11 @@
         "signature": "public EnumSet<E> clone()",
         "returns_type": "EnumSet<E>",
         "static": false,
-        "summary_en": "Adds the specified range to this enum set, which is empty prior to the call.",
+        "summary_en": "Returns a copy of this set.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a copy of this set",
         "throws": []
       },
       "complementOf": {
@@ -15524,12 +15517,26 @@
         "signature": "public static EnumSet<E> copyOf(java.util.EnumSet<E>)",
         "returns_type": "EnumSet<E>",
         "static": true,
-        "summary_en": "Adds all of the elements from the appropriate enum type to this enum set, which is empty prior to the call.",
+        "summary_en": "Creates an enum set with the same element type as the specified enum set, initially containing the same elements (if any).",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "<E>",
+            "doc": "The class of the elements in the set"
+          },
+          {
+            "name": "s",
+            "doc": "the enum set from which to initialize this enum set"
+          }
+        ],
+        "returns": "A copy of the specified enum set.",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if <tt>s</tt> is null"
+          }
+        ]
       },
       "noneOf": {
         "kind": "method",
@@ -15885,10 +15892,15 @@
         "signature": "public EventListenerProxy(T)",
         "returns_type": null,
         "static": false,
-        "summary_en": "An abstract wrapper class for an EventListener class which associates a set of additional parameters with the listener. Subclasses must provide the storage and accessor methods for the additional arguments or parameters. <p> For example, a bean which supports named properties would have a two argument method signature for adding a PropertyChangeListener for a property: <pre> public void addPropertyChangeListener(String propertyName, PropertyChangeListener listener) </pre> If the bean also implemented the zero argument get listener method: <pre> public PropertyChangeListener[] getPropertyChangeListeners() </pre> then the array may contain inner PropertyChangeListeners which are also PropertyChangeListenerProxy objects. <p> If the calling method is interested in retrieving the named property then it would have to test the element to see if it is a proxy class.",
+        "summary_en": "Creates a proxy for the specified listener.",
         "since": "1.4",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "listener",
+            "doc": "the listener object"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -15925,10 +15937,15 @@
         "signature": "public EventObject(Object)",
         "returns_type": null,
         "static": false,
-        "summary_en": "<p> The root class from which all event state objects shall be derived. <p> All Events are constructed with a reference to the object, the \"source\", that is logically deemed to be the object upon which the Event in question initially occurred upon.",
+        "summary_en": "Constructs a prototypical Event.",
         "since": "1.1",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "source",
+            "doc": "The object on which the Event initially occurred."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -15940,9 +15957,9 @@
         "signature": "protected Object source",
         "returns_type": "Object",
         "static": false,
-        "summary_en": "<p> The root class from which all event state objects shall be derived. <p> All Events are constructed with a reference to the object, the \"source\", that is logically deemed to be the object upon which the Event in question initially occurred upon.",
+        "summary_en": "The object on which the Event initially occurred.",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -15996,10 +16013,19 @@
         "signature": "public FormatFlagsConversionMismatchException(String, char)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when a conversion and flag are incompatible. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified flag and conversion.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "The flag"
+          },
+          {
+            "name": "c",
+            "doc": "The conversion"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -16092,7 +16118,7 @@
         "signature": "public static final int ALTERNATE",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Converts the output to upper case according to the rules of the locale given during creation of the <tt>formatter</tt> argument of the Formattable#formatTo formatTo() method. The output should be equivalent the following invocation of String#toUpperCase(java.util.Locale) <pre> out.toUpperCase() </pre> <p> This flag corresponds to <tt>'S'</tt> (<tt>' u0053'</tt>) in the format specifier.",
+        "summary_en": "Requires the output to use an alternate form. The definition of the form is specified by the <tt>Formattable</tt>. <p> This flag corresponds to <tt>'#'</tt> (<tt>' u0023'</tt>) in the format specifier.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
@@ -16753,9 +16779,9 @@
         "signature": "public FormatterClosedException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when the formatter has been closed. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class.",
         "since": "1.5",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -16778,7 +16804,7 @@
         "signature": "public GregorianCalendar()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The CalendarSystem used to calculate the date in cdate. After calling complete(), this value is guaranteed to be set and consistent with the cdate value.",
+        "summary_en": "Constructs a default <code>GregorianCalendar</code> using the current time in the default time zone with the default FORMAT locale.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -16961,7 +16987,7 @@
         "signature": "public static final int AD",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Value of the #ERA field indicating the period before the common era, the same value as #BC.",
+        "summary_en": "Value of the <code>ERA</code> field indicating the common era (Anno Domini), also known as CE. The sequence of years at the transition from <code>BC</code> to <code>AD</code> is ..., 2 BC, 1 BC, 1 AD, 2 AD,...",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -17032,7 +17058,7 @@
         "signature": "protected void computeFields()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "The fixed date corresponding to gdate. If the value is Long.MIN_VALUE, the fixed date value is unknown. Currently, Julian calendar dates are not cached.",
+        "summary_en": "Converts the time value (millisecond offset from the <a href=\"Calendar.html#Epoch\">Epoch</a>) to calendar field values. The time is <em>not</em> recomputed first; to recompute the time, then the fields, call the <code>complete</code> method.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -17530,21 +17556,6 @@
         "signature": "public HashMap(int, float)",
         "returns_type": null,
         "static": false,
-        "summary_en": "The load factor for the hash table.",
-        "since": "1.2",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
-      },
-      "HashMap-MapextendsK-extendsV": {
-        "kind": "constructor",
-        "name": "HashMap",
-        "slug": "HashMap-MapextendsK-extendsV",
-        "params": "java.util.Map<? extends K, ? extends V>",
-        "signature": "public HashMap(java.util.Map<? extends K, ? extends V>)",
-        "returns_type": null,
-        "static": false,
         "summary_en": "Constructs an empty <tt>HashMap</tt> with the specified initial capacity and load factor.",
         "since": "1.2",
         "since_inherited": true,
@@ -17565,6 +17576,21 @@
             "doc": "if the initial capacity is negative or the load factor is nonpositive"
           }
         ]
+      },
+      "HashMap-MapextendsK-extendsV": {
+        "kind": "constructor",
+        "name": "HashMap",
+        "slug": "HashMap-MapextendsK-extendsV",
+        "params": "java.util.Map<? extends K, ? extends V>",
+        "signature": "public HashMap(java.util.Map<? extends K, ? extends V>)",
+        "returns_type": null,
+        "static": false,
+        "summary_en": "",
+        "since": "1.2",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
       },
       "clear": {
         "kind": "method",
@@ -17973,15 +17999,10 @@
         "signature": "public HashSet()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class implements the <tt>Set</tt> interface, backed by a hash table (actually a <tt>HashMap</tt> instance). It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time. This class permits the <tt>null</tt> element. <p>This class offers constant time performance for the basic operations (<tt>add</tt>, <tt>remove</tt>, <tt>contains</tt> and <tt>size</tt>), assuming the hash function disperses the elements properly among the buckets. Iterating over this set requires time proportional to the sum of the <tt>HashSet</tt> instance's size (the number of elements) plus the \"capacity\" of the backing <tt>HashMap</tt> instance (the number of buckets). Thus, it's very important not to set the initial capacity too high (or the load factor too low) if iteration performance is important. <p><strong>Note that this implementation is not synchronized.</strong> If multiple threads access a hash set concurrently, and at least one of the threads modifies the set, it <i>must</i> be synchronized externally. This is typically accomplished by synchronizing on some object that naturally encapsulates the set. If no such object exists, the set should be \"wrapped\" using the Collections.synchronizedSet method. This is best done at creation time, to prevent accidental unsynchronized access to the set:<pre> Set s = Collections.synchronizedSet(new HashSet(...));</pre> <p>The iterators returned by this class's <tt>iterator</tt> method are <i>fail-fast</i>: if the set is modified at any time after the iterator is created, in any way except through the iterator's own <tt>remove</tt> method, the Iterator throws a ConcurrentModificationException. Thus, in the face of concurrent modification, the iterator fails quickly and cleanly, rather than risking arbitrary, non-deterministic behavior at an undetermined time in the future. <p>Note that the fail-fast behavior of an iterator cannot be guaranteed as it is, generally speaking, impossible to make any hard guarantees in the presence of unsynchronized concurrent modification. Fail-fast iterators throw <tt>ConcurrentModificationException</tt> on a best-effort basis. Therefore, it would be wrong to write a program that depended on this exception for its correctness: <i>the fail-fast behavior of iterators should be used only to detect bugs.</i> <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Constructs a new, empty set; the backing <tt>HashMap</tt> instance has default initial capacity (16) and load factor (0.75).",
         "since": "1.2",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<E>",
-            "doc": "the type of elements maintained by this set"
-          }
-        ],
+        "since_inherited": true,
+        "param_docs": [],
         "returns": null,
         "throws": []
       },
@@ -18267,10 +18288,19 @@
         "signature": "public Hashtable(int, float)",
         "returns_type": null,
         "static": false,
-        "summary_en": "The number of times this Hashtable has been structurally modified Structural modifications are those that change the number of entries in the Hashtable or otherwise modify its internal structure (e.g., rehash). This field is used to make iterators on Collection-views of the Hashtable fail-fast. (See ConcurrentModificationException).",
+        "summary_en": "Constructs a new, empty hashtable with the specified initial capacity and the specified load factor.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "initialCapacity",
+            "doc": "the initial capacity of the hashtable."
+          },
+          {
+            "name": "loadFactor",
+            "doc": "the load factor of the hashtable."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -18282,7 +18312,7 @@
         "signature": "public Hashtable(java.util.Map<? extends K, ? extends V>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "use serialVersionUID from JDK 1.0.2 for interoperability",
+        "summary_en": "",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -18678,7 +18708,7 @@
         "signature": "protected void rehash()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "The maximum size of array to allocate. Some VMs reserve some header words in an array. Attempts to allocate larger arrays may result in OutOfMemoryError: Requested array size exceeds VM limit",
+        "summary_en": "Increases the capacity of and internally reorganizes this hashtable, in order to accommodate and access its entries more efficiently. This method is called automatically when the number of keys in the hashtable exceeds this hashtable's capacity and load factor.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -19186,10 +19216,15 @@
         "signature": "public IllegalFormatCodePointException(int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when a character with an invalid Unicode code point as defined by Character#isValidCodePoint is passed to the Formatter. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified illegal code point as defined by Character#isValidCodePoint.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "The illegal Unicode code point"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -19241,10 +19276,19 @@
         "signature": "public IllegalFormatConversionException(char, Class<?>)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when the argument corresponding to the format specifier is of an incompatible type. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the mismatched conversion and the corresponding argument class.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "Inapplicable conversion"
+          },
+          {
+            "name": "arg",
+            "doc": "Class of the mismatched argument"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -19320,10 +19364,15 @@
         "signature": "public IllegalFormatFlagsException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when an illegal combination flags is given. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified flags.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "The set of format flags which contain an illegal combination"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -19375,10 +19424,15 @@
         "signature": "public IllegalFormatPrecisionException(int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when the precision is a negative value other than <tt>-1</tt>, the conversion does not support a precision, or the value is otherwise unsupported.",
+        "summary_en": "Constructs an instance of this class with the specified precision.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "p",
+            "doc": "The precision"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -19430,10 +19484,15 @@
         "signature": "public IllegalFormatWidthException(int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when the format width is a negative value other than <tt>-1</tt> or is otherwise unsupported.",
+        "summary_en": "Constructs an instance of this class with the specified width.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "w",
+            "doc": "The width"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -19485,9 +19544,9 @@
         "signature": "public IllformedLocaleException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Thrown by methods in Locale and Locale.Builder to indicate that an argument is not a well-formed BCP 47 tag.",
+        "summary_en": "Constructs a new <code>IllformedLocaleException</code> with no detail message and -1 as the error index.",
         "since": "1.7",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -19569,9 +19628,9 @@
         "signature": "public InputMismatchException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Thrown by a <code>Scanner</code> to indicate that the token retrieved does not match the pattern for the expected type, or that the token is out of range for the expected type.",
+        "summary_en": "Constructs an <code>InputMismatchException</code> with <tt>null</tt> as its error message string.",
         "since": "1.5",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -19614,9 +19673,9 @@
         "signature": "public IntSummaryStatistics()",
         "returns_type": null,
         "static": false,
-        "summary_en": "A state object for collecting statistics such as count, min, max, sum, and average. <p>This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of ints with: <pre> IntSummaryStatistics stats = intStream.collect(IntSummaryStatistics::new, IntSummaryStatistics::accept, IntSummaryStatistics::combine); </pre> <p>IntSummaryStatistics can be used as a reduction target for a stream. For example: <pre> IntSummaryStatistics stats = people.stream() .collect(Collectors.summarizingInt(Person::getDependents)); </pre> This computes, in a single pass, the count of people, as well as the minimum, maximum, sum, and average of their number of dependents.",
+        "summary_en": "Construct an empty instance with zero count, zero sum, Integer.MAX_VALUE min, Integer.MIN_VALUE max and zero average.",
         "since": "1.8",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -19799,10 +19858,15 @@
         "signature": "public InvalidPropertiesFormatException(Throwable)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Thrown to indicate that an operation could not complete because the input did not conform to the appropriate XML document type for a collection of properties, as per the Properties specification.<p> Note, that although InvalidPropertiesFormatException inherits Serializable interface from Exception, it is not intended to be Serializable. Appropriate serialization methods are implemented to throw NotSerializableException.",
+        "summary_en": "Constructs an InvalidPropertiesFormatException with the specified cause.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "cause",
+            "doc": "the cause (which is saved for later retrieval by the Throwable#getCause() method)."
+          }
+        ],
         "returns": null,
         "throws": []
       }
@@ -20238,17 +20302,26 @@
         "signature": "public LinkedHashSet(int, float)",
         "returns_type": null,
         "static": false,
-        "summary_en": "<p>Hash table and linked list implementation of the <tt>Set</tt> interface, with predictable iteration order. This implementation differs from <tt>HashSet</tt> in that it maintains a doubly-linked list running through all of its entries. This linked list defines the iteration ordering, which is the order in which elements were inserted into the set (<i>insertion-order</i>). Note that insertion order is <i>not</i> affected if an element is <i>re-inserted</i> into the set. (An element <tt>e</tt> is reinserted into a set <tt>s</tt> if <tt>s.add(e)</tt> is invoked when <tt>s.contains(e)</tt> would return <tt>true</tt> immediately prior to the invocation.) <p>This implementation spares its clients from the unspecified, generally chaotic ordering provided by HashSet, without incurring the increased cost associated with TreeSet. It can be used to produce a copy of a set that has the same order as the original, regardless of the original set's implementation: <pre> void foo(Set s) { Set copy = new LinkedHashSet(s); ... } </pre> This technique is particularly useful if a module takes a set on input, copies it, and later returns results whose order is determined by that of the copy. (Clients generally appreciate having things returned in the same order they were presented.) <p>This class provides all of the optional <tt>Set</tt> operations, and permits null elements. Like <tt>HashSet</tt>, it provides constant-time performance for the basic operations (<tt>add</tt>, <tt>contains</tt> and <tt>remove</tt>), assuming the hash function disperses elements properly among the buckets. Performance is likely to be just slightly below that of <tt>HashSet</tt>, due to the added expense of maintaining the linked list, with one exception: Iteration over a <tt>LinkedHashSet</tt> requires time proportional to the <i>size</i> of the set, regardless of its capacity. Iteration over a <tt>HashSet</tt> is likely to be more expensive, requiring time proportional to its <i>capacity</i>. <p>A linked hash set has two parameters that affect its performance: <i>initial capacity</i> and <i>load factor</i>. They are defined precisely as for <tt>HashSet</tt>. Note, however, that the penalty for choosing an excessively high value for initial capacity is less severe for this class than for <tt>HashSet</tt>, as iteration times for this class are unaffected by capacity. <p><strong>Note that this implementation is not synchronized.</strong> If multiple threads access a linked hash set concurrently, and at least one of the threads modifies the set, it <em>must</em> be synchronized externally. This is typically accomplished by synchronizing on some object that naturally encapsulates the set. If no such object exists, the set should be \"wrapped\" using the Collections.synchronizedSet method. This is best done at creation time, to prevent accidental unsynchronized access to the set: <pre> Set s = Collections.synchronizedSet(new LinkedHashSet(...));</pre> <p>The iterators returned by this class's <tt>iterator</tt> method are <em>fail-fast</em>: if the set is modified at any time after the iterator is created, in any way except through the iterator's own <tt>remove</tt> method, the iterator will throw a ConcurrentModificationException. Thus, in the face of concurrent modification, the iterator fails quickly and cleanly, rather than risking arbitrary, non-deterministic behavior at an undetermined time in the future. <p>Note that the fail-fast behavior of an iterator cannot be guaranteed as it is, generally speaking, impossible to make any hard guarantees in the presence of unsynchronized concurrent modification. Fail-fast iterators throw <tt>ConcurrentModificationException</tt> on a best-effort basis. Therefore, it would be wrong to write a program that depended on this exception for its correctness: <i>the fail-fast behavior of iterators should be used only to detect bugs.</i> <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Constructs a new, empty linked hash set with the specified initial capacity and load factor.",
         "since": "1.4",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [
           {
-            "name": "<E>",
-            "doc": "the type of elements maintained by this set"
+            "name": "initialCapacity",
+            "doc": "the initial capacity of the linked hash set"
+          },
+          {
+            "name": "loadFactor",
+            "doc": "the load factor of the linked hash set"
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the initial capacity is less than zero, or if the load factor is nonpositive"
+          }
+        ]
       },
       "LinkedHashSet-Collection": {
         "kind": "constructor",
@@ -20308,15 +20381,10 @@
         "signature": "public LinkedList()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Doubly-linked list implementation of the List and Deque interfaces. Implements all optional list operations, and permits all elements (including null). <p>All of the operations perform as could be expected for a doubly-linked list. Operations that index into the list will traverse the list from the beginning or the end, whichever is closer to the specified index. <p><strong>Note that this implementation is not synchronized.</strong> If multiple threads access a linked list concurrently, and at least one of the threads modifies the list structurally, it <i>must</i> be synchronized externally. (A structural modification is any operation that adds or deletes one or more elements; merely setting the value of an element is not a structural modification.) This is typically accomplished by synchronizing on some object that naturally encapsulates the list. If no such object exists, the list should be \"wrapped\" using the Collections.synchronizedList method. This is best done at creation time, to prevent accidental unsynchronized access to the list:<pre> List list = Collections.synchronizedList(new LinkedList(...));</pre> <p>The iterators returned by this class's iterator and listIterator methods are <i>fail-fast</i>: if the list is structurally modified at any time after the iterator is created, in any way except through the Iterator's own remove or add methods, the iterator will throw a ConcurrentModificationException. Thus, in the face of concurrent modification, the iterator fails quickly and cleanly, rather than risking arbitrary, non-deterministic behavior at an undetermined time in the future. <p>Note that the fail-fast behavior of an iterator cannot be guaranteed as it is, generally speaking, impossible to make any hard guarantees in the presence of unsynchronized concurrent modification. Fail-fast iterators throw ConcurrentModificationException on a best-effort basis. Therefore, it would be wrong to write a program that depended on this exception for its correctness: <i>the fail-fast behavior of iterators should be used only to detect bugs.</i> <p>This class is a member of the <a href=\"/../technotes/guides/collections/index.html\"> Java Collections Framework</a>.",
+        "summary_en": "Constructs an empty list.",
         "since": "1.2",
-        "since_inherited": false,
-        "param_docs": [
-          {
-            "name": "<E>",
-            "doc": "the type of elements held in this collection"
-          }
-        ],
+        "since_inherited": true,
+        "param_docs": [],
         "returns": null,
         "throws": []
       },
@@ -21804,9 +21872,9 @@
         "signature": "public ListResourceBundle()",
         "returns_type": null,
         "static": false,
-        "summary_en": "<code>ListResourceBundle</code> is an abstract subclass of <code>ResourceBundle</code> that manages resources for a locale in a convenient and easy to use list. See <code>ResourceBundle</code> for more information about resource bundles in general. <P> Subclasses must override <code>getContents</code> and provide an array, where each item in the array is a pair of objects. The first element of each pair is the key, which must be a <code>String</code>, and the second element is the value associated with that key. <p> The following <a name=\"sample\">example</a> shows two members of a resource bundle family with the base name \"MyResources\". \"MyResources\" is the default member of the bundle family, and \"MyResources_fr\" is the French member. These members are based on <code>ListResourceBundle</code> (a related <a href=\"PropertyResourceBundle.html#sample\">example</a> shows how you can add a bundle to this family that's based on a properties file). The keys in this example are of the form \"s1\" etc. The actual keys are entirely up to your choice, so long as they are the same as the keys you use in your program to retrieve the objects from the bundle. Keys are case-sensitive. <blockquote> <pre> public class MyResources extends ListResourceBundle { protected Object[][] getContents() { return new Object[][] { // LOCALIZE THIS {\"s1\", \"The disk \\\"{1}\\\" contains {0}.\"}, // MessageFormat pattern {\"s2\", \"1\"}, // location of {0} in pattern {\"s3\", \"My Disk\"}, // sample disk name {\"s4\", \"no files\"}, // first ChoiceFormat choice {\"s5\", \"one file\"}, // second ChoiceFormat choice {\"s6\", \"{0,number} files\"}, // third ChoiceFormat choice {\"s7\", \"3 Mar 96\"}, // sample date {\"s8\", new Dimension(1,5)} // real object, not just string // END OF MATERIAL TO LOCALIZE }; } } public class MyResources_fr extends ListResourceBundle { protected Object[][] getContents() { return new Object[][] { // LOCALIZE THIS {\"s1\", \"Le disque \\\"{1}\\\" {0}.\"}, // MessageFormat pattern {\"s2\", \"1\"}, // location of {0} in pattern {\"s3\", \"Mon disque\"}, // sample disk name {\"s4\", \"ne contient pas de fichiers\"}, // first ChoiceFormat choice {\"s5\", \"contient un fichier\"}, // second ChoiceFormat choice {\"s6\", \"contient {0,number} fichiers\"}, // third ChoiceFormat choice {\"s7\", \"3 mars 1996\"}, // sample date {\"s8\", new Dimension(1,3)} // real object, not just string // END OF MATERIAL TO LOCALIZE }; } } </pre> </blockquote> <p> The implementation of a ListResourceBundle subclass must be thread-safe if it's simultaneously used by multiple threads. The default implementations of the methods in this class are thread-safe.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -22029,9 +22097,9 @@
         "signature": "public static final Locale ENGLISH",
         "returns_type": "Locale",
         "static": true,
-        "summary_en": "A <code>Locale</code> object represents a specific geographical, political, or cultural region. An operation that requires a <code>Locale</code> to perform its task is called <em>locale-sensitive</em> and uses the <code>Locale</code> to tailor information for the user. For example, displaying a number is a locale-sensitive operation the number should be formatted according to the customs and conventions of the user's native country, region, or culture. <p> The Locale class implements IETF BCP 47 which is composed of <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 \"Matching of Language Tags\"</a> and <a href=\"http://tools.ietf.org/html/rfc5646\">RFC 5646 \"Tags for Identifying Languages\"</a> with support for the LDML (UTS#35, \"Unicode Locale Data Markup Language\") BCP 47-compatible extensions for locale data exchange. <p> A <code>Locale</code> object logically consists of the fields described below. <dl> <dt><a name=\"def_language\"><b>language</b></a></dt> <dd>ISO 639 alpha-2 or alpha-3 language code, or registered language subtags up to 8 alpha letters (for future enhancements). When a language has both an alpha-2 code and an alpha-3 code, the alpha-2 code must be used. You can find a full list of valid language codes in the IANA Language Subtag Registry (search for \"Type: language\"). The language field is case insensitive, but <code>Locale</code> always canonicalizes to lower case.</dd> <dd>Well-formed language values have the form <code>[a-zA-Z]{2,8}</code>. Note that this is not the the full BCP47 language production, since it excludes extlang. They are not needed since modern three-letter language codes replace them.</dd> <dd>Example: \"en\" (English), \"ja\" (Japanese), \"kok\" (Konkani)</dd> <dt><a name=\"def_script\"><b>script</b></a></dt> <dd>ISO 15924 alpha-4 script code. You can find a full list of valid script codes in the IANA Language Subtag Registry (search for \"Type: script\"). The script field is case insensitive, but <code>Locale</code> always canonicalizes to title case (the first letter is upper case and the rest of the letters are lower case).</dd> <dd>Well-formed script values have the form <code>[a-zA-Z]{4}</code></dd> <dd>Example: \"Latn\" (Latin), \"Cyrl\" (Cyrillic)</dd> <dt><a name=\"def_region\"><b>country (region)</b></a></dt> <dd>ISO 3166 alpha-2 country code or UN M.49 numeric-3 area code. You can find a full list of valid country and region codes in the IANA Language Subtag Registry (search for \"Type: region\"). The country (region) field is case insensitive, but <code>Locale</code> always canonicalizes to upper case.</dd> <dd>Well-formed country/region values have the form <code>[a-zA-Z]{2} | [0-9]{3}</code></dd> <dd>Example: \"US\" (United States), \"FR\" (France), \"029\" (Caribbean)</dd> <dt><a name=\"def_variant\"><b>variant</b></a></dt> <dd>Any arbitrary value used to indicate a variation of a <code>Locale</code>. Where there are two or more variant values each indicating its own semantics, these values should be ordered by importance, with most important first, separated by underscore('_'). The variant field is case sensitive.</dd> <dd>Note: IETF BCP 47 places syntactic restrictions on variant subtags. Also BCP 47 subtags are strictly used to indicate additional variations that define a language or its dialects that are not covered by any combinations of language, script and region subtags. You can find a full list of valid variant codes in the IANA Language Subtag Registry (search for \"Type: variant\"). <p>However, the variant field in <code>Locale</code> has historically been used for any kind of variation, not just language variations. For example, some supported variants available in Java SE Runtime Environments indicate alternative cultural behaviors such as calendar type or number script. In BCP 47 this kind of information, which does not identify the language, is supported by extension subtags or private use subtags.</dd> <dd>Well-formed variant values have the form <code>SUBTAG (('_'|'-') SUBTAG)*</code> where <code>SUBTAG = [0-9][0-9a-zA-Z]{3} | [0-9a-zA-Z]{5,8}</code>. (Note: BCP 47 only uses hyphen ('-') as a delimiter, this is more lenient).</dd> <dd>Example: \"polyton\" (Polytonic Greek), \"POSIX\"</dd> <dt><a name=\"def_extensions\"><b>extensions</b></a></dt> <dd>A map from single character keys to string values, indicating extensions apart from language identification. The extensions in <code>Locale</code> implement the semantics and syntax of BCP 47 extension subtags and private use subtags. The extensions are case insensitive, but <code>Locale</code> canonicalizes all extension keys and values to lower case. Note that extensions cannot have empty values.</dd> <dd>Well-formed keys are single characters from the set <code>[0-9a-zA-Z]</code>. Well-formed values have the form <code>SUBTAG ('-' SUBTAG)*</code> where for the key 'x' <code>SUBTAG = [0-9a-zA-Z]{1,8}</code> and for other keys <code>SUBTAG = [0-9a-zA-Z]{2,8}</code> (that is, 'x' allows single-character subtags).</dd> <dd>Example: key=\"u\"/value=\"ca-japanese\" (Japanese Calendar), key=\"x\"/value=\"java-1-7\"</dd> </dl> <b>Note:</b> Although BCP 47 requires field values to be registered in the IANA Language Subtag Registry, the <code>Locale</code> class does not provide any validation features. The <code>Builder</code> only checks if an individual field satisfies the syntactic requirement (is well-formed), but does not validate the value itself. See Builder for details. <h3><a name=\"def_locale_extension\">Unicode locale/language extension</a></h3> <p>UTS#35, \"Unicode Locale Data Markup Language\" defines optional attributes and keywords to override or refine the default behavior associated with a locale. A keyword is represented by a pair of key and type. For example, \"nu-thai\" indicates that Thai local digits (value:\"thai\") should be used for formatting numbers (key:\"nu\"). <p>The keywords are mapped to a BCP 47 extension value using the extension key 'u' (#UNICODE_LOCALE_EXTENSION). The above example, \"nu-thai\", becomes the extension \"u-nu-thai\".code <p>Thus, when a <code>Locale</code> object contains Unicode locale attributes and keywords, <code>getExtension(UNICODE_LOCALE_EXTENSION)</code> will return a String representing this information, for example, \"nu-thai\". The <code>Locale</code> class also provides #getUnicodeLocaleAttributes, #getUnicodeLocaleKeys, and #getUnicodeLocaleType which allow you to access Unicode locale attributes and key/type pairs directly. When represented as a string, the Unicode Locale Extension lists attributes alphabetically, followed by key/type sequences with keys listed alphabetically (the order of subtags comprising a key's type is fixed when the type is defined) <p>A well-formed locale key has the form <code>[0-9a-zA-Z]{2}</code>. A well-formed locale type has the form <code>\"\" | [0-9a-zA-Z]{3,8} ('-' [0-9a-zA-Z]{3,8})*</code> (it can be empty, or a series of subtags 3-8 alphanums in length). A well-formed locale attribute has the form <code>[0-9a-zA-Z]{3,8}</code> (it is a single subtag with the same form as a locale type subtag). <p>The Unicode locale extension specifies optional behavior in locale-sensitive services. Although the LDML specification defines various keys and values, actual locale-sensitive service implementations in a Java Runtime Environment might not support any particular Unicode locale attributes or key/type pairs. <h4>Creating a Locale</h4> <p>There are several different ways to create a <code>Locale</code> object. <h5>Builder</h5> <p>Using Builder you can construct a <code>Locale</code> object that conforms to BCP 47 syntax. <h5>Constructors</h5> <p>The <code>Locale</code> class provides three constructors: <blockquote> <pre> language) country) variant) </pre> </blockquote> These constructors allow you to create a <code>Locale</code> object with language, country and variant, but you cannot specify script or extensions. <h5>Factory Methods</h5> <p>The method #forLanguageTag creates a <code>Locale</code> object for a well-formed BCP 47 language tag. <h5>Locale Constants</h5> <p>The <code>Locale</code> class provides a number of convenient constants that you can use to create <code>Locale</code> objects for commonly used locales. For example, the following creates a <code>Locale</code> object for the United States: <blockquote> <pre> Locale.US </pre> </blockquote> <h4><a name=\"LocaleMatching\">Locale Matching</a></h4> <p>If an application or a system is internationalized and provides localized resources for multiple locales, it sometimes needs to find one or more locales (or language tags) which meet each user's specific preferences. Note that a term \"language tag\" is used interchangeably with \"locale\" in this locale matching documentation. <p>In order to do matching a user's preferred locales to a set of language tags, <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 Matching of Language Tags</a> defines two mechanisms: filtering and lookup. <em>Filtering</em> is used to get all matching locales, whereas <em>lookup</em> is to choose the best matching locale. Matching is done case-insensitively. These matching mechanisms are described in the following sections. <p>A user's preference is called a <em>Language Priority List</em> and is expressed as a list of language ranges. There are syntactically two types of language ranges: basic and extended. See Locale.LanguageRange for details. <h5>Filtering</h5> <p>The filtering operation returns all matching language tags. It is defined in RFC 4647 as follows: \"In filtering, each language range represents the least specific language tag (that is, the language tag with fewest number of subtags) that is an acceptable match. All of the language tags in the matching set of tags will have an equal or greater number of subtags than the language range. Every non-wildcard subtag in the language range will appear in every one of the matching language tags.\" <p>There are two types of filtering: filtering for basic language ranges (called \"basic filtering\") and filtering for extended language ranges (called \"extended filtering\"). They may return different results by what kind of language ranges are included in the given Language Priority List. Locale.FilteringMode is a parameter to specify how filtering should be done. <h5>Lookup</h5> <p>The lookup operation returns the best matching language tags. It is defined in RFC 4647 as follows: \"By contrast with filtering, each language range represents the most specific tag that is an acceptable match. The first matching tag found, according to the user's priority, is considered the closest match and is the item returned.\" <p>For example, if a Language Priority List consists of two language ranges, \"zh-Hant-TW\" and \"en-US\", in prioritized order, lookup method progressively searches the language tags below in order to find the best matching language tag. <blockquote> <pre> 1. zh-Hant-TW 2. zh-Hant 3. zh 4. en-US 5. en </pre> </blockquote> If there is a language tag which matches completely to a language range above, the language tag is returned. <p>\"*\" is the special language range, and it is ignored in lookup. <p>If multiple language tags match as a result of the subtag '*' included in a language range, the first matching language tag returned by an Iterator over a Collection of language tags is treated as the best matching one. <h4>Use of Locale</h4> <p>Once you've created a <code>Locale</code> you can query it for information about itself. Use <code>getCountry</code> to get the country (or region) code and <code>getLanguage</code> to get the language code. You can use <code>getDisplayCountry</code> to get the name of the country suitable for displaying to the user. Similarly, you can use <code>getDisplayLanguage</code> to get the name of the language suitable for displaying to the user. Interestingly, the <code>getDisplayXXX</code> methods are themselves locale-sensitive and have two versions: one that uses the default DISPLAY locale and one that uses the locale specified as an argument. <p>The Java Platform provides a number of classes that perform locale-sensitive operations. For example, the <code>NumberFormat</code> class formats numbers, currency, and percentages in a locale-sensitive manner. Classes such as <code>NumberFormat</code> have several convenience methods for creating a default object of that type. For example, the <code>NumberFormat</code> class provides these three convenience methods for creating a default <code>NumberFormat</code> object: <blockquote> <pre> NumberFormat.getInstance() NumberFormat.getCurrencyInstance() NumberFormat.getPercentInstance() </pre> </blockquote> Each of these methods has two variants; one with an explicit locale and one without; the latter uses the default FORMAT locale: <blockquote> <pre> NumberFormat.getInstance(myLocale) NumberFormat.getCurrencyInstance(myLocale) NumberFormat.getPercentInstance(myLocale) </pre> </blockquote> A <code>Locale</code> is the mechanism for identifying the kind of object (<code>NumberFormat</code>) that you would like to get. The locale is <STRONG>just</STRONG> a mechanism for identifying objects, <STRONG>not</STRONG> a container for the objects themselves. <h4>Compatibility</h4> <p>In order to maintain compatibility with existing usage, Locale's constructors retain their behavior prior to the Java Runtime Environment version 1.7. The same is largely true for the <code>toString</code> method. Thus Locale objects can continue to be used as they were. In particular, clients who parse the output of toString into language, country, and variant fields can continue to do so (although this is strongly discouraged), although the variant field will have additional information in it if script or extensions are present. <p>In addition, BCP 47 imposes syntax restrictions that are not imposed by Locale's constructors. This means that conversions between some Locales and BCP 47 language tags cannot be made without losing information. Thus <code>toLanguageTag</code> cannot represent the state of locales whose language, country, or variant do not conform to BCP 47. <p>Because of these issues, it is recommended that clients migrate away from constructing non-conforming locales and use the <code>forLanguageTag</code> and <code>Locale.Builder</code> APIs instead. Clients desiring a string representation of the complete locale can then always rely on <code>toLanguageTag</code> for this purpose. <h5><a name=\"special_cases_constructor\">Special cases</a></h5> <p>For compatibility reasons, two non-conforming locales are treated as special cases. These are <b><tt>ja_JP_JP</tt></b> and <b><tt>th_TH_TH</tt></b>. These are ill-formed in BCP 47 since the variants are too short. To ease migration to BCP 47, these are treated specially during construction. These two cases (and only these) cause a constructor to generate an extension, all other values behave exactly as they did prior to Java 7. <p>Java has used <tt>ja_JP_JP</tt> to represent Japanese as used in Japan together with the Japanese Imperial calendar. This is now representable using a Unicode locale extension, by specifying the Unicode locale key <tt>ca</tt> (for \"calendar\") and type <tt>japanese</tt>. When the Locale constructor is called with the arguments \"ja\", \"JP\", \"JP\", the extension \"u-ca-japanese\" is automatically added. <p>Java has used <tt>th_TH_TH</tt> to represent Thai as used in Thailand together with Thai digits. This is also now representable using a Unicode locale extension, by specifying the Unicode locale key <tt>nu</tt> (for \"number\") and value <tt>thai</tt>. When the Locale constructor is called with the arguments \"th\", \"TH\", \"TH\", the extension \"u-nu-thai\" is automatically added. <h5>Serialization</h5> <p>During serialization, writeObject writes all fields to the output stream, including extensions. <p>During deserialization, readResolve adds extensions as described in <a href=\"#special_cases_constructor\">Special Cases</a>, only for the two cases th_TH_TH and ja_JP_JP. <h5>Legacy language codes</h5> <p>Locale's constructor has always converted three language codes to their earlier, obsoleted forms: <tt>he</tt> maps to <tt>iw</tt>, <tt>yi</tt> maps to <tt>ji</tt>, and <tt>id</tt> maps to <tt>in</tt>. This continues to be the case, in order to not break backwards compatibility. <p>The APIs added in 1.7 map between the old and new language codes, maintaining the old codes internal to Locale (so that <code>getLanguage</code> and <code>toString</code> reflect the old code), but using the new codes in the BCP 47 language tag APIs (so that <code>toLanguageTag</code> reflects the new one). This preserves the equivalence between Locales no matter which code or API is used to construct them. Java's default resource bundle lookup mechanism also implements this mapping, so that resources can be named using either convention, see ResourceBundle.Control. <h5>Three-letter language/country(region) codes</h5> <p>The Locale constructors have always specified that the language and the country param be two characters in length, although in practice they have accepted any length. The specification has now been relaxed to allow language codes of two to eight characters and country (region) codes of two to three characters, and in particular, three-letter language codes and three-digit region codes as specified in the IANA Language Subtag Registry. For compatibility, the implementation still does not impose a length constraint.",
+        "summary_en": "Useful constant for language.",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -22045,7 +22113,7 @@
         "signature": "public static final Locale FRANCE",
         "returns_type": "Locale",
         "static": true,
-        "summary_en": "Useful constant for language.",
+        "summary_en": "Useful constant for country.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -22061,9 +22129,9 @@
         "signature": "public static final Locale FRENCH",
         "returns_type": "Locale",
         "static": true,
-        "summary_en": "A <code>Locale</code> object represents a specific geographical, political, or cultural region. An operation that requires a <code>Locale</code> to perform its task is called <em>locale-sensitive</em> and uses the <code>Locale</code> to tailor information for the user. For example, displaying a number is a locale-sensitive operation the number should be formatted according to the customs and conventions of the user's native country, region, or culture. <p> The Locale class implements IETF BCP 47 which is composed of <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 \"Matching of Language Tags\"</a> and <a href=\"http://tools.ietf.org/html/rfc5646\">RFC 5646 \"Tags for Identifying Languages\"</a> with support for the LDML (UTS#35, \"Unicode Locale Data Markup Language\") BCP 47-compatible extensions for locale data exchange. <p> A <code>Locale</code> object logically consists of the fields described below. <dl> <dt><a name=\"def_language\"><b>language</b></a></dt> <dd>ISO 639 alpha-2 or alpha-3 language code, or registered language subtags up to 8 alpha letters (for future enhancements). When a language has both an alpha-2 code and an alpha-3 code, the alpha-2 code must be used. You can find a full list of valid language codes in the IANA Language Subtag Registry (search for \"Type: language\"). The language field is case insensitive, but <code>Locale</code> always canonicalizes to lower case.</dd> <dd>Well-formed language values have the form <code>[a-zA-Z]{2,8}</code>. Note that this is not the the full BCP47 language production, since it excludes extlang. They are not needed since modern three-letter language codes replace them.</dd> <dd>Example: \"en\" (English), \"ja\" (Japanese), \"kok\" (Konkani)</dd> <dt><a name=\"def_script\"><b>script</b></a></dt> <dd>ISO 15924 alpha-4 script code. You can find a full list of valid script codes in the IANA Language Subtag Registry (search for \"Type: script\"). The script field is case insensitive, but <code>Locale</code> always canonicalizes to title case (the first letter is upper case and the rest of the letters are lower case).</dd> <dd>Well-formed script values have the form <code>[a-zA-Z]{4}</code></dd> <dd>Example: \"Latn\" (Latin), \"Cyrl\" (Cyrillic)</dd> <dt><a name=\"def_region\"><b>country (region)</b></a></dt> <dd>ISO 3166 alpha-2 country code or UN M.49 numeric-3 area code. You can find a full list of valid country and region codes in the IANA Language Subtag Registry (search for \"Type: region\"). The country (region) field is case insensitive, but <code>Locale</code> always canonicalizes to upper case.</dd> <dd>Well-formed country/region values have the form <code>[a-zA-Z]{2} | [0-9]{3}</code></dd> <dd>Example: \"US\" (United States), \"FR\" (France), \"029\" (Caribbean)</dd> <dt><a name=\"def_variant\"><b>variant</b></a></dt> <dd>Any arbitrary value used to indicate a variation of a <code>Locale</code>. Where there are two or more variant values each indicating its own semantics, these values should be ordered by importance, with most important first, separated by underscore('_'). The variant field is case sensitive.</dd> <dd>Note: IETF BCP 47 places syntactic restrictions on variant subtags. Also BCP 47 subtags are strictly used to indicate additional variations that define a language or its dialects that are not covered by any combinations of language, script and region subtags. You can find a full list of valid variant codes in the IANA Language Subtag Registry (search for \"Type: variant\"). <p>However, the variant field in <code>Locale</code> has historically been used for any kind of variation, not just language variations. For example, some supported variants available in Java SE Runtime Environments indicate alternative cultural behaviors such as calendar type or number script. In BCP 47 this kind of information, which does not identify the language, is supported by extension subtags or private use subtags.</dd> <dd>Well-formed variant values have the form <code>SUBTAG (('_'|'-') SUBTAG)*</code> where <code>SUBTAG = [0-9][0-9a-zA-Z]{3} | [0-9a-zA-Z]{5,8}</code>. (Note: BCP 47 only uses hyphen ('-') as a delimiter, this is more lenient).</dd> <dd>Example: \"polyton\" (Polytonic Greek), \"POSIX\"</dd> <dt><a name=\"def_extensions\"><b>extensions</b></a></dt> <dd>A map from single character keys to string values, indicating extensions apart from language identification. The extensions in <code>Locale</code> implement the semantics and syntax of BCP 47 extension subtags and private use subtags. The extensions are case insensitive, but <code>Locale</code> canonicalizes all extension keys and values to lower case. Note that extensions cannot have empty values.</dd> <dd>Well-formed keys are single characters from the set <code>[0-9a-zA-Z]</code>. Well-formed values have the form <code>SUBTAG ('-' SUBTAG)*</code> where for the key 'x' <code>SUBTAG = [0-9a-zA-Z]{1,8}</code> and for other keys <code>SUBTAG = [0-9a-zA-Z]{2,8}</code> (that is, 'x' allows single-character subtags).</dd> <dd>Example: key=\"u\"/value=\"ca-japanese\" (Japanese Calendar), key=\"x\"/value=\"java-1-7\"</dd> </dl> <b>Note:</b> Although BCP 47 requires field values to be registered in the IANA Language Subtag Registry, the <code>Locale</code> class does not provide any validation features. The <code>Builder</code> only checks if an individual field satisfies the syntactic requirement (is well-formed), but does not validate the value itself. See Builder for details. <h3><a name=\"def_locale_extension\">Unicode locale/language extension</a></h3> <p>UTS#35, \"Unicode Locale Data Markup Language\" defines optional attributes and keywords to override or refine the default behavior associated with a locale. A keyword is represented by a pair of key and type. For example, \"nu-thai\" indicates that Thai local digits (value:\"thai\") should be used for formatting numbers (key:\"nu\"). <p>The keywords are mapped to a BCP 47 extension value using the extension key 'u' (#UNICODE_LOCALE_EXTENSION). The above example, \"nu-thai\", becomes the extension \"u-nu-thai\".code <p>Thus, when a <code>Locale</code> object contains Unicode locale attributes and keywords, <code>getExtension(UNICODE_LOCALE_EXTENSION)</code> will return a String representing this information, for example, \"nu-thai\". The <code>Locale</code> class also provides #getUnicodeLocaleAttributes, #getUnicodeLocaleKeys, and #getUnicodeLocaleType which allow you to access Unicode locale attributes and key/type pairs directly. When represented as a string, the Unicode Locale Extension lists attributes alphabetically, followed by key/type sequences with keys listed alphabetically (the order of subtags comprising a key's type is fixed when the type is defined) <p>A well-formed locale key has the form <code>[0-9a-zA-Z]{2}</code>. A well-formed locale type has the form <code>\"\" | [0-9a-zA-Z]{3,8} ('-' [0-9a-zA-Z]{3,8})*</code> (it can be empty, or a series of subtags 3-8 alphanums in length). A well-formed locale attribute has the form <code>[0-9a-zA-Z]{3,8}</code> (it is a single subtag with the same form as a locale type subtag). <p>The Unicode locale extension specifies optional behavior in locale-sensitive services. Although the LDML specification defines various keys and values, actual locale-sensitive service implementations in a Java Runtime Environment might not support any particular Unicode locale attributes or key/type pairs. <h4>Creating a Locale</h4> <p>There are several different ways to create a <code>Locale</code> object. <h5>Builder</h5> <p>Using Builder you can construct a <code>Locale</code> object that conforms to BCP 47 syntax. <h5>Constructors</h5> <p>The <code>Locale</code> class provides three constructors: <blockquote> <pre> language) country) variant) </pre> </blockquote> These constructors allow you to create a <code>Locale</code> object with language, country and variant, but you cannot specify script or extensions. <h5>Factory Methods</h5> <p>The method #forLanguageTag creates a <code>Locale</code> object for a well-formed BCP 47 language tag. <h5>Locale Constants</h5> <p>The <code>Locale</code> class provides a number of convenient constants that you can use to create <code>Locale</code> objects for commonly used locales. For example, the following creates a <code>Locale</code> object for the United States: <blockquote> <pre> Locale.US </pre> </blockquote> <h4><a name=\"LocaleMatching\">Locale Matching</a></h4> <p>If an application or a system is internationalized and provides localized resources for multiple locales, it sometimes needs to find one or more locales (or language tags) which meet each user's specific preferences. Note that a term \"language tag\" is used interchangeably with \"locale\" in this locale matching documentation. <p>In order to do matching a user's preferred locales to a set of language tags, <a href=\"http://tools.ietf.org/html/rfc4647\">RFC 4647 Matching of Language Tags</a> defines two mechanisms: filtering and lookup. <em>Filtering</em> is used to get all matching locales, whereas <em>lookup</em> is to choose the best matching locale. Matching is done case-insensitively. These matching mechanisms are described in the following sections. <p>A user's preference is called a <em>Language Priority List</em> and is expressed as a list of language ranges. There are syntactically two types of language ranges: basic and extended. See Locale.LanguageRange for details. <h5>Filtering</h5> <p>The filtering operation returns all matching language tags. It is defined in RFC 4647 as follows: \"In filtering, each language range represents the least specific language tag (that is, the language tag with fewest number of subtags) that is an acceptable match. All of the language tags in the matching set of tags will have an equal or greater number of subtags than the language range. Every non-wildcard subtag in the language range will appear in every one of the matching language tags.\" <p>There are two types of filtering: filtering for basic language ranges (called \"basic filtering\") and filtering for extended language ranges (called \"extended filtering\"). They may return different results by what kind of language ranges are included in the given Language Priority List. Locale.FilteringMode is a parameter to specify how filtering should be done. <h5>Lookup</h5> <p>The lookup operation returns the best matching language tags. It is defined in RFC 4647 as follows: \"By contrast with filtering, each language range represents the most specific tag that is an acceptable match. The first matching tag found, according to the user's priority, is considered the closest match and is the item returned.\" <p>For example, if a Language Priority List consists of two language ranges, \"zh-Hant-TW\" and \"en-US\", in prioritized order, lookup method progressively searches the language tags below in order to find the best matching language tag. <blockquote> <pre> 1. zh-Hant-TW 2. zh-Hant 3. zh 4. en-US 5. en </pre> </blockquote> If there is a language tag which matches completely to a language range above, the language tag is returned. <p>\"*\" is the special language range, and it is ignored in lookup. <p>If multiple language tags match as a result of the subtag '*' included in a language range, the first matching language tag returned by an Iterator over a Collection of language tags is treated as the best matching one. <h4>Use of Locale</h4> <p>Once you've created a <code>Locale</code> you can query it for information about itself. Use <code>getCountry</code> to get the country (or region) code and <code>getLanguage</code> to get the language code. You can use <code>getDisplayCountry</code> to get the name of the country suitable for displaying to the user. Similarly, you can use <code>getDisplayLanguage</code> to get the name of the language suitable for displaying to the user. Interestingly, the <code>getDisplayXXX</code> methods are themselves locale-sensitive and have two versions: one that uses the default DISPLAY locale and one that uses the locale specified as an argument. <p>The Java Platform provides a number of classes that perform locale-sensitive operations. For example, the <code>NumberFormat</code> class formats numbers, currency, and percentages in a locale-sensitive manner. Classes such as <code>NumberFormat</code> have several convenience methods for creating a default object of that type. For example, the <code>NumberFormat</code> class provides these three convenience methods for creating a default <code>NumberFormat</code> object: <blockquote> <pre> NumberFormat.getInstance() NumberFormat.getCurrencyInstance() NumberFormat.getPercentInstance() </pre> </blockquote> Each of these methods has two variants; one with an explicit locale and one without; the latter uses the default FORMAT locale: <blockquote> <pre> NumberFormat.getInstance(myLocale) NumberFormat.getCurrencyInstance(myLocale) NumberFormat.getPercentInstance(myLocale) </pre> </blockquote> A <code>Locale</code> is the mechanism for identifying the kind of object (<code>NumberFormat</code>) that you would like to get. The locale is <STRONG>just</STRONG> a mechanism for identifying objects, <STRONG>not</STRONG> a container for the objects themselves. <h4>Compatibility</h4> <p>In order to maintain compatibility with existing usage, Locale's constructors retain their behavior prior to the Java Runtime Environment version 1.7. The same is largely true for the <code>toString</code> method. Thus Locale objects can continue to be used as they were. In particular, clients who parse the output of toString into language, country, and variant fields can continue to do so (although this is strongly discouraged), although the variant field will have additional information in it if script or extensions are present. <p>In addition, BCP 47 imposes syntax restrictions that are not imposed by Locale's constructors. This means that conversions between some Locales and BCP 47 language tags cannot be made without losing information. Thus <code>toLanguageTag</code> cannot represent the state of locales whose language, country, or variant do not conform to BCP 47. <p>Because of these issues, it is recommended that clients migrate away from constructing non-conforming locales and use the <code>forLanguageTag</code> and <code>Locale.Builder</code> APIs instead. Clients desiring a string representation of the complete locale can then always rely on <code>toLanguageTag</code> for this purpose. <h5><a name=\"special_cases_constructor\">Special cases</a></h5> <p>For compatibility reasons, two non-conforming locales are treated as special cases. These are <b><tt>ja_JP_JP</tt></b> and <b><tt>th_TH_TH</tt></b>. These are ill-formed in BCP 47 since the variants are too short. To ease migration to BCP 47, these are treated specially during construction. These two cases (and only these) cause a constructor to generate an extension, all other values behave exactly as they did prior to Java 7. <p>Java has used <tt>ja_JP_JP</tt> to represent Japanese as used in Japan together with the Japanese Imperial calendar. This is now representable using a Unicode locale extension, by specifying the Unicode locale key <tt>ca</tt> (for \"calendar\") and type <tt>japanese</tt>. When the Locale constructor is called with the arguments \"ja\", \"JP\", \"JP\", the extension \"u-ca-japanese\" is automatically added. <p>Java has used <tt>th_TH_TH</tt> to represent Thai as used in Thailand together with Thai digits. This is also now representable using a Unicode locale extension, by specifying the Unicode locale key <tt>nu</tt> (for \"number\") and value <tt>thai</tt>. When the Locale constructor is called with the arguments \"th\", \"TH\", \"TH\", the extension \"u-nu-thai\" is automatically added. <h5>Serialization</h5> <p>During serialization, writeObject writes all fields to the output stream, including extensions. <p>During deserialization, readResolve adds extensions as described in <a href=\"#special_cases_constructor\">Special Cases</a>, only for the two cases th_TH_TH and ja_JP_JP. <h5>Legacy language codes</h5> <p>Locale's constructor has always converted three language codes to their earlier, obsoleted forms: <tt>he</tt> maps to <tt>iw</tt>, <tt>yi</tt> maps to <tt>ji</tt>, and <tt>id</tt> maps to <tt>in</tt>. This continues to be the case, in order to not break backwards compatibility. <p>The APIs added in 1.7 map between the old and new language codes, maintaining the old codes internal to Locale (so that <code>getLanguage</code> and <code>toString</code> reflect the old code), but using the new codes in the BCP 47 language tag APIs (so that <code>toLanguageTag</code> reflects the new one). This preserves the equivalence between Locales no matter which code or API is used to construct them. Java's default resource bundle lookup mechanism also implements this mapping, so that resources can be named using either convention, see ResourceBundle.Control. <h5>Three-letter language/country(region) codes</h5> <p>The Locale constructors have always specified that the language and the country param be two characters in length, although in practice they have accepted any length. The specification has now been relaxed to allow language codes of two to eight characters and country (region) codes of two to three characters, and in particular, three-letter language codes and three-digit region codes as specified in the IANA Language Subtag Registry. For compatibility, the implementation still does not impose a length constraint.",
+        "summary_en": "Useful constant for language.",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -22093,7 +22161,7 @@
         "signature": "public static final Locale GERMANY",
         "returns_type": "Locale",
         "static": true,
-        "summary_en": "Useful constant for language.",
+        "summary_en": "Useful constant for country.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -22125,7 +22193,7 @@
         "signature": "public static final Locale ITALY",
         "returns_type": "Locale",
         "static": true,
-        "summary_en": "Useful constant for language.",
+        "summary_en": "Useful constant for country.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
@@ -22221,8 +22289,8 @@
         "signature": "public static final char PRIVATE_USE_EXTENSION",
         "returns_type": "char",
         "static": true,
-        "summary_en": "Useful constant for the root locale. The root locale is the locale whose language, country, and variant are empty (\"\") strings. This is regarded as the base locale of all locales, and is used as the language/country neutral locale for the locale sensitive operations.",
-        "since": "1.6",
+        "summary_en": "The key for the private use extension ('x').",
+        "since": "1.7",
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
@@ -22317,7 +22385,7 @@
         "signature": "public static final char UNICODE_LOCALE_EXTENSION",
         "returns_type": "char",
         "static": true,
-        "summary_en": "The key for the private use extension ('x').",
+        "summary_en": "The key for Unicode locale extension ('u').",
         "since": "1.7",
         "since_inherited": false,
         "param_docs": [],
@@ -23269,9 +23337,9 @@
         "signature": "public LongSummaryStatistics()",
         "returns_type": null,
         "static": false,
-        "summary_en": "A state object for collecting statistics such as count, min, max, sum, and average. <p>This class is designed to work with (though does not require) streams. For example, you can compute summary statistics on a stream of longs with: <pre> LongSummaryStatistics stats = longStream.collect(LongSummaryStatistics::new, LongSummaryStatistics::accept, LongSummaryStatistics::combine); </pre> <p>LongSummaryStatistics can be used as a java.util.stream.Stream#collect(Collector) reduction} target for a stream. For example: <pre> LongSummaryStatistics stats = people.stream() .collect(Collectors.summarizingLong(Person::getAge)); </pre> This computes, in a single pass, the count of people, as well as the minimum, maximum, sum, and average of their ages.",
+        "summary_en": "Construct an empty instance with zero count, zero sum, Long.MAX_VALUE min, Long.MIN_VALUE max and zero average.",
         "since": "1.8",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -23996,10 +24064,15 @@
         "signature": "public MissingFormatArgumentException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when there is a format specifier which does not have a corresponding argument or if an argument index refers to an argument that does not exist. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the unmatched format specifier.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "Format specifier which does not have a corresponding argument"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -24051,10 +24124,15 @@
         "signature": "public MissingFormatWidthException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when the format width is required. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified format specifier.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "The format specifier which does not have a width"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -24106,10 +24184,23 @@
         "signature": "public MissingResourceException(String, String, String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Signals that a resource is missing.",
+        "summary_en": "Constructs a MissingResourceException with the specified information. A detail message is a String that describes this particular exception.",
         "since": "1.1",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the detail message"
+          },
+          {
+            "name": "className",
+            "doc": "the name of the resource class"
+          },
+          {
+            "name": "key",
+            "doc": "the key for the missing resource."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -24757,9 +24848,9 @@
         "signature": "public NoSuchElementException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Thrown by various accessor methods to indicate that the element being requested does not exist.",
+        "summary_en": "Constructs a <code>NoSuchElementException</code> with <tt>null</tt> as its error message string.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -25112,9 +25203,9 @@
         "signature": "public Observable()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This class represents an observable object, or \"data\" in the model-view paradigm. It can be subclassed to represent an object that the application wants to have observed. <p> An observable object can have one or more observers. An observer may be any object that implements interface <tt>Observer</tt>. After an observable instance changes, an application calling the <code>Observable</code>'s <code>notifyObservers</code> method causes all of its observers to be notified of the change by a call to their <code>update</code> method. <p> The order in which notifications will be delivered is unspecified. The default implementation provided in the Observable class will notify Observers in the order in which they registered interest, but subclasses may change this order, use no guaranteed order, deliver notifications on separate threads, or may guarantee that their subclass follows this order, as they choose. <p> Note that this notification mechanism has nothing to do with threads and is completely separate from the <tt>wait</tt> and <tt>notify</tt> mechanism of class <tt>Object</tt>. <p> When an observable object is newly created, its set of observers is empty. Two observers are considered the same if and only if the <tt>equals</tt> method returns true for them.",
+        "summary_en": "Construct an Observable with zero Observers.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -26345,15 +26436,20 @@
         "signature": "public abstract void forEachRemaining(T_CONS)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "Returns the next int element in the iteration.",
+        "summary_en": "Performs the given action for each remaining element until all elements have been processed or the action throws an exception. Actions are performed in the order of iteration, if that order is specified. Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": "the next int element in the iteration",
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each element"
+          }
+        ],
+        "returns": null,
         "throws": [
           {
-            "type": "NoSuchElementException",
-            "doc": "if the iteration has no more elements"
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
           }
         ],
         "abstract": true
@@ -26427,7 +26523,7 @@
         "signature": "public PriorityQueue()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Priority queue represented as a balanced binary heap: the two children of queue[n] are queue[2*n+1] and queue[2*(n+1)]. The priority queue is ordered by comparator, or by the elements' natural ordering, if comparator is null: For each node n in the heap and each descendant d of n, n <= d. The element with the lowest value is in queue[0], assuming the queue is nonempty.",
+        "summary_en": "Creates a PriorityQueue with the default initial capacity (11) that orders its elements according to their ordering.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
@@ -26851,9 +26947,9 @@
         "signature": "public Properties()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The Properties class represents a persistent set of properties. The Properties can be saved to a stream or loaded from a stream. Each key and its corresponding value in the property list is a string. <p> A property list can contain another property list as its \"defaults\"; this second property list is searched if the property key is not found in the original property list. <p> Because Properties inherits from Hashtable, the put and putAll methods can be applied to a Properties object. Their use is strongly discouraged as they allow the caller to insert entries whose keys or values are not Strings. The setProperty method should be used instead. If the store or save method is called on a \"compromised\" Properties object that contains a non-String key or value, the call will fail. Similarly, the call to the propertyNames or list method will fail if it is called on a \"compromised\" Properties object that contains a non-String key. <p> The load(Reader) <tt>/</tt> String) methods load and store properties from and to a character based stream in a simple line-oriented format specified below. The load(InputStream) <tt>/</tt> String) methods work the same way as the load(Reader)/store(Writer, String) pair, except the input/output stream is encoded in ISO 8859-1 character encoding. Characters that cannot be directly represented in this encoding can be written using Unicode escapes as defined in section 3.3 of <cite>The Java Language Specification</cite>; only a single 'u' character is allowed in an escape sequence. The native2ascii tool can be used to convert property files to and from other character encodings. <p> The #loadFromXML(InputStream) and String) methods load and store properties in a simple XML format. By default the UTF-8 character encoding is used, however a specific encoding may be specified if required. Implementations are required to support UTF-8 and UTF-16 and may support other encodings. An XML properties document has the following DOCTYPE declaration: <pre> !DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\" </pre> Note that the system URI (http://java.sun.com/dtd/properties.dtd) is <i>not</i> accessed when exporting or importing properties; it merely serves as a string to uniquely identify the DTD, which is: <pre> ?xml version=\"1.0\" encoding=\"UTF-8\"? !-- DTD for properties -- !ELEMENT properties ( comment?, entry* ) !ATTLIST properties version CDATA #FIXED \"1.0\" !ELEMENT comment (#PCDATA) !ELEMENT entry (#PCDATA) !ATTLIST entry key CDATA #REQUIRED </pre> <p>This class is thread-safe: multiple threads can share a single <tt>Properties</tt> object without the need for external synchronization.",
+        "summary_en": "Creates an empty property list with no default values.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -26886,9 +26982,9 @@
         "signature": "protected Properties defaults",
         "returns_type": "Properties",
         "static": false,
-        "summary_en": "The Properties class represents a persistent set of properties. The Properties can be saved to a stream or loaded from a stream. Each key and its corresponding value in the property list is a string. <p> A property list can contain another property list as its \"defaults\"; this second property list is searched if the property key is not found in the original property list. <p> Because Properties inherits from Hashtable, the put and putAll methods can be applied to a Properties object. Their use is strongly discouraged as they allow the caller to insert entries whose keys or values are not Strings. The setProperty method should be used instead. If the store or save method is called on a \"compromised\" Properties object that contains a non-String key or value, the call will fail. Similarly, the call to the propertyNames or list method will fail if it is called on a \"compromised\" Properties object that contains a non-String key. <p> The load(Reader) <tt>/</tt> String) methods load and store properties from and to a character based stream in a simple line-oriented format specified below. The load(InputStream) <tt>/</tt> String) methods work the same way as the load(Reader)/store(Writer, String) pair, except the input/output stream is encoded in ISO 8859-1 character encoding. Characters that cannot be directly represented in this encoding can be written using Unicode escapes as defined in section 3.3 of <cite>The Java Language Specification</cite>; only a single 'u' character is allowed in an escape sequence. The native2ascii tool can be used to convert property files to and from other character encodings. <p> The #loadFromXML(InputStream) and String) methods load and store properties in a simple XML format. By default the UTF-8 character encoding is used, however a specific encoding may be specified if required. Implementations are required to support UTF-8 and UTF-16 and may support other encodings. An XML properties document has the following DOCTYPE declaration: <pre> !DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\" </pre> Note that the system URI (http://java.sun.com/dtd/properties.dtd) is <i>not</i> accessed when exporting or importing properties; it merely serves as a string to uniquely identify the DTD, which is: <pre> ?xml version=\"1.0\" encoding=\"UTF-8\"? !-- DTD for properties -- !ELEMENT properties ( comment?, entry* ) !ATTLIST properties version CDATA #FIXED \"1.0\" !ELEMENT comment (#PCDATA) !ELEMENT entry (#PCDATA) !ATTLIST entry key CDATA #REQUIRED </pre> <p>This class is thread-safe: multiple threads can share a single <tt>Properties</tt> object without the need for external synchronization.",
+        "summary_en": "A property list that contains default values for any keys not found in this property list.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -27439,12 +27535,30 @@
         "signature": "public PropertyResourceBundle(java.io.InputStream)",
         "returns_type": null,
         "static": false,
-        "summary_en": "<code>PropertyResourceBundle</code> is a concrete subclass of <code>ResourceBundle</code> that manages resources for a locale using a set of static strings from a property file. See ResourceBundle for more information about resource bundles. <p> Unlike other types of resource bundle, you don't subclass <code>PropertyResourceBundle</code>. Instead, you supply properties files containing the resource data. <code>ResourceBundle.getBundle</code> will automatically look for the appropriate properties file and create a <code>PropertyResourceBundle</code> that refers to it. See ResourceBundle.getBundle for a complete description of the search and instantiation strategy. <p> The following <a name=\"sample\">example</a> shows a member of a resource bundle family with the base name \"MyResources\". The text defines the bundle \"MyResources_de\", the German member of the bundle family. This member is based on <code>PropertyResourceBundle</code>, and the text therefore is the content of the file \"MyResources_de.properties\" (a related <a href=\"ListResourceBundle.html#sample\">example</a> shows how you can add bundles to this family that are implemented as subclasses of <code>ListResourceBundle</code>). The keys in this example are of the form \"s1\" etc. The actual keys are entirely up to your choice, so long as they are the same as the keys you use in your program to retrieve the objects from the bundle. Keys are case-sensitive. <blockquote> <pre> # MessageFormat pattern s1=Die Platte \\\"{1}\\\" enth lt {0}. # location of {0} in pattern s2=1 # sample disk name s3=Meine Platte # first ChoiceFormat choice s4=keine Dateien # second ChoiceFormat choice s5=eine Datei # third ChoiceFormat choice s6={0,number} Dateien # sample date s7=3. M rz 1996 </pre> </blockquote> <p> The implementation of a PropertyResourceBundle subclass must be thread-safe if it's simultaneously used by multiple threads. The default implementations of the non-abstract methods in this class are thread-safe. <p> <strong>Note:</strong> PropertyResourceBundle can be constructed either from an InputStream or a Reader, which represents a property file. Constructing a PropertyResourceBundle instance from an InputStream requires that the input stream be encoded in ISO-8859-1. In that case, characters that cannot be represented in ISO-8859-1 encoding must be represented by Unicode Escapes as defined in section 3.3 of <cite>The Java Language Specification</cite> whereas the other constructor which takes a Reader does not have that limitation.",
+        "summary_en": "Creates a property resource bundle from an java.io.InputStream InputStream. The property file read with this constructor must be encoded in ISO-8859-1.",
         "since": "1.1",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "stream",
+            "doc": "an InputStream that represents a property file to read from."
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "if an I/O error occurs"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if <code>stream</code> is null"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if stream contains a malformed Unicode escape sequence."
+          }
+        ]
       },
       "PropertyResourceBundle-Reader": {
         "kind": "constructor",
@@ -27649,7 +27763,7 @@
         "signature": "public Random()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The internal state associated with this pseudorandom number generator. (The specs for the methods in this class describe the ongoing computation of this value.)",
+        "summary_en": "Creates a new random number generator. This constructor sets the seed of the random number generator to a value very likely to be distinct from any other invocation of this constructor.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -28194,9 +28308,9 @@
         "signature": "public ResourceBundle()",
         "returns_type": null,
         "static": false,
-        "summary_en": "Resource bundles contain locale-specific objects. When your program needs a locale-specific resource, a <code>String</code> for example, your program can load it from the resource bundle that is appropriate for the current user's locale. In this way, you can write program code that is largely independent of the user's locale isolating most, if not all, of the locale-specific information in resource bundles. <p> This allows you to write programs that can: <UL> <LI> be easily localized, or translated, into different languages <LI> handle multiple locales at once <LI> be easily modified later to support even more locales </UL> <P> Resource bundles belong to families whose members share a common base name, but whose names also have additional components that identify their locales. For example, the base name of a family of resource bundles might be \"MyResources\". The family should have a default resource bundle which simply has the same name as its family - \"MyResources\" - and will be used as the bundle of last resort if a specific locale is not supported. The family can then provide as many locale-specific members as needed, for example a German one named \"MyResources_de\". <P> Each resource bundle in a family contains the same items, but the items have been translated for the locale represented by that resource bundle. For example, both \"MyResources\" and \"MyResources_de\" may have a <code>String</code> that's used on a button for canceling operations. In \"MyResources\" the <code>String</code> may contain \"Cancel\" and in \"MyResources_de\" it may contain \"Abbrechen\". <P> If there are different resources for different countries, you can make specializations: for example, \"MyResources_de_CH\" contains objects for the German language (de) in Switzerland (CH). If you want to only modify some of the resources in the specialization, you can do so. <P> When your program needs a locale-specific object, it loads the <code>ResourceBundle</code> class using the getBundle method: <blockquote> <pre> ResourceBundle myResources = ResourceBundle.getBundle(\"MyResources\", currentLocale); </pre> </blockquote> <P> Resource bundles contain key/value pairs. The keys uniquely identify a locale-specific object in the bundle. Here's an example of a <code>ListResourceBundle</code> that contains two key/value pairs: <blockquote> <pre> public class MyResources extends ListResourceBundle { protected Object[][] getContents() { return new Object[][] { // LOCALIZE THE SECOND STRING OF EACH ARRAY (e.g., \"OK\") {\"OkKey\", \"OK\"}, {\"CancelKey\", \"Cancel\"}, // END OF MATERIAL TO LOCALIZE }; } } </pre> </blockquote> Keys are always <code>String</code>s. In this example, the keys are \"OkKey\" and \"CancelKey\". In the above example, the values are also <code>String</code>s--\"OK\" and \"Cancel\"--but they don't have to be. The values can be any type of object. <P> You retrieve an object from resource bundle using the appropriate getter method. Because \"OkKey\" and \"CancelKey\" are both strings, you would use <code>getString</code> to retrieve them: <blockquote> <pre> button1 = new Button(myResources.getString(\"OkKey\")); button2 = new Button(myResources.getString(\"CancelKey\")); </pre> </blockquote> The getter methods all require the key as an argument and return the object if found. If the object is not found, the getter method throws a <code>MissingResourceException</code>. <P> Besides <code>getString</code>, <code>ResourceBundle</code> also provides a method for getting string arrays, <code>getStringArray</code>, as well as a generic <code>getObject</code> method for any other type of object. When using <code>getObject</code>, you'll have to cast the result to the appropriate type. For example: <blockquote> <pre> int[] myIntegers = (int[]) myResources.getObject(\"intList\"); </pre> </blockquote> <P> The Java Platform provides two subclasses of <code>ResourceBundle</code>, <code>ListResourceBundle</code> and <code>PropertyResourceBundle</code>, that provide a fairly simple way to create resources. As you saw briefly in a previous example, <code>ListResourceBundle</code> manages its resource as a list of key/value pairs. <code>PropertyResourceBundle</code> uses a properties file to manage its resources. <p> If <code>ListResourceBundle</code> or <code>PropertyResourceBundle</code> do not suit your needs, you can write your own <code>ResourceBundle</code> subclass. Your subclasses must override two methods: <code>handleGetObject</code> and <code>getKeys()</code>. <p> The implementation of a ResourceBundle subclass must be thread-safe if it's simultaneously used by multiple threads. The default implementations of the non-abstract methods in this class, and the methods in the direct known concrete subclasses ListResourceBundle and PropertyResourceBundle are thread-safe. <h3>ResourceBundle.Control</h3> The ResourceBundle.Control class provides information necessary to perform the bundle loading process by the <code>getBundle</code> factory methods that take a <code>ResourceBundle.Control</code> instance. You can implement your own subclass in order to enable non-standard resource bundle formats, change the search strategy, or define caching parameters. Refer to the descriptions of the class and the getBundle factory method for details. <p><a name=\"modify_default_behavior\">For the getBundle factory</a> methods that take no Control instance, their <a href=\"#default_behavior\"> default behavior</a> of resource bundle loading can be modified with <em>installed</em> ResourceBundleControlProvider implementations. Any installed providers are detected at the ResourceBundle class loading time. If any of the providers provides a Control for the given base name, that Control will be used instead of the default Control. If there is more than one service provider installed for supporting the same base name, the first one returned from ServiceLoader will be used. <h3>Cache Management</h3> Resource bundle instances created by the <code>getBundle</code> factory methods are cached by default, and the factory methods return the same resource bundle instance multiple times if it has been cached. <code>getBundle</code> clients may clear the cache, manage the lifetime of cached resource bundle instances using time-to-live values, or specify not to cache resource bundle instances. Refer to the descriptions of the method, clearCache, ResourceBundle.Control.getTimeToLive, and ResourceBundle.Control.needsReload for details. <h3>Example</h3> The following is a very simple example of a <code>ResourceBundle</code> subclass, <code>MyResources</code>, that manages two resources (for a larger number of resources you would probably use a <code>Map</code>). Notice that you don't need to supply a value if a \"parent-level\" <code>ResourceBundle</code> handles the same key with the same value (as for the okKey below). <blockquote> <pre> // default (English language, United States) public class MyResources extends ResourceBundle { public Object handleGetObject(String key) { if (key.equals(\"okKey\")) return \"Ok\"; if (key.equals(\"cancelKey\")) return \"Cancel\"; return null; } public Enumeration String getKeys() { return Collections.enumeration(keySet()); } // Overrides handleKeySet() so that the getKeys() implementation // can rely on the keySet() value. protected Set String handleKeySet() { return new HashSet String (Arrays.asList(\"okKey\", \"cancelKey\")); } } // German language public class MyResources_de extends MyResources { public Object handleGetObject(String key) { // don't need okKey, since parent level handles it. if (key.equals(\"cancelKey\")) return \"Abbrechen\"; return null; } protected Set String handleKeySet() { return new HashSet String (Arrays.asList(\"cancelKey\")); } } </pre> </blockquote> You do not have to restrict yourself to using a single family of <code>ResourceBundle</code>s. For example, you could have a set of bundles for exception messages, <code>ExceptionResources</code> (<code>ExceptionResources_fr</code>, <code>ExceptionResources_de</code>, ...), and one for widgets, <code>WidgetResource</code> (<code>WidgetResources_fr</code>, <code>WidgetResources_de</code>, ...); breaking up the resources however you like.",
+        "summary_en": "constant indicating that no resource bundle exists",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -28209,11 +28323,11 @@
         "signature": "protected ResourceBundle parent",
         "returns_type": "ResourceBundle",
         "static": false,
-        "summary_en": "Returns the base name of this bundle, if known, or null if unknown. If not null, then this is the value of the baseName parameter that was passed to the ResourceBundle.getBundle(...) method when the resource bundle was loaded.",
-        "since": "1.8",
-        "since_inherited": false,
+        "summary_en": "The parent bundle of this bundle. The parent bundle is searched by getObject when this bundle does not contain a particular resource.",
+        "since": "1.1",
+        "since_inherited": true,
         "param_docs": [],
-        "returns": "The base name of the resource bundle, as provided to and expected by the ResourceBundle.getBundle(...) methods.",
+        "returns": null,
         "throws": [],
         "protected": true
       },
@@ -28262,11 +28376,16 @@
         "signature": "public boolean containsKey(String)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "Returns an enumeration of the keys.",
-        "since": "1.1",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": "an <code>Enumeration</code> of the keys contained in this <code>ResourceBundle</code> and its parent bundles.",
+        "summary_en": "Determines whether the given <code>key</code> is contained in this <code>ResourceBundle</code> or its parent bundles.",
+        "since": "1.6",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the resource <code>key</code>"
+          }
+        ],
+        "returns": "<code>true</code> if the given <code>key</code> is contained in this <code>ResourceBundle</code> or its parent bundles; <code>false</code> otherwise.",
         "throws": []
       },
       "getBaseBundleName": {
@@ -28277,11 +28396,11 @@
         "signature": "public String getBaseBundleName()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "Queue for reference objects referring to class loaders or bundles.",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "Returns the base name of this bundle, if known, or null if unknown. If not null, then this is the value of the baseName parameter that was passed to the ResourceBundle.getBundle(...) method when the resource bundle was loaded.",
+        "since": "1.8",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "The base name of the resource bundle, as provided to and expected by the ResourceBundle.getBundle(...) methods.",
         "throws": []
       },
       "getBundle-String": {
@@ -30223,10 +30342,15 @@
         "signature": "public ServiceConfigurationError(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Error thrown when something goes wrong while loading a service provider. <p> This error will be thrown in the following situations: <ul> <li> The format of a provider-configuration file violates the <a href=\"ServiceLoader.html#format\">specification</a>; </li> <li> An IOException occurs while reading a provider-configuration file; </li> <li> A concrete provider class named in a provider-configuration file cannot be found; </li> <li> A concrete provider class is not a subclass of the service class; </li> <li> A concrete provider class cannot be instantiated; or <li> Some other kind of error occurs. </li> </ul>",
+        "summary_en": "Constructs a new instance with the specified message.",
         "since": "1.6",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "msg",
+            "doc": "The message, or <tt>null</tt> if there is no message"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -30668,10 +30792,19 @@
         "signature": "public SimpleTimeZone(int, String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "<code>SimpleTimeZone</code> is a concrete subclass of <code>TimeZone</code> that represents a time zone for use with a Gregorian calendar. The class holds an offset from GMT, called <em>raw offset</em>, and start and end rules for a daylight saving time schedule. Since it only holds single values for each, it cannot handle historical changes in the offset from GMT and the daylight saving schedule, except that the setStartYear method can specify the year when the daylight saving time schedule starts in effect. <p> To construct a <code>SimpleTimeZone</code> with a daylight saving time schedule, the schedule can be described with a set of rules, <em>start-rule</em> and <em>end-rule</em>. A day when daylight saving time starts or ends is specified by a combination of <em>month</em>, <em>day-of-month</em>, and <em>day-of-week</em> values. The <em>month</em> value is represented by a Calendar MONTH field value, such as Calendar#MARCH. The <em>day-of-week</em> value is represented by a Calendar DAY_OF_WEEK value, such as SUNDAY. The meanings of value combinations are as follows. <ul> <li><b>Exact day of month</b><br> To specify an exact day of month, set the <em>month</em> and <em>day-of-month</em> to an exact value, and <em>day-of-week</em> to zero. For example, to specify March 1, set the <em>month</em> to Calendar#MARCH MARCH, <em>day-of-month</em> to 1, and <em>day-of-week</em> to 0.</li> <li><b>Day of week on or after day of month</b><br> To specify a day of week on or after an exact day of month, set the <em>month</em> to an exact month value, <em>day-of-month</em> to the day on or after which the rule is applied, and <em>day-of-week</em> to a negative DAY_OF_WEEK field value. For example, to specify the second Sunday of April, set <em>month</em> to APRIL, <em>day-of-month</em> to 8, and <em>day-of-week</em> to <code>-</code>SUNDAY.</li> <li><b>Day of week on or before day of month</b><br> To specify a day of the week on or before an exact day of the month, set <em>day-of-month</em> and <em>day-of-week</em> to a negative value. For example, to specify the last Wednesday on or before the 21st of March, set <em>month</em> to MARCH, <em>day-of-month</em> is -21 and <em>day-of-week</em> is <code>-</code>WEDNESDAY. </li> <li><b>Last day-of-week of month</b><br> To specify, the last day-of-week of the month, set <em>day-of-week</em> to a DAY_OF_WEEK value and <em>day-of-month</em> to -1. For example, to specify the last Sunday of October, set <em>month</em> to OCTOBER, <em>day-of-week</em> to SUNDAY and <em>day-of-month</em> to -1. </li> </ul> The time of the day at which daylight saving time starts or ends is specified by a millisecond value within the day. There are three kinds of <em>mode</em>s to specify the time: #WALL_TIME, #STANDARD_TIME and #UTC_TIME. For example, if daylight saving time ends at 2:00 am in the wall clock time, it can be specified by 7200000 milliseconds in the #WALL_TIME mode. In this case, the wall clock time for an <em>end-rule</em> means the same thing as the daylight time. <p> The following are examples of parameters for constructing time zone objects. <pre><code> // Base GMT offset: -8:00 // DST starts: at 2:00am in standard time // on the first Sunday in April // DST ends: at 2:00am in daylight time // on the last Sunday in October // Save: 1 hour SimpleTimeZone(-28800000, \"America/Los_Angeles\", Calendar.APRIL, 1, -Calendar.SUNDAY, 7200000, Calendar.OCTOBER, -1, Calendar.SUNDAY, 7200000, 3600000) // Base GMT offset: +1:00 // DST starts: at 1:00am in UTC time // on the last Sunday in March // DST ends: at 1:00am in UTC time // on the last Sunday in October // Save: 1 hour SimpleTimeZone(3600000, \"Europe/Paris\", Calendar.MARCH, -1, Calendar.SUNDAY, 3600000, SimpleTimeZone.UTC_TIME, Calendar.OCTOBER, -1, Calendar.SUNDAY, 3600000, SimpleTimeZone.UTC_TIME, 3600000) </code></pre> These parameter rules are also applicable to the set rule methods, such as <code>setStartRule</code>.",
+        "summary_en": "Constructs a SimpleTimeZone with the given base time zone offset from GMT and time zone ID with no daylight saving time schedule.",
         "since": "1.1",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "rawOffset",
+            "doc": "The base time zone offset in milliseconds to GMT."
+          },
+          {
+            "name": "ID",
+            "doc": "The time zone name that is given to this instance."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -30867,7 +31000,7 @@
         "signature": "public static final int STANDARD_TIME",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Constant for a mode of start or end time specified as wall clock time. Wall clock time is standard time for the onset rule, and daylight time for the end rule.",
+        "summary_en": "Constant for a mode of start or end time specified as standard time.",
         "since": "1.4",
         "since_inherited": false,
         "param_docs": [],
@@ -30883,7 +31016,7 @@
         "signature": "public static final int UTC_TIME",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Constant for a mode of start or end time specified as standard time.",
+        "summary_en": "Constant for a mode of start or end time specified as UTC. European Union rules are specified as UTC time, for example.",
         "since": "1.4",
         "since_inherited": false,
         "param_docs": [],
@@ -30899,27 +31032,10 @@
         "signature": "public static final int WALL_TIME",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Sets the daylight saving time start rule. For example, if daylight saving time starts on the first Sunday in April at 2 am in local wall clock time, you can set the start rule by calling: <pre><code>setStartRule(Calendar.APRIL, 1, Calendar.SUNDAY, 2*60*60*1000);</code></pre>",
-        "since": "1.1",
-        "since_inherited": true,
-        "param_docs": [
-          {
-            "name": "startMonth",
-            "doc": "The daylight saving time starting month. Month is a MONTH field value (0-based. e.g., 0 for January)."
-          },
-          {
-            "name": "startDay",
-            "doc": "The day of the month on which the daylight saving time starts. See the class description for the special cases of this parameter."
-          },
-          {
-            "name": "startDayOfWeek",
-            "doc": "The daylight saving time starting day-of-week. See the class description for the special cases of this parameter."
-          },
-          {
-            "name": "startTime",
-            "doc": "The daylight saving time starting time in local wall clock time, which is local standard time in this case."
-          }
-        ],
+        "summary_en": "Constant for a mode of start or end time specified as wall clock time. Wall clock time is standard time for the onset rule, and daylight time for the end rule.",
+        "since": "1.4",
+        "since_inherited": false,
+        "param_docs": [],
         "returns": null,
         "throws": [],
         "final": true
@@ -31700,7 +31816,7 @@
         "signature": "public static final int DISTINCT",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Characteristic value signifying that an encounter order is defined for elements. If so, this Spliterator guarantees that method #trySplit splits a strict prefix of elements, that method #tryAdvance steps by one element in prefix order, and that #forEachRemaining performs actions in encounter order. <p>A Collection has an encounter order if the corresponding Collection#iterator documents an order. If so, the encounter order is the same as the documented order. Otherwise, a collection does not have an encounter order.",
+        "summary_en": "Characteristic value signifying that, for each pair of encountered elements x, y, !x.equals(y). This applies for example, to a Spliterator based on a Set.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
@@ -31732,7 +31848,7 @@
         "signature": "public static final int NONNULL",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Characteristic value signifying that the value returned from estimateSize() prior to traversal or splitting represents a finite size that, in the absence of structural source modification, represents an exact count of the number of elements that would be encountered by a complete traversal.",
+        "summary_en": "Characteristic value signifying that the source guarantees that encountered elements will not be null. (This applies, for example, to most concurrent collections, queues, and maps.)",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
@@ -31844,7 +31960,7 @@
         "signature": "public void forEachRemaining(java.util.function.Consumer<? super T>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "If a remaining element exists, performs the given action on it, returning true; else returns false. If this Spliterator is #ORDERED the action is performed on the next element in encounter order. Exceptions thrown by the action are relayed to the caller.",
+        "summary_en": "Performs the given action for each remaining element, sequentially in the current thread, until all elements have been processed or the action throws an exception. If this Spliterator is #ORDERED, actions are performed in encounter order. Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
@@ -31853,7 +31969,7 @@
             "doc": "The action"
           }
         ],
-        "returns": "false if no remaining elements existed upon entry to this method, else true.",
+        "returns": null,
         "throws": [
           {
             "type": "NullPointerException",
@@ -31889,11 +32005,11 @@
         "signature": "public long getExactSizeIfKnown()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "Returns an estimate of the number of elements that would be encountered by a #forEachRemaining traversal, or returns Long#MAX_VALUE if infinite, unknown, or too expensive to compute. <p>If this Spliterator is #SIZED and has not yet been partially traversed or split, or this Spliterator is #SUBSIZED and has not yet been partially traversed, this estimate must be an accurate count of elements that would be encountered by a complete traversal. Otherwise, this estimate may be arbitrarily inaccurate, but must decrease as specified across invocations of #trySplit.",
+        "summary_en": "Convenience method that returns #estimateSize() if this Spliterator is #SIZED, else -1.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "the estimated size, or Long.MAX_VALUE if infinite, unknown, or too expensive to compute.",
+        "returns": "the exact size, if known, else -1.",
         "throws": []
       },
       "hasCharacteristics": {
@@ -31904,11 +32020,16 @@
         "signature": "public boolean hasCharacteristics(int)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "Returns a set of characteristics of this Spliterator and its elements. The result is represented as ORed values from #ORDERED, #DISTINCT, #SORTED, #SIZED, #NONNULL, #IMMUTABLE, #CONCURRENT, #SUBSIZED. Repeated calls to characteristics() on a given spliterator, prior to or in-between calls to trySplit, should always return the same result. <p>If a Spliterator reports an inconsistent set of characteristics (either those returned from a single invocation or across multiple invocations), no guarantees can be made about any computation using this Spliterator.",
+        "summary_en": "Returns true if this Spliterator's #characteristics contain all of the given characteristics.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": "a representation of characteristics",
+        "param_docs": [
+          {
+            "name": "characteristics",
+            "doc": "the characteristics to check for"
+          }
+        ],
+        "returns": "true if all the specified characteristics are present, else false",
         "throws": []
       },
       "tryAdvance": {
@@ -31948,7 +32069,7 @@
         "name": "OfDouble",
         "slug": "OfDouble",
         "params": "",
-        "signature": "public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>",
+        "signature": "public static interface OfDouble extends java.util.Spliterator.OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator.OfDouble>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31958,14 +32079,14 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static interface OfDouble extends java.util.Spliterator$OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator$OfDouble>"
+        "declaration": "public static interface OfDouble extends java.util.Spliterator.OfPrimitive<java.lang.Double, java.util.function.DoubleConsumer, java.util.Spliterator.OfDouble>"
       },
       "OfInt": {
         "kind": "nested",
         "name": "OfInt",
         "slug": "OfInt",
         "params": "",
-        "signature": "public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>",
+        "signature": "public static interface OfInt extends java.util.Spliterator.OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator.OfInt>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31975,14 +32096,14 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static interface OfInt extends java.util.Spliterator$OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator$OfInt>"
+        "declaration": "public static interface OfInt extends java.util.Spliterator.OfPrimitive<java.lang.Integer, java.util.function.IntConsumer, java.util.Spliterator.OfInt>"
       },
       "OfLong": {
         "kind": "nested",
         "name": "OfLong",
         "slug": "OfLong",
         "params": "",
-        "signature": "public static interface OfLong extends java.util.Spliterator$OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator$OfLong>",
+        "signature": "public static interface OfLong extends java.util.Spliterator.OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator.OfLong>",
         "returns_type": "interface",
         "static": true,
         "summary_en": "",
@@ -31992,7 +32113,7 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static interface OfLong extends java.util.Spliterator$OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator$OfLong>"
+        "declaration": "public static interface OfLong extends java.util.Spliterator.OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator.OfLong>"
       },
       "OfPrimitive": {
         "kind": "nested",
@@ -32772,7 +32893,7 @@
         "name": "AbstractDoubleSpliterator",
         "slug": "AbstractDoubleSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble",
+        "signature": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator.OfDouble",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -32782,14 +32903,14 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble"
+        "declaration": "public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator.OfDouble"
       },
       "AbstractIntSpliterator": {
         "kind": "nested",
         "name": "AbstractIntSpliterator",
         "slug": "AbstractIntSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt",
+        "signature": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator.OfInt",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -32799,14 +32920,14 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt"
+        "declaration": "public static abstract class AbstractIntSpliterator implements java.util.Spliterator.OfInt"
       },
       "AbstractLongSpliterator": {
         "kind": "nested",
         "name": "AbstractLongSpliterator",
         "slug": "AbstractLongSpliterator",
         "params": "",
-        "signature": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong",
+        "signature": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator.OfLong",
         "returns_type": "class",
         "static": true,
         "summary_en": "",
@@ -32816,7 +32937,7 @@
         "returns": null,
         "throws": [],
         "abstract": true,
-        "declaration": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator$OfLong"
+        "declaration": "public static abstract class AbstractLongSpliterator implements java.util.Spliterator.OfLong"
       },
       "AbstractSpliterator": {
         "kind": "nested",
@@ -33445,9 +33566,9 @@
         "signature": "public Stack()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The <code>Stack</code> class represents a last-in-first-out (LIFO) stack of objects. It extends class <tt>Vector</tt> with five operations that allow a vector to be treated as a stack. The usual <tt>push</tt> and <tt>pop</tt> operations are provided, as well as a method to <tt>peek</tt> at the top item on the stack, a method to test for whether the stack is <tt>empty</tt>, and a method to <tt>search</tt> the stack for an item and discover how far it is from the top. <p> When a stack is first created, it contains no items. <p>A more complete and consistent set of LIFO stack operations is provided by the Deque interface and its implementations, which should be used in preference to this class. For example: <pre> Deque<Integer> stack = new ArrayDeque<Integer>();</pre>",
+        "summary_en": "Creates an empty Stack.",
         "since": "1.0",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -33910,9 +34031,9 @@
         "signature": "public TimeZone()",
         "returns_type": null,
         "static": false,
-        "summary_en": "<code>TimeZone</code> represents a time zone offset, and also figures out daylight savings. <p> Typically, you get a <code>TimeZone</code> using <code>getDefault</code> which creates a <code>TimeZone</code> based on the time zone where the program is running. For example, for a program running in Japan, <code>getDefault</code> creates a <code>TimeZone</code> object based on Japanese Standard Time. <p> You can also get a <code>TimeZone</code> using <code>getTimeZone</code> along with a time zone ID. For instance, the time zone ID for the U.S. Pacific Time zone is \"America/Los_Angeles\". So, you can get a U.S. Pacific Time <code>TimeZone</code> object with: <blockquote><pre> TimeZone tz = TimeZone.getTimeZone(\"America/Los_Angeles\"); </pre></blockquote> You can use the <code>getAvailableIDs</code> method to iterate through all the supported time zone IDs. You can then choose a supported ID to get a <code>TimeZone</code>. If the time zone you want is not represented by one of the supported IDs, then a custom time zone ID can be specified to produce a TimeZone. The syntax of a custom time zone ID is: <blockquote><pre> <a name=\"CustomID\"><i>CustomID:</i></a> <code>GMT</code> <i>Sign</i> <i>Hours</i> <code>:</code> <i>Minutes</i> <code>GMT</code> <i>Sign</i> <i>Hours</i> <i>Minutes</i> <code>GMT</code> <i>Sign</i> <i>Hours</i> <i>Sign:</i> one of <code>+ -</code> <i>Hours:</i> <i>Digit</i> <i>Digit</i> <i>Digit</i> <i>Minutes:</i> <i>Digit</i> <i>Digit</i> <i>Digit:</i> one of <code>0 1 2 3 4 5 6 7 8 9</code> </pre></blockquote> <i>Hours</i> must be between 0 to 23 and <i>Minutes</i> must be between 00 to 59. For example, \"GMT+10\" and \"GMT+0010\" mean ten hours and ten minutes ahead of GMT, respectively. <p> The format is locale independent and digits must be taken from the Basic Latin block of the Unicode standard. No daylight saving time transition schedule can be specified with a custom time zone ID. If the specified string doesn't match the syntax, <code>\"GMT\"</code> is used. <p> When creating a <code>TimeZone</code>, the specified custom time zone ID is normalized in the following syntax: <blockquote><pre> <a name=\"NormalizedCustomID\"><i>NormalizedCustomID:</i></a> <code>GMT</code> <i>Sign</i> <i>TwoDigitHours</i> <code>:</code> <i>Minutes</i> <i>Sign:</i> one of <code>+ -</code> <i>TwoDigitHours:</i> <i>Digit</i> <i>Digit</i> <i>Minutes:</i> <i>Digit</i> <i>Digit</i> <i>Digit:</i> one of <code>0 1 2 3 4 5 6 7 8 9</code> </pre></blockquote> For example, TimeZone.getTimeZone(\"GMT-8\").getID() returns \"GMT-08:00\". <h3>Three-letter time zone IDs</h3> For compatibility with JDK 1.1.x, some other three-letter time zone IDs (such as \"PST\", \"CTT\", \"AST\") are also supported. However, <strong>their use is deprecated</strong> because the same abbreviation is often used for multiple time zones (for example, \"CST\" could be U.S. \"Central Standard Time\" and \"China Standard Time\"), and the Java platform can then only recognize one of them.",
+        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -33925,7 +34046,7 @@
         "signature": "public static final int LONG",
         "returns_type": "int",
         "static": true,
-        "summary_en": "A style specifier for <code>getDisplayName()</code> indicating a short name, such as \"PST.\"",
+        "summary_en": "A style specifier for <code>getDisplayName()</code> indicating a long name, such as \"Pacific Standard Time.\"",
         "since": "1.2",
         "since_inherited": false,
         "param_docs": [],
@@ -33941,9 +34062,9 @@
         "signature": "public static final int SHORT",
         "returns_type": "int",
         "static": true,
-        "summary_en": "Sole constructor. (For invocation by subclass constructors, typically implicit.)",
-        "since": "1.1",
-        "since_inherited": true,
+        "summary_en": "A style specifier for <code>getDisplayName()</code> indicating a short name, such as \"PST.\"",
+        "since": "1.2",
+        "since_inherited": false,
         "param_docs": [],
         "returns": null,
         "throws": [],
@@ -34127,11 +34248,11 @@
         "signature": "public String getID()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "Returns the amount of time in milliseconds to add to UTC to get standard time in this time zone. Because this value is not affected by daylight saving time, it is called <I>raw offset</I>. <p> If an underlying <code>TimeZone</code> implementation subclass supports historical GMT offset changes, the method returns the raw offset value of the current date. In Honolulu, for example, its raw offset changed from GMT-10:30 to GMT-10:00 in 1947, and this method always returns -36000000 milliseconds (i.e., -10 hours).",
+        "summary_en": "Gets the ID of this time zone.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
-        "returns": "the amount of raw offset time in milliseconds to add to UTC.",
+        "returns": "the ID of this time zone.",
         "throws": []
       },
       "getOffset-long": {
@@ -34219,16 +34340,16 @@
         "signature": "public static TimeZone getTimeZone(String)",
         "returns_type": "TimeZone",
         "static": true,
-        "summary_en": "Queries if the given date is in Daylight Saving Time in this time zone.",
+        "summary_en": "Gets the <code>TimeZone</code> for the given ID.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "date",
-            "doc": "the given Date."
+            "name": "ID",
+            "doc": "the ID for a <code>TimeZone</code>, either an abbreviation such as \"PST\", a full name such as \"America/Los_Angeles\", or a custom ID such as \"GMT-8:00\". Note that the support of abbreviations is for JDK 1.1.x compatibility only and full names should be used."
           }
         ],
-        "returns": "true if the given date is in Daylight Saving Time, false, otherwise.",
+        "returns": "the specified <code>TimeZone</code>, or the GMT zone if the given ID cannot be understood.",
         "throws": []
       },
       "hasSameRules": {
@@ -34759,7 +34880,7 @@
         "signature": "protected TimerTask()",
         "returns_type": null,
         "static": false,
-        "summary_en": "This non-repeating task has already executed (or is currently executing) and has not been cancelled.",
+        "summary_en": "Creates a new timer task.",
         "since": "1.3",
         "since_inherited": true,
         "param_docs": [],
@@ -34831,9 +34952,9 @@
         "signature": "public TooManyListenersException()",
         "returns_type": null,
         "static": false,
-        "summary_en": "<p> The <code> TooManyListenersException </code> Exception is used as part of the Java Event model to annotate and implement a unicast special case of a multicast Event Source. </p> <p> The presence of a \"throws TooManyListenersException\" clause on any given concrete implementation of the normally multicast \"void addXyzEventListener\" event listener registration pattern is used to annotate that interface as implementing a unicast Listener special case, that is, that one and only one Listener may be registered on the particular event listener source concurrently. </p>",
+        "summary_en": "Constructs a TooManyListenersException with no detail message. A detail message is a String that describes this particular exception.",
         "since": "1.1",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": []
@@ -34876,7 +34997,7 @@
         "signature": "public TreeMap()",
         "returns_type": null,
         "static": false,
-        "summary_en": "The number of structural modifications to the tree.",
+        "summary_en": "Constructs a new, empty tree map, using the natural ordering of its keys. All keys inserted into the map must implement the Comparable interface. Furthermore, all such keys must be <em>mutually comparable</em>: k1.compareTo(k2) must not throw a ClassCastException for any keys k1 and k2 in the map. If the user attempts to put a key into the map that violates this constraint (for example, the user attempts to put a string key into a map whose keys are integers), the put(Object key, Object value) call will throw a ClassCastException.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -36741,10 +36862,15 @@
         "signature": "public UnknownFormatConversionException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when an unknown conversion is given. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the unknown conversion.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "Unknown conversion"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -36796,10 +36922,15 @@
         "signature": "public UnknownFormatFlagsException(String)",
         "returns_type": null,
         "static": false,
-        "summary_en": "Unchecked exception thrown when an unknown flag is given. <p> Unless otherwise specified, passing a <tt>null</tt> argument to any method or constructor in this class will cause a NullPointerException to be thrown.",
+        "summary_en": "Constructs an instance of this class with the specified flags.",
         "since": "1.5",
-        "since_inherited": false,
-        "param_docs": [],
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "The set of format flags which contain an unknown flag"
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -36891,12 +37022,26 @@
         "signature": "public Vector(int, int)",
         "returns_type": null,
         "static": false,
-        "summary_en": "The amount by which the capacity of the vector is automatically incremented when its size becomes greater than its capacity. If the capacity increment is less than or equal to zero, the capacity of the vector is doubled each time it needs to grow.",
+        "summary_en": "Constructs an empty vector with the specified initial capacity and capacity increment.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "initialCapacity",
+            "doc": "the initial capacity of the vector"
+          },
+          {
+            "name": "capacityIncrement",
+            "doc": "the amount by which the capacity is increased when the vector overflows"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the specified initial capacity is negative"
+          }
+        ]
       },
       "Vector-Collection": {
         "kind": "constructor",
@@ -36931,7 +37076,7 @@
         "signature": "protected int capacityIncrement",
         "returns_type": "int",
         "static": false,
-        "summary_en": "The number of valid components in this Vector object. Components elementData[0] through elementData[elementCount-1] are the actual items.",
+        "summary_en": "The amount by which the capacity of the vector is automatically incremented when its size becomes greater than its capacity. If the capacity increment is less than or equal to zero, the capacity of the vector is doubled each time it needs to grow.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -36947,7 +37092,7 @@
         "signature": "protected int elementCount",
         "returns_type": "int",
         "static": false,
-        "summary_en": "The array buffer into which the components of the vector are stored. The capacity of the vector is the length of this array buffer, and is at least large enough to contain all the vector's elements. <p>Any array elements following the last element in the Vector are null.",
+        "summary_en": "The number of valid components in this Vector object. Components elementData[0] through elementData[elementCount-1] are the actual items.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],

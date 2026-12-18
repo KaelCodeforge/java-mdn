@@ -10,7 +10,7 @@ compat: java.util.Spliterators#AbstractIntSpliterator
 ## 语法
 
 ```java
-public static abstract class AbstractIntSpliterator implements java.util.Spliterator$OfInt
+public static abstract class AbstractIntSpliterator implements java.util.Spliterator.OfInt
 ```
 
 ## 描述

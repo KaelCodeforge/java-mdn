@@ -10,7 +10,7 @@ compat: java.util.Spliterators#AbstractDoubleSpliterator
 ## 语法
 
 ```java
-public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator$OfDouble
+public static abstract class AbstractDoubleSpliterator implements java.util.Spliterator.OfDouble
 ```
 
 ## 描述

@@ -8,21 +8,21 @@ compat: java.lang.StrictMath#toRadians
 `StrictMath` 的 **`toRadians(double)`** 静态方法把以**度**为单位的角度换算成近似等价的**弧度**角度，常用于把用户习惯的度数传给 `sin`、`cos`、`atan2` 等按弧度计算的方法。
 
 ```java
-public static double toRadians(double value)
+public static double toRadians(double angleDegrees)
 ```
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>angleDegrees</code></dt>
 <dd>以度为单位的角。</dd>
 </dl>
 
 ## 返回值
 
-换算后的弧度值，类型是 `double`，等于 `value / 180.0 * π`。从度到弧度的换算**通常是不精确的**：因为 π 无法用二进制浮点数精确表示，大多数角度换算后只是近似值。换算结果与参数的关系如下：
+换算后的弧度值，类型是 `double`，等于 `angleDegrees / 180.0 * π`。从度到弧度的换算**通常是不精确的**：因为 π 无法用二进制浮点数精确表示，大多数角度换算后只是近似值。换算结果与参数的关系如下：
 
-| 参数 `value` | 返回值 |
+| 参数 `angleDegrees` | 返回值 |
 |---|---|
 | `0.0` | `0.0` |
 | `-0.0` | `-0.0`（保留零的符号） |

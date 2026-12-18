@@ -122,5 +122,5 @@ title: java
 ## 参见
 
 - [`java.lang`](./lang/index.md) —— 语言核心包，全部 107 个类型都有页面
-- [`java.util`](./util/index.md) —— 工具包，`Arrays` 已开写
+- [`java.util`](./util/index.md) —— 工具包，105 个类型均已收录
 - `javax.*` 与 `jdk.*` 不在本站范围：前者是扩展 API，后者是 JDK 工具

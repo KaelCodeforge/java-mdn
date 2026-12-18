@@ -103,4 +103,4 @@ System.out.println("IntStream 逐项乘 10 后求和: " + StreamSupport.intStrea
 - [`LongStream`](../LongStream/index.md)：`long` 原始类型流
 - [`DoubleStream`](../DoubleStream/index.md)：`double` 原始类型流
 - [`Spliterator`](../../Spliterator/index.md)：流的元素来源，包装操作的输入
-- `java.util.stream`：本包所属的包（包页还没写）
+- `java.util.stream`：本包所属的包

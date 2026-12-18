@@ -10,7 +10,7 @@ compat: java.lang.Character#UnicodeBlock
 ## 语法
 
 ```java
-public static final class UnicodeBlock extends Character$Subset
+public static final class UnicodeBlock extends Character.Subset
 ```
 
 它是 `Character.Subset` 的子类，由 `Character` 类以静态嵌套类的形式提供，不能继承。每个字符最多属于一个 Unicode 块。

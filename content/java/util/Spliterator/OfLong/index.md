@@ -10,7 +10,7 @@ compat: java.util.Spliterator#OfLong
 ## 语法
 
 ```java
-public static interface OfLong extends java.util.Spliterator$OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator$OfLong>
+public static interface OfLong extends java.util.Spliterator.OfPrimitive<java.lang.Long, java.util.function.LongConsumer, java.util.Spliterator.OfLong>
 ```
 
 ## 描述

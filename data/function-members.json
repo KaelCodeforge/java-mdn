@@ -197,17 +197,26 @@
         "signature": "public static BinaryOperator<T> minBy(java.util.Comparator<? super T>)",
         "returns_type": "BinaryOperator<T>",
         "static": true,
-        "summary_en": "Represents an operation upon two operands of the same type, producing a result of the same type as the operands. This is a specialization of BiFunction for the case where the operands and the result are all of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is Object).",
+        "summary_en": "Returns a BinaryOperator which returns the lesser of two elements according to the specified Comparator.",
         "since": "1.8",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [
           {
             "name": "<T>",
-            "doc": "the type of the operands and result of the operator"
+            "doc": "the type of the input arguments of the comparator"
+          },
+          {
+            "name": "comparator",
+            "doc": "a Comparator for comparing the two values"
           }
         ],
-        "returns": null,
-        "throws": []
+        "returns": "a BinaryOperator which returns the lesser of its operands, according to the supplied Comparator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null"
+          }
+        ]
       }
     }
   },
@@ -269,17 +278,22 @@
         "signature": "public Consumer<T> andThen(java.util.function.Consumer<? super T>)",
         "returns_type": "Consumer<T>",
         "static": false,
-        "summary_en": "Performs this operation on the given argument.",
+        "summary_en": "Returns a composed Consumer that performs, in sequence, this operation followed by the after operation. If performing either operation throws an exception, it is relayed to the caller of the composed operation. If performing this operation throws an exception, the after operation will not be performed.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "t",
-            "doc": "the input argument"
+            "name": "after",
+            "doc": "the operation to perform after this operation"
           }
         ],
-        "returns": null,
-        "throws": []
+        "returns": "a composed Consumer that performs in sequence this operation followed by the after operation",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       }
     }
   },
@@ -341,17 +355,22 @@
         "signature": "public DoubleConsumer andThen(java.util.function.DoubleConsumer)",
         "returns_type": "DoubleConsumer",
         "static": false,
-        "summary_en": "Performs this operation on the given argument.",
+        "summary_en": "Returns a composed DoubleConsumer that performs, in sequence, this operation followed by the after operation. If performing either operation throws an exception, it is relayed to the caller of the composed operation. If performing this operation throws an exception, the after operation will not be performed.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "value",
-            "doc": "the input argument"
+            "name": "after",
+            "doc": "the operation to perform after this operation"
           }
         ],
-        "returns": null,
-        "throws": []
+        "returns": "a composed DoubleConsumer that performs in sequence this operation followed by the after operation",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       }
     }
   },
@@ -607,17 +626,22 @@
         "signature": "public DoubleUnaryOperator compose(java.util.function.DoubleUnaryOperator)",
         "returns_type": "DoubleUnaryOperator",
         "static": false,
-        "summary_en": "Applies this operator to the given operand.",
+        "summary_en": "Returns a composed operator that first applies the before operator to its input, and then applies this operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "operand",
-            "doc": "the operand"
+            "name": "before",
+            "doc": "the operator to apply before this operator is applied"
           }
         ],
-        "returns": "the operator result",
-        "throws": []
+        "returns": "a composed operator that first applies the before operator and then applies this operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if before is null"
+          }
+        ]
       },
       "identity": {
         "kind": "method",
@@ -770,17 +794,22 @@
         "signature": "public IntConsumer andThen(java.util.function.IntConsumer)",
         "returns_type": "IntConsumer",
         "static": false,
-        "summary_en": "Performs this operation on the given argument.",
+        "summary_en": "Returns a composed IntConsumer that performs, in sequence, this operation followed by the after operation. If performing either operation throws an exception, it is relayed to the caller of the composed operation. If performing this operation throws an exception, the after operation will not be performed.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "value",
-            "doc": "the input argument"
+            "name": "after",
+            "doc": "the operation to perform after this operation"
           }
         ],
-        "returns": null,
-        "throws": []
+        "returns": "a composed IntConsumer that performs in sequence this operation followed by the after operation",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       }
     }
   },
@@ -1036,17 +1065,22 @@
         "signature": "public IntUnaryOperator compose(java.util.function.IntUnaryOperator)",
         "returns_type": "IntUnaryOperator",
         "static": false,
-        "summary_en": "Applies this operator to the given operand.",
+        "summary_en": "Returns a composed operator that first applies the before operator to its input, and then applies this operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "operand",
-            "doc": "the operand"
+            "name": "before",
+            "doc": "the operator to apply before this operator is applied"
           }
         ],
-        "returns": "the operator result",
-        "throws": []
+        "returns": "a composed operator that first applies the before operator and then applies this operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if before is null"
+          }
+        ]
       },
       "identity": {
         "kind": "method",
@@ -1123,17 +1157,22 @@
         "signature": "public LongConsumer andThen(java.util.function.LongConsumer)",
         "returns_type": "LongConsumer",
         "static": false,
-        "summary_en": "Performs this operation on the given argument.",
+        "summary_en": "Returns a composed LongConsumer that performs, in sequence, this operation followed by the after operation. If performing either operation throws an exception, it is relayed to the caller of the composed operation. If performing this operation throws an exception, the after operation will not be performed.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "value",
-            "doc": "the input argument"
+            "name": "after",
+            "doc": "the operation to perform after this operation"
           }
         ],
-        "returns": null,
-        "throws": []
+        "returns": "a composed LongConsumer that performs in sequence this operation followed by the after operation",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if after is null"
+          }
+        ]
       }
     }
   },
@@ -1389,17 +1428,22 @@
         "signature": "public LongUnaryOperator compose(java.util.function.LongUnaryOperator)",
         "returns_type": "LongUnaryOperator",
         "static": false,
-        "summary_en": "Applies this operator to the given operand.",
+        "summary_en": "Returns a composed operator that first applies the before operator to its input, and then applies this operator to the result. If evaluation of either operator throws an exception, it is relayed to the caller of the composed operator.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [
           {
-            "name": "operand",
-            "doc": "the operand"
+            "name": "before",
+            "doc": "the operator to apply before this operator is applied"
           }
         ],
-        "returns": "the operator result",
-        "throws": []
+        "returns": "a composed operator that first applies the before operator and then applies this operator",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if before is null"
+          }
+        ]
       },
       "identity": {
         "kind": "method",
@@ -1809,16 +1853,16 @@
         "signature": "public static UnaryOperator<T> identity()",
         "returns_type": "UnaryOperator<T>",
         "static": true,
-        "summary_en": "Represents an operation on a single operand that produces a result of the same type as its operand. This is a specialization of Function for the case where the operand and result are of the same type. <p>This is a <a href=\"package-summary.html\">functional interface</a> whose functional method is #apply(Object).",
+        "summary_en": "Returns a unary operator that always returns its input argument.",
         "since": "1.8",
-        "since_inherited": false,
+        "since_inherited": true,
         "param_docs": [
           {
             "name": "<T>",
-            "doc": "the type of the operand and result of the operator"
+            "doc": "the type of the input and output of the operator"
           }
         ],
-        "returns": null,
+        "returns": "a unary operator that always returns its input argument",
         "throws": []
       }
     }

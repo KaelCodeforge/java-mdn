@@ -2,7 +2,7 @@
 
 MDN 风格的中文 Java 标准库参考站，**以 Java 8 为基线**，纯静态，部署在 GitHub Pages。
 
-覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。目前写完的是 `String`（96 个成员 / 57 页）、`Object`（12 个成员 / 10 页）、`Integer`（54 个成员 / 43 页）、`Comparable`（1 页），以及 `java.util` 开篇的 `Arrays`（155 个重载 / 18 页）：**每个语法一页**，同名重载共用一页。
+覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。覆盖 `java.lang`（107 个类型）、`java.util`（105 个）、`java.util.function`（43 个）与 `java.util.stream`（8 个），共 263 个类型 / 3493 个成员，全部页面均已写完并有真实 doctest：**每个语法一页**，同名重载共用一页。
 
 ## 快速开始
 
@@ -41,10 +41,7 @@ npm run build        # 产出 .vitepress/dist
 
 **页面粒度：每个语法一页。** 类页（`/java/lang/String/`）只装概述与索引：定义句 → `## 描述` → `{{Members}}` 成员一览 → `## 版本兼容性`。每个成员各占一个路由（`/java/lang/String/charAt/`，文件是 `content/java/lang/String/charAt/index.md`），页面里就是这一个语法：定义段 → 签名 → `## 参数` / `## 返回值` → `## 示例` → `## 参见`。同名重载共用一页（目录名是 `indexOf`、`constructors` 这样的组名）。MDN 的 `Array` 页 + `Array.prototype.sort()` 页就是这个形状。
 
-类页分两种，骨架一致：
-
-- **成品类页**（`String` / `Object` / `Integer` / `Comparable`）：`# String` → 一句定义 → `## 描述`（含 `### 创建字符串` 等小节，可选 doctest）→ `{{Members}}`（成员一览，链接指向各个成员页）→ `## 版本兼容性` → `## 参见`。类页里**不再有成员小节**，`npm run flaws` 会把又长出来的 `### xxx {#slug}` 报成错。
-- **骨架页**（其余 103 个，`stub: true`）：类型声明 → `{{Members}}` 成员一览 → `{{Compat}}` 版本表，正文与示例待补。`scripts/gen_pages.py` **只补缺失的页**，已有正文不会被覆盖；`npm run flaws` 会分开统计手写页与骨架页。
+类页统一为成品结构：`# String` → 一句定义 → 语法声明 → `## 描述`（按官方 javadoc 分段翻译，可选 doctest）→ `{{Members}}` 成员一览，链接指向各个成员页 → `## 版本兼容性` → `## 参见`。类页里**不再有成员小节**，`npm run flaws` 会把又长出来的 `### xxx {#slug}` 报成错。历史上生成的 `stub: true` 骨架页已全部改写为成品（`scripts/gen_pages.py` 只补缺失的页，不覆盖已有正文）。
 
 **`## 描述` 必须对着 javadoc 原文写，不是自己总结。** 原文就在本地：
 
@@ -151,20 +148,21 @@ content/               文档源码（VitePress srcDir）
   java/lang/String/charAt/  成员页：一个语法一页（共 57 页，重载合并）
   java/lang/Object/    Object 类页：12 个成员（含 protected 的 clone / finalize）
   java/lang/Integer/   Integer 类页：54 个成员（重载合并后 43 页）
-  java/lang/<Type>/    其余 104 个类型各一篇 index.md（stub: true 骨架页，结构同 String）
+  java/lang/<Type>/    其余 106 个类型各一篇 index.md（成品类页，结构同 String）
 data/
   km-members.json      96 个 String 成员清单（从学城文档整理）
   members-jdk12plus.json  JDK 12/15/21 新增的 10 个 String 方法（对照 JDK 25 源码补齐）
-  lang-types.json      java.lang 全 107 个类型 / 1353 个成员（JDK 8 反射 + 后期类型用最高版本反射）
+  lang-types.json      java.lang 全 107 个类型 / 1396 个成员（JDK 8 反射 + 后期类型用最高版本反射）
   integer-members.json 54 条 Integer 成员词条（since 逐条核对 javadoc，构造器标 deprecated）
   object-members.json  12 条 Object 成员词条（含 protected 的 clone / finalize）
-  util-members.json    java.util 105 个类型 / 1733 条重载的结构 + javadoc 事实（gen_pkg.py）
+  util-members.json    java.util 105 个类型 / 1775 个成员族的结构 + javadoc 事实（gen_pkg.py）
   function-members.json java.util.function 43 个函数式接口（同上）
   stream-members.json  java.util.stream 8 个类型（同上）
-  lang-members.json    java.lang 93 个类型 / 1117 个成员族的结构 + javadoc 事实（gen_pkg.py）；
+  lang-members.json    java.lang JDK 8 的 97 个类型 / 1307 个成员族的结构 + javadoc 事实（gen_pkg.py）；
+  lang-later-members.json  JDK 9+ 的 10 个 java.lang 类型（gen_lang_later.py）；
                        String / Object / Integer / Comparable 仍走上面的人工词条，不覆盖
   util-zh.json         类与成员的中文说明："全限定类名" / "全限定类名#方法名" -> 一句话（人手写，可缺）
-  compat.json          生成的版本兼容数据（BCD 对应物，263 类 / 3410 成员；页面按批次补齐）
+  compat.json          生成的版本兼容数据（BCD 对应物，263 类 / 3493 成员）
 examples/              可编译运行的示例源码
 scripts/
   java/DumpLang.java   JDK 反射导出器：类型声明 + 公开成员 + visible（含继承 default 方法的可用性清单）

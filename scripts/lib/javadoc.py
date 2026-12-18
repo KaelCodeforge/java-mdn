@@ -106,11 +106,37 @@ def reflect_key(params):
     return [type_key(p) for p in params.split(',')]
 
 
+def _strip_comments(s):
+    """去掉普通 /* */ 与 // 注释（javadoc 已经单独切出来了）。"""
+    s = re.sub(r'/\*.*?\*/', ' ', s, flags=re.S)
+    return re.sub(r'//[^\n]*', ' ', s)
+
+
+def _is_class_doc(text, m):
+    """这段文档注释是不是类注释：注释后、下一个注释前先出现类声明而不是方法签名。"""
+    nxt = text.find('/**', m.end())
+    tail = _strip_comments(text[m.end():min(nxt if nxt != -1 else len(text), m.end() + 800)])
+    decl = re.search(r'(?:^|\s)(?:@interface|class|interface|enum)\s+\w+', tail)
+    sig = SIG_RE.search(tail)
+    return decl is not None and (sig is None or decl.start() < sig.start())
+
+
+def _after_doc(text, m, limit):
+    """注释结束到下一个 javadoc 注释（或 limit 字符）之间的源码。"""
+    nxt = text.find('/**', m.end())
+    end = m.end() + limit
+    if nxt != -1 and nxt < end:
+        end = nxt
+    return text[m.end():end]
+
+
 def docs_from_source(text):
-    """[(方法名, [参数类型键], 文档注释)]：源码里每个带 javadoc 的方法"""
+    """[(方法名, [参数类型键], 文档注释)]：源码里每个带 javadoc 的方法（不含类注释）"""
     out = []
     for m in DOC_RE.finditer(text):
-        tail = text[m.end():m.end() + 800]
+        if _is_class_doc(text, m):
+            continue
+        tail = _strip_comments(_after_doc(text, m, 800))
         sig = SIG_RE.search(tail)
         if not sig:
             continue
@@ -257,11 +283,20 @@ def find_doc(docs, used, name, key):
 
 
 def find_field_doc(text, name):
-    """字段的 javadoc：注释后面紧跟 `NAME =` 或 `NAME;`"""
-    pat = re.compile(r'\b%s\s*[=;]' % re.escape(name))
+    """字段的 javadoc：注释后面紧跟的字段声明，声明的变量名必须正是 NAME。"""
     for m in DOC_RE.finditer(text):
-        tail = text[m.end():m.end() + 400]
-        if pat.search(tail):
+        if _is_class_doc(text, m):
+            continue
+        tail = _strip_comments(_after_doc(text, m, 600))
+        tail = re.sub(r'@\w+(?:\([^)]*\))?', ' ', tail)      # 去掉紧贴声明的注解
+        stop = re.search(r'[=;]', tail)
+        if not stop:
+            continue
+        decl = tail[:stop.start()]
+        if '(' in decl:                                     # 这是方法文档，不是字段
+            continue
+        idents = re.findall(r'[A-Za-z_$][\w$]*', decl)
+        if idents and idents[-1] == name:
             return strip_tags(m.group(0))
     return None
 
