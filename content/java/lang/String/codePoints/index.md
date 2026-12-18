@@ -74,7 +74,8 @@ System.out.println("按码点重建 -> " + rebuilt + "，与原文 equals -> " +
 
 ## 参见
 
-- {{Jref java.lang.String#chars}} —— 按代码单元出流，代理对会被拆成两半
+- [`IntStream`](../../../util/stream/IntStream/index.md) —— 本方法返回的流类型，元素是 Unicode 码点对应的 `int`
+- {{Jref java.lang.String#chars}} —— 按 UTF-16 码元出流，代理对会被拆成两半
 - {{Jref java.lang.String#codePointCount}} —— 不用建流就能数码点个数
 - {{Jref java.lang.String#codePointAt}} —— 按下标取单个码点
 - {{Jref java.lang.String#String-int-int-int}} —— 用 `int[]` 码点数组构造字符串

@@ -5,7 +5,7 @@ compat: java.lang.String#chars
 
 # chars()
 
-`String` 的 **`chars()`** 方法把字符串的 UTF-16 **代码单元**变成一个 `IntStream`，每个元素是一个 `char` 的数值（`0`–`0xFFFF`）。
+`String` 的 **`chars()`** 方法把字符串的 UTF-16 **码元**（code unit，即一个 `char`）转成 `IntStream`，每个元素是该码元的无符号值（`char` 零扩展后的 `int`，范围 `0`–`0xFFFF`）。
 
 ```java
 public IntStream chars()
@@ -13,9 +13,9 @@ public IntStream chars()
 
 ## 返回值
 
-`java.util.stream.IntStream`，元素个数等于 `length()`。无参数，不抛异常；流是延迟计算的，只有在终端操作（`count`、`toArray`、`forEach`、`collect`……）时才真正遍历。
+返回 `java.util.stream.IntStream`，每个元素是一个 UTF-16 码元值（`char` 零扩展后的 `int`，`0`–`0xFFFF`），元素个数等于 `length()`。无参数，不抛异常；流是延迟计算的，只有在终端操作（`count`、`toArray`、`forEach`、`collect`……）时才真正遍历。
 
-`chars()` 是流式版的 {{Jref java.lang.String#charAt}}：把逐个下标取值改成一次拿到整串。因为元素是 `char`，所以它给的仍是**代码单元**，BMP 之外的字符会被拆成两半：
+`chars()` 是流式版的 {{Jref java.lang.String#charAt}}：把逐个下标取值改成一次拿到整串。因为元素是 `char`，所以它给的仍是 **UTF-16 码元值**，BMP 之外的字符会被拆成两半：
 
 | 字符串 | `chars()` 的元素 |
 |---|---|
@@ -74,6 +74,7 @@ System.out.println("chars() 给出 55357（高代理），codePoints() 才给出
 
 ## 参见
 
+- [`IntStream`](../../../util/stream/IntStream/index.md) —— 本方法返回的流类型，元素是 `int` 码元值
 - {{Jref java.lang.String#codePoints}} —— 按码点出流，自动合并代理对
 - {{Jref java.lang.String#charAt}} —— 按下标取单个代码单元
 - {{Jref java.lang.String#length}} —— 代码单元个数，等于 `chars().count()`

@@ -8,10 +8,6 @@ hero:
   image:
     src: /hero-code.svg
     alt: 一段 Java 代码与其真实运行输出
-  actions:
-    - theme: brand
-      text: 浏览 java.lang.String
-      link: /java/lang/String/
 
 features:
   - icon: '01'
