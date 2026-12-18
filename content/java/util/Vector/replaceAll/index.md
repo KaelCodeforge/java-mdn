@@ -1,35 +1,61 @@
 ---
 title: replaceAll()
 compat: java.util.Vector#replaceAll
-generated: true
 ---
 
 # replaceAll()
 
-`Vector` 的 `replaceAll` 是实例方法，接收 1 个参数。
+用给定运算符逐个转换元素，并用结果替换原元素。
 
 ```java
 public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
 
-## 参数
+等价于按顺序对每个元素调用 `element = operator.apply(element)`。`operator` 抛出的运行时异常会原样传给调用方；因为 `Vector` 是逐个位置就地写回的，异常发生前已处理过的元素已经被替换，而 `operator` 为 `null` 会在开始前就抛 `NullPointerException`，不会改动任何元素。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>operator</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>作用于每个元素的替换运算符，接收旧元素并返回新元素；不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `operator` 为 `null` | `NullPointerException` |
+| `operator` 返回 `null` 且不允许 `null` 元素，或 `operator` 自身抛异常 | 对应异常原样传播 |
+
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#replaceAll-basic -->
+```java
+Vector<String> v16 = new Vector<>(Arrays.asList("a", "b", "c"));
+v16.replaceAll(s -> s.toUpperCase());
+System.out.println("转大写后: " + v16);
+// => 转大写后: [A, B, C]
+UnaryOperator<String> addBang = s -> s + "!";
+v16.replaceAll(addBang);
+System.out.println("追加感叹号后: " + v16);
+// => 追加感叹号后: [A!, B!, C!]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#replaceAll-null -->
+```java
+try {
+    v16.replaceAll(null);
+} catch (NullPointerException e) {
+    System.out.println("operator 为 null 抛: " + e.getClass().getSimpleName());
+// => operator 为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -37,6 +63,7 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#set}} —— 只替换指定下标的一个元素
+- {{Jref java.util.Vector#sort}} —— 重排元素顺序
+- {{Jref java.util.Vector#forEach}} —— 只读访问每个元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

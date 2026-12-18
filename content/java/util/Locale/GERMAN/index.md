@@ -1,28 +1,38 @@
 ---
 title: GERMAN
 compat: java.util.Locale#GERMAN
-generated: true
 ---
 
 # GERMAN
 
-`Locale` 的 `GERMAN` 字段，类型 `Locale`，不可变，属于类本身。
+`Locale.GERMAN` 是表示德语的 `Locale` 常量，相当于 `new Locale("de")`：语言为 `de`，国家（地区）为空字符串，`toString()` 得到 `de`。
 
 ```java
 public static final Locale GERMAN
 ```
 
-> 规范原文：Useful constant for language
+它只指定语言、不指定地区。要表示德国德语，用 {{Jref java.util.Locale#GERMANY}}。
 
 ## 字段值
 
-类型 `Locale`。标记为 `final`，赋值后不再改变。
+类型 `Locale`，是 `static final` 常量，赋值后不再改变。对应的语言代码为 `de`，国家代码为空字符串；`toLanguageTag()` 为 `de`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob013.java#GERMAN-basic -->
+```java
+System.out.println("Locale.GERMAN = " + Locale.GERMAN);
+// => Locale.GERMAN = de
+System.out.println("getLanguage() = " + Locale.GERMAN.getLanguage());
+// => getLanguage() = de
+System.out.println("getCountry() = [" + Locale.GERMAN.getCountry() + "]");
+// => getCountry() = []
+System.out.println("toLanguageTag() = " + Locale.GERMAN.toLanguageTag());
+// => toLanguageTag() = de
+System.out.println("equals(new Locale(\"de\")) = " + Locale.GERMAN.equals(new Locale("de")));
+// => equals(new Locale("de")) = true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ public static final Locale GERMAN
 
 ## 参见
 
-- {{Jref java.util.Locale#CANADA}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Locale#CANADA_FRENCH}} —— 同类的字段，放在一起看更清楚
-- [`Locale`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Locale#GERMANY}}：德国德语区域（`de_DE`）
+- {{Jref java.util.Locale#ENGLISH}}：英语语言常量
+- {{Jref java.util.Locale#FRENCH}}：法语语言常量
+- [`Locale`](../index.md)：这个类型的全部成员

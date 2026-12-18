@@ -1,28 +1,37 @@
 ---
 title: JANUARY
 compat: java.util.Calendar#JANUARY
-generated: true
 ---
 
 # JANUARY
 
-`Calendar` 的 `JANUARY` 字段，类型 `int`，不可变，属于类本身。
+`MONTH` 字段的取值，表示公历和儒略历的一年中的第一个月，即一月，值为 `0`。
 
 ```java
 public static final int JANUARY
 ```
 
-> 规范原文：Value of the #DAY_OF_WEEK field indicating Friday
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，`final` 常量，值 `0`，是 `MONTH` 字段的取值。月份取值从 `0` 开始：一月是 `JANUARY`（`0`）而不是 `1`，`MONTH` 字段编号本身则是 `2`。相邻常量是 `FEBRUARY`（`1`）；在按月计数的历法中，一年的最后一个月之后是 `UNDECIMBER`（`12`），一年的第一个月在所有日历里都是 `JANUARY`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob005Fields.java#january-basic -->
+```java
+Calendar calJan = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+calJan.clear();
+calJan.set(2024, Calendar.JANUARY, 15);
+System.out.println("JANUARY = " + Calendar.JANUARY);
+// => JANUARY = 0
+System.out.println("2024-01-15 的 MONTH = " + calJan.get(Calendar.MONTH) + "，一月是 0 而不是 1");
+// => 2024-01-15 的 MONTH = 0，一月是 0 而不是 1
+System.out.println("显示名 = " + calJan.getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.US));
+// => 显示名 = January
+System.out.println("是 January -> " + (calJan.get(Calendar.MONTH) == Calendar.JANUARY));
+// => 是 January -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,9 @@ public static final int JANUARY
 
 ## 参见
 
-- {{Jref java.util.Calendar#ALL_STYLES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Calendar#AM}} —— 同类的字段，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#MONTH}}：月份字段的字段编号
+- {{Jref java.util.Calendar#FEBRUARY}}：第二个月，值为 1
+- {{Jref java.util.Calendar#DECEMBER}}：第十二个月，值为 11
+- {{Jref java.util.Calendar#getDisplayName}}：把月份取成可展示的名称
+- {{Jref java.util.Calendar#get}}：读取 `MONTH` 字段
+- [`Calendar`](../index.md)：这个类型的全部成员

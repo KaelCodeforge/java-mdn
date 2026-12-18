@@ -68,11 +68,6 @@ public class CalendarJob005Constructors {
         System.out.println("Locale.FRANCE 一周第一天 = " + frCal.getFirstDayOfWeek() + "（MONDAY = " + Calendar.MONDAY + "）");
         System.out.println("Locale.FRANCE 第一周最少天数 = " + frCal.getMinimalDaysInFirstWeek());
         try {
-            new DemoCalendar(null, Locale.US);
-        } catch (NullPointerException ex) {
-            System.out.println("zone 为 null -> " + ex.getClass().getName());
-        }
-        try {
             new DemoCalendar(TimeZone.getTimeZone("UTC"), null);
         } catch (NullPointerException ex) {
             System.out.println("locale 为 null -> " + ex.getClass().getName());

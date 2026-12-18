@@ -1,46 +1,77 @@
 ---
 title: getDisplayScript()
 compat: java.util.Locale#getDisplayScript
-generated: true
 ---
 
 # getDisplayScript()
 
-`Locale` 的 `getDisplayScript` 是实例方法，返回 `String`，共 2 个重载。
+返回适合展示给用户看的 script（文字系统）名称。无参重载按默认的 `DISPLAY` 区域做本地化；带参重载按传入的 `locale` 做本地化。如果该 `Locale` 没有指定 script 代码，返回空字符串。
 
 ```java
 public String getDisplayScript()
 public String getDisplayScript(java.util.Locale locale)
 ```
 
-> 规范原文：Returns a name for the the locale's script that is appropriate for display to the user. If possible, the name will be localized for the default DISPLAY locale. Returns the empty string if this locale doesn't specify a script code
-
-> 其余重载：Returns a name for the locale's script that is appropriate for display to the user. If possible, the name will be localized for the given locale. Returns the empty string if this locale doesn't specify a script code
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>The locale for which to retrieve the display script</dd>
+<dd>决定用哪种语言显示 script 名称的目标区域。不能为 <code>null</code>。仅带参重载有该参数。</dd>
 </dl>
 
 ## 返回值
 
-the display name of the script code for the current default DISPLAY locale
+返回本地化后的 script 显示名字符串。例如 `zh-Hant-TW` 的 `getScript()` 是 `Hant`，在 `Locale.US` 下 `getDisplayScript(Locale.US)` 返回 `Traditional Han`，在 `Locale.CHINESE` 下返回 `繁体中文`；没有 script 的 `Locale.US` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if inLocale is null | `NullPointerException` |
+| 带参重载的 `locale` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**指定显示语言**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob014.java#getDisplayScript-basic -->
+```java
+{
+    Locale hant = Locale.forLanguageTag("zh-Hant-TW");
+    System.out.println("zh-Hant-TW getScript() -> " + hant.getScript());
+// => zh-Hant-TW getScript() -> Hant
+    System.out.println("in US -> " + hant.getDisplayScript(Locale.US));
+// => in US -> Traditional Han
+    System.out.println("in CHINESE -> " + hant.getDisplayScript(Locale.CHINESE));
+// => in CHINESE -> 繁体中文
+    System.out.println("US 没有 script -> [" + Locale.US.getDisplayScript(Locale.US) + "]");
+// => US 没有 script -> []
+}
+```
+<!-- /doctest -->
+
+**使用默认 DISPLAY 区域与 null 校验**
+
+<!-- doctest java/util/Locale/LocaleJob014.java#getDisplayScript-default -->
+```java
+{
+    Locale hant = Locale.forLanguageTag("zh-Hant-TW");
+    Locale savedDisplay = Locale.getDefault(Locale.Category.DISPLAY);
+    try {
+        Locale.setDefault(Locale.Category.DISPLAY, Locale.US);
+        System.out.println("默认 DISPLAY 为 US 时 zh-Hant-TW -> " + hant.getDisplayScript());
+// => 默认 DISPLAY 为 US 时 zh-Hant-TW -> Traditional Han
+    } finally {
+        Locale.setDefault(Locale.Category.DISPLAY, savedDisplay);
+    }
+    try {
+        hant.getDisplayScript(null);
+    } catch (NullPointerException e) {
+        System.out.println("locale 为 null -> " + e.getClass().getSimpleName());
+// => locale 为 null -> NullPointerException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +79,7 @@ the display name of the script code for the current default DISPLAY locale
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getScript}} —— 取 script 代码（如 `Hant`）而不是显示名
+- {{Jref java.util.Locale#getDisplayLanguage}} / {{Jref java.util.Locale#getDisplayCountry}} / {{Jref java.util.Locale#getDisplayVariant}} —— 其他字段的显示名
+- {{Jref java.util.Locale#getDisplayName}} —— 拼成的完整显示名
 - [`Locale`](../index.md) —— 这个类型的全部成员

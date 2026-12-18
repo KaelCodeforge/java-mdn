@@ -26,7 +26,6 @@ public class CollectionsJob013 {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void main(String[] args) {
-        // ---------- singletonMap ----------
         section("singletonMap-basic");
         Map<String, Integer> single = Collections.singletonMap("one", 1);
         System.out.println("size = " + single.size());
@@ -59,7 +58,6 @@ public class CollectionsJob013 {
             System.out.println("putAll -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- sort ----------
         section("sort-natural");
         List<String> words = new ArrayList<>(Arrays.asList("banana", "apple", "cherry", "date"));
         Collections.sort(words);
@@ -90,7 +88,6 @@ public class CollectionsJob013 {
             System.out.println("不可修改的列表 -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- swap ----------
         section("swap-basic");
         List<String> letters = new ArrayList<>(Arrays.asList("a", "b", "c", "d"));
         Collections.swap(letters, 0, 3);
@@ -111,7 +108,6 @@ public class CollectionsJob013 {
             System.out.println("swap(-1, 0) -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- synchronizedCollection ----------
         section("synchronizedCollection-view");
         Collection<String> backingC = new ArrayList<>();
         Collection<String> syncC = Collections.synchronizedCollection(backingC);
@@ -137,7 +133,6 @@ public class CollectionsJob013 {
             System.out.println("包装 null -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- synchronizedList ----------
         section("synchronizedList-view");
         List<String> backingL = new ArrayList<>(Arrays.asList("x", "y"));
         List<String> syncL = Collections.synchronizedList(backingL);
@@ -156,7 +151,6 @@ public class CollectionsJob013 {
         }
         System.out.println("同步块内复制 = " + snapshot);
 
-        // ---------- synchronizedMap ----------
         section("synchronizedMap-view");
         Map<String, Integer> backingM = new TreeMap<>();
         Map<String, Integer> syncM = Collections.synchronizedMap(backingM);
@@ -178,7 +172,6 @@ public class CollectionsJob013 {
             System.out.println("包装 null -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- synchronizedNavigableMap ----------
         section("synchronizedNavigableMap-view");
         NavigableMap<String, Integer> backingNM = new TreeMap<>();
         backingNM.put("b", 2);
@@ -195,7 +188,6 @@ public class CollectionsJob013 {
             System.out.println("headMap(c, true) 内 = " + new TreeMap<>(headNM));
         }
 
-        // ---------- synchronizedNavigableSet ----------
         section("synchronizedNavigableSet-view");
         NavigableSet<Integer> backingNS = new TreeSet<>(Arrays.asList(10, 20, 30));
         NavigableSet<Integer> syncNS = Collections.synchronizedNavigableSet(backingNS);
@@ -207,7 +199,6 @@ public class CollectionsJob013 {
         }
         System.out.println("headSet(25, true) = " + syncNS.headSet(25, true));
 
-        // ---------- synchronizedSet ----------
         section("synchronizedSet-view");
         Set<String> backingS = new LinkedHashSet<>(Arrays.asList("a", "b"));
         Set<String> syncS = Collections.synchronizedSet(backingS);
@@ -219,7 +210,6 @@ public class CollectionsJob013 {
             System.out.println("同步块内遍历 = " + new ArrayList<>(syncS));
         }
 
-        // ---------- synchronizedSortedMap ----------
         section("synchronizedSortedMap-view");
         SortedMap<String, Integer> backingSM = new TreeMap<>();
         backingSM.put("c", 3);
@@ -231,7 +221,6 @@ public class CollectionsJob013 {
         System.out.println("firstKey = " + syncSM.firstKey() + ", lastKey = " + syncSM.lastKey());
         System.out.println("headMap(c) = " + new TreeMap<>(syncSM.headMap("c")));
 
-        // ---------- synchronizedSortedSet ----------
         section("synchronizedSortedSet-view");
         SortedSet<String> backingSS = new TreeSet<>(Arrays.asList("banana", "apple", "cherry"));
         SortedSet<String> syncSS = Collections.synchronizedSortedSet(backingSS);
@@ -242,7 +231,6 @@ public class CollectionsJob013 {
             System.out.println("同步块内遍历 headSet(cherry) = " + new ArrayList<>(syncSS.headSet("cherry")));
         }
 
-        // ---------- unmodifiableCollection ----------
         section("unmodifiableCollection-view");
         Collection<String> backingUC = new ArrayList<>(Arrays.asList("a", "b"));
         Collection<String> viewUC = Collections.unmodifiableCollection(backingUC);
@@ -268,7 +256,6 @@ public class CollectionsJob013 {
             System.out.println("包装 null -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- unmodifiableList ----------
         section("unmodifiableList-view");
         List<String> backingUL = new ArrayList<>(Arrays.asList("a", "b"));
         List<String> viewUL = Collections.unmodifiableList(backingUL);
@@ -298,7 +285,6 @@ public class CollectionsJob013 {
         System.out.println("view.equals(backing) = " + viewUL.equals(backingUL));
         System.out.println("保留 RandomAccess = " + (viewUL instanceof RandomAccess));
 
-        // ---------- unmodifiableMap ----------
         section("unmodifiableMap-view");
         Map<String, Integer> backingUM = new TreeMap<>();
         backingUM.put("a", 1);
@@ -328,7 +314,6 @@ public class CollectionsJob013 {
         }
         System.out.println("view.equals(backing) = " + viewUM.equals(backingUM));
 
-        // ---------- unmodifiableNavigableMap ----------
         section("unmodifiableNavigableMap-view");
         NavigableMap<String, Integer> backingUNM = new TreeMap<>();
         backingUNM.put("a", 1);
@@ -355,7 +340,6 @@ public class CollectionsJob013 {
             System.out.println("headMap.clear -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- unmodifiableNavigableSet ----------
         section("unmodifiableNavigableSet-view");
         NavigableSet<String> backingUNS = new TreeSet<>(Arrays.asList("a", "b", "c"));
         NavigableSet<String> viewUNS = Collections.unmodifiableNavigableSet(backingUNS);
@@ -379,7 +363,6 @@ public class CollectionsJob013 {
             System.out.println("headSet.clear -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- unmodifiableSet ----------
         section("unmodifiableSet-view");
         Set<String> backingUS = new LinkedHashSet<>(Arrays.asList("a", "b"));
         Set<String> viewUS = Collections.unmodifiableSet(backingUS);
@@ -402,7 +385,6 @@ public class CollectionsJob013 {
             System.out.println("iterator.remove -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- unmodifiableSortedMap ----------
         section("unmodifiableSortedMap-view");
         SortedMap<String, Integer> backingUSM = new TreeMap<>();
         backingUSM.put("a", 1);
@@ -422,7 +404,6 @@ public class CollectionsJob013 {
             System.out.println("headMap.clear -> " + e.getClass().getSimpleName());
         }
 
-        // ---------- unmodifiableSortedSet ----------
         section("unmodifiableSortedSet-view");
         SortedSet<String> backingUSS = new TreeSet<>(Arrays.asList("a", "b"));
         SortedSet<String> viewUSS = Collections.unmodifiableSortedSet(backingUSS);

@@ -1,26 +1,23 @@
 ---
 title: removeElementAt()
 compat: java.util.Vector#removeElementAt
-generated: true
 ---
 
 # removeElementAt()
 
-`Vector` 的 `removeElementAt` 是实例方法，接收 1 个参数。
+删除指定下标处的元素。下标大于或等于 `index` 的所有后续元素整体前移一位（下标减 1），向量大小减 1。
 
 ```java
 public void removeElementAt(int index)
 ```
 
-> 规范原文：Deletes the component at the specified index. Each component in this vector with an index greater or equal to the specified index is shifted downward to have an index one smaller than the value it had previously. The size of this vector is decreased by 1. The index must be a value greater than or equal to 0 and less than the current size of the vector. This method is identical in functionality to…
+`index` 必须大于等于 `0` 且小于当前 `size()`。它与 `remove(int)` 功能相同，区别在于它不返回被删掉的旧值，而 `remove(int)` 会返回。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>the index of the object to remove</dd>
+<dd>要删除的元素下标，范围 <code>0 &lt;= index &lt; size()</code>。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +28,29 @@ public void removeElementAt(int index)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the index is out of range (index &lt; 0 || index &gt;= size()) | `ArrayIndexOutOfBoundsException` |
+| `index < 0` 或 `index >= size()` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#removeElementAt-basic -->
+```java
+Vector<String> v13 = new Vector<>(Arrays.asList("a", "b", "c"));
+v13.removeElementAt(0);
+System.out.println("删下标 0 后: " + v13 + "，size: " + v13.size());
+// => 删下标 0 后: [b, c]，size: 2
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#removeElementAt-out-of-range -->
+```java
+try {
+    v13.removeElementAt(3);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("下标越界抛: " + e.getClass().getSimpleName() + " -> " + e.getMessage());
+// => 下标越界抛: ArrayIndexOutOfBoundsException -> 3 >= 2
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +58,7 @@ public void removeElementAt(int index)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#remove-int}} —— 功能相同并返回被删除元素
+- {{Jref java.util.Vector#insertElementAt}} —— 反向操作：在指定下标插入元素
+- {{Jref java.util.Vector#setElementAt}} —— 只替换指定位置，不改变大小
 - [`Vector`](../index.md) —— 这个类型的全部成员

@@ -1,44 +1,60 @@
 ---
 title: retainAll()
 compat: java.util.Vector#retainAll
-generated: true
 ---
 
 # retainAll()
 
-`Vector` 的 `retainAll` 是实例方法，接收 1 个参数，返回 `boolean`。
+只保留这个 `Vector` 中同时出现在指定集合里的元素；换句话说，删除所有不在指定集合中的元素。
 
 ```java
 public boolean retainAll(java.util.Collection<?> collection)
 ```
 
-> 规范原文：Retains only the elements in this Vector that are contained in the specified Collection. In other words, removes from this Vector all of its elements that are not contained in the specified Collection
+剩余元素保持它们在向量中原有的相对顺序。传入集合里的元素即使不在向量中也没关系，不会被添加进来。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>a collection of elements to be retained in this Vector (all other elements are removed)</dd>
+<dd>要保留的元素集合，不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if this Vector changed as a result of the call
+返回 `boolean`：本次调用是否实际改变了向量。所有元素本来就在集合中、没有删除任何元素时返回 `false`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the types of one or more elements in this vector are incompatible w… | `ClassCastException` |
-| if this vector contains one or more null elements and the specified co… | `NullPointerException` |
+| 向量中元素的类型与指定集合不兼容（可选行为） | `ClassCastException` |
+| 向量含 `null` 元素而指定集合不支持 `null`（可选行为），或 `collection` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#retainAll-basic -->
+```java
+Vector<String> v17 = new Vector<>(Arrays.asList("a", "b", "c", "d"));
+boolean kept = v17.retainAll(Arrays.asList("b", "d", "z"));
+System.out.println("retainAll 返回: " + kept + "，剩余: " + v17);
+// => retainAll 返回: true，剩余: [b, d]
+boolean unchanged = v17.retainAll(Arrays.asList("b", "d"));
+System.out.println("没有变化时返回: " + unchanged + "，剩余: " + v17);
+// => 没有变化时返回: false，剩余: [b, d]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#retainAll-null -->
+```java
+try {
+    v17.retainAll(null);
+} catch (NullPointerException e) {
+    System.out.println("传入 null 抛: " + e.getClass().getSimpleName());
+// => 传入 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -46,6 +62,6 @@ true if this Vector changed as a result of the call
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#removeAll}} —— 反向操作：删除集合内的元素
+- {{Jref java.util.Vector#removeIf}} —— 用谓词决定保留哪些元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

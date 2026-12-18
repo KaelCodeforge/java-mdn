@@ -1,28 +1,41 @@
 ---
 title: AM_PM
 compat: java.util.Calendar#AM_PM
-generated: true
 ---
 
 # AM_PM
 
-`Calendar` 的 `AM_PM` 字段，类型 `int`，不可变，属于类本身。
+用于 `get` 和 `set` 的字段编号，表示 `HOUR` 是在正午之前还是之后。例如下午 10:04:15.250 的 `AM_PM` 是 `PM`。
 
 ```java
 public static final int AM_PM
 ```
 
-> 规范原文：Field number for get and set indicating the ordinal number of the day of the week within the current month. Together with the DAY_OF_WEEK field, this uniquely specifies a day within a month. Unlike WEEK_OF_MONTH and WEEK_OF_YEAR, this field's value does not depend on getFirstDayOfWeek() or getMinimalDaysInFirstWeek(). DAY_OF_MONTH 1 through 7 always correspond to DAY_OF_WEEK_IN_MONTH 1; 8 through…
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，`final` 常量，值 `9`，是传给 `get` / `set` 的字段编号。这个字段的取值是 `AM`（`0`）或 `PM`（`1`）。
+
+12 小时制用 `AM_PM` 加 `HOUR` 表示一天中的小时：小时取值 `0` 到 `11`，午夜和正午都记为 `0`，要靠 `AM_PM` 区分。正午属于 `PM`，午夜属于 `AM`。24 小时制直接用 `HOUR_OF_DAY`，不必读写 `AM_PM`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob005Fields.java#am_pm-basic -->
+```java
+Calendar calAmPm = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+calAmPm.clear();
+calAmPm.set(2024, Calendar.JUNE, 15, 22, 4, 15);
+System.out.println("AM_PM = " + Calendar.AM_PM);
+// => AM_PM = 9
+System.out.println("22:04:15 的 AM_PM = " + calAmPm.get(Calendar.AM_PM) + "（PM = " + Calendar.PM + "）");
+// => 22:04:15 的 AM_PM = 1（PM = 1）
+calAmPm.set(Calendar.AM_PM, Calendar.AM);
+calAmPm.set(Calendar.HOUR, 10);
+System.out.println("设为 AM + HOUR 10 后 HOUR_OF_DAY = " + calAmPm.get(Calendar.HOUR_OF_DAY));
+// => 设为 AM + HOUR 10 后 HOUR_OF_DAY = 10
+System.out.println("AM_PM 与 HOUR 的字段编号相邻 -> " + (Calendar.HOUR - Calendar.AM_PM == 1));
+// => AM_PM 与 HOUR 的字段编号相邻 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +43,10 @@ public static final int AM_PM
 
 ## 参见
 
-- {{Jref java.util.Calendar#ALL_STYLES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Calendar#AM}} —— 同类的字段，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#AM}}：上午的取值，值为 0
+- {{Jref java.util.Calendar#PM}}：下午的取值，值为 1
+- {{Jref java.util.Calendar#HOUR}}：12 小时制的小时
+- {{Jref java.util.Calendar#HOUR_OF_DAY}}：24 小时制的小时
+- {{Jref java.util.Calendar#get}}：读取 `AM_PM` 字段
+- {{Jref java.util.Calendar#set}}：设置 `AM_PM` 字段
+- [`Calendar`](../index.md)：这个类型的全部成员

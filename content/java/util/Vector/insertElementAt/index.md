@@ -1,28 +1,25 @@
 ---
 title: insertElementAt()
 compat: java.util.Vector#insertElementAt
-generated: true
 ---
 
 # insertElementAt()
 
-`Vector` 的 `insertElementAt` 是实例方法，接收 2 个参数。
+在 `Vector` 的指定下标 `index` 处插入一个元素。原下标及之后的所有元素整体后移一位，各加 1。
 
 ```java
 public void insertElementAt(E object, int index)
 ```
 
-> 规范原文：Inserts the specified object as a component in this vector at the specified index. Each component in this vector with an index greater or equal to the specified index is shifted upward to have an index one greater than the value it had previously. The index must be a value greater than or equal to 0 and less than or equal to the current size of the vector. (If the index is equal to the current siz…
+`index` 的取值范围是 `0` 到当前 `size()`（含）。当 `index` 等于 `size()` 时，新元素直接追加到末尾，效果等同 `add(E)`。功能上与 `List` 的 `add(int, E)` 相同，只是参数顺序相反：`insertElementAt(E, int)` 把元素放在前、下标放在后，以贴近数组式写法 `arr[i] = x`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the component to insert</dd>
+<dd>要插入的元素，可以为 <code>null</code>。</dd>
 <dt><code>index</code></dt>
-<dd>where to insert the new component</dd>
+<dd>插入位置，取值从 <code>0</code> 到 <code>size()</code>（含）。</dd>
 </dl>
 
 ## 返回值
@@ -33,13 +30,36 @@ public void insertElementAt(E object, int index)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the index is out of range (index &lt; 0 || index &gt; size()) | `ArrayIndexOutOfBoundsException` |
+| `index < 0` 或 `index > size()` | `ArrayIndexOutOfBoundsException` |
+
+注意上界是 `size()` 而不是 `size() - 1`：插入允许紧跟在最后一个元素之后。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#insertElementAt-basic -->
+```java
+Vector<String> v1 = new Vector<>();
+v1.add("A");
+v1.add("C");
+v1.insertElementAt("B", 1);
+System.out.println("插入到中间: " + v1);
+// => 插入到中间: [A, B, C]
+v1.insertElementAt("D", v1.size());
+System.out.println("插到末尾等于追加: " + v1);
+// => 插到末尾等于追加: [A, B, C, D]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#insertElementAt-out-of-range -->
+```java
+try {
+    v1.insertElementAt("E", 99);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("越界抛: " + e.getClass().getSimpleName() + " -> " + e.getMessage());
+// => 越界抛: ArrayIndexOutOfBoundsException -> 99 > 4
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -47,6 +67,7 @@ public void insertElementAt(E object, int index)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#add-int-T}} —— 功能相同、参数顺序相反的 `List` 入口
+- {{Jref java.util.Vector#setElementAt}} —— 不改变长度，只覆盖指定位置
+- {{Jref java.util.Vector#removeElementAt}} —— 反向操作：删除指定位置并前移后续元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

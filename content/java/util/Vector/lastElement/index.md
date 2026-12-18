@@ -1,34 +1,48 @@
 ---
 title: lastElement()
 compat: java.util.Vector#lastElement
-generated: true
 ---
 
 # lastElement()
 
-`Vector` 的 `lastElement` 是实例方法，不接收参数，返回 `E`。
+返回这个 `Vector` 的最后一个元素，即下标 `size() - 1` 处的元素。
 
 ```java
 public E lastElement()
 ```
 
-> 规范原文：Returns the last component of the vector
+它与 `elementAt(size() - 1)` 等价，但向量为空时会直接抛出异常，不需要先判断长度。
 
 ## 返回值
 
-the last component of the vector, i.e., the component at index size() - 1
+返回 `E`，即下标 `size() - 1` 处的元素引用，不会复制或包装对象。若向量为空，没有可返回的元素，抛出 `NoSuchElementException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this vector is empty | `NoSuchElementException` |
+| 向量为空（`size() == 0`） | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#lastElement-basic -->
+```java
+Vector<String> v4 = new Vector<>(Arrays.asList("first", "middle", "last"));
+System.out.println("最后一个: " + v4.lastElement());
+// => 最后一个: last
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#lastElement-empty -->
+```java
+try {
+    new Vector<String>().lastElement();
+} catch (java.util.NoSuchElementException e) {
+    System.out.println("空向量抛: " + e.getClass().getSimpleName());
+// => 空向量抛: NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +50,6 @@ the last component of the vector, i.e., the component at index size() - 1
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#firstElement}} —— 取第一个元素
+- {{Jref java.util.Vector#elementAt}} —— 按下标访问任意元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

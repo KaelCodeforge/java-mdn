@@ -1,46 +1,76 @@
 ---
 title: getDisplayName()
 compat: java.util.Locale#getDisplayName
-generated: true
 ---
 
 # getDisplayName()
 
-`Locale` 的 `getDisplayName` 是实例方法，返回 `String`，共 2 个重载。
+返回适合展示给用户看的区域完整名称：把 `getDisplayLanguage()`、`getDisplayScript()`、`getDisplayCountry()`、`getDisplayVariant()` 的显示名拼成一个字符串。非空的值按顺序使用，第二个及之后的名称放在括号里，格式例如 `language (script, country, variant)`、`language (country)`、`language (variant)`、`script (country)`、`country`，取决于该区域指定了哪些字段。语言、script、国家、variant 字段全为空时返回空字符串。
 
 ```java
 public final String getDisplayName()
 public String getDisplayName(java.util.Locale locale)
 ```
 
-> 规范原文：Returns a name for the locale that is appropriate for display to the user. This will be the values returned by getDisplayLanguage(), getDisplayScript(), getDisplayCountry(), and getDisplayVariant() assembled into a single string. The the non-empty values are used in order, with the second and subsequent names in parentheses. For example: &lt;blockquote&gt; language (script, country, variant)&lt;br…
-
-> 其余重载：Returns a name for the locale that is appropriate for display to the user. This will be the values returned by getDisplayLanguage(), getDisplayScript(),getDisplayCountry(), and getDisplayVariant() assembled into a single string. The non-empty values are used in order, with the second and subsequent…
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>locale</code></dt>
-<dd>The locale for which to retrieve the display name</dd>
+<dd>决定用哪种语言显示名称的目标区域。不能为 <code>null</code>。仅带参重载有该参数。</dd>
 </dl>
 
 ## 返回值
 
-The name of the locale appropriate to display
+返回拼接好的区域显示名。例如 `Locale.US.getDisplayName(Locale.US)` 返回 `English (United States)`，`Locale.FRANCE.getDisplayName(Locale.ENGLISH)` 返回 `French (France)`，带 script 的 `zh-Hant-TW` 在英文下返回 `Chinese (Traditional Han,Taiwan)`；`Locale.ROOT` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if inLocale is null | `NullPointerException` |
+| 带参重载的 `locale` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**指定显示语言**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob014.java#getDisplayName-basic -->
+```java
+{
+    System.out.println("US in US -> " + Locale.US.getDisplayName(Locale.US));
+// => US in US -> English (United States)
+    System.out.println("FRANCE in ENGLISH -> " + Locale.FRANCE.getDisplayName(Locale.ENGLISH));
+// => FRANCE in ENGLISH -> French (France)
+    Locale hant = Locale.forLanguageTag("zh-Hant-TW");
+    System.out.println("zh-Hant-TW in US -> " + hant.getDisplayName(Locale.US));
+// => zh-Hant-TW in US -> Chinese (Traditional Han,Taiwan)
+    System.out.println("ROOT -> [" + Locale.ROOT.getDisplayName(Locale.US) + "]");
+// => ROOT -> []
+}
+```
+<!-- /doctest -->
+
+**使用默认 DISPLAY 区域与 null 校验**
+
+<!-- doctest java/util/Locale/LocaleJob014.java#getDisplayName-default -->
+```java
+{
+    Locale savedDisplay = Locale.getDefault(Locale.Category.DISPLAY);
+    try {
+        Locale.setDefault(Locale.Category.DISPLAY, Locale.US);
+        System.out.println("默认 DISPLAY 为 US 时 FRANCE -> " + Locale.FRANCE.getDisplayName());
+// => 默认 DISPLAY 为 US 时 FRANCE -> French (France)
+    } finally {
+        Locale.setDefault(Locale.Category.DISPLAY, savedDisplay);
+    }
+    try {
+        Locale.US.getDisplayName(null);
+    } catch (NullPointerException e) {
+        System.out.println("locale 为 null -> " + e.getClass().getSimpleName());
+// => locale 为 null -> NullPointerException
+    }
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +78,6 @@ The name of the locale appropriate to display
 
 ## 参见
 
-- {{Jref java.util.Locale#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Locale#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Locale#getDisplayLanguage}} / {{Jref java.util.Locale#getDisplayScript}} / {{Jref java.util.Locale#getDisplayCountry}} / {{Jref java.util.Locale#getDisplayVariant}} —— 组成完整名称的各个部分
+- {{Jref java.util.Locale#toLanguageTag}} —— 机器可读的标签形式
 - [`Locale`](../index.md) —— 这个类型的全部成员

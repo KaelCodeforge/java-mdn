@@ -1,26 +1,26 @@
 ---
 title: setSize()
 compat: java.util.Vector#setSize
-generated: true
 ---
 
 # setSize()
 
-`Vector` 的 `setSize` 是实例方法，接收 1 个参数。
+直接把向量的元素个数设置为 `newSize`。
 
 ```java
 public void setSize(int newSize)
 ```
 
-> 规范原文：Sets the size of this vector. If the new size is greater than the current size, new null items are added to the end of the vector. If the new size is less than the current size, all components at index newSize and greater are discarded
+- 若 `newSize` 大于当前大小，在向量末尾补入若干个 `null` 元素。
+- 若 `newSize` 小于当前大小，丢弃下标 `newSize` 及之后的所有元素（对应槽位置空）。
+
+它只调整逻辑大小，通常不缩容底层数组；需要释放多余容量时配合 `trimToSize()`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>newSize</code></dt>
-<dd>the new size of this vector</dd>
+<dd>新的元素个数，不能为负数。</dd>
 </dl>
 
 ## 返回值
@@ -31,13 +31,38 @@ public void setSize(int newSize)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the new size is negative | `ArrayIndexOutOfBoundsException` |
+| `newSize < 0` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#setSize-grow -->
+```java
+Vector<String> v20 = new Vector<>(Arrays.asList("a", "b"));
+v20.setSize(4);
+System.out.println("扩容后 size: " + v20.size() + "，内容: " + v20);
+// => 扩容后 size: 4，内容: [a, b, null, null]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#setSize-shrink -->
+```java
+Vector<String> v21 = new Vector<>(Arrays.asList("a", "b", "c", "d"));
+v21.setSize(2);
+System.out.println("缩容后 size: " + v21.size() + "，内容: " + v21);
+// => 缩容后 size: 2，内容: [a, b]
+```
+<!-- /doctest -->
+
+<!-- doctest java/util/Vector/VectorOps.java#setSize-negative -->
+```java
+try {
+    v21.setSize(-1);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("负数抛: " + e.getClass().getSimpleName());
+// => 负数抛: ArrayIndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +70,7 @@ public void setSize(int newSize)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#size}} —— 查询当前元素个数
+- {{Jref java.util.Vector#removeAllElements}} —— 把大小清零
+- {{Jref java.util.Vector#trimToSize}} —— 把容量缩到当前大小
 - [`Vector`](../index.md) —— 这个类型的全部成员

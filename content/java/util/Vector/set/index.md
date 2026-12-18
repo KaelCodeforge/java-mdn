@@ -1,45 +1,58 @@
 ---
 title: set()
 compat: java.util.Vector#set
-generated: true
 ---
 
 # set()
 
-`Vector` 的 `set` 是实例方法，接收 2 个参数，返回 `E`。
+用指定元素替换这个 `Vector` 指定位置上的元素。
 
 ```java
 public E set(int index, E element)
 ```
 
-> 规范原文：Replaces the element at the specified position in this Vector with the specified element
+操作不改变向量大小，只覆盖 `index` 位置上的引用，并返回原先存放的元素。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>index of the element to replace</dd>
+<dd>要替换的元素下标，范围 <code>0 &lt;= index &lt; size()</code>。</dd>
 <dt><code>element</code></dt>
-<dd>element to be stored at the specified position</dd>
+<dd>要存放到该位置的元素，可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-the element previously at the specified position
+返回位于该位置上的旧元素（`E` 类型），即被替换下来的那个引用；它不是布尔值，也不会返回新元素。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the index is out of range (index &lt; 0 || index &gt;= size()) | `ArrayIndexOutOfBoundsException` |
+| `index < 0` 或 `index >= size()` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#set-basic -->
+```java
+Vector<String> v18 = new Vector<>(Arrays.asList("a", "b", "c"));
+String old = v18.set(1, "B");
+System.out.println("set 返回旧值: " + old + "，现在是: " + v18);
+// => set 返回旧值: b，现在是: [a, B, c]
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#set-out-of-range -->
+```java
+try {
+    v18.set(3, "x");
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("下标越界抛: " + e.getClass().getSimpleName() + " -> " + e.getMessage());
+// => 下标越界抛: ArrayIndexOutOfBoundsException -> Array index out of range: 3
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -47,6 +60,7 @@ the element previously at the specified position
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#setElementAt}} —— 功能相同但参数顺序相反、不返回旧值
+- {{Jref java.util.Vector#replaceAll}} —— 批量替换所有元素
+- {{Jref java.util.Vector#get}} —— 读取指定位置而不修改
 - [`Vector`](../index.md) —— 这个类型的全部成员

@@ -1,18 +1,17 @@
 ---
 title: removeAllElements()
 compat: java.util.Vector#removeAllElements
-generated: true
 ---
 
 # removeAllElements()
 
-`Vector` 的 `removeAllElements` 是实例方法，不接收参数。
+删除这个 `Vector` 中的所有元素，并把 `size` 置为 `0`。
 
 ```java
 public void removeAllElements()
 ```
 
-> 规范原文：Removes all components from this vector and sets its size to zero. This method is identical in functionality to the #clear method (which is part of the List interface)
+它与 `List` 的 `clear()` 方法功能相同。清空的是元素引用，底层数组容量通常保留，后续再添加元素时不必立刻扩容。
 
 ## 返回值
 
@@ -20,9 +19,14 @@ public void removeAllElements()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#removeAllElements-basic -->
+```java
+Vector<String> v11 = new Vector<>(Arrays.asList("a", "b", "c"));
+v11.removeAllElements();
+System.out.println("清空后 size: " + v11.size() + "，内容: " + v11);
+// => 清空后 size: 0，内容: []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +34,7 @@ public void removeAllElements()
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#clear}} —— `List` 接口上的等价方法
+- {{Jref java.util.Vector#isEmpty}} —— 清空后判断是否为空
+- {{Jref java.util.Vector#setSize}} —— 把大小调整到指定值，而不是直接清零
 - [`Vector`](../index.md) —— 这个类型的全部成员

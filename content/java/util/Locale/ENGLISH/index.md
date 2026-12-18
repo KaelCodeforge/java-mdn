@@ -1,28 +1,38 @@
 ---
 title: ENGLISH
 compat: java.util.Locale#ENGLISH
-generated: true
 ---
 
 # ENGLISH
 
-`Locale` 的 `ENGLISH` 字段，类型 `Locale`，不可变，属于类本身。
+`Locale.ENGLISH` 是表示英语的 `Locale` 常量，相当于 `new Locale("en")`：语言为 `en`，国家（地区）为空字符串，`toString()` 得到 `en`。
 
 ```java
 public static final Locale ENGLISH
 ```
 
-> 规范原文：A Locale object represents a specific geographical, political, or cultural region. An operation that requires a Locale to perform its task is called locale-sensitive and uses the Locale to tailor information for the user. For example, displaying a number is a locale-sensitive operation the number should be formatted according to the customs and conventions of the user's native country, region, or…
+它是构造只关心语言、不关心地区的区域时最直接的写法，例如格式化英文名称、指定英文语言资源。
 
 ## 字段值
 
-类型 `Locale`。标记为 `final`，赋值后不再改变。
+类型 `Locale`，是 `static final` 常量，赋值后不再改变。对应的语言代码为 `en`，国家代码为空字符串；`toLanguageTag()` 为 `en`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob013.java#ENGLISH-basic -->
+```java
+System.out.println("Locale.ENGLISH = " + Locale.ENGLISH);
+// => Locale.ENGLISH = en
+System.out.println("getLanguage() = " + Locale.ENGLISH.getLanguage());
+// => getLanguage() = en
+System.out.println("getCountry() = [" + Locale.ENGLISH.getCountry() + "]");
+// => getCountry() = []
+System.out.println("toLanguageTag() = " + Locale.ENGLISH.toLanguageTag());
+// => toLanguageTag() = en
+System.out.println("equals(new Locale(\"en\")) = " + Locale.ENGLISH.equals(new Locale("en")));
+// => equals(new Locale("en")) = true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,7 @@ public static final Locale ENGLISH
 
 ## 参见
 
-- {{Jref java.util.Locale#CANADA}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Locale#CANADA_FRENCH}} —— 同类的字段，放在一起看更清楚
-- [`Locale`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Locale#FRENCH}}：法语语言常量
+- {{Jref java.util.Locale#US}}：带国家的英语区域（`en_US`）
+- {{Jref java.util.Locale#UK}}：英国英语区域（`en_GB`）
+- [`Locale`](../index.md)：这个类型的全部成员

@@ -1,28 +1,38 @@
 ---
 title: FRIDAY
 compat: java.util.Calendar#FRIDAY
-generated: true
 ---
 
 # FRIDAY
 
-`Calendar` 的 `FRIDAY` 字段，类型 `int`，不可变，属于类本身。
+`Calendar.DAY_OF_WEEK` 字段的取值，表示星期五，值为 `6`。
 
 ```java
 public static final int FRIDAY
 ```
 
-> 规范原文：Value of the #DAY_OF_WEEK field indicating Wednesday
-
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，`final` 常量，值 `6`，是 `DAY_OF_WEEK` 字段的取值。注意字段编号 `Calendar.DAY_OF_WEEK` 本身的值是 `7`，与星期取值是两回事。一周从 `SUNDAY`（`1`）开始计数，相邻常量是 `THURSDAY`（`5`）和 `SATURDAY`（`7`）。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Calendar/CalendarJob005Fields.java#friday-basic -->
+```java
+Calendar calFri = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
+calFri.clear();
+calFri.set(2024, Calendar.JUNE, 21);
+System.out.println("FRIDAY = " + Calendar.FRIDAY + "，SATURDAY = " + Calendar.SATURDAY);
+// => FRIDAY = 6，SATURDAY = 7
+System.out.println("2024-06-21 的 DAY_OF_WEEK = " + calFri.get(Calendar.DAY_OF_WEEK) + "，是周五 -> " + (calFri.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY));
+// => 2024-06-21 的 DAY_OF_WEEK = 6，是周五 -> true
+calFri.set(2024, Calendar.JUNE, 20);
+System.out.println("2024-06-20 的 DAY_OF_WEEK = " + calFri.get(Calendar.DAY_OF_WEEK) + "，是周五 -> " + (calFri.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY));
+// => 2024-06-20 的 DAY_OF_WEEK = 5，是周五 -> false
+System.out.println("FRIDAY == THURSDAY + 1 -> " + (Calendar.FRIDAY == Calendar.THURSDAY + 1));
+// => FRIDAY == THURSDAY + 1 -> true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +40,8 @@ public static final int FRIDAY
 
 ## 参见
 
-- {{Jref java.util.Calendar#ALL_STYLES}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Calendar#AM}} —— 同类的字段，放在一起看更清楚
-- [`Calendar`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Calendar#DAY_OF_WEEK}}：读取或设置星期几时使用的字段编号
+- {{Jref java.util.Calendar#THURSDAY}}：前一天的取值，值为 5
+- {{Jref java.util.Calendar#SATURDAY}}：后一天的取值，值为 7
+- {{Jref java.util.Calendar#get}}：用 `Calendar.DAY_OF_WEEK` 取出星期值
+- [`Calendar`](../index.md)：这个类型的全部成员

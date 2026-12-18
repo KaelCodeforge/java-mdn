@@ -1,46 +1,75 @@
 ---
 title: listIterator()
 compat: java.util.Vector#listIterator
-generated: true
 ---
 
 # listIterator()
 
-`Vector` 的 `listIterator` 是实例方法，返回 `ListIterator<E>`，共 2 个重载。
+返回一个列表迭代器，可沿两个方向遍历 `Vector`，并能在遍历中替换、插入或删除元素。
 
 ```java
 public ListIterator<E> listIterator()
 public ListIterator<E> listIterator(int index)
 ```
 
-> 规范原文：Returns a list iterator over the elements in this list (in proper sequence). The returned list iterator is &lt;a href="#fail-fast"&gt;fail-fast&lt;/a&gt;
-
-> 其余重载：Returns a list iterator over the elements in this list (in proper sequence), starting at the specified position in the list. The specified index indicates the first element that would be returned by an initial call to next. An initial call to previous would return the element with the specified inde…
+无参重载从下标 `0` 开始；带 `index` 的重载从指定位置开始：初始调用 `next()` 返回的正是下标 `index` 处的元素，而初始调用 `previous()` 返回的是下标 `index - 1` 处的元素。返回的列表迭代器是 fail-fast 的，遍历期间若向量被外部结构修改会抛 `ConcurrentModificationException`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>第一个 <code>next()</code> 返回元素的下标，取值范围为 <code>0</code> 到 <code>size()</code>（含）。无参重载相当于传入 <code>0</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `ListIterator<E>`。
+返回 `ListIterator<E>`。每次调用都会新建一个独立的迭代器，游标停在 `index` 之前（首次调用 `previous()` 会拿到 `index - 1` 的元素）。通过迭代器的 `set`、`add`、`remove` 修改元素时，修改直接落在底层的 `Vector` 上。支持 `hasNext` / `next` / `hasPrevious` / `previous` / `nextIndex` / `previousIndex` / `set` / `add` / `remove`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `IndexOutOfBoundsException` |
+| 带 `index` 的重载中 `index < 0` 或 `index > size()` | `IndexOutOfBoundsException` |
+
+注意合法上界是 `size()`，因为游标也允许停在最后一个元素之后。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/util/Vector/VectorOps.java#listIterator-basic -->
+```java
+Vector<String> v6 = new Vector<>(Arrays.asList("a", "b", "c"));
+ListIterator<String> li = v6.listIterator();
+li.next();
+li.set("A");
+li.add("b2");
+System.out.println("set 与 add 后: " + v6);
+// => set 与 add 后: [A, b2, b, c]
+System.out.println("反向: " + li.previous() + ", " + li.previous());
+// => 反向: b2, A
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#listIterator-index -->
+```java
+Vector<String> v7 = new Vector<>(Arrays.asList("x", "y", "z"));
+ListIterator<String> fromOne = v7.listIterator(1);
+System.out.println("初始 previous 返回下标 0: " + fromOne.previous());
+// => 初始 previous 返回下标 0: x
+System.out.println("接着 next 返回: " + fromOne.next() + "、" + fromOne.next());
+// => 接着 next 返回: x、y
+```
+<!-- /doctest -->
+
+<!-- doctest java/util/Vector/VectorOps.java#listIterator-index-out-of-range -->
+```java
+try {
+    v7.listIterator(10);
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("下标越界抛: " + e.getClass().getSimpleName() + " -> " + e.getMessage());
+// => 下标越界抛: IndexOutOfBoundsException -> Index: 10
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -48,6 +77,6 @@ public ListIterator<E> listIterator(int index)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#iterator}} —— 只前进、只读为主的普通迭代器
+- {{Jref java.util.Vector#removeIf}} —— 按条件批量删除的简化写法
 - [`Vector`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,35 @@
 ---
 title: isEmpty()
 compat: java.util.Vector#isEmpty
-generated: true
 ---
 
 # isEmpty()
 
-`Vector` 的 `isEmpty` 是实例方法，不接收参数，返回 `boolean`。
+判断这个 `Vector` 是否不包含任何元素，等价于 `size() == 0`。
 
 ```java
 public boolean isEmpty()
 ```
 
-> 规范原文：Tests if this vector has no components
-
 ## 返回值
 
-true if and only if this vector has no components, that is, its size is zero; false otherwise
+返回 `boolean`。当且仅当这个向量没有元素（即 `size() == 0`）时返回 `true`，否则返回 `false`。空向量与容量为 0 是两回事：刚清空或从未添加元素的向量可能仍持有已分配的底层数组。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorOps.java#isEmpty-basic -->
+```java
+Vector<String> v2 = new Vector<>();
+System.out.println("新建为空: " + v2.isEmpty());
+// => 新建为空: true
+v2.add("x");
+System.out.println("加入元素后: " + v2.isEmpty());
+// => 加入元素后: false
+v2.removeAllElements();
+System.out.println("清空后: " + v2.isEmpty());
+// => 清空后: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,6 @@ true if and only if this vector has no components, that is, its size is zero; fa
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#size}} —— 返回元素个数
+- {{Jref java.util.Vector#removeAllElements}} —— 清空所有元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

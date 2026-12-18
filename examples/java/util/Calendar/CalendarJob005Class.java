@@ -51,6 +51,16 @@ public class CalendarJob005Class {
         cal.add(Calendar.MONTH, 1);
         System.out.println("1999-01-31 add(MONTH, 1) -> " + ymd(cal));
 
+        cal.clear();
+        cal.set(1999, Calendar.DECEMBER, 31);
+        cal.roll(Calendar.MONTH, true);
+        System.out.println("1999-12-31 roll(MONTH, true) -> " + ymd(cal));
+
+        cal.clear();
+        cal.set(1999, Calendar.DECEMBER, 31);
+        cal.add(Calendar.MONTH, 1);
+        System.out.println("1999-12-31 add(MONTH, 1) -> " + ymd(cal));
+
         section("Calendar-set-deferred");
         Calendar deferred = new GregorianCalendar(TimeZone.getTimeZone("UTC"), Locale.US);
         deferred.clear();

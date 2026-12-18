@@ -1,28 +1,40 @@
 ---
 title: ROOT
 compat: java.util.Locale#ROOT
-generated: true
 ---
 
 # ROOT
 
-`Locale` 的 `ROOT` 字段，类型 `Locale`，不可变，属于类本身。
+`Locale.ROOT` 是**根区域**常量：语言、国家、变体字段全是空字符串 `""` 的 `Locale`。它是所有区域的基准，也是与语言、国家无关的中立区域，区域敏感操作需要不受运行环境文化影响的结果时用它。
 
 ```java
 public static final Locale ROOT
 ```
 
-> 规范原文：Useful constant for the root locale. The root locale is the locale whose language, country, and variant are empty ("") strings. This is regarded as the base locale of all locales, and is used as the language/country neutral locale for the locale sensitive operations
-
 ## 字段值
 
-类型 `Locale`。标记为 `final`，赋值后不再改变。
+类型 `Locale`，`public static final`，不可变。`toString()` 是空串；`getLanguage()`、`getCountry()`、`getVariant()` 都返回 `""`。任何字段全空的 `Locale` 都与它 `equals`，包括 `new Locale("", "")`，以及 `Locale.forLanguageTag("und")` 解析出来的结果（`und` 会被映射成空语言）。
+
+做大小写转换、格式化等区域敏感操作时，如果希望结果稳定、不随默认区域变化，显式传 `Locale.ROOT` 比依赖 `Locale.getDefault()` 更可靠。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Locale/LocaleJob014.java#ROOT-basic -->
+```java
+System.out.println("ROOT.toString() -> [" + Locale.ROOT + "]");
+// => ROOT.toString() -> []
+System.out.println("language -> [" + Locale.ROOT.getLanguage() + "], country -> ["
+        + Locale.ROOT.getCountry() + "], variant -> [" + Locale.ROOT.getVariant() + "]");
+// => language -> [], country -> [], variant -> []
+System.out.println("equals new Locale(\"\", \"\") -> " + Locale.ROOT.equals(new Locale("", "")));
+// => equals new Locale("", "") -> true
+System.out.println("forLanguageTag(\"und\") equals ROOT -> "
+        + Locale.forLanguageTag("und").equals(Locale.ROOT));
+// => forLanguageTag("und") equals ROOT -> true
+System.out.println("getDisplayName(Locale.US) -> [" + Locale.ROOT.getDisplayName(Locale.US) + "]");
+// => getDisplayName(Locale.US) -> []
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +42,6 @@ public static final Locale ROOT
 
 ## 参见
 
-- {{Jref java.util.Locale#CANADA}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Locale#CANADA_FRENCH}} —— 同类的字段，放在一起看更清楚
+- {{Jref java.util.Locale#getDefault}} —— 不指定区域时使用的默认值
+- {{Jref java.util.Locale#forLanguageTag}} —— `und` 标签解析出来就是根区域
 - [`Locale`](../index.md) —— 这个类型的全部成员
