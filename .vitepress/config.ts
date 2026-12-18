@@ -20,6 +20,44 @@ import {
   simpleName,
 } from './lib/compat'
 
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/** 左栏里状态徽标直接拼进 SidebarItem.text（VPSidebarItem 对 text 用 v-html） */
+const STATUS_BADGE = {
+  removed: '<span class="badge badge--removed">已删除</span>',
+  someRemoved: '<span class="badge badge--removed">含已删除</span>',
+  deprecated: '<span class="badge badge--deprecated">已废弃</span>',
+  someDeprecated: '<span class="badge badge--deprecated">含已废弃</span>',
+}
+
+function classStatusBadges(cls: string): string {
+  const k = compatClass(cls)
+  if (k.removed) return STATUS_BADGE.removed
+  if (k.deprecated) return STATUS_BADGE.deprecated
+  return ''
+}
+
+/** 重载共页时按整组判断：全删才写「已删除」，部分删写「含已删除」 */
+function memberStatusBadges(
+  cls: string,
+  group: ReadonlyArray<{ removed?: boolean; deprecated?: boolean }>
+): string {
+  const classRemoved = !!compatClass(cls).removed
+  const removed = group.map((m) => !!m.removed || classRemoved)
+  const deprecated = group.map((m) => !!m.deprecated)
+  const allRemoved = removed.every(Boolean)
+  let out = ''
+  if (allRemoved) out += STATUS_BADGE.removed
+  else if (removed.some(Boolean)) out += STATUS_BADGE.someRemoved
+  if (!allRemoved) {
+    if (deprecated.every(Boolean)) out += STATUS_BADGE.deprecated
+    else if (deprecated.some(Boolean)) out += STATUS_BADGE.someDeprecated
+  }
+  return out
+}
+
 /** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */
 const base = process.env.BASE_PATH || '/'
 
@@ -35,7 +73,10 @@ function memberGroups(cls: string) {
     const text = kindLabel(cls, kind)
     const items = all
       .filter(({ primary }) => hasPage(cls, primary))
-      .map(({ primary }) => ({ text: label(primary, cls), link: memberUrl(cls, primary) }))
+      .map(({ primary, group }) => ({
+        text: escapeHtml(label(primary, cls)) + memberStatusBadges(cls, group),
+        link: memberUrl(cls, primary),
+      }))
     groups.push(
       items.length
         ? { text, items }
@@ -51,7 +92,7 @@ function memberGroups(cls: string) {
 
 /** 类页的左栏：概述 + 成员分组。只列本页的目录，不摆其他类——跨类走面包屑。 */
 function classDirectory(cls: string) {
-  return [{ text: '概述', link: classBase(cls) }, ...memberGroups(cls)]
+  return [{ text: '概述' + classStatusBadges(cls), link: classBase(cls) }, ...memberGroups(cls)]
 }
 
 /** 包页的左栏：这个包的全部类型，按 类 / 接口 / 注解 分组 */
@@ -68,9 +109,10 @@ function packageDirectory(pkg: string) {
     const items = classNames()
       .filter((cls) => cls.startsWith(prefix) && compatClass(cls).kind === kind)
       // 数据齐了但页面还没开的类型只显示名字，不做成链接（否则是死链）
-      .map((cls) => (hasClassPage(cls)
-        ? { text: simpleName(cls), link: classBase(cls) }
-        : { text: simpleName(cls) }))
+      .map((cls) => {
+        const text = escapeHtml(simpleName(cls)) + classStatusBadges(cls)
+        return hasClassPage(cls) ? { text, link: classBase(cls) } : { text }
+      })
     if (items.length) nodes.push({ text: `${text}（${items.length}）`, collapsed: true, items })
   }
   return nodes
@@ -143,7 +185,7 @@ function sidebarKey(cls: string): string {
   return KIND_GROUPS.map(([kind]) =>
     groupsOf(cls, kind)
       .filter(({ primary }) => hasPage(cls, primary))
-      .map(({ primary }) => label(primary, cls))
+      .map(({ primary, group }) => label(primary, cls) + memberStatusBadges(cls, group))
       .join('|')
   ).join(';')
 }

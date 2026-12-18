@@ -15,6 +15,8 @@ export interface CompatEntry {
   since: string | null
   java8: boolean
   deprecated: boolean
+  /** 后续 JDK 已移除（例如 Thread.destroy、Runtime.traceInstructions） */
+  removed?: boolean
   summary: string
   /** 受保护方法：只能被子类调用（Object.clone / Object.finalize） */
   protected?: boolean
@@ -32,6 +34,10 @@ export interface CompatClass {
   kind: string
   since: string | null
   java8: boolean
+  /** 类级 @Deprecated（例如 SecurityManager、Observable） */
+  deprecated?: boolean
+  /** 后续 JDK 已移除整个类（例如 Compiler） */
+  removed?: boolean
   members: Record<string, CompatEntry>
 }
 

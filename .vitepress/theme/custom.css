@@ -603,13 +603,15 @@ body {
   white-space: nowrap;
 }
 
-.badge--warn {
+.badge--warn,
+.badge--deprecated {
   background: var(--vp-c-warning-soft);
   color: var(--vp-c-warning-1);
   border-color: color-mix(in srgb, var(--vp-c-warning-1) 30%, transparent);
 }
 
-.badge--danger {
+.badge--danger,
+.badge--removed {
   background: var(--vp-c-danger-soft);
   color: var(--vp-c-danger-1);
   border-color: color-mix(in srgb, var(--vp-c-danger-1) 30%, transparent);
@@ -619,6 +621,15 @@ body {
   background: var(--vp-c-default-soft);
   color: var(--jr-ink-3);
   border-color: var(--jr-line);
+}
+
+/* 左栏成员很多，徽标缩一号，避免长方法名被挤成两行 */
+.VPSidebarItem .text .badge {
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  vertical-align: middle;
 }
 
 /* --------------------------------------------------------- 兼容性表格 */

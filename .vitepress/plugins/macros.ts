@@ -55,7 +55,8 @@ function lookup(key: string): CompatEntry & { cls: string } {
     if (!sameName.length) throw new Error(`[macro] ${cls} 没有成员：${member}`)
     m = sameName.find((e) => e.java8) || sameName[0]
   }
-  return { ...m, cls }
+  // 整个类被移除时，成员自然也不再可用（Compiler 下的方法都标「已删除」）
+  return { ...m, removed: !!m.removed || !!klass.removed, cls }
 }
 
 /** 版本号比较用：[1, 8] / [21, 0] */
@@ -89,8 +90,12 @@ function renderCompat(arg: string) {
   const rows = entries
     .map((e) => {
       const cells = VERSIONS.map((v) => CELL[supported(e.since, v)]).join('')
-      const dep = e.deprecated ? '<span class="badge badge--danger">已废弃</span>' : ''
-      return `<tr><td><code>${esc(signature(e))}</code>${dep}</td>${cells}</tr>`
+      const status = e.removed
+        ? '<span class="badge badge--removed">已删除</span>'
+        : e.deprecated
+          ? '<span class="badge badge--deprecated">已废弃</span>'
+          : ''
+      return `<tr><td><code>${esc(signature(e))}</code>${status}</td>${cells}</tr>`
     })
     .join('')
 
@@ -122,14 +127,24 @@ function renderMembers(cls: string) {
     if (!out.length) out.push('\n<h2 class="api-index" id="api-index">成员一览</h2>')
     out.push(`\n<h3 class="api-group" id="${indexAnchor(groupId)}">${groupLabel}</h3>\n<dl class="api-list">`)
     for (const { group, primary } of rows) {
+      const classRemoved = !!compat()[cls].removed
+      const removedFlags = group.map((g) => !!g.removed || classRemoved)
+      const allRemoved = removedFlags.every(Boolean)
+      const anyRemoved = removedFlags.some(Boolean)
       const allDeprecated = group.every((g) => g.deprecated)
+      const anyDeprecated = group.some((g) => g.deprecated)
       const noneJava8 = group.every((g) => !g.java8)
       const onlyProtected = group.every((g) => g.protected)
       const since = group.find((g) => g.since)?.since
       const badges: string[] = []
       // protected 先说：它决定了「谁能调」，比版本信息更靠前
       if (onlyProtected) badges.push(' <span class="badge badge--warn">protected</span>')
-      if (allDeprecated) badges.push(' <span class="badge badge--danger">已废弃</span>')
+      if (allRemoved) badges.push(' <span class="badge badge--removed">已删除</span>')
+      else if (anyRemoved) badges.push(' <span class="badge badge--removed">含已删除</span>')
+      if (!allRemoved) {
+        if (allDeprecated) badges.push(' <span class="badge badge--deprecated">已废弃</span>')
+        else if (anyDeprecated) badges.push(' <span class="badge badge--deprecated">含已废弃</span>')
+      }
       if (noneJava8) {
         badges.push(` <span class="badge badge--warn">${since ? `Java ${since} 起` : 'Java 8 不可用'}</span>`)
       }

@@ -144,6 +144,63 @@ CONSTRUCTORS_SUMMARY = '从字节数组、字符数组或已有字符串 / 缓�
 # 已核实为 @Deprecated 的成员（hibyte 构造器、旧版 getBytes）
 DEPRECATED = {'String-byte-int', 'String-byte-int-int-int', 'getBytes-int-int-byte-int'}
 
+# 在后续 JDK 中已被删除的 API（JDK 24 反射核对）：
+# 页面仍保留 Java 8 的语法与示例，但菜单和版本标记要提示“已删除”。
+REMOVED_CLASSES = {'java.lang.Compiler'}
+REMOVED = {
+    ('java.lang.Runtime', 'getLocalizedInputStream'),
+    ('java.lang.Runtime', 'getLocalizedOutputStream'),
+    ('java.lang.Runtime', 'runFinalizersOnExit'),
+    ('java.lang.Runtime', 'traceInstructions'),
+    ('java.lang.Runtime', 'traceMethodCalls'),
+    ('java.lang.SecurityManager', 'checkAwtEventQueueAccess'),
+    ('java.lang.SecurityManager', 'checkMemberAccess'),
+    ('java.lang.SecurityManager', 'checkSystemClipboardAccess'),
+    ('java.lang.SecurityManager', 'checkTopLevelWindow'),
+    ('java.lang.SecurityManager', 'getInCheck'),
+    ('java.lang.System', 'runFinalizersOnExit'),
+    ('java.lang.Thread', 'countStackFrames'),
+    ('java.lang.Thread', 'destroy'),
+    ('java.lang.Thread', 'resume'),
+    ('java.lang.Thread', 'stop-Throwable'),
+    ('java.lang.Thread', 'suspend'),
+    ('java.lang.ThreadGroup', 'allowThreadSuspension'),
+    ('java.lang.ThreadGroup', 'resume'),
+    ('java.lang.ThreadGroup', 'stop'),
+    ('java.lang.ThreadGroup', 'suspend'),
+}
+
+# 类级 @Deprecated（JDK 24 反射核对；类本身还在，但已不建议使用）
+DEPRECATED_CLASSES = {
+    'java.lang.SecurityManager',
+    'java.lang.ThreadDeath',
+    'java.util.Observable',
+    'java.util.Observer',
+}
+
+# 后续 JDK 才标 @Deprecated、但 JDK 8 源码里还没有的成员（JDK 24 反射核对）
+DEPRECATED_LATER = {
+    ('java.lang.Class', 'newInstance'),
+    ('java.lang.Package', 'getPackage'),
+    ('java.lang.Runtime', 'exec-String'),
+    ('java.lang.Runtime', 'exec-String-2'),
+    ('java.lang.Runtime', 'exec-String-String'),
+    ('java.lang.Runtime', 'exec-String-String-2'),
+    ('java.lang.Runtime', 'exec-String-String-File'),
+    ('java.lang.Runtime', 'exec-String-String-File-2'),
+    ('java.lang.Runtime', 'runFinalization'),
+    ('java.lang.System', 'getSecurityManager'),
+    ('java.lang.System', 'runFinalization'),
+    ('java.lang.System', 'setSecurityManager'),
+    ('java.lang.Thread', 'checkAccess'),
+    ('java.lang.Thread', 'getId'),
+    ('java.lang.ThreadGroup', 'checkAccess'),
+    ('java.lang.ThreadGroup', 'destroy'),
+    ('java.lang.ThreadGroup', 'isDaemon'),
+    ('java.lang.ThreadGroup', 'isDestroyed'),
+    ('java.lang.ThreadGroup', 'setDaemon'),
+}
+
 
 def types_of(params):
     """'byte[] bytes, int offset, Charset charset' -> ['byte', 'int', 'Charset']"""
@@ -340,6 +397,18 @@ def main():
             flags = refl.get(v['name'])
             if flags and all(flags):
                 v['static'] = True
+
+    # 类级 / 成员级的删除与过时状态：只给真正命中的条目加字段，保持 compat.json 紧凑
+    for fqcn, t in out.items():
+        if fqcn in REMOVED_CLASSES:
+            t['removed'] = True
+        if fqcn in DEPRECATED_CLASSES:
+            t['deprecated'] = True
+        for slug, m in t['members'].items():
+            if (fqcn, slug) in REMOVED:
+                m['removed'] = True
+            if (fqcn, slug) in DEPRECATED_LATER:
+                m['deprecated'] = True
 
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2, sort_keys=True)
     total = sum(len(k['members']) for k in out.values())

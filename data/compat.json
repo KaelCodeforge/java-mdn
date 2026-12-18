@@ -4000,7 +4000,7 @@
         "title": "isSynthetic"
       },
       "newInstance": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "newInstance",
@@ -4564,6 +4564,7 @@
         "title": "enable"
       }
     },
+    "removed": true,
     "since": "1.0",
     "summary": "",
     "title": "Compiler"
@@ -10538,7 +10539,7 @@
         "title": "getName"
       },
       "getPackage": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "getPackage",
@@ -11538,7 +11539,7 @@
         "title": "availableProcessors"
       },
       "exec-String": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11553,7 +11554,7 @@
         "title": "exec(String)"
       },
       "exec-String-2": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11568,7 +11569,7 @@
         "title": "exec(String[])"
       },
       "exec-String-String": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11583,7 +11584,7 @@
         "title": "exec(String, String[])"
       },
       "exec-String-String-2": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11598,7 +11599,7 @@
         "title": "exec(String[], String[])"
       },
       "exec-String-String-File": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11613,7 +11614,7 @@
         "title": "exec(String, String[], File)"
       },
       "exec-String-String-File-2": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "exec",
@@ -11669,6 +11670,7 @@
         "kind": "method",
         "name": "getLocalizedInputStream",
         "params": "java.io.InputStream",
+        "removed": true,
         "since": "1.0",
         "slug": "getLocalizedInputStream",
         "static": false,
@@ -11681,6 +11683,7 @@
         "kind": "method",
         "name": "getLocalizedOutputStream",
         "params": "java.io.OutputStream",
+        "removed": true,
         "since": "1.0",
         "slug": "getLocalizedOutputStream",
         "static": false,
@@ -11760,7 +11763,7 @@
         "title": "removeShutdownHook(Thread)"
       },
       "runFinalization": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "runFinalization",
@@ -11777,6 +11780,7 @@
         "kind": "method",
         "name": "runFinalizersOnExit",
         "params": "boolean",
+        "removed": true,
         "since": "1.1",
         "slug": "runFinalizersOnExit",
         "static": true,
@@ -11801,6 +11805,7 @@
         "kind": "method",
         "name": "traceInstructions",
         "params": "boolean",
+        "removed": true,
         "since": "1.0",
         "slug": "traceInstructions",
         "static": false,
@@ -11813,6 +11818,7 @@
         "kind": "method",
         "name": "traceMethodCalls",
         "params": "boolean",
+        "removed": true,
         "since": "1.0",
         "slug": "traceMethodCalls",
         "static": false,
@@ -12126,6 +12132,7 @@
     "title": "SecurityException"
   },
   "java.lang.SecurityManager": {
+    "deprecated": true,
     "java8": true,
     "kind": "class",
     "members": {
@@ -12189,6 +12196,7 @@
         "kind": "method",
         "name": "checkAwtEventQueueAccess",
         "params": "",
+        "removed": true,
         "since": "1.1",
         "slug": "checkAwtEventQueueAccess",
         "static": false,
@@ -12303,6 +12311,7 @@
         "kind": "method",
         "name": "checkMemberAccess",
         "params": "Class<?>, int",
+        "removed": true,
         "since": "1.1",
         "slug": "checkMemberAccess",
         "static": false,
@@ -12504,6 +12513,7 @@
         "kind": "method",
         "name": "checkSystemClipboardAccess",
         "params": "",
+        "removed": true,
         "since": "1.1",
         "slug": "checkSystemClipboardAccess",
         "static": false,
@@ -12516,6 +12526,7 @@
         "kind": "method",
         "name": "checkTopLevelWindow",
         "params": "Object",
+        "removed": true,
         "since": "1.0",
         "slug": "checkTopLevelWindow",
         "static": false,
@@ -12558,6 +12569,7 @@
         "kind": "method",
         "name": "getInCheck",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "getInCheck",
         "static": false,
@@ -17008,7 +17020,7 @@
         "title": "getProperty(String, String)"
       },
       "getSecurityManager": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "getSecurityManager",
@@ -17158,7 +17170,7 @@
         "title": "out"
       },
       "runFinalization": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "runFinalization",
@@ -17175,6 +17187,7 @@
         "kind": "method",
         "name": "runFinalizersOnExit",
         "params": "boolean",
+        "removed": true,
         "since": "1.1",
         "slug": "runFinalizersOnExit",
         "static": true,
@@ -17242,7 +17255,7 @@
         "title": "setProperty(String, String)"
       },
       "setSecurityManager": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "setSecurityManager",
@@ -17455,7 +17468,7 @@
         "title": "activeCount"
       },
       "checkAccess": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "checkAccess",
@@ -17472,6 +17485,7 @@
         "kind": "method",
         "name": "countStackFrames",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "countStackFrames",
         "static": false,
@@ -17496,6 +17510,7 @@
         "kind": "method",
         "name": "destroy",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "destroy",
         "static": false,
@@ -17563,7 +17578,7 @@
         "title": "getDefaultUncaughtExceptionHandler"
       },
       "getId": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "getId",
@@ -17769,6 +17784,7 @@
         "kind": "method",
         "name": "resume",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "resume",
         "static": false,
@@ -17925,6 +17941,7 @@
         "pageSummary": "",
         "pageTitle": "stop()",
         "params": "Throwable",
+        "removed": true,
         "since": "1.0",
         "slug": "stop-Throwable",
         "static": false,
@@ -17937,6 +17954,7 @@
         "kind": "method",
         "name": "suspend",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "suspend",
         "static": false,
@@ -17973,6 +17991,7 @@
     "title": "Thread"
   },
   "java.lang.ThreadDeath": {
+    "deprecated": true,
     "java8": true,
     "kind": "class",
     "members": {
@@ -18057,6 +18076,7 @@
         "kind": "method",
         "name": "allowThreadSuspension",
         "params": "boolean",
+        "removed": true,
         "since": "1.1",
         "slug": "allowThreadSuspension",
         "static": false,
@@ -18064,7 +18084,7 @@
         "title": "allowThreadSuspension(boolean)"
       },
       "checkAccess": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "checkAccess",
@@ -18076,7 +18096,7 @@
         "title": "checkAccess"
       },
       "destroy": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "destroy",
@@ -18196,7 +18216,7 @@
         "title": "interrupt"
       },
       "isDaemon": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "isDaemon",
@@ -18208,7 +18228,7 @@
         "title": "isDaemon"
       },
       "isDestroyed": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "isDestroyed",
@@ -18249,6 +18269,7 @@
         "kind": "method",
         "name": "resume",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "resume",
         "static": false,
@@ -18256,7 +18277,7 @@
         "title": "resume"
       },
       "setDaemon": {
-        "deprecated": false,
+        "deprecated": true,
         "java8": true,
         "kind": "method",
         "name": "setDaemon",
@@ -18285,6 +18306,7 @@
         "kind": "method",
         "name": "stop",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "stop",
         "static": false,
@@ -18297,6 +18319,7 @@
         "kind": "method",
         "name": "suspend",
         "params": "",
+        "removed": true,
         "since": "1.0",
         "slug": "suspend",
         "static": false,
@@ -34473,6 +34496,7 @@
     "title": "Objects"
   },
   "java.util.Observable": {
+    "deprecated": true,
     "java8": true,
     "kind": "class",
     "members": {
@@ -34584,6 +34608,7 @@
     "title": "Observable"
   },
   "java.util.Observer": {
+    "deprecated": true,
     "java8": true,
     "kind": "interface",
     "members": {
