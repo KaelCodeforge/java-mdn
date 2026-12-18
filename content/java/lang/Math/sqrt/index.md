@@ -1,37 +1,67 @@
 ---
 title: sqrt()
 compat: java.lang.Math#sqrt
-generated: true
 ---
 
 # sqrt()
 
-`Math` 的 `sqrt` 是静态方法，接收 1 个参数，返回 `double`。
+`Math` 的 **`sqrt`** 返回 `double` 值的正平方根，而且是**正确舍入**的：结果与真实数学平方根最接近的那个 `double`。
 
 ```java
 public static double sqrt(double value)
 ```
 
-> 规范原文：Returns the correctly rounded positive square root of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or less than zero, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is positive zero or negative zero, then the result is the same as the argument.&lt;/ul&gt; Otherwise, the result is t…
+它是 `Math` 里少数保证正确舍入（误差不超过 0.5 ulp）的方法。对负数不抛异常，而是返回 `NaN`；调用前若需要区分“负数错误”和“正常 `NaN`”，要自行检查参数符号。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>被开方的值，类型为 <code>double</code>；有效实数范围是非负数，负数返回 <code>NaN</code>。</dd>
 </dl>
 
 ## 返回值
 
-the positive square root of a. If the argument is NaN or less than zero, the result is NaN
+返回 `value` 的正平方根，类型为 `double`。其他情况按以下规则返回，结果是最接近真实数学平方根的 `double`：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` 或小于 `0` | `NaN` |
+| `Double.POSITIVE_INFINITY` | `Double.POSITIVE_INFINITY` |
+| `+0.0` 或 `-0.0` | 原样返回（`-0.0` 返回 `-0.0`） |
+| 其余非负数 | 最接近真实平方根的那个 `double` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#sqrt-basic -->
+```java
+System.out.println("Math.sqrt(16.0) -> " + Math.sqrt(16.0));
+// => Math.sqrt(16.0) -> 4.0
+System.out.println("Math.sqrt(2.0)  -> " + Math.sqrt(2.0));
+// => Math.sqrt(2.0)  -> 1.4142135623730951
+System.out.println("Math.sqrt(0.0)  -> " + Math.sqrt(0.0));
+// => Math.sqrt(0.0)  -> 0.0
+System.out.println("Math.sqrt(-0.0) -> " + Math.sqrt(-0.0));
+// => Math.sqrt(-0.0) -> -0.0
+```
+<!-- /doctest -->
+
+`sqrt(-0.0)` 打印为 `-0.0`，负零被原样保留。
+
+**负数、NaN 与无穷**
+
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#sqrt-special -->
+```java
+System.out.println("Math.sqrt(-4.0) -> " + Math.sqrt(-4.0));
+// => Math.sqrt(-4.0) -> NaN
+System.out.println("Math.sqrt(Double.NaN) -> " + Math.sqrt(Double.NaN));
+// => Math.sqrt(Double.NaN) -> NaN
+System.out.println("Math.sqrt(Double.POSITIVE_INFINITY) -> " + Math.sqrt(Double.POSITIVE_INFINITY));
+// => Math.sqrt(Double.POSITIVE_INFINITY) -> Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +69,7 @@ the positive square root of a. If the argument is NaN or less than zero, the res
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#pow}} —— 一般幂运算，`pow(x, 0.5)` 不如 `sqrt` 精确
+- {{Jref java.lang.Math#cbrt}} —— 立方根
+- {{Jref java.lang.Math#hypot}} —— 直角三角形的斜边，避免中间结果溢出
 - [`Math`](../index.md) —— 这个类型的全部成员

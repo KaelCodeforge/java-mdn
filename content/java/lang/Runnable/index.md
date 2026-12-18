@@ -31,9 +31,11 @@ public interface Runnable
 
 <!-- doctest java/lang/Runnable/RunnableBasics.java#lambda-run -->
 ```java
-Runnable lambda = () -> System.out.println("lambda 任务在 run() 中执行");
-// => lambda 任务在 run() 中执行
+int[] lambdaRuns = {0};
+Runnable lambda = () -> lambdaRuns[0]++;
 lambda.run();
+System.out.println("lambda 任务在 run() 中执行 -> " + (lambdaRuns[0] == 1));
+// => lambda 任务在 run() 中执行 -> true
 ```
 <!-- /doctest -->
 
@@ -41,10 +43,11 @@ lambda.run();
 
 <!-- doctest java/lang/Runnable/RunnableBasics.java#thread-with-runnable -->
 ```java
-Thread worker = new Thread(new GreetingTask("Runnable"), "worker-thread");
+GreetingTask workerTask = new GreetingTask("Runnable");
+Thread worker = new Thread(workerTask, "worker-thread");
 worker.start();
 worker.join();
-
+System.out.println(workerTask.output);
 // => Hello, Runnable（线程: worker-thread）
 ```
 <!-- /doctest -->
@@ -55,10 +58,11 @@ worker.join();
 ```java
 GreetingTask task = new GreetingTask("直接调用");
 task.run();
-System.out.println("GreetingTask 是 Thread 子类 -> " + ((Object) task instanceof Thread));
+System.out.println(task.output);
 // => Hello, 直接调用（线程: main）
-System.out.println("GreetingTask 实现了 Runnable -> " + (task instanceof Runnable));
+System.out.println("GreetingTask 是 Thread 子类 -> " + ((Object) task instanceof Thread));
 // => GreetingTask 是 Thread 子类 -> false
+System.out.println("GreetingTask 实现了 Runnable -> " + (task instanceof Runnable));
 // => GreetingTask 实现了 Runnable -> true
 ```
 <!-- /doctest -->

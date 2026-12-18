@@ -1,37 +1,63 @@
 ---
 title: sinh()
 compat: java.lang.Math#sinh
-generated: true
 ---
 
 # sinh()
 
-`Math` 的 `sinh` 是静态方法，接收 1 个参数，返回 `double`。
+`Math` 的 **`sinh`** 返回 `double` 值的双曲正弦，定义为 `(e^x - e^-x) / 2`，其中 `e` 是自然对数的底。
 
 ```java
 public static double sinh(double value)
 ```
 
-> 规范原文：Returns the hyperbolic sine of a double value. The hyperbolic sine of x is defined to be (e&lt;sup&gt;x&lt;/sup&gt; - e&lt;sup&gt;-x&lt;/sup&gt;)/2 where e is number. Special cases: &lt;ul&gt; &lt;li&gt;If the argument is NaN, then the result is NaN. &lt;li&gt;If the argument is infinite, then the result is an infinity with the same sign as the argument. &lt;li&gt;If the argument is zero, then the…
+双曲正弦与三角函数 {{Jref java.lang.Math#sin}} 形式相似但语义不同：没有周期性，随 `x` 增大迅速发散到无穷。计算结果必须在精确结果的 2.5 ulp 以内。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>The number whose hyperbolic sine is to be returned</dd>
+<dd>要计算双曲正弦的 <code>double</code> 值 <code>x</code>。</dd>
 </dl>
 
 ## 返回值
 
-The hyperbolic sine of x
+返回 `x` 的双曲正弦 `(e^x - e^-x) / 2`，类型为 `double`。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` | `NaN` |
+| 正无穷 | 正无穷 |
+| 负无穷 | 负无穷 |
+| `+0.0` 或 `-0.0` | 与参数同号的零（`-0.0` 返回 `-0.0`） |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#sinh-basic -->
+```java
+System.out.println("Math.sinh(0.0)  -> " + Math.sinh(0.0));
+// => Math.sinh(0.0)  -> 0.0
+System.out.println("Math.sinh(1.0)  -> " + Math.sinh(1.0));
+// => Math.sinh(1.0)  -> 1.1752011936438014
+System.out.println("Math.sinh(-0.0) -> " + Math.sinh(-0.0));
+// => Math.sinh(-0.0) -> -0.0
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#sinh-special -->
+```java
+System.out.println("Math.sinh(Double.NaN) -> " + Math.sinh(Double.NaN));
+// => Math.sinh(Double.NaN) -> NaN
+System.out.println("Math.sinh(Double.POSITIVE_INFINITY) -> " + Math.sinh(Double.POSITIVE_INFINITY));
+// => Math.sinh(Double.POSITIVE_INFINITY) -> Infinity
+System.out.println("Math.sinh(Double.NEGATIVE_INFINITY) -> " + Math.sinh(Double.NEGATIVE_INFINITY));
+// => Math.sinh(Double.NEGATIVE_INFINITY) -> -Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +65,8 @@ The hyperbolic sine of x
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#cosh}} —— 双曲余弦
+- {{Jref java.lang.Math#tanh}} —— 双曲正切
+- {{Jref java.lang.Math#sin}} —— 三角函数正弦
+- {{Jref java.lang.Math#exp}} —— e 的幂，`sinh` 的定义依赖它
 - [`Math`](../index.md) —— 这个类型的全部成员

@@ -27,7 +27,7 @@ public class Properties extends java.util.Hashtable<java.lang.Object, java.lang.
 
 ### 按行格式的加载与保存
 
-{{Jref java.util.Properties#load-Reader}} / {{Jref java.util.Properties#store-Writer-String}} 方法用下面描述的简单面向行格式，在基于字符的流之间加载和保存属性。
+{{Jref java.util.Properties#load-Reader}} / {{Jref java.util.Properties#store-Writer-String}} 方法用简单的面向行格式，在基于字符的流之间加载和保存属性。
 
 {{Jref java.util.Properties#load-InputStream}} / {{Jref java.util.Properties#store-OutputStream-String}} 方法的工作方式与 `load(Reader)` / `store(Writer, String)` 这一对相同，只是输入/输出流按 ISO 8859-1 字符编码处理。该编码无法直接表示的字符可以使用 Unicode 转义写出（即 `\uXXXX` 形式；转义序列中只允许出现单个 `u` 字符）。`native2ascii` 工具可以在属性文件与其他字符编码之间转换。
 

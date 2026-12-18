@@ -1,43 +1,56 @@
 ---
 title: elementAt()
 compat: java.util.Vector#elementAt
-generated: true
 ---
 
 # elementAt()
 
-`Vector` 的 `elementAt` 是实例方法，接收 1 个参数，返回 `E`。
+`Vector.elementAt(int)` 返回指定下标处的元素。功能上与 `List` 接口的 `get(int)` 完全相同。
 
 ```java
 public E elementAt(int index)
 ```
 
-> 规范原文：Returns the component at the specified index. This method is identical in functionality to the #get(int) method (which is part of the List interface)
+这是集合框架之前就有的老式方法；新代码通常直接写 `get(index)`。下标从 0 开始，必须小于 `size()`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>index</code></dt>
-<dd>an index into this vector</dd>
+<dd>要读取的元素下标，合法范围是 <code>0</code> 到 <code>size() - 1</code>。</dd>
 </dl>
 
 ## 返回值
 
-the component at the specified index
+返回 `E`：指定下标处的元素。下标不在 `0` 到 `size() - 1` 范围内时抛 `ArrayIndexOutOfBoundsException`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the index is out of range (index &lt; 0 || index &gt;= size()) | `ArrayIndexOutOfBoundsException` |
+| `index < 0` 或 `index >= size()` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#elementAt -->
+```java
+Vector<String> elems = new Vector<String>(Arrays.asList("甲", "乙", "丙"));
+System.out.println("elementAt(0)=" + elems.elementAt(0) + "，elementAt(2)=" + elems.elementAt(2));
+// => elementAt(0)=甲，elementAt(2)=丙
+try {
+    elems.elementAt(3);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("index == size: " + e.getClass().getSimpleName());
+// => index == size: ArrayIndexOutOfBoundsException
+}
+try {
+    elems.elementAt(-1);
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("index < 0: " + e.getClass().getSimpleName());
+// => index < 0: ArrayIndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +58,7 @@ the component at the specified index
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#get}} —— 对应的 `List` 接口方法
+- {{Jref java.util.Vector#firstElement}} —— 取下标 0 的元素
+- {{Jref java.util.Vector#lastElement}} —— 取最后一个元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

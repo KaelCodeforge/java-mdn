@@ -1,34 +1,43 @@
 ---
 title: firstElement()
 compat: java.util.Vector#firstElement
-generated: true
 ---
 
 # firstElement()
 
-`Vector` 的 `firstElement` 是实例方法，不接收参数，返回 `E`。
+`Vector.firstElement()` 返回这个 `Vector` 的第一个元素，也就是下标 0 处的元素。
 
 ```java
 public E firstElement()
 ```
 
-> 规范原文：Returns the first component (the item at index 0) of this vector
+老式方法，功能上等价于 `get(0)`，但空表时的异常类型不同。
 
 ## 返回值
 
-the first component of this vector
+返回 `E`：下标 0 处的第一个元素。表为空（没有元素）时抛 `NoSuchElementException`，而不是下标越界异常。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if this vector has no components | `NoSuchElementException` |
+| 这个 `Vector` 没有任何元素 | `NoSuchElementException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#firstElement -->
+```java
+Vector<String> first = new Vector<String>(Arrays.asList("甲", "乙"));
+System.out.println("firstElement() = " + first.firstElement());
+// => firstElement() = 甲
+try {
+    new Vector<String>().firstElement();
+} catch (NoSuchElementException ex) {
+    System.out.println("空 vector: " + ex.getClass().getSimpleName());
+// => 空 vector: NoSuchElementException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -36,6 +45,7 @@ the first component of this vector
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#lastElement}} —— 取最后一个元素
+- {{Jref java.util.Vector#elementAt}} —— 取任意下标处的元素
+- {{Jref java.util.Vector#get}} —— `List` 接口按下标取元素
 - [`Vector`](../index.md) —— 这个类型的全部成员

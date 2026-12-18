@@ -32,7 +32,7 @@ public void checkPermission(java.security.Permission permission, Object context)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| 当前策略拒绝该权限（两参重载拒绝时抛出；`AccessControlException` 是它的子类） | `SecurityException` |
+| 当前策略拒绝该权限；默认实现抛出的是 `AccessControlException`，它是 `SecurityException` 的子类 | `SecurityException` |
 | 两参重载的 `context` 不是 `AccessControlContext` 的实例（如 `null`） | `SecurityException` |
 | `permission` 为 `null` | `NullPointerException` |
 

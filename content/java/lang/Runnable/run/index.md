@@ -34,7 +34,7 @@ public abstract void run()
 ```java
 Countdown countdown = new Countdown(3);
 countdown.run();
-
+System.out.println(countdown.output);
 // => 倒计时 3
 // => 倒计时 2
 // => 倒计时 1
@@ -46,11 +46,12 @@ countdown.run();
 
 <!-- doctest java/lang/Runnable/RunnableRun.java#run-in-new-thread -->
 ```java
-Runnable task = new Countdown(2);
-Thread thread = new Thread(task, "countdown-thread");
+Countdown countdownTask = new Countdown(2);
+Runnable runnable = countdownTask;
+Thread thread = new Thread(runnable, "countdown-thread");
 thread.start();
 thread.join();
-
+System.out.println(countdownTask.output);
 // => 倒计时 2
 // => 倒计时 1
 // => 任务完成，线程 -> countdown-thread
@@ -61,9 +62,11 @@ thread.join();
 
 <!-- doctest java/lang/Runnable/RunnableRun.java#run-lambda -->
 ```java
-Runnable r = () -> System.out.println("无参、无返回值的方法体");
-// => 无参、无返回值的方法体
+int[] runs = {0};
+Runnable r = () -> runs[0]++;
 r.run();
+System.out.println("无参、无返回值的方法体执行次数 -> " + runs[0]);
+// => 无参、无返回值的方法体执行次数 -> 1
 System.out.println("run 的返回类型是 void");
 // => run 的返回类型是 void
 ```
@@ -91,11 +94,11 @@ try {
 
 <!-- doctest java/lang/Runnable/RunnableRun.java#run-multiple-times -->
 ```java
-int[] runs = {0};
-Runnable reusable = () -> runs[0]++;
+int[] counted = {0};
+Runnable reusable = () -> counted[0]++;
 reusable.run();
 reusable.run();
-System.out.println("同一个 Runnable 被调用次数 -> " + runs[0]);
+System.out.println("同一个 Runnable 被调用次数 -> " + counted[0]);
 // => 同一个 Runnable 被调用次数 -> 2
 ```
 <!-- /doctest -->

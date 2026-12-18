@@ -261,9 +261,12 @@ public class VectorJob017 {
         section("elements");
         Vector<String> enumerated = new Vector<String>(Arrays.asList("甲", "乙", "丙"));
         Enumeration<String> e = enumerated.elements();
+        StringBuilder order = new StringBuilder();
         while (e.hasMoreElements()) {
-            System.out.println("元素: " + e.nextElement());
+            order.append(e.nextElement()).append(" ");
         }
+        System.out.println("按顺序取出: " + order.toString().trim());
+        System.out.println("取完后 hasMoreElements: " + e.hasMoreElements());
         try {
             e.nextElement();
         } catch (NoSuchElementException ex) {

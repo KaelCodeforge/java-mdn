@@ -47,7 +47,7 @@ sm.checkPermission(permission, context);
 
 权限分为这些类别：File、Socket、Net、Security、Runtime、Property、AWT、Reflect 与 Serializable，对应管理它们的类分别是 `java.io.FilePermission`、`java.net.SocketPermission`、`java.net.NetPermission`、`java.security.SecurityPermission`、`java.lang.RuntimePermission`、`java.util.PropertyPermission`、`java.awt.AWTPermission`、`java.lang.reflect.ReflectPermission` 和 `java.io.SerializablePermission`。
 
-除前两个（`FilePermission` 与 `SocketPermission`）之外，其余都是 `java.security.BasicPermission` 的子类，而 `BasicPermission` 本身是权限顶层类 `java.security.Permission` 的抽象子类。`BasicPermission` 定义了所有「用名字表达」的权限所需的功能，名字遵循层级属性命名约定（例如 `"exitVM"`、`"setFactory"`、`"queuePrintJob"`）；名字末尾可以跟一个 `*`（在 `.` 之后或单独出现）表示通配匹配，例如 `"a.*"` 或 `"*"` 合法，`"*a"` 或 `"a*b"` 不合法。
+除前两个（`FilePermission` 与 `SocketPermission`）之外，其余都是 `java.security.BasicPermission` 的子类，而 `BasicPermission` 本身是权限顶层抽象类 `java.security.Permission` 的子类。`BasicPermission` 定义了所有「用名字表达」的权限所需的功能，名字遵循层级属性命名约定（例如 `"exitVM"`、`"setFactory"`、`"queuePrintJob"`）；名字末尾可以跟一个 `*`（在 `.` 之后或单独出现）表示通配匹配，例如 `"a.*"` 或 `"*"` 合法，`"*a"` 或 `"a*b"` 不合法。
 
 `FilePermission` 和 `SocketPermission` 的名字语法比 `BasicPermission` 更复杂，因此直接继承 `Permission`：例如 `FilePermission` 的名字是文件（或目录）的路径名。某些权限类还带有「动作列表」，说明对目标允许动作集合，例如 `FilePermission` 的动作列表（如 `"read, write"`）指定对指定文件（或目录中的文件）授予哪些动作。另一些权限是「具名权限」：只有名字、没有动作列表，要么拥有这个名字的权限，要么没有。
 

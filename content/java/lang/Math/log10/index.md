@@ -1,37 +1,65 @@
 ---
 title: log10()
 compat: java.lang.Math#log10
-generated: true
 ---
 
 # log10()
 
-`Math` 的 `log10` 是静态方法，接收 1 个参数，返回 `double`。
+`Math` 的 **`log10`** 返回 `double` 值的常用对数（以 10 为底）。
 
 ```java
 public static double log10(double value)
 ```
 
-> 规范原文：Returns the base 10 logarithm of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or less than zero, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is positive zero or negative zero, then the result is negative infinity. &lt;li&gt; If the argument is equal to 10&lt;sup&gt;n&lt;/sup&gt…
+相比用 `log(value) / log(10.0)` 换算，它直接按 10 为底计算，并且保证当 `value` 恰好等于 10 的整数次幂 `10^n` 时，结果就是精确的整数 `n`。科学计数法、数量级换算、分贝计算里常用。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要取以 10 为底对数的 <code>double</code> 值。</dd>
 </dl>
 
 ## 返回值
 
-the base 10 logarithm of a
+返回 `value` 的以 10 为底对数，类型是 `double`。计算结果必须在精确结果的 1 ulp 以内，并且半单调。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` 或小于 `0` | `NaN` |
+| `Double.POSITIVE_INFINITY` | `Double.POSITIVE_INFINITY` |
+| `+0.0` 或 `-0.0` | `Double.NEGATIVE_INFINITY` |
+| `10` 的整数次幂 `10^n` | 精确的 `n`，如 `log10(1000.0)` 为 `3.0` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#log10-basic -->
+```java
+System.out.println("Math.log10(1000.0) -> " + Math.log10(1000.0));
+// => Math.log10(1000.0) -> 3.0
+System.out.println("Math.log10(0.01)   -> " + Math.log10(0.01));
+// => Math.log10(0.01)   -> -2.0
+System.out.println("Math.log10(1.0)    -> " + Math.log10(1.0));
+// => Math.log10(1.0)    -> 0.0
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#log10-special -->
+```java
+System.out.println("Math.log10(0.0) -> " + Math.log10(0.0));
+// => Math.log10(0.0) -> -Infinity
+System.out.println("Math.log10(-1.0) -> " + Math.log10(-1.0));
+// => Math.log10(-1.0) -> NaN
+System.out.println("Math.log10(Double.NaN) -> " + Math.log10(Double.NaN));
+// => Math.log10(Double.NaN) -> NaN
+System.out.println("Math.log10(Double.POSITIVE_INFINITY) -> " + Math.log10(Double.POSITIVE_INFINITY));
+// => Math.log10(Double.POSITIVE_INFINITY) -> Infinity
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +67,7 @@ the base 10 logarithm of a
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#log}} —— 自然对数（以 e 为底）
+- {{Jref java.lang.Math#log1p}} —— 计算 ln(1 + x)，小参数时更精确
+- {{Jref java.lang.Math#pow}} —— 幂运算，10 的幂可用 `pow(10, n)`
 - [`Math`](../index.md) —— 这个类型的全部成员

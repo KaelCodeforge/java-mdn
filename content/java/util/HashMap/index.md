@@ -71,16 +71,17 @@ System.out.println("新建: " + scores);
 // => 新建: {}
 scores.put("alice", 90);
 scores.put("bob", 85);
-scorePut(scores, "alice", 95);
-System.out.println("alice -> " + scores.get("alice"));
+Integer previous = scores.put("alice", 95);
+System.out.println("put(alice, 95) 旧值 -> " + previous);
 // => put(alice, 95) 旧值 -> 90
-System.out.println("size -> " + scores.size());
+System.out.println("alice -> " + scores.get("alice"));
 // => alice -> 95
-System.out.println("containsKey(carol) -> " + scores.containsKey("carol"));
+System.out.println("size -> " + scores.size());
 // => size -> 2
+System.out.println("containsKey(carol) -> " + scores.containsKey("carol"));
+// => containsKey(carol) -> false
 scores.remove("bob");
 System.out.println("remove(bob) 后 size -> " + scores.size());
-// => containsKey(carol) -> false
 // => remove(bob) 后 size -> 1
 ```
 <!-- /doctest -->

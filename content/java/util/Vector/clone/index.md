@@ -1,28 +1,37 @@
 ---
 title: clone()
 compat: java.util.Vector#clone
-generated: true
 ---
 
 # clone()
 
-`Vector` 的 `clone` 是实例方法，不接收参数，返回 `Object`。
+`Vector.clone()` 返回这个 `Vector` 的一份克隆。副本持有的是内部数据数组的拷贝，而不是原 `Vector` 的内部数组引用。
 
 ```java
 public Object clone()
 ```
 
-> 规范原文：Returns a clone of this vector. The copy will contain a reference to a clone of the internal data array, not a reference to the original internal data array of this Vector object
+也就是说，修改副本的元素（增删、替换槽位）不会影响原对象，反之亦然。这是**浅拷贝**：元素对象本身没有被复制，原表和副本里对应位置指向同一个元素实例。
 
 ## 返回值
 
-a clone of this vector
+返回 `Object`，实际运行时类型是 `Vector<E>`，通常需要强转成 `Vector<E>` 才能调用泛型方法。副本与原对象不是同一个实例（`clone == original` 为 `false`），但两者包含相同的元素、顺序相同，所以 `equals` 为 `true`。副本的迭代器从干净的状态开始。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#clone -->
+```java
+Vector<String> original = new Vector<String>(Arrays.asList("甲", "乙"));
+Vector<String> cloneCopy = (Vector<String>) original.clone();
+System.out.println("copy: " + cloneCopy + "，equals: " + cloneCopy.equals(original)
+        + "，同一对象: " + (cloneCopy == original));
+// => copy: [甲, 乙]，equals: true，同一对象: false
+cloneCopy.add("丙");
+cloneCopy.set(0, "改");
+System.out.println("改 clone 后 copy=" + cloneCopy + "，原 original=" + original);
+// => 改 clone 后 copy=[改, 乙, 丙]，原 original=[甲, 乙]
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ a clone of this vector
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#Vector-Collection}} —— 用另一个集合的内容构造新表，同样得到独立拷贝
+- {{Jref java.util.Vector#equals}} —— 判断两个表内容是否相同
 - [`Vector`](../index.md) —— 这个类型的全部成员

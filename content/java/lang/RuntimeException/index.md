@@ -87,38 +87,36 @@ try {
 try {
     int zero = 0;
     int result = 10 / zero;
-    System.out.println(result);
-// => 整数除零 -> ArithmeticException
 } catch (RuntimeException ex) {
     System.out.println("整数除零 -> " + ex.getClass().getSimpleName());
-// => 非法类型转换 -> ClassCastException
+// => 整数除零 -> ArithmeticException
 }
 try {
     Object obj = "text";
     Integer number = (Integer) obj;
-    System.out.println(number);
-// => 数组越界 -> ArrayIndexOutOfBoundsException
 } catch (RuntimeException ex) {
     System.out.println("非法类型转换 -> " + ex.getClass().getSimpleName());
-// => 数字格式错误 -> NumberFormatException
+// => 非法类型转换 -> ClassCastException
 }
 try {
     int[] arr = new int[2];
     arr[5] = 1;
 } catch (RuntimeException ex) {
     System.out.println("数组越界 -> " + ex.getClass().getSimpleName());
-// => 空引用调用 -> NullPointerException
+// => 数组越界 -> ArrayIndexOutOfBoundsException
 }
 try {
     Integer.parseInt("abc");
 } catch (RuntimeException ex) {
     System.out.println("数字格式错误 -> " + ex.getClass().getSimpleName());
+// => 数字格式错误 -> NumberFormatException
 }
 try {
     String s = null;
-    System.out.println(s.length());
+    int length = s.length();
 } catch (RuntimeException ex) {
     System.out.println("空引用调用 -> " + ex.getClass().getSimpleName());
+// => 空引用调用 -> NullPointerException
 }
 ```
 <!-- /doctest -->

@@ -1,39 +1,87 @@
 ---
 title: pow()
 compat: java.lang.Math#pow
-generated: true
 ---
 
 # pow()
 
-`Math` 的 `pow` 是静态方法，接收 2 个参数，返回 `double`。
+`Math` 的 **`pow`** 返回第一个参数的第二次幂，即 `value` 的 `exponent` 次方（a^b）。
 
 ```java
 public static double pow(double value, double exponent)
 ```
 
-> 规范原文：Returns the value of the first argument raised to the power of the second argument. Special cases: &lt;ul&gt;&lt;li&gt;If the second argument is positive or negative zero, then the result is 1.0. &lt;li&gt;If the second argument is 1.0, then the result is the same as the first argument. &lt;li&gt;If the second argument is NaN, then the result is NaN. &lt;li&gt;If the first argument is NaN and the…
+两个参数都是 `double`，返回值也是 `double`。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，下表列出了完整的规则。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>the base</dd>
+<dd>底数 a。</dd>
 <dt><code>exponent</code></dt>
-<dd>the exponent</dd>
+<dd>指数 b。</dd>
 </dl>
 
 ## 返回值
 
-the value a&lt;sup&gt;b&lt;/sup&gt;
+返回 `value` 的 `exponent` 次幂 a^b，类型为 `double`。计算结果必须在精确结果的 1 ulp 以内，并且半单调。
+
+| 情况 | 结果 |
+|---|---|
+| `exponent` 为 `+0.0` 或 `-0.0` | 恒为 `1.0`（包括 `pow(0.0, 0.0)`） |
+| `exponent` 为 `1.0` | 等于 `value` |
+| `exponent` 为 `NaN` | `NaN` |
+| `value` 为 `NaN` 且 `exponent` 非零 | `NaN` |
+| `value` 的绝对值大于 1 且 `exponent` 为正无穷，或绝对值小于 1 且 `exponent` 为负无穷 | `+Infinity` |
+| `value` 的绝对值大于 1 且 `exponent` 为负无穷，或绝对值小于 1 且 `exponent` 为正无穷 | `+0.0` |
+| `value` 的绝对值为 1 且 `exponent` 为无穷 | `NaN` |
+| `value` 为正零且 `exponent` 大于 0，或 `value` 为正无穷且 `exponent` 小于 0 | `+0.0` |
+| `value` 为正零且 `exponent` 小于 0，或 `value` 为正无穷且 `exponent` 大于 0 | `+Infinity` |
+| 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `Math.pow(-value, exponent)`，即绝对值的该次幂 |
+| 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `Math.pow(-value, exponent)` |
+| 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |
+
+表中的“整数”指有限且为 `ceil` 方法不动点的值；`-0.0` 与无穷作为底数时的符号规则同样遵循 IEEE 754，细节与上表一致。
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#pow-basic -->
+```java
+System.out.println("Math.pow(2.0, 10.0)  -> " + Math.pow(2.0, 10.0));
+// => Math.pow(2.0, 10.0)  -> 1024.0
+System.out.println("Math.pow(9.0, 0.5)   -> " + Math.pow(9.0, 0.5));
+// => Math.pow(9.0, 0.5)   -> 3.0
+System.out.println("Math.pow(2.0, -2.0)  -> " + Math.pow(2.0, -2.0));
+// => Math.pow(2.0, -2.0)  -> 0.25
+System.out.println("Math.pow(10.0, 3.0)  -> " + Math.pow(10.0, 3.0));
+// => Math.pow(10.0, 3.0)  -> 1000.0
+```
+<!-- /doctest -->
+
+**特殊值与边界**
+
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#pow-special -->
+```java
+System.out.println("Math.pow(2.0, 0.0) -> " + Math.pow(2.0, 0.0));
+// => Math.pow(2.0, 0.0) -> 1.0
+System.out.println("Math.pow(0.0, 0.0) -> " + Math.pow(0.0, 0.0));
+// => Math.pow(0.0, 0.0) -> 1.0
+System.out.println("Math.pow(-2.0, 3.0) -> " + Math.pow(-2.0, 3.0));
+// => Math.pow(-2.0, 3.0) -> -8.0
+System.out.println("Math.pow(-2.0, 0.5) -> " + Math.pow(-2.0, 0.5));
+// => Math.pow(-2.0, 0.5) -> NaN
+System.out.println("Math.pow(1.0, Double.POSITIVE_INFINITY) -> " + Math.pow(1.0, Double.POSITIVE_INFINITY));
+// => Math.pow(1.0, Double.POSITIVE_INFINITY) -> NaN
+System.out.println("Math.pow(2.0, Double.POSITIVE_INFINITY) -> " + Math.pow(2.0, Double.POSITIVE_INFINITY));
+// => Math.pow(2.0, Double.POSITIVE_INFINITY) -> Infinity
+System.out.println("Math.pow(0.5, Double.POSITIVE_INFINITY) -> " + Math.pow(0.5, Double.POSITIVE_INFINITY));
+// => Math.pow(0.5, Double.POSITIVE_INFINITY) -> 0.0
+```
+<!-- /doctest -->
+
+负数底数配整数指数得到实数（`pow(-2.0, 3.0)` 是 `-8.0`），配非整数指数得到 `NaN`（`pow(-2.0, 0.5)`）。
 
 ## 版本兼容性
 
@@ -41,6 +89,8 @@ the value a&lt;sup&gt;b&lt;/sup&gt;
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#sqrt}} —— 平方根，等价于指数 `0.5` 的特例
+- {{Jref java.lang.Math#exp}} —— e 的幂
+- {{Jref java.lang.Math#log}} —— 幂运算的对数形式
+- {{Jref java.lang.Math#scalb}} —— 以 2 为底的快速缩放
 - [`Math`](../index.md) —— 这个类型的全部成员

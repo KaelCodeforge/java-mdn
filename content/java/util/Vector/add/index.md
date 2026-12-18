@@ -1,48 +1,78 @@
 ---
 title: add()
 compat: java.util.Vector#add
-generated: true
 ---
 
 # add()
 
-`Vector` 的 `add` 是实例方法，共 2 个重载。
+`Vector.add` 有两个重载：`add(E)` 把元素追加到末尾，`add(int, E)` 把元素插入指定下标，原来的元素及其后的元素整体右移一位。
 
 ```java
 public boolean add(E element)
 public void add(int index, E element)
 ```
 
-> 规范原文：Appends the specified element to the end of this Vector
-
-> 其余重载：Inserts the specified element at the specified position in this Vector. Shifts the element currently at that position (if any) and any subsequent elements to the right (adds one to their indices)
+`add(E)` 的约定来自 `Collection.add`：本类允许重复元素、也允许 `null`，所以追加成功总是返回 `true`。`add(int, E)` 等价于老式的 `insertElementAt`，下标等于 `size()` 时就等同于追加到末尾。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>element</code></dt>
-<dd>element to be appended to this Vector</dd>
+<dd>要追加到末尾或插入表中的元素。</dd>
 <dt><code>index</code></dt>
-<dd>index at which the specified element is to be inserted</dd>
+<dd>插入位置的下标，合法范围是 <code>0</code> 到 <code>size()</code>（含两端）。</dd>
 </dl>
 
 ## 返回值
 
-`add(E)` 返回 `boolean`：true (as specified by Collection#add)；`add(int, E)` 没有返回值。
+`add(E)` 返回 `boolean`，成功追加时总是返回 `true`；`add(int, E)` 没有返回值。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the index is out of range (index &lt; 0 || index &gt; size()) | `ArrayIndexOutOfBoundsException` |
+| `index < 0` 或 `index > size()`（只针对 `add(int, E)`） | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**追加到末尾**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#add-append -->
+```java
+Vector<String> list = new Vector<String>();
+System.out.println("add(结尾) 返回: " + list.add("甲"));
+// => add(结尾) 返回: true
+list.add("乙");
+System.out.println("内容: " + list);
+// => 内容: [甲, 乙]
+```
+<!-- /doctest -->
+
+**按索引插入**
+
+<!-- doctest java/util/Vector/VectorJob017.java#add-at -->
+```java
+Vector<String> at = new Vector<String>(Arrays.asList("甲", "乙", "丙"));
+at.add(1, "插队");
+System.out.println("插到下标 1: " + at);
+// => 插到下标 1: [甲, 插队, 乙, 丙]
+at.add(at.size(), "末尾");
+System.out.println("插到 size 位置: " + at);
+// => 插到 size 位置: [甲, 插队, 乙, 丙, 末尾]
+try {
+    at.add(99, "越界");
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("index > size: " + e.getClass().getSimpleName());
+// => index > size: ArrayIndexOutOfBoundsException
+}
+try {
+    at.add(-1, "负数");
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("index < 0: " + e.getClass().getSimpleName());
+// => index < 0: ArrayIndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -50,6 +80,7 @@ public void add(int index, E element)
 
 ## 参见
 
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addElement}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#addAll-Collection}} —— 一次追加或插入整个集合
+- {{Jref java.util.Vector#addElement}} —— 老式追加方法，只收一个参数、没有返回值
+- {{Jref java.util.Vector#insertElementAt}} —— 老式按索引插入方法，参数顺序与 `add(int, E)` 相反
 - [`Vector`](../index.md) —— 这个类型的全部成员

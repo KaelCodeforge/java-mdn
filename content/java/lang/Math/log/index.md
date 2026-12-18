@@ -1,37 +1,69 @@
 ---
 title: log()
 compat: java.lang.Math#log
-generated: true
 ---
 
 # log()
 
-`Math` 的 `log` 是静态方法，接收 1 个参数，返回 `double`。
+`Math` 的 **`log`** 返回 `double` 值的自然对数（以 e 为底），即 ln(value)。
 
 ```java
 public static double log(double value)
 ```
 
-> 规范原文：Returns the natural logarithm (base e) of a double value. Special cases: &lt;ul&gt;&lt;li&gt;If the argument is NaN or less than zero, then the result is NaN. &lt;li&gt;If the argument is positive infinity, then the result is positive infinity. &lt;li&gt;If the argument is positive zero or negative zero, then the result is negative infinity.&lt;/ul&gt; The computed result must be within 1 ulp of t…
+它只对正数给出实数结果；输入为零、负数或 `NaN` 时按特殊值规则返回负无穷或 `NaN`，不会抛异常。要算其他底的对数，可以用换底公式 `log(x) / log(base)`，但以 10 为底时直接用 {{Jref java.lang.Math#log10}} 更准。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>value</code></dt>
-<dd>a value</dd>
+<dd>要取自然对数的 <code>double</code> 值：正数得实数结果，小于等于 0 或 <code>NaN</code> 按下方特殊值规则返回。</dd>
 </dl>
 
 ## 返回值
 
-the value ln a, the natural logarithm of a
+返回 `value` 的自然对数 ln(value)，类型是 `double`。计算结果必须在精确结果的 1 ulp 以内，并且半单调。特殊情况：
+
+| `value` | 结果 |
+|---|---|
+| `NaN` 或小于 `0` | `NaN` |
+| `Double.POSITIVE_INFINITY` | `Double.POSITIVE_INFINITY` |
+| `+0.0` 或 `-0.0` | `Double.NEGATIVE_INFINITY` |
+| `1.0` | `0.0`（精确值） |
 
 ## 示例
 
-<!-- 示例待补 -->
+**基本用法**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#log-basic -->
+```java
+System.out.println("Math.log(1.0) -> " + Math.log(1.0));
+// => Math.log(1.0) -> 0.0
+System.out.println("Math.log(Math.E) -> " + Math.log(Math.E));
+// => Math.log(Math.E) -> 1.0
+System.out.println("Math.log(10.0) -> " + Math.log(10.0));
+// => Math.log(10.0) -> 2.302585092994046
+```
+<!-- /doctest -->
+
+**特殊值**
+
+<!-- doctest java/lang/Math/MathLogTrigDemo.java#log-special -->
+```java
+System.out.println("Math.log(0.0) -> " + Math.log(0.0));
+// => Math.log(0.0) -> -Infinity
+System.out.println("Math.log(-0.0) -> " + Math.log(-0.0));
+// => Math.log(-0.0) -> -Infinity
+System.out.println("Math.log(-1.0) -> " + Math.log(-1.0));
+// => Math.log(-1.0) -> NaN
+System.out.println("Math.log(Double.NaN) -> " + Math.log(Double.NaN));
+// => Math.log(Double.NaN) -> NaN
+System.out.println("Math.log(Double.POSITIVE_INFINITY) -> " + Math.log(Double.POSITIVE_INFINITY));
+// => Math.log(Double.POSITIVE_INFINITY) -> Infinity
+```
+<!-- /doctest -->
+
+零无论正负都得到负无穷，负数返回 `NaN`。
 
 ## 版本兼容性
 
@@ -39,6 +71,8 @@ the value ln a, the natural logarithm of a
 
 ## 参见
 
-- {{Jref java.lang.Math#IEEEremainder}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Math#abs-double}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Math#log10}} —— 以 10 为底的对数
+- {{Jref java.lang.Math#log1p}} —— 计算 ln(1 + x)，小 `x` 时更精确
+- {{Jref java.lang.Math#exp}} —— 自然对数函数的逆运算
+- {{Jref java.lang.Math#pow}} —— 一般幂运算
 - [`Math`](../index.md) —— 这个类型的全部成员

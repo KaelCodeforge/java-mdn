@@ -26,8 +26,9 @@ public void putAll(java.util.Map<? extends K, ? extends V> map)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `map` 为 `null`，或其键/值类型不能存入当前 map | `NullPointerException` / `ClassCastException` |
+| `map` 为 `null` | `NullPointerException` |
 | 来源包含 `null` 键，而当前 map 使用自然排序或 `Comparator` 不允许 `null` 键 | `NullPointerException` |
+| 来源中的键或值类型不能存入当前 map | `ClassCastException` |
 
 ## 示例
 

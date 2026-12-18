@@ -17,7 +17,7 @@ public static interface Info
 
 `ProcessHandle.Info` 描述进程的属性快照。进程属性随操作系统而异，并非所有实现都提供全部属性；对进程信息的访问还受发起请求进程的操作系统权限限制。访问器的返回类型都是 `Optional<T>`，让调用者能在值可用时显式判断并采取行动。
 
-通过 {{Jref java.lang.ProcessHandle#info}} 获取实例。它提供六个访问器：
+通过 {{Jref java.lang.ProcessHandle#info}} 获取实例：对任意 `ProcessHandle` 调用 `info()` 都会返回一个非 `null` 的 `Info` 快照，但其中各个属性是否可得由访问器返回的 `Optional` 表示。它提供六个访问器：
 
 | 访问器 | 返回内容 |
 |---|---|

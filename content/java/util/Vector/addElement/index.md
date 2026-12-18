@@ -1,26 +1,23 @@
 ---
 title: addElement()
 compat: java.util.Vector#addElement
-generated: true
 ---
 
 # addElement()
 
-`Vector` 的 `addElement` 是实例方法，接收 1 个参数。
+`Vector.addElement(E)` 把指定元素追加到表的末尾，使大小加一；如果大小超过容量，会自动扩容。功能上与 `List` 接口的 `add(E)` 完全相同。
 
 ```java
 public void addElement(E object)
 ```
 
-> 规范原文：Adds the specified component to the end of this vector, increasing its size by one. The capacity of this vector is increased if its size becomes greater than its capacity. This method is identical in functionality to the add(E) method (which is part of the List interface)
+这是集合框架之前就有的老式方法：参数顺序和语义都与今天一致，只是不返回布尔值。新代码通常直接写 `add(E)`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>object</code></dt>
-<dd>the component to be added</dd>
+<dd>要添加的元素。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,16 @@ public void addElement(E object)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#addElement -->
+```java
+Vector<String> grow = new Vector<String>(2);
+grow.addElement("甲");
+grow.addElement("乙");
+grow.addElement("丙");
+System.out.println("addElement 三次后: " + grow + "，size=" + grow.size() + "，capacity=" + grow.capacity());
+// => addElement 三次后: [甲, 乙, 丙]，size=3，capacity=4
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +43,7 @@ public void addElement(E object)
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#add-T}} —— 对应的 `List` 接口方法，返回 `boolean`
+- {{Jref java.util.Vector#addAll-Collection}} —— 一次追加整个集合
+- {{Jref java.util.Vector#insertElementAt}} —— 老式按索引插入方法
 - [`Vector`](../index.md) —— 这个类型的全部成员

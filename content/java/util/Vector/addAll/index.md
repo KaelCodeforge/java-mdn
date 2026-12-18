@@ -1,49 +1,75 @@
 ---
 title: addAll()
 compat: java.util.Vector#addAll
-generated: true
 ---
 
 # addAll()
 
-`Vector` 的 `addAll` 是实例方法，返回 `boolean`，共 2 个重载。
+`Vector.addAll` 有两个重载：`addAll(Collection)` 把集合的全部元素按迭代器顺序追加到末尾，`addAll(int, Collection)` 把全部元素插入到指定下标处。
 
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
 
-> 规范原文：Appends all of the elements in the specified Collection to the end of this Vector, in the order that they are returned by the specified Collection's Iterator. The behavior of this operation is undefined if the specified Collection is modified while the operation is in progress. (This implies that the behavior of this call is undefined if the specified Collection is this Vector, and this Vector is…
-
-> 其余重载：Inserts all of the elements in the specified Collection into this Vector at the specified position. Shifts the element currently at that position (if any) and any subsequent elements to the right (increases their indices). The new elements will appear in the Vector in the order that they are returne…
+插入时，原下标处的元素及之后的所有元素整体右移；新元素按集合迭代器返回的顺序排列。如果在操作进行期间修改了传入的集合，行为未定义；`addAll(this)` 就是这种情况的典型，因此不要把自己加给自己。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>elements to be inserted into this Vector</dd>
+<dd>要插入到本 <code>Vector</code> 中的元素集合。</dd>
 <dt><code>index</code></dt>
-<dd>index at which to insert the first element from the specified collection</dd>
+<dd>插入集合第一个元素的下标，合法范围是 <code>0</code> 到 <code>size()</code>（含两端），只用于 <code>addAll(int, Collection)</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if this Vector changed as a result of the call
+两个重载都返回 `boolean`：本次调用使 `Vector` 发生变化时返回 `true`。传入空集合时没有元素加入，返回 `false`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified collection is null | `NullPointerException` |
-| if the index is out of range (index &lt; 0 || index &gt; size()) | `ArrayIndexOutOfBoundsException` |
+| 传入的集合为 `null` | `NullPointerException` |
+| `index < 0` 或 `index > size()`（只针对 `addAll(int, Collection)`） | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+**追加到末尾**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#addAll-append -->
+```java
+Vector<String> target = new Vector<String>(Arrays.asList("甲"));
+System.out.println("addAll 返回: " + target.addAll(Arrays.asList("乙", "丙")) + "，内容: " + target);
+// => addAll 返回: true，内容: [甲, 乙, 丙]
+System.out.println("addAll 空集合返回: " + target.addAll(new ArrayList<String>()));
+// => addAll 空集合返回: false
+```
+<!-- /doctest -->
+
+**按索引插入**
+
+<!-- doctest java/util/Vector/VectorJob017.java#addAll-at -->
+```java
+Vector<String> mixed = new Vector<String>(Arrays.asList("甲", "丁"));
+System.out.println("addAll(1, ...) 返回: " + mixed.addAll(1, Arrays.asList("乙", "丙"))
+        + "，内容: " + mixed);
+// => addAll(1, ...) 返回: true，内容: [甲, 乙, 丙, 丁]
+try {
+    mixed.addAll(99, Arrays.asList("X"));
+} catch (IndexOutOfBoundsException e) {
+    System.out.println("index > size: " + e.getClass().getSimpleName());
+// => index > size: ArrayIndexOutOfBoundsException
+}
+try {
+    mixed.addAll(null);
+} catch (NullPointerException e) {
+    System.out.println("集合为 null: " + e.getClass().getSimpleName());
+// => 集合为 null: NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -51,6 +77,6 @@ true if this Vector changed as a result of the call
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addElement}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#add-T}} —— 添加单个元素
+- {{Jref java.util.Vector#addElement}} —— 老式单个追加方法
 - [`Vector`](../index.md) —— 这个类型的全部成员

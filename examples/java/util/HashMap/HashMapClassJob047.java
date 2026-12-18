@@ -16,7 +16,8 @@ public class HashMapClassJob047 {
         System.out.println("新建: " + scores);
         scores.put("alice", 90);
         scores.put("bob", 85);
-        scorePut(scores, "alice", 95);
+        Integer previous = scores.put("alice", 95);
+        System.out.println("put(alice, 95) 旧值 -> " + previous);
         System.out.println("alice -> " + scores.get("alice"));
         System.out.println("size -> " + scores.size());
         System.out.println("containsKey(carol) -> " + scores.containsKey("carol"));
@@ -45,10 +46,5 @@ public class HashMapClassJob047 {
             multi.computeIfAbsent(g, k -> new ArrayList<String>()).add(g);
         }
         System.out.println("computeIfAbsent 分组 x 的数量 -> " + multi.get("x").size());
-    }
-
-    static void scorePut(HashMap<String, Integer> map, String key, int value) {
-        Integer previous = map.put(key, value);
-        System.out.println("put(" + key + ", " + value + ") 旧值 -> " + previous);
     }
 }

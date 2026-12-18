@@ -54,6 +54,7 @@ public class LocaleJob015 {
                 System.out.println("未抛异常");
             } catch (MissingResourceException ex) {
                 System.out.println("异常类型 -> " + ex.getClass().getName());
+                System.out.println("异常消息 -> " + ex.getMessage());
             }
         }
 
@@ -73,9 +74,10 @@ public class LocaleJob015 {
             String[] first = Locale.getISOCountries();
             String original = first[0];
             first[0] = "XX";
-            System.out.println("修改返回数组后再次调用首元素不变 -> "
+            System.out.println("修改返回的数组不影响下一次调用 -> "
                     + !Locale.getISOCountries()[0].equals("XX"));
-            System.out.println("原值长度 -> " + original.length());
+            System.out.println("下一次调用首元素与原值相同 -> "
+                    + Locale.getISOCountries()[0].equals(original));
         }
 
         section("getISOLanguages-basic");
@@ -234,23 +236,28 @@ public class LocaleJob015 {
 
         section("lookup-basic");
         {
-            List<LanguageRange> priorityList = LanguageRange.parse("fr-CA, en-GB;q=0.8, en;q=0.6");
+            List<LanguageRange> priorityList = LanguageRange.parse("fr-FR, en-GB;q=0.8, en;q=0.6");
             Collection<Locale> locales = Arrays.asList(Locale.US, Locale.UK, Locale.FRANCE, Locale.JAPAN);
             Locale best = Locale.lookup(priorityList, locales);
-            System.out.println("priorityList -> " + priorityList);
+            System.out.println("priorityList 条数 -> " + priorityList.size());
+            System.out.println("首项 -> " + priorityList.get(0).getRange() + " (q=" + priorityList.get(0).getWeight() + ")");
             System.out.println("best -> " + best);
             System.out.println("best.equals(Locale.FRANCE) -> " + Locale.FRANCE.equals(best));
         }
 
         section("lookup-truncate");
         {
-            List<LanguageRange> priorityList = LanguageRange.parse("zh-Hans-CN");
             Collection<Locale> locales = Arrays.asList(Locale.US, Locale.CHINA);
-            System.out.println("zh-Hans-CN 逐级截断匹配到 zh-CN -> " + Locale.lookup(priorityList, locales));
+            List<LanguageRange> longRange = LanguageRange.parse("zh-CN-x-private");
+            System.out.println("zh-CN-x-private 逐级截断到 zh-CN -> "
+                    + Locale.lookup(longRange, locales));
             List<LanguageRange> miss = LanguageRange.parse("ja-JP");
             System.out.println("无匹配 -> " + Locale.lookup(miss, locales));
-            List<LanguageRange> wildcard = LanguageRange.parse("en,*");
-            System.out.println("含通配符的新列表 -> " + Locale.lookup(wildcard, locales));
+            List<LanguageRange> wildcard = LanguageRange.parse("*");
+            System.out.println("通配符 * 被忽略 -> " + Locale.lookup(wildcard, locales));
+            List<LanguageRange> fallback = LanguageRange.parse("fr, en-GB;q=0.5");
+            System.out.println("优先项不匹配时看下一项 -> "
+                    + Locale.lookup(fallback, Arrays.asList(Locale.US, Locale.UK)));
         }
 
         section("lookup-null");
@@ -269,13 +276,15 @@ public class LocaleJob015 {
 
         section("lookupTag-basic");
         {
-            List<LanguageRange> priorityList = LanguageRange.parse("en-GB, en;q=0.5");
-            Collection<String> tags = Arrays.asList("en-US", "en-GB", "zh-CN");
+            List<LanguageRange> priorityList = LanguageRange.parse("en-gb, zh-cn;q=0.5");
+            Collection<String> tags = Arrays.asList("en-us", "en-gb", "zh-cn");
             System.out.println("best tag -> " + Locale.lookupTag(priorityList, tags));
-            List<LanguageRange> zh = LanguageRange.parse("zh-Hans-CN");
-            System.out.println("zh-Hans-CN 截断后 -> " + Locale.lookupTag(zh, tags));
-            List<LanguageRange> ja = LanguageRange.parse("ja-JP");
+            List<LanguageRange> zh = LanguageRange.parse("zh-cn-x-private");
+            System.out.println("zh-cn-x-private 截断到 zh-cn -> " + Locale.lookupTag(zh, tags));
+            List<LanguageRange> ja = LanguageRange.parse("ja-jp");
             System.out.println("无匹配 -> " + Locale.lookupTag(ja, tags));
+            List<LanguageRange> onlyPriority = LanguageRange.parse("zh-cn, en-us;q=0.5");
+            System.out.println("按优先级取第一个匹配 -> " + Locale.lookupTag(onlyPriority, tags));
         }
 
         section("lookupTag-null");
@@ -394,8 +403,8 @@ public class LocaleJob015 {
             System.out.println("no_NO_NY -> " + new Locale("no", "NO", "NY").toLanguageTag());
             System.out.println("空语言 -> " + new Locale("").toLanguageTag());
             System.out.println("非法国家 USA 被省略 -> " + new Locale("en", "USA").toLanguageTag());
-            System.out.println("非法变体 POSIX -> " + new Locale("en", "US", "POSIX").toLanguageTag());
-            System.out.println("普通变体 WIN -> " + new Locale("en", "US", "WIN").toLanguageTag());
+            System.out.println("合法变体 POSIX -> " + new Locale("en", "US", "POSIX").toLanguageTag());
+            System.out.println("过短的变体 WIN 走私有扩展 -> " + new Locale("en", "US", "WIN").toLanguageTag());
             System.out.println("xx_YY 只是格式合法 -> " + new Locale("xx", "YY").toLanguageTag());
         }
 
@@ -417,7 +426,7 @@ public class LocaleJob015 {
             System.out.println("zh-Hant-TW-x-java -> " + Locale.forLanguageTag("zh-Hant-TW-x-java"));
             System.out.println("th-TH-u-nu-thai -> " + Locale.forLanguageTag("th-TH-u-nu-thai"));
             System.out.println("zh-CN-u-ca-chinese -> " + Locale.forLanguageTag("zh-CN-u-ca-chinese"));
-            System.out.println("x-java 私有扩展 -> " + Locale.forLanguageTag("x-java"));
+            System.out.println("只有私有扩展 x-java（无语言和国家） -> [" + Locale.forLanguageTag("x-java") + "]");
             Locale built = new Locale.Builder().setLanguage("zh").setScript("Hans").setRegion("CN").build();
             System.out.println("Builder zh-Hans-CN -> " + built);
         }

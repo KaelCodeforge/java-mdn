@@ -34,14 +34,12 @@ public class RuntimeExceptionBasics {
         try {
             int zero = 0;
             int result = 10 / zero;
-            System.out.println(result);
         } catch (RuntimeException ex) {
             System.out.println("整数除零 -> " + ex.getClass().getSimpleName());
         }
         try {
             Object obj = "text";
             Integer number = (Integer) obj;
-            System.out.println(number);
         } catch (RuntimeException ex) {
             System.out.println("非法类型转换 -> " + ex.getClass().getSimpleName());
         }
@@ -58,7 +56,7 @@ public class RuntimeExceptionBasics {
         }
         try {
             String s = null;
-            System.out.println(s.length());
+            int length = s.length();
         } catch (RuntimeException ex) {
             System.out.println("空引用调用 -> " + ex.getClass().getSimpleName());
         }

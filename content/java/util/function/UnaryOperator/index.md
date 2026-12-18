@@ -75,5 +75,5 @@ System.out.println("boxed.apply(42): " + boxed.apply(42));
 
 - [`Function`](../Function/index.md) —— 父接口，接收一个参数并返回结果
 - [`BinaryOperator`](../BinaryOperator/index.md) —— 两个操作数、输入输出同类型的 `BiFunction` 特化
-- [`identity()`](identity/) —— 返回原样输出输入参数的恒等操作符
+- [`identity()`](identity/) —— 返回始终原样返回输入参数的恒等操作符
 - [`java.util`](../../index.md) —— 上层包 `java.util`

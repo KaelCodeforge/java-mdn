@@ -1,43 +1,54 @@
 ---
 title: containsAll()
 compat: java.util.Vector#containsAll
-generated: true
 ---
 
 # containsAll()
 
-`Vector` 的 `containsAll` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Vector.containsAll(Collection)` 判断这个 `Vector` 是否包含指定集合中的全部元素。
 
 ```java
 public boolean containsAll(java.util.Collection<?> collection)
 ```
 
-> 规范原文：Returns true if this Vector contains all of the elements in the specified Collection
+逐个元素做包含判断，比较规则与 `contains` 相同（元素自己的 `equals`）。传入空集合时，无论 `Vector` 装了什么，结果都是 `true`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>collection</code></dt>
-<dd>a collection whose elements will be tested for containment in this Vector</dd>
+<dd>要检查其全部元素是否都在本 <code>Vector</code> 中的集合。</dd>
 </dl>
 
 ## 返回值
 
-true if this Vector contains all of the elements in the specified collection
+返回 `boolean`：指定集合的每一个元素都在本 `Vector` 中时返回 `true`，否则返回 `false`。指定集合为空时返回 `true`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| if the specified collection is null | `NullPointerException` |
+| 指定的集合为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Vector/VectorJob017.java#containsAll -->
+```java
+Vector<String> all = new Vector<String>(Arrays.asList("甲", "乙", "丙"));
+System.out.println("containsAll([甲, 丙]): " + all.containsAll(Arrays.asList("甲", "丙")));
+// => containsAll([甲, 丙]): true
+System.out.println("containsAll([甲, 丁]): " + all.containsAll(Arrays.asList("甲", "丁")));
+// => containsAll([甲, 丁]): false
+System.out.println("containsAll(空集合): " + all.containsAll(new ArrayList<String>()));
+// => containsAll(空集合): true
+try {
+    all.containsAll(null);
+} catch (NullPointerException e) {
+    System.out.println("containsAll(null): " + e.getClass().getSimpleName());
+// => containsAll(null): NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +56,6 @@ true if this Vector contains all of the elements in the specified collection
 
 ## 参见
 
-- {{Jref java.util.Vector#add-T}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.Vector#addAll-Collection}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.Vector#contains}} —— 判断单个元素是否存在
+- {{Jref java.util.Vector#retainAll}} —— 只保留与指定集合共有的元素
 - [`Vector`](../index.md) —— 这个类型的全部成员
