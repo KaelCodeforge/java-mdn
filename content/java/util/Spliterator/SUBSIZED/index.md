@@ -1,28 +1,41 @@
 ---
 title: SUBSIZED
 compat: java.util.Spliterator#SUBSIZED
-generated: true
 ---
 
 # SUBSIZED
 
-`Spliterator` 的 `SUBSIZED` 字段，类型 `int`，不可变，属于类本身。
+`Spliterator` 的 **`SUBSIZED`** 特征常量表示：所有由 `trySplit()` 产生的 Spliterator **都同时是** {{Jref java.util.Spliterator#SIZED}} 和 `SUBSIZED` 的。也就是说，不论直接还是间接分出来的子 Spliterator 都是 `SIZED`。
 
 ```java
 public static final int SUBSIZED
 ```
 
-> 规范原文：Characteristic value signifying that all Spliterators resulting from trySplit() will be both #SIZED and #SUBSIZED. (This means that all child Spliterators, whether direct or indirect, will be SIZED.) A Spliterator that does not report SIZED as required by SUBSIZED is inconsistent and no guarantees can be made about any computation using that Spliterator
+报告 `SUBSIZED` 却不报告 `SIZED` 的 Spliterator 是自相矛盾的，基于它的任何计算都没有保证。有些 Spliterator 只报告 `SIZED` 而不报告 `SUBSIZED`，例如近似平衡二叉树顶层的 Spliterator：整棵树的大小通常已知，但各个子树的确切大小未必知道。
 
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，常量值 `0x00004000`（十进制 16384），以 `static final` 声明。用 `hasCharacteristics(Spliterator.SUBSIZED)` 检查即可。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Spliterator/SpliteratorJob054.java#SUBSIZED-basic -->
+```java
+{
+Spliterator<String> listSp = new ArrayList<String>(Arrays.asList("a", "b", "c", "d")).spliterator();
+System.out.println("ArrayList 是否 SUBSIZED -> " + listSp.hasCharacteristics(Spliterator.SUBSIZED));
+// => ArrayList 是否 SUBSIZED -> true
+Spliterator<String> prefix = listSp.trySplit();
+System.out.println("分出的子 Spliterator 是否 SIZED -> " + prefix.hasCharacteristics(Spliterator.SIZED)
+        + "，是否 SUBSIZED -> " + prefix.hasCharacteristics(Spliterator.SUBSIZED));
+// => 分出的子 Spliterator 是否 SIZED -> true，是否 SUBSIZED -> true
+Spliterator<String> hashSp = new HashSet<String>(Arrays.asList("a", "b", "c")).spliterator();
+System.out.println("HashSet 是否 SIZED -> " + hashSp.hasCharacteristics(Spliterator.SIZED)
+        + "，是否 SUBSIZED -> " + hashSp.hasCharacteristics(Spliterator.SUBSIZED));
+// => HashSet 是否 SIZED -> true，是否 SUBSIZED -> false
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +43,8 @@ public static final int SUBSIZED
 
 ## 参见
 
-- {{Jref java.util.Spliterator#CONCURRENT}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Spliterator#DISTINCT}} —— 同类的字段，放在一起看更清楚
-- [`Spliterator`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Spliterator#SIZED}}：已知的有限精确大小
+- {{Jref java.util.Spliterator#trySplit}}：分片方法
+- {{Jref java.util.Spliterator#estimateSize}}：估计剩余元素个数
+- {{Jref java.util.Spliterator#characteristics}}：读取全部特征位
+- [`Spliterator`](../index.md)：这个接口的全部成员

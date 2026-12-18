@@ -1,28 +1,36 @@
 ---
 title: getDSTSavings()
 compat: java.util.TimeZone#getDSTSavings
-generated: true
 ---
 
 # getDSTSavings()
 
-`TimeZone` 的 `getDSTSavings` 是实例方法，不接收参数，返回 `int`。
+`TimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟相对于标准时间拨快的毫秒数。默认实现很简单：{{Jref java.util.TimeZone#useDaylightTime}} 返回 `true` 时给出一小时（`3600000` 毫秒），否则返回 `0`。
 
 ```java
 public int getDSTSavings()
 ```
 
-> 规范原文：Returns the amount of time to be added to local standard time to get local wall clock time. The default implementation returns 3600000 milliseconds (i.e., one hour) if a call to #useDaylightTime() returns true. Otherwise, 0 (zero) is returned. If an underlying TimeZone implementation subclass supports historical and future Daylight Saving Time schedule changes, this method returns the amount of sa…
+它给出的是该时区最后已知的夏令时规则的增量，并不是某个具体时刻是否处于夏令时。要判断某一时刻是否在夏令时，用 {{Jref java.util.TimeZone#inDaylightTime}}；要知道某一时刻实际生效的偏移（含夏令时），用 {{Jref java.util.TimeZone#getOffset-long}} 或 `Calendar.get(Calendar.DST_OFFSET)`。
 
 ## 返回值
 
-the amount of saving time in milliseconds
+返回 `int`，单位毫秒。默认实现中，使用夏令时的时区返回 `3600000`（一小时），不使用的返回 `0`。支持历史或未来规则变化的实现会返回最后已知夏令时规则的增量。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TimeZone/TimeZoneJob055.java#getDSTSavings-basic -->
+```java
+System.out.println("America/Los_Angeles 的夏令时增量: "
+        + TimeZone.getTimeZone("America/Los_Angeles").getDSTSavings());
+// => America/Los_Angeles 的夏令时增量: 3600000
+System.out.println("Asia/Shanghai 的夏令时增量: "
+        + TimeZone.getTimeZone("Asia/Shanghai").getDSTSavings());
+// => Asia/Shanghai 的夏令时增量: 0
+System.out.println("UTC 的夏令时增量: " + TimeZone.getTimeZone("UTC").getDSTSavings());
+// => UTC 的夏令时增量: 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +38,7 @@ the amount of saving time in milliseconds
 
 ## 参见
 
-- {{Jref java.util.TimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TimeZone#getAvailableIDs}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TimeZone#useDaylightTime}} —— 决定默认返回值的判断
+- {{Jref java.util.TimeZone#getOffset-long}} —— 某一时刻含夏令时的总偏移
+- {{Jref java.util.TimeZone#inDaylightTime}} —— 判断某一时刻是否在夏令时中
 - [`TimeZone`](../index.md) —— 这个类型的全部成员

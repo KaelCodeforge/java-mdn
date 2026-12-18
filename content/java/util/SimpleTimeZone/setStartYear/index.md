@@ -1,26 +1,23 @@
 ---
 title: setStartYear()
 compat: java.util.SimpleTimeZone#setStartYear
-generated: true
 ---
 
 # setStartYear()
 
-`SimpleTimeZone` 的 `setStartYear` 是实例方法，接收 1 个参数。
+`SimpleTimeZone` 的 **`setStartYear`** 设置夏令时规则开始生效的年份。早于该年份的时刻不再套用夏令时规则，直接使用原始偏移。
 
 ```java
 public void setStartYear(int year)
 ```
 
-> 规范原文：Sets the daylight saving time starting year
+由于 `SimpleTimeZone` 只保存单一的一套偏移与规则，无法表达历史上的变更；`setStartYear` 是它唯一能表达时间界限的手段。例如设置为 2023 后，2022 年夏天的时刻 `getOffset` 返回原始偏移，而 2023 年夏天才按夏令时规则调整。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>year</code></dt>
-<dd>The daylight saving starting year</dd>
+<dd>夏令时规则开始生效的年份。</dd>
 </dl>
 
 ## 返回值
@@ -29,9 +26,20 @@ public void setStartYear(int year)
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#setStartYear-effect -->
+```java
+SimpleTimeZone yearZone = new SimpleTimeZone(0, "Test/StartYear",
+    Calendar.MARCH, 1, -Calendar.SUNDAY, 2 * HOUR,
+    Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR, HOUR);
+System.out.println("默认: 2022 六月=" + yearZone.getOffset(utc(2022, Calendar.JUNE, 15, 12).getTime())
+    + ", 2023 六月=" + yearZone.getOffset(utc(2023, Calendar.JUNE, 15, 12).getTime()));
+// => 默认: 2022 六月=3600000, 2023 六月=3600000
+yearZone.setStartYear(2023);
+System.out.println("设置 2023: 2022 六月=" + yearZone.getOffset(utc(2022, Calendar.JUNE, 15, 12).getTime())
+    + ", 2023 六月=" + yearZone.getOffset(utc(2023, Calendar.JUNE, 15, 12).getTime()));
+// => 设置 2023: 2022 六月=0, 2023 六月=3600000
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,7 @@ public void setStartYear(int year)
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#getOffset}} —— 起始年之前的年份返回原始偏移
+- {{Jref java.util.SimpleTimeZone#useDaylightTime}} —— 这个时区是否配置了夏令时规则
+- {{Jref java.util.SimpleTimeZone#hasSameRules}} —— 起始年也参与规则比较
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员

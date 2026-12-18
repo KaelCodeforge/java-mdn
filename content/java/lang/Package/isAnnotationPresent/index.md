@@ -1,41 +1,54 @@
 ---
 title: isAnnotationPresent()
 compat: java.lang.Package#isAnnotationPresent
-generated: true
 ---
 
 # isAnnotationPresent()
 
-`Package` 的 `isAnnotationPresent` 是实例方法，接收 1 个参数，返回 `boolean`。
+判断这个包上是否存在**指定类型的注解**。它是 `AnnotatedElement` 的默认方法，等价于 `getAnnotation(annotationClass) != null`，主要方便读取标记注解（没有成员的注解）。
 
 ```java
 public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation> annotationClass)
 ```
 
-## 参数
+和 `getAnnotation` 一样，包上的注解来自同包的 `package-info` 类；如果包里没有 `package-info`，结果就是 `false`。
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
+## 参数
 
 <dl class="api-list">
 <dt><code>annotationClass</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要检查的注解类型的 <code>Class</code> 对象。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回 `boolean`。
+返回 `boolean`：该类型的注解直接出现在包的 <code>package-info</code> 上时返回 <code>true</code>，否则返回 <code>false</code>。由于底层用的是 <code>getAnnotation</code>，被包进容器注解的可重复注解，对单个注解类型查询时也会返回 <code>false</code>。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| javadoc 只列了类型，没写条件 | `NullPointerException` |
+| `annotationClass` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/Package/PackageJob052.java#isAnnotationPresent-basic -->
+```java
+Package tagged2 = annotatedPackage();
+System.out.println("包上有 Tag 注解: " + tagged2.isAnnotationPresent(demoAnnotation("Tag")));
+// => 包上有 Tag 注解: true
+System.out.println("java.lang 上没有 Tag 注解: " + String.class.getPackage().isAnnotationPresent(demoAnnotation("Tag")));
+// => java.lang 上没有 Tag 注解: false
+try {
+    tagged2.isAnnotationPresent(null);
+} catch (NullPointerException e) {
+    System.out.println("annotationClass 为 null 抛: " + e.getClass().getSimpleName());
+// => annotationClass 为 null 抛: NullPointerException
+}
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+`demo.pkg` 的 `package-info` 上标了 `Tag`，返回 `true`；对没有该注解的 `java.lang` 返回 `false`；参数为 `null` 时抛异常。
 
 ## 版本兼容性
 
@@ -43,6 +56,6 @@ public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotatio
 
 ## 参见
 
-- {{Jref java.lang.Package#getAnnotation}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Package#getAnnotations}} —— 同类的方法，放在一起看更清楚
 - [`Package`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Package#getAnnotation}} —— 取出注解本身
+- {{Jref java.lang.Package#getAnnotations}} —— 列出全部注解

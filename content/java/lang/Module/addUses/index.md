@@ -1,43 +1,61 @@
 ---
 title: addUses()
 compat: java.lang.Module#addUses
-generated: true
 ---
 
 # addUses()
 
-`Module` 的 `addUses` 是实例方法，接收 1 个参数，返回 `Module`。
+`Module` 的 **`addUses(Class<?>)`** 在调用方模块就是本模块时，更新本模块，增加对指定服务类型的服务依赖（相当于在模块声明里加一条 `uses`）。
 
 ```java
 public Module addUses(Class<?> service)
 ```
 
-> 规范原文：If the caller's module is this module then update this module to add a service dependence on the given service type. This method is intended for use by frameworks that invoke java.util.ServiceLoader ServiceLoader on behalf of other modules or where the framework is passed a reference to the service type by other code. This method is a no-op when invoked on an unnamed module or an automatic module.…
+这个方法是给框架用的：框架代表其他模块调用 `java.util.ServiceLoader`，或者框架从其他代码那里拿到服务类型的引用。对未命名模块或自动模块调用是空操作。本方法**不会**让 `Configuration.resolveAndBind` 重新运行：它只更新运行期的服务依赖记录，不重新解析模块图。在命名模块（非自动模块）上，调用方模块不是本模块时抛 `IllegalCallerException`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>service</code></dt>
-<dd>The service type</dd>
+<dd>服务类型。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-this module
+返回 `this`，即本模块对象本身（不是副本），便于链式调用。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
-| If this is a named module and the caller's module is not this module | `IllegalCallerException` |
+| 本模块是命名模块，且调用方模块不是本模块 | `IllegalCallerException` |
+| `service` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Module/ModuleJob051Relations.java#addUses -->
+```java
+Module unnamed4 = ModuleJob051Relations.class.getModule();
+Module base4 = Object.class.getModule();
+System.out.println("未命名模块 addUses 是空操作并返回自身: "
+        + (unnamed4.addUses(String.class) == unnamed4));
+// => 未命名模块 addUses 是空操作并返回自身: true
+System.out.println("未命名模块 canUse 恒为 true: " + unnamed4.canUse(String.class));
+// => 未命名模块 canUse 恒为 true: true
+try {
+    unnamed4.addUses(null);
+} catch (NullPointerException e) {
+    System.out.println("addUses(null): " + e.getClass().getSimpleName());
+// => addUses(null): NullPointerException
+}
+try {
+    base4.addUses(String.class);
+} catch (IllegalCallerException e) {
+    System.out.println("非本模块调用 java.base.addUses: " + e.getClass().getSimpleName());
+// => 非本模块调用 java.base.addUses: IllegalCallerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -45,6 +63,6 @@ this module
 
 ## 参见
 
-- {{Jref java.lang.Module#addExports}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Module#addOpens}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Module#canUse}} —— 判断是否依赖某个服务类型
+- {{Jref java.lang.Module#addReads}} —— 让模块读取另一个模块
 - [`Module`](../index.md) —— 这个类型的全部成员

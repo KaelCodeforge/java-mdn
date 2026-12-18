@@ -1,37 +1,55 @@
 ---
 title: canUse()
 compat: java.lang.Module#canUse
-generated: true
 ---
 
 # canUse()
 
-`Module` 的 `canUse` 是实例方法，接收 1 个参数，返回 `boolean`。
+`Module` 的 **`canUse(Class<?>)`** 判断本模块是否对指定服务类型有服务依赖（模块声明里的 `uses`，或者运行期用 {{Jref java.lang.Module#addUses}} 添加的）。
 
 ```java
 public boolean canUse(Class<?> service)
 ```
 
-> 规范原文：Indicates if this module has a service dependence on the given service type. This method always returns true when invoked on an unnamed module or an automatic module
+在未命名模块或自动模块上调用时总是返回 `true`。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>service</code></dt>
-<dd>The service type</dd>
+<dd>服务类型。不能为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
-true if this module uses service type st
+本模块使用了该服务类型时返回 `true`，否则返回 `false`。未命名模块和自动模块总是返回 `true`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `service` 为 `null` | `NullPointerException` |
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Module/ModuleJob051Queries.java#canUse -->
+```java
+Module unnamed13 = ModuleJob051Queries.class.getModule();
+Module base13 = Object.class.getModule();
+System.out.println("未命名模块 canUse 恒为 true: " + unnamed13.canUse(String.class));
+// => 未命名模块 canUse 恒为 true: true
+System.out.println("java.base 使用 FileSystemProvider: " + base13.canUse(FileSystemProvider.class));
+// => java.base 使用 FileSystemProvider: true
+System.out.println("java.base 使用 CharSequence: " + base13.canUse(CharSequence.class));
+// => java.base 使用 CharSequence: false
+try {
+    base13.canUse(null);
+} catch (NullPointerException e) {
+    System.out.println("canUse(null): " + e.getClass().getSimpleName());
+// => canUse(null): NullPointerException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +57,6 @@ true if this module uses service type st
 
 ## 参见
 
-- {{Jref java.lang.Module#addExports}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Module#addOpens}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.lang.Module#addUses}} —— 运行期增加服务依赖
+- {{Jref java.lang.Module#isNamed}} —— 未命名模块与自动模块总是可用
 - [`Module`](../index.md) —— 这个类型的全部成员

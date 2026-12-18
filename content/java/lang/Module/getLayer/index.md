@@ -1,28 +1,34 @@
 ---
 title: getLayer()
 compat: java.lang.Module#getLayer
-generated: true
 ---
 
 # getLayer()
 
-`Module` 的 `getLayer` 是实例方法，不接收参数，返回 `ModuleLayer`。
+`Module` 的 **`getLayer()`** 返回包含这个模块的模块层（`ModuleLayer`）；模块不在任何层里时返回 `null`。
 
 ```java
 public ModuleLayer getLayer()
 ```
 
-> 规范原文：Returns the module layer that contains this module or null if this module is not in a module layer. A module layer contains named modules and therefore this method always returns null when invoked on an unnamed module. &lt;a href="reflect/Proxy.html#dynamicmodule"&gt;Dynamic modules&lt;/a&gt; are named modules that are generated at runtime. A dynamic module may or may not be in a module layer
+模块层只包含命名模块，因此在未命名模块上调用总是返回 `null`。动态模块（例如 `java.lang.reflect.Proxy` 在运行时生成的模块）也是命名模块，它可能在某个层里，也可能不在。引导层里的 `java.base` 返回 `ModuleLayer.boot()`。
 
 ## 返回值
 
-The module layer that contains this module
+返回 `ModuleLayer`。包含这个模块的模块层；未命名模块以及不在任何模块层中的模块返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Module/ModuleJob051Queries.java#getLayer -->
+```java
+Module unnamed6 = ModuleJob051Queries.class.getModule();
+Module base6 = Object.class.getModule();
+System.out.println("未命名模块 getLayer: " + unnamed6.getLayer());
+// => 未命名模块 getLayer: null
+System.out.println("java.base 在引导层: " + (base6.getLayer() == ModuleLayer.boot()));
+// => java.base 在引导层: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ The module layer that contains this module
 
 ## 参见
 
-- {{Jref java.lang.Module#addExports}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Module#addOpens}} —— 同类的方法，放在一起看更清楚
+- [`ModuleLayer`](../ModuleLayer/index.md) —— 模块层，提供 `findModule`、`modules` 等操作
+- {{Jref java.lang.Module#getDescriptor}} —— 模块描述符
 - [`Module`](../index.md) —— 这个类型的全部成员

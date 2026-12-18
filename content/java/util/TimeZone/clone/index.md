@@ -1,28 +1,35 @@
 ---
 title: clone()
 compat: java.util.TimeZone#clone
-generated: true
 ---
 
 # clone()
 
-`TimeZone` 的 `clone` 是实例方法，不接收参数，返回 `Object`。
+`TimeZone` 的 **`clone`** 返回当前时区对象的一份副本：ID、原始偏移和夏令时规则都与原对象相同，但两者是相互独立的对象，修改副本不会影响原对象。
 
 ```java
 public Object clone()
 ```
 
-> 规范原文：Creates a copy of this TimeZone
-
 ## 返回值
 
-a clone of this TimeZone
+返回类型声明为 `Object`，实际是 `TimeZone` 的浅拷贝（使用时通常强转为 `TimeZone`）。副本与原对象内容一致，但引用不同。由于 `TimeZone` 可变（{{Jref java.util.TimeZone#setID}}、{{Jref java.util.TimeZone#setRawOffset}}），想安全地改一个共享的时区对象时应先调用它。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TimeZone/TimeZoneJob055.java#clone-basic -->
+```java
+TimeZone original = TimeZone.getTimeZone("GMT+08:00");
+TimeZone copy = (TimeZone) original.clone();
+copy.setID("Changed");
+System.out.println("克隆后改 ID 只影响副本: " + copy.getID() + " / " + original.getID());
+// => 克隆后改 ID 只影响副本: Changed / GMT+08:00
+System.out.println("规则仍与原对象一致: " + copy.hasSameRules(original));
+// => 规则仍与原对象一致: true
+System.out.println("是不同的对象: " + (copy != original));
+// => 是不同的对象: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +37,7 @@ a clone of this TimeZone
 
 ## 参见
 
-- {{Jref java.util.TimeZone#getAvailableIDs}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TimeZone#getDSTSavings}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TimeZone#getDefault}} —— 每次调用返回的也是缓存默认时区的克隆
+- {{Jref java.util.TimeZone#setID}} —— 修改 ID 前建议先克隆
+- {{Jref java.util.TimeZone#hasSameRules}} —— 克隆后的两个对象规则相同
 - [`TimeZone`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,37 @@
 ---
 title: toZoneId()
 compat: java.util.TimeZone#toZoneId
-generated: true
 ---
 
 # toZoneId()
 
-`TimeZone` 的 `toZoneId` 是实例方法，不接收参数，返回 `ZoneId`。
+`TimeZone` 的 **`toZoneId`** 把当前 `TimeZone` 对象转换成 `java.time.ZoneId`，用于在新旧时间 API 之间桥接。
 
 ```java
 public ZoneId toZoneId()
 ```
 
-> 规范原文：Converts this TimeZone object to a ZoneId
+转换时取 `getID()` 的 ID，并用 `ZoneId.of(id, ZoneId.SHORT_IDS)` 解析：完整 ID（如 `Asia/Shanghai`）直接对应；归一化自定义 ID（如 `GMT+08:00`）对应一个固定偏移的 `ZoneId`；`UTC` 对应 `ZoneId.of("UTC")`。反向转换用 {{Jref java.util.TimeZone#getTimeZone-ZoneId}}。
 
 ## 返回值
 
-a ZoneId representing the same time zone as this TimeZone
+返回 `ZoneId`，表示与当前 `TimeZone` 相同的时区。不会返回 `null`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TimeZone/TimeZoneJob055.java#toZoneId-basic -->
+```java
+System.out.println("Asia/Shanghai: " + TimeZone.getTimeZone("Asia/Shanghai").toZoneId());
+// => Asia/Shanghai: Asia/Shanghai
+System.out.println("UTC: " + TimeZone.getTimeZone("UTC").toZoneId());
+// => UTC: UTC
+System.out.println("自定义 GMT+08:00: " + TimeZone.getTimeZone("GMT+08:00").toZoneId());
+// => 自定义 GMT+08:00: GMT+08:00
+ZoneId paris = ZoneId.of("Europe/Paris");
+System.out.println("ZoneId 往返一致: " + TimeZone.getTimeZone(paris).toZoneId().equals(paris));
+// => ZoneId 往返一致: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ a ZoneId representing the same time zone as this TimeZone
 
 ## 参见
 
-- {{Jref java.util.TimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TimeZone#getAvailableIDs}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.TimeZone#getTimeZone-ZoneId}} —— 从 `ZoneId` 反向获取 `TimeZone`
+- {{Jref java.util.TimeZone#getID}} —— 转换依据的 ID
+- {{Jref java.util.TimeZone#getDisplayName}} —— 面向用户的名称展示
 - [`TimeZone`](../index.md) —— 这个类型的全部成员

@@ -1,37 +1,45 @@
 ---
 title: inDaylightTime()
 compat: java.util.SimpleTimeZone#inDaylightTime
-generated: true
 ---
 
 # inDaylightTime()
 
-`SimpleTimeZone` 的 `inDaylightTime` 是实例方法，接收 1 个参数，返回 `boolean`。
+`SimpleTimeZone` 的 **`inDaylightTime`** 判断给定时刻是否处于夏令时期间。
 
 ```java
 public boolean inDaylightTime(java.util.Date date)
 ```
 
-> 规范原文：Queries if the given date is in daylight saving time
+内部做法是比较 `getOffset(date.getTime())` 与 `getRawOffset()`：总偏移不等于原始偏移，说明夏令时正在生效。对于没有设置夏令时规则（`useDaylightTime()` 为 `false`）的时区，始终返回 `false`。
 
 ## 参数
 
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
-
 <dl class="api-list">
 <dt><code>date</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>要判断的时刻。</dd>
 </dl>
 
 ## 返回值
 
-true if daylight saving time is in effective at the given date; false otherwise
+若 `date` 对应的时刻在夏令时期间，返回 `true`；否则返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#inDaylightTime-check -->
+```java
+SimpleTimeZone dstZone = new SimpleTimeZone(-8 * HOUR, "America/Los_Angeles",
+    Calendar.APRIL, 1, -Calendar.SUNDAY, 2 * HOUR,
+    Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR, HOUR);
+System.out.println("六月在夏令时 = " + dstZone.inDaylightTime(utc(2023, Calendar.JUNE, 15, 12)));
+// => 六月在夏令时 = true
+System.out.println("一月在夏令时 = " + dstZone.inDaylightTime(utc(2023, Calendar.JANUARY, 15, 12)));
+// => 一月在夏令时 = false
+SimpleTimeZone noDst2 = new SimpleTimeZone(-8 * HOUR, "Test/NoDst");
+System.out.println("无夏令时规则 = " + noDst2.inDaylightTime(utc(2023, Calendar.JUNE, 15, 12)));
+// => 无夏令时规则 = false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +47,6 @@ true if daylight saving time is in effective at the given date; false otherwise
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#getOffset}} —— 取得该时刻包含夏令时的总偏移
+- {{Jref java.util.SimpleTimeZone#useDaylightTime}} —— 判断这个时区是否使用夏令时
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员

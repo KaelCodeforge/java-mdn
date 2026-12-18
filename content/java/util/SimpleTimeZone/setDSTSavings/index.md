@@ -1,37 +1,61 @@
 ---
 title: setDSTSavings()
 compat: java.util.SimpleTimeZone#setDSTSavings
-generated: true
 ---
 
 # setDSTSavings()
 
-`SimpleTimeZone` 的 `setDSTSavings` 是实例方法，接收 1 个参数。
+`SimpleTimeZone` 的 **`setDSTSavings`** 设置夏令时期间时钟提前的毫秒数。
 
 ```java
 public void setDSTSavings(int daylightSavings)
 ```
 
-> 规范原文：Sets the amount of time in milliseconds that the clock is advanced during daylight saving time
+通常夏令时提前一小时，即 `3600000` 毫秒；少数时区使用 30 分钟（`1800000`）等其他值。传入值必须为正数。若时区当前不使用夏令时，设置的值会保留，但 {{Jref java.util.SimpleTimeZone#getDSTSavings}} 仍返回 `0`，直到起止规则都设置完整。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>daylightSavings</code></dt>
-<dd>the number of milliseconds the time is advanced with respect to standard time when the day…</dd>
+<dd>夏令时规则生效时，时钟相对标准时间提前的毫秒数，必须为正数，通常为一小时（<code>3600000</code>）。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `daylightSavings` 小于等于 0 | `IllegalArgumentException` |
+
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#setDSTSavings-change -->
+```java
+SimpleTimeZone setDst = new SimpleTimeZone(0, "Test/SetDST",
+    Calendar.MARCH, 1, -Calendar.SUNDAY, 2 * HOUR,
+    Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR, HOUR);
+setDst.setDSTSavings(1800000);
+System.out.println("getDSTSavings = " + setDst.getDSTSavings());
+// => getDSTSavings = 1800000
+System.out.println("六月偏移 = " + setDst.getOffset(utc(2023, Calendar.JUNE, 15, 12).getTime()));
+// => 六月偏移 = 1800000
+try {
+    setDst.setDSTSavings(0);
+} catch (IllegalArgumentException e) {
+    System.out.println("0: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+// => 0: IllegalArgumentException: Illegal daylight saving value: 0
+}
+try {
+    setDst.setDSTSavings(-1000);
+} catch (IllegalArgumentException e) {
+    System.out.println("-1000: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+// => -1000: IllegalArgumentException: Illegal daylight saving value: -1000
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -39,6 +63,6 @@ public void setDSTSavings(int daylightSavings)
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#getDSTSavings}} —— 读取当前夏令时偏移量
+- {{Jref java.util.SimpleTimeZone#getOffset}} —— 夏令时偏移量会影响计算结果
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员

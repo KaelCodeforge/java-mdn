@@ -1,18 +1,15 @@
 ---
 title: TimeZone(...)
 compat: java.util.TimeZone#TimeZone
-generated: true
 ---
 
 # TimeZone(...)
 
-`TimeZone` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`TimeZone` 的唯一构造器，没有参数，仅供子类构造对象时显式或隐式调用 `super()`。`TimeZone` 本身是抽象类，不能直接 `new TimeZone()`。
 
 ```java
 public TimeZone()
 ```
-
-> 规范原文：TimeZone represents a time zone offset, and also figures out daylight savings. Typically, you get a TimeZone using getDefault which creates a TimeZone based on the time zone where the program is running. For example, for a program running in Japan, getDefault creates a TimeZone object based on Japanese Standard Time. You can also get a TimeZone using getTimeZone along with a time zone ID. For inst…
 
 ## 返回值
 
@@ -20,9 +17,17 @@ public TimeZone()
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/TimeZone/TimeZoneJob055.java#TimeZone-constructor -->
+```java
+TimeZone simple = new SimpleTimeZone(8 * 3600000, "MyZone-8");
+System.out.println("子类 SimpleTimeZone 构造后 ID: " + simple.getID());
+// => 子类 SimpleTimeZone 构造后 ID: MyZone-8
+System.out.println("原始偏移: " + simple.getRawOffset());
+// => 原始偏移: 28800000
+System.out.println("是 TimeZone 实例: " + (simple instanceof TimeZone));
+// => 是 TimeZone 实例: true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +35,6 @@ public TimeZone()
 
 ## 参见
 
-- {{Jref java.util.TimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.TimeZone#getAvailableIDs}} —— 同类的方法，放在一起看更清楚
 - [`TimeZone`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.TimeZone#getTimeZone}} —— 创建 `TimeZone` 的常用静态工厂方法
+- {{Jref java.util.TimeZone#clone}} —— 复制一个已有的时区对象

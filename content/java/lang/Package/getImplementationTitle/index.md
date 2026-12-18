@@ -1,28 +1,33 @@
 ---
 title: getImplementationTitle()
 compat: java.lang.Package#getImplementationTitle
-generated: true
 ---
 
 # getImplementationTitle()
 
-`Package` 的 `getImplementationTitle` 是实例方法，不接收参数，返回 `String`。
+返回这个包的**实现标题**（implementation title），即提供这份实现的软件或运行环境的名称。实现标题、实现版本和实现供应商一起标识具体的实现，内容由供应商自行决定，通常来自清单里的 `Implementation-Title` 属性。
 
 ```java
 public String getImplementationTitle()
 ```
 
-> 规范原文：Return the title of this package
-
 ## 返回值
 
-the title of the implementation, null is returned if it is not known
+返回 `String`：已知时是实现标题；如果类加载器创建包时没有带上该属性，则返回 `null`。与 `getSpecificationTitle()` 不同，它描述的是具体实现而不是它所遵循的规范。
 
 ## 示例
 
-<!-- 示例待补 -->
+<!-- doctest java/lang/Package/PackageJob052.java#getImplementationTitle-basic -->
+```java
+Package impl = manifestPackage("2.3", false);
+System.out.println("清单里的实现标题: " + impl.getImplementationTitle());
+// => 清单里的实现标题: 演示实现
+System.out.println("没有清单的包: " + annotatedPackage().getImplementationTitle());
+// => 没有清单的包: null
+```
+<!-- /doctest -->
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+带清单的包返回清单里的 `Implementation-Title`；没有清单信息的包返回 `null`。
 
 ## 版本兼容性
 
@@ -30,6 +35,7 @@ the title of the implementation, null is returned if it is not known
 
 ## 参见
 
-- {{Jref java.lang.Package#getAnnotation}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.lang.Package#getAnnotations}} —— 同类的方法，放在一起看更清楚
 - [`Package`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Package#getImplementationVersion}} —— 实现版本
+- {{Jref java.lang.Package#getImplementationVendor}} —— 实现供应商
+- {{Jref java.lang.Package#getSpecificationTitle}} —— 所实现规范的标题

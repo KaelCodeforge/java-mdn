@@ -1,28 +1,37 @@
 ---
 title: useDaylightTime()
 compat: java.util.SimpleTimeZone#useDaylightTime
-generated: true
 ---
 
 # useDaylightTime()
 
-`SimpleTimeZone` 的 `useDaylightTime` 是实例方法，不接收参数，返回 `boolean`。
+`SimpleTimeZone` 的 **`useDaylightTime`** 查询这个时区是否使用夏令时。
 
 ```java
 public boolean useDaylightTime()
 ```
 
-> 规范原文：Queries if this time zone uses daylight saving time
+只有当起始规则的日期（`startDay`）和结束规则的日期（`endDay`）都不为 0 时，时区才被视为使用夏令时。因此用 2 参构造器创建、尚未设置规则的时区返回 `false`；如果只设置了起始规则而结束日期仍为 0，也返回 `false`，直到结束规则也设置完成。
 
 ## 返回值
 
-true if this time zone uses daylight saving time; false otherwise
+若这个时区使用夏令时，返回 `true`；否则返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#useDaylightTime-check -->
+```java
+SimpleTimeZone useZone = new SimpleTimeZone(0, "Test/UseDst");
+System.out.println("初始 = " + useZone.useDaylightTime());
+// => 初始 = false
+useZone.setStartRule(Calendar.MARCH, 1, -Calendar.SUNDAY, 2 * HOUR);
+System.out.println("仅设起始规则 = " + useZone.useDaylightTime());
+// => 仅设起始规则 = false
+useZone.setEndRule(Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR);
+System.out.println("再设结束规则 = " + useZone.useDaylightTime());
+// => 再设结束规则 = true
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,7 @@ true if this time zone uses daylight saving time; false otherwise
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#observesDaylightTime}} —— 等价的方法
+- {{Jref java.util.SimpleTimeZone#inDaylightTime}} —— 判断某一时刻是否处于夏令时
+- {{Jref java.util.SimpleTimeZone#setStartRule}} / {{Jref java.util.SimpleTimeZone#setEndRule}} —— 设置起止规则
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员

@@ -1,28 +1,41 @@
 ---
 title: IMMUTABLE
 compat: java.util.Spliterator#IMMUTABLE
-generated: true
 ---
 
 # IMMUTABLE
 
-`Spliterator` 的 `IMMUTABLE` 字段，类型 `int`，不可变，属于类本身。
+`Spliterator` 的 **`IMMUTABLE`** 特征常量表示元素源**不能被结构性修改**：元素不能被添加、替换或删除，因此遍历期间不可能发生这类变化。
 
 ```java
 public static final int IMMUTABLE
 ```
 
-> 规范原文：Characteristic value signifying that the element source cannot be structurally modified; that is, elements cannot be added, replaced, or removed, so such changes cannot occur during traversal. A Spliterator that does not report IMMUTABLE or CONCURRENT is expected to have a documented policy (for example throwing ConcurrentModificationException) concerning structural interference detected during tr…
+既没有报告 `IMMUTABLE` 也没有报告 {{Jref java.util.Spliterator#CONCURRENT}} 的 Spliterator，应当有一份成文的策略来说明如何处理遍历期间检测到的结构性干扰，例如抛出 `ConcurrentModificationException`。`CopyOnWriteArrayList` 这类并发写时复制的集合就是不可变源的典型例子。
 
 ## 字段值
 
-类型 `int`。标记为 `final`，赋值后不再改变。
+类型 `int`，常量值 `0x00000400`（十进制 1024），以 `static final` 声明。用 `hasCharacteristics(Spliterator.IMMUTABLE)` 检查即可。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/Spliterator/SpliteratorJob054.java#IMMUTABLE-basic -->
+```java
+{
+String[] data = {"a", "b"};
+Spliterator<String> immutable = Spliterators.spliterator(data, Spliterator.IMMUTABLE);
+System.out.println("声明 IMMUTABLE 的 spliterator -> " + immutable.hasCharacteristics(Spliterator.IMMUTABLE));
+// => 声明 IMMUTABLE 的 spliterator -> true
+List<String> copy = new CopyOnWriteArrayList<String>(Arrays.asList("a", "b"));
+System.out.println("CopyOnWriteArrayList 的 spliterator 是否 IMMUTABLE -> "
+        + copy.spliterator().hasCharacteristics(Spliterator.IMMUTABLE));
+// => CopyOnWriteArrayList 的 spliterator 是否 IMMUTABLE -> true
+System.out.println("ArrayList 的 spliterator 是否 IMMUTABLE -> "
+        + new ArrayList<String>(Arrays.asList("a")).spliterator().hasCharacteristics(Spliterator.IMMUTABLE));
+// => ArrayList 的 spliterator 是否 IMMUTABLE -> false
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +43,8 @@ public static final int IMMUTABLE
 
 ## 参见
 
-- {{Jref java.util.Spliterator#CONCURRENT}} —— 同类的字段，放在一起看更清楚
-- {{Jref java.util.Spliterator#DISTINCT}} —— 同类的字段，放在一起看更清楚
-- [`Spliterator`](../index.md) —— 这个类型的全部成员
+- {{Jref java.util.Spliterator#CONCURRENT}}：元素源可被安全地并发修改
+- {{Jref java.util.Spliterator#NONNULL}}：遇到的元素不为 `null`
+- {{Jref java.util.Spliterator#characteristics}}：读取全部特征位
+- {{Jref java.util.Spliterator#hasCharacteristics}}：检查是否包含某个特征
+- [`Spliterator`](../index.md)：这个接口的全部成员

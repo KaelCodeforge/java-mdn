@@ -1,28 +1,34 @@
 ---
 title: getDSTSavings()
 compat: java.util.SimpleTimeZone#getDSTSavings
-generated: true
 ---
 
 # getDSTSavings()
 
-`SimpleTimeZone` 的 `getDSTSavings` 是实例方法，不接收参数，返回 `int`。
+`SimpleTimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟提前的毫秒数。
 
 ```java
 public int getDSTSavings()
 ```
 
-> 规范原文：Returns the amount of time in milliseconds that the clock is advanced during daylight saving time
-
 ## 返回值
 
-the number of milliseconds the time is advanced with respect to standard time when the daylight saving rules are in effect, or 0 (zero) if this time zone doesn't observe daylight saving time
+返回夏令时规则生效时相对标准时间提前的毫秒数（通常为 3600000）。如果这个时区不使用夏令时，返回 `0`，即使内部保存过偏移量（例如用 2 参构造器创建、尚未设置起止规则时）。可用 {{Jref java.util.SimpleTimeZone#setDSTSavings}} 修改该值。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#getDSTSavings-values -->
+```java
+SimpleTimeZone noDstZone = new SimpleTimeZone(0, "Test/NoDst");
+SimpleTimeZone halfHour = new SimpleTimeZone(0, "Test/HalfHour",
+    Calendar.MARCH, 1, -Calendar.SUNDAY, 2 * HOUR,
+    Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR, 1800000);
+System.out.println("无夏令时 = " + noDstZone.getDSTSavings());
+// => 无夏令时 = 0
+System.out.println("夏令时 1800000 = " + halfHour.getDSTSavings());
+// => 夏令时 1800000 = 1800000
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +36,6 @@ the number of milliseconds the time is advanced with respect to standard time wh
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#setDSTSavings}} —— 设置夏令时偏移量
+- {{Jref java.util.SimpleTimeZone#useDaylightTime}} —— 判断这个时区是否使用夏令时
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员

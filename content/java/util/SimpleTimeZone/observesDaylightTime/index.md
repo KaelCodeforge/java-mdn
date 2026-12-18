@@ -1,28 +1,37 @@
 ---
 title: observesDaylightTime()
 compat: java.util.SimpleTimeZone#observesDaylightTime
-generated: true
 ---
 
 # observesDaylightTime()
 
-`SimpleTimeZone` 的 `observesDaylightTime` 是实例方法，不接收参数，返回 `boolean`。
+`SimpleTimeZone` 的 **`observesDaylightTime`** 返回这个时区是否实行夏令时，效果与 {{Jref java.util.SimpleTimeZone#useDaylightTime}} 完全相同。
 
 ```java
 public boolean observesDaylightTime()
 ```
 
-> 规范原文：Returns true if this SimpleTimeZone observes Daylight Saving Time. This method is equivalent to #useDaylightTime()
+该方法重写自 `TimeZone`，实现就是直接调用 `useDaylightTime()`。时区是否使用夏令时取决于起止规则是否都已设置（`startDay` 与 `endDay` 都不为 0）。
 
 ## 返回值
 
-true if this SimpleTimeZone observes Daylight Saving Time; false otherwise
+若这个 `SimpleTimeZone` 观察夏令时，返回 `true`；否则返回 `false`。
 
 ## 示例
 
-<!-- 示例待补 -->
-
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/util/SimpleTimeZone/SimpleTimeZoneJob053.java#observesDaylightTime-check -->
+```java
+SimpleTimeZone obsDst = new SimpleTimeZone(0, "Test/Dst",
+    Calendar.MARCH, 1, -Calendar.SUNDAY, 2 * HOUR,
+    Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * HOUR, HOUR);
+SimpleTimeZone obsNoDst = new SimpleTimeZone(0, "Test/NoDst");
+System.out.println("有规则 = " + obsDst.observesDaylightTime() + ", 与 useDaylightTime 一致 = "
+    + (obsDst.observesDaylightTime() == obsDst.useDaylightTime()));
+// => 有规则 = true, 与 useDaylightTime 一致 = true
+System.out.println("无规则 = " + obsNoDst.observesDaylightTime());
+// => 无规则 = false
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -30,6 +39,6 @@ true if this SimpleTimeZone observes Daylight Saving Time; false otherwise
 
 ## 参见
 
-- {{Jref java.util.SimpleTimeZone#clone}} —— 同类的方法，放在一起看更清楚
-- {{Jref java.util.SimpleTimeZone#equals}} —— 同类的方法，放在一起看更清楚
+- {{Jref java.util.SimpleTimeZone#useDaylightTime}} —— 等价的方法
+- {{Jref java.util.SimpleTimeZone#inDaylightTime}} —— 判断某一时刻是否在夏令时期间
 - [`SimpleTimeZone`](../index.md) —— 这个类型的全部成员
