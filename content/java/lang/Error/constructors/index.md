@@ -1,12 +1,11 @@
 ---
 title: Error(...)
 compat: java.lang.Error#constructors
-generated: true
 ---
 
 # Error(...)
 
-`Error` 的构造器重载组，共 5 个重载，参数形状见下面的签名块。
+`Error` 的构造器重载组，共 5 个重载：无参构造器，以及可以指定消息、原因（cause）、是否启用抑制、栈回溯是否可写的各种组合。所有公开构造器都会调用 {{Jref java.lang.Throwable#fillInStackTrace}} 记录当前线程的调用栈；只有受保护的完整构造器可以在关闭抑制或关闭栈回溯时跳过记录。
 
 ```java
 public Error()
@@ -16,25 +15,23 @@ protected Error(String message, Throwable cause, boolean enableSuppression, bool
 public Error(Throwable cause)
 ```
 
-> 规范原文：An Error is a subclass of Throwable that indicates serious problems that a reasonable application should not try to catch. Most such errors are abnormal conditions. The ThreadDeath error, though a "normal" condition, is also a subclass of Error because most applications should not try to catch it. A method is not required to declare in its throws clause any subclasses of Error that might be thrown…
-
-> 其余重载：Constructs a new error with the specified detail message. The cause is not initialized, and may subsequently be initialized by a call to #initCause
-
-> 其余重载：Constructs a new error with the specified detail message and cause. Note that the detail message associated with cause is not automatically incorporated in this error's detail message
+- `Error()`：详细消息为 `null`，原因未初始化（之后可以调用 {{Jref java.lang.Throwable#initCause}} 设置）。
+- `Error(String message)`：指定详细消息，原因未初始化，之后可以调用 `initCause` 设置。
+- `Error(String message, Throwable cause)`：指定详细消息和原因。注意 `cause` 自带的消息**不会**自动并入本错误的消息。`cause` 可以传 `null`，表示原因不存在或未知。
+- `Error(Throwable cause)`：指定原因，详细消息取自 `cause == null ? null : cause.toString()`（通常包含 `cause` 的类名和详细消息）。适合只是包装另一个 throwable 的场景。
+- `protected Error(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)`：供子类使用。若禁用抑制，{{Jref java.lang.Throwable#getSuppressed}} 返回空数组，{{Jref java.lang.Throwable#addSuppressed}} 不起作用；若栈回溯不可写，构造器不记录调用栈，之后 `fillInStackTrace` 和 {{Jref java.lang.Throwable#setStackTrace}} 都不生效，`getStackTrace` 返回空数组。其他构造器都视抑制为启用、栈回溯为可写。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>message</code></dt>
-<dd>the detail message. The detail message is saved for later retrieval by the #getMessage() m…</dd>
+<dd>详细消息，之后由 <code>getMessage()</code> 取出；可以为 <code>null</code>。</dd>
 <dt><code>cause</code></dt>
-<dd>the cause (which is saved for later retrieval by the #getCause() method). (A null value is…</dd>
+<dd>引发本错误的原因，之后由 <code>getCause()</code> 取出。<code>null</code> 表示原因不存在或未知。</dd>
 <dt><code>enableSuppression</code></dt>
-<dd>whether or not suppression is enabled or disabled</dd>
+<dd>是否启用抑制（suppression）。传 <code>false</code> 时本对象不记录被抑制的异常。</dd>
 <dt><code>writableStackTrace</code></dt>
-<dd>whether or not the stack trace should be writable</dd>
+<dd>栈回溯是否可写。传 <code>false</code> 时不记录栈，之后的 <code>fillInStackTrace</code> 与 <code>setStackTrace</code> 也不生效。</dd>
 </dl>
 
 ## 返回值
@@ -43,9 +40,84 @@ public Error(Throwable cause)
 
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/Error/ErrorConstructors.java#constructors-no-arg -->
+```java
+Error noArg = new Error();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+System.out.println("toString()   -> " + noArg);
+// => toString()   -> java.lang.Error
+```
+<!-- /doctest -->
+
+**指定详细消息**
+
+<!-- doctest java/lang/Error/ErrorConstructors.java#constructors-message -->
+```java
+Error withMessage = new Error("内存不足");
+System.out.println("getMessage() -> " + withMessage.getMessage());
+// => getMessage() -> 内存不足
+System.out.println("getCause()   -> " + withMessage.getCause());
+// => getCause()   -> null
+withMessage.initCause(new IllegalStateException("之后补原因"));
+System.out.println("initCause 之后 -> " + withMessage.getCause());
+// => initCause 之后 -> java.lang.IllegalStateException: 之后补原因
+```
+<!-- /doctest -->
+
+**指定详细消息与原因**
+
+<!-- doctest java/lang/Error/ErrorConstructors.java#constructors-message-cause -->
+```java
+IllegalStateException root = new IllegalStateException("根因");
+Error withBoth = new Error("外层错误", root);
+System.out.println("getMessage() -> " + withBoth.getMessage());
+// => getMessage() -> 外层错误
+System.out.println("cause 是传入对象 -> " + (withBoth.getCause() == root));
+// => cause 是传入对象 -> true
+Error nullCause = new Error("没有原因", null);
+System.out.println("cause 传 null -> " + nullCause.getCause());
+// => cause 传 null -> null
+```
+<!-- /doctest -->
+
+**只指定原因**
+
+<!-- doctest java/lang/Error/ErrorConstructors.java#constructors-cause -->
+```java
+Error fromCause = new Error(root);
+System.out.println("消息取自 cause.toString() -> " + fromCause.getMessage());
+// => 消息取自 cause.toString() -> java.lang.IllegalStateException: 根因
+System.out.println("cause 是传入对象 -> " + (fromCause.getCause() == root));
+// => cause 是传入对象 -> true
+Error nullOnly = new Error((Throwable) null);
+System.out.println("cause 为 null 时消息 -> " + nullOnly.getMessage());
+// => cause 为 null 时消息 -> null
+```
+<!-- /doctest -->
+
+**受保护的完整构造器：子类关闭抑制和栈回溯**
+
+<!-- doctest java/lang/Error/ErrorConstructors.java#constructors-protected -->
+```java
+SuppressedOffError immutable = new SuppressedOffError("不可变错误", root);
+immutable.addSuppressed(new IllegalStateException("被忽略"));
+immutable.setStackTrace(new StackTraceElement[] {
+        new StackTraceElement("Fake", "call", "Fake.java", 1)});
+System.out.println("消息 -> " + immutable.getMessage());
+// => 消息 -> 不可变错误
+System.out.println("cause 是传入对象 -> " + (immutable.getCause() == root));
+// => cause 是传入对象 -> true
+System.out.println("禁用抑制后 suppressed 长度 -> " + immutable.getSuppressed().length);
+// => 禁用抑制后 suppressed 长度 -> 0
+System.out.println("栈回溯不可写后长度 -> " + immutable.getStackTrace().length);
+// => 栈回溯不可写后长度 -> 0
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -54,3 +126,7 @@ public Error(Throwable cause)
 ## 参见
 
 - [`Error`](../index.md) —— 这个类型的全部成员
+- [`Throwable`](../../Throwable/index.md) —— 直接父类
+- [`Exception`](../../Exception/index.md) —— 另一条分支，受检异常通常派生自它
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- {{Jref java.lang.Throwable#getCause}} —— 读取根因

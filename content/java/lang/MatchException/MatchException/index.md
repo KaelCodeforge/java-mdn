@@ -1,39 +1,68 @@
 ---
 title: MatchException(...)
 compat: java.lang.MatchException#MatchException
-generated: true
 ---
 
 # MatchException(...)
 
-`MatchException` 的构造器重载组，只有一个重载，参数形状见下面的签名块。
+`MatchException` 只有一个构造器：同时指定详细消息与根因，创建一个表示模式匹配意外失败的非受检异常。
 
 ```java
 public MatchException(String string, Throwable cause)
 ```
 
-> 规范原文：Thrown to indicate an unexpected failure in pattern matching. MatchException may be thrown when an exhaustive pattern matching language construct (such as a switch expression) encounters a value that does not match any of the specified patterns at run time, even though the construct has been deemed exhaustive. This is intentional and can arise from a number of cases: &lt;ul&gt; &lt;li&gt;Separate…
-
 ## 参数
-
-*参数名取自 JDK 源码；javadoc 没写每个参数的说明。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>详细消息，保存在异常对象中供 <code>getMessage()</code> 读取；允许为 <code>null</code>。</dd>
 <dt><code>cause</code></dt>
-<dd>javadoc 里没有这个参数的说明。</dd>
+<dd>导致匹配失败的根因，保存在异常对象中供 <code>getCause()</code> 读取；允许为 <code>null</code>，表示原因不存在或未知。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回传入的 `string`，不会自动并入 cause 的消息。
+- 模式匹配过程中因为访问器方法抛出异常而由运行时抛出的 `MatchException`，会把原始异常设置为 cause。
+- 它继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
+
 ## 示例
 
-<!-- 示例待补 -->
+**指定详细消息与根因**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/MatchException/MatchExceptionBasics.java#constructor-message-cause -->
+```java
+IllegalStateException cause = new IllegalStateException("根因异常");
+MatchException built = new MatchException("模式匹配意外失败", cause);
+System.out.println("getMessage() -> " + built.getMessage());
+// => getMessage() -> 模式匹配意外失败
+System.out.println("getCause() == cause -> " + (built.getCause() == cause));
+// => getCause() == cause -> true
+System.out.println("toString() -> " + built);
+// => toString() -> java.lang.MatchException: 模式匹配意外失败
+```
+<!-- /doctest -->
+
+**消息或根因传 `null`**
+
+<!-- doctest java/lang/MatchException/MatchExceptionBasics.java#constructor-null-values -->
+```java
+MatchException nullMessage = new MatchException(null, cause);
+System.out.println("message 为 null 时 getMessage() -> " + nullMessage.getMessage());
+// => message 为 null 时 getMessage() -> null
+System.out.println("getCause() == cause -> " + (nullMessage.getCause() == cause));
+// => getCause() == cause -> true
+MatchException nullCause = new MatchException("只有消息", null);
+System.out.println("cause 为 null 时 getCause() -> " + nullCause.getCause());
+// => cause 为 null 时 getCause() -> null
+System.out.println("cause 为 null 时 getMessage() -> " + nullCause.getMessage());
+// => cause 为 null 时 getMessage() -> 只有消息
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -42,3 +71,6 @@ public MatchException(String string, Throwable cause)
 ## 参见
 
 - [`MatchException`](../index.md) —— 这个类型的全部成员
+- [`RuntimeException`](../../RuntimeException/index.md) —— 直接父类
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- {{Jref java.lang.Throwable#getCause}} —— 读取根因

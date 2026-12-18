@@ -1,40 +1,105 @@
 ---
 title: NoSuchFieldError(...)
 compat: java.lang.NoSuchFieldError#constructors
-generated: true
 ---
 
 # NoSuchFieldError(...)
 
-`NoSuchFieldError` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`NoSuchFieldError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的错误；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
 
 ```java
 public NoSuchFieldError()
 public NoSuchFieldError(String string)
 ```
 
-> 规范原文：Thrown if an application tries to access or modify a specified field of an object, and that object no longer has that field. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed
-
-> 其余重载：Constructs a NoSuchFieldError with the specified detail message
+两个构造器都只是把参数（或无消息）交给父类 `IncompatibleClassChangeError` 的构造器。这个错误通常由虚拟机在运行期解析字段引用时抛出，业务代码里手工构造它多见于测试和模拟。
 
 ## 参数
 
-*下面的释义是 javadoc 原文。*
-
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the detail message</dd>
+<dd>详细消息（detail message），保存在错误对象中供 <code>getMessage()</code> 读取；只属于带参构造器，无参构造器没有消息，<code>getMessage()</code> 返回 <code>null</code>。传 <code>null</code> 等同于不带消息。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的实例都属于 `Error`（经 `IncompatibleClassChangeError`、`LinkageError`），是非受检的，在代码里抛出不需要声明 `throws`。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器：没有详细消息**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/NoSuchFieldError/NoSuchFieldErrorConstructors.java#constructors-no-arg -->
+```java
+NoSuchFieldError noArg = new NoSuchFieldError();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+System.out.println("toString()   -> " + noArg);
+// => toString()   -> java.lang.NoSuchFieldError
+```
+<!-- /doctest -->
+
+**指定详细消息**
+
+<!-- doctest java/lang/NoSuchFieldError/NoSuchFieldErrorConstructors.java#constructors-message -->
+```java
+NoSuchFieldError withMessage = new NoSuchFieldError("字段 count 不存在");
+System.out.println("getMessage() -> " + withMessage.getMessage());
+// => getMessage() -> 字段 count 不存在
+System.out.println("toString()   -> " + withMessage);
+// => toString()   -> java.lang.NoSuchFieldError: 字段 count 不存在
+System.out.println("getCause()   -> " + withMessage.getCause());
+// => getCause()   -> null
+```
+<!-- /doctest -->
+
+**消息传 `null`**
+
+<!-- doctest java/lang/NoSuchFieldError/NoSuchFieldErrorConstructors.java#constructors-null-message -->
+```java
+NoSuchFieldError nullMessage = new NoSuchFieldError((String) null);
+System.out.println("getMessage() -> " + nullMessage.getMessage());
+// => getMessage() -> null
+System.out.println("toString()   -> " + nullMessage);
+// => toString()   -> java.lang.NoSuchFieldError
+```
+<!-- /doctest -->
+
+**抛出后按父类捕获**
+
+<!-- doctest java/lang/NoSuchFieldError/NoSuchFieldErrorConstructors.java#constructors-catch -->
+```java
+try {
+    throw new NoSuchFieldError("运行时找不到字段");
+} catch (IncompatibleClassChangeError e) {
+    System.out.println("按 IncompatibleClassChangeError 捕获 -> " + e.getClass().getName());
+// => 按 IncompatibleClassChangeError 捕获 -> java.lang.NoSuchFieldError
+    System.out.println("消息 -> " + e.getMessage());
+// => 消息 -> 运行时找不到字段
+}
+```
+<!-- /doctest -->
+
+**按 `Error` 捕获**
+
+<!-- doctest java/lang/NoSuchFieldError/NoSuchFieldErrorConstructors.java#constructors-catch-as-error -->
+```java
+try {
+    throw new NoSuchFieldError();
+} catch (Error e) {
+    System.out.println("按 Error 捕获 -> " + e.getClass().getName());
+// => 按 Error 捕获 -> java.lang.NoSuchFieldError
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,3 +108,5 @@ public NoSuchFieldError(String string)
 ## 参见
 
 - [`NoSuchFieldError`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- {{Jref java.lang.Throwable#getCause}} —— 读取根因

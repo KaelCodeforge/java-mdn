@@ -1,40 +1,84 @@
 ---
 title: IndexOutOfBoundsException(...)
 compat: java.lang.IndexOutOfBoundsException#constructors
-generated: true
 ---
 
 # IndexOutOfBoundsException(...)
 
-`IndexOutOfBoundsException` 的构造器重载组，共 2 个重载，参数形状见下面的签名块。
+`IndexOutOfBoundsException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
 
 ```java
 public IndexOutOfBoundsException()
 public IndexOutOfBoundsException(String string)
 ```
 
-> 规范原文：Thrown to indicate that an index of some sort (such as to an array, to a string, or to a vector) is out of range. Applications can subclass this class to indicate similar exceptions
-
-> 其余重载：Constructs an IndexOutOfBoundsException with the specified detail message
-
 ## 参数
-
-*下面的释义是 javadoc 原文。*
 
 <dl class="api-list">
 <dt><code>string</code></dt>
-<dd>the detail message</dd>
+<dd>详细消息，保存在异常对象中供 <code>getMessage()</code> 读取；传 <code>null</code> 等同于不带消息。</dd>
 </dl>
 
 ## 返回值
 
 没有返回值。
 
+## 说明
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 它继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
+
 ## 示例
 
-<!-- 示例待补 -->
+**无参构造器：没有详细消息**
 
-这个成员还没有手写示例；签名、参数与规范原文已经能查清事实，示例等写它的时候补。
+<!-- doctest java/lang/IndexOutOfBoundsException/IndexOutOfBoundsExceptionConstructors.java#constructors-no-arg -->
+```java
+IndexOutOfBoundsException noArg = new IndexOutOfBoundsException();
+System.out.println("getMessage() -> " + noArg.getMessage());
+// => getMessage() -> null
+System.out.println("getCause()   -> " + noArg.getCause());
+// => getCause()   -> null
+```
+<!-- /doctest -->
+
+**指定详细消息**
+
+<!-- doctest java/lang/IndexOutOfBoundsException/IndexOutOfBoundsExceptionConstructors.java#constructors-message -->
+```java
+IndexOutOfBoundsException withMessage = new IndexOutOfBoundsException("下标 5 超出范围");
+System.out.println("getMessage() -> " + withMessage.getMessage());
+// => getMessage() -> 下标 5 超出范围
+System.out.println("toString()   -> " + withMessage);
+// => toString()   -> java.lang.IndexOutOfBoundsException: 下标 5 超出范围
+```
+<!-- /doctest -->
+
+**消息传 `null`**
+
+<!-- doctest java/lang/IndexOutOfBoundsException/IndexOutOfBoundsExceptionConstructors.java#constructors-null-message -->
+```java
+IndexOutOfBoundsException nullMessage = new IndexOutOfBoundsException((String) null);
+System.out.println("getMessage() -> " + nullMessage.getMessage());
+// => getMessage() -> null
+System.out.println("等同于不带消息 -> " + (nullMessage.getMessage() == null));
+// => 等同于不带消息 -> true
+```
+<!-- /doctest -->
+
+**按 `RuntimeException` 捕获**
+
+<!-- doctest java/lang/IndexOutOfBoundsException/IndexOutOfBoundsExceptionConstructors.java#constructors-unchecked -->
+```java
+try {
+    throw new IndexOutOfBoundsException("越界");
+} catch (RuntimeException e) {
+    System.out.println("按 RuntimeException 捕获 -> " + e.getClass().getName());
+// => 按 RuntimeException 捕获 -> java.lang.IndexOutOfBoundsException
+}
+```
+<!-- /doctest -->
 
 ## 版本兼容性
 
@@ -43,3 +87,5 @@ public IndexOutOfBoundsException(String string)
 ## 参见
 
 - [`IndexOutOfBoundsException`](../index.md) —— 这个类型的全部成员
+- {{Jref java.lang.Throwable#getMessage}} —— 读取详细消息
+- {{Jref java.lang.Throwable#getCause}} —— 读取根因
