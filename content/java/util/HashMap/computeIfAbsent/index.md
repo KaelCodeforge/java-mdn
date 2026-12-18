@@ -5,11 +5,13 @@ compat: java.util.HashMap#computeIfAbsent
 
 # computeIfAbsent()
 
-`HashMap` 的 **`computeIfAbsent`** 在键还没有映射（或者映射到 `null`）时，用给定函数计算一个值并写入 map；如果键已经有非 `null` 的映射，则直接返回现有值，不调用函数。
-
 ```java
 public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends V> mappingFunction)
 ```
+
+## 描述
+
+`HashMap` 的 **`computeIfAbsent`** 在键还没有映射（或者映射到 `null`）时，用给定函数计算一个值并写入 map；如果键已经有非 `null` 的映射，则直接返回现有值，不调用函数。
 
 如果函数返回 `null`，不会记录任何映射。如果函数本身抛出未受检异常，异常会原样重抛，也不会记录映射。最常见的用法是构造一个新对象作为初始值或缓存记忆化结果，例如 `map.computeIfAbsent(key, k -> new Value(f(k)))`；也常用于实现一个键对应多个值的 `Map<K, Collection<V>>`。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#retainAll
 
 # retainAll()
 
-只保留这个 `Vector` 中同时出现在指定集合里的元素；换句话说，删除所有不在指定集合中的元素。
-
 ```java
 public boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+只保留这个 `Vector` 中同时出现在指定集合里的元素；换句话说，删除所有不在指定集合中的元素。
 
 剩余元素保持它们在向量中原有的相对顺序。传入集合里的元素即使不在向量中也没关系，不会被添加进来。
 

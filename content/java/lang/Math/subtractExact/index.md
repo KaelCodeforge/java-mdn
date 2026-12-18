@@ -5,12 +5,14 @@ compat: java.lang.Math#subtractExact
 
 # subtractExact()
 
-`Math` 的 **`subtractExact`** 返回两个参数的差；如果差超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int subtractExact(int value, int other)
 public static long subtractExact(long value, long other)
 ```
+
+## 描述
+
+`Math` 的 **`subtractExact`** 返回两个参数的差；如果差超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
 
 普通减法 `value - other` 溢出时会静默回绕。`subtractExact` 在差值无法用该类型表示时抛出异常，适合对结果范围有严格要求的计算。
 

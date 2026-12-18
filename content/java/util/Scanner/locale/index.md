@@ -5,11 +5,13 @@ compat: java.util.Scanner#locale
 
 # locale()
 
-`Scanner` 的 **`locale`** 返回这个扫描器当前使用的区域设置。
-
 ```java
 public Locale locale()
 ```
+
+## 描述
+
+`Scanner` 的 **`locale`** 返回这个扫描器当前使用的区域设置。
 
 扫描器的区域设置会影响许多默认的原始类型匹配正则表达式，例如数字的千位分组分隔符、小数点字符、正负号前后缀、`NaN` 和无穷大的本地化写法。初始区域设置来自 `Locale.getDefault(Locale.Category.FORMAT)`，可以通过 `useLocale` 修改；调用 `reset` 会把区域设置恢复为初始值。
 

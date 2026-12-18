@@ -5,11 +5,13 @@ compat: java.lang.Float#equals
 
 # equals()
 
-`Float.equals(Object)` 判断当前 `Float` 对象与另一个对象是否表示相同的值。当且仅当参数非 `null`、是 `Float` 对象，并且两个对象包装的 `float` 值经 `Float.floatToIntBits(float)` 得到的 `int` 位模式完全相同时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Float.equals(Object)` 判断当前 `Float` 对象与另一个对象是否表示相同的值。当且仅当参数非 `null`、是 `Float` 对象，并且两个对象包装的 `float` 值经 `Float.floatToIntBits(float)` 得到的 `int` 位模式完全相同时返回 `true`。
 
 在大多数情况下，`f1.equals(f2)` 为 `true` 等价于 `f1.floatValue() == f2.floatValue()`，但有两个例外，也是这个方法存在的意义：
 

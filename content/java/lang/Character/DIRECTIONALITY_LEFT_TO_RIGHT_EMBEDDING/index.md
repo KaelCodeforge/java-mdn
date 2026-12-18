@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 
 # DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 
-Unicode 双向类别 `LRE`（Left-to-Right Embedding，从左到右嵌入）的常量，属于强类型（Strong）。格式化字符 U+202A 的双向类别是 `LRE`，`Character.getDirectionality('\u202A')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING
 ```
+
+## 描述
+
+Unicode 双向类别 `LRE`（Left-to-Right Embedding，从左到右嵌入）的常量，属于强类型（Strong）。格式化字符 U+202A 的双向类别是 `LRE`，`Character.getDirectionality('\u202A')` 返回这个值。
 
 ## 字段值
 

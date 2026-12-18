@@ -5,12 +5,18 @@ compat: java.lang.IllegalMonitorStateException#constructors
 
 # IllegalMonitorStateException(...)
 
-`IllegalMonitorStateException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常对象；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public IllegalMonitorStateException()
 public IllegalMonitorStateException(String string)
 ```
+
+## 描述
+
+`IllegalMonitorStateException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常对象；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `IllegalMonitorStateException(String)` 只设置详细消息，不设置 cause。
+- 它继承自 `RuntimeException`，属于非受检异常，不需要在方法签名里声明 `throws`。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public IllegalMonitorStateException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `IllegalMonitorStateException(String)` 只设置详细消息，不设置 cause。
-- 它继承自 `RuntimeException`，属于非受检异常，不需要在方法签名里声明 `throws`。
 
 ## 示例
 

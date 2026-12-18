@@ -5,11 +5,13 @@ compat: java.util.Map#putIfAbsent
 
 # putIfAbsent()
 
-`Map` 的 **`putIfAbsent`** 在指定键还没有关联值（或映射到 `null`）时把它与给定值关联并返回 `null`，否则返回当前值。
-
 ```java
 public V putIfAbsent(K key, V value)
 ```
+
+## 描述
+
+`Map` 的 **`putIfAbsent`** 在指定键还没有关联值（或映射到 `null`）时把它与给定值关联并返回 `null`，否则返回当前值。
 
 默认实现等价于：
 

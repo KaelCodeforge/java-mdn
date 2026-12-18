@@ -5,11 +5,13 @@ compat: java.lang.Thread#holdsLock
 
 # holdsLock()
 
-当且仅当当前正在执行的线程持有指定对象的监视器锁（monitor lock，即 `synchronized` 取得的锁）时返回 `true`。它常用于断言当前线程已经持有某个锁，例如 `assert Thread.holdsLock(obj);`。
-
 ```java
 public static boolean holdsLock(Object object)
 ```
+
+## 描述
+
+当且仅当当前正在执行的线程持有指定对象的监视器锁（monitor lock，即 `synchronized` 取得的锁）时返回 `true`。它常用于断言当前线程已经持有某个锁，例如 `assert Thread.holdsLock(obj);`。
 
 ## 参数
 

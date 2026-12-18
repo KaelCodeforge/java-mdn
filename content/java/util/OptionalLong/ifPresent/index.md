@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#ifPresent
 
 # ifPresent()
 
-`OptionalLong` 的 **`ifPresent`** 在实例含值时把该值交给给定的 `LongConsumer` 处理；实例为空时什么也不做。
-
 ```java
 public void ifPresent(java.util.function.LongConsumer consumer)
 ```
+
+## 描述
+
+`OptionalLong` 的 **`ifPresent`** 在实例含值时把该值交给给定的 `LongConsumer` 处理；实例为空时什么也不做。
 
 它适合「有值就消费掉，没有就算了」的场景，调用方不需要先写 `if (optional.isPresent())`。
 

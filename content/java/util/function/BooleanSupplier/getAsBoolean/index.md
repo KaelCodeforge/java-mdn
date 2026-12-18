@@ -5,13 +5,15 @@ compat: java.util.function.BooleanSupplier#getAsBoolean
 
 # getAsBoolean()
 
-调用供应函数，取得一个 `boolean` 结果。
-
-`getAsBoolean` 是 `BooleanSupplier` 唯一的抽象方法（函数式方法），写 lambda 如 `() -> true` 就是在实现这个方法。
-
 ```java
 public abstract boolean getAsBoolean()
 ```
+
+## 描述
+
+调用供应函数，取得一个 `boolean` 结果。
+
+`getAsBoolean` 是 `BooleanSupplier` 唯一的抽象方法（函数式方法），写 lambda 如 `() -> true` 就是在实现这个方法。
 
 它不接收参数。接口**不要求**多次调用返回不同的结果：每次都返回同一个常量是合法的，实现对象也可以带状态、让每次调用返回不同的布尔值（例如每次取反的开关）。实现里抛出的异常会原样传给调用方。
 

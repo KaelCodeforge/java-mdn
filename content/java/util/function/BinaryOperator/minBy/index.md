@@ -5,13 +5,19 @@ compat: java.util.function.BinaryOperator#minBy
 
 # minBy()
 
-返回一个 `BinaryOperator`：按指定的 `Comparator` 比较两个元素，返回其中**较小**的那个。
-
 ```java
 public static BinaryOperator<T> minBy(java.util.Comparator<? super T> comparator)
 ```
 
+## 描述
+
+返回一个 `BinaryOperator`：按指定的 `Comparator` 比较两个元素，返回其中**较小**的那个。
+
 这是静态工厂方法，类型参数 `T` 是操作数与比较器的元素类型，通常由赋值目标和调用上下文推断，例如 `BinaryOperator<Integer> min = BinaryOperator.minBy(Comparator.naturalOrder());`。调用 `minBy` 时只检查比较器并返回运算对象，比较发生在之后每次 `apply` 时。
+
+对任意两个操作数 `a`、`b`，返回的运算对象按传入的比较器选择较小者：当 `comparator.compare(a, b) <= 0` 时返回第一个操作数 `a`，否则返回第二个操作数 `b`，因此两者比较结果相等时返回**第一个**操作数；返回的是操作数本身，不会复制或改造它。
+
+比较器本身是否接受 `null` 由比较器决定；比较过程中比较器抛出的异常会原样传给 `apply` 的调用方。
 
 ## 参数
 
@@ -22,9 +28,7 @@ public static BinaryOperator<T> minBy(java.util.Comparator<? super T> comparator
 
 ## 返回值
 
-返回一个新的 `BinaryOperator<T>`，它的 `apply(a, b)` 返回两个操作数中**较小**的那个，大小依据传入的比较器。具体规则是：当 `comparator.compare(a, b) <= 0` 时返回第一个操作数 `a`，否则返回第二个操作数 `b`。因此两者比较结果相等时返回**第一个**操作数；返回的是操作数本身，不会复制或改造它。
-
-比较器本身是否接受 `null` 由比较器决定；比较过程中比较器抛出的异常会原样传给 `apply` 的调用方。每次调用 `minBy` 都返回新的运算对象，多个运算对象互不影响。
+返回一个**新的** `BinaryOperator<T>`，它的 `apply(a, b)` 按传入的比较器返回两个操作数中**较小**的那个（比较结果相等时返回第一个操作数）。每次调用 `minBy` 都返回新的运算对象，多个运算对象互不影响。
 
 ## 异常
 

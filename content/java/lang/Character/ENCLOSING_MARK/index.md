@@ -5,11 +5,13 @@ compat: java.lang.Character#ENCLOSING_MARK
 
 # ENCLOSING_MARK
 
-Unicode 通用类别 `Me`（Enclosing Mark，包围标记）的类别常量。包围标记是与其他字符组合、从四周包围基字符的记号，例如 U+20DD COMBINING ENCLOSING CIRCLE，`Character.getType('\u20DD')` 返回这个值。
-
 ```java
 public static final byte ENCLOSING_MARK
 ```
+
+## 描述
+
+Unicode 通用类别 `Me`（Enclosing Mark，包围标记）的类别常量。包围标记是与其他字符组合、从四周包围基字符的记号，例如 U+20DD COMBINING ENCLOSING CIRCLE，`Character.getType('\u20DD')` 返回这个值。
 
 ## 字段值
 

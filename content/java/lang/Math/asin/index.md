@@ -5,11 +5,13 @@ compat: java.lang.Math#asin
 
 # asin()
 
-返回参数的反正弦值（arcsin），即正弦值等于该参数的角度，结果在 -π/2 到 π/2 之间。
-
 ```java
 public static double asin(double value)
 ```
+
+## 描述
+
+返回参数的反正弦值（arcsin），即正弦值等于该参数的角度，结果在 -π/2 到 π/2 之间。
 
 ## 参数
 

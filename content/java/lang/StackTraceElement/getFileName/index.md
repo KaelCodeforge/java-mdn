@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#getFileName
 
 # getFileName()
 
-返回包含该栈帧元素所表示执行点的源文件名。通常对应相关类文件的 `SourceFile` 属性（见《Java Virtual Machine Specification》4.7.7 节）；在某些系统中，这个名称可能指代文件以外的源代码单元，例如源代码仓库中的条目。
-
 ```java
 public String getFileName()
 ```
+
+## 描述
+
+返回包含该栈帧元素所表示执行点的源文件名。通常对应相关类文件的 `SourceFile` 属性（见《Java Virtual Machine Specification》4.7.7 节）；在某些系统中，这个名称可能指代文件以外的源代码单元，例如源代码仓库中的条目。
 
 ## 返回值
 

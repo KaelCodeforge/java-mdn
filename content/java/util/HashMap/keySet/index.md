@@ -5,11 +5,13 @@ compat: java.util.HashMap#keySet
 
 # keySet()
 
-`HashMap` 的 **`keySet`** 返回这个 map 中所含键的 `Set` 视图。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+`HashMap` 的 **`keySet`** 返回这个 map 中所含键的 `Set` 视图。
 
 这个集合由 map 支撑，视图与 map 双向联动：map 中增删键会立即反映到集合里，通过集合删除元素也会删除 map 中对应的映射。集合支持用 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear` 删除元素；但不支持 `add` 和 `addAll` 操作（调用会抛出 `UnsupportedOperationException`）。
 

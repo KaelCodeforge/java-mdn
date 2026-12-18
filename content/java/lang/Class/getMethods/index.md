@@ -5,11 +5,13 @@ compat: java.lang.Class#getMethods
 
 # getMethods()
 
-返回当前 `Class` 所代表的类或接口的**所有 `public` 方法**，既包括自己声明的，也包括从父类和父接口继承来的。
-
 ```java
 public Method[] getMethods()
 ```
+
+## 描述
+
+返回当前 `Class` 所代表的类或接口的**所有 `public` 方法**，既包括自己声明的，也包括从父类和父接口继承来的。
 
 它比 `getDeclaredMethods` 多了继承链、少了非 `public` 方法。有几个容易忽略的规矩：
 
@@ -17,6 +19,7 @@ public Method[] getMethods()
 - 数组类型的 `getMethods` 是 `Object` 的 `public` 方法，**不含 `clone()`**。
 - 父接口里声明的 `static` 方法不算本类或本接口的成员，不会出现在结果里。
 - 基本类型和 `void` 返回长度为 0 的数组。
+- 返回的数组顺序不保证：元素没有排序，也不保证任何特定次序。
 
 ## 返回值
 
@@ -26,7 +29,6 @@ public Method[] getMethods()
 - 类初始化方法 `<clinit>` 不会出现；数组类型的结果不含 `clone()`。
 - 接口的结果不包含 `Object` 的方法，也没有父接口的静态方法；因此没有显式声明方法的接口返回长度为 0 的数组。
 - 基本类型和 `void` 返回长度为 0 的数组，不会返回 `null`。
-- **顺序不保证**：元素没有排序，也不保证任何特定次序。
 
 ## 异常
 

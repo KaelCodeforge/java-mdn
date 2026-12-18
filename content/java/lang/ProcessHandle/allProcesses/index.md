@@ -5,23 +5,26 @@ compat: java.lang.ProcessHandle#allProcesses
 
 # allProcesses()
 
-`ProcessHandle` 的 **`allProcesses`** 返回当前进程可见的全部进程的快照流。
-
 ```java
 public static Stream<ProcessHandle> allProcesses()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`allProcesses`** 返回当前进程可见的全部进程的快照流。
+
+注意进程是异步创建和终止的：不能保证流里的某个进程仍然存活，也不能保证从快照产生之后没有新进程被创建。
+
 ## 返回值
 
 返回一个 `Stream<ProcessHandle>`，快照包含当前进程可见的所有进程。
-
-注意进程是异步创建和终止的：不能保证流里的某个进程仍然存活，也不能保证从快照产生之后没有新进程被创建。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | 实现不支持此操作 | `UnsupportedOperationException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#allProcesses -->

@@ -5,12 +5,14 @@ compat: java.lang.Double#isNaN
 
 # isNaN()
 
-判断一个 `double` 值是否为 **NaN**（Not-a-Number，非数）。有两个重载：无参实例方法判断 `Double` 对象包装的值，静态方法判断传入的原始 `double`。
-
 ```java
 public boolean isNaN()
 public static boolean isNaN(double value)
 ```
+
+## 描述
+
+判断一个 `double` 值是否为 **NaN**（Not-a-Number，非数）。有两个重载：无参实例方法判断 `Double` 对象包装的值，静态方法判断传入的原始 `double`。
 
 NaN 是无效运算的结果，例如 `0.0 / 0.0`、`Infinity - Infinity` 或 `Math.sqrt(-1)`。它最特殊的性质是**不等于自身**：`Double.NaN == Double.NaN` 为 `false`，所以判断 NaN 必须用 `isNaN` 或等价的 `value != value`，不能用 `==`。
 

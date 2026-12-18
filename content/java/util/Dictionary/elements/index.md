@@ -5,11 +5,13 @@ compat: java.util.Dictionary#elements
 
 # elements()
 
-`Dictionary` 的 **`elements()`** 返回这个字典中所有值的枚举（`Enumeration`）。按通用契约，返回的 `Enumeration` 会依次生成字典各条目中包含的全部值。
-
 ```java
 public abstract Enumeration<V> elements()
 ```
+
+## 描述
+
+`Dictionary` 的 **`elements()`** 返回这个字典中所有值的枚举（`Enumeration`）。按通用契约，返回的 `Enumeration` 会依次生成字典各条目中包含的全部值。
 
 它与 {{Jref java.util.Dictionary#keys}} 相对：`keys()` 枚举键，`elements()` 枚举值。使用方式是经典的 `hasMoreElements()` 加 `nextElement()` 循环。
 

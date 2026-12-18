@@ -5,11 +5,13 @@ compat: java.lang.Short#compare
 
 # compare()
 
-`Short` 的静态方法 **`compare(short, short)`** 按数值比较两个 `short`，返回 `0`、负数或正数。
-
 ```java
 public static int compare(short value, short other)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`compare(short, short)`** 按数值比较两个 `short`，返回 `0`、负数或正数。
 
 ## 参数
 

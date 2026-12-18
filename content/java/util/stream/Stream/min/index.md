@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#min
 
 # min()
 
-`Stream` 的 **`min`** 按给定比较器求出流中最小的元素。它是归约（reduction）的特例，同样是**终结操作**，调用之后流就被消费掉了。
-
 ```java
 public abstract Optional<T> min(java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Stream` 的 **`min`** 按给定比较器求出流中最小的元素。它是归约（reduction）的特例，同样是**终结操作**，调用之后流就被消费掉了。
 
 最小值可能不存在（流为空），所以返回值包在 `Optional<T>` 里；最小元素为 `null` 时无法放进 `Optional`，会抛 `NullPointerException`。
 

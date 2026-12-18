@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#mapToObj
 
 # mapToObj()
 
-`DoubleStream` 的 **`mapToObj`** 把流里的每个 `double` 通过给定的 `DoubleFunction` 转换成一个对象，返回一个对象类型的 `Stream<U>`。
-
 ```java
 public abstract Stream<U> mapToObj(java.util.function.DoubleFunction<? extends U> mapper)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`mapToObj`** 把流里的每个 `double` 通过给定的 `DoubleFunction` 转换成一个对象，返回一个对象类型的 `Stream<U>`。
 
 这是一个**中间操作**（intermediate operation）：调用时不计算，终止操作执行时才逐个元素应用 `mapper`。`mapper` 必须是无干扰、无状态的函数。
 

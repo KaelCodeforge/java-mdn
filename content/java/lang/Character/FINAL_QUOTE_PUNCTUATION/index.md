@@ -5,11 +5,13 @@ compat: java.lang.Character#FINAL_QUOTE_PUNCTUATION
 
 # FINAL_QUOTE_PUNCTUATION
 
-Unicode 通用类别 `Pf`（Final Quote Punctuation，结束引号标点）的类别常量。用于结束一段引用或文字的标点属于这一类，例如右双角引号 U+00BB 和右单引号 U+2019，`Character.getType('\u00BB')` 返回这个值。
-
 ```java
 public static final byte FINAL_QUOTE_PUNCTUATION
 ```
+
+## 描述
+
+Unicode 通用类别 `Pf`（Final Quote Punctuation，结束引号标点）的类别常量。用于结束一段引用或文字的标点属于这一类，例如右双角引号 U+00BB 和右单引号 U+2019，`Character.getType('\u00BB')` 返回这个值。
 
 ## 字段值
 

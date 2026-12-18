@@ -5,11 +5,13 @@ compat: java.util.Hashtable#computeIfPresent
 
 # computeIfPresent()
 
-`Hashtable` 的 **`computeIfPresent(K key, BiFunction remappingFunction)`** 方法在指定键当前已有值（且非 `null`）时，用给定的重映射函数根据键和当前值计算新值；键不存在时直接返回 `null`，不调用函数。
-
 ```java
 public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`Hashtable` 的 **`computeIfPresent(K key, BiFunction remappingFunction)`** 方法在指定键当前已有值（且非 `null`）时，用给定的重映射函数根据键和当前值计算新值；键不存在时直接返回 `null`，不调用函数。
 
 - 键不存在：不调用 `remappingFunction`，返回 `null`。
 - 键存在且函数返回非 `null`：用结果替换现有值并返回新值。

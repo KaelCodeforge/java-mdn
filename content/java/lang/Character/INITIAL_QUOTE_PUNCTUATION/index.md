@@ -5,11 +5,13 @@ compat: java.lang.Character#INITIAL_QUOTE_PUNCTUATION
 
 # INITIAL_QUOTE_PUNCTUATION
 
-Unicode 通用类别 `Pi`（Initial Quote Punctuation，开始引号标点）的类别常量。用于开始一段引用或文字的标点属于这一类，例如左双角引号 U+00AB 和左单引号 U+2018，`Character.getType('\u00AB')` 返回这个值。
-
 ```java
 public static final byte INITIAL_QUOTE_PUNCTUATION
 ```
+
+## 描述
+
+Unicode 通用类别 `Pi`（Initial Quote Punctuation，开始引号标点）的类别常量。用于开始一段引用或文字的标点属于这一类，例如左双角引号 U+00AB 和左单引号 U+2018，`Character.getType('\u00AB')` 返回这个值。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.Properties#stringPropertyNames
 
 # stringPropertyNames()
 
-`Properties` 的 **`stringPropertyNames`** 返回一个键的 `Set`，其中每个键以及它对应的值都是字符串；同时包含默认值表里名字尚未在主属性表中出现的键。
-
 ```java
 public Set<String> stringPropertyNames()
 ```
+
+## 描述
+
+`Properties` 的 **`stringPropertyNames`** 返回一个键的 `Set`，其中每个键以及它对应的值都是字符串；同时包含默认值表里名字尚未在主属性表中出现的键。
 
 键或值不是 `String` 类型的属性会被忽略：不放进返回的集合，也不会抛异常。
 

@@ -5,13 +5,15 @@ compat: java.lang.StrictMath#log10
 
 # log10()
 
-`StrictMath` 的 **`log10(double)`** 返回 `double` 值的常用对数（以 10 为底）。
-
 ```java
 public static double log10(double value)
 ```
 
-它按 `fdlibm` 算法计算，结果跨平台逐位一致，与 `Math.log10` 的语义相同。相比用 `log(value) / log(10.0)` 换算，它直接按 10 为底计算，并且保证当 `value` 恰好等于 10 的整数次幂 `10^n` 时，结果就是精确的整数 `n`。科学计数法、数量级换算、分贝计算里常用。
+## 描述
+
+`StrictMath` 的 **`log10(double)`** 返回 `double` 值的常用对数（以 10 为底）。
+
+它按 `fdlibm` 算法计算，结果跨平台逐位一致，计算结果在精确结果的 1 ulp 以内，并且半单调；与 `Math.log10` 的语义相同。相比用 `log(value) / log(10.0)` 换算，它直接按 10 为底计算，并且保证当 `value` 恰好等于 10 的整数次幂 `10^n` 时，结果就是精确的整数 `n`。科学计数法、数量级换算、分贝计算里常用。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public static double log10(double value)
 
 ## 返回值
 
-返回 `value` 的以 10 为底对数，类型是 `double`。计算结果必须在精确结果的 1 ulp 以内，并且半单调。特殊情况：
+返回 `value` 的以 10 为底对数，类型是 `double`。特殊情况：
 
 | `value` | 结果 |
 |---|---|

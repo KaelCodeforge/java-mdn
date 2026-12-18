@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#rangeClosed
 
 # rangeClosed()
 
-`rangeClosed` 返回一个从 `startInclusive`（含）到 `endInclusive`（含）顺序有序的 `LongStream`，步长为 1。它等价于 `for (long i = startInclusive; i <= endInclusive; i++) { ... }` 所枚举的序列。
-
 ```java
 public static LongStream rangeClosed(long startInclusive, long endInclusive)
 ```
+
+## 描述
+
+`rangeClosed` 返回一个从 `startInclusive`（含）到 `endInclusive`（含）顺序有序的 `LongStream`，步长为 1。它等价于 `for (long i = startInclusive; i <= endInclusive; i++) { ... }` 所枚举的序列。
 
 ## 参数
 

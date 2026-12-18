@@ -5,11 +5,13 @@ compat: java.util.TreeMap#lowerKey
 
 # lowerKey()
 
-`TreeMap` 的 **`lowerKey(K key)`** 返回**严格小于**给定键的最大键；不存在这样的键时返回 `null`。它与 {{Jref java.util.TreeMap#lowerEntry}} 找的是同一个位置，只是只返回键。
-
 ```java
 public K lowerKey(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`lowerKey(K key)`** 返回**严格小于**给定键的最大键；不存在这样的键时返回 `null`。它与 {{Jref java.util.TreeMap#lowerEntry}} 找的是同一个位置，只是只返回键。
 
 ## 参数
 

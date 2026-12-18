@@ -5,11 +5,13 @@ compat: java.lang.Thread#getName
 
 # getName()
 
-`Thread` 的实例方法 **`getName()`** 返回这个线程的名称。
-
 ```java
 public final String getName()
 ```
+
+## 描述
+
+`Thread` 的实例方法 **`getName()`** 返回这个线程的名称。
 
 ## 返回值
 

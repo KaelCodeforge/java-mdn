@@ -5,11 +5,13 @@ compat: java.lang.Long#bitCount
 
 # bitCount()
 
-静态工具：数一个 `long` 值的二进制补码表示里**有多少个 1**，也叫 population count。负数按其 64 位补码计数。
-
 ```java
 public static int bitCount(long value)
 ```
+
+## 描述
+
+静态工具：数一个 `long` 值的二进制补码表示里**有多少个 1**，也叫 population count。负数按其 64 位补码计数。
 
 ## 参数
 

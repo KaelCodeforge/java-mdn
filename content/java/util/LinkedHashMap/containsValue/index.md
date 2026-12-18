@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#containsValue
 
 # containsValue()
 
-`LinkedHashMap` 的 **`containsValue`** 判断这个 map 是否将一个或多个键映射到指定值：存在至少一个映射的值与参数相等时返回 `true`，否则返回 `false`。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`containsValue`** 判断这个 map 是否将一个或多个键映射到指定值：存在至少一个映射的值与参数相等时返回 `true`，否则返回 `false`。
 
 判断按值的 `equals` 比较（`value == null ? v == null : value.equals(v)`）。`LinkedHashMap` 允许 `null` 值，所以传入 `null` 时，只要存在某个键显式映射到 `null` 就返回 `true`。本方法需要按值的遍历顺序（插入顺序或访问顺序）逐个比较，是线性时间操作。它不会访问条目，也不会改变访问顺序 map 的迭代顺序。
 

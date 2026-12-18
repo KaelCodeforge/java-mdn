@@ -5,11 +5,13 @@ compat: java.util.Collections#EMPTY_MAP
 
 # EMPTY_MAP
 
-`Collections.EMPTY_MAP` 是一个**不可变、可序列化的空映射**常量。它和 `emptyMap()` 拿到的是同一个空映射，但字段是原始类型 `Map`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptyMap()`。
-
 ```java
 public static final Map EMPTY_MAP
 ```
+
+## 描述
+
+`Collections.EMPTY_MAP` 是一个**不可变、可序列化的空映射**常量。它和 `emptyMap()` 拿到的是同一个空映射，但字段是原始类型 `Map`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptyMap()`。
 
 ## 字段值
 

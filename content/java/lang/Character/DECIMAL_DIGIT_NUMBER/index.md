@@ -5,11 +5,13 @@ compat: java.lang.Character#DECIMAL_DIGIT_NUMBER
 
 # DECIMAL_DIGIT_NUMBER
 
-Unicode 通用类别 `Nd`（Number, decimal digit，十进制数字）的类别常量。ASCII 数字 `0` 到 `9`，以及阿拉伯-印度数字等其他文字系统中的十进制数字都属于这一类，`Character.getType('7')` 返回这个值。
-
 ```java
 public static final byte DECIMAL_DIGIT_NUMBER
 ```
+
+## 描述
+
+Unicode 通用类别 `Nd`（Number, decimal digit，十进制数字）的类别常量。ASCII 数字 `0` 到 `9`，以及阿拉伯-印度数字等其他文字系统中的十进制数字都属于这一类，`Character.getType('7')` 返回这个值。
 
 ## 字段值
 

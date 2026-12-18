@@ -5,12 +5,14 @@ compat: java.util.Currency#getDisplayName
 
 # getDisplayName()
 
-`Currency` 的 **`getDisplayName`** 返回适合向用户展示的货币名称：无参重载使用默认的 `DISPLAY` 区域，带 `Locale` 的重载使用指定区域。如果该区域找不到合适的显示名，就退回到 ISO 4217 货币代码。
-
 ```java
 public String getDisplayName()
 public String getDisplayName(java.util.Locale locale)
 ```
+
+## 描述
+
+`Currency` 的 **`getDisplayName`** 返回适合向用户展示的货币名称：无参重载使用默认的 `DISPLAY` 区域，带 `Locale` 的重载使用指定区域。如果该区域找不到合适的显示名，就退回到 ISO 4217 货币代码。
 
 无参形式等价于调用 `getDisplayName(Locale.getDefault(Locale.Category.DISPLAY))`。
 

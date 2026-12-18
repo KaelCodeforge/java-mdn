@@ -5,14 +5,18 @@ compat: java.lang.ClassLoader#defineClass
 
 # defineClass()
 
-`ClassLoader` 的 **`defineClass`** 把一段符合类文件格式的字节数据转换成 `Class` 对象。它是自定义类加载器的核心：`findClass` 找到字节码后，调用 `defineClass` 把字节码定义成类；`Class` 返回后还必须解析（resolve）才能使用。
-
 ```java
 protected final Class<?> defineClass(String name, java.nio.ByteBuffer buffer, java.security.ProtectionDomain protectionDomain)
 protected final Class<?> defineClass(String name, byte[] array, int off, int length)
 protected final Class<?> defineClass(String name, byte[] array, int off, int length, java.security.ProtectionDomain protectionDomain)
 protected final Class<?> defineClass(byte[] array, int off, int length)
 ```
+
+## 描述
+
+> **已废弃**：重载 `defineClass(byte[] array, int off, int length)` 已废弃，请改用带类名或 `ProtectionDomain` 参数的 `defineClass` 重载。
+
+`ClassLoader` 的 **`defineClass`** 把一段符合类文件格式的字节数据转换成 `Class` 对象。它是自定义类加载器的核心：`findClass` 找到字节码后，调用 `defineClass` 把字节码定义成类；`Class` 返回后还必须解析（resolve）才能使用；返回的类尚未解析，需要时调用 `resolveClass` 解析，解析前不适合直接访问其成员。
 
 四个重载的差别：
 
@@ -42,7 +46,7 @@ protected final Class<?> defineClass(byte[] array, int off, int length)
 
 ## 返回值
 
-返回新定义出来的 `Class<?>` 对象，它对应的类加载器就是当前调用 `defineClass` 的加载器；返回的不是传入的字节数组或缓冲区本身。返回的类尚未解析，需要时调用 `resolveClass` 解析；解析前不适合直接访问其成员。
+返回新定义出来的 `Class<?>` 对象，它对应的类加载器就是当前调用 `defineClass` 的加载器；返回的不是传入的字节数组或缓冲区本身。
 
 ## 异常
 

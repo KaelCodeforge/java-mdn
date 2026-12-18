@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#isPresent
 
 # isPresent()
 
-`OptionalLong` 的 **`isPresent`** 用来判断这个实例里是否含有一个 `long` 值。它是所有条件取值的入口：先问 `isPresent()`，再决定是否调用 `getAsLong()`。
-
 ```java
 public boolean isPresent()
 ```
+
+## 描述
+
+`OptionalLong` 的 **`isPresent`** 用来判断这个实例里是否含有一个 `long` 值。它是所有条件取值的入口：先问 `isPresent()`，再决定是否调用 `getAsLong()`。
 
 ## 返回值
 

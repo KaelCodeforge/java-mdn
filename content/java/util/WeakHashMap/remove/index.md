@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#remove
 
 # remove()
 
-如果本弱哈希 map 中存在指定键的映射，则移除这条映射。更形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射，使得 `key == null ? k == null : key.equals(k)`，该映射会被移除（这样的映射最多只有一个）。
-
 ```java
 public V remove(Object key)
 ```
+
+## 描述
+
+如果本弱哈希 map 中存在指定键的映射，则移除这条映射。更形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射，使得 `key == null ? k == null : key.equals(k)`，该映射会被移除（这样的映射最多只有一个）。
 
 返回之前与该键关联的值；如果 map 中本来没有该键的映射则返回 `null`。返回 `null` **不一定**表示之前没有映射，也可能该键之前显式映射到 `null`。方法返回之后，map 中将不再包含该键的映射。`WeakHashMap` 支持 `null` 键。
 

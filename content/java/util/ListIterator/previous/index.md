@@ -5,11 +5,13 @@ compat: java.util.ListIterator#previous
 
 # previous()
 
-`ListIterator` 的 **`previous`** 返回列表中的前一个元素，并把游标位置向前移动一位。它可以重复调用以反向遍历列表，也可以和 {{Jref java.util.ListIterator#next}} 交替调用来回移动。
-
 ```java
 public abstract E previous()
 ```
+
+## 描述
+
+`ListIterator` 的 **`previous`** 返回列表中的前一个元素，并把游标位置向前移动一位。它可以重复调用以反向遍历列表，也可以和 {{Jref java.util.ListIterator#next}} 交替调用来回移动。
 
 交替调用 `previous()` 与 `next()` 会反复返回**同一个元素**。每次 `previous()` 返回的元素同时会成为后面 {{Jref java.util.ListIterator#set}} 与 {{Jref java.util.ListIterator#remove}} 的作用对象。要返回整个列表的逆序，可以从 `list.listIterator(list.size())` 开始向前调用。
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_SEGMENT_SEPARATOR
 
 # DIRECTIONALITY_SEGMENT_SEPARATOR
 
-Unicode 双向类别 `S`（Segment Separator，段分隔符）的常量，属于中性类型（Neutral）。制表符 U+0009 TAB 的双向类别就是 `S`，`Character.getDirectionality('\t')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_SEGMENT_SEPARATOR
 ```
+
+## 描述
+
+Unicode 双向类别 `S`（Segment Separator，段分隔符）的常量，属于中性类型（Neutral）。制表符 U+0009 TAB 的双向类别就是 `S`，`Character.getDirectionality('\t')` 返回这个值。
 
 ## 字段值
 

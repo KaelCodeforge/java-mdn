@@ -5,11 +5,13 @@ compat: java.util.Vector#hashCode
 
 # hashCode()
 
-`Vector.hashCode()` 返回这个 `Vector` 的哈希码值。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`Vector.hashCode()` 返回这个 `Vector` 的哈希码值。
 
 它遵循 `List` 的通用约定，与 `equals` 保持一致：两个 `List` 如果内容相同、顺序相同，它们的哈希码就相同，与具体实现无关（所以 `Vector` 与内容相同的 `ArrayList` 哈希码也相同）。算法是按顺序把每个元素的哈希码累积进去，从初始值 1 开始，每一步 `hash = 31 * hash + (element == null ? 0 : element.hashCode())`。
 

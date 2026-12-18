@@ -5,11 +5,13 @@ compat: java.util.BitSet#toLongArray
 
 # toLongArray()
 
-`BitSet` 的 **`toLongArray`** 返回一个新数组，里面按小端顺序装着这个位集的全部置位信息：第 `i` 个 `long` 的第 `b` 位为 1，当且仅当位集的下标 `i * 64 + b` 为 `true`。
-
 ```java
 public long[] toLongArray()
 ```
+
+## 描述
+
+`BitSet` 的 **`toLongArray`** 返回一个新数组，里面按小端顺序装着这个位集的全部置位信息：第 `i` 个 `long` 的第 `b` 位为 1，当且仅当位集的下标 `i * 64 + b` 为 `true`。
 
 它与 {{Jref java.util.BitSet#valueOf}} 的 `long[]` 重载互为逆操作，适合把位集序列化成紧凑的二进制数据；如果只需要打印有哪些下标，用 {{Jref java.util.BitSet#toString}} 更直观。
 

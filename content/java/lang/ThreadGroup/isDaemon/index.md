@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#isDaemon
 
 # isDaemon()
 
-`isDaemon()` 测试本线程组是否为守护线程组。守护线程组会在它的最后一个线程停止、或最后一个子组销毁时自动销毁。
-
 ```java
 public final boolean isDaemon()
 ```
+
+## 描述
+
+> **已废弃**：该成员已废弃，新代码不应再使用。
+
+`isDaemon()` 测试本线程组是否为守护线程组。守护线程组会在它的最后一个线程停止、或最后一个子组销毁时自动销毁。
 
 新创建的线程组继承父组的 daemon 状态，可以用 {{Jref java.lang.ThreadGroup#setDaemon}} 修改。
 

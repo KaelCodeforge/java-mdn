@@ -5,17 +5,19 @@ compat: java.util.stream.DoubleStream#findFirst
 
 # findFirst()
 
-`findFirst` 返回描述本流第一个元素的 `OptionalDouble`，如果流为空则返回空的 `OptionalDouble`。如果流没有遇到顺序，则可能返回任意元素。它是短路终结操作。
-
 ```java
 public abstract OptionalDouble findFirst()
 ```
 
+## 描述
+
+`findFirst` 返回描述本流第一个元素的 `OptionalDouble`，如果流为空则返回空的 `OptionalDouble`。如果流没有遇到顺序，则可能返回任意元素。它是短路终结操作。
+
+与 `findAny` 不同，`findFirst` 在并行流上也保证返回遇到顺序中的第一个元素。
+
 ## 返回值
 
 返回 `OptionalDouble`：流非空时包含遇到顺序中的第一个元素，流为空时返回 `OptionalDouble.empty()`。
-
-与 `findAny` 不同，`findFirst` 在并行流上也保证返回遇到顺序中的第一个元素。
 
 ## 示例
 

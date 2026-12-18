@@ -5,12 +5,14 @@ compat: java.lang.Character#isLowerCase
 
 # isLowerCase()
 
-判断指定字符是否是小写字符。一个字符是小写字符，当且仅当 `Character.getType` 返回的一般类别是 `LOWERCASE_LETTER`，或者它具有 Unicode 标准定义的 `Other_Lowercase` 附加属性。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符（例如增补平面的 Deseret 小写字母），用 `int` 重载。
-
 ```java
 public static boolean isLowerCase(char character)
 public static boolean isLowerCase(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是小写字符。一个字符是小写字符，当且仅当 `Character.getType` 返回的一般类别是 `LOWERCASE_LETTER`，或者它具有 Unicode 标准定义的 `Other_Lowercase` 附加属性。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符（例如增补平面的 Deseret 小写字母），用 `int` 重载。本方法只判断大小写属性，不做大小写转换。
 
 ## 参数
 
@@ -23,7 +25,7 @@ public static boolean isLowerCase(int codePoint)
 
 ## 返回值
 
-字符是小写字符时返回 `true`，否则返回 `false`。小写拉丁字母、`ß` 等返回 `true`；大写字母、数字和汉字返回 `false`。返回值是布尔值，不做大小写转换。
+字符是小写字符时返回 `true`，否则返回 `false`。小写拉丁字母、`ß` 等返回 `true`；大写字母、数字和汉字返回 `false`。
 
 ## 示例
 

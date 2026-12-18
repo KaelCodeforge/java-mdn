@@ -5,11 +5,13 @@ compat: java.util.Random#nextBoolean
 
 # nextBoolean()
 
-`Random` 的 **`nextBoolean`** 返回下一个伪随机、均匀分布的 `boolean` 值：`true` 与 `false` 以（近似）相等的概率产生。
-
 ```java
 public boolean nextBoolean()
 ```
+
+## 描述
+
+`Random` 的 **`nextBoolean`** 返回下一个伪随机、均匀分布的 `boolean` 值：`true` 与 `false` 以（近似）相等的概率产生。
 
 类 `Random` 的实现等价于 `next(1) != 0`。
 

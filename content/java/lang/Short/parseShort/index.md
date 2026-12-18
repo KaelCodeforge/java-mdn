@@ -5,12 +5,16 @@ compat: java.lang.Short#parseShort
 
 # parseShort()
 
-`Short` 的静态方法 **`parseShort`** 把字符串解析为有符号的 `short`：单参数版本按十进制，双参数版本按指定进制。
-
 ```java
 public static short parseShort(String string)
 public static short parseShort(String string, int radix)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`parseShort`** 把字符串解析为有符号的 `short`：单参数版本按十进制，双参数版本按指定进制；单参数版本等价于以进制 10 调用双参数版本。
+
+字符串除第一个字符可以是 ASCII 的 `-` 或 `+`（且此时字符串长度必须大于 1）外，其余字符都必须是该进制下的有效数字，否则抛出 `NumberFormatException`。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public static short parseShort(String string, int radix)
 
 ## 返回值
 
-返回 `short`。单参数版本等价于以进制 10 调用双参数版本。字符串除第一个字符可以是 ASCII 的 `-` 或 `+`（且此时字符串长度必须大于 1）外，其余字符都必须是该进制下的有效数字，否则抛异常。
+返回解析得到的 `short` 值。
 
 ## 异常
 

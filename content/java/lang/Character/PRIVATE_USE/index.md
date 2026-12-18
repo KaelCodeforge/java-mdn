@@ -5,11 +5,13 @@ compat: java.lang.Character#PRIVATE_USE
 
 # PRIVATE_USE
 
-`Character` 的 **`PRIVATE_USE`** 常量是 Unicode 通用类别「私用区」（Private Use）的类别值，固定为 `18`。
-
 ```java
 public static final byte PRIVATE_USE
 ```
+
+## 描述
+
+`Character` 的 **`PRIVATE_USE`** 常量是 Unicode 通用类别「私用区」（Private Use）的类别值，固定为 `18`。
 
 ## 字段值
 

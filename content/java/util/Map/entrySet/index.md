@@ -5,11 +5,13 @@ compat: java.util.Map#entrySet
 
 # entrySet()
 
-`Map` 的 **`entrySet`** 返回这个 map 中包含的映射的集合视图，元素是 `Map.Entry<K, V>`，同时访问键和值时用它。
-
 ```java
 public abstract Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`Map` 的 **`entrySet`** 返回这个 map 中包含的映射的集合视图，元素是 `Map.Entry<K, V>`，同时访问键和值时用它。
 
 返回的集合**由 map 支撑**：修改 map 会反映到集合里，修改集合也会反映到 map 里。如果在遍历这个集合的过程中修改了 map（通过迭代器自己的 `remove`，或通过迭代器返回的条目的 `setValue` 除外），遍历结果未定义。
 

@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#withInitial
 
 # withInitial()
 
-创建一个线程局部变量，它的初始值由传入的 `Supplier` 决定：每个线程第一次调用 {{Jref java.lang.ThreadLocal#get}} 时调用一次 `supplier.get()`，拿到属于自己的初始值。
-
 ```java
 public static ThreadLocal<S> withInitial(java.util.function.Supplier<? extends S> supplier)
 ```
+
+## 描述
+
+创建一个线程局部变量，它的初始值由传入的 `Supplier` 决定：每个线程第一次调用 {{Jref java.lang.ThreadLocal#get}} 时调用一次 `supplier.get()`，拿到属于自己的初始值。
 
 相比继承 `ThreadLocal` 再重写 `initialValue`，这个静态工厂方法写起来更简洁：它返回的实例内部在 `initialValue` 里委托给 supplier。supplier 是**按线程懒执行**的：没有线程读取就不会调用，每个线程各自首次读取时各调用一次。
 

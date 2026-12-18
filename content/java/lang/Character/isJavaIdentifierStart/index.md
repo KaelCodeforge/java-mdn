@@ -5,12 +5,14 @@ compat: java.lang.Character#isJavaIdentifierStart
 
 # isJavaIdentifierStart()
 
-判断指定字符能否作为 Java 标识符的首字符。当且仅当满足下列任一条件时可以：`isLetter(ch)` 返回 `true`；`getType(ch)` 返回 `LETTER_NUMBER`；字符是货币符号（如 `'$'`）；字符是连接标点（如 `'_'`）。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isJavaIdentifierStart(char character)
 public static boolean isJavaIdentifierStart(int codePoint)
 ```
+
+## 描述
+
+判断指定字符能否作为 Java 标识符的首字符。当且仅当满足下列任一条件时可以：`isLetter(ch)` 返回 `true`；`getType(ch)` 返回 `LETTER_NUMBER`；字符是货币符号（如 `'$'`）；字符是连接标点（如 `'_'`）。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

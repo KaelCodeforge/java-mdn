@@ -5,11 +5,15 @@ compat: java.util.ResourceBundle#getObject
 
 # getObject()
 
-`ResourceBundle` 的 **`getObject`** 方法按键从本资源包或它的祖先资源包中取出对象。它先调用本包的 {{Jref java.util.ResourceBundle#handleGetObject}}，拿不到且存在父包时再递归调用父包的 `getObject`，仍然拿不到就抛出 `MissingResourceException`。
-
 ```java
 public final Object getObject(String key)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`getObject`** 方法按键从本资源包或它的祖先资源包中取出对象。它先调用本包的 {{Jref java.util.ResourceBundle#handleGetObject}}，拿不到且存在父包时再递归调用父包的 `getObject`，仍然拿不到就抛出 `MissingResourceException`。
+
+`getObject` 查找时遵循子包优先：只要本包的 `handleGetObject` 返回非 `null`，就不会再去父包找。`MissingResourceException` 携带出错的类名（`getClassName()`）和键（`getKey()`），方便定位是哪个包的哪个键缺失。如果只需要字符串或字符串数组，可以直接用 {{Jref java.util.ResourceBundle#getString}}、{{Jref java.util.ResourceBundle#getStringArray}}。
 
 ## 参数
 
@@ -28,10 +32,6 @@ public final Object getObject(String key)
 |---|---|
 | `key` 为 `null` | `NullPointerException` |
 | 本包和所有父包都找不到该键（`handleGetObject` 返回 `null`） | `MissingResourceException` |
-
-## 说明
-
-`getObject` 查找时遵循子包优先：只要本包的 `handleGetObject` 返回非 `null`，就不会再去父包找。`MissingResourceException` 携带出错的类名（`getClassName()`）和键（`getKey()`），方便定位是哪个包的哪个键缺失。如果只需要字符串或字符串数组，可以直接用 {{Jref java.util.ResourceBundle#getString}}、{{Jref java.util.ResourceBundle#getStringArray}}。
 
 ## 示例
 

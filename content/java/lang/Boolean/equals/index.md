@@ -5,11 +5,13 @@ compat: java.lang.Boolean#equals
 
 # equals()
 
-`equals(Object)` 判断当前 `Boolean` 对象与指定对象是否表示相同的布尔值：当且仅当参数非 `null`、是 `Boolean` 对象且两者的 `booleanValue()` 相等时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`equals(Object)` 判断当前 `Boolean` 对象与指定对象是否表示相同的布尔值：当且仅当参数非 `null`、是 `Boolean` 对象且两者的 `booleanValue()` 相等时返回 `true`。
 
 ## 参数
 

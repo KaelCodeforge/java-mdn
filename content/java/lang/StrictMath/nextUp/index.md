@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#nextUp
 
 # nextUp()
 
-`StrictMath` 的 **`nextUp`** 返回朝正无穷方向、与参数相邻的下一个浮点数（即略大的那个）。
-
 ```java
 public static double nextUp(double value)
 public static float nextUp(float value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`nextUp`** 返回朝正无穷方向、与参数相邻的下一个浮点数（即略大的那个）。
 
 语义上等价于 `nextAfter(value, POSITIVE_INFINITY)`，但实现可能比等价的 `nextAfter` 调用更快。
 

@@ -5,15 +5,17 @@ compat: java.util.ArrayDeque#remove
 
 # remove()
 
-`ArrayDeque` 的 **`remove`** 有两个重载：
-
-- `remove()` 取出并移除 deque 所表示队列的队头元素，等价于 `removeFirst()`。它与 `poll()` 的唯一区别是：deque 为空时它抛异常，而 `poll()` 返回 `null`。
-- `remove(Object)` 从 deque 中移除指定元素的一个实例。若 deque 不包含它则不变；更正式地说，移除第一个满足 `object.equals(e)` 的元素 `e`（若存在），返回 deque 是否包含该元素（等价于是否因本次调用而改变）。它等价于 `removeFirstOccurrence(Object)`。
-
 ```java
 public E remove()
 public boolean remove(Object object)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`remove`** 有两个重载：
+
+- `remove()` 取出并移除 deque 所表示队列的队头元素，等价于 `removeFirst()`。它与 `poll()` 的唯一区别是：deque 为空时它抛异常，而 `poll()` 返回 `null`。
+- `remove(Object)` 从 deque 中移除指定元素的一个实例。若 deque 不包含它则不变；更正式地说，移除第一个满足 `object.equals(e)` 的元素 `e`（若存在），返回 deque 是否包含该元素（等价于是否因本次调用而改变）。它等价于 `removeFirstOccurrence(Object)`。
 
 ## 参数
 

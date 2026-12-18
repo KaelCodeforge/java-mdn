@@ -5,11 +5,21 @@ compat: java.lang.Float#parseFloat
 
 # parseFloat()
 
-`Float` 的静态方法 **`parseFloat(String)`** 把字符串解析成原始类型 `float`，解析规则与 `Float.valueOf(String)` 相同，只是不装箱成 `Float` 对象。
-
 ```java
 public static float parseFloat(String string)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`parseFloat(String)`** 把字符串解析成原始类型 `float`，解析规则与 `Float.valueOf(String)` 相同，只是不装箱成 `Float` 对象。具体规则：
+
+- 字符串首尾的空白按 `String.trim` 的方式去掉（ASCII 空格和控制字符），中间不允许有多余字符；
+- 接受 `NaN`、`Infinity`、带符号的十进制浮点字面量、十六进制浮点字面量（如 `0x1.8p1`）以及带符号的整数；
+- 末尾的 `f`、`F`、`d`、`D` 类型后缀不影响结果数值；
+- 数字之间不接受下划线；
+- 按 IEEE 754 就近舍入规则转换成 `float`，保留零的符号；数值过大时舍入成正或负无穷大，过小时舍入成带符号的零。
+
+返回的是原始 `float`，不会抛受检异常；解析失败时抛出运行时异常，见下表。
 
 ## 参数
 
@@ -20,15 +30,7 @@ public static float parseFloat(String string)
 
 ## 返回值
 
-返回字符串所表示的 `float` 值。解析细节：
-
-- 字符串首尾的空白按 `String.trim` 的方式去掉（ASCII 空格和控制字符），中间不允许有多余字符；
-- 接受 `NaN`、`Infinity`、带符号的十进制浮点字面量、十六进制浮点字面量（如 `0x1.8p1`）以及带符号的整数；
-- 末尾的 `f`、`F`、`d`、`D` 类型后缀不影响结果数值；
-- 数字之间不接受下划线；
-- 按 IEEE 754 就近舍入规则转换成 `float`，保留零的符号；数值过大时舍入成正或负无穷大，过小时舍入成带符号的零。
-
-返回的是原始 `float`，不会抛受检异常；解析失败时抛出运行时异常，见下表。
+返回字符串所表示的 `float` 值（原始类型，不是 `Float` 对象）。
 
 ## 异常
 

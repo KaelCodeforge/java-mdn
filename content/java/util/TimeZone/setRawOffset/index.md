@@ -5,11 +5,13 @@ compat: java.util.TimeZone#setRawOffset
 
 # setRawOffset()
 
-`TimeZone` 的 **`setRawOffset`** 设置该时区相对 GMT 的基础偏移量（标准时间偏移），是加到 UTC 上得到本地时间所需的值。
-
 ```java
 public abstract void setRawOffset(int offsetMillis)
 ```
+
+## 描述
+
+`TimeZone` 的 **`setRawOffset`** 设置该时区相对 GMT 的基础偏移量（标准时间偏移），是加到 UTC 上得到本地时间所需的值。
 
 它是抽象方法，由子类实现。如果底层实现支持历史 GMT 偏移变化，设置的偏移会被当作最新的 GMT 偏移，并用它与已知最新值的差去调整所有历史偏移。同样，因为 `TimeZone` 可变，修改前建议先 {{Jref java.util.TimeZone#clone}}。
 

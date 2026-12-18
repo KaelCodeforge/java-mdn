@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedSortedMap
 
 # synchronizedSortedMap()
 
-`Collections.synchronizedSortedMap` 返回一个由指定有序映射支持的**同步（线程安全）有序映射**视图。为了保证金访问是串行的，对底层有序映射的**所有**访问都必须通过返回的有序映射（或它的视图）进行。
-
 ```java
 public static SortedMap<K, V> synchronizedSortedMap(java.util.SortedMap<K, V> map)
 ```
+
+## 描述
+
+`Collections.synchronizedSortedMap` 返回一个由指定有序映射支持的**同步（线程安全）有序映射**视图。为了保证金访问是串行的，对底层有序映射的**所有**访问都必须通过返回的有序映射（或它的视图）进行。
 
 它保留 `SortedMap` 的有序方法（`firstKey`、`lastKey`、`subMap`、`headMap`、`tailMap`、`comparator`），并给每次访问加上同一把锁。
 

@@ -5,12 +5,14 @@ compat: java.lang.Long#parseUnsignedLong
 
 # parseUnsignedLong()
 
-把字符串解析成无符号的 `long`，两个重载：纯十进制版本和显式指定进制的版本。无符号整数把通常与负数关联的位模式解释为大于 `Long.MAX_VALUE` 的正数，因此范围可以到 2^64 - 1。
-
 ```java
 public static long parseUnsignedLong(String string)
 public static long parseUnsignedLong(String string, int radix)
 ```
+
+## 描述
+
+把字符串解析成无符号的 `long`，两个重载：纯十进制版本和显式指定进制的版本。无符号整数把通常与负数关联的位模式解释为大于 `Long.MAX_VALUE` 的正数，因此范围可以到 2^64 - 1。
 
 解析规则：
 

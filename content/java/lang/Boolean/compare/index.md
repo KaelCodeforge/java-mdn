@@ -5,11 +5,13 @@ compat: java.lang.Boolean#compare
 
 # compare()
 
-`compare(boolean, boolean)` 比较两个基本类型 `boolean` 值的大小，定义 `false` 小于 `true`。返回结果与 `Boolean.valueOf(value).compareTo(Boolean.valueOf(other))` 完全一致，适合在排序或比较器里直接使用，免去装箱。
-
 ```java
 public static int compare(boolean value, boolean other)
 ```
+
+## 描述
+
+`compare(boolean, boolean)` 比较两个基本类型 `boolean` 值的大小，定义 `false` 小于 `true`。返回结果与 `Boolean.valueOf(value).compareTo(Boolean.valueOf(other))` 完全一致，适合在排序或比较器里直接使用，免去装箱。
 
 ## 参数
 

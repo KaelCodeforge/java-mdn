@@ -5,11 +5,15 @@ compat: java.util.stream.LongStream#mapToObj
 
 # mapToObj()
 
-`mapToObj` 返回一个对象值的结果流 `Stream<U>`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作，也是把原始类型流转换为引用类型流的途径。
-
 ```java
 public abstract Stream<U> mapToObj(java.util.function.LongFunction<? extends U> mapper)
 ```
+
+## 描述
+
+`mapToObj` 返回一个对象值的结果流 `Stream<U>`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作，也是把原始类型流转换为引用类型流的途径。
+
+类型参数 `U` 是新流的元素类型，由映射函数的返回类型确定；`mapper` 可以返回 `U` 的任意子类型。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract Stream<U> mapToObj(java.util.function.LongFunction<? extends U> 
 ## 返回值
 
 返回一个新的 `Stream<U>`，元素个数和顺序与原流一致，元素类型是映射函数返回的对象类型 `U`。原流不会被修改。
-
-类型参数 `U` 是新流的元素类型，由映射函数的返回类型确定；`mapper` 可以返回 `U` 的任意子类型。
 
 ## 示例
 

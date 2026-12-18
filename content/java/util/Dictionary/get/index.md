@@ -5,11 +5,13 @@ compat: java.util.Dictionary#get
 
 # get()
 
-`Dictionary` 的 **`get(Object key)`** 返回这个字典中键 `key` 所映射到的值。按通用契约，如果字典里存在这个键的条目，就返回关联的值；否则返回 `null`。
-
 ```java
 public abstract V get(Object key)
 ```
+
+## 描述
+
+`Dictionary` 的 **`get(Object key)`** 返回这个字典中键 `key` 所映射到的值。按通用契约，如果字典里存在这个键的条目，就返回关联的值；否则返回 `null`。
 
 由于 `Dictionary` 约定键和值都不能为 `null`，返回 `null` 就表示这个键没有映射。
 

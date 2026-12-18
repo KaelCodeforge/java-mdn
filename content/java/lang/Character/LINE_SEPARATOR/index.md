@@ -5,11 +5,13 @@ compat: java.lang.Character#LINE_SEPARATOR
 
 # LINE_SEPARATOR
 
-Unicode 通用类别 `Zl`（Line Separator，行分隔符）的类别常量。行分隔符 U+2028 属于这一类，`Character.getType('\u2028')` 返回这个值。
-
 ```java
 public static final byte LINE_SEPARATOR
 ```
+
+## 描述
+
+Unicode 通用类别 `Zl`（Line Separator，行分隔符）的类别常量。行分隔符 U+2028 属于这一类，`Character.getType('\u2028')` 返回这个值。
 
 ## 字段值
 

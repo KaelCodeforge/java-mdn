@@ -5,12 +5,14 @@ compat: java.lang.Thread#sleep
 
 # sleep()
 
-使当前正在执行的线程睡眠（暂时停止执行）指定的毫秒数；带纳秒的重载再额外睡眠指定的纳秒数。实际睡眠时长受系统定时器和调度器的精度与准确性影响。线程在睡眠期间**不会**释放已经持有的任何监视器锁。
-
 ```java
 public static void sleep(long milliseconds)
 public static void sleep(long milliseconds, int nanoseconds)
 ```
+
+## 描述
+
+使当前正在执行的线程睡眠（暂时停止执行）指定的毫秒数；带纳秒的重载再额外睡眠指定的纳秒数。实际睡眠时长受系统定时器和调度器的精度与准确性影响。线程在睡眠期间**不会**释放已经持有的任何监视器锁。
 
 ## 参数
 

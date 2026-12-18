@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#AbstractQueue
 
 # AbstractQueue(...)
 
-供子类使用的受保护构造器。子类构造器会隐式或显式地通过 `super()` 调用它，完成队列骨架的初始化。
-
 ```java
 protected AbstractQueue()
 ```
+
+## 描述
+
+供子类使用的受保护构造器。子类构造器会隐式或显式地通过 `super()` 调用它，完成队列骨架的初始化。
 
 `AbstractQueue` 是抽象类，不能直接 `new`；这个构造器是 `protected` 的，只有继承它的子类能调用。构造器本身不做额外工作，子类需要自己维护存储结构并实现 `offer`、`peek`、`poll`、`size`、`iterator`。
 

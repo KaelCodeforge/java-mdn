@@ -5,11 +5,13 @@ compat: java.util.Map#containsValue
 
 # containsValue()
 
-`Map` 的 **`containsValue`** 判断这个 map 是否把一个或多个键映射到指定值。形式化地说，当且仅当存在至少一个映射到值 `v` 且满足 `(value==null ? v==null : value.equals(v))` 时返回 `true`。
-
 ```java
 public abstract boolean containsValue(Object value)
 ```
+
+## 描述
+
+`Map` 的 **`containsValue`** 判断这个 map 是否把一个或多个键映射到指定值。形式化地说，当且仅当存在至少一个映射到值 `v` 且满足 `(value==null ? v==null : value.equals(v))` 时返回 `true`。
 
 对大多数 `Map` 实现来说，这个操作的时间复杂度与 map 的大小成线性关系：它必须逐一检查条目的值，因为没有像键那样的哈希索引可用。
 

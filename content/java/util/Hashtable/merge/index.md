@@ -5,11 +5,13 @@ compat: java.util.Hashtable#merge
 
 # merge()
 
-`Hashtable` 的 **`merge(K key, V value, BiFunction remappingFunction)`** 方法在指定键尚未关联值或关联 `null` 时，把它关联到给定的非 `null` 值；否则用给定的重映射函数计算新值来替换现有值，如果计算结果为 `null` 则删除该映射。
-
 ```java
 public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`Hashtable` 的 **`merge(K key, V value, BiFunction remappingFunction)`** 方法在指定键尚未关联值或关联 `null` 时，把它关联到给定的非 `null` 值；否则用给定的重映射函数计算新值来替换现有值，如果计算结果为 `null` 则删除该映射。
 
 这个方法适合把多个值合并到同一个键上，例如把字符串拼接起来：`map.merge(key, msg, String::concat)`。
 

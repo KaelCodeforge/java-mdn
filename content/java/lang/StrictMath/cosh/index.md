@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#cosh
 
 # cosh()
 
-`StrictMath.cosh` 返回一个 `double` 值的双曲余弦值，定义为 `(eˣ + e⁻ˣ) / 2`。
-
 ```java
 public static double cosh(double value)
 ```
+
+## 描述
+
+`StrictMath.cosh` 返回一个 `double` 值的双曲余弦值，定义为 `(eˣ + e⁻ˣ) / 2`。
 
 双曲余弦是偶函数，所以 `cosh(-x)` 与 `cosh(x)` 相等；它的最小值是 `1.0`，在 `x = 0` 时取得。
 

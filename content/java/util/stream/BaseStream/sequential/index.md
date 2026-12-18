@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#sequential
 
 # sequential()
 
-`BaseStream` 的 **`sequential()`** 返回一条等价的顺序流；若执行终结操作，处理会按单线程顺序进行。
-
 ```java
 public abstract S sequential()
 ```
+
+## 描述
+
+`BaseStream` 的 **`sequential()`** 返回一条等价的顺序流；若执行终结操作，处理会按单线程顺序进行。
 
 这是**中间操作**，只改变后续执行模式，不会立刻开始计算。规范允许它返回流自身：可能因为流本来就是顺序的，也可能因为底层流的状态被直接改成了顺序。默认创建的流都是顺序的，只有在调用过 [`parallel()`](../parallel/index.md) 或从并行数据源获取之后，才需要用它切回顺序模式。
 

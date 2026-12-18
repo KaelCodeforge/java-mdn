@@ -5,8 +5,6 @@ compat: java.util.Arrays#binarySearch
 
 # binarySearch()
 
-`Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出「应该插在哪儿」。
-
 ```java
 public static int binarySearch(int[] array, int key)
 public static int binarySearch(int[] array, int fromIndex, int toIndex, int key)
@@ -14,7 +12,21 @@ public static int binarySearch(T[] array, T key, Comparator<? super T> comparato
 public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Comparator<? super T> comparator)
 ```
 
+## 描述
+
+`Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出「应该插在哪儿」。
+
 共 18 个重载：7 个基本类型 + `Object[]` 的「全数组版 / 区间版」，泛型 `Comparator` 版 2 个，都是 18 个签名里的一员。
+
+为什么不用 `-1` 表示找不到？因为 `-1` 会和「找到了，下标是 -1」混淆——下标本来非负，用 `-1` 就浪费了负数区间的信息。
+
+几个必须注意的边界：
+
+- **数组里有多个相同值时，返回哪一个不确定**。要拿第一个或最后一个，得自己往两边走。
+- **对无序数组调用不会报错，只会给出错误答案**。`binarySearch` 不做排序检查，这是它快的代价。
+- **基本类型与 `Object[]` 的比较规则不同**：`double[]` / `float[]` 里所有 `NaN` 视为相等且比任何数都大，`0.0` 与 `-0.0` 视为相等；`Object[]` 走 `compareTo`。
+- **`Comparator` 版允许查找 `null`**（交给比较器判断），自然顺序版遇到 `null` 元素会在比较时抛 `NullPointerException`。
+- 区间版：`fromIndex > toIndex` 抛 `IllegalArgumentException`，越界抛 `ArrayIndexOutOfBoundsException`。
 
 ## 参数
 
@@ -31,9 +43,7 @@ public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Com
 
 ## 返回值
 
-找到时返回该元素的下标（`int`，非负）；找不到时返回 `-(插入点) - 1`。这里的**插入点**是"第一个大于 `key` 的元素的下标"，如果所有元素都小于 `key`，插入点就是 `a.length`。
-
-为什么不用 `-1` 表示找不到？因为 `-1` 会和「找到了，下标是 -1」混淆——下标本来非负，但用 `-1` 就浪费了负数区间的信息。现在的编码让返回值满足一条铁律：
+找到时返回该元素的下标（`int`，非负）；找不到时返回 `-(插入点) - 1`。这里的**插入点**是"第一个大于 `key` 的元素的下标"，如果所有元素都小于 `key`，插入点就是 `a.length`。返回值满足：
 
 > 返回值 `>= 0` 当且仅当找到了。
 
@@ -44,14 +54,6 @@ public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Com
 | `>= 0` | 找到，`a[返回值] == key` | —— |
 | `-1` | 没找到，插入点是 0（比所有元素都小） | `-(-1) - 1 = 0` |
 | `-n` | 没找到，插入点是 `n - 1` | `-(-n) - 1 = n - 1` |
-
-几个必须注意的边界：
-
-- **数组里有多个相同值时，返回哪一个不确定**。要拿第一个或最后一个，得自己往两边走。
-- **对无序数组调用不会报错，只会给出错误答案**。`binarySearch` 不做排序检查，这是它快的代价。
-- **基本类型与 `Object[]` 的比较规则不同**：`double[]` / `float[]` 里所有 `NaN` 视为相等且比任何数都大，`0.0` 与 `-0.0` 视为相等；`Object[]` 走 `compareTo`。
-- **`Comparator` 版允许查找 `null`**（交给比较器判断），自然顺序版遇到 `null` 元素会在比较时抛 `NullPointerException`。
-- 区间版：`fromIndex > toIndex` 抛 `IllegalArgumentException`，越界抛 `ArrayIndexOutOfBoundsException`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getSystemClassLoader
 
 # getSystemClassLoader()
 
-`ClassLoader` 的 **`getSystemClassLoader`** 返回用于委派的系统类加载器。它是新建 `ClassLoader` 实例的默认父加载器，通常也是启动应用的类加载器。
-
 ```java
 public static ClassLoader getSystemClassLoader()
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getSystemClassLoader`** 返回用于委派的系统类加载器。它是新建 `ClassLoader` 实例的默认父加载器，通常也是启动应用的类加载器。
 
 运行时启动序列很早就首次调用该方法，此时它会创建系统类加载器，并把它设为调用线程的上下文类加载器。默认的系统类加载器是实现相关的本类实例。
 

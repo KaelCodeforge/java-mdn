@@ -5,13 +5,15 @@ compat: java.util.Calendar#getDisplayNames
 
 # getDisplayNames()
 
-返回一个 `Map`，包含给定 `style` 与 `locale` 下日历字段 `field` 的全部名称及其对应的字段值。例如，如果本 `Calendar` 是 `GregorianCalendar`，在英文地区的短样式下，返回的映射包含 `"Jan"` 到 {{Jref java.util.Calendar#JANUARY}}、`"Feb"` 到 {{Jref java.util.Calendar#FEBRUARY}} 等条目。
-
-窄名（narrow name）可能使用单个字符而不唯一，例如 `"S"` 同时表示 Sunday 和 Saturday；这种情况下，有歧义的窄名不会放入返回的 `Map`。本方法还可能参考其他日历字段的值来确定一组名称，例如历法为阴阳历时，如果 {{Jref java.util.Calendar#YEAR}} 指定的年份有闰月，返回的月份名会包含闰月名，并把月份名映射到该年份对应的字段值。默认实现支持 `DateFormatSymbols` 中包含的名称，例如 `field` 为 {{Jref java.util.Calendar#MONTH}} 且 `style` 为 {{Jref java.util.Calendar#ALL_STYLES}} 时，返回的 `Map` 包含 `getShortMonths()` 与 `getMonths()` 返回的全部字符串。
-
 ```java
 public Map<String, Integer> getDisplayNames(int field, int style, java.util.Locale locale)
 ```
+
+## 描述
+
+返回一个 `Map`，包含给定 `style` 与 `locale` 下日历字段 `field` 的全部名称及其对应的字段值。例如，如果本 `Calendar` 是 `GregorianCalendar`，在英文地区的短样式下，返回的映射包含 `"Jan"` 到 {{Jref java.util.Calendar#JANUARY}}、`"Feb"` 到 {{Jref java.util.Calendar#FEBRUARY}} 等条目。
+
+窄名（narrow name）可能使用单个字符而不唯一，例如 `"S"` 同时表示 Sunday 和 Saturday；这种情况下，有歧义的窄名不会放入返回的 `Map`。本方法还可能参考其他日历字段的值来确定一组名称，例如历法为阴阳历时，如果 {{Jref java.util.Calendar#YEAR}} 指定的年份有闰月，返回的月份名会包含闰月名，并把月份名映射到该年份对应的字段值。默认实现支持 `DateFormatSymbols` 中包含的名称，例如 `field` 为 {{Jref java.util.Calendar#MONTH}} 且 `style` 为 {{Jref java.util.Calendar#ALL_STYLES}} 时，返回的 `Map` 包含 `getShortMonths()` 与 `getMonths()` 返回的全部字符串。
 
 ## 参数
 

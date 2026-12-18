@@ -5,11 +5,13 @@ compat: java.util.Locale#ENGLISH
 
 # ENGLISH
 
-`Locale.ENGLISH` 是表示英语的 `Locale` 常量，相当于 `new Locale("en")`：语言为 `en`，国家（地区）为空字符串，`toString()` 得到 `en`。
-
 ```java
 public static final Locale ENGLISH
 ```
+
+## 描述
+
+`Locale.ENGLISH` 是表示英语的 `Locale` 常量，相当于 `new Locale("en")`：语言为 `en`，国家（地区）为空字符串，`toString()` 得到 `en`。
 
 它是构造只关心语言、不关心地区的区域时最直接的写法，例如格式化英文名称、指定英文语言资源。
 

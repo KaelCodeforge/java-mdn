@@ -5,11 +5,13 @@ compat: java.util.Currency#toString
 
 # toString()
 
-`Currency` 的 **`toString()`** 返回这个货币的 ISO 4217 货币代码。它覆写了 `Object.toString`，结果与 {{Jref java.util.Currency#getCurrencyCode}} 完全一致。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Currency` 的 **`toString()`** 返回这个货币的 ISO 4217 货币代码。它覆写了 `Object.toString`，结果与 {{Jref java.util.Currency#getCurrencyCode}} 完全一致。
 
 正因如此，把 `Currency` 直接拼进字符串或交给 `println` 打印时，看到的就是诸如 `USD`、`EUR` 的三字母代码。
 

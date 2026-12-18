@@ -5,11 +5,13 @@ compat: java.util.Calendar#clone
 
 # clone()
 
-创建并返回本对象的一个副本。`Calendar` 覆写了 `Object.clone()`，会复制内部的字段数组、设置标记数组和时区对象，使副本与原对象各自独立；修改副本的字段或时间不会影响原对象。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+创建并返回本对象的一个副本。`Calendar` 覆写了 `Object.clone()`，会复制内部的字段数组、设置标记数组和时区对象，使副本与原对象各自独立；修改副本的字段或时间不会影响原对象。
 
 ## 返回值
 

@@ -5,13 +5,15 @@ compat: java.util.Comparator#thenComparing
 
 # thenComparing()
 
-`Comparator` 的 **`thenComparing`** 方法返回一个字典序比较器：先按当前比较器比较，如果结果为 `0`（当前比较器认为两者相等），再用传入的比较器（或按键提取函数生成的比较器）决定顺序。多级排序就是靠它一档一档串起来的。
-
 ```java
 public Comparator<T> thenComparing(java.util.Comparator<? super T> other)
 public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U> keyExtractor)
 public Comparator<T> thenComparing(java.util.function.Function<? super T, ? extends U> keyExtractor, java.util.Comparator<? super U> keyComparator)
 ```
+
+## 描述
+
+`Comparator` 的 **`thenComparing`** 方法返回一个字典序比较器：先按当前比较器比较，如果结果为 `0`（当前比较器认为两者相等），再用传入的比较器（或按键提取函数生成的比较器）决定顺序。多级排序就是靠它一档一档串起来的。三种重载都**不会修改**当前比较器，而是返回一个新的组合比较器；如果传入的比较器（以及函数）可序列化，返回的比较器也可序列化。
 
 ## 参数
 
@@ -31,8 +33,6 @@ public Comparator<T> thenComparing(java.util.function.Function<? super T, ? exte
 - `thenComparing(Comparator)`：先比当前比较器，相等时用 `other` 比。
 - `thenComparing(Function)`：先比当前比较器，相等时用提取出的 `Comparable` 键按自然顺序比。
 - `thenComparing(Function, Comparator)`：先比当前比较器，相等时用 `keyComparator` 比较提取出的键。
-
-三种重载都**不会修改**当前比较器，而是返回一个新的组合比较器；如果传入的比较器（以及函数）可序列化，返回的比较器也可序列化。
 
 ## 异常
 

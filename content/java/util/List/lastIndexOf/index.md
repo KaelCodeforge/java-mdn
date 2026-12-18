@@ -5,11 +5,15 @@ compat: java.util.List#lastIndexOf
 
 # lastIndexOf()
 
-`List` 的 **`lastIndexOf(Object)`** 从后往前查找指定元素，返回它最后一次出现的下标；找不到返回 `-1`。
-
 ```java
 public abstract int lastIndexOf(Object object)
 ```
+
+## 描述
+
+`List` 的 **`lastIndexOf(Object)`** 从后往前查找指定元素，返回它最后一次出现的下标；找不到返回 `-1`。
+
+和 {{Jref java.util.List#indexOf}} 一样，多数实现做的是线性扫描，对大型列表频繁调用要留意性能。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract int lastIndexOf(Object object)
 ## 返回值
 
 返回 `int`：指定元素最后一次出现的下标（从 `0` 开始），列表不包含该元素时返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最大下标 `i`；没有这样的下标就返回 `-1`。比较用 `equals`，`null` 用引用相等判断。
-
-和 {{Jref java.util.List#indexOf}} 一样，多数实现做的是线性扫描，对大型列表频繁调用要留意性能。
 
 ## 异常
 

@@ -5,22 +5,13 @@ compat: java.lang.String#transform
 
 # transform()
 
-`String` 的 **`transform(Function)`** 把本字符串交给给定函数处理，返回函数的结果。语义就是 `function.apply(this)`，价值在于写法能挂在链式调用的中间。
-
 ```java
 public <R> R transform(Function<? super String, ? extends R> function)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>function</code></dt>
-<dd>接收本字符串、返回结果的函数。不能为 <code>null</code>，否则抛 <code>NullPointerException</code>。</dd>
-</dl>
-
-## 返回值
-
-`function.apply(this)` 的结果，类型由函数决定（`R`）。函数返回 `String` 就得到 `String`，返回 `Integer` 就是 `Integer`。
+`String` 的 **`transform(Function)`** 把本字符串交给给定函数处理，返回函数的结果。语义就是 `function.apply(this)`，价值在于写法能挂在链式调用的中间。
 
 它存在的唯一理由是**链式调用的位置**。`s.strip().toLowerCase()` 里每一步都得是 `String` 自己的方法，中间想插一段自己的处理就没地方放；`transform` 提供一条通道：
 
@@ -33,6 +24,17 @@ public <R> R transform(Function<? super String, ? extends R> function)
 直接调函数即可：`function.apply(s)`、`strip(s)` 语义完全一样，`transform` 只省掉一次重新开括号。因为参数类型就是 `Function`，方法引用能用的地方它都能用。
 
 一句话结论：不是必需的能力，是写法上的便利；读别人代码时知道它等于 `function.apply(this)` 就够了。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>function</code></dt>
+<dd>接收本字符串、返回结果的函数。不能为 <code>null</code>，否则抛 <code>NullPointerException</code>。</dd>
+</dl>
+
+## 返回值
+
+`function.apply(this)` 的结果，类型由函数决定（`R`）。函数返回 `String` 就得到 `String`，返回 `Integer` 就是 `Integer`。函数返回 `null` 时返回 `null`；不做任何加工，也不包装异常。
 
 ## 示例
 

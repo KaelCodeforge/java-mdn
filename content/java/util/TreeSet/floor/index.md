@@ -5,11 +5,13 @@ compat: java.util.TreeSet#floor
 
 # floor()
 
-`TreeSet` 的 **`floor`** 返回集合中**小于或等于**给定元素的最大元素（「地板」）；集合里没有这样的元素时返回 `null`。它只查找，不修改集合。
-
 ```java
 public E floor(E element)
 ```
+
+## 描述
+
+`TreeSet` 的 **`floor`** 返回集合中**小于或等于**给定元素的最大元素（「地板」）；集合里没有这样的元素时返回 `null`。它只查找，不修改集合。
 
 ## 参数
 

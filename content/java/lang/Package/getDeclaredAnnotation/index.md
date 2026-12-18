@@ -5,11 +5,13 @@ compat: java.lang.Package#getDeclaredAnnotation
 
 # getDeclaredAnnotation()
 
-返回**直接出现在**这个包上的指定类型注解，没有则返回 `null`。`Package` 实现了 `AnnotatedElement`，包上的注解来自同包的 `package-info` 类，本方法委托给 `package-info` 类的 `getDeclaredAnnotation`。
-
 ```java
 public A getDeclaredAnnotation(Class<A> annotationClass)
 ```
+
+## 描述
+
+返回**直接出现在**这个包上的指定类型注解，没有则返回 `null`。`Package` 实现了 `AnnotatedElement`，包上的注解来自同包的 `package-info` 类，本方法委托给 `package-info` 类的 `getDeclaredAnnotation`。
 
 它只认“直接出现”的注解：可重复注解如果写了多次、被编译器包进容器注解，对被重复的那个注解类型来说它只是“间接出现”，本方法返回 `null`。对包而言不存在继承过来的注解，所以结果通常与 `getAnnotation` 一致。
 

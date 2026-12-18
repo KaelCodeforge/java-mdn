@@ -5,11 +5,13 @@ compat: java.lang.Double#POSITIVE_INFINITY
 
 # POSITIVE_INFINITY
 
-`Double.POSITIVE_INFINITY` 是 `double` 类型的**正无穷大**常量，等于 `1.0 / 0.0`，也等于 `Double.longBitsToDouble(0x7ff0000000000000L)`。
-
 ```java
 public static final double POSITIVE_INFINITY
 ```
+
+## 描述
+
+`Double.POSITIVE_INFINITY` 是 `double` 类型的**正无穷大**常量，等于 `1.0 / 0.0`，也等于 `Double.longBitsToDouble(0x7ff0000000000000L)`。
 
 当正数运算结果超出 `MAX_VALUE` 能表示的范围时（例如 `Double.MAX_VALUE * 2`），按 IEEE 754 规则溢出为正无穷。它比任何有限 `double` 都大；`Double.isInfinite(x)` 对它为 `true`，`Double.isNaN(x)` 为 `false`。注意 `0.0 / 0.0` 的结果不是无穷而是 `NaN`。
 

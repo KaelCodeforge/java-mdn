@@ -5,11 +5,13 @@ compat: java.util.Optional#map
 
 # map()
 
-`Optional` 的 **`map`** 在有值时对值应用映射函数；映射结果非 `null` 就返回包装该结果的 `Optional`，否则返回空的 `Optional`。
-
 ```java
 public Optional<U> map(java.util.function.Function<? super T, ? extends U> mapper)
 ```
+
+## 描述
+
+`Optional` 的 **`map`** 在有值时对值应用映射函数；映射结果非 `null` 就返回包装该结果的 `Optional`，否则返回空的 `Optional`。
 
 它支持对 `Optional` 做后处理而不用显式判断有没有值，例如链式写法 `findFirst().map(...)`。没有值时直接返回空的 `Optional`，不会调用 `mapper`；有值时如果 `mapper` 返回 `null`，结果是空的 `Optional`。`mapper` 为 `null` 时无论有没有值都会抛 `NullPointerException`（参数校验在判断有无值之前完成）。
 

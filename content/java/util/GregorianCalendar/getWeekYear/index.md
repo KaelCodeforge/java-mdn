@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getWeekYear
 
 # getWeekYear()
 
-`GregorianCalendar` 的 **`getWeekYear`** 返回当前日历表示的 **week year**（周所属年份）。
-
 ```java
 public int getWeekYear()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getWeekYear`** 返回当前日历表示的 **week year**（周所属年份）。
 
 week year 与 `WEEK_OF_YEAR` 周期同步：一年中第 1 周到最大周数之间的每一周都属于同一个 week year，因此 week year 的起止日期与日历年 `YEAR` 可能相差一年。计算前会先调用 `Calendar.complete()`。
 

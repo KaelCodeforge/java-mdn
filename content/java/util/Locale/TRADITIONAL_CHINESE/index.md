@@ -5,11 +5,13 @@ compat: java.util.Locale#TRADITIONAL_CHINESE
 
 # TRADITIONAL_CHINESE
 
-`Locale.TRADITIONAL_CHINESE` 是**繁体中文（台湾）**区域的常量，等价于 `new Locale("zh", "TW")`，toString 为 `zh_TW`。
-
 ```java
 public static final Locale TRADITIONAL_CHINESE
 ```
+
+## 描述
+
+`Locale.TRADITIONAL_CHINESE` 是**繁体中文（台湾）**区域的常量，等价于 `new Locale("zh", "TW")`，toString 为 `zh_TW`。
 
 ## 字段值
 

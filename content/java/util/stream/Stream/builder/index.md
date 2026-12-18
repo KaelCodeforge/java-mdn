@@ -5,15 +5,19 @@ compat: java.util.stream.Stream#builder
 
 # builder()
 
-`Stream` 的静态方法 **`builder()`** 创建一个新的 `Stream.Builder<T>`。当元素需要逐个计算或按条件添加、事先无法用集合或数组一次性给出时，先用构建器累积元素，再调用 `build()` 生成流。
-
 ```java
 public static Stream.Builder<T> builder()
 ```
 
+## 描述
+
+`Stream` 的静态方法 **`builder()`** 创建一个新的 `Stream.Builder<T>`。当元素需要逐个计算或按条件添加、事先无法用集合或数组一次性给出时，先用构建器累积元素，再调用 `build()` 生成流。
+
+类型参数通常由调用处的目标类型或显式类型实参（如 `Stream.<String>builder()`）确定。对同一个构建器调用 `build()` 之后，再调用 `add`、`accept` 或 `build` 都会抛 `IllegalStateException`。
+
 ## 返回值
 
-返回一个新的、处于构建阶段的 `Stream.Builder<T>`，初始不含元素。类型参数通常由调用处的目标类型或显式类型实参（如 `Stream.<String>builder()`）确定。每次调用都返回彼此独立的构建器；对同一个构建器调用 `build()` 之后，再调用 `add`、`accept` 或 `build` 都会抛 `IllegalStateException`。
+返回一个新的、处于构建阶段的 `Stream.Builder<T>`，初始不含元素；每次调用都返回彼此独立的构建器。
 
 ## 示例
 

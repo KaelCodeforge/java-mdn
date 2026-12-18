@@ -5,14 +5,23 @@ compat: java.util.ArrayList#add
 
 # add()
 
-`ArrayList` 的 **`add`** 往列表里放一个元素：不带下标就是追加到末尾，带下标就是插进去、后面的元素依次后移一位。
-
 ```java
 public boolean add(E element)
 public void add(int index, E element)
 ```
 
+## 描述
+
+`ArrayList` 的 **`add`** 往列表里放一个元素：不带下标就是追加到末尾，带下标就是插进去、后面的元素依次后移一位。
+
 这是两个**不同签名**的重载，不是同一个方法换了返回值：`add(Object)` 是 `List` 接口要求的（必须返回 `boolean`，方便别的实现拒绝插入），`add(int, Object)` 没有返回值。`ArrayList` 永远允许插入，所以第一个总是返回 `true`。
+
+### 性能
+
+- 追加（`add(e)`）：**均摊常数**。数组满了会扩容到原来的 1.5 倍并把老元素拷过去，但这次昂贵操作被摊到每次 `add` 上，平均下来是常数。
+- 中间插入（`add(i, e)`）：**`O(n - i)`**。插在 0 号位要把所有元素整体后移，插在末尾则什么都不用搬。
+
+所以「每次都往 0 号位插」是典型的性能陷阱，那种需求应该反过来攒完再 `Collections.reverse`，或者换成 `LinkedList` / `Deque`。
 
 ## 参数
 
@@ -28,13 +37,6 @@ public void add(int index, E element)
 ## 返回值
 
 `add(E)` 恒返回 `true`；`add(int, E)` 没有返回值。
-
-## 性能
-
-- 追加（`add(e)`）：**均摊常数**。数组满了会扩容到原来的 1.5 倍并把老元素拷过去，但这次昂贵操作被摊到每次 `add` 上，平均下来是常数。
-- 中间插入（`add(i, e)`）：**`O(n - i)`**。插在 0 号位要把所有元素整体后移，插在末尾则什么都不用搬。
-
-所以「每次都往 0 号位插」是典型的性能陷阱，那种需求应该反过来攒完再 `Collections.reverse`，或者换成 `LinkedList` / `Deque`。
 
 ## 异常
 

@@ -5,11 +5,21 @@ compat: java.util.List#subList
 
 # subList()
 
-`List` 的 **`subList(int fromIndex, int toIndex)`** 返回当前列表从 `fromIndex`（含）到 `toIndex`（不含）这一段的**视图**。
-
 ```java
 public abstract List<E> subList(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`List` 的 **`subList(int fromIndex, int toIndex)`** 返回当前列表从 `fromIndex`（含）到 `toIndex`（不含）这一段的**视图**。
+
+视图与原列表共享底层存储：
+
+- 通过视图做的**非结构性**修改（如 `set`、替换元素）会反映到原列表，反之亦然；
+- 视图支持原列表所支持的全部可选操作（`set`、`add`、`remove`、`clear` 等），只要原列表支持；
+- 典型用法是用它批量操作子区间，例如 `list.subList(from, to).clear();` 一行删除一段元素，比循环 `remove` 高效也更不容易写错下标。`Collections` 里的算法同样可以直接作用在 `subList` 视图上。
+
+**重要限制**：如果原列表（也就是被视图支撑的列表）以任何方式被**结构性修改**（改变了长度，或者以会影响迭代的方式进行扰动），并且不是通过这个视图做的，那么视图的语义就变成未定义的（常见实现会在后续访问视图时抛 `ConcurrentModificationException`）。需要长期保存这段区间时，应拷贝一份新列表，而不是留着视图。
 
 ## 参数
 
@@ -23,14 +33,6 @@ public abstract List<E> subList(int fromIndex, int toIndex)
 ## 返回值
 
 返回 `List<E>`：指定区间 `[fromIndex, toIndex)` 的视图，不是副本。`fromIndex` 与 `toIndex` 相等时返回一个空列表。
-
-视图与原列表共享底层存储：
-
-- 通过视图做的**非结构性**修改（如 `set`、替换元素）会反映到原列表，反之亦然；
-- 视图支持原列表所支持的全部可选操作（`set`、`add`、`remove`、`clear` 等），只要原列表支持；
-- 典型用法是用它批量操作子区间，例如 `list.subList(from, to).clear();` 一行删除一段元素，比循环 `remove` 高效也更不容易写错下标。`Collections` 里的算法同样可以直接作用在 `subList` 视图上。
-
-**重要限制**：如果原列表（也就是被视图支撑的列表）以任何方式被**结构性修改**（改变了长度，或者以会影响迭代的方式进行扰动），并且不是通过这个视图做的，那么视图的语义就变成未定义的（常见实现会在后续访问视图时抛 `ConcurrentModificationException`）。需要长期保存这段区间时，应拷贝一份新列表，而不是留着视图。
 
 ## 异常
 

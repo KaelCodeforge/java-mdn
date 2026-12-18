@@ -5,11 +5,13 @@ compat: java.lang.Enum#hashCode
 
 # hashCode()
 
-`Enum` 的 `hashCode` 返回该枚举常量的哈希码，与 `equals` 的引用身份判等约定保持一致。
-
 ```java
 public final int hashCode()
 ```
+
+## 描述
+
+`Enum` 的 `hashCode` 返回该枚举常量的哈希码，与 `equals` 的引用身份判等约定保持一致。
 
 实现直接调用 `super.hashCode()`，也就是按对象身份计算哈希。同一常量多次调用得到相同的值，`equals` 为 `true` 的两个引用必然是同一个对象，哈希码自然也相等，所以枚举常量可以安全地放进 `HashSet`、`HashMap` 等基于哈希的集合。方法被声明为 `final`，枚举类不能重写它。
 

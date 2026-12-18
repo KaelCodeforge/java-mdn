@@ -5,11 +5,13 @@ compat: java.util.TimerTask#scheduledExecutionTime
 
 # scheduledExecutionTime()
 
-返回这个任务最近一次**实际执行**所对应的**计划**执行时间。如果调用时任务正在执行，返回值就是当前这次正在进行的执行的计划执行时间。
-
 ```java
 public long scheduledExecutionTime()
 ```
+
+## 描述
+
+返回这个任务最近一次**实际执行**所对应的**计划**执行时间。如果调用时任务正在执行，返回值就是当前这次正在进行的执行的计划执行时间。
 
 它通常在任务的 `run` 方法内部调用，用来判断当前这次执行是否还算「及时」，从而决定要不要跳过这次任务：
 

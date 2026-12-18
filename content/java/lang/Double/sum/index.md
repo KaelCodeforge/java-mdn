@@ -5,11 +5,13 @@ compat: java.lang.Double#sum
 
 # sum()
 
-`Double.sum(double, double)` 返回两个 `double` 参数的和，效果与直接使用 `+` 运算符完全一致（`return a + b`）。它存在的意义是提供一个符合 `BinaryOperator<Double>` 形状的函数，方便在流或 `Map.merge` 等处写方法引用，例如 `Double::sum`。
-
 ```java
 public static double sum(double value, double other)
 ```
+
+## 描述
+
+`Double.sum(double, double)` 返回两个 `double` 参数的和，效果与直接使用 `+` 运算符完全一致（`return a + b`）。它存在的意义是提供一个符合 `BinaryOperator<Double>` 形状的函数，方便在流或 `Map.merge` 等处写方法引用，例如 `Double::sum`。
 
 因为就是 `+`，所以继承了浮点加法的全部规则：
 

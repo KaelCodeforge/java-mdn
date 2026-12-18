@@ -5,22 +5,19 @@ compat: java.util.NavigableSet#descendingSet
 
 # descendingSet()
 
-`NavigableSet` 的 **`descendingSet`** 返回本集合元素的一个**逆序视图**：所有关系方法和方向方法的含义都被反转，例如视图的 `first()` 是本集合的最大元素。
-
-返回的是**视图**而不是副本：逆序集合由本集合支撑，对任一边的修改都会反映到另一边。连续调用两次逆序会得到一个与原集合基本等价的视图，即 `s.descendingSet().descendingSet()`。
-
 ```java
 public abstract NavigableSet<E> descendingSet()
 ```
 
+## 描述
+
+`NavigableSet` 的 **`descendingSet`** 返回本集合元素的一个**逆序视图**：所有关系方法和方向方法的含义都被反转，例如视图的 `first()` 是本集合的最大元素。
+
+返回的是**视图**而不是副本：逆序集合由本集合支撑，对任一边的修改都会反映到另一边；视图的排序等价于 `Collections.reverseOrder(comparator())`；如果在遍历其中任何一个集合期间修改了另一个集合（除了通过迭代器自己的 `remove` 操作），遍历结果是未定义的。连续调用两次逆序会得到一个与原集合基本等价的视图，即 `s.descendingSet().descendingSet()`。
+
 ## 返回值
 
-返回本集合的逆序视图，类型为 `NavigableSet<E>`。它与本集合共享底层数据：
-
-- 对本集合的修改会体现在逆序视图中，反之亦然；
-- 如果在遍历其中任何一个集合期间修改了另一个集合（除了通过迭代器自己的 `remove` 操作），遍历结果是未定义的；
-- 返回视图的排序等价于 `Collections.reverseOrder(comparator())`；
-- `s.descendingSet().descendingSet()` 返回的视图与原集合 `s` 基本等价。
+返回本集合的逆序视图，类型为 `NavigableSet<E>`。
 
 ## 示例
 

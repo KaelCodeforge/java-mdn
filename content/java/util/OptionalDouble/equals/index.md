@@ -5,11 +5,15 @@ compat: java.util.OptionalDouble#equals
 
 # equals()
 
-`OptionalDouble` 的 **`equals`** 判断另一个对象是否与本实例「相等」。比较的是有没有值以及值本身，而不是引用身份。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`OptionalDouble` 的 **`equals`** 判断另一个对象是否与本实例「相等」。比较的是有没有值以及值本身，而不是引用身份。
+
+因为比较用的是 `Double.compare`，有两个容易踩到的结论：两个 `NaN` 被认为相等；而 `0.0` 与 `-0.0` 被认为不相等。该实现与 {{Jref java.util.OptionalDouble#hashCode}} 保持一致：`equals` 为 `true` 的两个实例哈希码相同。
 
 ## 参数
 
@@ -26,8 +30,6 @@ public boolean equals(Object object)
 - 两个实例都有值，且 `Double.compare(本实例的值, 另一个实例的值) == 0`。
 
 其余情况（包括 `object` 为 `null` 或不是 `OptionalDouble`）返回 `false`。
-
-因为比较用的是 `Double.compare`，有两个容易踩到的结论：两个 `NaN` 被认为相等；而 `0.0` 与 `-0.0` 被认为不相等。该实现与 {{Jref java.util.OptionalDouble#hashCode}} 保持一致：`equals` 为 `true` 的两个实例哈希码相同。
 
 ## 示例
 

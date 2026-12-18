@@ -5,15 +5,17 @@ compat: java.lang.Throwable#getMessage
 
 # getMessage()
 
-`Throwable` 的 **`getMessage`** 方法返回这个异常的详细消息字符串，就是构造时传给 `message` 参数的文本。
-
 ```java
 public String getMessage()
 ```
 
+## 描述
+
+`Throwable` 的 **`getMessage`** 方法返回这个异常的详细消息字符串，就是构造时传给 `message` 参数的文本。用只接收原因（cause）的构造器创建异常时，详细消息是 `cause.toString()`（`cause` 为 `null` 时是 `null`）；用 `Throwable(String, Throwable)` 构造时，`cause` 的消息不会并入本异常的消息。
+
 ## 返回值
 
-返回详细消息 `String`。没有提供消息（无参构造器或显式传 `null`）时返回 `null`，而不是空字符串。用只接收原因（cause）的构造器创建异常时，详细消息是 `cause.toString()`（`cause` 为 `null` 时是 `null`）；用 `Throwable(String, Throwable)` 构造时，`cause` 的消息不会并入本异常的消息。
+返回详细消息 `String`。没有提供消息（无参构造器或显式传 `null`）时返回 `null`，而不是空字符串；用只接收原因（cause）的构造器创建异常时返回 `cause.toString()`（`cause` 为 `null` 时返回 `null`）。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedList#offer
 
 # offer()
 
-`LinkedList.offer` 把指定元素添加到链表的尾部（作为最后一个元素）。它是 `Queue` 接口的入队方法，与 `add(E)` 的区别在于失败时用返回值而不是异常表达；本类允许重复元素和 `null`，总是能添加成功。
-
 ```java
 public boolean offer(E element)
 ```
+
+## 描述
+
+`LinkedList.offer` 把指定元素添加到链表的尾部（作为最后一个元素）。它是 `Queue` 接口的入队方法，与 `add(E)` 的区别在于失败时用返回值而不是异常表达；本类允许重复元素和 `null`，总是能添加成功。
 
 在 `LinkedList` 中它等价于追加到末尾，实际上总是返回 `true`。
 

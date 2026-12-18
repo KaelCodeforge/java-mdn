@@ -5,11 +5,13 @@ compat: java.util.Calendar#DAY_OF_YEAR
 
 # DAY_OF_YEAR
 
-用于 `get` 和 `set` 的字段编号，表示当天是当前年份中的第几天。一年的第一天取值为 `1`。
-
 ```java
 public static final int DAY_OF_YEAR
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示当天是当前年份中的第几天。一年的第一天取值为 `1`。
 
 ## 字段值
 

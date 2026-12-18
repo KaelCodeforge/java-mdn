@@ -5,11 +5,15 @@ compat: java.util.ResourceBundle#getBaseBundleName
 
 # getBaseBundleName()
 
-`ResourceBundle` 的 **`getBaseBundleName`** 方法返回这个资源包的基础名（base name）；如果不知道基础名则返回 `null`。当它不为 `null` 时，就是加载该资源包时传给 `ResourceBundle.getBundle(...)` 方法的 `baseName` 参数值。
-
 ```java
 public String getBaseBundleName()
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`getBaseBundleName`** 方法返回这个资源包的基础名（base name）；如果不知道基础名则返回 `null`。当它不为 `null` 时，就是加载该资源包时传给 `ResourceBundle.getBundle(...)` 方法的 `baseName` 参数值。
+
+同一个资源族里的本地化子包（以及它们的父包）都由同一次 `getBundle` 过程创建，因此返回的基础名相同。
 
 ## 返回值
 
@@ -17,8 +21,6 @@ public String getBaseBundleName()
 
 - 通过 {{Jref java.util.ResourceBundle#getBundle-String}} 等工厂方法加载的资源包，返回传入的 `baseName`，例如 `com.example.Messages`。
 - 没有经过工厂方法、直接由子类构造器创建（或匿名子类）的实例，基础名未知，返回 `null`。
-
-同一个资源族里的本地化子包（以及它们的父包）都由同一次 `getBundle` 过程创建，因此返回的基础名相同。
 
 ## 示例
 

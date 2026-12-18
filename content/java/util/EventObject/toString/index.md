@@ -5,11 +5,13 @@ compat: java.util.EventObject#toString
 
 # toString()
 
-返回此 `EventObject` 的字符串表示，格式为「运行时类名 + `[source=` + 事件源的字符串表示 + `]`」。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回此 `EventObject` 的字符串表示，格式为「运行时类名 + `[source=` + 事件源的字符串表示 + `]`」。
 
 实现是 `getClass().getName() + "[source=" + source + "]"`：前缀取对象实际的运行时类名，所以 `EventObject` 自身实例显示 `java.util.EventObject[source=...]`，子类实例则显示子类（含包名或外部类限定）的类名；`source` 部分调用事件源对象的 `toString()` 拼接而成。
 

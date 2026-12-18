@@ -5,11 +5,13 @@ compat: java.util.Calendar#getFirstDayOfWeek
 
 # getFirstDayOfWeek()
 
-获取一周的第一天是哪一天，例如在美国是 `SUNDAY`，在法国是 `MONDAY`。该值由地区数据决定，也可以通过 {{Jref java.util.Calendar#setFirstDayOfWeek}} 修改；它与 {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} 一起决定周字段（如 {{Jref java.util.Calendar#WEEK_OF_YEAR}}、`WEEK_OF_MONTH`）的计算方式。
-
 ```java
 public int getFirstDayOfWeek()
 ```
+
+## 描述
+
+获取一周的第一天是哪一天，例如在美国是 `SUNDAY`，在法国是 `MONDAY`。该值由地区数据决定，也可以通过 {{Jref java.util.Calendar#setFirstDayOfWeek}} 修改；它与 {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} 一起决定周字段（如 {{Jref java.util.Calendar#WEEK_OF_YEAR}}、`WEEK_OF_MONTH`）的计算方式。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedList#removeLast
 
 # removeLast()
 
-移除并返回列表的最后一个元素。与 `pollLast()` 不同，**列表为空时它抛异常**而不是返回 `null`。
-
 ```java
 public E removeLast()
 ```
+
+## 描述
+
+移除并返回列表的最后一个元素。与 `pollLast()` 不同，**列表为空时它抛异常**而不是返回 `null`。
 
 它实现 `Deque.removeLast` 的语义。如果需要空列表时安全返回 `null`，改用 `pollLast()`。
 

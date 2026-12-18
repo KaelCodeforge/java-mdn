@@ -5,11 +5,13 @@ compat: java.util.TreeMap#get
 
 # get()
 
-`TreeMap` 的 **`get`** 返回指定键映射到的值；如果映射中没有该键的映射则返回 `null`。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`get`** 返回指定键映射到的值；如果映射中没有该键的映射则返回 `null`。
 
 更形式化地说，如果映射中存在从键 `k` 到值 `v` 的映射，且 `key` 按映射的排序规则与 `k` 比较相等，则返回 `v`；否则返回 `null`（这样的映射最多只有一个）。
 

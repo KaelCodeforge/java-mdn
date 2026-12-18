@@ -5,11 +5,13 @@ compat: java.util.EventListenerProxy#EventListenerProxy
 
 # EventListenerProxy(...)
 
-为指定的监听器创建一个包装代理，把监听器引用保存到代理对象中，供子类附加自己的参数。
-
 ```java
 public EventListenerProxy(T listener)
 ```
+
+## 描述
+
+为指定的监听器创建一个包装代理，把监听器引用保存到代理对象中，供子类附加自己的参数。
 
 ## 参数
 

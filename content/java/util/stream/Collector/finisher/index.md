@@ -5,17 +5,19 @@ compat: java.util.stream.Collector#finisher
 
 # finisher()
 
-返回一个函数：把中间累加类型 `A` 的容器转换成最终结果类型 `R`。
-
 ```java
 public abstract Function<A, R> finisher()
 ```
 
+## 描述
+
+返回一个函数：把中间累加类型 `A` 的容器转换成最终结果类型 `R`。
+
+如果收集器带有 `IDENTITY_FINISH` 特性，则可以认为这个函数是恒等变换，只是把 `A` 未经检查地强转成 `R`（例如 `A` 和 `R` 都是 `StringBuilder`），实现可以直接跳过这次调用；这种情况下 `finisher()` 返回的函数通常直接原样返回传入的容器对象。
+
 ## 返回值
 
 返回 `Function<A, R>`，在全部元素累加完成后对容器做最终变换，产出归约的最终结果 `R`。
-
-如果收集器带有 `IDENTITY_FINISH` 特性，则可以认为这个函数是恒等变换，只是把 `A` 未经检查地强转成 `R`（例如 `A` 和 `R` 都是 `StringBuilder`），实现可以直接跳过这次调用；这种情况下 `finisher()` 返回的函数通常直接原样返回传入的容器对象。
 
 ## 示例
 

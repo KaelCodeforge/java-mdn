@@ -5,11 +5,15 @@ compat: java.lang.Character#isValidCodePoint
 
 # isValidCodePoint()
 
-`Character` 的 **`isValidCodePoint`** 判断一个 `int` 是不是合法的 Unicode 码点值：落在 `MIN_CODE_POINT`（0）到 `MAX_CODE_POINT`（`0x10FFFF`）之间（含两端）即为合法。
-
 ```java
 public static boolean isValidCodePoint(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`isValidCodePoint`** 判断一个 `int` 是不是合法的 Unicode 码点值：落在 `MIN_CODE_POINT`（0）到 `MAX_CODE_POINT`（`0x10FFFF`）之间（含两端）即为合法。不抛异常。
+
+这个范围是整个 Unicode 码点空间，包含代理码点 `0xD800` 到 `0xDFFF`；它们不能单独出现在 UTF-16 文本里，但作为「码点值」仍然是合法的。需要判断能否直接放进单个 `char`，见 {{Jref java.lang.Character#isBmpCodePoint}}。
 
 ## 参数
 
@@ -20,11 +24,7 @@ public static boolean isValidCodePoint(int codePoint)
 
 ## 返回值
 
-码点在 `0` 到 `0x10FFFF` 之间时返回 `true`，否则（负数或大于 `0x10FFFF`）返回 `false`。不抛异常。
-
-这个范围是整个 Unicode 码点空间，包含代理码点 `0xD800` 到 `0xDFFF`；它们不能单独出现在 UTF-16 文本里，但作为「码点值」仍然是合法的。需要判断能否直接放进单个 `char`，见 {{Jref java.lang.Character#isBmpCodePoint}}。
-
-## 示例
+码点在 `0` 到 `0x10FFFF` 之间时返回 `true`，否则（负数或大于 `0x10FFFF`）返回 `false`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedList#peek
 
 # peek()
 
-`LinkedList.peek` 返回链表的头部（第一个元素），但不会移除它。它是 `Queue` 接口的查询方法：与 `element()` 不同，链表为空时它不抛异常，而是返回 `null`。
-
 ```java
 public E peek()
 ```
+
+## 描述
+
+`LinkedList.peek` 返回链表的头部（第一个元素），但不会移除它。它是 `Queue` 接口的查询方法：与 `element()` 不同，链表为空时它不抛异常，而是返回 `null`。
 
 返回 `null` 既可能是链表为空，也可能是第一个元素本身就是 `null`；需要区分时可以先检查 `isEmpty()` 或 `size()`。
 

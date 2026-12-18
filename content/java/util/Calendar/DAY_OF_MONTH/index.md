@@ -5,11 +5,13 @@ compat: java.util.Calendar#DAY_OF_MONTH
 
 # DAY_OF_MONTH
 
-用于 `get` 和 `set` 的字段编号，表示一月中的第几天。它是 `DATE` 的同义词，每月的第一天取值为 `1`。
-
 ```java
 public static final int DAY_OF_MONTH
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示一月中的第几天。它是 `DATE` 的同义词，每月的第一天取值为 `1`。
 
 ## 字段值
 

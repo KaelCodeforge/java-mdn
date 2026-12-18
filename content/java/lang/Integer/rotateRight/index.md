@@ -5,11 +5,13 @@ compat: java.lang.Integer#rotateRight
 
 # rotateRight()
 
-静态位工具：**循环右移**——低位绕回高位。与 [rotateLeft()](../rotateLeft/) 互逆：`rotateRight(rotateLeft(x, d), d) == x`。
-
 ```java
 public static int rotateRight(int value, int distance)
 ```
+
+## 描述
+
+静态位工具：**循环右移**——低位绕回高位。与 [rotateLeft()](../rotateLeft/) 互逆：`rotateRight(rotateLeft(x, d), d) == x`。
 
 ## 返回值
 

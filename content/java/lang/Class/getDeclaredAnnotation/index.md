@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredAnnotation
 
 # getDeclaredAnnotation()
 
-`Class` 的 **`getDeclaredAnnotation(Class<A>)`** 方法返回直接存在于当前元素上的指定类型注解；如果没有直接存在，返回 `null`。
-
 ```java
 public A getDeclaredAnnotation(Class<A> annotationClass)
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredAnnotation(Class<A>)`** 方法返回直接存在于当前元素上的指定类型注解；如果没有直接存在，返回 `null`。
 
 这个方法忽略继承的注解：只有在当前元素上直接声明（directly present）的注解才会返回。与 {{Jref java.lang.Class#getAnnotation}} 的差别正在这里，后者对可继承注解会去父类查找。
 

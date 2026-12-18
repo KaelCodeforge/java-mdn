@@ -5,11 +5,13 @@ compat: java.util.Calendar#MARCH
 
 # MARCH
 
-`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第三个月（三月），值为 `2`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，三月是 `2`。判断日历对象是否为三月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.MARCH)`。
-
 ```java
 public static final int MARCH
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第三个月（三月），值为 `2`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，三月是 `2`。判断日历对象是否为三月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.MARCH)`。
 
 ## 字段值
 

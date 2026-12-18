@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#useDaylightTime
 
 # useDaylightTime()
 
-`SimpleTimeZone` 的 **`useDaylightTime`** 查询这个时区是否使用夏令时。
-
 ```java
 public boolean useDaylightTime()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`useDaylightTime`** 查询这个时区是否使用夏令时。
 
 只有当起始规则的日期（`startDay`）和结束规则的日期（`endDay`）都不为 0 时，时区才被视为使用夏令时。因此用 2 参构造器创建、尚未设置规则的时区返回 `false`；如果只设置了起始规则而结束日期仍为 0，也返回 `false`，直到结束规则也设置完成。
 

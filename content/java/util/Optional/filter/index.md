@@ -5,11 +5,13 @@ compat: java.util.Optional#filter
 
 # filter()
 
-`Optional` 的 **`filter`** 在有值且值满足条件时保留原值，否则返回空的 `Optional`。
-
 ```java
 public Optional<T> filter(java.util.function.Predicate<? super T> predicate)
 ```
+
+## 描述
+
+`Optional` 的 **`filter`** 在有值且值满足条件时保留原值，否则返回空的 `Optional`。
 
 如果本实例没有值，直接返回一个空的 `Optional`，不会调用条件函数；如果有值，就用条件函数测试该值：通过则返回本实例本身，不通过则返回空的 `Optional`。注意 `predicate` 为 `null` 时无论有没有值都会抛 `NullPointerException`（参数校验在判断有无值之前完成）。
 

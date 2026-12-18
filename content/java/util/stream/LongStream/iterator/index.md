@@ -5,17 +5,21 @@ compat: java.util.stream.LongStream#iterator
 
 # iterator()
 
-返回遍历该流元素的 `PrimitiveIterator.OfLong`。
-
 ```java
 public abstract PrimitiveIterator.OfLong iterator()
 ```
 
-## 返回值
+## 描述
 
-返回类型为 `PrimitiveIterator.OfLong` 的迭代器。用 `hasNext()` 判断是否还有元素，用 `nextLong()` 取下一个 `long`（返回基本类型，不装箱）；继承的 `forEachRemaining(LongConsumer)` 可以批量消费剩余元素。
+返回遍历该流元素的 `PrimitiveIterator.OfLong`。
+
+用 `hasNext()` 判断是否还有元素，用 `nextLong()` 取下一个 `long`（返回基本类型，不装箱）；继承的 `forEachRemaining(LongConsumer)` 可以批量消费剩余元素。
 
 这是从 `BaseStream` 重写的终结操作：调用后流被消费，迭代器按流的遇到顺序返回元素（并行流的迭代器不保证遇到顺序）。需要手动控制步进、提前停止时用它；一次性遍历用 `forEach` 更方便。
+
+## 返回值
+
+返回类型为 `PrimitiveIterator.OfLong` 的迭代器。
 
 ## 示例
 

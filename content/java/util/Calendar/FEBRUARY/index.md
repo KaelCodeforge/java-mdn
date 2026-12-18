@@ -5,11 +5,13 @@ compat: java.util.Calendar#FEBRUARY
 
 # FEBRUARY
 
-`MONTH` 字段的取值，表示公历和儒略历的第二个月，即二月，值为 `1`。
-
 ```java
 public static final int FEBRUARY
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的第二个月，即二月，值为 `1`。
 
 ## 字段值
 

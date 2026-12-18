@@ -5,11 +5,13 @@ compat: java.lang.ClassValue#ClassValue
 
 # ClassValue(...)
 
-`ClassValue` 唯一的构造器，声明为 `protected`，只供子类构造器调用（通常是子类构造器里编译器隐式插入的 `super()`）。要使用 `ClassValue`，定义子类并重写 {{Jref java.lang.ClassValue#computeValue}}，再通过子类构造器创建实例。
-
 ```java
 protected ClassValue()
 ```
+
+## 描述
+
+`ClassValue` 唯一的构造器，声明为 `protected`，只供子类构造器调用（通常是子类构造器里编译器隐式插入的 `super()`）。要使用 `ClassValue`，定义子类并重写 {{Jref java.lang.ClassValue#computeValue}}，再通过子类构造器创建实例。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getGregorianChange
 
 # getGregorianChange()
 
-`GregorianCalendar` 的 **`getGregorianChange`** 返回当前日历的**公历改历日期**，即从儒略历切换到公历的时间点。
-
 ```java
 public final Date getGregorianChange()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getGregorianChange`** 返回当前日历的**公历改历日期**，即从儒略历切换到公历的时间点。
 
 改历日期是公历日历在儒略历与公历之间切换的分界点，默认是公历 1582 年 10 月 15 日（对应毫秒值 `-12219292800000L`）；在这一天之前的日期按儒略历规则计算。把改历日期设为 `new Date(Long.MIN_VALUE)` 可以得到纯公历日历，设为 `new Date(Long.MAX_VALUE)` 可以得到纯儒略历日历，修改方法见 `setGregorianChange`。
 

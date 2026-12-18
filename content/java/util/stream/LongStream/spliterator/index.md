@@ -5,17 +5,19 @@ compat: java.util.stream.LongStream#spliterator
 
 # spliterator()
 
-`spliterator` 返回一个覆盖本流元素的、专门处理 `long` 原始值的分割迭代器 `Spliterator.OfLong`。它是继承自 `BaseStream` 的终结操作：调用后本流被消费，不能再用于其它终结操作。
-
 ```java
 public abstract Spliterator.OfLong spliterator()
 ```
 
+## 描述
+
+`spliterator` 返回一个覆盖本流元素的、专门处理 `long` 原始值的分割迭代器 `Spliterator.OfLong`。它是继承自 `BaseStream` 的终结操作：调用后本流被消费，不能再用于其它终结操作。
+
+Spliterator 的特性（如是否有序、是否有固定大小）由具体流决定，可通过 `characteristics()`、`hasCharacteristics(...)`、`estimateSize()` 查询。需要并行拆分时用 `trySplit()`；只是顺序遍历时用 `iterator()` 更方便。
+
 ## 返回值
 
 返回本流的 `Spliterator.OfLong`，用于遍历或拆分元素（`tryAdvance`、`forEachRemaining`、`trySplit`）。返回的是原始类型特化的 spliterator，遍历时使用 `long` 值而不是装箱的 `Long`。
-
-Spliterator 的特性（如是否有序、是否有固定大小）由具体流决定，可通过 `characteristics()`、`hasCharacteristics(...)`、`estimateSize()` 查询。需要并行拆分时用 `trySplit()`；只是顺序遍历时用 `iterator()` 更方便。
 
 ## 示例
 

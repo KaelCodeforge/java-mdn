@@ -5,11 +5,13 @@ compat: java.util.Collection#stream
 
 # stream()
 
-返回以当前集合为源的一个顺序 `Stream`。
-
 ```java
 public Stream<E> stream()
 ```
+
+## 描述
+
+返回以当前集合为源的一个顺序 `Stream`。
 
 当 `spliterator()` 无法返回 `IMMUTABLE`、`CONCURRENT` 或**延迟绑定**的 spliterator 时，应当覆写这个方法（细节见 `spliterator()`）。默认实现从集合的 `Spliterator` 创建一个顺序流。
 

@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#inDaylightTime
 
 # inDaylightTime()
 
-`SimpleTimeZone` 的 **`inDaylightTime`** 判断给定时刻是否处于夏令时期间。
-
 ```java
 public boolean inDaylightTime(java.util.Date date)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`inDaylightTime`** 判断给定时刻是否处于夏令时期间。
 
 内部做法是比较 `getOffset(date.getTime())` 与 `getRawOffset()`：总偏移不等于原始偏移，说明夏令时正在生效。对于没有设置夏令时规则（`useDaylightTime()` 为 `false`）的时区，始终返回 `false`。
 

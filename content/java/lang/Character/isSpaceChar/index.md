@@ -5,12 +5,14 @@ compat: java.lang.Character#isSpaceChar
 
 # isSpaceChar()
 
-判断指定字符是否是 Unicode 空格字符。当且仅当 Unicode 标准把它规定为空格字符时，该字符才是空格字符：其一般类别为 `SPACE_SEPARATOR`、`LINE_SEPARATOR` 或 `PARAGRAPH_SEPARATOR`。注意它与 Java 空白字符的定义不同：制表符 `'\t'` 属于控制字符，返回 `false`；而不间断空格 `0xA0` 属于 `SPACE_SEPARATOR`，返回 `true`。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isSpaceChar(char character)
 public static boolean isSpaceChar(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是 Unicode 空格字符。当且仅当 Unicode 标准把它规定为空格字符时，该字符才是空格字符：其一般类别为 `SPACE_SEPARATOR`、`LINE_SEPARATOR` 或 `PARAGRAPH_SEPARATOR`。注意它与 Java 空白字符的定义不同：制表符 `'\t'` 属于控制字符，返回 `false`；而不间断空格 `0xA0` 属于 `SPACE_SEPARATOR`，返回 `true`。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

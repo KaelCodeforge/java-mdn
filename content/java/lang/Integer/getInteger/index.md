@@ -5,13 +5,17 @@ compat: java.lang.Integer#getInteger
 
 # getInteger()
 
-读**系统属性**里的整数值，有三个重载：只有名字、带 `int` 默认值、带 `Integer` 默认值。属性不存在或不是数字时按默认值走（无默认版返回 `null`）。
-
 ```java
 public static Integer getInteger(String name)
 public static Integer getInteger(String name, int value)
 public static Integer getInteger(String name, Integer value)
 ```
+
+## 描述
+
+读**系统属性**里的整数值，有三个重载：只有名字、带 `int` 默认值、带 `Integer` 默认值。属性不存在或不是数字时按默认值走（无默认版返回 `null`）。
+
+它读的是 `System.getProperties()` 里的数，**只认十进制**，属性值是 `0x1f` 也不认（这不是 `decode`）。
 
 ## 参数
 
@@ -19,9 +23,8 @@ public static Integer getInteger(String name, Integer value)
 
 ## 返回值
 
-属性值对应的 `Integer`；属性不存在或不是合法十进制数时，返回你传入的默认值（无默认值的重载返回 `null`）。
-
-它读的是 `System.getProperties()` 里的数，**只认十进制**，属性值是 `0x1f` 也不认（这不是 `decode`）：
+- `getInteger(String name)`：属性存在且是合法十进制整数时，返回属性值对应的 `Integer`；否则返回 `null`。
+- `getInteger(String name, int value)` 与 `getInteger(String name, Integer value)`：属性存在且是合法十进制整数时，返回属性值对应的 `Integer`；否则返回传入的默认值 `value`。
 
 ## 示例
 

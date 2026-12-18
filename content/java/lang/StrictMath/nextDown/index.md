@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#nextDown
 
 # nextDown()
 
-`StrictMath` 的 **`nextDown`** 返回朝负无穷方向、与参数相邻的下一个浮点数（即略小的那个）。
-
 ```java
 public static double nextDown(double value)
 public static float nextDown(float value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`nextDown`** 返回朝负无穷方向、与参数相邻的下一个浮点数（即略小的那个）。
 
 语义上等价于 `nextAfter(value, NEGATIVE_INFINITY)`，但实现可能比等价的 `nextAfter` 调用更快。
 

@@ -5,11 +5,13 @@ compat: java.util.MissingResourceException#getKey
 
 # getKey()
 
-返回构造时传入的、缺失资源的键。
-
 ```java
 public String getKey()
 ```
+
+## 描述
+
+返回构造时传入的、缺失资源的键。
 
 返回值就是构造器 `key` 参数的引用。缺键时由 `ResourceBundle.getString` 等查找方法抛出，键就是查不到的那个键；整个资源包找不到时，实现会把键记为空字符串。构造时传了 `null` 的情况下，这里也返回 `null`。
 

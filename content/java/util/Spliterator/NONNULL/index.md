@@ -5,11 +5,13 @@ compat: java.util.Spliterator#NONNULL
 
 # NONNULL
 
-`Spliterator` 的 **`NONNULL`** 特征常量表示元素源保证遇到的元素**不会为 `null`**。大多数并发集合、队列和映射都报告这个特征。
-
 ```java
 public static final int NONNULL
 ```
+
+## 描述
+
+`Spliterator` 的 **`NONNULL`** 特征常量表示元素源保证遇到的元素**不会为 `null`**。大多数并发集合、队列和映射都报告这个特征。
 
 它提醒客户端不必对每个元素做判空，也意味着依赖“元素为 `null`”来表示特殊语义的代码不适用于这类源。
 

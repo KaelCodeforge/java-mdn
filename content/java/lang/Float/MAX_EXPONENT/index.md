@@ -5,11 +5,13 @@ compat: java.lang.Float#MAX_EXPONENT
 
 # MAX_EXPONENT
 
-`Float.MAX_EXPONENT` 是有限 `float` 值能具有的**最大二进制指数**，值为 `127`，等于 `Math.getExponent(Float.MAX_VALUE)`。它描述的是规格化单精度浮点数指数位的上限，而不是最大数值本身。
-
 ```java
 public static final int MAX_EXPONENT
 ```
+
+## 描述
+
+`Float.MAX_EXPONENT` 是有限 `float` 值能具有的**最大二进制指数**，值为 `127`，等于 `Math.getExponent(Float.MAX_VALUE)`。它描述的是规格化单精度浮点数指数位的上限，而不是最大数值本身。
 
 `float` 的 32 位按 IEEE 754 划分：1 位符号、8 位指数（偏置 127）、23 位尾数。`MAX_EXPONENT` 是去掉偏置后的最大指数，即 `Float.MAX_VALUE = (2 - 2^-23) · 2^127` 中的 `127`。
 

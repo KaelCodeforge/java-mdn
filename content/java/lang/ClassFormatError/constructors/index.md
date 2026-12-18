@@ -5,12 +5,19 @@ compat: java.lang.ClassFormatError#constructors
 
 # ClassFormatError(...)
 
-`ClassFormatError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public ClassFormatError()
 public ClassFormatError(String string)
 ```
+
+## 描述
+
+`ClassFormatError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 这个类继承自 `LinkageError`，属于 `Error` 分支的非受检 `Throwable`；按 `LinkageError` 或 `Error` 捕获即可。
+- 虚拟机读取格式非法的 class 文件时抛出的实例通常带有具体原因的消息；手工构造主要用于测试或模拟。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public ClassFormatError(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 这个类继承自 `LinkageError`，属于 `Error` 分支的非受检 `Throwable`；按 `LinkageError` 或 `Error` 捕获即可。
-- 虚拟机读取格式非法的 class 文件时抛出的实例通常带有具体原因的消息；手工构造主要用于测试或模拟。
 
 ## 示例
 

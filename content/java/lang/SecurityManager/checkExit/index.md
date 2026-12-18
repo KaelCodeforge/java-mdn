@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkExit
 
 # checkExit()
 
-`SecurityManager` 的 **`checkExit(int status)`** 检查调用线程是否有权以指定状态码让虚拟机停止运行；没有权限时抛出 `SecurityException`。`Runtime.exit` 会在当前安全管理器上调用它。状态码 `0` 表示成功，其他值表示各类错误。
-
 ```java
 public void checkExit(int status)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkExit(int status)`** 检查调用线程是否有权以指定状态码让虚拟机停止运行；没有权限时抛出 `SecurityException`。`Runtime.exit` 会在当前安全管理器上调用它。状态码 `0` 表示成功，其他值表示各类错误。
 
 ## 参数
 

@@ -5,12 +5,18 @@ compat: java.util.stream.LongStream#reduce
 
 # reduce()
 
-`reduce` 使用结合累积函数把流的元素规约为一个值，有两个重载。`reduce(LongBinaryOperator)` 不提供初始值：以流的第一个元素作为初始结果，再依次与后续元素累积，结果放进 `OptionalLong`，因此能区分空流。`reduce(long, LongBinaryOperator)` 以 `identity` 为初始值，直接返回 `long`，空流时返回 `identity`。两者都是终结操作，且不要求顺序执行，可以并行归约。
-
 ```java
 public abstract OptionalLong reduce(java.util.function.LongBinaryOperator operation)
 public abstract long reduce(long identity, java.util.function.LongBinaryOperator operation)
 ```
+
+## 描述
+
+`reduce` 使用结合累积函数把流的元素规约为一个值，有两个重载。`reduce(LongBinaryOperator)` 不提供初始值：以流的第一个元素作为初始结果，再依次与后续元素累积，结果放进 `OptionalLong`，因此能区分空流。`reduce(long, LongBinaryOperator)` 以 `identity` 为初始值，直接返回 `long`，空流时返回 `identity`。两者都是终结操作，且不要求顺序执行，可以并行归约。
+
+带种子的重载等价写法是 `long result = identity; for (long element : 此流) result = operation.applyAsLong(result, element); return result;`，但不限于顺序执行。
+
+累积函数必须满足结合律；`identity` 必须是单位元，传入非单位元值时结果相当于把该值当作额外首元素参与累积。总和、最小值、最大值、平均值都是归约的特例，例如求和可写为 `reduce(0L, Long::sum)`。
 
 ## 参数
 
@@ -23,9 +29,7 @@ public abstract long reduce(long identity, java.util.function.LongBinaryOperator
 
 ## 返回值
 
-`reduce(LongBinaryOperator)` 返回 `OptionalLong`：流非空时包含所有元素按累积函数归约的结果，流为空时返回 `OptionalLong.empty()`。`reduce(long, LongBinaryOperator)` 返回 `long`：以 `identity` 为初值依次累积所有元素的结果，流为空时返回 `identity`。等价写法是 `long result = identity; for (long element : 此流) result = operation.applyAsLong(result, element); return result;`，但不限于顺序执行。
-
-累积函数必须满足结合律；`identity` 必须是单位元，传入非单位元值时结果相当于把该值当作额外首元素参与累积。总和、最小值、最大值、平均值都是归约的特例，例如求和可写为 `reduce(0L, Long::sum)`。
+`reduce(LongBinaryOperator)` 返回 `OptionalLong`：流非空时包含所有元素按累积函数归约的结果，流为空时返回 `OptionalLong.empty()`。`reduce(long, LongBinaryOperator)` 返回 `long`：以 `identity` 为初值依次累积所有元素的结果，流为空时返回 `identity`。
 
 ## 示例
 

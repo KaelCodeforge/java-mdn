@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#min
 
 # min()
 
-`IntStream` 的 **`min()`** 返回流中最小的元素，包装在 `OptionalInt` 里；流为空时返回空 `OptionalInt`。它是**终端操作**，调用后流被消费。
-
 ```java
 public abstract OptionalInt min()
 ```
+
+## 描述
+
+`IntStream` 的 **`min()`** 返回流中最小的元素，包装在 `OptionalInt` 里；流为空时返回空 `OptionalInt`。它是**终端操作**，调用后流被消费。
+
+它是规约的特例，等价于 `reduce(Integer::min)`。比较按有符号数进行，并且必须看完所有元素才能确定最小值。
 
 ## 返回值
 
@@ -17,8 +21,6 @@ public abstract OptionalInt min()
 
 - 流非空时包含按自然顺序（有符号比较）最小的元素；
 - 流为空时返回 `OptionalInt.empty()`。
-
-它是规约的特例，等价于 `reduce(Integer::min)`。比较按有符号数进行，并且必须看完所有元素才能确定最小值。
 
 ## 示例
 

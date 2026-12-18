@@ -5,12 +5,14 @@ compat: java.lang.Short#hashCode
 
 # hashCode()
 
-`Short` 的 **`hashCode`** 返回对象的哈希码：实例方法与静态方法结果一致，值就是被哈希的 `short` 数值转为 `int`。
-
 ```java
 public int hashCode()
 public static int hashCode(short value)
 ```
+
+## 描述
+
+`Short` 的 **`hashCode`** 返回对象的哈希码：实例方法与静态方法结果一致，值就是被哈希的 `short` 数值转为 `int`。因此满足 `equals` 为 `true` 的两个 `Short` 哈希码相同；哈希码允许为负数。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public static int hashCode(short value)
 
 ## 返回值
 
-返回 `int`。无参实例方法的结果等于 `intValue()`，静态方法返回 `(int) value`，两者对同一数值完全一致，因此满足 `equals` 为 `true` 的两个 `Short` 哈希码相同。负数 `short` 的哈希码就是它本身（例如 `-7`），`int` 允许负的哈希码。
+返回 `int`。无参实例方法的结果等于 `intValue()`，静态方法返回 `(int) value`。负数 `short` 返回它本身的负值（例如 `-7` 返回 `-7`）。
 
 ## 示例
 

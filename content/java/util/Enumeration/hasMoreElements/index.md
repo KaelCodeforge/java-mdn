@@ -5,11 +5,13 @@ compat: java.util.Enumeration#hasMoreElements
 
 # hasMoreElements()
 
-测试这个枚举中是否还有元素可以取出。它只查询、不消耗元素，常与 `nextElement()` 配合构成遍历循环。
-
 ```java
 public abstract boolean hasMoreElements()
 ```
+
+## 描述
+
+测试这个枚举中是否还有元素可以取出。它只查询、不消耗元素，常与 `nextElement()` 配合构成遍历循环。
 
 ## 返回值
 

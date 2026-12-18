@@ -5,11 +5,13 @@ compat: java.util.Collections#enumeration
 
 # enumeration()
 
-`Collections.enumeration` 返回一个遍历指定集合的 `Enumeration`，用来和那些仍然以 `Enumeration` 作为输入参数的旧式 API 互操作。
-
 ```java
 public static Enumeration<T> enumeration(java.util.Collection<T> collection)
 ```
+
+## 描述
+
+`Collections.enumeration` 返回一个遍历指定集合的 `Enumeration`，用来和那些仍然以 `Enumeration` 作为输入参数的旧式 API 互操作。
 
 ## 参数
 

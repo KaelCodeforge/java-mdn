@@ -5,11 +5,13 @@ compat: java.util.Dictionary#put
 
 # put()
 
-`Dictionary` 的 **`put(K key, V value)`** 把指定的键映射到指定的值。键和值都不能为 `null`。
-
 ```java
 public abstract V put(K key, V value)
 ```
+
+## 描述
+
+`Dictionary` 的 **`put(K key, V value)`** 把指定的键映射到指定的值。键和值都不能为 `null`。
 
 如果字典中已经存在这个键的条目，就先修改该条目使其保存新值，然后返回这个键原先关联的旧值。如果字典中还没有这个键的条目，就为这个键和值创建新条目，并返回 `null`。
 

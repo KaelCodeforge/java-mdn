@@ -5,11 +5,13 @@ compat: java.lang.Thread#setPriority
 
 # setPriority()
 
-更改该线程的优先级。方法会先无参调用 `checkAccess`，这可能抛出 `SecurityException`；否则把该线程的优先级设为传入的 `newPriority` 与该线程所属线程组允许的最大优先级两者中较小的那个。
-
 ```java
 public final void setPriority(int newPriority)
 ```
+
+## 描述
+
+更改该线程的优先级。方法会先无参调用 `checkAccess`，这可能抛出 `SecurityException`；否则把该线程的优先级设为传入的 `newPriority` 与该线程所属线程组允许的最大优先级两者中较小的那个。
 
 ## 参数
 

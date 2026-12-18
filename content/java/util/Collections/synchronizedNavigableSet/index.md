@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedNavigableSet
 
 # synchronizedNavigableSet()
 
-`Collections.synchronizedNavigableSet` 返回一个由指定可导航集合支持的**同步（线程安全）可导航集合**视图。为了保证金访问是串行的，对底层可导航集合的**所有**访问都必须通过返回的集合（或它的视图）进行。
-
 ```java
 public static NavigableSet<T> synchronizedNavigableSet(java.util.NavigableSet<T> set)
 ```
+
+## 描述
+
+`Collections.synchronizedNavigableSet` 返回一个由指定可导航集合支持的**同步（线程安全）可导航集合**视图。为了保证金访问是串行的，对底层可导航集合的**所有**访问都必须通过返回的集合（或它的视图）进行。
 
 它保留 `NavigableSet` 的导航方法（`lower`、`floor`、`ceiling`、`higher`、`descendingSet` 等），并给每次访问加上同一把锁。
 

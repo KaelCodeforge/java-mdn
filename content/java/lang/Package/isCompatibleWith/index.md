@@ -5,11 +5,13 @@ compat: java.lang.Package#isCompatibleWith
 
 # isCompatibleWith()
 
-把本包的**规范版本**（specification version）与期望版本 `desired` 比较：本包版本**大于或等于** `desired` 时返回 `true`，说明实现满足该规范版本的要求。
-
 ```java
 public boolean isCompatibleWith(String desired)
 ```
+
+## 描述
+
+把本包的**规范版本**（specification version）与期望版本 `desired` 比较：本包版本**大于或等于** `desired` 时返回 `true`，说明实现满足该规范版本的要求。
 
 版本号由点号分隔的非负十进制整数组成（例如 `2.0`、`1.2.3.4`），比较时按段从左到右依次进行：
 
@@ -19,6 +21,8 @@ public boolean isCompatibleWith(String desired)
 4. 所有段都相等时返回 `true`。
 
 所以 `2.3` 满足 `2.1`、`2.3`、`2.3.0`，但不满足 `2.3.1` 或 `2.4`。
+
+如果包本身没有规范版本（值为 `null` 或空串），无法比较，直接抛出 `NumberFormatException`（消息为 `Empty version string`），而不是返回 `false`。
 
 ## 参数
 
@@ -30,8 +34,6 @@ public boolean isCompatibleWith(String desired)
 ## 返回值
 
 返回 `boolean`：本包的规范版本号大于或等于 `desired` 时为 `true`，否则为 `false`。当本包规范版本与期望版本逐段相等，或本包多出的低位段全为 `0` 时，也返回 `true`。
-
-如果包本身没有规范版本（值为 `null` 或空串），无法比较，直接抛出 `NumberFormatException`（消息为 `Empty version string`），而不是返回 `false`。
 
 ## 异常
 

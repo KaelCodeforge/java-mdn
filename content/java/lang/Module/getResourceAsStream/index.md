@@ -5,11 +5,13 @@ compat: java.lang.Module#getResourceAsStream
 
 # getResourceAsStream()
 
-`Module` 的 **`getResourceAsStream(String)`** 打开一个输入流，读取这个模块里的资源；资源不在这个模块里、或者被封装且调用方无权定位时返回 `null`。
-
 ```java
 public InputStream getResourceAsStream(String name)
 ```
+
+## 描述
+
+`Module` 的 **`getResourceAsStream(String)`** 打开一个输入流，读取这个模块里的资源；资源不在这个模块里、或者被封装且调用方无权定位时返回 `null`。
 
 `name` 是以 `/` 分隔的资源路径。与 `Class.getResourceAsStream` 一样，它把请求委托给模块的类加载器（`ClassLoader.findResource(String, String)`），传入模块名（未命名模块传 `null`）和资源名；如果资源名以 `/` 开头，会先去掉这个前导斜杠。
 

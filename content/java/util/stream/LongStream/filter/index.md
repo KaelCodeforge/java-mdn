@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#filter
 
 # filter()
 
-返回只包含满足指定谓词的元素的流。
-
 ```java
 public abstract LongStream filter(java.util.function.LongPredicate predicate)
 ```
+
+## 描述
+
+返回只包含满足指定谓词的元素的流。
 
 ## 参数
 

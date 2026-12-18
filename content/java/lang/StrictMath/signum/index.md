@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#signum
 
 # signum()
 
-`StrictMath` 的 **`signum`** 返回参数的符号函数：参数为零时返回零，大于零时返回 `1.0`，小于零时返回 `-1.0`。
-
 ```java
 public static double signum(double value)
 public static float signum(float value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`signum`** 返回参数的符号函数：参数为零时返回零，大于零时返回 `1.0`，小于零时返回 `-1.0`。
 
 它有 `double` 与 `float` 两个重载，返回值类型分别与参数相同（`float` 重载返回 `1.0f` / `-1.0f`）。与 `x > 0 ? 1 : (x < 0 ? -1 : 0)` 的差别在于：`NaN` 会原样返回 `NaN`，`±0.0` 会保留原来的零符号。`StrictMath.signum` 直接委托给 `Math.signum`。
 

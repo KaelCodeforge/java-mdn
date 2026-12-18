@@ -5,17 +5,19 @@ compat: java.util.stream.DoubleStream#distinct
 
 # distinct()
 
-`distinct` 返回由本流中不重复元素组成的流。元素是否相等按 `Double.compare(double, double)` 判断：因此所有 `NaN` 互相视为相等，只保留一个；而 `0.0` 与 `-0.0` 被视为不同的值，两者都会保留。它是一个有状态中间操作，需要记住已经出现过的元素。
-
 ```java
 public abstract DoubleStream distinct()
 ```
 
+## 描述
+
+`distinct` 返回由本流中不重复元素组成的流。元素是否相等按 `Double.compare(double, double)` 判断：因此所有 `NaN` 互相视为相等，只保留一个；而 `0.0` 与 `-0.0` 被视为不同的值，两者都会保留。它是一个有状态中间操作，需要记住已经出现过的元素。
+
+在有序并行流水线中 `distinct` 需要维护顺序约束，开销可能比较大。
+
 ## 返回值
 
 返回去重后的新 `DoubleStream`；对于有遇到顺序的流，保留每个值首次出现的位置，相对顺序不变。空流返回空流。
-
-在有序并行流水线中 `distinct` 需要维护顺序约束，开销可能比较大。
 
 ## 示例
 

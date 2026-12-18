@@ -5,11 +5,13 @@ compat: java.util.Set#addAll
 
 # addAll()
 
-把指定集合里尚未存在于当前 set 的所有元素加入这个 set（可选操作）。如果指定集合本身也是一个 set，那么 `addAll` 的效果就是把当前 set 修改为两个 set 的**并集**。如果在操作进行期间修改了指定的集合，本操作的行为未定义。
-
 ```java
 public abstract boolean addAll(java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+把指定集合里尚未存在于当前 set 的所有元素加入这个 set（可选操作）。如果指定集合本身也是一个 set，那么 `addAll` 的效果就是把当前 set 修改为两个 set 的**并集**。如果在操作进行期间修改了指定的集合，本操作的行为未定义。
 
 重复的元素不会被重复加入：加入集合里已有的元素是空操作，而不是错误。
 

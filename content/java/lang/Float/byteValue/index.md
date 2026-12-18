@@ -5,11 +5,13 @@ compat: java.lang.Float#byteValue
 
 # byteValue()
 
-把 `Float` 对象包装的 `float` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `byte` 返回，效果等同于对原始值写 `(byte) value`。它是继承自 `Number` 的数值转换方法之一，与 `shortValue`、`intValue`、`longValue` 并列。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+把 `Float` 对象包装的 `float` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `byte` 返回，效果等同于对原始值写 `(byte) value`。它是继承自 `Number` 的数值转换方法之一，与 `shortValue`、`intValue`、`longValue` 并列。
 
 转换分两步：先把 `float` 转成 `int`（向零截断；`NaN` 得 `0`；超出 `int` 范围时饱和到 `Integer.MAX_VALUE` 或 `Integer.MIN_VALUE`），再截取低 8 位转成 `byte`。例如：
 

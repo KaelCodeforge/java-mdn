@@ -5,13 +5,15 @@ compat: java.lang.ProcessBuilder#redirectError
 
 # redirectError()
 
-读取或设置该 `ProcessBuilder` 的标准错误目的地。之后通过这个对象的 `start()` 启动的子进程会把标准错误发送到这个目的地。初始值是 `Redirect.PIPE`。
-
 ```java
 public ProcessBuilder.Redirect redirectError()
 public ProcessBuilder redirectError(java.io.File file)
 public ProcessBuilder redirectError(ProcessBuilder.Redirect destination)
 ```
+
+## 描述
+
+读取或设置该 `ProcessBuilder` 的标准错误目的地。之后通过这个对象的 `start()` 启动的子进程会把标准错误发送到这个目的地。初始值是 `Redirect.PIPE`。
 
 三种用法的区别：
 

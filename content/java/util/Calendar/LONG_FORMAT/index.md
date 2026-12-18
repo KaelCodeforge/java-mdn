@@ -5,11 +5,13 @@ compat: java.util.Calendar#LONG_FORMAT
 
 # LONG_FORMAT
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示用于**格式**（format）上下文的长名称，值为 `2`。它和 `LONG` 等价，常出现在「六月 2024」这类日期文本里。
-
 ```java
 public static final int LONG_FORMAT
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示用于**格式**（format）上下文的长名称，值为 `2`。它和 `LONG` 等价，常出现在「六月 2024」这类日期文本里。
 
 ## 字段值
 

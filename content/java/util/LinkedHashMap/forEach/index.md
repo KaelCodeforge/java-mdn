@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#forEach
 
 # forEach()
 
-`LinkedHashMap` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目处理完毕或者操作抛出异常为止。`LinkedHashMap` 按自身的迭代顺序（插入顺序或访问顺序）依次把键和值传给操作。
-
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目处理完毕或者操作抛出异常为止。`LinkedHashMap` 按自身的迭代顺序（插入顺序或访问顺序）依次把键和值传给操作。
 
 默认实现等价于遍历 `entrySet()` 并调用 `action.accept(entry.getKey(), entry.getValue())`；`LinkedHashMap` 重写为直接沿双向链表遍历，因此顺序与 map 的迭代顺序严格一致。操作抛出的异常会原样传给调用方。遍历过程中不能对 map 做结构性修改，否则会抛出 `ConcurrentModificationException`；通过条目调用 `setValue` 修改值不属于结构性修改。操作本身也不能为 `null`。
 

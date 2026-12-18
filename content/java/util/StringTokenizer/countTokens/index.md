@@ -5,11 +5,13 @@ compat: java.util.StringTokenizer#countTokens
 
 # countTokens()
 
-`StringTokenizer.countTokens()` 计算在当前分隔符集合下，还能连续调用多少次 `nextToken()` 而不产生异常。
-
 ```java
 public int countTokens()
 ```
+
+## 描述
+
+`StringTokenizer.countTokens()` 计算在当前分隔符集合下，还能连续调用多少次 `nextToken()` 而不产生异常。
 
 这个方法只做统计，**不会推进当前位置**：调用前后分词器的状态不变，随后照常调用 `nextToken()` 会从原来的位置继续取 token。
 

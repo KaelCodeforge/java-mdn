@@ -5,11 +5,13 @@ compat: java.util.NavigableMap#floorKey
 
 # floorKey()
 
-`NavigableMap` 的 **`floorKey`** 返回小于或等于给定键的最大键；没有这样的键时返回 `null`。
-
 ```java
 public abstract K floorKey(K key)
 ```
+
+## 描述
+
+`NavigableMap` 的 **`floorKey`** 返回小于或等于给定键的最大键；没有这样的键时返回 `null`。
 
 ## 参数
 
@@ -17,6 +19,7 @@ public abstract K floorKey(K key)
 <dt><code>key</code></dt>
 <dd>搜索目标键。它不必存在于 map 中，方法按 map 的排序规则向下查找小于或等于它的最大键。</dd>
 </dl>
+
 ## 返回值
 
 返回类型为 `K` 的键本身，即 map 中 `<= key` 的最大键；不存在这样的键时返回 `null`。`key` 本身就在 map 中时返回该键。
@@ -27,6 +30,7 @@ public abstract K floorKey(K key)
 |---|---|
 | 指定的键无法与 map 中的键比较 | `ClassCastException` |
 | 指定的键为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
+
 ## 示例
 
 <!-- doctest java/util/NavigableMap/NavigableMapJob059.java#floorKey -->

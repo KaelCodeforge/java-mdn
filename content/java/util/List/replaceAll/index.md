@@ -5,11 +5,21 @@ compat: java.util.List#replaceAll
 
 # replaceAll()
 
-`List` 的 **`replaceAll(UnaryOperator<E>)`** 对列表中的每个元素应用同一个函数，并用函数的结果就地替换原元素。
-
 ```java
 public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
+
+## 描述
+
+`List` 的 **`replaceAll(UnaryOperator<E>)`** 对列表中的每个元素应用同一个函数，并用函数的结果就地替换原元素。
+
+默认实现等价于先用列表的 `listIterator()`，对每个元素调用 `li.set(operator.apply(li.next()))`。因此：
+
+- 如果列表的列表迭代器不支持 `set` 操作，替换第一个元素时就会抛 `UnsupportedOperationException`；
+- 函数本身抛出的错误或运行时异常会原样传递给调用方（此时列表可能已经被部分替换）；
+- 默认实现在开头检查 `operator` 不为 `null`，传 `null` 会立刻抛 `NullPointerException`。
+
+不需要函数依赖下标时，这种写法比手动循环 `list.set(i, op.apply(list.get(i)))` 更简洁；对 `LinkedList` 也更好，因为它是顺着迭代器线性走一遍，不会反复按下标查找。
 
 ## 参数
 
@@ -21,16 +31,6 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-默认实现等价于先用列表的 `listIterator()`，对每个元素调用 `li.set(operator.apply(li.next()))`。因此：
-
-- 如果列表的列表迭代器不支持 `set` 操作，替换第一个元素时就会抛 `UnsupportedOperationException`；
-- 函数本身抛出的错误或运行时异常会原样传递给调用方（此时列表可能已经被部分替换）；
-- 默认实现在开头检查 `operator` 不为 `null`，传 `null` 会立刻抛 `NullPointerException`。
-
-不需要函数依赖下标时，这种写法比手动循环 `list.set(i, op.apply(list.get(i)))` 更简洁；对 `LinkedList` 也更好，因为它是顺着迭代器线性走一遍，不会反复按下标查找。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#tanh
 
 # tanh()
 
-`StrictMath` 的 **`tanh(double)`** 返回一个 `double` 值的双曲正切，定义为 (e^x - e^-x) / (e^x + e^-x)，也就是 `sinh(x) / cosh(x)`。
-
 ```java
 public static double tanh(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`tanh(double)`** 返回一个 `double` 值的双曲正切，定义为 (e^x - e^-x) / (e^x + e^-x)，也就是 `sinh(x) / cosh(x)`。
 
 精确的双曲正切绝对值永远小于 1，所以 `tanh` 的结果总落在 `(-1.0, 1.0)` 之间，正负无穷处分别趋近 `+1.0` 和 `-1.0`。`StrictMath` 按 `fdlibm` 算法计算，结果跨平台逐位一致。
 

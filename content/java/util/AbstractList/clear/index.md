@@ -5,11 +5,13 @@ compat: java.util.AbstractList#clear
 
 # clear()
 
-`clear()` 删除列表中的所有元素，调用返回后列表为空。`AbstractList` 的默认实现是调用 `removeRange(0, size())`，因此除非重写了 `remove(int)` 或 `removeRange(int, int)`，对非空列表调用会抛 `UnsupportedOperationException`；空列表时 `removeRange` 的循环不会执行，所以不会抛异常。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`clear()` 删除列表中的所有元素，调用返回后列表为空。`AbstractList` 的默认实现是调用 `removeRange(0, size())`，因此除非重写了 `remove(int)` 或 `removeRange(int, int)`，对非空列表调用会抛 `UnsupportedOperationException`；空列表时 `removeRange` 的循环不会执行，所以不会抛异常。
 
 ## 返回值
 

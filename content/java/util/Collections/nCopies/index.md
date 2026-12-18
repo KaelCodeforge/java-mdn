@@ -5,11 +5,13 @@ compat: java.util.Collections#nCopies
 
 # nCopies()
 
-`Collections.nCopies` 返回一个由指定对象重复 `n` 次组成的**不可变列表**。新分配的数据对象很小（只保存对同一个元素的一个引用），因此很适合配合 `List.addAll` 来扩充列表。返回的列表可序列化。
-
 ```java
 public static List<T> nCopies(int count, T value)
 ```
+
+## 描述
+
+`Collections.nCopies` 返回一个由指定对象重复 `n` 次组成的**不可变列表**。新分配的数据对象很小（只保存对同一个元素的一个引用），因此很适合配合 `List.addAll` 来扩充列表。返回的列表可序列化。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#initialValue
 
 # initialValue()
 
-返回当前线程在线程局部变量里的「初始值」。线程第一次通过 {{Jref java.lang.ThreadLocal#get}} 访问该变量时调用它，除非线程此前已经调用过 {{Jref java.lang.ThreadLocal#set}}（那样就不会调用 `initialValue`）。
-
 ```java
 protected T initialValue()
 ```
+
+## 描述
+
+返回当前线程在线程局部变量里的「初始值」。线程第一次通过 {{Jref java.lang.ThreadLocal#get}} 访问该变量时调用它，除非线程此前已经调用过 {{Jref java.lang.ThreadLocal#set}}（那样就不会调用 `initialValue`）。
 
 通常每个线程最多调用一次；但如果某个线程在调用 {{Jref java.lang.ThreadLocal#remove}} 之后又调用 `get`，`initialValue` 可能再次被调用。
 

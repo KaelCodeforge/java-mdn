@@ -5,11 +5,13 @@ compat: java.lang.Byte#floatValue
 
 # floatValue()
 
-`Byte` 的实例方法 **`floatValue()`** 把当前对象的值经拓宽基本类型转换后作为 `float` 返回。
-
 ```java
 public float floatValue()
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`floatValue()`** 把当前对象的值经拓宽基本类型转换后作为 `float` 返回。
 
 ## 返回值
 

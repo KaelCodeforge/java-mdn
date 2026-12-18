@@ -5,11 +5,13 @@ compat: java.util.BitSet#clone
 
 # clone()
 
-`BitSet` 的 **`clone`** 返回当前位集的一个副本：它是一个新的 `BitSet` 对象，与当前位集相等，包含完全相同的一组置位。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`BitSet` 的 **`clone`** 返回当前位集的一个副本：它是一个新的 `BitSet` 对象，与当前位集相等，包含完全相同的一组置位。
 
 克隆出的位集与当前位集在逻辑上相等（`equals` 为 `true`），但两者是不同对象，之后修改其中一个不会影响另一个。
 

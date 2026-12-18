@@ -5,11 +5,13 @@ compat: java.lang.Class#getName
 
 # getName()
 
-返回这个 `Class` 所代表的实体（类、接口、数组类、基本类型或 `void`）的名字。
-
 ```java
 public String getName()
 ```
+
+## 描述
+
+返回这个 `Class` 所代表的实体（类、接口、数组类、基本类型或 `void`）的名字。
 
 不同种类的类型返回的字符串格式不同：
 

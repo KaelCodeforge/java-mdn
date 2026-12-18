@@ -5,11 +5,19 @@ compat: java.util.stream.IntStream#skip
 
 # skip()
 
-`IntStream` 的 **`skip(long)`** 丢弃流开头的 `count` 个元素，返回由剩余元素组成的新流。它是**有状态的中间操作**：必须记住已经跳过了多少个，才能决定从哪个元素开始放行。
-
 ```java
 public abstract IntStream skip(long count)
 ```
+
+## 描述
+
+`IntStream` 的 **`skip(long)`** 丢弃流开头的 `count` 个元素，返回由剩余元素组成的新流。它是**有状态的中间操作**：必须记住已经跳过了多少个，才能决定从哪个元素开始放行。
+
+顺序管道里 `skip` 通常很便宜；有序并行管道里 `count` 很大时开销可能很高，因为要跳过的是遇到顺序里的**前** `count` 个元素。若不在乎顺序，可用无序源或解除顺序约束来换取并行加速；必须保序又遇到并行性能问题时，可以 `sequential()` 切回串行。
+
+`skip` 和 {{Jref java.util.stream.IntStream#limit}} 正好互补：先 `skip(m)` 再 `limit(n)` 就是取下标 `[m, m + n)` 的一段。
+
+流本身是惰性的，在终端操作执行前不会真的跳过。
 
 ## 参数
 
@@ -20,7 +28,7 @@ public abstract IntStream skip(long count)
 
 ## 返回值
 
-返回跳过前 `count` 个元素后的新 `IntStream`。流本身是惰性的，在终端操作执行前不会真的跳过。
+返回跳过前 `count` 个元素后的新 `IntStream`。
 
 - 流中元素不足 `count` 个时，返回空流；
 - `count` 为 `0` 时返回全部元素；
@@ -31,12 +39,6 @@ public abstract IntStream skip(long count)
 | 情况 | 抛出的异常 |
 |---|---|
 | `count` 为负数 | `IllegalArgumentException` |
-
-## 说明
-
-顺序管道里 `skip` 通常很便宜；有序并行管道里 `count` 很大时开销可能很高，因为要跳过的是遇到顺序里的**前** `count` 个元素。若不在乎顺序，可用无序源或解除顺序约束来换取并行加速；必须保序又遇到并行性能问题时，可以 `sequential()` 切回串行。
-
-`skip` 和 {{Jref java.util.stream.IntStream#limit}} 正好互补：先 `skip(m)` 再 `limit(n)` 就是取下标 `[m, m + n)` 的一段。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Record#equals
 
 # equals()
 
-`Record` 的抽象方法 `equals` 判断另一个对象是否与本 record「相等」。除了遵守 `Object.equals` 的一般契约之外，record 类还必须满足一条额外的不变量：把 record 各组件的访问器结果传回规范构造器「复制」出实例时，复制品必须与原件相等。
-
 ```java
 public abstract boolean equals(Object object)
 ```
+
+## 描述
+
+`Record` 的抽象方法 `equals` 判断另一个对象是否与本 record「相等」。除了遵守 `Object.equals` 的一般契约之外，record 类还必须满足一条额外的不变量：把 record 各组件的访问器结果传回规范构造器「复制」出实例时，复制品必须与原件相等。
 
 record 的隐式实现按以下规则判断：
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#clear
 
 # clear()
 
-移除此队列中的所有元素。调用返回后队列为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+移除此队列中的所有元素。调用返回后队列为空。
 
 `AbstractQueue` 的实现反复调用 {{Jref java.util.Queue#poll}}，直到它返回 `null` 为止。因此它依赖「`poll` 返回 `null` 表示队列已空」这一约定，子类队列必须不允许 `null` 元素。对已经是空的队列调用 `clear` 不会做任何事，也不会抛异常。
 

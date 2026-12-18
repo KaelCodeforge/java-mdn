@@ -5,8 +5,6 @@ compat: java.util.Spliterators#spliterator
 
 # spliterator()
 
-`Spliterators` 的 **`spliterator`** 是把已有的数据源（`Collection`、`Iterator`、`PrimitiveIterator`、对象数组或基本类型数组）适配成 `Spliterator` 的工厂方法族，共 13 个重载；调用方可以同时指定 spliterator 要报告的特征集合，数组重载还可以只覆盖一段区间。
-
 ```java
 public static Spliterator<T> spliterator(java.util.Collection<? extends T> collection, int characteristics)
 public static Spliterator<T> spliterator(java.util.Iterator<? extends T> iterator, long size, int characteristics)
@@ -22,6 +20,10 @@ public static Spliterator.OfInt spliterator(int[] array, int fromIndex, int toIn
 public static Spliterator.OfLong spliterator(long[] array, int additionalCharacteristics)
 public static Spliterator.OfLong spliterator(long[] array, int fromIndex, int toIndex, int additionalCharacteristics)
 ```
+
+## 描述
+
+`Spliterators` 的 **`spliterator`** 是把已有的数据源（`Collection`、`Iterator`、`PrimitiveIterator`、对象数组或基本类型数组）适配成 `Spliterator` 的工厂方法族，共 13 个重载；调用方可以同时指定 spliterator 要报告的特征集合，数组重载还可以只覆盖一段区间。
 
 它们可以分成三类：
 

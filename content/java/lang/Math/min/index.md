@@ -5,14 +5,16 @@ compat: java.lang.Math#min
 
 # min()
 
-`Math` 的 **`min`** 返回两个参数中较小的那个，共有 `int`、`long`、`float`、`double` 四个重载。
-
 ```java
 public static double min(double value, double other)
 public static float min(float value, float other)
 public static int min(int value, int other)
 public static long min(long value, long other)
 ```
+
+## 描述
+
+`Math` 的 **`min`** 返回两个参数中较小的那个，共有 `int`、`long`、`float`、`double` 四个重载。
 
 对整数来说就是“取较小值”。对 `float` / `double` 有两处和 `<` 运算符不同：**任一参数是 `NaN` 时结果就是 `NaN`**；**`-0.0` 严格小于 `+0.0`**，所以 `min(+0.0, -0.0)` 返回 `-0.0`。
 

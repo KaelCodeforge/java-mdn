@@ -5,11 +5,13 @@ compat: java.lang.Character#MODIFIER_SYMBOL
 
 # MODIFIER_SYMBOL
 
-`Character` 的 **`MODIFIER_SYMBOL`** 常量是 Unicode 通用类别「修饰符号」（Modifier Symbol）的类别值，固定为 `27`。
-
 ```java
 public static final byte MODIFIER_SYMBOL
 ```
+
+## 描述
+
+`Character` 的 **`MODIFIER_SYMBOL`** 常量是 Unicode 通用类别「修饰符号」（Modifier Symbol）的类别值，固定为 `27`。
 
 ## 字段值
 

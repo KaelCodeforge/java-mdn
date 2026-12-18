@@ -5,11 +5,13 @@ compat: java.lang.Class#getMethod
 
 # getMethod()
 
-按方法名和参数类型查找当前类或接口的一个 **`public` 方法**，包含自己声明的和继承来的。找不到时抛出 `NoSuchMethodException`。
-
 ```java
 public Method getMethod(String name, Class<?>[] parameterTypes)
 ```
+
+## 描述
+
+按方法名和参数类型查找当前类或接口的一个 **`public` 方法**，包含自己声明的和继承来的。找不到时抛出 `NoSuchMethodException`。
 
 `parameterTypes` 按声明顺序列出形参类型；传 `null` 等价于传空数组，方便查找无参方法。名字是 `"<init>"` 或 `"<clinit>"` 时直接抛 `NoSuchMethodException`（构造器要用 `getConstructor` 系列）。
 

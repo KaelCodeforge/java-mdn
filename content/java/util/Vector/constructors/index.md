@@ -5,14 +5,16 @@ compat: java.util.Vector#constructors
 
 # Vector(...)
 
-`Vector` 有四个构造器：可以创建空表，也可以指定初始容量与扩容增量，还可以直接用另一个集合的内容初始化。
-
 ```java
 public Vector()
 public Vector(java.util.Collection<? extends E> collection)
 public Vector(int initialCapacity)
 public Vector(int initialCapacity, int capacityIncrement)
 ```
+
+## 描述
+
+`Vector` 有四个构造器：可以创建空表，也可以指定初始容量与扩容增量，还可以直接用另一个集合的内容初始化。
 
 - `Vector()`：创建空表，内部数组长度为 10，扩容增量为 0。
 - `Vector(int initialCapacity)`：创建空表，指定初始容量，扩容增量为 0。

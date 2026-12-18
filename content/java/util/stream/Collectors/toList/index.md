@@ -5,17 +5,19 @@ compat: java.util.stream.Collectors#toList
 
 # toList()
 
-`Collectors` 的 **`toList()`** 返回一个把输入元素按遇到顺序累积到新 `List` 的收集器。它是最常用的下游收集器之一，也常和 `map` 搭配把流加工后收集成列表。
-
 ```java
 public static Collector<T, ?, List<T>> toList()
 ```
 
+## 描述
+
+`Collectors` 的 **`toList()`** 返回一个把输入元素按遇到顺序累积到新 `List` 的收集器。它是最常用的下游收集器之一，也常和 `map` 搭配把流加工后收集成列表。
+
+对返回列表的具体类型、可变性、可序列化性或线程安全性**不作保证**；如果对这些有要求，改用 {{Jref java.util.stream.Collectors#toCollection}} 传入自己的集合工厂。
+
 ## 返回值
 
 返回 `Collector<T, ?, List<T>>`，收集结果是按遇到顺序包含全部元素的 `List`；输入为空时返回空列表。
-
-对返回列表的具体类型、可变性、可序列化性或线程安全性**不作保证**；如果对这些有要求，改用 {{Jref java.util.stream.Collectors#toCollection}} 传入自己的集合工厂。
 
 ## 示例
 

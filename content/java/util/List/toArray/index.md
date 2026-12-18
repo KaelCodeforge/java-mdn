@@ -5,12 +5,18 @@ compat: java.util.List#toArray
 
 # toArray()
 
-`List` 的实例方法 **`toArray`** 把列表中的全部元素按遍历顺序复制到一个数组里，是数组式 API 与集合式 API 之间的桥梁。无参重载返回 `Object[]`；带数组参数的重载允许指定结果数组的运行时类型。
-
 ```java
 public abstract Object[] toArray()
 public abstract T[] toArray(T[] array)
 ```
+
+## 描述
+
+`List` 的实例方法 **`toArray`** 把列表中的全部元素按遍历顺序复制到一个数组里，是数组式 API 与集合式 API 之间的桥梁。无参重载返回 `Object[]`；带数组参数的重载允许指定结果数组的运行时类型。
+
+`toArray()` 返回的数组由本方法新分配，列表不保留对它的引用，即使列表内部本身就是数组也一样，因此调用方可以随意修改返回的数组而不影响列表。`toArray(T[] array)` 中如果 `array` 比列表长，紧跟最后一个元素的下一个位置会被置为 `null`，只在调用方确信列表不含 `null` 时才能用来推断列表长度。
+
+注意 `toArray(new Object[0])` 与 `toArray()` 功能完全相同；想把元素放进具体类型的数组，写作 `String[] y = x.toArray(new String[0])`。
 
 ## 参数
 
@@ -21,9 +27,8 @@ public abstract T[] toArray(T[] array)
 
 ## 返回值
 
-- `toArray()` 返回一个 `Object[]`，按列表顺序（从第一个元素到最后一个）包含全部元素。数组由本方法新分配，列表不保留对它的引用，即使列表内部本身就是数组也一样，因此调用方可以随意修改返回的数组而不影响列表。
-- `toArray(T[] array)` 返回包含列表元素的 `T[]`，运行时类型与传入数组相同。若列表长度不大于 `array.length`，元素被复制进 `array` 并返回**同一个数组对象**；若 `array` 装不下，则分配一个与列表等长、类型相同的新数组并返回。如果 `array` 比列表长，紧跟最后一个元素的下一个位置会被置为 `null`（只在调用方确信列表不含 `null` 时才能用来推断列表长度）。
-- 注意 `toArray(new Object[0])` 与 `toArray()` 功能完全相同；想把元素放进具体类型的数组，写作 `String[] y = x.toArray(new String[0])`。
+- `toArray()` 返回一个 `Object[]`，按列表顺序（从第一个元素到最后一个）包含全部元素。数组由本方法新分配，列表不保留对它的引用。
+- `toArray(T[] array)` 返回包含列表元素的 `T[]`，运行时类型与传入数组相同。若列表长度不大于 `array.length`，元素被复制进 `array` 并返回**同一个数组对象**；若 `array` 装不下，则分配一个与列表等长、类型相同的新数组并返回。如果 `array` 比列表长，紧跟最后一个元素的下一个位置会被置为 `null`。
 
 ## 异常
 

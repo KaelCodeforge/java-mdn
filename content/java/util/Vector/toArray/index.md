@@ -5,12 +5,14 @@ compat: java.util.Vector#toArray
 
 # toArray()
 
-`Vector.toArray` 按正确顺序返回包含本 `Vector` 全部元素的数组，共两个重载：无参版返回 `Object[]`，泛型版把元素存入调用方提供的数组（或新建同类型数组）并返回它。
-
 ```java
 public Object[] toArray()
 public T[] toArray(T[] array)
 ```
+
+## 描述
+
+`Vector.toArray` 按正确顺序返回包含本 `Vector` 全部元素的数组，共两个重载：无参版返回 `Object[]`，泛型版把元素存入调用方提供的数组（或新建同类型数组）并返回它。
 
 ## 参数
 

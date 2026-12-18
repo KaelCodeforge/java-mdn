@@ -5,11 +5,13 @@ compat: java.util.TreeSet#add
 
 # add()
 
-`TreeSet` 的 **`add`** 把元素加入集合：若集合里还没有「与它相等」的元素就插入并返回 `true`；若已存在，集合保持不变并返回 `false`。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+`TreeSet` 的 **`add`** 把元素加入集合：若集合里还没有「与它相等」的元素就插入并返回 `true`；若已存在，集合保持不变并返回 `false`。这里的「相等」按集合的排序方式判断：使用自然顺序时看 `compareTo` 是否返回 0，使用比较器时看 `compare` 是否返回 0，而不是看 `equals`。因此 `TreeSet` 的排序（比较）必须与 `equals` 一致，才能正确履行 `Set` 的约定。
 
 ## 参数
 
@@ -20,7 +22,7 @@ public boolean add(E element)
 
 ## 返回值
 
-插入后集合发生变化时返回 `true`，也就是集合里原本没有这个元素；元素已存在时返回 `false`。这里的「相等」按集合的排序方式判断：使用自然顺序时看 `compareTo` 是否返回 0，使用比较器时看 `compare` 是否返回 0，而不是看 `equals`。因此 `TreeSet` 的排序（比较）必须与 `equals` 一致，才能正确履行 `Set` 的约定。
+插入后集合发生变化时返回 `true`，也就是集合里原本没有这个元素；元素已存在时返回 `false`。
 
 ## 异常
 

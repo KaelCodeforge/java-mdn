@@ -5,11 +5,19 @@ compat: java.lang.Thread#checkAccess
 
 # checkAccess()
 
-`Thread` 的实例方法 **`checkAccess()`** 检查当前正在运行的线程是否有权限修改这个线程。它本身不返回检查结果，而是在没有权限时直接抛出异常。
-
 ```java
 public final void checkAccess()
 ```
+
+## 描述
+
+> **已废弃**：该成员已废弃，新代码不应再使用。
+
+`Thread` 的实例方法 **`checkAccess()`** 检查当前正在运行的线程是否有权限修改这个线程。它本身不返回检查结果，而是在没有权限时直接抛出异常。
+
+如果没有安装安全管理器，本方法什么都不做，直接返回。如果安装了安全管理器，则会以这个线程对象为参数调用安全管理器的 `checkAccess(Thread)` 方法，由它决定是否抛出 `SecurityException`。
+
+`setName`、`setPriority`、`setDaemon`、`setUncaughtExceptionHandler` 等修改线程状态的方法，在修改前都会先调用 `checkAccess()`。
 
 ## 返回值
 
@@ -20,12 +28,6 @@ public final void checkAccess()
 | 情况 | 抛出的异常 |
 |---|---|
 | 当前线程不被允许访问这个线程 | `SecurityException` |
-
-## 说明
-
-如果没有安装安全管理器，本方法什么都不做，直接返回。如果安装了安全管理器，则会以这个线程对象为参数调用安全管理器的 `checkAccess(Thread)` 方法，由它决定是否抛出 `SecurityException`。
-
-`setName`、`setPriority`、`setDaemon`、`setUncaughtExceptionHandler` 等修改线程状态的方法，在修改前都会先调用 `checkAccess()`。
 
 ## 示例
 

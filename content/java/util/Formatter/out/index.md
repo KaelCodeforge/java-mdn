@@ -5,11 +5,13 @@ compat: java.util.Formatter#out
 
 # out()
 
-返回这个 `Formatter` 的输出目标（`Appendable`），也就是构造时传入的那个对象。
-
 ```java
 public Appendable out()
 ```
+
+## 描述
+
+返回这个 `Formatter` 的输出目标（`Appendable`），也就是构造时传入的那个对象。
 
 返回值就是构造时交给 `Formatter` 的目标对象本身：如果构造时没有指定目标或传入 `null`，返回的是内部新建的 `StringBuilder`；如果传入的是 `StringBuilder`、自定义 `Appendable`、流等，返回同一个实例（引用相等）。已经关闭的 `Formatter` 不再持有目标，调用 `out()` 会抛出 `FormatterClosedException`。
 

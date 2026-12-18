@@ -5,11 +5,15 @@ compat: java.util.List#get
 
 # get()
 
-`List` 的 **`get(int)`** 返回列表中指定下标处的元素，下标从 `0` 开始。
-
 ```java
 public abstract E get(int index)
 ```
+
+## 描述
+
+`List` 的 **`get(int)`** 返回列表中指定下标处的元素，下标从 `0` 开始。
+
+`get` 的时间复杂度取决于实现：`ArrayList`、`Vector` 底层是数组，随机访问是 O(1)；`LinkedList` 需要从头或尾沿着链表走到下标处，耗时与 `index` 成正比。如果调用方不知道具体实现，顺序遍历整个列表应优先使用迭代器或 for-each。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public abstract E get(int index)
 
 ## 返回值
 
-返回 `E`：该下标处的元素（就是列表里存的那个引用本身，不复制对象）。`index` 为负数或不小于 `size()` 时抛 `IndexOutOfBoundsException`。
-
-`get` 的时间复杂度取决于实现：`ArrayList`、`Vector` 底层是数组，随机访问是 O(1)；`LinkedList` 需要从头或尾沿着链表走到下标处，耗时与 `index` 成正比。如果调用方不知道具体实现，顺序遍历整个列表应优先使用迭代器或 for-each。
+返回 `E`：该下标处的元素（就是列表里存的那个引用本身，不复制对象）。
 
 ## 异常
 

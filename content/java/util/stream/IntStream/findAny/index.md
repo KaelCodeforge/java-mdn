@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#findAny
 
 # findAny()
 
-`IntStream` 的 **`findAny`** 返回一个 `OptionalInt`，描述当前流中的**某个**元素；流为空时返回空的 `OptionalInt`。这是短路终端操作。
-
 ```java
 public abstract OptionalInt findAny()
 ```
+
+## 描述
+
+`IntStream` 的 **`findAny`** 返回一个 `OptionalInt`，描述当前流中的**某个**元素；流为空时返回空的 `OptionalInt`。这是短路终端操作。
 
 这个操作的行为**显式不确定**：它可以自由选择流中的任意一个元素。这样做是为了让并行操作获得最大的性能，代价是对同一数据源的多次调用不一定返回相同的结果。如果需要稳定的结果（例如在有序流上取第一个元素），应改用 `findFirst`。
 

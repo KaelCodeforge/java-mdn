@@ -5,11 +5,13 @@ compat: java.util.EnumMap#entrySet
 
 # entrySet()
 
-`EnumMap` 的 **`entrySet`** 返回这张 map 所包含映射的 `Set` 视图，遵守 `Map.entrySet` 的通用约定。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`EnumMap` 的 **`entrySet`** 返回这张 map 所包含映射的 `Set` 视图，遵守 `Map.entrySet` 的通用约定。
 
 返回的集合的迭代器按键的自然顺序（枚举常量声明的顺序）返回条目，与插入顺序无关。这个视图与 map 双向联动：通过条目调用 `setValue` 会写回 map，从集合中删除条目也会从 map 中删除对应映射。集合本身不支持新增条目，清空集合等同于清空 map。
 

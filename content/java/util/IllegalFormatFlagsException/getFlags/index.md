@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatFlagsException#getFlags
 
 # getFlags()
 
-返回包含非法组合的那组格式标志。
-
 ```java
 public String getFlags()
 ```
+
+## 描述
+
+返回包含非法组合的那组格式标志。
 
 返回值就是构造异常时传入的标志集合字符串，即格式说明符中导致冲突的那些标志字符；例如同时写 `'+'` 与空格得到 `"+ "`，同时写 `'-'` 与 `'0'` 得到 `"-0"`。
 

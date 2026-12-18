@@ -5,12 +5,14 @@ compat: java.lang.Float#toString
 
 # toString()
 
-`Float` 的 **`toString`** 返回 `float` 的十进制字符串表示：无参数的实例方法转换自身包装的值，静态重载直接转换传入的 `float`。
-
 ```java
 public String toString()
 public static String toString(float value)
 ```
+
+## 描述
+
+`Float` 的 **`toString`** 返回 `float` 的十进制字符串表示：无参数的实例方法转换自身包装的值，静态重载直接转换传入的 `float`。需要按本地化格式输出时，改用 `java.text.NumberFormat` 的子类。
 
 ## 参数
 
@@ -30,8 +32,6 @@ public static String toString(float value)
 - 绝对值大于等于 10^-3 且小于 10^7 时，写成普通十进制形式（整数部分加 `.` 和小数部分）；
 - 绝对值小于 10^-3 或大于等于 10^7 时，写成计算机科学计数法，例如 `1.0E7`、`1.0E-4`；
 - 小数位数足以把当前值与相邻的 `float` 值区分开即可，不额外输出多余数字。
-
-需要按本地化格式输出时，改用 `java.text.NumberFormat` 的子类。
 
 ## 示例
 

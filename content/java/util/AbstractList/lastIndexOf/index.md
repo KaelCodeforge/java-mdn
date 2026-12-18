@@ -5,11 +5,13 @@ compat: java.util.AbstractList#lastIndexOf
 
 # lastIndexOf()
 
-`lastIndexOf(Object)` 返回列表中最后一次出现指定元素的索引；如果不存在则返回 `-1`。`AbstractList` 的默认实现先通过 `listIterator(size())` 取得一个指向列表末尾的列表迭代器，再从后往前遍历，直到找到与参数相等（`o.equals(previous())`）的元素或到达列表开头。与 `indexOf` 一样，它支持查找 `null`。
-
 ```java
 public int lastIndexOf(Object object)
 ```
+
+## 描述
+
+`lastIndexOf(Object)` 返回列表中最后一次出现指定元素的索引；如果不存在则返回 `-1`。`AbstractList` 的默认实现先通过 `listIterator(size())` 取得一个指向列表末尾的列表迭代器，再从后往前遍历，直到找到与参数相等（`o.equals(previous())`）的元素或到达列表开头。与 `indexOf` 一样，它支持查找 `null`。
 
 ## 参数
 

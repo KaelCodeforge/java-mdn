@@ -5,11 +5,13 @@ compat: java.lang.Integer#equals
 
 # equals()
 
-覆写 `Object.equals`：**按数值比较**（拆箱后 `==`），类型不同（哪怕值相等）或 `null` 都返回 `false`。包装类 `==` 比的是对象身份，受装箱缓存影响时真时假，比较一律用 `equals`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+覆写 `Object.equals`：**按数值比较**（拆箱后 `==`），类型不同（哪怕值相等）或 `null` 都返回 `false`。包装类 `==` 比的是对象身份，受装箱缓存影响时真时假，比较一律用 `equals`。
 
 ## 参数
 

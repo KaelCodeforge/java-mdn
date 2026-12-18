@@ -5,17 +5,19 @@ compat: java.util.OptionalInt#isPresent
 
 # isPresent()
 
-`OptionalInt` 的 **`isPresent`** 判断实例里是否含有一个值：有值返回 `true`，空实例返回 `false`。它是在调用 `getAsInt()` 之前的安全检查，也是判断「有没有值」的推荐方式。
-
 ```java
 public boolean isPresent()
 ```
 
+## 描述
+
+`OptionalInt` 的 **`isPresent`** 判断实例里是否含有一个值：有值返回 `true`，空实例返回 `false`。它是在调用 `getAsInt()` 之前的安全检查，也是判断「有没有值」的推荐方式。
+
+不要用 `== OptionalInt.empty()` 这种方式判空：规范没有保证 `empty()` 返回的是单例，身份比较的结果不可依赖。同样，因为 `OptionalInt` 是基于值的类，也不要用 `==` 比较两个实例是否有值。
+
 ## 返回值
 
 有值时返回 `true`，空实例返回 `false`。
-
-不要用 `== OptionalInt.empty()` 这种方式判空：规范没有保证 `empty()` 返回的是单例，身份比较的结果不可依赖。同样，因为 `OptionalInt` 是基于值的类，也不要用 `==` 比较两个实例是否有值。
 
 ## 示例
 

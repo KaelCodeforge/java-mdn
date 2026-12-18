@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#put
 
 # put()
 
-把指定值与指定键关联到本 map 中。如果 map 之前已经包含该键的映射，旧值会被替换。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+把指定值与指定键关联到本 map 中。如果 map 之前已经包含该键的映射，旧值会被替换。
 
 键是弱引用：新条目以弱引用的形式指向键，一旦键不再被普通强引用指向，它就可能被垃圾回收器回收，条目随之自动消失。`WeakHashMap` 同时支持 `null` 键和 `null` 值；键相等按 `key == null ? k == null : key.equals(k)` 判断。写入时会顺带清理已失效的弱引用条目。
 

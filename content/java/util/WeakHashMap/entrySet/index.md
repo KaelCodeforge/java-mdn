@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#entrySet
 
 # entrySet()
 
-返回本 map 中映射的 `Set` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作，或对迭代器返回的映射条目调用 `setValue` 除外），遍历结果未定义。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+返回本 map 中映射的 `Set` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作，或对迭代器返回的映射条目调用 `setValue` 除外），遍历结果未定义。
 
 集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，对应的操作会删除 map 中的映射；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。集合里的 `Map.Entry` 条目其 `setValue` 会写回 map。由于键是弱引用，迭代过程中已经被回收的条目会被跳过。
 

@@ -5,12 +5,14 @@ compat: java.util.BitSet#constructors
 
 # BitSet(...)
 
-`BitSet` 的构造器有两个重载：无参版本创建一个空位集；带 `int` 的版本创建一个初始容量足以显式表示 `0` 到 `numberOfBits - 1` 号位的位集。两种构造器创建出的所有位初始都是 `false`。
-
 ```java
 public BitSet()
 public BitSet(int numberOfBits)
 ```
+
+## 描述
+
+`BitSet` 的构造器有两个重载：无参版本创建一个空位集；带 `int` 的版本创建一个初始容量足以显式表示 `0` 到 `numberOfBits - 1` 号位的位集。两种构造器创建出的所有位初始都是 `false`。
 
 - **`BitSet()`**：创建一个新的位集，所有位初始为 `false`。
 - **`BitSet(int numberOfBits)`**：创建一个位集，其初始大小足以显式表示下标 `0` 到 `numberOfBits - 1` 的位，所有位初始为 `false`。`numberOfBits` 为 0 是合法的；实际占用的空间按内部存储单位向上取整，因此 `size()` 可能大于传入的值。

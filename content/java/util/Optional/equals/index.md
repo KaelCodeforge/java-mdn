@@ -5,11 +5,13 @@ compat: java.util.Optional#equals
 
 # equals()
 
-`Optional` 的 **`equals`** 判断另一个对象是否与本实例「相等」。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Optional` 的 **`equals`** 判断另一个对象是否与本实例「相等」。
 
 对方被认为相等需要同时满足：它也是 `Optional`；两个实例都没有值，或者两者包含的值通过 `equals()` 判等。因此所有值为空的 `Optional` 彼此相等，有值的 `Optional` 按**值的 `equals`** 比较，而不是按引用身份。`Optional` 是基于值的类，规范建议避免用 `==` 判断实例是否相等，统一使用 `equals`。
 

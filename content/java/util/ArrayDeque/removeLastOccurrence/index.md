@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#removeLastOccurrence
 
 # removeLastOccurrence()
 
-`ArrayDeque` 的 **`removeLastOccurrence(Object)`** 移除 deque 中指定元素的最后一次出现（按从队头到队尾的顺序遍历，也就是从队尾方向找到的第一个匹配元素）。若 deque 不包含该元素则保持不变；更正式地说，移除最后一个满足 `object.equals(e)` 的元素 `e`（若存在），并返回 deque 是否包含该元素（等价于是否因本次调用而改变）。
-
 ```java
 public boolean removeLastOccurrence(Object object)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`removeLastOccurrence(Object)`** 移除 deque 中指定元素的最后一次出现（按从队头到队尾的顺序遍历，也就是从队尾方向找到的第一个匹配元素）。若 deque 不包含该元素则保持不变；更正式地说，移除最后一个满足 `object.equals(e)` 的元素 `e`（若存在），并返回 deque 是否包含该元素（等价于是否因本次调用而改变）。
 
 ## 参数
 

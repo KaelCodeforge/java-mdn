@@ -5,13 +5,15 @@ compat: java.util.Collections#checkedCollection
 
 # checkedCollection()
 
-`Collections.checkedCollection` 返回指定集合的**动态类型安全视图**：每次往视图里插入元素都会检查类型，类型不符立刻抛 `ClassCastException`。泛型的编译期检查可能被未检查的强制转换绕过；当集合要传给第三方库、必须防止库代码插入错误类型，或者想定位「哪一步插入了错元素」时，用它给集合加上运行时校验。返回的是指定集合的动态类型安全**视图**（不是副本，也不等于原对象）：通过视图插入类型不符的元素会立刻抛 `ClassCastException`。只要生成视图时底层集合里没有类型错误的元素，并且之后都通过视图访问，就能保证底层集合不会混入错误类型的元素。视图与底层共享数据，通过底层做的修改在视图里同样可见。视图不把 `hashCode` / `equals` 委托给底层集合，而是使用 `Object` 的默认实现（为了保持 Set/List 的契约）。底层可序列化时视图也可序列化；`null` 被视为任意引用类型的合法值，底层允许插 `null` 时视图也允许。
-
-泛型只提供编译期的静态检查，但未检查的强制转换能绕过它。另一种常见用途是**调试**：程序报 `ClassCastException` 时往往已经离插入错误元素很久，把 `new HashSet<>()` 临时改成 `Collections.checkedCollection(new HashSet<>(), String.class)`，再跑一次就能在插入的那一刻失败，直接指出源头。
-
 ```java
 public static Collection<E> checkedCollection(java.util.Collection<E> collection, Class<E> type)
 ```
+
+## 描述
+
+`Collections.checkedCollection` 返回指定集合的**动态类型安全视图**：每次往视图里插入元素都会检查类型，类型不符立刻抛 `ClassCastException`。泛型的编译期检查可能被未检查的强制转换绕过；当集合要传给第三方库、必须防止库代码插入错误类型，或者想定位「哪一步插入了错元素」时，用它给集合加上运行时校验。返回的是指定集合的动态类型安全**视图**（不是副本，也不等于原对象）：通过视图插入类型不符的元素会立刻抛 `ClassCastException`。只要生成视图时底层集合里没有类型错误的元素，并且之后都通过视图访问，就能保证底层集合不会混入错误类型的元素。视图与底层共享数据，通过底层做的修改在视图里同样可见。视图不把 `hashCode` / `equals` 委托给底层集合，而是使用 `Object` 的默认实现（为了保持 Set/List 的契约）。底层可序列化时视图也可序列化；`null` 被视为任意引用类型的合法值，底层允许插 `null` 时视图也允许。
+
+泛型只提供编译期的静态检查，但未检查的强制转换能绕过它。另一种常见用途是**调试**：程序报 `ClassCastException` 时往往已经离插入错误元素很久，把 `new HashSet<>()` 临时改成 `Collections.checkedCollection(new HashSet<>(), String.class)`，再跑一次就能在插入的那一刻失败，直接指出源头。
 
 ## 参数
 

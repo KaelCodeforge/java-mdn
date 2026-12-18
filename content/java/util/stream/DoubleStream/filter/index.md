@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#filter
 
 # filter()
 
-`filter` 返回由本流中匹配给定谓词的元素组成的流。这是一个中间操作。
-
 ```java
 public abstract DoubleStream filter(java.util.function.DoublePredicate predicate)
 ```
+
+## 描述
+
+`filter` 返回由本流中匹配给定谓词的元素组成的流。这是一个中间操作。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#equals
 
 # equals()
 
-把指定对象与当前 map 做**相等性比较**：如果对方也是一个 map，并且两个 map 表示**相同的映射集合**，返回 `true`。更正式地说，`m1` 和 `m2` 表示相同映射当且仅当 `m1.entrySet().equals(m2.entrySet())`。这保证了 `equals` 在不同的 `Map` 实现之间也能正确工作（例如 `HashMap` 与 `TreeMap` 内容相同时互相相等）。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+把指定对象与当前 map 做**相等性比较**：如果对方也是一个 map，并且两个 map 表示**相同的映射集合**，返回 `true`。更正式地说，`m1` 和 `m2` 表示相同映射当且仅当 `m1.entrySet().equals(m2.entrySet())`。这保证了 `equals` 在不同的 `Map` 实现之间也能正确工作（例如 `HashMap` 与 `TreeMap` 内容相同时互相相等）。
 
 `AbstractMap` 的默认实现按以下顺序判断：
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#COMBINING_SPACING_MARK
 
 # COMBINING_SPACING_MARK
 
-Unicode 通用类别 `Mc`（Mark, spacing combining，组合用间距标记）的类别常量。这类字符本身占据间距，例如天城文的元音符号 U+0903。`Character.getType(char)` 对属于该类别的字符会返回这个值。
-
 ```java
 public static final byte COMBINING_SPACING_MARK
 ```
+
+## 描述
+
+Unicode 通用类别 `Mc`（Mark, spacing combining，组合用间距标记）的类别常量。这类字符本身占据间距，例如天城文的元音符号 U+0903。`Character.getType(char)` 对属于该类别的字符会返回这个值。
 
 ## 字段值
 

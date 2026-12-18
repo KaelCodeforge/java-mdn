@@ -5,11 +5,13 @@ compat: java.lang.Integer#SIZE
 
 # SIZE
 
-常量：`int` 的二进制位数，恒为 `32`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+常量：`int` 的二进制位数，恒为 `32`。
 
 ## 示例
 

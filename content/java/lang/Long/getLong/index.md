@@ -5,13 +5,17 @@ compat: java.lang.Long#getLong
 
 # getLong()
 
-读取**系统属性**的 `long` 值并包装成 `Long`。第一个参数是系统属性名，通过 `System.getProperty(String)` 取得字符串，再按 `decode` 的语法解释成 `long`。三个重载的区别在于属性缺失或格式不正确时怎么办：返回 `null`、返回 `Long` 默认值，或返回 `long` 默认值。
-
 ```java
 public static Long getLong(String propertyName)
 public static Long getLong(String propertyName, Long value)
 public static Long getLong(String propertyName, long value)
 ```
+
+## 描述
+
+读取**系统属性**的 `long` 值并包装成 `Long`。第一个参数是系统属性名，通过 `System.getProperty(String)` 取得字符串，再按 `decode` 的语法解释成 `long`。三个重载的区别在于属性缺失或格式不正确时怎么办：返回 `null`、返回 `Long` 默认值，或返回 `long` 默认值。
+
+属性值的解析规则与 `decode` 相同：`0x` 或 `#` 开头按十六进制，`0` 后跟其他字符按八进制，其余按十进制；末尾不允许 `L` 或 `l` 后缀。
 
 ## 参数
 
@@ -29,8 +33,6 @@ public static Long getLong(String propertyName, long value)
 - `getLong(String)`：属性存在且能按 `decode` 解析时返回解析出的值，否则返回 `null`（等价于 `getLong(propertyName, null)`）。
 - `getLong(String, Long)`：属性不存在、格式不对、名字为空或 `null` 时返回 `value`；否则返回解析出的值。
 - `getLong(String, long)`：属性缺失或无效时返回 `Long.valueOf(value)`，否则返回解析出的值。
-
-属性值的解析规则与 `decode` 相同：`0x` 或 `#` 开头按十六进制，`0` 后跟其他字符按八进制，其余按十进制；末尾不允许 `L` 或 `l` 后缀。
 
 ## 异常
 

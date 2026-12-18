@@ -5,11 +5,13 @@ compat: java.lang.StringBuilder#delete
 
 # delete()
 
-`StringBuilder` 的 **`delete`** 删除目标字符序列中指定区间 `[start, end)` 里的字符，返回当前对象本身。
-
 ```java
 public StringBuilder delete(int start, int end)
 ```
+
+## 描述
+
+`StringBuilder` 的 **`delete`** 删除目标字符序列中指定区间 `[start, end)` 里的字符，返回当前对象本身。
 
 被删的子串从 `start` 开始，一直到下标 `end - 1` 为止；如果 `end` 超过了当前长度，就删到序列末尾。若 `start` 等于 `end`，则不做任何改动。删除后，后面的字符会整体前移，长度减少 `end - start`（`end` 被截断到长度时按实际删除数计算）。
 

@@ -5,14 +5,16 @@ compat: java.lang.StringBuffer#constructors
 
 # StringBuffer(...)
 
-`StringBuffer` 的四个构造器用来创建不同初始内容和初始容量的线程安全可变字符串缓冲：无参构造器给出空缓冲与容量 16；也可以指定初始容量、用 `String` 初始化，或用任意 `CharSequence` 初始化。
-
 ```java
 public StringBuffer()
 public StringBuffer(CharSequence sequence)
 public StringBuffer(String string)
 public StringBuffer(int capacity)
 ```
+
+## 描述
+
+`StringBuffer` 的四个构造器用来创建不同初始内容和初始容量的线程安全可变字符串缓冲：无参构造器给出空缓冲与容量 16；也可以指定初始容量、用 `String` 初始化，或用任意 `CharSequence` 初始化。
 
 每个 `StringBuffer` 都有一个容量（`capacity()`）：只要字符长度不超过容量，就不必重新分配内部数组；超出时自动扩容。用字符串或字符序列初始化时，初始容量是 `16` 加上参数的长度。
 

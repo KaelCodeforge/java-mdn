@@ -5,11 +5,13 @@ compat: java.util.ListIterator#add
 
 # add()
 
-`ListIterator` 的 **`add`** 把指定元素插入列表，位置在**紧挨着游标之前**：也就是下一次 {{Jref java.util.ListIterator#next}} 会返回的元素之前、最后一次 {{Jref java.util.ListIterator#previous}} 返回的元素之后（如果存在的话）。这是一个可选操作。
-
 ```java
 public abstract void add(E element)
 ```
+
+## 描述
+
+`ListIterator` 的 **`add`** 把指定元素插入列表，位置在**紧挨着游标之前**：也就是下一次 {{Jref java.util.ListIterator#next}} 会返回的元素之前、最后一次 {{Jref java.util.ListIterator#previous}} 返回的元素之后（如果存在的话）。这是一个可选操作。
 
 插入后游标仍停在原来的逻辑位置之后：下一次 `next()` 不受影响，仍返回原本的元素；下一次 `previous()` 则返回刚插入的新元素。这次调用会让 {{Jref java.util.ListIterator#nextIndex}} 与 {{Jref java.util.ListIterator#previousIndex}} 报告的下标都加一。如果列表原本为空，新元素会成为列表里唯一的元素。
 

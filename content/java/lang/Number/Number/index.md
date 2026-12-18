@@ -5,11 +5,13 @@ compat: java.lang.Number#Number
 
 # Number(...)
 
-`Number` 的**无参构造器**：`Number` 是抽象类，不能直接 `new Number()`，这个构造器只供子类在自身构造器中通过 `super()` 调用。
-
 ```java
 public Number()
 ```
+
+## 描述
+
+`Number` 的**无参构造器**：`Number` 是抽象类，不能直接 `new Number()`，这个构造器只供子类在自身构造器中通过 `super()` 调用。
 
 子类构造器的第一行会隐式或显式地调用 `super()`，完成 `Number` 部分的初始化。`Number` 本身没有需要初始化的实例字段，构造器的作用是让任何继承它的数值类可以正常构造；继承 `Number` 的子类还必须实现 `intValue`、`longValue`、`floatValue`、`doubleValue` 四个抽象方法。
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#getWeekYear
 
 # getWeekYear()
 
-返回本 `Calendar` 所表示的周纪年（week year）。周纪年与周周期同步：{{Jref java.util.Calendar#getFirstDayOfWeek}} 决定的一周首日就是周纪年的第一天，再由 {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} 确定跨年的一周归入哪一年。因此周纪年可能与日历年不同，例如在 ISO 规则（周一为首日、首周至少 4 天）下，2021-01-01 属于 2020 周纪年。默认实现抛出 `UnsupportedOperationException`；支持周日期编号的子类（如 `GregorianCalendar`）会覆写本方法。
-
 ```java
 public int getWeekYear()
 ```
+
+## 描述
+
+返回本 `Calendar` 所表示的周纪年（week year）。周纪年与周周期同步：{{Jref java.util.Calendar#getFirstDayOfWeek}} 决定的一周首日就是周纪年的第一天，再由 {{Jref java.util.Calendar#getMinimalDaysInFirstWeek}} 确定跨年的一周归入哪一年。因此周纪年可能与日历年不同，例如在 ISO 规则（周一为首日、首周至少 4 天）下，2021-01-01 属于 2020 周纪年。默认实现抛出 `UnsupportedOperationException`；支持周日期编号的子类（如 `GregorianCalendar`）会覆写本方法。
 
 ## 返回值
 

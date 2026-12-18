@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#forEach
 
 # forEach()
 
-`forEach` 对本流的每个元素执行给定的动作 `action`。它是终结操作。对于并行流，这个操作**不**保证遵守流的遇到顺序，因为遵守顺序会牺牲并行带来的好处；对任意给定元素，动作可以在库选择的任意时间、任意线程上执行。如果动作访问共享状态，需要由调用方负责提供所需的同步。
-
 ```java
 public abstract void forEach(java.util.function.DoubleConsumer action)
 ```
+
+## 描述
+
+`forEach` 对本流的每个元素执行给定的动作 `action`。它是终结操作。对于并行流，这个操作**不**保证遵守流的遇到顺序，因为遵守顺序会牺牲并行带来的好处；对任意给定元素，动作可以在库选择的任意时间、任意线程上执行。如果动作访问共享状态，需要由调用方负责提供所需的同步。
 
 ## 参数
 

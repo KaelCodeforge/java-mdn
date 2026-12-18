@@ -5,11 +5,15 @@ compat: java.util.ResourceBundle#setParent
 
 # setParent()
 
-`ResourceBundle` 的 **`setParent`** 设置这个资源包的父包：{{Jref java.util.ResourceBundle#getObject}} 在本包找不到某个资源时会到父包里继续找。它是 `protected` 方法，供子类在初始化时建立资源包之间的父子关系。
-
 ```java
 protected void setParent(java.util.ResourceBundle parent)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`setParent`** 设置这个资源包的父包：{{Jref java.util.ResourceBundle#getObject}} 在本包找不到某个资源时会到父包里继续找。它是 `protected` 方法，供子类在初始化时建立资源包之间的父子关系。
+
+通过 `getBundle` 加载资源包时，框架会自动完成父链的搭建：找到匹配的本地化资源包后，会用剩下的候选区域继续实例化上级资源包，并逐个调用 `setParent` 串起来。只有自己实现加载逻辑或手动组装资源包时，才需要直接调用它。子类可以通过暴露一个公开或包内可见的方法来间接调用受保护的 `setParent`，见下方示例。
 
 ## 参数
 
@@ -21,10 +25,6 @@ protected void setParent(java.util.ResourceBundle parent)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-通过 `getBundle` 加载资源包时，框架会自动完成父链的搭建：找到匹配的本地化资源包后，会用剩下的候选区域继续实例化上级资源包，并逐个调用 `setParent` 串起来。只有自己实现加载逻辑或手动组装资源包时，才需要直接调用它。子类可以通过暴露一个公开或包内可见的方法来间接调用受保护的 `setParent`，见下方示例。
 
 ## 示例
 

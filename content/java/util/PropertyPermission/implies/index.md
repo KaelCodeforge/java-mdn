@@ -5,15 +5,17 @@ compat: java.util.PropertyPermission#implies
 
 # implies()
 
+```java
+public boolean implies(java.security.Permission permission)
+```
+
+## 描述
+
 `implies()` 检查本 `PropertyPermission` 是否「蕴含」指定的权限。更具体地说，只有同时满足以下三个条件才返回 `true`：
 
 - `permission` 是 `PropertyPermission` 的实例；
 - `permission` 的动作是本对象动作的子集；
 - `permission` 的名字被本对象的名字蕴含（例如 `"java.*"` 蕴含 `"java.home"`）。
-
-```java
-public boolean implies(java.security.Permission permission)
-```
 
 名字的蕴含遵循通配规则：`"*"` 蕴含任意属性名；`"java.*"` 蕴含 `"java.home"`、`"java.util.*"` 等以 `"java."` 开头的名字，但不蕴含不带点的父名 `"java"`，也不蕴含 `"javax.home"`；不带通配符的名字不能蕴含带通配符的名字。动作按位比较，`read,write` 蕴含 `read`，反过来不成立。
 

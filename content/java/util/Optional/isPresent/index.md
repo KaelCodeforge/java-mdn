@@ -5,11 +5,13 @@ compat: java.util.Optional#isPresent
 
 # isPresent()
 
-`Optional` 的 **`isPresent`** 判断其中是否有值：有值返回 `true`，没有值返回 `false`。
-
 ```java
 public boolean isPresent()
 ```
+
+## 描述
+
+`Optional` 的 **`isPresent`** 判断其中是否有值：有值返回 `true`，没有值返回 `false`。
 
 `Optional` 中存放的值永远不为 `null`，所以「有值」等价于内部值非 `null`。要阻止用 `==` 和 `Optional.empty()` 比较实例的写法，规范明确建议改为调用 `isPresent()`。
 

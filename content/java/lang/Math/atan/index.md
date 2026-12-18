@@ -5,11 +5,13 @@ compat: java.lang.Math#atan
 
 # atan()
 
-返回参数的反正切值（arctan），结果在 -π/2 到 π/2 之间；与 {{Jref java.lang.Math#atan2}} 不同，它只接收一个参数，无法区分象限。
-
 ```java
 public static double atan(double value)
 ```
+
+## 描述
+
+返回参数的反正切值（arctan），结果在 -π/2 到 π/2 之间；与 {{Jref java.lang.Math#atan2}} 不同，它只接收一个参数，无法区分象限。
 
 ## 参数
 

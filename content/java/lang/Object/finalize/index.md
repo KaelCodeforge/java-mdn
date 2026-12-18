@@ -5,11 +5,13 @@ compat: java.lang.Object#finalize
 
 # finalize()
 
-GC 决定回收对象前调用一次的「清理钩子」。**已废弃**，任何正确性都不该建立在它身上。
-
 ```java
 protected void finalize() throws Throwable
 ```
+
+## 描述
+
+GC 决定回收对象前调用一次的「清理钩子」。**已废弃**，任何正确性都不该建立在它身上。
 
 它不在公开成员里（`protected`，写给子类），用反射看真实签名：
 

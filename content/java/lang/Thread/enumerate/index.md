@@ -5,11 +5,13 @@ compat: java.lang.Thread#enumerate
 
 # enumerate()
 
-`Thread` 的静态方法 **`enumerate(Thread[])`** 把当前线程所在线程组及其全部子组中的每个活动线程复制到指定数组里。它直接委托给当前线程所属线程组的 `enumerate(Thread[])` 方法。
-
 ```java
 public static int enumerate(Thread[] threadArray)
 ```
+
+## 描述
+
+`Thread` 的静态方法 **`enumerate(Thread[])`** 把当前线程所在线程组及其全部子组中的每个活动线程复制到指定数组里。它直接委托给当前线程所属线程组的 `enumerate(Thread[])` 方法。
 
 ## 参数
 

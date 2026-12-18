@@ -5,11 +5,13 @@ compat: java.util.SplittableRandom#nextBoolean
 
 # nextBoolean()
 
-`SplittableRandom` 的 **`nextBoolean()`** 返回一个伪随机的 `boolean` 值。
-
 ```java
 public boolean nextBoolean()
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`nextBoolean()`** 返回一个伪随机的 `boolean` 值。
 
 ## 返回值
 

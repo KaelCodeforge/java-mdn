@@ -5,11 +5,13 @@ compat: java.util.Vector#subList
 
 # subList()
 
-返回此列表中下标 `fromIndex`（含）到 `toIndex`（不含）之间部分的**视图**。若 `fromIndex` 与 `toIndex` 相等，返回空列表。
-
 ```java
 public List<E> subList(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+返回此列表中下标 `fromIndex`（含）到 `toIndex`（不含）之间部分的**视图**。若 `fromIndex` 与 `toIndex` 相等，返回空列表。
 
 返回的列表由原 `Vector` 支撑，**不是拷贝**：通过返回列表做的修改会反映到原列表上，反之亦然；它支持原列表所支持的全部可选 `List` 操作。这样任何接收 `List` 的操作都能作用在区间上，省去专门的区间参数。例如删除一段区间的惯用写法是：
 

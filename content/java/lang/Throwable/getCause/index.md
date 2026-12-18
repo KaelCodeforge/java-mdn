@@ -5,11 +5,13 @@ compat: java.lang.Throwable#getCause
 
 # getCause()
 
-`Throwable` 的 **`getCause`** 方法返回这个异常的原因（cause）：导致本异常被抛出的那个 `Throwable`。原因不存在或未知时返回 `null`。
-
 ```java
 public Throwable getCause()
 ```
+
+## 描述
+
+`Throwable` 的 **`getCause`** 方法返回这个异常的原因（cause）：导致本异常被抛出的那个 `Throwable`。原因不存在或未知时返回 `null`。
 
 默认实现返回通过“带 `Throwable` 参数的构造器”传入的原因，或者创建之后用 {{Jref java.lang.Throwable#initCause}} 设置的原因。通常没有必要重写这个方法；只有“遗留的可链式异常”（在异常链机制出现之前就存在的类型，通过其他方式保存原因）才适合重写它。`printStackTrace` 系列方法都会调用 `getCause` 来决定要打印的原因，因此重写 `getCause` 后不需要再改打印方法。
 

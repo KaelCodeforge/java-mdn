@@ -5,28 +5,26 @@ compat: java.util.ResourceBundle#handleKeySet
 
 # handleKeySet()
 
-`ResourceBundle` 的 **`handleKeySet`** 方法返回**只包含在本资源包中**的键的集合，不含父包的键。默认实现遍历 {{Jref java.util.ResourceBundle#getKeys}} 返回的键，跳过 {{Jref java.util.ResourceBundle#handleGetObject}} 返回 `null` 的那些，并把算好的 `Set` 缓存在实例里；子类可以重写它以获得更快的实现。
-
 ```java
 protected Set<String> handleKeySet()
 ```
 
-## 返回值
+## 描述
 
-返回 `Set<String>`：只属于这个 `ResourceBundle` 自身（不包含父包）的键集合。默认实现：
+`ResourceBundle` 的 **`handleKeySet`** 方法返回**只包含在本资源包中**的键的集合，不含父包的键。默认实现遍历 {{Jref java.util.ResourceBundle#getKeys}} 返回的键，跳过 {{Jref java.util.ResourceBundle#handleGetObject}} 返回 `null` 的那些，并把算好的 `Set` 缓存在实例里；子类可以重写它以获得更快的实现。默认实现的具体步骤：
 
 1. 调用 `getKeys()` 取得候选键（某个子类的 `getKeys()` 可能同时包含父包的键）；
 2. 对每个键调用 `handleGetObject(key)`，只保留返回值非 `null` 的键；
 3. 把得到的 `HashSet` 保存在实例字段里，后续调用直接返回同一个 `Set` 对象，不再重复计算。
 
-因此对默认实现连续调用两次，拿到的是**同一个** `Set` 引用（`==` 成立）。
-
-## 说明
-
 - 这是 `protected` 方法，供 {{Jref java.util.ResourceBundle#containsKey}} 和 {{Jref java.util.ResourceBundle#keySet}} 沿父链遍历时调用，也可以由子类暴露给外部使用。
 - 重写时只需要返回本包自己的键，**不要**包含父包的键，父链的合并由 `containsKey` / `keySet` 完成。
 - 默认实现的结果会被永久缓存，如果资源包内容在运行时变化，重写版本需要自己决定是否缓存。`ListResourceBundle` 已经重写了它，直接返回自身内容表的键集合。
 - 注意返回的集合不应被调用方修改，重写实现一般返回不可变集合或防御性副本更稳妥。
+
+## 返回值
+
+返回 `Set<String>`：只属于这个 `ResourceBundle` 自身（不包含父包）的键集合。对默认实现连续调用两次，拿到的是**同一个** `Set` 引用（`==` 成立）。
 
 ## 示例
 

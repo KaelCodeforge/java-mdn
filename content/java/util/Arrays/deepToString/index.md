@@ -5,11 +5,17 @@ compat: java.util.Arrays#deepToString
 
 # deepToString()
 
-`Arrays` 的 **`deepToString`** 递归打印**任意层数**的数组：`int[][]` 变成 `[[1, 2], [3, 4]]`。它只有一个签名，只接受 `Object[]`。`int[][]` 的元素是 `int[]`，能装进 `Object[]`；而一维 `int[]` 不是 `Object[]`，根本传不进来。
-
 ```java
 public static String deepToString(Object[] array)
 ```
+
+## 描述
+
+`Arrays` 的 **`deepToString`** 递归打印**任意层数**的数组：`int[][]` 变成 `[[1, 2], [3, 4]]`。它只有一个签名，只接受 `Object[]`。`int[][]` 的元素是 `int[]`，能装进 `Object[]`；而一维 `int[]` 不是 `Object[]`，根本传不进来。
+
+自引用的处理是这个方法独有的：实现里维护一个「已见过」的数组清单，再次遇到同一个数组时输出 `[...]`，而不是无限递归。这也是 Javadoc 明确保证的行为。
+
+一维基本类型数组用它纯属碰壁：`deepToString(int[])` 直接编译失败。一维数组的打印永远是 {{Jref java.util.Arrays#toString}} 的活儿，两者不要混。
 
 ## 参数
 
@@ -20,7 +26,7 @@ public static String deepToString(Object[] array)
 
 ## 返回值
 
-递归展开后的字符串。与 {{Jref java.util.Arrays#toString}} 对比：
+返回递归展开后的字符串；`array` 为 `null` 时返回字符串 `"null"`。与 {{Jref java.util.Arrays#toString}} 的输出对比如下：
 
 | 输入 | `Arrays.toString` | `Arrays.deepToString` |
 |---|---|---|
@@ -28,10 +34,6 @@ public static String deepToString(Object[] array)
 | `int[][]` | `[[I@…, [I@…]`（内层是地址） | `[[1, 2], [3, 4]]` |
 | `Object[]` 套 `String[]` | 内层打印成地址 | 全部展开 |
 | 自引用数组（`a[0] = a`） | 无限递归 / 栈溢出 | 输出 `[...]` 停住 |
-
-自引用的处理是这个方法独有的：实现里维护一个「已见过」的数组清单，再次遇到同一个数组时输出 `[...]`，而不是无限递归。这也是 Javadoc 明确保证的行为。
-
-一维基本类型数组用它纯属碰壁：`deepToString(int[])` 直接编译失败。一维数组的打印永远是 {{Jref java.util.Arrays#toString}} 的活儿，两者不要混。
 
 ## 示例
 

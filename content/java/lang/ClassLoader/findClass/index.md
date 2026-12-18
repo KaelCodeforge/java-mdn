@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findClass
 
 # findClass()
 
-`ClassLoader` 的 **`findClass`** 是自定义类加载器寻找类的地方：遵循委派模型的子类应当重写它，`loadClass` 在检查过父加载器仍未找到类之后会调用它。默认实现什么都不找，直接抛出 `ClassNotFoundException`。
-
 ```java
 protected Class<?> findClass(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findClass`** 是自定义类加载器寻找类的地方：遵循委派模型的子类应当重写它，`loadClass` 在检查过父加载器仍未找到类之后会调用它。默认实现什么都不找，直接抛出 `ClassNotFoundException`。
 
 重写时的典型写法是根据二进制名 `name` 去文件系统、网络或别处读取字节码，然后调用 `defineClass(name, bytes, 0, bytes.length)` 返回 `Class` 对象；找不到时抛出 `ClassNotFoundException`。直接重写 `loadClass` 而不是 `findClass` 会破坏父加载器优先的委派约定，因此官方建议重写本方法。
 

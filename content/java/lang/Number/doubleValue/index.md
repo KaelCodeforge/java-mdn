@@ -5,11 +5,13 @@ compat: java.lang.Number#doubleValue
 
 # doubleValue()
 
-`Number` 的 **`doubleValue()`** 返回此数值转换为 `double` 后的值，转换过程可能涉及舍入。
-
 ```java
 public abstract double doubleValue()
 ```
+
+## 描述
+
+`Number` 的 **`doubleValue()`** 返回此数值转换为 `double` 后的值，转换过程可能涉及舍入。
 
 这是抽象方法，每个具体的 `Number` 子类都要实现它，说明自己的数值如何转成 `double`。整数类型转 `double` 通常是宽化：`int` 与 `long` 的值未必都能被 `double` 精确表示（`double` 只有 53 位有效尾数），超出精确范围的大整数会舍入；`float` 转 `double` 会把 `float` 的二进制值原样保留为 `double`，所以 `1.1f` 转出来带有一串尾数，而不是十进制意义上的 `1.1`。
 

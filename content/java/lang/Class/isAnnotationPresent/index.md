@@ -5,11 +5,13 @@ compat: java.lang.Class#isAnnotationPresent
 
 # isAnnotationPresent()
 
-`Class` 的 `isAnnotationPresent` 判断当前类上是否存在指定类型的注解（`@Retention(RUNTIME)` 的注解才会出现在运行时）。实现等价于 `getAnnotation(annotationClass) != null`，主要用来方便地查询标记注解。注解默认不会被子类继承，除非注解类型本身标了 `@Inherited`。
-
 ```java
 public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation> annotationClass)
 ```
+
+## 描述
+
+`Class` 的 `isAnnotationPresent` 判断当前类上是否存在指定类型的注解（`@Retention(RUNTIME)` 的注解才会出现在运行时）。实现等价于 `getAnnotation(annotationClass) != null`，主要用来方便地查询标记注解。注解默认不会被子类继承，除非注解类型本身标了 `@Inherited`。
 
 ## 参数
 

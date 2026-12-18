@@ -5,11 +5,15 @@ compat: java.lang.Thread#getId
 
 # getId()
 
-`Thread` 的实例方法 **`getId()`** 返回这个线程的标识符。
-
 ```java
 public long getId()
 ```
+
+## 描述
+
+> **已废弃**：`Thread.getId()` 已废弃，新代码应改用 `Thread.threadId()`。
+
+`Thread` 的实例方法 **`getId()`** 返回这个线程的标识符。
 
 ## 返回值
 

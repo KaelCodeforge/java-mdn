@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#STANDARD_TIME
 
 # STANDARD_TIME
 
-`SimpleTimeZone` 的 `STANDARD_TIME` 常量指定夏令时起始或结束时刻按**标准时间**解释（即当地标准时间，不含夏令时偏移）。
-
 ```java
 public static final int STANDARD_TIME
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 `STANDARD_TIME` 常量指定夏令时起始或结束时刻按**标准时间**解释（即当地标准时间，不含夏令时偏移）。
 
 ## 字段值
 

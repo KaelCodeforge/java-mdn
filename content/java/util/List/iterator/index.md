@@ -5,17 +5,19 @@ compat: java.util.List#iterator
 
 # iterator()
 
-`List` 的 **`iterator()`** 返回一个按列表顺序（从头到尾）遍历元素的迭代器。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
 
+## 描述
+
+`List` 的 **`iterator()`** 返回一个按列表顺序（从头到尾）遍历元素的迭代器。
+
+迭代器支持 `remove()` 删除刚刚返回的元素，这是在遍历过程中删除元素的正确方式；直接用列表自身的 `add`/`remove` 修改结构通常会让迭代器失效。常见实现（如 `ArrayList`）是 fail-fast 的：迭代期间如果列表被结构性修改，下一次调用 `next()` 会抛 `ConcurrentModificationException`。需要双向遍历或就地替换元素时，改用 {{Jref java.util.List#listIterator}}。
+
 ## 返回值
 
 返回 `Iterator<E>`，按列表的正确顺序（第一个元素到最后一个元素）逐个返回元素。每次调用都会返回一个新的迭代器。
-
-迭代器支持 `remove()` 删除刚刚返回的元素，这是在遍历过程中删除元素的正确方式；直接用列表自身的 `add`/`remove` 修改结构通常会让迭代器失效。常见实现（如 `ArrayList`）是 fail-fast 的：迭代期间如果列表被结构性修改，下一次调用 `next()` 会抛 `ConcurrentModificationException`。需要双向遍历或就地替换元素时，改用 {{Jref java.util.List#listIterator}}。
 
 ## 示例
 

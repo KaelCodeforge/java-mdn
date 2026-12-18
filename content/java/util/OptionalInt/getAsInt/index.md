@@ -5,17 +5,19 @@ compat: java.util.OptionalInt#getAsInt
 
 # getAsInt()
 
-`OptionalInt` 的 **`getAsInt`** 取出实例里保存的 `int` 值；如果它是空实例，则抛 `NoSuchElementException`。
-
 ```java
 public int getAsInt()
 ```
 
+## 描述
+
+`OptionalInt` 的 **`getAsInt`** 取出实例里保存的 `int` 值；如果它是空实例，则抛 `NoSuchElementException`。
+
+调用前不确定是否为空时，先用 `isPresent()` 判断，或者改用 `orElse` 给默认值、用 `orElseThrow` 抛出自定义的异常。
+
 ## 返回值
 
 有值时返回实例持有的 `int` 值（基本类型，不经过 `Integer` 装箱）。空实例不返回值，而是抛出 `NoSuchElementException`。
-
-调用前不确定是否为空时，先用 `isPresent()` 判断，或者改用 `orElse` 给默认值、用 `orElseThrow` 抛出自定义的异常。
 
 ## 异常
 

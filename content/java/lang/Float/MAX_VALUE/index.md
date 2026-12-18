@@ -5,11 +5,13 @@ compat: java.lang.Float#MAX_VALUE
 
 # MAX_VALUE
 
-`Float.MAX_VALUE` 是 `float` 类型能表示的**最大正有限值**，数学上等于 `(2 - 2^-23) · 2^127`，十进制约为 `3.4028235E38`。
-
 ```java
 public static final float MAX_VALUE
 ```
+
+## 描述
+
+`Float.MAX_VALUE` 是 `float` 类型能表示的**最大正有限值**，数学上等于 `(2 - 2^-23) · 2^127`，十进制约为 `3.4028235E38`。
 
 它等于十六进制浮点字面量 `0x1.fffffeP+127f`，也等于 `Float.intBitsToFloat(0x7f7fffff)`。注意它是有限值：再往上就会溢出为正无穷 `Float.POSITIVE_INFINITY`，例如 `Float.MAX_VALUE * 2` 得到 `Infinity`。
 

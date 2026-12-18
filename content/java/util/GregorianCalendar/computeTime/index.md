@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#computeTime
 
 # computeTime()
 
-`GregorianCalendar` 的 **`computeTime`** 是受保护的钩子方法，把日历字段值转换成时间值（自纪元起的毫秒偏移量）。
-
 ```java
 protected void computeTime()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`computeTime`** 是受保护的钩子方法，把日历字段值转换成时间值（自纪元起的毫秒偏移量）。
 
 它覆写 `Calendar.computeTime`，结合时区、改历日期和宽松模式把 `YEAR`、`MONTH`、`DAY_OF_MONTH` 等字段解释为毫秒时刻。普通代码通常通过 `getTimeInMillis` 或 `getTime` 间接触发它。
 

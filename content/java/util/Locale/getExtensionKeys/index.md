@@ -5,17 +5,19 @@ compat: java.util.Locale#getExtensionKeys
 
 # getExtensionKeys()
 
-返回该 `Locale` 关联的全部扩展键集合；没有扩展时返回空集合。返回的集合不可修改，其中的键全部是小写字符。
-
 ```java
 public Set<Character> getExtensionKeys()
 ```
 
-## 返回值
+## 描述
 
-返回 `Set<Character>` 类型的扩展键集合。没有扩展时返回空集合（`Collections.emptySet()`，`isEmpty()` 为 `true`）；有扩展时包含各扩展的单字符键，例如同时带 Unicode 扩展和私有扩展的 `en-US-u-ca-buddhist-x-posix` 返回包含 `'u'`、`'x'` 的集合。所有 key 都是小写。
+返回该 `Locale` 关联的全部扩展键集合；没有扩展时返回空集合。其中的键全部是小写字符。
 
 返回的集合是**不可修改**的视图：调用 `add`、`clear` 等方法会抛 `UnsupportedOperationException`。要修改请先自己复制一份（如 `new HashSet<>(keys)`）。
+
+## 返回值
+
+返回 `Set<Character>` 类型的扩展键集合。没有扩展时返回空集合（`Collections.emptySet()`，`isEmpty()` 为 `true`）；有扩展时包含各扩展的单字符键，例如同时带 Unicode 扩展和私有扩展的 `en-US-u-ca-buddhist-x-posix` 返回包含 `'u'`、`'x'` 的集合。
 
 ## 示例
 

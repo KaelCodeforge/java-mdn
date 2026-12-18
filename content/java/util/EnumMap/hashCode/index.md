@@ -5,11 +5,13 @@ compat: java.util.EnumMap#hashCode
 
 # hashCode()
 
-`EnumMap` 的 **`hashCode`** 返回这张 map 的哈希码，定义为所有条目哈希码之和。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`EnumMap` 的 **`hashCode`** 返回这张 map 的哈希码，定义为所有条目哈希码之和。
 
 单个条目的哈希码是「键的 `hashCode` 与值的 `hashCode` 异或」，所有条目的结果累加即得整张 map 的哈希值。这个定义与 `Map.hashCode` 的通用约定一致，所以内容相等的 `EnumMap`、`HashMap` 等得到相同的哈希码。空 map 的哈希码为 `0`。由于枚举常量的 `hashCode` 继承自 `Object`，同一个枚举常量在同一次运行中哈希值稳定，但不同运行之间不保证相同。
 

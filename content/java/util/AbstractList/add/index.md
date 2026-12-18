@@ -5,12 +5,14 @@ compat: java.util.AbstractList#add
 
 # add()
 
-`add` 有两个重载：`add(E)` 把元素追加到列表末尾，`AbstractList` 的默认实现是调用 `add(size(), e)` 并返回 `true`；`add(int, E)` 在指定位置插入元素，默认实现**总是抛出 `UnsupportedOperationException`**。因此：只实现 `get` 与 `size` 的列表两个重载都会抛异常；想支持添加必须重写 `add(int, E)`，重写之后 `add(E)` 也会自动可用。
-
 ```java
 public boolean add(E element)
 public void add(int index, E element)
 ```
+
+## 描述
+
+`add` 有两个重载：`add(E)` 把元素追加到列表末尾，`AbstractList` 的默认实现是调用 `add(size(), e)` 并返回 `true`；`add(int, E)` 在指定位置插入元素，默认实现**总是抛出 `UnsupportedOperationException`**。因此：只实现 `get` 与 `size` 的列表两个重载都会抛异常；想支持添加必须重写 `add(int, E)`，重写之后 `add(E)` 也会自动可用。
 
 ## 参数
 

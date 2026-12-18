@@ -5,11 +5,13 @@ compat: java.lang.Runtime#getRuntime
 
 # getRuntime()
 
-`Runtime` 的静态方法 **`getRuntime()`** 返回与当前 Java 应用关联的 `Runtime` 实例，也就是当前运行环境的句柄。
-
 ```java
 public static Runtime getRuntime()
 ```
+
+## 描述
+
+`Runtime` 的静态方法 **`getRuntime()`** 返回与当前 Java 应用关联的 `Runtime` 实例，也就是当前运行环境的句柄。
 
 每个 Java 应用都有唯一一个 `Runtime` 实例，用来与运行环境交互。`Runtime` 的构造器是私有的，应用**不能自己创建**该类的实例，只能通过 `getRuntime()` 获取。类中绝大多数方法都是实例方法，必须通过当前运行时对象来调用。
 

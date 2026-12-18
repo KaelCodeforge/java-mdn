@@ -5,11 +5,13 @@ compat: java.lang.String#getChars
 
 # getChars()
 
-`String` 的 **`getChars()`** 方法把字符串中的一段字符复制到调用方提供的 `char` 数组里，不用为整串分配数组。
-
 ```java
 public void getChars(int sourceBegin, int sourceEnd, char[] destination, int destinationBegin)
 ```
+
+## 描述
+
+`String` 的 **`getChars()`** 方法把字符串中的一段字符复制到调用方提供的 `char` 数组里，不用为整串分配数组。
 
 ## 参数
 

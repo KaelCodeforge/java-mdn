@@ -5,17 +5,13 @@ compat: java.lang.AutoCloseable#close
 
 # close()
 
-`AutoCloseable` 的 **`close()`** 方法关闭此资源、放弃其底层资源；由 try-with-resources 语句管理的对象会在离开该语句时自动调用它。
-
 ```java
 public abstract void close()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+`AutoCloseable` 的 **`close()`** 方法关闭此资源、放弃其底层资源；由 try-with-resources 语句管理的对象会在离开该语句时自动调用它。
 
 `close()` 关闭此资源，放弃任何底层资源。在 try-with-resources 语句中管理的对象，离开该语句时会自动调用这个方法。方法签名声明抛出 `Exception`，但实现者被**强烈建议**让 `close()` 的具体实现声明抛出更具体的异常；如果关闭操作不可能失败，也可以不抛出任何异常。
 
@@ -26,6 +22,10 @@ public abstract void close()
 **不要求幂等。** 与 `java.io.Closeable` 的 `close` 不同，这个 `close` 方法**不**要求是幂等的。换句话说，多次调用这个 `close` 方法可能产生可见的副作用，而 `Closeable.close` 要求多次调用没有效果。尽管如此，仍强烈鼓励实现者把 `close` 方法实现成幂等的。前面提到的「先释放底层资源、再内部标记已关闭」就是在不要求幂等的前提下保护资源的常见做法。
 
 **与 try-with-resources 的异常交互。** 如果 try 块主体抛出了异常，同时 `close()` 也抛出异常，那么 `close()` 的异常会作为主体异常的 suppressed 异常附加，主体异常继续向外传播。实现者应当接受「自己的异常可能被抑制」这一事实，并避免抛出被抑制后会出问题的异常类型。
+
+## 返回值
+
+没有返回值。
 
 ## 异常
 

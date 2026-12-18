@@ -5,11 +5,13 @@ compat: java.util.TreeSet#comparator
 
 # comparator()
 
-`TreeSet` 的 **`comparator`** 返回给集合元素排序所用的比较器；如果集合使用元素的自然顺序，则返回 `null`。
-
 ```java
 public Comparator<? super E> comparator()
 ```
+
+## 描述
+
+`TreeSet` 的 **`comparator`** 返回给集合元素排序所用的比较器；如果集合使用元素的自然顺序，则返回 `null`。
 
 ## 返回值
 

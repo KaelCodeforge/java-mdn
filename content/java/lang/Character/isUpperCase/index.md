@@ -5,14 +5,18 @@ compat: java.lang.Character#isUpperCase
 
 # isUpperCase()
 
-`Character` 的 **`isUpperCase`** 判断字符是否为大写字符：其一般类别（`getType`）是 `UPPERCASE_LETTER`，或者带有 Unicode 标准定义的 `Other_Uppercase` 附加属性。
-
 ```java
 public static boolean isUpperCase(char character)
 public static boolean isUpperCase(int codePoint)
 ```
 
-除了 `A` 到 `Z` 和 `À` 到 `Þ` 这类带大写映射的拉丁字母，许多其他 Unicode 字符也属于大写。`char` 重载无法处理增补字符，要测试全部 Unicode 字符请用 `int` 重载。
+## 描述
+
+`Character` 的 **`isUpperCase`** 判断字符是否为大写字符：其一般类别（`getType`）是 `UPPERCASE_LETTER`，或者带有 Unicode 标准定义的 `Other_Uppercase` 附加属性。
+
+除了 `A` 到 `Z` 和 `À` 到 `Þ` 这类带大写映射的拉丁字母，许多其他 Unicode 字符也属于大写。`char` 重载无法处理增补字符，要测试全部 Unicode 字符请用 `int` 重载。两个重载都不抛异常。
+
+大写判断看的是字符自身的类别与属性，不要求它一定有小写映射；反过来，想做大写转换请用 {{Jref java.lang.Character#toUpperCase}}。
 
 ## 参数
 
@@ -25,11 +29,7 @@ public static boolean isUpperCase(int codePoint)
 
 ## 返回值
 
-是大写字符时返回 `true`，否则返回 `false`。两个重载都不抛异常。
-
-大写判断看的是字符自身的类别与属性，不要求它一定有小写映射；反过来，想做大写转换请用 {{Jref java.lang.Character#toUpperCase}}。
-
-## 示例
+是大写字符时返回 `true`，否则返回 `false`。
 
 ## 示例
 

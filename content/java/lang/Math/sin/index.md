@@ -5,11 +5,13 @@ compat: java.lang.Math#sin
 
 # sin()
 
-`Math` 的 **`sin`** 返回角度的三角函数正弦值，参数以弧度为单位。
-
 ```java
 public static double sin(double value)
 ```
+
+## 描述
+
+`Math` 的 **`sin`** 返回角度的三角函数正弦值，参数以弧度为单位。
 
 计算用的是弧度而不是角度：如果是角度值，先用 {{Jref java.lang.Math#toRadians}} 转换，或者直接用 `Math.toRadians(deg)` 传进来。计算结果在精确结果的 1 ulp 以内，并且半单调。
 

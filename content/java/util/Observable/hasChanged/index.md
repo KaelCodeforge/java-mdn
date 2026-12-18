@@ -5,11 +5,15 @@ compat: java.util.Observable#hasChanged
 
 # hasChanged()
 
-`Observable` 的 `hasChanged` 测试本对象当前是否处于「已变更」状态。
-
 ```java
 public boolean hasChanged()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `hasChanged` 测试本对象当前是否处于「已变更」状态。
 
 判断规则是：只有当最近一次 `setChanged()` 调用比最近一次 `clearChanged()` 调用更晚时返回 `true`；否则返回 `false`。`notifyObservers` 在发出通知后会调用 `clearChanged()`，所以一次成功通知之后 `hasChanged()` 会回到 `false`。
 

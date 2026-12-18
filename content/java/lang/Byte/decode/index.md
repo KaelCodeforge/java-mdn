@@ -5,11 +5,13 @@ compat: java.lang.Byte#decode
 
 # decode()
 
-`Byte` 的静态方法 **`decode(String)`** 把字符串解码成 `Byte` 对象，自动识别十进制、十六进制（`0x`、`0X`、`#` 前缀）和八进制（前导 `0`）写法。
-
 ```java
 public static Byte decode(String numberString)
 ```
+
+## 描述
+
+`Byte` 的静态方法 **`decode(String)`** 把字符串解码成 `Byte` 对象，自动识别十进制、十六进制（`0x`、`0X`、`#` 前缀）和八进制（前导 `0`）写法。
 
 ## 参数
 

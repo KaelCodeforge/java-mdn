@@ -5,11 +5,13 @@ compat: java.util.ArrayList#clear
 
 # clear()
 
-`ArrayList` 的 **`clear`** 删掉全部元素，`size()` 归零，但**容量保留**——底层数组不会被释放，列表可以立刻继续用。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`ArrayList` 的 **`clear`** 删掉全部元素，`size()` 归零，但**容量保留**——底层数组不会被释放，列表可以立刻继续用。
 
 清空有两种含义，`clear()` 只做前一半：
 

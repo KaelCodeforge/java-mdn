@@ -5,11 +5,17 @@ compat: java.lang.Long#divideUnsigned
 
 # divideUnsigned()
 
-静态工具：把两个参数都当作**无符号 64 位整数**做除法，返回无符号商。`/` 运算符做的是有符号除法，最高位为 1 的数会被当成负数，结果完全不同。
-
 ```java
 public static long divideUnsigned(long dividend, long divisor)
 ```
+
+## 描述
+
+静态工具：把两个参数都当作**无符号 64 位整数**做除法，返回无符号商。`/` 运算符做的是有符号除法，最高位为 1 的数会被当成负数，结果完全不同。
+
+在二进制补码下，`long` 的加、减、乘运算按有符号和无符号解释得到的位结果完全相同，所以只有除法（以及取余 `remainderUnsigned`）需要专门的「无符号」版本，没有 `addUnsigned` 之类的方法。
+
+例如 `divideUnsigned(-2L, 2L)` 把 `-2L` 看作 `2^64 - 2`，商是 `2^63 - 1`，即 `9223372036854775807`；`divideUnsigned(-1L, 2L)` 同样是 `9223372036854775807`。
 
 ## 参数
 
@@ -22,17 +28,13 @@ public static long divideUnsigned(long dividend, long divisor)
 
 ## 返回值
 
-返回 `long`，其位模式表示无符号商 `dividend ÷ divisor`（结果按无符号解释）。例如 `divideUnsigned(-2L, 2L)` 把 `-2L` 看作 `2^64 - 2`，商是 `2^63 - 1`，即 `9223372036854775807`；`divideUnsigned(-1L, 2L)` 同样是 `9223372036854775807`。
+返回 `long`，其位模式表示无符号商 `dividend ÷ divisor`（结果按无符号解释）。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | `divisor` 为 `0` | `ArithmeticException` |
-
-## 说明
-
-在二进制补码下，`long` 的加、减、乘运算按有符号和无符号解释得到的位结果完全相同，所以只有除法（以及取余 `remainderUnsigned`）需要专门的「无符号」版本，没有 `addUnsigned` 之类的方法。
 
 ## 示例
 

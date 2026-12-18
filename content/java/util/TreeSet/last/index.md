@@ -5,11 +5,13 @@ compat: java.util.TreeSet#last
 
 # last()
 
-`TreeSet` 的 **`last`** 返回集合中当前最大的元素（按自然顺序或构造时传入的比较器）。它只读取，不移除元素。
-
 ```java
 public E last()
 ```
+
+## 描述
+
+`TreeSet` 的 **`last`** 返回集合中当前最大的元素（按自然顺序或构造时传入的比较器）。它只读取，不移除元素。
 
 ## 返回值
 

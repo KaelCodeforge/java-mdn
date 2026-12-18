@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#putAll
 
 # putAll()
 
-把指定 map 中的所有键值映射复制到当前 map。当前 map 中与参数 map 键引用相同的那些映射会被参数里的值替换；只复制键和值的引用，不复制对象本身。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+把指定 map 中的所有键值映射复制到当前 map。当前 map 中与参数 map 键引用相同的那些映射会被参数里的值替换；只复制键和值的引用，不复制对象本身。
 
 ## 参数
 

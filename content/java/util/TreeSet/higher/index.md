@@ -5,11 +5,13 @@ compat: java.util.TreeSet#higher
 
 # higher()
 
-`TreeSet` 的 **`higher`** 返回集合中**严格大于**给定元素的最小元素；集合里没有这样的元素时返回 `null`。与 `ceiling` 的区别是它不接受相等：给定的值本身就在集合里时，`higher` 也不会返回它。它只查找，不修改集合。
-
 ```java
 public E higher(E element)
 ```
+
+## 描述
+
+`TreeSet` 的 **`higher`** 返回集合中**严格大于**给定元素的最小元素；集合里没有这样的元素时返回 `null`。与 `ceiling` 的区别是它不接受相等：给定的值本身就在集合里时，`higher` 也不会返回它。它只查找，不修改集合。
 
 ## 参数
 

@@ -5,13 +5,13 @@ compat: java.lang.StringBuffer#trimToSize
 
 # trimToSize()
 
-`StringBuffer` 的 **`trimToSize`** 尝试缩减内部存储：当缓冲区容量大于当前字符数时，把内部数组收缩到刚好容纳现有内容，以减少占用的内存。
-
 ```java
 public void trimToSize()
 ```
 
-## 说明
+## 描述
+
+`StringBuffer` 的 **`trimToSize`** 尝试缩减内部存储：当缓冲区容量大于当前字符数时，把内部数组收缩到刚好容纳现有内容，以减少占用的内存。
 
 调用后仍然可以正常追加内容，容量不足时会自动扩容。本方法只影响内部容量，不改变字符序列本身的内容与长度。规范只保证它会「尝试」缩减存储，容量具体如何变化以实现为准；调用后不建议依赖 `capacity()` 的精确数值。
 

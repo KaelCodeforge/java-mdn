@@ -5,11 +5,13 @@ compat: java.lang.Short#toUnsignedInt
 
 # toUnsignedInt()
 
-`Short` 的静态方法 **`toUnsignedInt(short)`** 把参数按无符号转换得到 `int`：结果的高 16 位全为 0，低 16 位与参数的位模式相同。
-
 ```java
 public static int toUnsignedInt(short value)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`toUnsignedInt(short)`** 把参数按无符号转换得到 `int`：结果的高 16 位全为 0，低 16 位与参数的位模式相同。
 
 ## 参数
 

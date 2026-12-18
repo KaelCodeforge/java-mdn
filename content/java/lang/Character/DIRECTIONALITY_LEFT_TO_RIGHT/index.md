@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_LEFT_TO_RIGHT
 
 # DIRECTIONALITY_LEFT_TO_RIGHT
 
-Unicode 双向类别 `L`（Left-to-Right，从左到右）的常量，属于强类型（Strong）。拉丁字母 `A` 等大多数从左到右书写的字符双向类别是 `L`，`Character.getDirectionality('A')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_LEFT_TO_RIGHT
 ```
+
+## 描述
+
+Unicode 双向类别 `L`（Left-to-Right，从左到右）的常量，属于强类型（Strong）。拉丁字母 `A` 等大多数从左到右书写的字符双向类别是 `L`，`Character.getDirectionality('A')` 返回这个值。
 
 ## 字段值
 

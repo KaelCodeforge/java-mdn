@@ -5,12 +5,14 @@ compat: java.lang.Math#decrementExact
 
 # decrementExact()
 
-返回参数减一的结果，并在结果溢出时抛出 `ArithmeticException`。有 `int` 和 `long` 两个重载，适用于需要用 `--` 语义但不想悄悄回绕的场景。
-
 ```java
 public static int decrementExact(int value)
 public static long decrementExact(long value)
 ```
+
+## 描述
+
+返回参数减一的结果，并在结果溢出时抛出 `ArithmeticException`。有 `int` 和 `long` 两个重载，适用于需要用 `--` 语义但不想悄悄回绕的场景。
 
 ## 参数
 

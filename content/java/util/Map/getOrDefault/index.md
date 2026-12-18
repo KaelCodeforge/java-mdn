@@ -5,11 +5,13 @@ compat: java.util.Map#getOrDefault
 
 # getOrDefault()
 
-`Map` 的 **`getOrDefault`** 返回指定键所映射到的值；如果这个 map 不包含该键的映射，则返回给定的默认值 `defaultValue`。
-
 ```java
 public V getOrDefault(Object key, V defaultValue)
 ```
+
+## 描述
+
+`Map` 的 **`getOrDefault`** 返回指定键所映射到的值；如果这个 map 不包含该键的映射，则返回给定的默认值 `defaultValue`。
 
 默认实现先调用 `get(key)`，当结果不为 `null` **或** `containsKey(key)` 为 `true` 时返回该值，否则返回 `defaultValue`。因此，如果键存在但被映射到 `null`，返回的是 `null`，而不是 `defaultValue`。
 

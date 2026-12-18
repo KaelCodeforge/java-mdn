@@ -5,11 +5,13 @@ compat: java.lang.ScopedValue#orElseThrow
 
 # orElseThrow()
 
-当前线程已绑定该作用域值时返回绑定的值，否则抛出由异常供给函数生成的异常。
-
 ```java
 public T orElseThrow(java.util.function.Supplier<? extends X> exceptionSupplier)
 ```
+
+## 描述
+
+当前线程已绑定该作用域值时返回绑定的值，否则抛出由异常供给函数生成的异常。
 
 ## 参数
 
@@ -44,7 +46,6 @@ try {
 }
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

@@ -5,11 +5,13 @@ compat: java.lang.Boolean#logicalXor
 
 # logicalXor()
 
-`logicalXor(boolean, boolean)` 对两个 `boolean` 操作数应用逻辑异或运算并返回结果，等价于 `value ^ other`：当且仅当两个操作数不同时结果为 `true`。它把运算符封装成静态方法，可以当作方法引用传给 `BinaryOperator<Boolean>` 这类函数式接口。
-
 ```java
 public static boolean logicalXor(boolean value, boolean other)
 ```
+
+## 描述
+
+`logicalXor(boolean, boolean)` 对两个 `boolean` 操作数应用逻辑异或运算并返回结果，等价于 `value ^ other`：当且仅当两个操作数不同时结果为 `true`。它把运算符封装成静态方法，可以当作方法引用传给 `BinaryOperator<Boolean>` 这类函数式接口。
 
 ## 参数
 

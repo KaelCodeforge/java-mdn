@@ -5,15 +5,19 @@ compat: java.lang.SecurityManager#checkMulticast
 
 # checkMulticast()
 
-`SecurityManager` 的 **`checkMulticast`** 检查调用线程是否有权使用（加入、离开、发送、接收）IP 组播；没有权限时抛出 `SecurityException`。两个重载分别是：
-
-- `checkMulticast(java.net.InetAddress multicastAddress)`：只传组播组地址。
-- `checkMulticast(java.net.InetAddress multicastAddress, byte timeToLive)`：额外带生存时间；默认实现并不使用 `timeToLive` 参数。
-
 ```java
 public void checkMulticast(java.net.InetAddress multicastAddress)
 public void checkMulticast(java.net.InetAddress multicastAddress, byte timeToLive)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkMulticast`** 检查调用线程是否有权使用（加入、离开、发送、接收）IP 组播；没有权限时抛出 `SecurityException`。两个重载分别是：
+
+- `checkMulticast(java.net.InetAddress multicastAddress)`：只传组播组地址。
+- `checkMulticast(java.net.InetAddress multicastAddress, byte timeToLive)`：额外带生存时间；默认实现并不使用 `timeToLive` 参数。
 
 ## 参数
 

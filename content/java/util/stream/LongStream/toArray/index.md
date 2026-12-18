@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#toArray
 
 # toArray()
 
-`toArray` 返回一个包含本流全部元素的 `long` 数组。它是终结操作，调用后会消费流。
-
 ```java
 public abstract long[] toArray()
 ```
+
+## 描述
+
+`toArray` 返回一个包含本流全部元素的 `long` 数组。它是终结操作，调用后会消费流。
 
 ## 返回值
 

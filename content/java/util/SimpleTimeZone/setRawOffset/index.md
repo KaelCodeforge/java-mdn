@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#setRawOffset
 
 # setRawOffset()
 
-`SimpleTimeZone` 的 **`setRawOffset`** 设置相对 GMT 的基础偏移量，即加到 UTC 上得到当地时间所需的基础毫秒数（不含夏令时）。
-
 ```java
 public void setRawOffset(int offsetMillis)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`setRawOffset`** 设置相对 GMT 的基础偏移量，即加到 UTC 上得到当地时间所需的基础毫秒数（不含夏令时）。
 
 设置后，{{Jref java.util.SimpleTimeZone#getRawOffset}} 和 {{Jref java.util.SimpleTimeZone#getOffset}} 都会反映新的偏移；夏令时规则本身不变。
 

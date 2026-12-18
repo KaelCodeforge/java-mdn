@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#equals
 
 # equals()
 
-将指定对象与当前 map 比较是否相等。当且仅当指定对象也是 map 且两个 map 表示完全相同的对象引用映射时返回 `true`。更正式地说，当且仅当 `this.entrySet().equals(m.entrySet())` 时，当前 map 与另一个 map `m` 相等。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+将指定对象与当前 map 比较是否相等。当且仅当指定对象也是 map 且两个 map 表示完全相同的对象引用映射时返回 `true`。更正式地说，当且仅当 `this.entrySet().equals(m.entrySet())` 时，当前 map 与另一个 map `m` 相等。
 
 由于这个 map 以引用相等来比较键值，当 `IdentityHashMap` 与普通 map 比较时，可能违反 `Object.equals` 约定的对称性和传递性；不过在多个 `IdentityHashMap` 实例之间，`Object.equals` 的约定是保证成立的。
 

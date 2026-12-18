@@ -5,12 +5,14 @@ compat: java.lang.Math#getExponent
 
 # getExponent()
 
-返回 `float` 或 `double` 参数的内部表示所使用的**无偏指数**（unbiased exponent），即去掉浮点格式的指数偏移量之后的值。
-
 ```java
 public static int getExponent(double value)
 public static int getExponent(float value)
 ```
+
+## 描述
+
+返回 `float` 或 `double` 参数的内部表示所使用的**无偏指数**（unbiased exponent），即去掉浮点格式的指数偏移量之后的值。
 
 ## 参数
 

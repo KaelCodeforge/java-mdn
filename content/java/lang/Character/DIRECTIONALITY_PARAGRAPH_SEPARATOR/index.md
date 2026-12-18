@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_PARAGRAPH_SEPARATOR
 
 # DIRECTIONALITY_PARAGRAPH_SEPARATOR
 
-Unicode 双向类别 `B`（Paragraph Separator，段落分隔符）的常量，属于中性类型（Neutral）。换行符 `\n`（U+000A）等段落分隔字符双向类别是 `B`，`Character.getDirectionality('\n')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_PARAGRAPH_SEPARATOR
 ```
+
+## 描述
+
+Unicode 双向类别 `B`（Paragraph Separator，段落分隔符）的常量，属于中性类型（Neutral）。换行符 `\n`（U+000A）等段落分隔字符双向类别是 `B`，`Character.getDirectionality('\n')` 返回这个值。
 
 ## 字段值
 

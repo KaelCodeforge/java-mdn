@@ -5,11 +5,13 @@ compat: java.lang.Float#MIN_VALUE
 
 # MIN_VALUE
 
-`Float.MIN_VALUE` 是 `float` 类型能表示的**最小正非零值**，等于 `2^-149`，十进制约为 `1.4E-45`。
-
 ```java
 public static final float MIN_VALUE
 ```
+
+## 描述
+
+`Float.MIN_VALUE` 是 `float` 类型能表示的**最小正非零值**，等于 `2^-149`，十进制约为 `1.4E-45`。
 
 它等于十六进制浮点字面量 `0x0.000002P-126f`，也等于 `Float.intBitsToFloat(0x1)`。名字容易让人误以为是「最负的数」，实际上它是最小的**正**数，而且是**非规格化数**（小于 `Float.MIN_NORMAL`）。再除以 2 就会下溢为 `0.0`；要表示负数的最小量级，用 `-Float.MIN_VALUE`。
 

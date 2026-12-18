@@ -5,11 +5,13 @@ compat: java.util.Scanner#hasNextFloat
 
 # hasNextFloat()
 
-`Scanner` 的 **`hasNextFloat`** 判断下一个 token 能否按 `nextFloat` 的方式解释为 `float`。
-
 ```java
 public boolean hasNextFloat()
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextFloat`** 判断下一个 token 能否按 `nextFloat` 的方式解释为 `float`。
 
 判断依据与 `nextFloat` 相同，支持普通小数、科学计数法、十六进制浮点字面量以及 `NaN`、`Infinity` 等。扫描器**不会前进**越过任何输入。
 

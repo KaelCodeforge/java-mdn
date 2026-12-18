@@ -5,13 +5,19 @@ compat: java.lang.Byte#valueOf
 
 # valueOf()
 
-`Byte` 的静态工厂方法 **`valueOf`** 有三个重载：两个把字符串解析成 `Byte` 对象（分别按十进制和指定进制），一个把原始 `byte` 装箱成 `Byte` 对象。
-
 ```java
 public static Byte valueOf(String string)
 public static Byte valueOf(String string, int radix)
 public static Byte valueOf(byte value)
 ```
+
+## 描述
+
+`Byte` 的静态工厂方法 **`valueOf`** 有三个重载：两个把字符串解析成 `Byte` 对象（分别按十进制和指定进制），一个把原始 `byte` 装箱成 `Byte` 对象。
+
+- `valueOf(String)`：等价于 `new Byte(Byte.parseByte(string))`，按十进制解析。
+- `valueOf(String, int)`：等价于 `new Byte(Byte.parseByte(string, radix))`，按指定进制解析。
+- `valueOf(byte)`：返回表示该值的缓存 `Byte` 对象；不需要新实例时应优先用它而不是构造器 `Byte(byte)`。
 
 ## 参数
 
@@ -28,9 +34,9 @@ public static Byte valueOf(byte value)
 
 返回 `Byte` 对象：
 
-- `valueOf(String)` 等价于 `new Byte(Byte.parseByte(string))`，按十进制解析；
-- `valueOf(String, int)` 等价于 `new Byte(Byte.parseByte(string, radix))`，按指定进制解析；
-- `valueOf(byte)` 返回表示该值的 `Byte` 实例。全部 `byte` 取值都被缓存，同一数值返回同一个对象；不需要新实例时应优先用它而不是构造器 `Byte(byte)`。
+- `valueOf(String)` 按十进制解析并返回结果；
+- `valueOf(String, int)` 按指定进制解析并返回结果；
+- `valueOf(byte)` 返回表示该值的 `Byte` 实例。全部 `byte` 取值都被缓存，同一数值返回同一个对象。
 
 ## 异常
 

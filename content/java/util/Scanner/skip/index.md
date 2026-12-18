@@ -5,12 +5,14 @@ compat: java.util.Scanner#skip
 
 # skip()
 
-`Scanner` 的 **`skip`** 跳过与指定模式匹配的输入，匹配时**忽略定界符**：从扫描器当前位置起做锚定匹配，成功就跳过匹配到的内容；当前位置匹配不到则不跳过任何输入，直接抛 `NoSuchElementException`。
-
 ```java
 public Scanner skip(java.util.regex.Pattern pattern)
 public Scanner skip(String pattern)
 ```
+
+## 描述
+
+`Scanner` 的 **`skip`** 跳过与指定模式匹配的输入，匹配时**忽略定界符**：从扫描器当前位置起做锚定匹配，成功就跳过匹配到的内容；当前位置匹配不到则不跳过任何输入，直接抛 `NoSuchElementException`。
 
 `skip(String)` 等价于 `skip(Pattern.compile(pattern))`。
 

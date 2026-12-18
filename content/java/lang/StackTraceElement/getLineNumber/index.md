@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#getLineNumber
 
 # getLineNumber()
 
-返回包含该栈帧元素所表示执行点的源代码行号。通常派生自相关类文件的 `LineNumberTable` 属性（见《Java Virtual Machine Specification》4.7.8 节）。
-
 ```java
 public int getLineNumber()
 ```
+
+## 描述
+
+返回包含该栈帧元素所表示执行点的源代码行号。通常派生自相关类文件的 `LineNumberTable` 属性（见《Java Virtual Machine Specification》4.7.8 节）。
 
 ## 返回值
 

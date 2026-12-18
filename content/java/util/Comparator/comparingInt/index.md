@@ -5,11 +5,13 @@ compat: java.util.Comparator#comparingInt
 
 # comparingInt()
 
-`Comparator` 的 **`comparingInt`** 方法接收一个从元素里提取 `int` 排序键的函数，返回一个按键比较的比较器，省掉了把 `int` 装箱成 `Integer` 的开销。
-
 ```java
 public static Comparator<T> comparingInt(java.util.function.ToIntFunction<? super T> keyExtractor)
 ```
+
+## 描述
+
+`Comparator` 的 **`comparingInt`** 方法接收一个从元素里提取 `int` 排序键的函数，返回一个按键比较的比较器，省掉了把 `int` 装箱成 `Integer` 的开销。
 
 ## 参数
 

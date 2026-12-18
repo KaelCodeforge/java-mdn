@@ -5,11 +5,13 @@ compat: java.lang.Long#decode
 
 # decode()
 
-把字符串**解码**成 `Long` 对象。与 `parseLong` 只认十进制不同，`decode` 按前缀自动识别进制：十进制、`0x` / `0X` / `#` 开头的十六进制、`0` 开头的八进制，还可以带正负号。
-
 ```java
 public static Long decode(String numberString)
 ```
+
+## 描述
+
+把字符串**解码**成 `Long` 对象。与 `parseLong` 只认十进制不同，`decode` 按前缀自动识别进制：十进制、`0x` / `0X` / `#` 开头的十六进制、`0` 开头的八进制，还可以带正负号。
 
 ## 参数
 

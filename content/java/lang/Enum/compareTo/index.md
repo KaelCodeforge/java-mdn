@@ -5,11 +5,13 @@ compat: java.lang.Enum#compareTo
 
 # compareTo()
 
-`Enum` 的 `compareTo` 按枚举常量的声明顺序比较大小：本常量小于、等于或大于指定常量时，分别返回负数、零或正数。
-
 ```java
 public final int compareTo(E element)
 ```
+
+## 描述
+
+`Enum` 的 `compareTo` 按枚举常量的声明顺序比较大小：本常量小于、等于或大于指定常量时，分别返回负数、零或正数。
 
 枚举的自然顺序就是声明的先后顺序，序号小的排在前面。实现上直接返回两个常量 `ordinal()` 的差值；方法被声明为 `final`，枚举类不能改变比较规则。枚举常量只能和**同一个枚举类型**的常量比较，跨枚举类型比较会抛 `ClassCastException`。
 

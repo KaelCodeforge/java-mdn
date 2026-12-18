@@ -5,11 +5,13 @@ compat: java.lang.Thread#MAX_PRIORITY
 
 # MAX_PRIORITY
 
-`Thread` 的 **`MAX_PRIORITY`** 常量表示线程能够拥有的最高优先级，值为 `10`。
-
 ```java
 public static final int MAX_PRIORITY
 ```
+
+## 描述
+
+`Thread` 的 **`MAX_PRIORITY`** 常量表示线程能够拥有的最高优先级，值为 `10`。
 
 ## 字段值
 

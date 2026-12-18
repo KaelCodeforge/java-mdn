@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#exp
 
 # exp()
 
-`StrictMath.exp` 返回欧拉数 *e* 的 `double` 次幂。
-
 ```java
 public static double exp(double value)
 ```
+
+## 描述
+
+`StrictMath.exp` 返回欧拉数 *e* 的 `double` 次幂。
 
 它是 {{Jref java.lang.StrictMath#log}} 的逆运算：对正数 `x`，`exp(log(x))` 约等于 `x`。计算 eˣ − 1 且 `x` 接近 0 时，用 {{Jref java.lang.StrictMath#expm1}} 精度更好。
 

@@ -5,11 +5,15 @@ compat: java.lang.Math#IEEEremainder
 
 # IEEEremainder()
 
-按 IEEE 754 标准计算两个参数的余数。数学上余数等于 `f1 - f2 * n`，其中 `n` 是最接近精确商 `f1 / f2` 的整数；如果 `f1 / f2` 恰好夹在两个整数正中间，则 `n` 取偶数。余数为零时，符号与被除数 `f1` 相同。
-
 ```java
 public static double IEEEremainder(double dividend, double divisor)
 ```
+
+## 描述
+
+按 IEEE 754 标准计算两个参数的余数。数学上余数等于 `f1 - f2 * n`，其中 `n` 是最接近精确商 `f1 / f2` 的整数；如果 `f1 / f2` 恰好夹在两个整数正中间，则 `n` 取偶数。余数为零时，符号与被除数 `f1` 相同。
+
+它和 `%` 运算符不同：`%` 的商向零截断，`IEEEremainder` 的商取最接近的整数（整中点取偶），例如 `IEEEremainder(5.0, 3.0)` 是 `-1.0`，而 `5.0 % 3.0` 是 `2.0`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public static double IEEEremainder(double dividend, double divisor)
 
 ## 返回值
 
-返回 `double` 类型的余数。它和 `%` 运算符不同：`%` 的商向零截断，`IEEEremainder` 的商取最接近的整数（整中点取偶），例如 `IEEEremainder(5.0, 3.0)` 是 `-1.0`，而 `5.0 % 3.0` 是 `2.0`。
+返回 `double` 类型的余数。
 
 特殊情况：
 

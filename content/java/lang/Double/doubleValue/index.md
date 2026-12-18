@@ -5,11 +5,13 @@ compat: java.lang.Double#doubleValue
 
 # doubleValue()
 
-返回这个 `Double` 对象所表示的 `double` 值（原始类型）。它是 `Number.doubleValue()` 的实现，也是自动拆箱调用的方法：`Double` 直接持有原始 `double`，所以不做任何转换。
-
 ```java
 public double doubleValue()
 ```
+
+## 描述
+
+返回这个 `Double` 对象所表示的 `double` 值（原始类型）。它是 `Number.doubleValue()` 的实现，也是自动拆箱调用的方法：`Double` 直接持有原始 `double`，所以不做任何转换。
 
 值按原样返回：`NaN`、`Infinity`、`-0.0` 都不会被改变。需要转成其他数值类型时，用继承自 `Number` 的 `byteValue()`、`shortValue()`、`intValue()`、`longValue()`、`floatValue()`；其中转 `float` 会损失精度。
 

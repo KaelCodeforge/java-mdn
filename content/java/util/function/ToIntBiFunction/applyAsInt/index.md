@@ -5,13 +5,17 @@ compat: java.util.function.ToIntBiFunction#applyAsInt
 
 # applyAsInt()
 
+```java
+public abstract int applyAsInt(T value, U other)
+```
+
+## 描述
+
 对给定的两个参数应用这个函数，返回 `int` 结果。
 
 `applyAsInt` 是 `ToIntBiFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> left + right` 就是在实现这个方法。
 
-```java
-public abstract int applyAsInt(T value, U other)
-```
+结果的具体含义由实现决定；接口不限制输入范围，也不约定是否接受 `null`，实现里抛出的异常会原样传给调用方。注意 `int` 算术溢出会按二进制补码回绕，不抛异常：`Integer.MAX_VALUE + 1` 得到 `Integer.MIN_VALUE`；需要更宽的结果时应在实现内部用 `long` 计算再决定是否转换。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public abstract int applyAsInt(T value, U other)
 
 ## 返回值
 
-返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`）。结果的具体含义由实现决定；接口不限制输入范围，也不约定是否接受 `null`，实现里抛出的异常会原样传给调用方。注意 `int` 算术溢出会按二进制补码回绕，不抛异常：`Integer.MAX_VALUE + 1` 得到 `Integer.MIN_VALUE`；需要更宽的结果时应在实现内部用 `long` 计算再决定是否转换。
+返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`），具体含义由实现决定。
 
 ## 示例
 

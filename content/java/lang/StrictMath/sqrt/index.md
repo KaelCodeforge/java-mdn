@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#sqrt
 
 # sqrt()
 
-`StrictMath` 的 **`sqrt(double)`** 返回 `double` 值的正平方根，结果正确舍入。
-
 ```java
 public static double sqrt(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`sqrt(double)`** 返回 `double` 值的正平方根，结果正确舍入。
 
 按 IEEE 754 规定，它返回与真实数学平方根最接近的 `double` 值。负数没有实数平方根，返回 `NaN`；`sqrt(-0.0)` 按 IEEE 规则返回 `-0.0`。
 

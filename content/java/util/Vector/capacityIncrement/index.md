@@ -5,11 +5,13 @@ compat: java.util.Vector#capacityIncrement
 
 # capacityIncrement
 
-`capacityIncrement` 是 `Vector` 的 `protected` 字段：当大小超过容量时，容量自动增加的量。
-
 ```java
 protected int capacityIncrement
 ```
+
+## 描述
+
+`capacityIncrement` 是 `Vector` 的 `protected` 字段：当大小超过容量时，容量自动增加的量。
 
 如果这个字段小于或等于 0，每次需要扩容时容量翻倍（以两倍旧容量为新容量）。字段是 `protected` 的，只能在 `Vector` 的子类里直接读写；也可以通过构造器 `Vector(int initialCapacity, int capacityIncrement)` 在创建时指定。
 

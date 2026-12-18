@@ -5,11 +5,13 @@ compat: java.util.function.BiFunction#andThen
 
 # andThen()
 
-返回一个组合函数：先对两个输入应用当前函数算出结果，再把结果交给传入的函数 `after` 计算。
-
 ```java
 public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? extends V> after)
 ```
+
+## 描述
+
+返回一个组合函数：先对两个输入应用当前函数算出结果，再把结果交给传入的函数 `after` 计算。返回的函数输入仍是 `T` 和 `U`，输出类型从 `R` 变成了 `V`（`V` 是 `after` 的结果类型，由方法自身的类型参数引入）。对输入 `t`、`u`，组合函数的结果等价于 `after.apply(apply(t, u))`：先算当前函数，再算传入的 `after`。求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果当前函数抛了异常，`after` 不会被调用。
 
 ## 参数
 
@@ -20,9 +22,7 @@ public BiFunction<T, U, V> andThen(java.util.function.Function<? super R, ? exte
 
 ## 返回值
 
-返回一个**新的** `BiFunction<T, U, V>`，当前函数和 `after` 本身都不受影响。返回的函数输入仍是 `T` 和 `U`，输出类型从 `R` 变成了 `V`（`V` 是 `after` 的结果类型，由方法自身的类型参数引入）。对输入 `t`、`u`，组合函数的结果等价于 `after.apply(apply(t, u))`：先算当前函数，再算传入的 `after`。
-
-求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果当前函数抛了异常，`after` 不会被调用。
+返回一个**新的** `BiFunction<T, U, V>`，当前函数和 `after` 本身都不受影响。
 
 ## 异常
 

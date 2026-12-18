@@ -5,14 +5,16 @@ compat: java.util.Arrays#sort
 
 # sort()
 
-`Arrays` 的 **`sort`** 把整个数组（或其中一个区间）**就地**排成升序。返回类型是 `void`——排序改的是你传进去的那个数组，不存在「返回一个新排好序的数组」。
-
 ```java
 public static void sort(int[] array)
 public static void sort(int[] array, int fromIndex, int toIndex)
 public static void sort(T[] array, Comparator<? super T> comparator)
 public static void sort(T[] array, int fromIndex, int toIndex, Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Arrays` 的 **`sort`** 把整个数组（或其中一个区间）**就地**排成升序。返回类型是 `void`——排序改的是你传进去的那个数组，不存在「返回一个新排好序的数组」。
 
 上面 4 个是形状代表。实际有 18 个重载：7 个基本类型（`int` / `long` / `short` / `char` / `byte` / `float` / `double`）和 `Object[]` 各有一个全数组版 + 一个区间版，再加泛型版的 2 个。
 

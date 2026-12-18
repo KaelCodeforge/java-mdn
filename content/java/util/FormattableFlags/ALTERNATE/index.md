@@ -5,11 +5,13 @@ compat: java.util.FormattableFlags#ALTERNATE
 
 # ALTERNATE
 
-`FormattableFlags` 的 **`ALTERNATE`** 常量是传给 `Formattable.formatTo` 的替代形式标志位，对应格式说明符里的 `#` 标志。设置时要求输出使用替代形式；替代形式的具体定义由 `Formattable` 的实现类自行规定。
-
 ```java
 public static final int ALTERNATE
 ```
+
+## 描述
+
+`FormattableFlags` 的 **`ALTERNATE`** 常量是传给 `Formattable.formatTo` 的替代形式标志位，对应格式说明符里的 `#` 标志。设置时要求输出使用替代形式；替代形式的具体定义由 `Formattable` 的实现类自行规定。
 
 `Formatter` 只负责把格式说明符中的 `#` 翻译成这个标志位并传给 `formatTo`，不规定替代形式长什么样：输出什么由实现类决定（例如更简短的形式、带前缀的形式或另一种表示）。在 `formatTo` 中用 `(flags & FormattableFlags.ALTERNATE) != 0` 判断是否设置。只有实现 `Formattable` 的参数才能使用 `#` 标志；对普通字符串使用 `%#s` 会抛出 `FormatFlagsConversionMismatchException`。
 

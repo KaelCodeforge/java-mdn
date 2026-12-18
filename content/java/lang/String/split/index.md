@@ -5,17 +5,15 @@ compat: java.lang.String#split
 
 # split()
 
-`String.split()` 有两个重载，都用**正则表达式**把字符串切成若干段，返回 `String[]`。`split(regex)` 等价于 `split(regex, 0)`：能切多少刀切多少刀，末尾的空串丢掉。带 `limit` 的版本额外控制两件事——最多切几刀、要不要保留尾部空串。
-
 ```java
 public String[] split(String regex)
 
 public String[] split(String regex, int limit)
 ```
 
-## 返回值
+## 描述
 
-`String[]`：匹配不上的部分依次入数组；`limit` 为 `0` 时丢弃尾部空串，只匹配到开头时返回空数组，对空字符串调用返回 `[""]`。
+`String.split()` 有两个重载，都用**正则表达式**把字符串切成若干段，返回 `String[]`。`split(regex)` 等价于 `split(regex, 0)`：能切多少刀切多少刀，末尾的空串丢掉。带 `limit` 的版本额外控制两件事——最多切几刀、要不要保留尾部空串。
 
 **参数是正则，不是字面量**
 
@@ -29,23 +27,6 @@ public String[] split(String regex, int limit)
 正则元字符一共这些：`. $ | ( ) [ ] { } ^ ? * + \`。其余单字符（逗号、短横、顿号）直接写就行。`regex` 为 `null` 抛 `NullPointerException`，正则语法错误抛 `PatternSyntaxException`。
 
 `regex` 是单个非元字符（或 `\` 加一个非字母数字字符）时走 `indexOf` 快速路径、不编译正则，其余情况才进正则引擎。
-
-## 示例
-
-<!-- doctest java/lang/String/SliceReplace.java#split-traps -->
-```java
-System.out.println("\"a.b.c\".split(\".\") 长度 -> " + "a.b.c".split(".").length);
-// => "a.b.c".split(".") 长度 -> 0
-System.out.println("\"a.b.c\".split(\"\\\\.\") -> " + Arrays.toString("a.b.c".split("\\.")));
-// => "a.b.c".split("\\.") -> [a, b, c]
-System.out.println("\"a|b|c\".split(\"|\") -> " + Arrays.toString("a|b|c".split("|")));
-// => "a|b|c".split("|") -> [a, |, b, |, c]
-System.out.println("\"a|b|c\".split(\"\\\\|\") -> " + Arrays.toString("a|b|c".split("\\|")));
-// => "a|b|c".split("\\|") -> [a, b, c]
-System.out.println("Pattern.quote(\".\") -> " + Arrays.toString("a.b.c".split(Pattern.quote("."))));
-// => Pattern.quote(".") -> [a, b, c]
-```
-<!-- /doctest -->
 
 **limit 的三种取值**
 
@@ -65,9 +46,7 @@ System.out.println("Pattern.quote(\".\") -> " + Arrays.toString("a.b.c".split(Pa
 - `",".split(",")` 得到长度 0 的数组：两段都是空串，尾部被丢掉后一个不剩。
 - `",a,b".split(",")` 得到 `["", "a", "b"]`：**开头**的空串会保留，只有尾部的会被丢。
 
-#### 逐重载说明
-
-**String.split(String regex)**
+### String.split(String regex)
 
 <span id="split-String"></span>
 
@@ -76,6 +55,41 @@ public String[] split(String regex)
 ```
 
 等价于 `split(regex, 0)`。没有匹配时返回长度 1、元素是原串的数组；整串都被匹配掉时返回长度 0 的数组。
+
+### String.split(String regex, int limit)
+
+<span id="split-String-int"></span>
+
+```java
+public String[] split(String regex, int limit)
+```
+
+与上一个的差别只在 `limit`，正则语义完全一样——`limit` 不会把参数变成字面量。`limit == 1` 时一刀不切，返回只含原串的单元素数组。
+
+## 返回值
+
+`String[]`：匹配不上的部分依次入数组；`limit` 为 `0` 时丢弃尾部空串，只匹配到开头时返回空数组，对空字符串调用返回 `[""]`。
+
+## 示例
+
+**正则元字符的陷阱**
+
+<!-- doctest java/lang/String/SliceReplace.java#split-traps -->
+```java
+System.out.println("\"a.b.c\".split(\".\") 长度 -> " + "a.b.c".split(".").length);
+// => "a.b.c".split(".") 长度 -> 0
+System.out.println("\"a.b.c\".split(\"\\\\.\") -> " + Arrays.toString("a.b.c".split("\\.")));
+// => "a.b.c".split("\\.") -> [a, b, c]
+System.out.println("\"a|b|c\".split(\"|\") -> " + Arrays.toString("a|b|c".split("|")));
+// => "a|b|c".split("|") -> [a, |, b, |, c]
+System.out.println("\"a|b|c\".split(\"\\\\|\") -> " + Arrays.toString("a|b|c".split("\\|")));
+// => "a|b|c".split("\\|") -> [a, b, c]
+System.out.println("Pattern.quote(\".\") -> " + Arrays.toString("a.b.c".split(Pattern.quote("."))));
+// => Pattern.quote(".") -> [a, b, c]
+```
+<!-- /doctest -->
+
+**默认 limit=0 的基本行为**
 
 <!-- doctest java/lang/String/SliceReplace.java#split-basic -->
 ```java
@@ -91,15 +105,7 @@ System.out.println("\"\".split(\",\") -> 长度 " + "".split(",").length + "，�
 ```
 <!-- /doctest -->
 
-**String.split(String regex, int limit)**
-
-<span id="split-String-int"></span>
-
-```java
-public String[] split(String regex, int limit)
-```
-
-与上一个的差别只在 `limit`，正则语义完全一样——`limit` 不会把参数变成字面量。`limit == 1` 时一刀不切，返回只含原串的单元素数组。
+**正 limit**
 
 <!-- doctest java/lang/String/SliceReplace.java#split-limit-positive -->
 ```java
@@ -115,6 +121,8 @@ System.out.println("limit 9 -> " + Arrays.toString(s2.split(",", 9)));
 ```
 <!-- /doctest -->
 
+**limit 为 0 与负数**
+
 <!-- doctest java/lang/String/SliceReplace.java#split-limit-zero-negative -->
 ```java
 String s3 = "a,b,,";
@@ -128,6 +136,8 @@ System.out.println("默认参数 -> " + Arrays.toString(s3.split(",")));
 // => 默认参数 -> [a, b]
 ```
 <!-- /doctest -->
+
+**空元素与尾部空串**
 
 <!-- doctest java/lang/String/SliceReplace.java#split-limit-empty-parts -->
 ```java

@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedMap
 
 # synchronizedMap()
 
-`Collections.synchronizedMap` 返回一个由指定映射支持的**同步（线程安全）映射**视图。为了保证金访问是串行的，对底层映射的**所有**访问都必须通过返回的映射进行。
-
 ```java
 public static Map<K, V> synchronizedMap(java.util.Map<K, V> map)
 ```
+
+## 描述
+
+`Collections.synchronizedMap` 返回一个由指定映射支持的**同步（线程安全）映射**视图。为了保证金访问是串行的，对底层映射的**所有**访问都必须通过返回的映射进行。
 
 返回的映射和底层映射共享数据，单次 `get`、`put`、`remove` 等调用是同步的；但遍历它的任何集合视图（`keySet`、`values`、`entrySet`）时，必须手动在**返回的映射**上同步：
 

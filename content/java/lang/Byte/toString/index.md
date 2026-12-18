@@ -5,12 +5,14 @@ compat: java.lang.Byte#toString
 
 # toString()
 
-`Byte` 的 **`toString`** 有两个重载：实例方法返回当前对象的十进制字符串，静态方法把指定的 `byte` 转成十进制字符串（假定进制为 10）。
-
 ```java
 public String toString()
 public static String toString(byte value)
 ```
+
+## 描述
+
+`Byte` 的 **`toString`** 有两个重载：实例方法返回当前对象的十进制字符串，等价于 `toString(byteValue())`；静态方法把指定的 `byte` 转成十进制字符串（假定进制为 10）。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public static String toString(byte value)
 
 ## 返回值
 
-返回 `String`，按有符号十进制表示该数值，不带多余前导零。实例方法的结果等价于 `toString(byteValue())`：`-128` 转成 `"-128"`，`0` 转成 `"0"`，`127` 转成 `"127"`。
+返回 `String`，按有符号十进制表示该数值，不带多余前导零：`-128` 转成 `"-128"`，`0` 转成 `"0"`，`127` 转成 `"127"`。
 
 ## 示例
 

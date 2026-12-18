@@ -5,11 +5,13 @@ compat: java.util.Date#setYear
 
 # setYear()
 
-`Date` 的 **`setYear(int year)`** 方法把此 `Date` 对象的年份设为 `year + 1900`，月、日、时、分、秒在本地时区解释下保持不变。方法直接修改当前对象。
-
 ```java
 public void setYear(int year)
 ```
+
+## 描述
+
+`Date` 的 **`setYear(int year)`** 方法把此 `Date` 对象的年份设为 `year + 1900`，月、日、时、分、秒在本地时区解释下保持不变。方法直接修改当前对象。
 
 如果原日期是 2 月 29 日，而目标年份不是闰年，新日期会被当成 3 月 1 日。此方法已废弃，新代码应使用 `Calendar.set(Calendar.YEAR, year + 1900)` 或 `java.time` 的日期时间类型。
 

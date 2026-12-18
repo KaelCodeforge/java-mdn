@@ -5,17 +5,19 @@ compat: java.util.stream.Stream#findAny
 
 # findAny()
 
-`Stream` 的 **`findAny`** 返回一个描述流中某个元素的 `Optional`；流为空时返回空的 `Optional`。它是短路终端操作，拿到任意一个元素就可以结束。
-
 ```java
 public abstract Optional<T> findAny()
 ```
 
+## 描述
+
+`Stream` 的 **`findAny`** 返回一个描述流中某个元素的 `Optional`；流为空时返回空的 `Optional`。它是短路终端操作，拿到任意一个元素就可以结束。
+
+这个操作的行为明确是不确定的：它可以自由选择流中的任意元素，以换取并行执行时的最大性能；代价是对同一个源多次调用可能返回不同的结果。如果需要稳定的结果，用 `findFirst()`。在无序流上 `findAny` 通常比 `findFirst` 更划算。
+
 ## 返回值
 
 返回 `Optional<T>`：流非空时包含某个元素，流为空时是 `Optional.empty()`。
-
-这个操作的行为明确是不确定的：它可以自由选择流中的任意元素，以换取并行执行时的最大性能；代价是对同一个源多次调用可能返回不同的结果。如果需要稳定的结果，用 `findFirst()`。在无序流上 `findAny` 通常比 `findFirst` 更划算。
 
 ## 异常
 

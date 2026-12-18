@@ -5,12 +5,14 @@ compat: java.lang.Character#isLetter
 
 # isLetter()
 
-判断指定字符是否是字母。只要 `Character.getType(ch)` 返回的一般类别是下列之一，该字符就算作字母：`UPPERCASE_LETTER`、`LOWERCASE_LETTER`、`TITLECASE_LETTER`、`MODIFIER_LETTER`、`OTHER_LETTER`。并非所有字母都有大小写之分，很多字符是字母但既不是大写、也不是小写或标题格式。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isLetter(char character)
 public static boolean isLetter(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是字母。只要 `Character.getType(ch)` 返回的一般类别是下列之一，该字符就算作字母：`UPPERCASE_LETTER`、`LOWERCASE_LETTER`、`TITLECASE_LETTER`、`MODIFIER_LETTER`、`OTHER_LETTER`。并非所有字母都有大小写之分，很多字符是字母但既不是大写、也不是小写或标题格式。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

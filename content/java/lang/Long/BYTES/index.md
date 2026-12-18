@@ -5,11 +5,13 @@ compat: java.lang.Long#BYTES
 
 # BYTES
 
-`Long.BYTES` 是表示一个 `long` 值所需的字节数，恒为 `8`（等于 `SIZE / Byte.SIZE`）。写缓冲区大小、解析二进制布局时用它代替魔法数字 `8`。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`Long.BYTES` 是表示一个 `long` 值所需的字节数，恒为 `8`（等于 `SIZE / Byte.SIZE`）。写缓冲区大小、解析二进制布局时用它代替魔法数字 `8`。
 
 ## 字段值
 

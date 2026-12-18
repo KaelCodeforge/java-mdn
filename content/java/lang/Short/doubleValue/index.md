@@ -5,11 +5,13 @@ compat: java.lang.Short#doubleValue
 
 # doubleValue()
 
-`Short` 的实例方法 **`doubleValue()`** 把当前对象的值经拓宽基本类型转换后作为 `double` 返回。
-
 ```java
 public double doubleValue()
 ```
+
+## 描述
+
+`Short` 的实例方法 **`doubleValue()`** 把当前对象的值经拓宽基本类型转换后作为 `double` 返回。
 
 ## 返回值
 

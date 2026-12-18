@@ -5,11 +5,13 @@ compat: java.lang.ModuleLayer#toString
 
 # toString()
 
-`ModuleLayer` 的 **`toString`** 方法返回描述这个模块层的字符串：实现上把本层模块的名字用 `", "` 连接起来。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`toString`** 方法返回描述这个模块层的字符串：实现上把本层模块的名字用 `", "` 连接起来。
 
 ## 返回值
 

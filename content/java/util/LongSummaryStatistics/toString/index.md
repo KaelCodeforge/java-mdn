@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#toString
 
 # toString()
 
-`LongSummaryStatistics` 的 `toString` 返回一个非空的字符串表示，用于调试查看统计对象的内容。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `toString` 返回一个非空的字符串表示，用于调试查看统计对象的内容。
 
 默认实现会把类名以及计数、总和、最小值、平均值、最大值拼进字符串，但**确切的格式未作规定**，可能随实现或版本变化，只适合给人看，不要依赖它做解析或用它比较结果。
 

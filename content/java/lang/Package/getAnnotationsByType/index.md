@@ -5,11 +5,13 @@ compat: java.lang.Package#getAnnotationsByType
 
 # getAnnotationsByType()
 
-返回这个包上**指定类型的全部注解**，并且支持**可重复注解**：如果查询的是带 `@Repeatable` 的注解类型，方法会“看穿”它的容器注解，把容器里的每一个注解展开返回。包上的注解来自同包的 `package-info` 类。
-
 ```java
 public A[] getAnnotationsByType(Class<A> annotationClass)
 ```
+
+## 描述
+
+返回这个包上**指定类型的全部注解**，并且支持**可重复注解**：如果查询的是带 `@Repeatable` 的注解类型，方法会“看穿”它的容器注解，把容器里的每一个注解展开返回。包上的注解来自同包的 `package-info` 类。
 
 与 `getAnnotation` 的区别正在于此：`getAnnotation` 对写了多次的可重复注解只能看到容器（对单个注解类型返回 `null`），而本方法会逐个取出。注解的返回顺序与它们在容器注解 `value` 中出现的顺序一致。
 

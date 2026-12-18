@@ -5,11 +5,13 @@ compat: java.util.AbstractList#get
 
 # get()
 
-`get(int index)` 返回列表中指定位置的元素，下标从 0 开始。`AbstractList` 把它声明为抽象方法，它与 {{Jref java.util.AbstractCollection#size}} 是子类必须实现的两个方法；`AbstractList` 提供的 `iterator`、`listIterator`、`indexOf`、`lastIndexOf`、`equals`、`hashCode` 等默认实现都建立在 `get` 之上。
-
 ```java
 public abstract E get(int index)
 ```
+
+## 描述
+
+`get(int index)` 返回列表中指定位置的元素，下标从 0 开始。`AbstractList` 把它声明为抽象方法，它与 {{Jref java.util.AbstractCollection#size}} 是子类必须实现的两个方法；`AbstractList` 提供的 `iterator`、`listIterator`、`indexOf`、`lastIndexOf`、`equals`、`hashCode` 等默认实现都建立在 `get` 之上。
 
 ## 参数
 

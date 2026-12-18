@@ -5,11 +5,13 @@ compat: java.lang.Package#getImplementationVersion
 
 # getImplementationVersion()
 
-返回这个包的**实现版本**（implementation version）。它是该实现的供应商随意指定的字符串，运行环境不规定也不期望任何特定语法；因此它只适合与**同一个供应商、同一个包**的其他版本字符串做相等比较，不要按数字大小去比较。信息通常来自清单里的 `Implementation-Version` 属性。
-
 ```java
 public String getImplementationVersion()
 ```
+
+## 描述
+
+返回这个包的**实现版本**（implementation version）。它是该实现的供应商随意指定的字符串，运行环境不规定也不期望任何特定语法；因此它只适合与**同一个供应商、同一个包**的其他版本字符串做相等比较，不要按数字大小去比较。信息通常来自清单里的 `Implementation-Version` 属性。
 
 ## 返回值
 

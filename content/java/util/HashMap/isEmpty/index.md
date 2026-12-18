@@ -5,11 +5,13 @@ compat: java.util.HashMap#isEmpty
 
 # isEmpty()
 
-`HashMap` 的 **`isEmpty`** 判断这个 map 中是否不包含任何键值映射：为空返回 `true`，否则返回 `false`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+`HashMap` 的 **`isEmpty`** 判断这个 map 中是否不包含任何键值映射：为空返回 `true`，否则返回 `false`。
 
 它等价于 `size() == 0`，只是读起来更直接。新建的 map、调用 {{Jref java.util.HashMap#clear}} 之后、或者删除了最后一个条目的 map 都返回 `true`；只要放入了至少一个条目（包括键是 `null` 或值是 `null` 的条目）就返回 `false`。
 

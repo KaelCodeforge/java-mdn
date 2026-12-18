@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#getString
 
 # getString()
 
-`ResourceBundle` 的 **`getString`** 方法按键从本资源包或其父包中取出一个字符串，等价于 `(String) getObject(key)`。它是读取字符串资源最常用的入口：先查本包，找不到时沿父链查找。
-
 ```java
 public final String getString(String key)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`getString`** 方法按键从本资源包或其父包中取出一个字符串，等价于 `(String) getObject(key)`。它是读取字符串资源最常用的入口：先查本包，找不到时沿父链查找。
 
 ## 参数
 

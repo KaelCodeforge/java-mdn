@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedSet
 
 # synchronizedSet()
 
-`Collections.synchronizedSet` 返回一个由指定集合支持的**同步（线程安全）集合**视图。为了保证金访问是串行的，对底层集合的**所有**访问都必须通过返回的集合进行。
-
 ```java
 public static Set<T> synchronizedSet(java.util.Set<T> set)
 ```
+
+## 描述
+
+`Collections.synchronizedSet` 返回一个由指定集合支持的**同步（线程安全）集合**视图。为了保证金访问是串行的，对底层集合的**所有**访问都必须通过返回的集合进行。
 
 返回的集合与底层集合共享数据，单次 `add`、`remove`、`contains` 等调用是同步的；`equals` 与 `hashCode` 会转交给底层集合。遍历时必须手动在返回的集合上同步：
 

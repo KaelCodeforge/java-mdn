@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#mapToInt
 
 # mapToInt()
 
-`DoubleStream` 的 **`mapToInt`** 把流里的每个 `double` 通过给定的 `DoubleToIntFunction` 转成 `int`，返回一个新的 `IntStream`。
-
 ```java
 public abstract IntStream mapToInt(java.util.function.DoubleToIntFunction mapper)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`mapToInt`** 把流里的每个 `double` 通过给定的 `DoubleToIntFunction` 转成 `int`，返回一个新的 `IntStream`。
 
 这是一个**中间操作**（intermediate operation）：调用时不会立即计算，直到执行终止操作时，映射函数才会依次作用在流过的元素上。传入的 `mapper` 必须是无干扰、无状态的函数。
 

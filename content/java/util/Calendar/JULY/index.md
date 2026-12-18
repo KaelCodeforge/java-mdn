@@ -5,11 +5,13 @@ compat: java.util.Calendar#JULY
 
 # JULY
 
-`MONTH` 字段的取值，表示公历和儒略历的第七个月，即七月，值为 `6`。
-
 ```java
 public static final int JULY
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的第七个月，即七月，值为 `6`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#NARROW_FORMAT
 
 # NARROW_FORMAT
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示用于**格式**（format）上下文的窄名称，值为 `4`。窄名称通常只有一个字符，例如星期的 `M`、`T`，月份的 `J`、`F`。
-
 ```java
 public static final int NARROW_FORMAT
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示用于**格式**（format）上下文的窄名称，值为 `4`。窄名称通常只有一个字符，例如星期的 `M`、`T`，月份的 `J`、`F`。
 
 ## 字段值
 

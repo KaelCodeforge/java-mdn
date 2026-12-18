@@ -5,11 +5,13 @@ compat: java.util.Set#size
 
 # size()
 
-返回这个 set 中元素的数量（基数）。如果这个 set 包含的元素超过 `Integer.MAX_VALUE` 个，则返回 `Integer.MAX_VALUE`。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+返回这个 set 中元素的数量（基数）。如果这个 set 包含的元素超过 `Integer.MAX_VALUE` 个，则返回 `Integer.MAX_VALUE`。
 
 set 不含重复元素，所以同一元素放入多次只会让 `size()` 增加一次。
 

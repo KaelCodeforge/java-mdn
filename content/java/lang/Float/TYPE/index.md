@@ -5,11 +5,13 @@ compat: java.lang.Float#TYPE
 
 # TYPE
 
-`Float.TYPE` 是表示基本类型 `float` 的 `Class` 对象，等价于 `float.class`（类型为 `Class<Float>`）。它用于反射、泛型和需要区分布包装类与基本类型的场景，例如 `method.getParameterTypes()[0] == Float.TYPE`。
-
 ```java
 public static final Class<Float> TYPE
 ```
+
+## 描述
+
+`Float.TYPE` 是表示基本类型 `float` 的 `Class` 对象，等价于 `float.class`（类型为 `Class<Float>`）。它用于反射、泛型和需要区分布包装类与基本类型的场景，例如 `method.getParameterTypes()[0] == Float.TYPE`。
 
 注意区分两个 `Class` 对象：`Float.TYPE` 是**基本类型** `float` 的类对象，`Float.class` 是**包装类** `Float` 的类对象。两者不相等（`Float.TYPE == Float.class` 为 `false`），名称分别是 `"float"` 和 `"java.lang.Float"`。
 

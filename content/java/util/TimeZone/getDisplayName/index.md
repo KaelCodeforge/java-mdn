@@ -5,19 +5,21 @@ compat: java.util.TimeZone#getDisplayName
 
 # getDisplayName()
 
-`TimeZone` 的 **`getDisplayName`** 返回适合展示给用户看的时区名称，例如 `"Pacific Standard Time"` 或 `"PST"`。四个重载在"默认 locale 还是指定 locale"与"是否自定义夏令时/样式"两个维度上组合：
-
-- `getDisplayName()` 等价于 `getDisplayName(false, LONG, Locale.getDefault(Locale.Category.DISPLAY))`；
-- `getDisplayName(locale)` 等价于 `getDisplayName(false, LONG, locale)`；
-- `getDisplayName(daylight, style)` 等价于 `getDisplayName(daylight, style, 默认 DISPLAY locale)`；
-- 三个参数的版本最完整，可以同时指定是否取夏令时名称、样式和 locale。
-
 ```java
 public final String getDisplayName()
 public final String getDisplayName(java.util.Locale locale)
 public final String getDisplayName(boolean daylight, int style)
 public String getDisplayName(boolean daylight, int style, java.util.Locale locale)
 ```
+
+## 描述
+
+`TimeZone` 的 **`getDisplayName`** 返回适合展示给用户看的时区名称，例如 `"Pacific Standard Time"` 或 `"PST"`。四个重载在"默认 locale 还是指定 locale"与"是否自定义夏令时/样式"两个维度上组合：
+
+- `getDisplayName()` 等价于 `getDisplayName(false, LONG, Locale.getDefault(Locale.Category.DISPLAY))`；
+- `getDisplayName(locale)` 等价于 `getDisplayName(false, LONG, locale)`；
+- `getDisplayName(daylight, style)` 等价于 `getDisplayName(daylight, style, 默认 DISPLAY locale)`；
+- 三个参数的版本最完整，可以同时指定是否取夏令时名称、样式和 locale。
 
 `daylight` 为 `true` 时返回夏令时名称，即使该时区并不实行夏令时；为 `false` 时返回标准时间名称。查找名称时按 `ResourceBundle` 的 locale 搜索路径（包含 `Locale.ROOT`）找；都找不到时返回归一化自定义 ID 格式的字符串，例如 `"GMT+08:00"`。
 

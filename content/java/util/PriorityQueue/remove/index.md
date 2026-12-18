@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#remove
 
 # remove()
 
-`PriorityQueue` 的 **`remove(Object)`** 从队列中移除指定元素的一个实例（如果存在）：更正式地说，如果队列中有一个或多个元素 `e` 满足 `o.equals(e)`，就移除其中一个。
-
 ```java
 public boolean remove(Object object)
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`remove(Object)`** 从队列中移除指定元素的一个实例（如果存在）：更正式地说，如果队列中有一个或多个元素 `e` 满足 `o.equals(e)`，就移除其中一个。
 
 方法先用 `equals` 线性查找元素，找到后再修补堆结构。也就是说，它按值移除，而不是总能取出最小元素；要按顺序取队首请用 `poll`。
 

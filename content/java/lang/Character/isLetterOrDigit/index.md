@@ -5,12 +5,14 @@ compat: java.lang.Character#isLetterOrDigit
 
 # isLetterOrDigit()
 
-判断指定字符是否是字母或数字。只要 `isLetter(ch)` 或 `isDigit(ch)` 对该字符返回 `true`，它就被认为是字母或数字。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isLetterOrDigit(char character)
 public static boolean isLetterOrDigit(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是字母或数字。只要 `isLetter(ch)` 或 `isDigit(ch)` 对该字符返回 `true`，它就被认为是字母或数字。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

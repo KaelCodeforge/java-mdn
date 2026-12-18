@@ -5,11 +5,13 @@ compat: java.util.Hashtable#size
 
 # size()
 
-`Hashtable` 的 **`size`** 返回表中键的个数，也就是键值映射的对数。方法带 `synchronized`，读取到的是调用时刻的一致计数。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`Hashtable` 的 **`size`** 返回表中键的个数，也就是键值映射的对数。方法带 `synchronized`，读取到的是调用时刻的一致计数。
 
 返回值为 `0` 表示表为空，此时 `isEmpty()` 也返回 `true`。容量（内部桶数组长度）和元素个数不是一回事：`size()` 数的是实际存放的条目。
 

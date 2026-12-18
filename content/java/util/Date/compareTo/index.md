@@ -5,11 +5,13 @@ compat: java.util.Date#compareTo
 
 # compareTo()
 
-`Date` 的 **`compareTo(Date)`** 比较两个日期的先后顺序，实现 `Comparable<Date>` 的自然排序。比较依据是两边的毫秒时间点，与 `equals` 保持一致。
-
 ```java
 public int compareTo(java.util.Date anotherDate)
 ```
+
+## 描述
+
+`Date` 的 **`compareTo(Date)`** 比较两个日期的先后顺序，实现 `Comparable<Date>` 的自然排序。比较依据是两边的毫秒时间点，与 `equals` 保持一致。只需要判断返回值的正负号，返回值的大小不代表具体差多少毫秒。`anotherDate` 为 `null` 时抛 `NullPointerException`。
 
 ## 参数
 
@@ -25,8 +27,6 @@ public int compareTo(java.util.Date anotherDate)
 - 参数日期与本日期相等时返回 `0`；
 - 本日期早于参数日期时返回小于 `0` 的值；
 - 本日期晚于参数日期时返回大于 `0` 的值。
-
-只需要判断正负号，返回值的大小不代表具体差多少毫秒。`anotherDate` 为 `null` 时抛 `NullPointerException`。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.Hashtable#entrySet
 
 # entrySet()
 
-`Hashtable` 的 **`entrySet()`** 方法返回此映射中全部映射关系的 `Set` 视图。这个集合由哈希表本身支持：对表的修改会反映到集合中，反之亦然。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`Hashtable` 的 **`entrySet()`** 方法返回此映射中全部映射关系的 `Set` 视图。这个集合由哈希表本身支持：对表的修改会反映到集合中，反之亦然。
 
 如果在迭代集合的过程中修改映射（除非通过迭代器自己的 `remove` 方法，或通过迭代器返回的映射条目的 `setValue` 方法），迭代结果是未定义的。集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，这些操作会删除对应的映射；不支持 `add` 或 `addAll` 操作。
 

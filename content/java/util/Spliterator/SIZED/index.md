@@ -5,11 +5,13 @@ compat: java.util.Spliterator#SIZED
 
 # SIZED
 
-`Spliterator` 的 **`SIZED`** 特征常量表示：在遍历或分片之前调用 `estimateSize()` 得到的是一个**有限大小**，在没有结构性修改的前提下，它精确等于完整遍历将会遇到的元素个数。
-
 ```java
 public static final int SIZED
 ```
+
+## 描述
+
+`Spliterator` 的 **`SIZED`** 特征常量表示：在遍历或分片之前调用 `estimateSize()` 得到的是一个**有限大小**，在没有结构性修改的前提下，它精确等于完整遍历将会遇到的元素个数。
 
 大多数覆盖整个 `Collection` 全部元素的 Spliterator 都报告这个特征。只覆盖一部分元素、并且大小是近似估计的子 Spliterator（例如 `HashSet` 的子 spliterator）则不报告。
 

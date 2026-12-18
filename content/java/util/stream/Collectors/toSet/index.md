@@ -5,15 +5,19 @@ compat: java.util.stream.Collectors#toSet
 
 # toSet()
 
-`Collectors` 的静态方法 **`toSet()`** 返回一个收集器，把输入元素累积进一个新的 `Set`，自动去除重复元素。
-
 ```java
 public static Collector<T, ?, Set<T>> toSet()
 ```
 
+## 描述
+
+`Collectors` 的静态方法 **`toSet()`** 返回一个收集器，把输入元素累积进一个新的 `Set`，自动去除重复元素。
+
+收集器不保证结果 `Set` 的具体实现类型、可变性、可序列化性或线程安全性；如果需要控制这些属性，改用 `toCollection(Supplier)`。这是一个无序（`UNORDERED`）收集器，不保留输入元素的相遇顺序，也不保证对相同输入每次得到相同的遍历顺序。
+
 ## 返回值
 
-返回 `Collector<T, ?, Set<T>>`：收集结果是包含全部输入元素的 `Set`。收集器不保证结果 `Set` 的具体实现类型、可变性、可序列化性或线程安全性；如果需要控制这些属性，改用 `toCollection(Supplier)`。这是一个无序（`UNORDERED`）收集器，不保留输入元素的相遇顺序，也不保证对相同输入每次得到相同的遍历顺序。
+返回 `Collector<T, ?, Set<T>>`：收集结果是包含全部输入元素的 `Set`。
 
 ## 示例
 

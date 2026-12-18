@@ -5,11 +5,13 @@ compat: java.lang.Math#tanh
 
 # tanh()
 
-`Math.tanh(double)` 返回参数的双曲正切值。
-
 ```java
 public static double tanh(double value)
 ```
+
+## 描述
+
+`Math.tanh(double)` 返回参数的双曲正切值。
 
 双曲正切定义为
 

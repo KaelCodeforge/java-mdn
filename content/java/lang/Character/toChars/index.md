@@ -5,14 +5,16 @@ compat: java.lang.Character#toChars
 
 # toChars()
 
-`Character` 的 **`toChars`** 把 Unicode 码点转成 UTF-16 表示：BMP（基本多文种平面）内的码点占 1 个 `char`，增补码点占一个由高代理和低代理组成的代理对（2 个 `char`）。
-
 ```java
 public static char[] toChars(int codePoint)
 public static int toChars(int codePoint, char[] destination, int destinationIndex)
 ```
 
-第一个重载新建并返回 `char[]`；第二个重载把结果写入调用方提供的数组 `destination` 的 `destinationIndex` 处，并返回实际写入的 `char` 个数（BMP 返回 1，增补字符返回 2）。
+## 描述
+
+`Character` 的 **`toChars`** 把 Unicode 码点转成 UTF-16 表示：BMP（基本多文种平面）内的码点占 1 个 `char`，增补码点占一个由高代理和低代理组成的代理对（2 个 `char`）。
+
+第一个重载新建并返回 `char[]`；第二个重载把结果写入调用方提供的数组 `destination` 的 `destinationIndex` 处，并返回实际写入的 `char` 个数（BMP 返回 1，增补字符返回 2）。该重载总是写入调用方传入的同一个数组，不会新建数组。
 
 ## 参数
 
@@ -28,7 +30,7 @@ public static int toChars(int codePoint, char[] destination, int destinationInde
 ## 返回值
 
 - `toChars(int)`：返回 `char[]`，内容是该码点的 UTF-16 表示；BMP 码点得到长度为 1 的数组，增补码点得到长度为 2 的代理对数组。
-- `toChars(int, char[], int)`：返回写入的 `char` 个数。BMP 码点返回 1；增补码点返回 2（高代理写入 `destination[destinationIndex]`，低代理写入 `destination[destinationIndex + 1]`）。该重载总是写入调用方传入的同一个数组，不会新建数组。
+- `toChars(int, char[], int)`：返回写入的 `char` 个数。BMP 码点返回 1；增补码点返回 2（高代理写入 `destination[destinationIndex]`，低代理写入 `destination[destinationIndex + 1]`）。
 
 ## 异常
 
@@ -38,8 +40,6 @@ public static int toChars(int codePoint, char[] destination, int destinationInde
 | `destination` 为 `null`（三参重载） | `NullPointerException` |
 | `destinationIndex` 为负，或不小于 `destination.length` | `IndexOutOfBoundsException` |
 | `destination` 从 `destinationIndex` 起放不下结果（放增补字符时只剩 1 个元素） | `IndexOutOfBoundsException` |
-
-## 示例
 
 ## 示例
 
@@ -64,8 +64,6 @@ System.out.println("目标数组前 3 个 -> " + (int) destination[0] + ", "
 // => 目标数组前 3 个 -> 55357, 56832, B
 ```
 <!-- /doctest -->
-
-## 示例
 
 <!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#toChars-invalid -->
 ```java

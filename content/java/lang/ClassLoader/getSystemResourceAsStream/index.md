@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getSystemResourceAsStream
 
 # getSystemResourceAsStream()
 
-`ClassLoader` 的 **`getSystemResourceAsStream`** 从加载类所用的搜索路径中打开指定名字的资源，返回用于读取的输入流。它通过系统类加载器定位资源（见 `getSystemClassLoader`），等价于对 `getSystemResource(name)` 的结果打开流。
-
 ```java
 public static InputStream getSystemResourceAsStream(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getSystemResourceAsStream`** 从加载类所用的搜索路径中打开指定名字的资源，返回用于读取的输入流。它通过系统类加载器定位资源（见 `getSystemClassLoader`），等价于对 `getSystemResource(name)` 的结果打开流。
 
 资源不存在或打开流时发生 I/O 异常，都会返回 `null` 而不抛出异常；调用方负责关闭返回的流。
 

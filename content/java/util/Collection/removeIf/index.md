@@ -5,11 +5,13 @@ compat: java.util.Collection#removeIf
 
 # removeIf()
 
-移除当前集合中所有满足给定谓词的元素。在迭代过程中或谓词抛出的错误、运行时异常会原样传给调用方。默认实现用 `iterator()` 遍历所有元素，对每个匹配的元素调用 `Iterator.remove()`；如果集合的迭代器不支持删除，就会在第一个匹配元素处抛出 `UnsupportedOperationException`。
-
 ```java
 public boolean removeIf(java.util.function.Predicate<? super E> filter)
 ```
+
+## 描述
+
+移除当前集合中所有满足给定谓词的元素。在迭代过程中或谓词抛出的错误、运行时异常会原样传给调用方。默认实现用 `iterator()` 遍历所有元素，对每个匹配的元素调用 `Iterator.remove()`；如果集合的迭代器不支持删除，就会在第一个匹配元素处抛出 `UnsupportedOperationException`。
 
 ## 参数
 

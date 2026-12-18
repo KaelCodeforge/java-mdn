@@ -5,12 +5,14 @@ compat: java.util.Locale#getDisplayScript
 
 # getDisplayScript()
 
-返回适合展示给用户看的 script（文字系统）名称。无参重载按默认的 `DISPLAY` 区域做本地化；带参重载按传入的 `locale` 做本地化。如果该 `Locale` 没有指定 script 代码，返回空字符串。
-
 ```java
 public String getDisplayScript()
 public String getDisplayScript(java.util.Locale locale)
 ```
+
+## 描述
+
+返回适合展示给用户看的 script（文字系统）名称。无参重载按默认的 `DISPLAY` 区域做本地化，等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域；带参重载按传入的 `locale` 做本地化。如果该 `Locale` 没有指定 script 代码，返回空字符串。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public String getDisplayScript(java.util.Locale locale)
 
 ## 返回值
 
-返回本地化后的 script 显示名字符串。例如 `zh-Hant-TW` 的 `getScript()` 是 `Hant`，在 `Locale.US` 下 `getDisplayScript(Locale.US)` 返回 `Traditional Han`，在 `Locale.CHINESE` 下返回 `繁体中文`；没有 script 的 `Locale.US` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
+返回本地化后的 script 显示名字符串。例如 `zh-Hant-TW` 的 `getScript()` 是 `Hant`，在 `Locale.US` 下 `getDisplayScript(Locale.US)` 返回 `Traditional Han`，在 `Locale.CHINESE` 下返回 `繁体中文`；没有 script 的 `Locale.US` 返回 `""`。
 
 ## 异常
 

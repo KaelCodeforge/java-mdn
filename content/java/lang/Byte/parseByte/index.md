@@ -5,12 +5,16 @@ compat: java.lang.Byte#parseByte
 
 # parseByte()
 
-`Byte` 的静态方法 **`parseByte`** 把字符串解析为有符号的原始 `byte`：单参数重载按十进制解析，双参数重载按指定的进制解析。
-
 ```java
 public static byte parseByte(String string)
 public static byte parseByte(String string, int radix)
 ```
+
+## 描述
+
+`Byte` 的静态方法 **`parseByte`** 把字符串解析为有符号的原始 `byte`：单参数重载按十进制解析，等价于调用 `parseByte(string, 10)`；双参数重载按指定的进制解析。
+
+字符串中除第一个字符可以是 ASCII 的 `-`（表示负数）或 `+`（表示正数）之外，其余字符必须全是对应进制的数字（`Character.digit(char, radix)` 返回非负值），且解析出的值必须落在 `-128` 到 `127` 之间；空白字符、下划线和正负号后无数字均不被接受。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public static byte parseByte(String string, int radix)
 
 ## 返回值
 
-返回 `byte`：字符串所表示的数值。单参数版本等价于调用 `parseByte(string, 10)`。字符串中除第一个字符可以是 ASCII 的 `-`（表示负数）或 `+`（表示正数）之外，其余字符必须全是对应进制的数字（`Character.digit(char, radix)` 返回非负值），且解析出的值必须落在 `-128` 到 `127` 之间；空白字符、下划线和正负号后无数字均不被接受。
+返回 `byte`：字符串按对应进制解析得到的数值，取值范围为 `-128` 到 `127`。
 
 ## 异常
 

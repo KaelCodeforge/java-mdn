@@ -5,19 +5,19 @@ compat: java.util.stream.Collectors#counting
 
 # counting()
 
-`Collectors` 的 **`counting()`** 返回一个统计输入元素个数的收集器，结果为 `Long`。没有元素时结果为 `0`。它常在分组或分区后作为下游收集器，统计每一组的元素数量。
-
 ```java
 public static Collector<T, ?, Long> counting()
 ```
 
+## 描述
+
+`Collectors` 的 **`counting()`** 返回一个统计输入元素个数的收集器，结果为 `Long`。没有元素时结果为 `0`。它常在分组或分区后作为下游收集器，统计每一组的元素数量。
+
+这个收集器的效果等价于 `reducing(0L, e -> 1L, Long::sum)`。如果只是对一条普通流计数，直接用流的 `count()` 更省事；`counting()` 的价值在于作为 {{Jref java.util.stream.Collectors#groupingBy}} 或 {{Jref java.util.stream.Collectors#partitioningBy}} 的下游收集器使用。
+
 ## 返回值
 
 返回 `Collector<T, ?, Long>`，收集结果是输入元素的个数，类型是 `Long`（不是 `Integer`）；输入为空时返回 `0L`。
-
-## 说明
-
-这个收集器的效果等价于 `reducing(0L, e -> 1L, Long::sum)`。如果只是对一条普通流计数，直接用流的 `count()` 更省事；`counting()` 的价值在于作为 {{Jref java.util.stream.Collectors#groupingBy}} 或 {{Jref java.util.stream.Collectors#partitioningBy}} 的下游收集器使用。
 
 ## 示例
 

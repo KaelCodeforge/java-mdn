@@ -5,19 +5,19 @@ compat: java.util.ResourceBundle#keySet
 
 # keySet()
 
-`ResourceBundle` 的 **`keySet`** 方法返回包含本资源包**及其所有父包**全部键的 `Set<String>`。它和 {{Jref java.util.ResourceBundle#getKeys}} 覆盖的键范围相同，但返回的是集合，可以直接用 `contains`、遍历或交给 `TreeSet` 排序。
-
 ```java
 public Set<String> keySet()
 ```
 
+## 描述
+
+`ResourceBundle` 的 **`keySet`** 方法返回包含本资源包**及其所有父包**全部键的 `Set<String>`。它和 {{Jref java.util.ResourceBundle#getKeys}} 覆盖的键范围相同，但返回的是集合，可以直接用 `contains`、遍历或交给 `TreeSet` 排序。
+
+`keySet()` 从当前包开始沿 {{Jref java.util.ResourceBundle#parent}} 链逐级调用 {{Jref java.util.ResourceBundle#handleKeySet}} 并合并结果，因此不会因为父包里的同名键抛错或重复。元素的遍历顺序取决于 `HashSet`，不保证稳定；需要有序输出时可以自己包一层 `TreeSet`。要判断单个键是否存在，用 {{Jref java.util.ResourceBundle#containsKey}} 更直接。
+
 ## 返回值
 
 返回 `Set<String>`：本资源包与父包里所有键的并集。每次调用都会新建并返回一个 `HashSet`（不是内部缓存的集合），修改返回的集合不会影响资源包；父子包中同名的键只出现一次。没有父包时，集合内容就是 `handleKeySet()` 的结果。
-
-## 说明
-
-`keySet()` 从当前包开始沿 {{Jref java.util.ResourceBundle#parent}} 链逐级调用 {{Jref java.util.ResourceBundle#handleKeySet}} 并合并结果，因此不会因为父包里的同名键抛错或重复。元素的遍历顺序取决于 `HashSet`，不保证稳定；需要有序输出时可以自己包一层 `TreeSet`。要判断单个键是否存在，用 {{Jref java.util.ResourceBundle#containsKey}} 更直接。
 
 ## 示例
 

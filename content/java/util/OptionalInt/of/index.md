@@ -5,11 +5,13 @@ compat: java.util.OptionalInt#of
 
 # of()
 
-`OptionalInt` 的 **`of`** 用给定的 `int` 值创建一个「有值」的实例。它不会返回空实例：`0`、负数都会被如实当作一个存在的值。
-
 ```java
 public static OptionalInt of(int value)
 ```
+
+## 描述
+
+`OptionalInt` 的 **`of`** 用给定的 `int` 值创建一个「有值」的实例。它不会返回空实例：`0`、负数都会被如实当作一个存在的值。
 
 ## 参数
 

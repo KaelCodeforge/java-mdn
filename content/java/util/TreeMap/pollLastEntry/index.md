@@ -5,11 +5,13 @@ compat: java.util.TreeMap#pollLastEntry
 
 # pollLastEntry()
 
-`TreeMap` 的 **`pollLastEntry()`** 删除并返回键最大的键值对；map 为空时返回 `null`。和只读的 {{Jref java.util.TreeMap#lastEntry}} 不同，它会真正把条目从 map 里移除。
-
 ```java
 public Map.Entry<K, V> pollLastEntry()
 ```
+
+## 描述
+
+`TreeMap` 的 **`pollLastEntry()`** 删除并返回键最大的键值对；map 为空时返回 `null`。和只读的 {{Jref java.util.TreeMap#lastEntry}} 不同，它会真正把条目从 map 里移除。
 
 ## 返回值
 

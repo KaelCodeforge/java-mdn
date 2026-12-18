@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#getRawOffset
 
 # getRawOffset()
 
-`SimpleTimeZone` 的 **`getRawOffset`** 返回这个时区的原始 GMT 偏移量，不包含夏令时的调整。
-
 ```java
 public int getRawOffset()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`getRawOffset`** 返回这个时区的原始 GMT 偏移量，不包含夏令时的调整。
 
 原始偏移是「为得到当地时间需要加到 UTC 上的基础毫秒数」，例如东八区为 `28800000`，西八区为 `-28800000`。要得到某一时刻实际生效的总偏移（含夏令时），用 {{Jref java.util.SimpleTimeZone#getOffset}}。
 

@@ -5,11 +5,13 @@ compat: java.util.Hashtable#elements
 
 # elements()
 
-`Hashtable` 的 **`elements()`** 方法返回此哈希表中值的枚举（`Enumeration<V>`）。对返回的对象使用 `Enumeration` 的方法即可按顺序取出各个值。
-
 ```java
 public Enumeration<V> elements()
 ```
+
+## 描述
+
+`Hashtable` 的 **`elements()`** 方法返回此哈希表中值的枚举（`Enumeration<V>`）。对返回的对象使用 `Enumeration` 的方法即可按顺序取出各个值。
 
 遍历顺序没有规定。`Enumeration` 不是 fail-fast 的：遍历过程中对表的修改不会抛出 `ConcurrentModificationException`。返回的枚举器是旧式接口，新代码通常使用 {{Jref java.util.Hashtable#values}} 返回的集合视图（由表支持、支持删除）。
 

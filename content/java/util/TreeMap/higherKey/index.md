@@ -5,11 +5,13 @@ compat: java.util.TreeMap#higherKey
 
 # higherKey()
 
-`TreeMap` 的 **`higherKey`** 返回映射中「严格大于给定 key 的最小 key」；不存在这样的 key 时返回 `null`。
-
 ```java
 public K higherKey(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`higherKey`** 返回映射中「严格大于给定 key 的最小 key」；不存在这样的 key 时返回 `null`。
 
 ## 参数
 

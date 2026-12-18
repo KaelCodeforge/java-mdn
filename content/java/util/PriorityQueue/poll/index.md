@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#poll
 
 # poll()
 
-`PriorityQueue` 的 **`poll`** 取出并移除队列的队首（按队列顺序最小的元素）；队列为空时返回 `null`，不抛异常。
-
 ```java
 public E poll()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`poll`** 取出并移除队列的队首（按队列顺序最小的元素）；队列为空时返回 `null`，不抛异常。
 
 移除队首后，方法会把最后一个元素移到根位置并向下调整以恢复堆序。反复调用 `poll` 就能按升序依次取出全部元素，队列因此常被当作有序的任务调度器使用。
 

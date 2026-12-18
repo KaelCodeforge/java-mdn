@@ -3,7 +3,7 @@
 
 页面粒度是「每个语法一页」，所以有三类页面，各有各的门槛：
 - 成品类页：## 描述 / {{Members}} / {{Compat}} + doctest；不能再有成员小节；
-- 成员页（<类>/<slug>/index.md）：h1 / 定义段 / doctest，方法还要把返回值说清楚；
+- 成员页（<类>/<slug>/index.md）：h1 / ## 描述 / 定义段 / doctest，方法还要把返回值说清楚；
 - 骨架页（stub: true）：声明块 / {{Members}} / {{Compat}}，且不允许出现 doctest（正文还没写）。
 
 四类结构守卫：
@@ -98,6 +98,8 @@ def check_section(rel, title, text, issues, generated=False):
              if ln.strip() and not ln.startswith('```') and not ln.startswith('<!--')]
     if not prose:
         issues.append((rel, 'error', '成员页没有定义段'))
+    if '## 描述' not in text:
+        issues.append((rel, 'error', '成员页缺「## 描述」：定义和说明要归入描述，不能和返回值混写'))
     # 返回值口径：方法是「返回值」，字段是「字段值」——两套词不能串用
     sig = re.search(r'```java\n(.*?)\n```', text, re.S)
     sig = sig.group(1) if sig else ''

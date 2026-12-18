@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getWeeksInWeekYear
 
 # getWeeksInWeekYear()
 
-`GregorianCalendar` 的 **`getWeeksInWeekYear`** 返回当前日历所在 week year 包含的**周数**（52 或 53）。
-
 ```java
 public int getWeeksInWeekYear()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getWeeksInWeekYear`** 返回当前日历所在 week year 包含的**周数**（52 或 53）。
 
 它按 week year 计算总周数，而 `getActualMaximum(WEEK_OF_YEAR)` 是按日历年 `YEAR` 计算的，跨年时两者可能不同。例如在 ISO 8601 兼容设置下，当前日期为 2008 年 12 月 31 日时，`getWeeksInWeekYear()` 返回 53，而 `getActualMaximum(WEEK_OF_YEAR)` 返回 52。
 

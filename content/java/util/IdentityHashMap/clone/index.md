@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#clone
 
 # clone()
 
-返回这个 identity hash map 的浅拷贝：键和值对象本身不会被克隆，拷贝里的键值与原 map 引用相同。拷贝是一个独立的新 map，之后对两者的增删改互不影响。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+返回这个 identity hash map 的浅拷贝：键和值对象本身不会被克隆，拷贝里的键值与原 map 引用相同。拷贝是一个独立的新 map，之后对两者的增删改互不影响。
 
 ## 返回值
 

@@ -5,13 +5,19 @@ compat: java.lang.Thread#join
 
 # join()
 
-等待该线程终止。无参的 `join()` 等价于 `join(0)`，表示一直等待到该线程结束；带超时的重载最多等待指定的毫秒数（加上额外的纳秒数），超时为 0 时同样表示无限等待。
-
 ```java
 public final void join()
 public final void join(long milliseconds)
 public final void join(long milliseconds, int nanoseconds)
 ```
+
+## 描述
+
+等待该线程终止。无参的 `join()` 等价于 `join(0)`，表示一直等待到该线程结束；带超时的重载最多等待指定的毫秒数（加上额外的纳秒数），超时为 0 时同样表示无限等待。
+
+实现上，本方法以 `this.isAlive()` 为条件循环调用 `this.wait(...)`；线程终止时会调用 `this.notifyAll()`。因此规范建议应用程序不要在线程实例上使用 `wait`、`notify` 或 `notifyAll`，以免与本机制互相干扰。
+
+`join(timeout)` 返回时并不保证目标线程已经结束：如果超时先到，线程可能仍然存活，需要再检查 `isAlive()` 或再次 `join()`。
 
 ## 参数
 
@@ -35,12 +41,6 @@ public final void join(long milliseconds, int nanoseconds)
 | 当前线程在等待期间被其他线程中断 | `InterruptedException`（抛出时当前线程的中断状态被清除） |
 | `milliseconds` 为负数 | `IllegalArgumentException` |
 | `nanoseconds` 不在 0 到 999999 范围内 | `IllegalArgumentException` |
-
-## 说明
-
-实现上，本方法以 `this.isAlive()` 为条件循环调用 `this.wait(...)`；线程终止时会调用 `this.notifyAll()`。因此规范建议应用程序不要在线程实例上使用 `wait`、`notify` 或 `notifyAll`，以免与本机制互相干扰。
-
-`join(timeout)` 返回时并不保证目标线程已经结束：如果超时先到，线程可能仍然存活，需要再检查 `isAlive()` 或再次 `join()`。
 
 ## 示例
 

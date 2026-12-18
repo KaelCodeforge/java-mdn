@@ -5,12 +5,14 @@ compat: java.util.Scanner#hasNextByte
 
 # hasNextByte()
 
-`Scanner` 的 **`hasNextByte`** 判断下一个 token 能否按 `nextByte` 的方式解释为 `byte`，可以按默认进制或指定进制判断。
-
 ```java
 public boolean hasNextByte()
 public boolean hasNextByte(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextByte`** 判断下一个 token 能否按 `nextByte` 的方式解释为 `byte`，可以按默认进制或指定进制判断。
 
 无参版本使用扫描器的默认进制；带 `radix` 的版本用指定进制解释下一个 token。超出 `byte` 范围的值（例如 `128`）也会被判为不合法。扫描器**不会前进**越过任何输入。
 

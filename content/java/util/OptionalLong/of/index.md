@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#of
 
 # of()
 
-`OptionalLong` 的 **`of`** 静态工厂把一个已经存在的 `long` 值包装成「有值」的 `OptionalLong` 实例。
-
 ```java
 public static OptionalLong of(long value)
 ```
+
+## 描述
+
+`OptionalLong` 的 **`of`** 静态工厂把一个已经存在的 `long` 值包装成「有值」的 `OptionalLong` 实例。
 
 与接收引用类型的 `Optional.of` 不同，`long` 是基本类型，不存在 `null` 参数，所以这里没有 `NullPointerException` 的担心；`0`、`Long.MIN_VALUE`、`Long.MAX_VALUE` 都是合法的「有值」，与空实例明确区分。
 

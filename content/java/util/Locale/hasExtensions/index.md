@@ -5,11 +5,13 @@ compat: java.util.Locale#hasExtensions
 
 # hasExtensions()
 
-判断该 `Locale` 是否带有任何扩展。这里的扩展包括 BCP 47 的扩展子标签和私有使用（private use）子标签，只要 `u`、`x` 等任一扩展存在就返回 `true`。
-
 ```java
 public boolean hasExtensions()
 ```
+
+## 描述
+
+判断该 `Locale` 是否带有任何扩展。这里的扩展包括 BCP 47 的扩展子标签和私有使用（private use）子标签，只要 `u`、`x` 等任一扩展存在就返回 `true`。
 
 ## 返回值
 

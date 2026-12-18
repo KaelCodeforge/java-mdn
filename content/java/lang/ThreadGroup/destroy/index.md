@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#destroy
 
 # destroy()
 
-`destroy()` 销毁本线程组及其所有子组。调用前本组必须为空，即组内曾经存在的线程都已经停止；否则抛 `IllegalThreadStateException`。
-
 ```java
 public final void destroy()
 ```
+
+## 描述
+
+> **已废弃**：该成员已废弃，新代码不应再使用。
+
+`destroy()` 销毁本线程组及其所有子组。调用前本组必须为空，即组内曾经存在的线程都已经停止；否则抛 `IllegalThreadStateException`。
 
 方法先调用本组的 `checkAccess()`，然后把所有子组一并销毁，把本组标记为已销毁并从父组中移除。销毁后 {{Jref java.lang.ThreadGroup#isDestroyed}} 返回 `true`；对已经销毁的组再次调用 `destroy()` 同样会抛 `IllegalThreadStateException`。守护线程组在最后一个线程停止或最后一个子组销毁时也会自动销毁。
 

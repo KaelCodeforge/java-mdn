@@ -5,11 +5,13 @@ compat: java.lang.Enum#clone
 
 # clone()
 
-`Enum` 的 `clone` 总是抛出 `CloneNotSupportedException`，保证枚举常量永远不会被克隆，从而维持每个常量作为单例的身份。
-
 ```java
 protected final Object clone()
 ```
+
+## 描述
+
+`Enum` 的 `clone` 总是抛出 `CloneNotSupportedException`，保证枚举常量永远不会被克隆，从而维持每个常量作为单例的身份。
 
 枚举常量是单例：同一个常量在任意地方拿到的都是同一个对象，`equals` 也就是引用比较 `==`。如果允许克隆，就会冒出第二个「相等却不是同一个」的实例，单例身份随之失效，所以 `Enum` 把 `clone` 定成 `final` 并直接抛异常，既不能被调用，也不能被子类重写。
 

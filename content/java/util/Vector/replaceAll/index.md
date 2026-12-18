@@ -5,11 +5,13 @@ compat: java.util.Vector#replaceAll
 
 # replaceAll()
 
-用给定运算符逐个转换元素，并用结果替换原元素。
-
 ```java
 public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
+
+## 描述
+
+用给定运算符逐个转换元素，并用结果替换原元素。
 
 等价于按顺序对每个元素调用 `element = operator.apply(element)`。`operator` 抛出的运行时异常会原样传给调用方；因为 `Vector` 是逐个位置就地写回的，异常发生前已处理过的元素已经被替换，而 `operator` 为 `null` 会在开始前就抛 `NullPointerException`，不会改动任何元素。
 

@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#E
 
 # E
 
-`StrictMath.E` 是自然对数的底数 *e*（约 2.718281828）最接近的 `double` 常量。
-
 ```java
 public static final double E
 ```
+
+## 描述
+
+`StrictMath.E` 是自然对数的底数 *e*（约 2.718281828）最接近的 `double` 常量。
 
 ## 字段值
 

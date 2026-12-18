@@ -5,11 +5,13 @@ compat: java.lang.Float#floatValue
 
 # floatValue()
 
-返回 `Float` 对象包装的原始 `float` 值。它是继承自 `Number` 的抽象方法实现，也是拆箱时调用的方法，结果与对象中保存的值完全相同，不做任何转换或舍入。
-
 ```java
 public float floatValue()
 ```
+
+## 描述
+
+返回 `Float` 对象包装的原始 `float` 值。它是继承自 `Number` 的抽象方法实现，也是拆箱时调用的方法，结果与对象中保存的值完全相同，不做任何转换或舍入。
 
 `Float` 内部只保存一个 `float` 字段，所以本方法直接返回该值，包括 `NaN`、正负无穷以及带符号零 `-0.0f` 都会原样返回。从 `Float` 转换到更宽的类型用 `doubleValue`；转换到整型用 `intValue`、`longValue` 等，那些方法会做窄化并可能截断或饱和。
 

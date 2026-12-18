@@ -5,17 +5,17 @@ compat: java.util.TreeMap#navigableKeySet
 
 # navigableKeySet()
 
-`TreeMap` 的 **`navigableKeySet()`** 返回 map 中键的 `NavigableSet` 视图，迭代顺序为**键的升序**。视图由 map 支撑（backed）：从视图里删除键会同步删除 map 中的映射，反过来修改 map 也会反映到视图里。
-
 ```java
 public NavigableSet<K> navigableKeySet()
 ```
 
+## 描述
+
+`TreeMap` 的 **`navigableKeySet()`** 返回 map 中键的 `NavigableSet` 视图，迭代顺序为**键的升序**。视图由 map 支撑（backed）：从视图里删除键会同步删除 map 中的映射，反过来修改 map 也会反映到视图里。视图支持 `first()`、`last()`、`lower()`、`higher()`、`descendingIterator()` 等导航操作；支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear` 删除（会同步删掉 map 中的对应映射）；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。迭代期间若结构性地修改 map（迭代器自身的 `remove` 除外），迭代结果是未定义的。`TreeMap` 的 {{Jref java.util.TreeMap#keySet}} 也返回这个视图。
+
 ## 返回值
 
-返回类型是 `NavigableSet<K>`：键的升序视图，不是拷贝。支持 `first()`、`last()`、`lower()`、`higher()`、`descendingIterator()` 等导航操作；支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear` 删除（会同步删掉 map 中的对应映射）；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。迭代期间若结构性地修改 map（迭代器自身的 `remove` 除外），迭代结果是未定义的。
-
-`TreeMap` 的 {{Jref java.util.TreeMap#keySet}} 也返回这个视图。
+返回类型是 `NavigableSet<K>`：键的升序视图，不是拷贝。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#SATURDAY
 
 # SATURDAY
 
-`Calendar.DAY_OF_WEEK` 字段的取值，表示星期六，值为 `7`。`cal.get(Calendar.DAY_OF_WEEK)` 返回的就是这类常量之一，`Calendar.DAY_OF_WEEK` 的取值从 `SUNDAY`（1）排到 `SATURDAY`（7）。
-
 ```java
 public static final int SATURDAY
 ```
+
+## 描述
+
+`Calendar.DAY_OF_WEEK` 字段的取值，表示星期六，值为 `7`。`cal.get(Calendar.DAY_OF_WEEK)` 返回的就是这类常量之一，`Calendar.DAY_OF_WEEK` 的取值从 `SUNDAY`（1）排到 `SATURDAY`（7）。
 
 ## 字段值
 

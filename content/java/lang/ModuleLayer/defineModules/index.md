@@ -5,12 +5,14 @@ compat: java.lang.ModuleLayer#defineModules
 
 # defineModules()
 
-`ModuleLayer` 的 **`defineModules`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，是建层方法中最灵活的一个：由调用方提供“模块名到类加载器”的映射函数。创建层会告知虚拟机这些模块里可以加载哪些类，让虚拟机知道每个类属于哪个模块。
-
 ```java
 public static ModuleLayer.Controller defineModules(java.lang.module.Configuration configuration, java.util.List<java.lang.ModuleLayer> parentLayers, java.util.function.Function<java.lang.String, java.lang.ClassLoader> classLoaderFunction)
 public ModuleLayer defineModules(java.lang.module.Configuration configuration, java.util.function.Function<java.lang.String, java.lang.ClassLoader> classLoaderFunction)
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`defineModules`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，是建层方法中最灵活的一个：由调用方提供“模块名到类加载器”的映射函数。创建层会告知虚拟机这些模块里可以加载哪些类，让虚拟机知道每个类属于哪个模块。
 
 两个重载的关系：静态重载可以指定多个父层，并返回 `ModuleLayer.Controller` 以便在创建后调整层内模块；实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModules(cf, List.of(thisLayer), clf).layer()`。
 

@@ -5,11 +5,13 @@ compat: java.util.Random#setSeed
 
 # setSeed()
 
-`Random` 的 **`setSeed`** 用一个 `long` 种子重新设置随机数生成器：调用之后对象的状态与刚用这个种子新建时完全相同。
-
 ```java
 public void setSeed(long seed)
 ```
+
+## 描述
+
+`Random` 的 **`setSeed`** 用一个 `long` 种子重新设置随机数生成器：调用之后对象的状态与刚用这个种子新建时完全相同。
 
 `setSeed` 的一般约定是：改变随机数生成器的状态，使其与刚刚以参数 `seed` 为种子创建出来时处于完全相同的状态。类 `Random` 的实现是原子地把种子更新为：
 

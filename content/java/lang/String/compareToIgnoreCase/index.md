@@ -5,22 +5,13 @@ compat: java.lang.String#compareToIgnoreCase
 
 # compareToIgnoreCase()
 
-`String` 的 **`compareToIgnoreCase()`** 方法按字典序比较两个字符串，但**先把字符折叠成同一大小写再比**，所以 `"apple"` 与 `"APPLE"` 视为相同（返回 `0`）。
-
 ```java
 public int compareToIgnoreCase(String string)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>string</code></dt>
-<dd>与此字符串比较的另一个字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
-</dl>
-
-## 返回值
-
-折叠大小写后完全一致返回 `0`；否则返回首个差异位置上两个**折叠后**字符的差值，正负含义与 {{Jref java.lang.String#compareTo}} 相同（负数表示本字符串在前）。因此它的绝对值同样可能不是 `1`。
+`String` 的 **`compareToIgnoreCase()`** 方法按字典序比较两个字符串，但**先把字符折叠成同一大小写再比**，所以 `"apple"` 与 `"APPLE"` 视为相同（返回 `0`）。
 
 做法是逐位折叠比较：对每一对字符先取 `Character.toUpperCase`，不等再取 `Character.toLowerCase`，全部相等则视为相同；一旦不一致就返回差值。
 
@@ -33,6 +24,17 @@ public int compareToIgnoreCase(String string)
 - 与 `equalsIgnoreCase` 的关系：`compareToIgnoreCase(x) == 0` 与 `equalsIgnoreCase(x)` 一致，前者多了大小关系。
 - 它只折叠大小写，不处理重音、变体、语言习惯（比如德语 `ß` 与 `ss`、中文拼音序）。需要语言相关排序时用 `java.text.Collator`。
 - 静态字段 {{Jref java.lang.String#CASE_INSENSITIVE_ORDER}} 就是基于这个语义的 `Comparator<String>`，给 `TreeMap`、`Collections.sort` 直接复用。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>string</code></dt>
+<dd>与此字符串比较的另一个字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
+</dl>
+
+## 返回值
+
+折叠大小写后完全一致返回 `0`；否则返回首个差异位置上两个**折叠后**字符的差值，正负含义与 {{Jref java.lang.String#compareTo}} 相同（负数表示本字符串在前）。因此它的绝对值同样可能不是 `1`。
 
 ## 示例
 

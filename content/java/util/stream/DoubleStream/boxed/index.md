@@ -5,17 +5,19 @@ compat: java.util.stream.DoubleStream#boxed
 
 # boxed()
 
-`boxed` 返回一个引用类型的 `Stream<Double>`，本流中的每个 `double` 元素都被装箱成 `Double`。这是一个中间操作。
-
 ```java
 public abstract Stream<Double> boxed()
 ```
 
+## 描述
+
+`boxed` 返回一个引用类型的 `Stream<Double>`，本流中的每个 `double` 元素都被装箱成 `Double`。这是一个中间操作。
+
+需要装箱后的流参与基于 `Collectors` 或泛型 `Stream` 操作时使用，例如收集到 `List<Double>`。反向拆箱可用 `Stream.mapToDouble`。
+
 ## 返回值
 
 返回一个新的 `Stream<Double>`，元素个数和顺序与原流一致，每个元素都是对应的 `Double` 对象。原流不会被修改。
-
-需要装箱后的流参与基于 `Collectors` 或泛型 `Stream` 操作时使用，例如收集到 `List<Double>`。反向拆箱可用 `Stream.mapToDouble`。
 
 ## 示例
 

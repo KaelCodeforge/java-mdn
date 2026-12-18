@@ -5,11 +5,13 @@ compat: java.util.ListIterator#hasPrevious
 
 # hasPrevious()
 
-`ListIterator` 的 **`hasPrevious`** 在**向后遍历**时回答「前面还有元素吗」：如果接下来调用 {{Jref java.util.ListIterator#previous}} 会返回一个元素而不是抛异常，就返回 `true`。
-
 ```java
 public abstract boolean hasPrevious()
 ```
+
+## 描述
+
+`ListIterator` 的 **`hasPrevious`** 在**向后遍历**时回答「前面还有元素吗」：如果接下来调用 {{Jref java.util.ListIterator#previous}} 会返回一个元素而不是抛异常，就返回 `true`。
 
 它只查询、不移动游标。刚开始迭代、游标位于列表开头（`previousIndex() == -1`）时返回 `false`；只要调用过 {{Jref java.util.ListIterator#next}} 让游标向后移动，前面就有元素，返回 `true`。
 

@@ -5,11 +5,13 @@ compat: java.lang.Short#decode
 
 # decode()
 
-`Short` 的静态方法 **`decode(String)`** 把字符串解码成 `Short` 对象，能自动识别十进制、十六进制（`0x`、`0X`、`#` 前缀）和八进制（前导 `0`）写法。
-
 ```java
 public static Short decode(String numberString)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`decode(String)`** 把字符串解码成 `Short` 对象，能自动识别十进制、十六进制（`0x`、`0X`、`#` 前缀）和八进制（前导 `0`）写法。
 
 ## 参数
 

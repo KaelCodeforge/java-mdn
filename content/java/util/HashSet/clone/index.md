@@ -5,11 +5,13 @@ compat: java.util.HashSet#clone
 
 # clone()
 
-返回这个 `HashSet` 实例的浅拷贝：集合本身被复制，元素对象本身不会被克隆。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+返回这个 `HashSet` 实例的浅拷贝：集合本身被复制，元素对象本身不会被克隆。
 
 拷贝出来的新集合与原集合相互独立，往副本里增删元素不会影响原集合；但两个集合保存的是同一批元素引用，如果元素是可变的，修改元素内部状态会同时反映在两边。本方法重写了 `Object.clone`，不会抛出 `CloneNotSupportedException`。
 

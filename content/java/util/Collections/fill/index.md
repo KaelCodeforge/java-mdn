@@ -5,11 +5,13 @@ compat: java.util.Collections#fill
 
 # fill()
 
-`Collections.fill` 把指定列表中的**所有元素**替换为同一个指定元素。运行时间为线性时间。
-
 ```java
 public static void fill(java.util.List<? super T> list, T object)
 ```
+
+## 描述
+
+`Collections.fill` 把指定列表中的**所有元素**替换为同一个指定元素。运行时间为线性时间。
 
 ## 参数
 

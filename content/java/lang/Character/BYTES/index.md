@@ -5,11 +5,13 @@ compat: java.lang.Character#BYTES
 
 # BYTES
 
-`char` 的字节数常量：一个 `char` 占 16 位，按无符号二进制表示即 2 个字节。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`char` 的字节数常量：一个 `char` 占 16 位，按无符号二进制表示即 2 个字节。
 
 ## 字段值
 

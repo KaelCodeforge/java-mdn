@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#max
 
 # max()
 
-`IntStream` 的 **`max()`** 返回流中最大的元素，用 `OptionalInt` 包装：流为空时得到空 `OptionalInt`，而不是抛异常或返回约定哨兵值。它是**终端操作**，调用后流被消费，不能再用。
-
 ```java
 public abstract OptionalInt max()
 ```
+
+## 描述
+
+`IntStream` 的 **`max()`** 返回流中最大的元素，用 `OptionalInt` 包装：流为空时得到空 `OptionalInt`，而不是抛异常或返回约定哨兵值。它是**终端操作**，调用后流被消费，不能再用。
+
+这个方法是规约的特例，等价于 `reduce(Integer::max)`。它会遍历全部元素（无法像 `findFirst` 那样短路），比较的是 `int` 的有符号值，`Integer.MIN_VALUE` 参与比较也不会被误当成「空」。
 
 ## 返回值
 
@@ -17,8 +21,6 @@ public abstract OptionalInt max()
 
 - 流非空时包含按自然顺序（有符号比较）最大的元素，可用 `getAsInt()`、`orElse` 等取值；
 - 流为空时返回 `OptionalInt.empty()`。
-
-这个方法是规约的特例，等价于 `reduce(Integer::max)`。它会遍历全部元素（无法像 `findFirst` 那样短路），比较的是 `int` 的有符号值，`Integer.MIN_VALUE` 参与比较也不会被误当成「空」。
 
 ## 示例
 

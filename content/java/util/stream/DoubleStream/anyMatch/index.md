@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#anyMatch
 
 # anyMatch()
 
-`anyMatch` 返回本流是否有任一元素匹配给定谓词。它不一定对所有元素都求值：一旦找到匹配元素就可以立即得出 `true`（短路）。如果流为空则返回 `false`，且不会调用谓词。它是短路终结操作，等价于对谓词做存在量化。
-
 ```java
 public abstract boolean anyMatch(java.util.function.DoublePredicate predicate)
 ```
+
+## 描述
+
+`anyMatch` 返回本流是否有任一元素匹配给定谓词。它不一定对所有元素都求值：一旦找到匹配元素就可以立即得出 `true`（短路）。如果流为空则返回 `false`，且不会调用谓词。它是短路终结操作，等价于对谓词做存在量化。
 
 ## 参数
 

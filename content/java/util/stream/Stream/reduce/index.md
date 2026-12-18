@@ -5,13 +5,15 @@ compat: java.util.stream.Stream#reduce
 
 # reduce()
 
-`Stream` 的 **`reduce`** 把流中的元素逐个折叠（归约）成一个值。三个重载分别对应：无种子的归约（结果放进 `Optional`）、带种子的归约（空流返回种子）、带种子与合并函数的归约（允许结果类型与元素类型不同，并可并行合并）。
-
 ```java
 public abstract Optional<T> reduce(java.util.function.BinaryOperator<T> accumulator)
 public abstract U reduce(U identity, java.util.function.BiFunction<U, ? super T, U> accumulator, java.util.function.BinaryOperator<U> combiner)
 public abstract T reduce(T identity, java.util.function.BinaryOperator<T> accumulator)
 ```
+
+## 描述
+
+`Stream` 的 **`reduce`** 把流中的元素逐个折叠（归约）成一个值。三个重载分别对应：无种子的归约（结果放进 `Optional`）、带种子的归约（空流返回种子）、带种子与合并函数的归约（允许结果类型与元素类型不同，并可并行合并）。
 
 三者都是**终结操作**，调用后流被消费。
 

@@ -5,13 +5,15 @@ compat: java.util.Collections#rotate
 
 # rotate()
 
-`Collections.rotate` 把指定列表中的元素按指定距离**循环移动**。调用之后，对 `0` 到 `list.size()-1` 之间的每个下标 `i`，下标 `i` 处的新元素是原来位于下标 `(i - distance) mod list.size()` 的元素。这个方法不改变列表的大小。
-
-例如，`list` 为 `[t, a, n, k, s]` 时，调用 `Collections.rotate(list, 1)`（或 `Collections.rotate(list, -4)`）之后，`list` 变为 `[s, t, a, n, k]`。
-
 ```java
 public static void rotate(java.util.List<?> list, int distance)
 ```
+
+## 描述
+
+`Collections.rotate` 把指定列表中的元素按指定距离**循环移动**。调用之后，对 `0` 到 `list.size()-1` 之间的每个下标 `i`，下标 `i` 处的新元素是原来位于下标 `(i - distance) mod list.size()` 的元素。这个方法不改变列表的大小。
+
+例如，`list` 为 `[t, a, n, k, s]` 时，调用 `Collections.rotate(list, 1)`（或 `Collections.rotate(list, -4)`）之后，`list` 变为 `[s, t, a, n, k]`。
 
 这个方法很适合用在子列表上，在不打乱其余元素相对顺序的前提下把一段元素整体移动。例如，下面的写法把下标 `j` 处的元素向前移动到位置 `k`（`k` 必须大于或等于 `j`）：
 

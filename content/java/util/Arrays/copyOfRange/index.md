@@ -5,15 +5,27 @@ compat: java.util.Arrays#copyOfRange
 
 # copyOfRange()
 
-`Arrays` 的 **`copyOfRange`** 复制数组中的一段 `[from, to)` 到新数组。它是唯一允许 `to` **超过原数组长度**的批量方法——超出的部分补默认值，所以既能截取，也能顺手扩容。
-
 ```java
 public static int[] copyOfRange(int[] original, int from, int to)
 public static <T> T[] copyOfRange(T[] original, int from, int to)
 public static <T, U> T[] copyOfRange(U[] original, int from, int to, Class<? extends T[]> newType)
 ```
 
+## 描述
+
+`Arrays` 的 **`copyOfRange`** 复制数组中的一段 `[from, to)` 到新数组。它是唯一允许 `to` **超过原数组长度**的批量方法——超出的部分补默认值，所以既能截取，也能顺手扩容。
+
 共 10 个重载：8 个基本类型各一个，加 `Object[]` 版和带目标类型的泛型版。
+
+三种参数错误各抛不同异常，别混：
+
+| 情况 | 异常 |
+|---|---|
+| `from < 0` 或 `from > original.length` | `ArrayIndexOutOfBoundsException` |
+| `from > to` | `IllegalArgumentException` |
+| `original == null` | `NullPointerException` |
+
+注意 `to < 0` 不会单独报数组越界，它会先撞上 `from > to`（因为 `from >= 0`），抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -30,23 +42,17 @@ public static <T, U> T[] copyOfRange(U[] original, int from, int to, Class<? ext
 
 ## 返回值
 
-一个长度恒为 `to - from` 的新数组：
+返回一个长度恒为 `to - from` 的新数组：
+
+- `copyOfRange(int[], int, int)` 及各个基本类型重载：返回对应的基本类型数组。
+- `copyOfRange(T[], int, int)`：返回 `T[]`。
+- `copyOfRange(U[], int, int, Class<? extends T[]>)`：返回运行时类型为 `newType` 的 `T[]`。
 
 | 情况 | 结果 |
 |---|---|
 | `to <= original.length` | 复制 `original[from]` 到 `original[to - 1]` |
 | `to > original.length` | 先复制到末尾，剩下的位置填默认值 |
 | `from == to` | 长度为 0 的空数组 |
-
-三种参数错误各抛不同异常，别混：
-
-| 情况 | 异常 |
-|---|---|
-| `from < 0` 或 `from > original.length` | `ArrayIndexOutOfBoundsException` |
-| `from > to` | `IllegalArgumentException` |
-| `original == null` | `NullPointerException` |
-
-注意 `to < 0` 不会单独报数组越界，它会先撞上 `from > to`（因为 `from >= 0`），抛 `IllegalArgumentException`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatFlagsException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：`Flags = ` 后接标志字符串。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：`Flags = ` 后接标志字符串。
 
 实现为 `"Flags = " + flags`，其中 `flags` 是构造时传入的标志字符串。例如标志 `!` 得到 `Flags = !`，标志 `!?` 得到 `Flags = !?`；标志是单个空格时，消息末尾会保留空白（`Flags =  `）。每次调用都会重新拼接一个字符串。
 

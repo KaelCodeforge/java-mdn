@@ -5,11 +5,13 @@ compat: java.util.Set#add
 
 # add()
 
-如果这个 set 还不包含指定元素，就把它加入（可选操作）。更正式地：当且仅当 set 中不存在元素 `e2` 满足 `(element==null ? e2==null : element.equals(e2))` 时，把 `element` 加入。如果 set 已经包含该元素，调用不会改变 set 并返回 `false`。这一规定与构造器的约定结合，确保 set 永远不会包含重复元素。
-
 ```java
 public abstract boolean add(E element)
 ```
+
+## 描述
+
+如果这个 set 还不包含指定元素，就把它加入（可选操作）。更正式地：当且仅当 set 中不存在元素 `e2` 满足 `(element==null ? e2==null : element.equals(e2))` 时，把 `element` 加入。如果 set 已经包含该元素，调用不会改变 set 并返回 `false`。这一规定与构造器的约定结合，确保 set 永远不会包含重复元素。
 
 上面的规定并不意味着 set 必须接受所有元素：set 可以拒绝加入某个元素（包括 `null`）并抛出异常，具体见 `Collection.add` 的规范。各实现应当在文档中写明自己对可包含元素的限制，例如 `TreeSet` 按自然顺序排序时不允许放入 `null`。
 

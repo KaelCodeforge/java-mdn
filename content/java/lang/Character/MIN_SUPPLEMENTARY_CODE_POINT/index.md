@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_SUPPLEMENTARY_CODE_POINT
 
 # MIN_SUPPLEMENTARY_CODE_POINT
 
-`Character` 的 **`MIN_SUPPLEMENTARY_CODE_POINT`** 常量是 Unicode 补充码位（supplementary code point）的最小值，固定为 `0x010000`（即 `U+10000`）。
-
 ```java
 public static final int MIN_SUPPLEMENTARY_CODE_POINT
 ```
+
+## 描述
+
+`Character` 的 **`MIN_SUPPLEMENTARY_CODE_POINT`** 常量是 Unicode 补充码位（supplementary code point）的最小值，固定为 `0x010000`（即 `U+10000`）。
 
 ## 字段值
 

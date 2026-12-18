@@ -5,14 +5,18 @@ compat: java.util.ArrayList#remove
 
 # remove()
 
-`ArrayList` 的 **`remove`** 有两个重载，一个是**按下标删**（返回被删的元素），一个是**按值删**（返回是否删到了）。名字一样、参数类型不同，选错重载是 `ArrayList` 最常见的 bug 来源。
-
 ```java
 public boolean remove(Object object)
 public E remove(int index)
 ```
 
+## 描述
+
+`ArrayList` 的 **`remove`** 有两个重载，一个是**按下标删**（返回被删的元素），一个是**按值删**（返回是否删到了）。名字一样、参数类型不同，选错重载是 `ArrayList` 最常见的 bug 来源。
+
 在 `List<Integer>` 上写 `list.remove(1)`，删掉的是**下标 1**，不是值为 1 的元素。想按值删必须把 `int` 装成 `Integer`：`list.remove(Integer.valueOf(1))`。
+
+`remove(int)` 返回旧值这点很实用：可以一边删一边用。
 
 ## 参数
 
@@ -29,8 +33,6 @@ public E remove(int index)
 |---|---|---|
 | `remove(Object)` | 是否真的删掉了（`boolean`） | 返回 `false`，不抛异常 |
 | `remove(int)` | **被删掉的那个元素**（`E`） | 越界直接抛异常，没有「返回 null 表示失败」 |
-
-`remove(int)` 返回旧值这点很实用：可以一边删一边用。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.Random#next
 
 # next()
 
-`Random` 的 **`next`** 是受保护的底层方法，生成下一个伪随机数；其他所有 `nextXxx` 方法都建立在它之上，子类应当重写它。
-
 ```java
 protected int next(int bits)
 ```
+
+## 描述
+
+`Random` 的 **`next`** 是受保护的底层方法，生成下一个伪随机数；其他所有 `nextXxx` 方法都建立在它之上，子类应当重写它。
 
 `next` 的一般约定是：返回一个 `int` 值，如果参数 `bits` 在 1 到 32（含）之间，那么返回值中这么多低位是（近似）相互独立、且各自（近似）以相等概率取 `0` 或 `1` 的位。类 `Random` 对 `next` 的实现是原子地把种子更新为：
 

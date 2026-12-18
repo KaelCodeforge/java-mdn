@@ -5,17 +5,19 @@ compat: java.util.OptionalDouble#empty
 
 # empty()
 
-`OptionalDouble` 的 **`empty`** 返回一个不含任何值的实例，代表「确实没有 `double` 值」这一结果。空值不等于 `0.0`，也不等于 `NaN`：它是单独的一种状态。
-
 ```java
 public static OptionalDouble empty()
 ```
 
+## 描述
+
+`OptionalDouble` 的 **`empty`** 返回一个不含任何值的实例，代表「确实没有 `double` 值」这一结果。空值不等于 `0.0`，也不等于 `NaN`：它是单独的一种状态。
+
+判空请用 {{Jref java.util.OptionalDouble#isPresent}}，不要拿实例跟 `OptionalDouble.empty()` 做 `==` 比较：实现上通常会复用同一个空实例，但规范没有保证它是单例。
+
 ## 返回值
 
 返回一个空的 `OptionalDouble`，`isPresent()` 对它返回 `false`，取值方法（如 `getAsDouble()`）会抛异常。
-
-判空请用 {{Jref java.util.OptionalDouble#isPresent}}，不要拿实例跟 `OptionalDouble.empty()` 做 `==` 比较：实现上通常会复用同一个空实例，但规范没有保证它是单例。
 
 ## 示例
 

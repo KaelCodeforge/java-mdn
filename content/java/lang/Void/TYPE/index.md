@@ -5,11 +5,13 @@ compat: java.lang.Void#TYPE
 
 # TYPE
 
-`Void.TYPE` 是表示 Java 关键字 `void` 的 `Class` 对象，等价于 `void.class`。虽然字段的静态类型写作 `Class<Void>`，它引用的却是基本类型 `void` 的类对象，而不是包装类 `Void` 的类对象。
-
 ```java
 public static final Class<Void> TYPE
 ```
+
+## 描述
+
+`Void.TYPE` 是表示 Java 关键字 `void` 的 `Class` 对象，等价于 `void.class`。虽然字段的静态类型写作 `Class<Void>`，它引用的却是基本类型 `void` 的类对象，而不是包装类 `Void` 的类对象。
 
 ## 字段值
 

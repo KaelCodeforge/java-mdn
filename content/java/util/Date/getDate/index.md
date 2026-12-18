@@ -5,11 +5,13 @@ compat: java.util.Date#getDate
 
 # getDate()
 
-`Date` 的 **`getDate()`** 返回本 `Date` 对象所表示的月份中的第几天。返回值在 `1` 到 `31` 之间，表示包含该时刻（或以该时刻开始）的那一天，按**本地时区**解释。
-
 ```java
 public int getDate()
 ```
+
+## 描述
+
+`Date` 的 **`getDate()`** 返回本 `Date` 对象所表示的月份中的第几天。返回值在 `1` 到 `31` 之间，表示包含该时刻（或以该时刻开始）的那一天，按**本地时区**解释。
 
 同一个绝对时刻在不同时区可能落在不同的日期上，因此结果取决于当前默认时区。该方法已废弃，官方建议改用 `Calendar.get(Calendar.DAY_OF_MONTH)`。
 

@@ -5,11 +5,21 @@ compat: java.util.List#sort
 
 # sort()
 
-`List` 的 **`sort(Comparator<? super E>)`** 按指定比较器给出的顺序就地排序当前列表；传入 `null` 表示按元素的自然顺序排序。
-
 ```java
 public void sort(java.util.Comparator<? super E> comparator)
 ```
+
+## 描述
+
+`List` 的 **`sort(Comparator<? super E>)`** 按指定比较器给出的顺序就地排序当前列表；传入 `null` 表示按元素的自然顺序排序。
+
+排序前必须满足：
+
+- **所有元素用指定比较器两两可比**：对列表中任意两个元素 `e1`、`e2`，`c.compare(e1, e2)` 不能抛 `ClassCastException`；
+- 比较器为 `null` 时，所有元素必须实现 `Comparable`，按自然顺序比较；
+- 列表本身必须**可修改**，但不要求能扩容（长度不变）。
+
+默认实现的流程是：先用 `toArray()` 取出全部元素，用 `Arrays.sort` 排序，再通过列表迭代器的 `set` 把排好序的元素逐个写回原位。这样避免了“原地对链表排序”会出现的 O(n² log n) 性能问题。排序算法是**稳定的**归并排序（TimSort 风格）：相等的元素保持它们在原列表中的先后顺序。传入 `null` 比较器与传入 `Comparator.naturalOrder()` 效果相同。
 
 ## 参数
 
@@ -21,16 +31,6 @@ public void sort(java.util.Comparator<? super E> comparator)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-排序前必须满足：
-
-- **所有元素用指定比较器两两可比**：对列表中任意两个元素 `e1`、`e2`，`c.compare(e1, e2)` 不能抛 `ClassCastException`；
-- 比较器为 `null` 时，所有元素必须实现 `Comparable`，按自然顺序比较；
-- 列表本身必须**可修改**，但不要求能扩容（长度不变）。
-
-默认实现的流程是：先用 `toArray()` 取出全部元素，用 `Arrays.sort` 排序，再通过列表迭代器的 `set` 把排好序的元素逐个写回原位。这样避免了“原地对链表排序”会出现的 O(n² log n) 性能问题。排序算法是**稳定的**归并排序（TimSort 风格）：相等的元素保持它们在原列表中的先后顺序。传入 `null` 比较器与传入 `Comparator.naturalOrder()` 效果相同。
 
 ## 异常
 

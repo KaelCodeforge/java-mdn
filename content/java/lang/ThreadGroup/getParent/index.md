@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#getParent
 
 # getParent()
 
-`getParent()` 返回本线程组的父线程组。如果父组不是 `null`，调用前会先对父组执行 `checkAccess()`，启用安全管理器且没有权限时可能抛 `SecurityException`。
-
 ```java
 public final ThreadGroup getParent()
 ```
+
+## 描述
+
+`getParent()` 返回本线程组的父线程组。如果父组不是 `null`，调用前会先对父组执行 `checkAccess()`，启用安全管理器且没有权限时可能抛 `SecurityException`。
 
 线程组构成一棵树：除了最顶层的系统线程组之外，每个线程组都有父组。顶层线程组是唯一一个 `getParent()` 返回 `null` 的线程组。
 

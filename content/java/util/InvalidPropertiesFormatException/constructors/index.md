@@ -5,12 +5,17 @@ compat: java.util.InvalidPropertiesFormatException#constructors
 
 # InvalidPropertiesFormatException(...)
 
-`InvalidPropertiesFormatException` 的构造器重载组，共 2 个：一个用指定字符串作为详细消息，另一个用指定的原因构造异常。
-
 ```java
 public InvalidPropertiesFormatException(String message)
 public InvalidPropertiesFormatException(Throwable cause)
 ```
+
+## 描述
+
+`InvalidPropertiesFormatException` 的构造器重载组，共 2 个：一个用指定字符串作为详细消息，另一个用指定的原因构造异常。
+
+- `(String message)`：把 `message` 原样保存为详细消息，`getCause()` 返回 `null`。
+- `(Throwable cause)`：把 `cause.toString()` 作为详细消息，并用 `initCause(cause)` 记录原因，因此 `getCause()` 返回传入的同一个对象；传入 `null` 时详细消息与原因都为 `null`。
 
 ## 参数
 
@@ -24,11 +29,6 @@ public InvalidPropertiesFormatException(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `(String message)`：把 `message` 原样保存为详细消息，`getCause()` 返回 `null`。
-- `(Throwable cause)`：把 `cause.toString()` 作为详细消息，并用 `initCause(cause)` 记录原因，因此 `getCause()` 返回传入的同一个对象；传入 `null` 时详细消息与原因都为 `null`。
 
 ## 示例
 

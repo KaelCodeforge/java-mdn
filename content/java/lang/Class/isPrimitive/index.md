@@ -5,11 +5,13 @@ compat: java.lang.Class#isPrimitive
 
 # isPrimitive()
 
-`Class` 的 `isPrimitive` 判断指定的 `Class` 对象是否代表**基本类型**。虚拟机预定义了 9 个对象来代表 8 种基本类型外加 `void`，只能通过 `Boolean.TYPE`、`Integer.TYPE`、`Void.TYPE` 这类静态常量（或 `int.class` 字面量）访问，也只有它们会让这个方法返回 `true`。
-
 ```java
 public boolean isPrimitive()
 ```
+
+## 描述
+
+`Class` 的 `isPrimitive` 判断指定的 `Class` 对象是否代表**基本类型**。虚拟机预定义了 9 个对象来代表 8 种基本类型外加 `void`，只能通过 `Boolean.TYPE`、`Integer.TYPE`、`Void.TYPE` 这类静态常量（或 `int.class` 字面量）访问，也只有它们会让这个方法返回 `true`。
 
 ## 返回值
 

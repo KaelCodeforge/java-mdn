@@ -5,17 +5,19 @@ compat: java.util.stream.Stream#count
 
 # count()
 
-`Stream` 的 **`count`** 返回流中元素的个数，是终端操作。它是归约的特例，等价于 `mapToLong(e -> 1L).sum()`。
-
 ```java
 public abstract long count()
 ```
 
+## 描述
+
+`Stream` 的 **`count`** 返回流中元素的个数，是终端操作。它是归约的特例，等价于 `mapToLong(e -> 1L).sum()`。
+
+中间操作会先影响元素个数再计数，例如 `filter` 之后计的是过滤后剩余的元素。`count` 会消费整条流，执行后同一个流实例不能再进行另一次终端操作。
+
 ## 返回值
 
 返回流中元素的个数，类型为 `long`；空流返回 `0`。
-
-中间操作会先影响元素个数再计数，例如 `filter` 之后计的是过滤后剩余的元素。`count` 会消费整条流，执行后同一个流实例不能再进行另一次终端操作。
 
 ## 示例
 

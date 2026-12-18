@@ -5,11 +5,13 @@ compat: java.util.Collections#singletonMap
 
 # singletonMap()
 
-`Collections.singletonMap` 返回一个**不可变**的 `Map`，里面只包含指定的一个键值映射，相当于“一个条目的常量 Map”。返回的 Map 可序列化。
-
 ```java
 public static Map<K, V> singletonMap(K key, V value)
 ```
+
+## 描述
+
+`Collections.singletonMap` 返回一个**不可变**的 `Map`，里面只包含指定的一个键值映射，相当于“一个条目的常量 Map”。返回的 Map 可序列化。
 
 它适合表示“只有一项的映射”，例如把单个配置项交给只接受 `Map` 参数的方法，或者返回只有一个元素的查询结果。返回的 Map 不支持 `put`、`remove`、`clear` 等任何修改操作，调用会抛 `UnsupportedOperationException`。
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedList#descendingIterator
 
 # descendingIterator()
 
-`LinkedList.descendingIterator` 返回一个按逆序访问链表的迭代器：元素按从尾到头的顺序返回，第一个 `next()` 拿到的是最后一个元素。它对应 `Deque` 接口的同名方法，方便把链表当作双端队列从尾部向头部遍历。
-
 ```java
 public Iterator<E> descendingIterator()
 ```
+
+## 描述
+
+`LinkedList.descendingIterator` 返回一个按逆序访问链表的迭代器：元素按从尾到头的顺序返回，第一个 `next()` 拿到的是最后一个元素。它对应 `Deque` 接口的同名方法，方便把链表当作双端队列从尾部向头部遍历。
 
 迭代器支持 `remove()`，移除的是最近一次 `next()`（或 `previous()`）返回的元素。与正向迭代器一样，它是 fail-fast 的：创建之后如果链表被结构性修改（除非通过迭代器自身的 `remove`），继续迭代会抛出 `ConcurrentModificationException`。需要双向移动或中途 `set`/`add` 时，可以改用 `listIterator(size())` 并配合 `previous()`。
 

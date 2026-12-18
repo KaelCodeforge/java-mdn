@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#peek
 
 # peek()
 
-`DoubleStream` 的 **`peek`** 返回一个与原流元素相同的新流；当元素从结果流中被消费时，会对每个元素额外执行给定的动作。
-
 ```java
 public abstract DoubleStream peek(java.util.function.DoubleConsumer action)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`peek`** 返回一个与原流元素相同的新流；当元素从结果流中被消费时，会对每个元素额外执行给定的动作。
 
 这是**中间操作**（intermediate operation）。它的主要用途是调试：观察元素在流水线某个节点上流过的值。动作只会在终止操作消费元素时执行，没有终止操作就什么也不会发生；短路终止操作可能只让动作看到部分元素。对并行流，动作可能在任意时间、任意线程中被调用，如果动作修改共享状态，调用方必须提供必要的同步。
 

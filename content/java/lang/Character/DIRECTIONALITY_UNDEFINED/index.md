@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_UNDEFINED
 
 # DIRECTIONALITY_UNDEFINED
 
-未定义双向类别的标志值。方向类别在 Unicode 规范中没有定义的 `char` 值，`Character.getDirectionality` 会返回这个常量，而不是某个有效类别。
-
 ```java
 public static final byte DIRECTIONALITY_UNDEFINED
 ```
+
+## 描述
+
+未定义双向类别的标志值。方向类别在 Unicode 规范中没有定义的 `char` 值，`Character.getDirectionality` 会返回这个常量，而不是某个有效类别。
 
 ## 字段值
 

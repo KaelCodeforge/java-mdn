@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#atan2
 
 # atan2()
 
-`StrictMath.atan2` 把直角坐标 `(x, y)` 转成极坐标 `(r, θ)`，返回相位角 `θ`，即 `y / x` 的反正切，但会结合两个参数的符号把结果落在 `-π` 到 `π` 之间。
-
 ```java
 public static double atan2(double value, double other)
 ```
+
+## 描述
+
+`StrictMath.atan2` 把直角坐标 `(x, y)` 转成极坐标 `(r, θ)`，返回相位角 `θ`，即 `y / x` 的反正切，但会结合两个参数的符号把结果落在 `-π` 到 `π` 之间。
 
 第一个参数是纵坐标 `y`，第二个参数是横坐标 `x`，顺序不要写反。相比单参数的 {{Jref java.lang.StrictMath#atan}}，它能正确区分四个象限。
 

@@ -5,11 +5,13 @@ compat: java.util.BitSet#equals
 
 # equals()
 
-`BitSet` 的 **`equals`** 比较当前对象与指定对象是否"置位完全相同"。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`BitSet` 的 **`equals`** 比较当前对象与指定对象是否"置位完全相同"。
 
 结果为 `true` 当且仅当参数不为 `null`、是一个 `BitSet` 对象，并且它置为 `true` 的位集合与当前位集完全一致。也就是说，对每个非负 `int` 下标 `k`，都满足 `((BitSet) obj).get(k) == this.get(k)`。**两个位集的当前大小（`size()`）不参与比较**：一个刚刚构造的 `BitSet()` 和一个 `new BitSet(1024)` 只要置位相同就相等。
 

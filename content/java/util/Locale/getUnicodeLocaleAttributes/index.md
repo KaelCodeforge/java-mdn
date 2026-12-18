@@ -5,11 +5,13 @@ compat: java.util.Locale#getUnicodeLocaleAttributes
 
 # getUnicodeLocaleAttributes()
 
-返回该 `Locale` 携带的 Unicode 区域属性（Unicode locale attributes）集合，没有属性时返回空集合。
-
 ```java
 public Set<String> getUnicodeLocaleAttributes()
 ```
+
+## 描述
+
+返回该 `Locale` 携带的 Unicode 区域属性（Unicode locale attributes）集合，没有属性时返回空集合。
 
 ## 返回值
 

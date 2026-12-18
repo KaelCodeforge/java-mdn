@@ -5,11 +5,13 @@ compat: java.lang.Throwable#getLocalizedMessage
 
 # getLocalizedMessage()
 
-`Throwable` 的 **`getLocalizedMessage`** 方法返回这个异常的本地化描述。子类可以重写它来生成与语言环境相关的消息；没有重写时，默认实现与 {{Jref java.lang.Throwable#getMessage}} 的结果相同。
-
 ```java
 public String getLocalizedMessage()
 ```
+
+## 描述
+
+`Throwable` 的 **`getLocalizedMessage`** 方法返回这个异常的本地化描述。子类可以重写它来生成与语言环境相关的消息；没有重写时，默认实现与 {{Jref java.lang.Throwable#getMessage}} 的结果相同。
 
 {{Jref java.lang.Throwable#toString}} 使用 `getLocalizedMessage()` 而不是 `getMessage()`，所以重写这个方法会同时改变 `toString()` 和 {{Jref java.lang.Throwable#printStackTrace}} 首行里的消息文本。
 

@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#limit
 
 # limit()
 
-`limit` 返回由本流元素组成、长度被截断为不超过 `maximumSize` 的流。它是一个短路的有状态中间操作：遇到足够多的元素后就不再向上游要元素，因此可以用于截断无限流。
-
 ```java
 public abstract DoubleStream limit(long maximumSize)
 ```
+
+## 描述
+
+`limit` 返回由本流元素组成、长度被截断为不超过 `maximumSize` 的流。它是一个短路的有状态中间操作：遇到足够多的元素后就不再向上游要元素，因此可以用于截断无限流。
 
 ## 参数
 

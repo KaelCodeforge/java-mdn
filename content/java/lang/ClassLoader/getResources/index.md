@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getResources
 
 # getResources()
 
-`ClassLoader` 的 **`getResources`** 查找所有给定名字的资源，返回 `URL` 的枚举。和 `getResource` 只取一个结果不同，它会把父加载器（或引导类加载器路径）的结果与当前加载器 `findResources` 的结果按顺序合并起来。
-
 ```java
 public Enumeration<URL> getResources(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getResources`** 查找所有给定名字的资源，返回 `URL` 的枚举。和 `getResource` 只取一个结果不同，它会把父加载器（或引导类加载器路径）的结果与当前加载器 `findResources` 的结果按顺序合并起来。
 
 搜索顺序与 `getResource` 一致：父加载器优先。重写本方法时，官方建议让委派行为与 `getResource` 保持一致，确保枚举的第一个元素就是 `getResource` 返回的那个资源。
 

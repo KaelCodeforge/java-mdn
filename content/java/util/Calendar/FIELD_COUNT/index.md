@@ -5,11 +5,13 @@ compat: java.util.Calendar#FIELD_COUNT
 
 # FIELD_COUNT
 
-`get` 和 `set` 能识别的不同字段的数量。字段编号的范围是 `0..FIELD_COUNT-1`。
-
 ```java
 public static final int FIELD_COUNT
 ```
+
+## 描述
+
+`get` 和 `set` 能识别的不同字段的数量。字段编号的范围是 `0..FIELD_COUNT-1`。
 
 ## 字段值
 

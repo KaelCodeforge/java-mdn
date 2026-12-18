@@ -5,17 +5,19 @@ compat: java.util.NavigableMap#pollFirstEntry
 
 # pollFirstEntry()
 
-`NavigableMap` 的 **`pollFirstEntry`** 移除并返回与 map 中最小键关联的键值对条目；map 为空时返回 `null`。
-
 ```java
 public abstract Map.Entry<K, V> pollFirstEntry()
 ```
 
-## 返回值
+## 描述
 
-返回被移除的最小键 `Map.Entry<K, V>`；map 为空时返回 `null`，且不抛异常。调用成功时 map 会少掉这一条映射，因此它是会修改 map 的方法。
+`NavigableMap` 的 **`pollFirstEntry`** 移除并返回与 map 中最小键关联的键值对条目；map 为空时返回 `null`。调用成功时 map 会少掉这一条映射，因此它是会修改 map 的方法。
 
 条目是移除时的映射快照，通常不支持 `Entry.setValue`。
+
+## 返回值
+
+返回被移除的最小键 `Map.Entry<K, V>`；map 为空时返回 `null`，且不抛异常。
 
 ## 示例
 

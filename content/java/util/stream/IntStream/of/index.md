@@ -5,12 +5,18 @@ compat: java.util.stream.IntStream#of
 
 # of()
 
-`IntStream` 的 **`of`** 是创建 `IntStream` 的静态工厂，两个重载：`of(int)` 创建只含一个元素的顺序流，`of(int...)` 创建按给定次序包含全部元素的顺序流。
-
 ```java
 public static IntStream of(int value)
 public static IntStream of(int[] values)
 ```
+
+## 描述
+
+`IntStream` 的 **`of`** 是创建 `IntStream` 的静态工厂，两个重载：`of(int)` 创建只含一个元素的顺序流，`of(int...)` 创建按给定次序包含全部元素的顺序流。
+
+不带参数调用 `of()` 会命中可变参数重载，得到空流，等同于 `IntStream.empty()`。传入单个 `int` 时命中 `of(int)` 重载；如果手头是单个元素的数组，也能用 `of(arr)` 走可变参数重载。
+
+`of(int...)` 等价于 `Arrays.stream(values)`。可变参数调用会构造临时数组，直接传入已有的 `int[]` 则不会复制，流与该数组共享数据。两个方法每次调用都返回新的流对象；流只能消费一次。
 
 ## 参数
 
@@ -26,19 +32,13 @@ public static IntStream of(int[] values)
 两个重载都返回**顺序**的 `IntStream`：
 
 - `of(int)` 返回单元素的顺序流；
-- `of(int...)` 返回以该数组为源的顺序流，等价于 `Arrays.stream(values)`。可变参数调用会构造临时数组，直接传入已有的 `int[]` 则不会复制，流与该数组共享数据。
-
-两个方法每次调用都返回新的流对象；流只能消费一次。
+- `of(int...)` 返回以该数组为源的顺序流。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | `of(int...)` 传入的数组为 `null` | `NullPointerException` |
-
-## 说明
-
-不带参数调用 `of()` 会命中可变参数重载，得到空流，等同于 `IntStream.empty()`。传入单个 `int` 时命中 `of(int)` 重载；如果手头是单个元素的数组，也能用 `of(arr)` 走可变参数重载。
 
 ## 示例
 

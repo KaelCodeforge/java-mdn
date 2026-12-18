@@ -5,11 +5,13 @@ compat: java.util.Deque#addFirst
 
 # addFirst()
 
-`Deque` 的 **`addFirst`** 把指定元素插入双端队列的**头部（前端）**；只要不违反容量限制就立即加入，没有空间时抛 `IllegalStateException`。
-
 ```java
 public abstract void addFirst(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`addFirst`** 把指定元素插入双端队列的**头部（前端）**；只要不违反容量限制就立即加入，没有空间时抛 `IllegalStateException`。
 
 它也是栈风格的入栈操作，与 {{Jref java.util.Deque#push}} 等价。对容量受限的双端队列，通常更推荐 {{Jref java.util.Deque#offerFirst}}，因为它在失败时只返回 `false`。
 

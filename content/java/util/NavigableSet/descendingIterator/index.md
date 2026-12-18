@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#descendingIterator
 
 # descendingIterator()
 
-`NavigableSet` 的 **`descendingIterator`** 返回一个按**降序**遍历本集合元素的迭代器。
-
-效果上等价于 `descendingSet().iterator()`：不改动集合，只是遍历方向相反。
-
 ```java
 public abstract Iterator<E> descendingIterator()
 ```
+
+## 描述
+
+`NavigableSet` 的 **`descendingIterator`** 返回一个按**降序**遍历本集合元素的迭代器。
+
+效果上等价于 `descendingSet().iterator()`：不改动集合，只是遍历方向相反。
 
 ## 返回值
 

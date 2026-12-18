@@ -5,11 +5,13 @@ compat: java.util.Vector#lastElement
 
 # lastElement()
 
-返回这个 `Vector` 的最后一个元素，即下标 `size() - 1` 处的元素。
-
 ```java
 public E lastElement()
 ```
+
+## 描述
+
+返回这个 `Vector` 的最后一个元素，即下标 `size() - 1` 处的元素。
 
 它与 `elementAt(size() - 1)` 等价，但向量为空时会直接抛出异常，不需要先判断长度。
 

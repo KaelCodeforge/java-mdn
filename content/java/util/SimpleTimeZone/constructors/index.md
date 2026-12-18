@@ -5,14 +5,16 @@ compat: java.util.SimpleTimeZone#constructors
 
 # SimpleTimeZone(...)
 
-`SimpleTimeZone` 的构造器重载组，共 4 个重载。最简的 2 参构造器只设置原始 GMT 偏移和时区 ID、不带夏令时；其余三个构造器同时给出夏令时的起始规则和结束规则，区别在于是否自定义夏令时偏移量以及是否指定起止时刻的模式。
-
 ```java
 public SimpleTimeZone(int rawOffset, String zoneId)
 public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime)
 public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int endMonth, int endDay, int endDayOfWeek, int endTime, int daylightSavings)
 public SimpleTimeZone(int rawOffset, String zoneId, int startMonth, int startDay, int startDayOfWeek, int startTime, int startTimeMode, int endMonth, int endDay, int endDayOfWeek, int endTime, int endTimeMode, int daylightSavings)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的构造器重载组，共 4 个重载。最简的 2 参构造器只设置原始 GMT 偏移和时区 ID、不带夏令时；其余三个构造器同时给出夏令时的起始规则和结束规则，区别在于是否自定义夏令时偏移量以及是否指定起止时刻的模式。
 
 规则中日期组合的含义统一遵循类页的说明：`dayOfWeek` 为 `0` 表示固定日期；`dayOfMonth` 为正、`dayOfWeek` 为负表示「某日或之后的星期几」；两者都为负表示「某日或之前的星期几」；`dayOfMonth` 为 `-1`、`dayOfWeek` 为正表示「当月最后一个星期几」。`startTime` 与 `endTime` 是当天内的毫秒数。
 

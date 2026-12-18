@@ -5,11 +5,13 @@ compat: java.util.Calendar#SEPTEMBER
 
 # SEPTEMBER
 
-`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第九个月（九月），值为 `8`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，九月是 `8`。判断日历对象是否为九月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.SEPTEMBER)`。
-
 ```java
 public static final int SEPTEMBER
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第九个月（九月），值为 `8`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，九月是 `8`。判断日历对象是否为九月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.SEPTEMBER)`。
 
 ## 字段值
 

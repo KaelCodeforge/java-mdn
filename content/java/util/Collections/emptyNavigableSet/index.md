@@ -5,11 +5,13 @@ compat: java.util.Collections#emptyNavigableSet
 
 # emptyNavigableSet()
 
-`Collections.emptyNavigableSet` 返回一个**不可变的空可导航集合**（`NavigableSet`），并且提供类型安全：返回类型是 `NavigableSet<E>`，可以直接赋给任意具体元素类型的变量，不需要强转。这个集合可序列化。
-
 ```java
 public static NavigableSet<E> emptyNavigableSet()
 ```
+
+## 描述
+
+`Collections.emptyNavigableSet` 返回一个**不可变的空可导航集合**（`NavigableSet`），并且提供类型安全：返回类型是 `NavigableSet<E>`，可以直接赋给任意具体元素类型的变量，不需要强转。这个集合可序列化。
 
 ## 返回值
 

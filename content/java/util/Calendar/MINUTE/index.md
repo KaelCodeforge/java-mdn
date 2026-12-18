@@ -5,11 +5,13 @@ compat: java.util.Calendar#MINUTE
 
 # MINUTE
 
-`Calendar` 中表示一小时内的分钟的字段编号，值为 `12`。`get(Calendar.MINUTE)` 取出该字段，`set(Calendar.MINUTE, value)` 设置它；例如时刻 22:04:15.250 时，`MINUTE` 字段的值为 `4`。
-
 ```java
 public static final int MINUTE
 ```
+
+## 描述
+
+`Calendar` 中表示一小时内的分钟的字段编号，值为 `12`。`get(Calendar.MINUTE)` 取出该字段，`set(Calendar.MINUTE, value)` 设置它；例如时刻 22:04:15.250 时，`MINUTE` 字段的值为 `4`。
 
 ## 字段值
 

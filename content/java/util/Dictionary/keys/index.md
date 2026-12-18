@@ -5,11 +5,13 @@ compat: java.util.Dictionary#keys
 
 # keys()
 
-`Dictionary` 的 **`keys()`** 返回这个字典中所有键的枚举（`Enumeration`）。通用契约要求返回的 `Enumeration` 会生成字典中包含条目的全部键。
-
 ```java
 public abstract Enumeration<K> keys()
 ```
+
+## 描述
+
+`Dictionary` 的 **`keys()`** 返回这个字典中所有键的枚举（`Enumeration`）。通用契约要求返回的 `Enumeration` 会生成字典中包含条目的全部键。
 
 它与 {{Jref java.util.Dictionary#elements}} 相对：`keys()` 枚举键，`elements()` 枚举值。
 

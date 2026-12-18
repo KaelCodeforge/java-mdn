@@ -5,11 +5,13 @@ compat: java.util.Locale#SIMPLIFIED_CHINESE
 
 # SIMPLIFIED_CHINESE
 
-`Locale.SIMPLIFIED_CHINESE` 是**简体中文（中国大陆）**区域的常量，等价于 `new Locale("zh", "CN")`，toString 为 `zh_CN`。
-
 ```java
 public static final Locale SIMPLIFIED_CHINESE
 ```
+
+## 描述
+
+`Locale.SIMPLIFIED_CHINESE` 是**简体中文（中国大陆）**区域的常量，等价于 `new Locale("zh", "CN")`，toString 为 `zh_CN`。
 
 ## 字段值
 

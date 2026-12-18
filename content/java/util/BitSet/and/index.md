@@ -5,11 +5,13 @@ compat: java.util.BitSet#and
 
 # and()
 
-`BitSet` 的 **`and`** 对当前位集与参数位集做逻辑 **AND**，结果直接写回当前位集。
-
 ```java
 public void and(java.util.BitSet set)
 ```
+
+## 描述
+
+`BitSet` 的 **`and`** 对当前位集与参数位集做逻辑 **AND**，结果直接写回当前位集。
 
 修改后，当前位集中的某一位为 `true`，当且仅当它**原本就是 `true`** 且参数 `set` 中对应的位**也是 `true`**。参数 `set` 本身不会被修改。结果原地写入当前位集（通常所说的"修改的是 `this`"）。和自己做 `and` 不会改变任何位。
 

@@ -5,11 +5,13 @@ compat: java.lang.Float#toHexString
 
 # toHexString()
 
-`Float` 的静态方法 **`toHexString(float)`** 返回参数 `float` 的十六进制字符串表示，输出中的字符都是 ASCII。
-
 ```java
 public static String toHexString(float value)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`toHexString(float)`** 返回参数 `float` 的十六进制字符串表示，输出中的字符都是 ASCII。这个表示能精确还原指数字段和有效数字字段，字符串里的十六进制值是 `float` 的精确二进制值，而不是十进制近似。
 
 ## 参数
 
@@ -43,8 +45,6 @@ public static String toHexString(float value)
 | 最小正规数 `Float.MIN_NORMAL` | `0x1.0p-126` |
 | 最大次正规数 | `0x0.fffffep-126` |
 | `Float.MIN_VALUE` | `0x0.000002p-126` |
-
-这个表示能精确还原指数字段和有效数字字段，字符串里的十六进制值是 `float` 的精确二进制值，而不是十进制近似。
 
 ## 示例
 

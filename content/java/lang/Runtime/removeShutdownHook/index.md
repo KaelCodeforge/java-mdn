@@ -5,11 +5,13 @@ compat: java.lang.Runtime#removeShutdownHook
 
 # removeShutdownHook()
 
-`Runtime` 的 **`removeShutdownHook(Thread)`** 注销一个之前通过 {{Jref java.lang.Runtime#addShutdownHook}} 注册过的虚拟机关闭钩子。
-
 ```java
 public boolean removeShutdownHook(Thread hook)
 ```
+
+## 描述
+
+`Runtime` 的 **`removeShutdownHook(Thread)`** 注销一个之前通过 {{Jref java.lang.Runtime#addShutdownHook}} 注册过的虚拟机关闭钩子。
 
 注销成功后，虚拟机关闭时不会再启动这个钩子。如果虚拟机已经处于关闭过程中，则无法注销，会抛 `IllegalStateException`。
 

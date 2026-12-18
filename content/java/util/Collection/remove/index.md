@@ -5,11 +5,13 @@ compat: java.util.Collection#remove
 
 # remove()
 
-从集合中移除一个指定的元素（若存在，可选操作）。更正式地说，如果集合里有一个或多个满足 `(o == null ? e == null : o.equals(e))` 的元素 `e`，就移除其中一个；一次调用最多移除一个。
-
 ```java
 public abstract boolean remove(Object object)
 ```
+
+## 描述
+
+从集合中移除一个指定的元素（若存在，可选操作）。更正式地说，如果集合里有一个或多个满足 `(o == null ? e == null : o.equals(e))` 的元素 `e`，就移除其中一个；一次调用最多移除一个。
 
 ## 参数
 

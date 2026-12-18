@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#sum
 
 # sum()
 
-`sum` 返回本流元素之和。它是终结操作，也是归约的特例，等价于 `reduce(0L, Long::sum)`。
-
 ```java
 public abstract long sum()
 ```
+
+## 描述
+
+`sum` 返回本流元素之和。它是终结操作，也是归约的特例，等价于 `reduce(0L, Long::sum)`。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#isEmpty
 
 # isEmpty()
 
-判断 map 是否**不包含任何键值映射**。`AbstractMap` 的默认实现就是 `size() == 0`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+判断 map 是否**不包含任何键值映射**。`AbstractMap` 的默认实现就是 `size() == 0`。
 
 ## 返回值
 

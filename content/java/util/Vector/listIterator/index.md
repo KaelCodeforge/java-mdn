@@ -5,14 +5,16 @@ compat: java.util.Vector#listIterator
 
 # listIterator()
 
-返回一个列表迭代器，可沿两个方向遍历 `Vector`，并能在遍历中替换、插入或删除元素。
-
 ```java
 public ListIterator<E> listIterator()
 public ListIterator<E> listIterator(int index)
 ```
 
-无参重载从下标 `0` 开始；带 `index` 的重载从指定位置开始：初始调用 `next()` 返回的正是下标 `index` 处的元素，而初始调用 `previous()` 返回的是下标 `index - 1` 处的元素。返回的列表迭代器是 fail-fast 的，遍历期间若向量被外部结构修改会抛 `ConcurrentModificationException`。
+## 描述
+
+返回一个列表迭代器，可沿两个方向遍历 `Vector`，并能在遍历中替换、插入或删除元素。
+
+无参重载从下标 `0` 开始；带 `index` 的重载从指定位置开始：初始调用 `next()` 返回的正是下标 `index` 处的元素，而初始调用 `previous()` 返回的是下标 `index - 1` 处的元素。返回的列表迭代器是 fail-fast 的，遍历期间若向量被外部结构修改会抛 `ConcurrentModificationException`。通过迭代器的 `set`、`add`、`remove` 修改元素时，修改直接落在底层的 `Vector` 上。迭代器支持 `hasNext` / `next` / `hasPrevious` / `previous` / `nextIndex` / `previousIndex` / `set` / `add` / `remove`。
 
 ## 参数
 
@@ -23,7 +25,7 @@ public ListIterator<E> listIterator(int index)
 
 ## 返回值
 
-返回 `ListIterator<E>`。每次调用都会新建一个独立的迭代器，游标停在 `index` 之前（首次调用 `previous()` 会拿到 `index - 1` 的元素）。通过迭代器的 `set`、`add`、`remove` 修改元素时，修改直接落在底层的 `Vector` 上。支持 `hasNext` / `next` / `hasPrevious` / `previous` / `nextIndex` / `previousIndex` / `set` / `add` / `remove`。
+返回 `ListIterator<E>`。每次调用都会新建一个独立的迭代器，游标停在 `index` 之前（首次调用 `previous()` 会拿到 `index - 1` 的元素）。
 
 ## 异常
 

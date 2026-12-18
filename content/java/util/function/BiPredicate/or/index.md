@@ -5,11 +5,17 @@ compat: java.util.function.BiPredicate#or
 
 # or()
 
-返回一个新的 `BiPredicate`，表示当前判断与 `other` 的**短路逻辑或**：当前判断为 `true` 时，不再求值 `other`。
-
 ```java
 public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U> other)
 ```
+
+## 描述
+
+返回一个新的 `BiPredicate`，表示当前判断与 `other` 的**短路逻辑或**：当前判断为 `true` 时，不再求值 `other`。
+
+对某组参数求值时，组合判断先调用当前判断：结果为 `true` 就直接返回 `true`，`other` 不会被求值；当前判断为 `false` 时才调用 `other` 并返回其结果。
+
+求值过程中任一判断抛出的异常都会原样传给调用方；如果当前判断抛了异常，`other` 同样不会被求值。
 
 ## 参数
 
@@ -20,9 +26,7 @@ public BiPredicate<T, U> or(java.util.function.BiPredicate<? super T, ? super U>
 
 ## 返回值
 
-返回一个**新的**组合 `BiPredicate`，当前判断本身不受影响。对某组参数求值时，组合判断先调用当前判断：结果为 `true` 就直接返回 `true`，`other` 不会被求值；当前判断为 `false` 时才调用 `other` 并返回其结果。
-
-求值过程中任一判断抛出的异常都会原样传给调用方；如果当前判断抛了异常，`other` 同样不会被求值。
+返回一个**新的**组合 `BiPredicate`，当前判断本身不受影响；其 `test` 返回当前判断与 `other` 的短路逻辑或结果。
 
 ## 异常
 

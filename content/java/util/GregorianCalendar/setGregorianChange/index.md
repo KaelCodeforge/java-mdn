@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#setGregorianChange
 
 # setGregorianChange()
 
-`GregorianCalendar` 的 **`setGregorianChange`** 设置儒略历（Julian）切换到格里高利历（Gregorian）的**切换日期**（cutover date）。
-
 ```java
 public void setGregorianChange(java.util.Date date)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`setGregorianChange`** 设置儒略历（Julian）切换到格里高利历（Gregorian）的**切换日期**（cutover date）。
 
 默认切换日是 1582 年 10 月 15 日（格里高利历）；早于这个日期的日期按儒略历计算，这个日期及之后按格里高利历计算。
 

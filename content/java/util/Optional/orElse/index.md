@@ -5,11 +5,13 @@ compat: java.util.Optional#orElse
 
 # orElse()
 
-`Optional` 的 **`orElse`** 在有值时返回其中的值，没有值时返回给定的默认值 `other`。
-
 ```java
 public T orElse(T other)
 ```
+
+## 描述
+
+`Optional` 的 **`orElse`** 在有值时返回其中的值，没有值时返回给定的默认值 `other`。
 
 `other` 可以就是 `null`，所以空 `Optional` 调用 `orElse(null)` 会得到 `null`。注意 `other` 是方法的普通参数，在调用前**一定会先求值**：即使 `Optional` 有值用不到它，传入的表达式也已经执行过了。如果兜底值的计算代价较高，或者依赖某些副作用，应改用惰性求值的 {{Jref java.util.Optional#orElseGet}}。
 

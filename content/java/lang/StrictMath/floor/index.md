@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#floor
 
 # floor()
 
-`StrictMath.floor` 返回不大于参数的最大 `double` 值，且该值等于某个数学整数，也就是向下取整。
-
 ```java
 public static double floor(double value)
 ```
+
+## 描述
+
+`StrictMath.floor` 返回不大于参数的最大 `double` 值，且该值等于某个数学整数，也就是向下取整。
 
 结果是 `double` 类型。它与 {{Jref java.lang.StrictMath#ceil}} 方向相反：`floor(1.2)` 得 `1.0`，`floor(-1.2)` 得 `-2.0`。
 

@@ -5,11 +5,13 @@ compat: java.lang.Module#toString
 
 # toString()
 
-`Module` 的 **`toString()`** 返回模块的字符串表示：命名模块是 `"module "` 加模块名，未命名模块是 `"unnamed module @"` 加一段由实现决定的标识。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Module` 的 **`toString()`** 返回模块的字符串表示：命名模块是 `"module "` 加模块名，未命名模块是 `"unnamed module @"` 加一段由实现决定的标识。
 
 命名模块的格式固定为 `"module " + getName()`，例如 `"module java.base"`。未命名模块在 `"unnamed module @"` 后面的部分是具体实现生成的标识，内容不保证，不要依赖它做解析或比较。
 

@@ -5,11 +5,15 @@ compat: java.util.Observable#setChanged
 
 # setChanged()
 
-`Observable` 的 `setChanged` 把本 `Observable` 对象标记为「已变更」，此后 `hasChanged` 方法将返回 `true`。
-
 ```java
 protected void setChanged()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `setChanged` 把本 `Observable` 对象标记为「已变更」，此后 `hasChanged` 方法将返回 `true`。
 
 它是 `protected` 的，由子类在自身状态发生变化后、调用 `notifyObservers()` 之前调用。不先置位就直接调用 `notifyObservers()` 不会通知任何观察者；如果多次修改状态但只想通知一次，可以把修改做完再调用一次 `setChanged()`。`notifyObservers()` 发出通知后会自动调用 `clearChanged()` 把标记清掉。
 

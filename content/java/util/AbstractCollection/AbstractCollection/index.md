@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#AbstractCollection
 
 # AbstractCollection(...)
 
-`AbstractCollection` 的唯一构造器，`protected` 可见性，只供子类构造器调用 `super()`（通常是隐式调用）。它本身不做任何初始化，子类负责实现 `iterator()` 与 `size()`。
-
 ```java
 protected AbstractCollection()
 ```
+
+## 描述
+
+`AbstractCollection` 的唯一构造器，`protected` 可见性，只供子类构造器调用 `super()`（通常是隐式调用）。它本身不做任何初始化，子类负责实现 `iterator()` 与 `size()`。
 
 因为构造器是 `protected`，不能在别的包外直接 `new AbstractCollection()`；能实例化的方式只有两种：写一个继承它的子类，或者写匿名子类 `new AbstractCollection<...>() { ... }` 并在匿名类体里实现两个抽象方法。
 

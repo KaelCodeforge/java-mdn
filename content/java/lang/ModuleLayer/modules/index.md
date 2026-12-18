@@ -5,11 +5,13 @@ compat: java.lang.ModuleLayer#modules
 
 # modules()
 
-`ModuleLayer` 的 **`modules`** 方法返回本层里的模块集合：一个不可修改的 `Set<Module>`，只包含直接定义在本层的模块，不包含父层的模块。
-
 ```java
 public Set<Module> modules()
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`modules`** 方法返回本层里的模块集合：一个不可修改的 `Set<Module>`，只包含直接定义在本层的模块，不包含父层的模块。
 
 ## 返回值
 

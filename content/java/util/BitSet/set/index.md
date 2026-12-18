@@ -5,14 +5,16 @@ compat: java.util.BitSet#set
 
 # set()
 
-`BitSet` 的 **`set`** 把一个或一段位设为 `true`（或指定的布尔值），共有四个重载：设单个位、设单个位并指定值、设一个区间为 `true`、设一个区间并指定值。
-
 ```java
 public void set(int bitIndex)
 public void set(int bitIndex, boolean value)
 public void set(int fromIndex, int toIndex)
 public void set(int fromIndex, int toIndex, boolean value)
 ```
+
+## 描述
+
+`BitSet` 的 **`set`** 把一个或一段位设为 `true`（或指定的布尔值），共有四个重载：设单个位、设单个位并指定值、设一个区间为 `true`、设一个区间并指定值。
 
 - **`set(int bitIndex)`**：把下标为 `bitIndex` 的位设为 `true`。
 - **`set(int bitIndex, boolean value)`**：把下标为 `bitIndex` 的位设为 `value`；`value` 为 `false` 时等价于清除该位。

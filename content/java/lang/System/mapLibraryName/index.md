@@ -5,11 +5,13 @@ compat: java.lang.System#mapLibraryName
 
 # mapLibraryName()
 
-`System` 的 **`mapLibraryName(String libraryName)`** 把库名映射为表示本地库的平台相关字符串，例如按平台约定补上库前缀和文件扩展名。它与 `loadLibrary` 配合使用：`loadLibrary` 接收的是不带前后缀的库名，而实际的文件名由平台决定。
-
 ```java
 public static String mapLibraryName(String libraryName)
 ```
+
+## 描述
+
+`System` 的 **`mapLibraryName(String libraryName)`** 把库名映射为表示本地库的平台相关字符串，例如按平台约定补上库前缀和文件扩展名。它与 `loadLibrary` 配合使用：`loadLibrary` 接收的是不带前后缀的库名，而实际的文件名由平台决定。
 
 ## 参数
 

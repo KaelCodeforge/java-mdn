@@ -5,12 +5,16 @@ compat: java.util.List#addAll
 
 # addAll()
 
-`List` 的 **`addAll`** 把另一个集合的全部元素加入当前列表：无参下标版本追加到末尾，带 `index` 的版本插入到指定位置。
-
 ```java
 public abstract boolean addAll(java.util.Collection<? extends E> collection)
 public abstract boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`List` 的 **`addAll`** 把另一个集合的全部元素加入当前列表：无参版本把新元素依次追加到末尾，带 `index` 的版本把当前位置（如果有）及其后的元素整体右移，新元素按集合迭代器的顺序出现在 `index` 处。两者都是可选操作。
+
+如果操作进行过程中指定的集合被修改（例如把自己作为参数传进来且列表非空），本操作的行为是未定义的。需要复制自身时先拷贝一份再传进去。
 
 ## 参数
 
@@ -24,12 +28,6 @@ public abstract boolean addAll(int index, java.util.Collection<? extends E> coll
 ## 返回值
 
 返回 `boolean`：这次调用**改变了列表**（也就是要加入的集合非空）时返回 `true`，集合为空时返回 `false`。
-
-无参版本把新元素依次追加到末尾；带下标的版本把当前位置（如果有）及其后的元素整体右移，新元素按集合迭代器的顺序出现在 `index` 处。两者都是可选操作。
-
-## 说明
-
-如果操作进行过程中指定的集合被修改（例如把自己作为参数传进来且列表非空），本操作的行为是未定义的。需要复制自身时先拷贝一份再传进去。
 
 ## 异常
 

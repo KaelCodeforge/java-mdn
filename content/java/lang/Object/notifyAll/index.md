@@ -5,11 +5,13 @@ compat: java.lang.Object#notifyAll
 
 # notifyAll()
 
-唤醒**所有**在这个对象的监视器上 `wait` 的线程。与 `notify` 一样要求当前线程持有该对象的锁。
-
 ```java
 public final native void notifyAll()
 ```
+
+## 描述
+
+唤醒**所有**在这个对象的监视器上 `wait` 的线程。与 `notify` 一样要求当前线程持有该对象的锁。
 
 多个等待者时，`notifyAll` 让它们全部醒来重新竞争，不会漏掉任何「本该被选中」的线程：
 

@@ -5,11 +5,13 @@ compat: java.util.TimeZone#inDaylightTime
 
 # inDaylightTime()
 
-`TimeZone` 的 **`inDaylightTime`** 判断给定的时刻在当前时区是否处于夏令时中。
-
 ```java
 public abstract boolean inDaylightTime(java.util.Date date)
 ```
+
+## 描述
+
+`TimeZone` 的 **`inDaylightTime`** 判断给定的时刻在当前时区是否处于夏令时中。
 
 它是抽象方法，由子类按自己的规则实现。对 `America/Los_Angeles` 来说，夏季的某个时刻返回 `true`，冬季返回 `false`；不实行夏令时的时区（如 `Asia/Shanghai`、`UTC`）任何时刻都返回 `false`。
 

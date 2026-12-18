@@ -5,11 +5,13 @@ compat: java.util.HashMap#size
 
 # size()
 
-`HashMap` 的 **`size`** 返回这个 map 中键值映射的数量。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`HashMap` 的 **`size`** 返回这个 map 中键值映射的数量。
 
 计数的是实际存在的映射条目数，而不是底层哈希桶的容量。同一个键重复 `put` 只覆盖旧值，数量不变；键或值为 `null` 的条目同样计数。`size()` 为 0 等价于 {{Jref java.util.HashMap#isEmpty}} 返回 `true`。map 中的条目数理论上可以超过 `Integer.MAX_VALUE` 的边界情形，但实际容量受内存限制，返回值始终是当前条目数。
 

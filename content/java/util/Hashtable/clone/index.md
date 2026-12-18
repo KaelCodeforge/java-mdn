@@ -5,11 +5,13 @@ compat: java.util.Hashtable#clone
 
 # clone()
 
-`Hashtable` 的 **`clone()`** 方法创建此哈希表的浅拷贝：哈希表自身的结构（桶数组与条目链）全部复制，但键和值对象本身不会被克隆。这是一个相对昂贵的操作。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`Hashtable` 的 **`clone()`** 方法创建此哈希表的浅拷贝：哈希表自身的结构（桶数组与条目链）全部复制，但键和值对象本身不会被克隆。这是一个相对昂贵的操作。
 
 ## 返回值
 

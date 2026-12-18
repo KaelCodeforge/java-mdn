@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#LongSummaryStatistics
 
 # LongSummaryStatistics(...)
 
-`LongSummaryStatistics` 的构造器：创建一个空的统计对象，计数与总和为 `0`，最小值初始为 `Long.MAX_VALUE`，最大值初始为 `Long.MIN_VALUE`，平均值初始为 `0.0`。
-
 ```java
 public LongSummaryStatistics()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的构造器：创建一个空的统计对象，计数与总和为 `0`，最小值初始为 `Long.MAX_VALUE`，最大值初始为 `Long.MIN_VALUE`，平均值初始为 `0.0`。
 
 新建的实例还没有收录任何值，适合作为起点，再用 `accept` 逐个累积，或用 `combine` 合并别的统计对象。
 

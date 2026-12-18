@@ -5,13 +5,13 @@ compat: java.util.TreeSet#clear
 
 # clear()
 
-`TreeSet` 的 **`clear`** 移除集合中的全部元素；调用返回后集合为空。
-
 ```java
 public void clear()
 ```
 
-## 说明
+## 描述
+
+`TreeSet` 的 **`clear`** 移除集合中的全部元素；调用返回后集合为空。
 
 清空后 `size()` 为 0、`isEmpty()` 返回 `true`，集合本身仍可继续使用，比较器等设置保持不变。
 

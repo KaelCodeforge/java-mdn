@@ -5,11 +5,13 @@ compat: java.util.Deque#size
 
 # size()
 
-`Deque` 的 **`size`** 返回这个双端队列当前包含的元素个数，没有元素时返回 `0`。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+`Deque` 的 **`size`** 返回这个双端队列当前包含的元素个数，没有元素时返回 `0`。
 
 从两端插入或删除元素都会相应地增加或减少 `size`；重复元素按各自占一个名额计数。要判断队列是否为空，用 `isEmpty()` 或 `size() == 0` 都可以。
 

@@ -5,11 +5,13 @@ compat: java.util.Hashtable#keySet
 
 # keySet()
 
-`Hashtable` 的 **`keySet()`** 方法返回此映射中键的 `Set` 视图。这个集合由映射支持：对映射的修改会反映到集合中，反之亦然。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+`Hashtable` 的 **`keySet()`** 方法返回此映射中键的 `Set` 视图。这个集合由映射支持：对映射的修改会反映到集合中，反之亦然。
 
 在迭代集合的过程中修改映射（除非通过迭代器自己的 `remove` 操作），迭代结果是未定义的。集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，这些操作会删除映射中对应的条目；不支持 `add` 或 `addAll` 操作。
 

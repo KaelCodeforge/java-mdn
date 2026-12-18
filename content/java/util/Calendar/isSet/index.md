@@ -5,11 +5,13 @@ compat: java.util.Calendar#isSet
 
 # isSet
 
-受保护的 `boolean[]` 字段，用来标记每个日历字段是否已经被设置。新建的日历对象没有任何字段被设置；一旦调用过会生成字段值的方法（例如 {{Jref java.util.Calendar#get}}），之后所有字段都保持已设置状态。数组长度为 {{Jref java.util.Calendar#FIELD_COUNT}}，下标与字段编号对应，范围从 `ERA` 到 `DST_OFFSET`。
-
 ```java
 protected boolean[] isSet
 ```
+
+## 描述
+
+受保护的 `boolean[]` 字段，用来标记每个日历字段是否已经被设置。新建的日历对象没有任何字段被设置；一旦调用过会生成字段值的方法（例如 {{Jref java.util.Calendar#get}}），之后所有字段都保持已设置状态。数组长度为 {{Jref java.util.Calendar#FIELD_COUNT}}，下标与字段编号对应，范围从 `ERA` 到 `DST_OFFSET`。
 
 ## 字段值
 

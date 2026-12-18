@@ -5,11 +5,13 @@ compat: java.util.LinkedList#removeFirst
 
 # removeFirst()
 
-移除并返回列表的第一个元素。与 `poll()` / `pollFirst()` 不同，**列表为空时它抛异常**而不是返回 `null`。
-
 ```java
 public E removeFirst()
 ```
+
+## 描述
+
+移除并返回列表的第一个元素。与 `poll()` / `pollFirst()` 不同，**列表为空时它抛异常**而不是返回 `null`。
 
 它实现 `Deque.removeFirst` 的语义，`pop()` 和无参的 `remove()` 最终都调用它。如果需要空列表时安全返回 `null`，改用 `poll()` 或 `pollFirst()`。
 

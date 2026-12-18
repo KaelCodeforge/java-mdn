@@ -5,12 +5,14 @@ compat: java.util.Locale#filterTags
 
 # filterTags()
 
-按 RFC 4647 的 **basic filtering**（基本过滤）机制，从一组语言标签字符串中筛出匹配用户语言优先级列表的项，按优先级或权重降序返回。两参重载等价于三参传 `FilteringMode.AUTOSELECT_FILTERING`。
-
 ```java
 public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags)
 public static List<String> filterTags(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags, java.util.Locale.FilteringMode mode)
 ```
+
+## 描述
+
+按 RFC 4647 的 **basic filtering**（基本过滤）机制，从一组语言标签字符串中筛出匹配用户语言优先级列表的项，按优先级或权重降序返回。两参重载等价于三参传 `FilteringMode.AUTOSELECT_FILTERING`。
 
 与 {{Jref java.util.Locale#filter}} 的流程相同，区别是候选集合直接是 BCP 47 标签字符串（如 `"en-US"`、`"zh-CN"`），返回的也是字符串列表，省去构造 `Locale` 的开销。返回的标签是规范化后的小写形式，例如输入的 `"en-US"` 会以 `"en-us"` 出现在结果里。
 

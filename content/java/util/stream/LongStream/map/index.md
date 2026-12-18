@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#map
 
 # map()
 
-`map` 返回一个新的流，其元素是把给定函数 `mapper` 逐个应用到当前流元素上得到的结果。这是一个中间操作：调用时不会立即执行，遇到终结操作时才会沿流水线消费元素。
-
 ```java
 public abstract LongStream map(java.util.function.LongUnaryOperator mapper)
 ```
+
+## 描述
+
+`map` 返回一个新的流，其元素是把给定函数 `mapper` 逐个应用到当前流元素上得到的结果。这是一个中间操作：调用时不会立即执行，遇到终结操作时才会沿流水线消费元素。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.Locale#PRC
 
 # PRC
 
-`Locale.PRC` 是表示中国大陆（People's Republic of China）的区域常量，相当于 `new Locale("zh", "CN")`：语言为 `zh`，国家为 `CN`，`toString()` 得到 `zh_CN`。
-
 ```java
 public static final Locale PRC
 ```
+
+## 描述
+
+`Locale.PRC` 是表示中国大陆（People's Republic of China）的区域常量，相当于 `new Locale("zh", "CN")`：语言为 `zh`，国家为 `CN`，`toString()` 得到 `zh_CN`。
 
 它是“国家”类常量，与 {{Jref java.util.Locale#CHINA}}、{{Jref java.util.Locale#SIMPLIFIED_CHINESE}} 表示同一个区域（`zh_CN`），两者可以互换。
 

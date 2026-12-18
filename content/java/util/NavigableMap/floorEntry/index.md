@@ -5,11 +5,15 @@ compat: java.util.NavigableMap#floorEntry
 
 # floorEntry()
 
-`NavigableMap` 的 **`floorEntry`** 返回与「小于或等于给定键的最大键」关联的键值对条目；没有这样的键时返回 `null`。
-
 ```java
 public abstract Map.Entry<K, V> floorEntry(K key)
 ```
+
+## 描述
+
+`NavigableMap` 的 **`floorEntry`** 返回与「小于或等于给定键的最大键」关联的键值对条目；没有这样的键时返回 `null`。
+
+条目是映射在产生那一刻的快照，通常不支持 `Entry.setValue`；要修改映射请直接调用 `put`。
 
 ## 参数
 
@@ -17,11 +21,10 @@ public abstract Map.Entry<K, V> floorEntry(K key)
 <dt><code>key</code></dt>
 <dd>搜索目标键。它不必存在于 map 中，方法按 map 的排序规则向下查找。</dd>
 </dl>
+
 ## 返回值
 
 返回键 `<= key` 的最大键对应的 `Map.Entry<K, V>`；没有这样的键时返回 `null`。键恰好等于 `key` 时返回该键自己的条目。
-
-条目是映射在产生那一刻的快照，通常不支持 `Entry.setValue`；要修改映射请直接调用 `put`。
 
 ## 异常
 
@@ -29,6 +32,7 @@ public abstract Map.Entry<K, V> floorEntry(K key)
 |---|---|
 | 指定的键无法与 map 中的键比较 | `ClassCastException` |
 | 指定的键为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
+
 ## 示例
 
 <!-- doctest java/util/NavigableMap/NavigableMapJob059.java#floorEntry -->

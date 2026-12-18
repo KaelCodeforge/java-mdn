@@ -5,11 +5,13 @@ compat: java.util.Locale#UK
 
 # UK
 
-`Locale.UK` 是**英国英语**区域的常量，等价于 `new Locale("en", "GB")`，toString 为 `en_GB`。注意国家代码是 ISO 3166 的 `GB`，不是 `UK`。
-
 ```java
 public static final Locale UK
 ```
+
+## 描述
+
+`Locale.UK` 是**英国英语**区域的常量，等价于 `new Locale("en", "GB")`，toString 为 `en_GB`。注意国家代码是 ISO 3166 的 `GB`，不是 `UK`。
 
 ## 字段值
 

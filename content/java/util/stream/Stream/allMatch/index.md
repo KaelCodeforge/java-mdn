@@ -5,11 +5,15 @@ compat: java.util.stream.Stream#allMatch
 
 # allMatch()
 
-`Stream` 的 **`allMatch`** 判断流中的所有元素是否都匹配给定的谓词，是短路终端操作：一旦遇到不匹配的元素就立即返回 `false`，不必求值剩余元素。流为空时返回 `true`（全称判断空真），并且完全不调用谓词。
-
 ```java
 public abstract boolean allMatch(java.util.function.Predicate<? super T> predicate)
 ```
+
+## 描述
+
+`Stream` 的 **`allMatch`** 判断流中的所有元素是否都匹配给定的谓词，是短路终端操作：一旦遇到不匹配的元素就立即返回 `false`，不必求值剩余元素。流为空时返回 `true`（全称判断空真），并且完全不调用谓词。
+
+由于是短路操作，谓词可能只对一部分元素求值。这个操作求值的是谓词在元素上的全称量词（对所有 x 都有 P(x)）。谓词抛出的异常会原样传给调用方。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract boolean allMatch(java.util.function.Predicate<? super T> predica
 ## 返回值
 
 返回 `boolean`：所有元素都匹配时返回 `true`，存在不匹配元素时返回 `false`；流为空时返回 `true`。
-
-由于是短路操作，谓词可能只对一部分元素求值。这个操作求值的是谓词在元素上的全称量词（对所有 x 都有 P(x)）。谓词抛出的异常会原样传给调用方。
 
 ## 异常
 

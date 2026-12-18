@@ -5,11 +5,15 @@ compat: java.util.function.Function#andThen
 
 # andThen()
 
-返回一个组合函数：先对输入应用当前函数，再把结果交给传入的函数 `after` 计算。
-
 ```java
 public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V> after)
 ```
+
+## 描述
+
+返回一个组合函数：先对输入应用当前函数，再把结果交给传入的函数 `after` 计算。对输入 `t`，组合函数的结果等价于 `after.apply(apply(t))`：先算当前函数，再算传入的 `after`。
+
+求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果当前函数抛了异常，`after` 不会被调用。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public Function<T, V> andThen(java.util.function.Function<? super R, ? extends V
 
 ## 返回值
 
-返回一个**新的** `Function<T, V>`，当前函数和 `after` 本身都不受影响。返回的函数类型参数从 `R` 变成了 `V`：输入仍是 `T`，输出是 `after` 的结果类型 `V`。对输入 `t`，组合函数的结果等价于 `after.apply(apply(t))`：先算当前函数，再算传入的 `after`。
-
-求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果当前函数抛了异常，`after` 不会被调用。
+返回一个**新的** `Function<T, V>`，当前函数和 `after` 本身都不受影响。返回的函数输入仍是 `T`，输出变成 `after` 的结果类型 `V`（类型参数从 `R` 变为 `V`）。
 
 ## 异常
 

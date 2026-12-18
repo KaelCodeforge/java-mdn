@@ -5,11 +5,13 @@ compat: java.util.Collections#singletonList
 
 # singletonList()
 
-`Collections.singletonList` 返回一个**不可变列表**，其中只包含指定的那一个对象。返回的列表可序列化。
-
 ```java
 public static List<T> singletonList(T value)
 ```
+
+## 描述
+
+`Collections.singletonList` 返回一个**不可变列表**，其中只包含指定的那一个对象。返回的列表可序列化。
 
 ## 参数
 

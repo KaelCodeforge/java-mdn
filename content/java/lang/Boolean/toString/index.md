@@ -5,12 +5,16 @@ compat: java.lang.Boolean#toString
 
 # toString()
 
-`toString` 返回布尔值的字符串表示：`true` 对应 `"true"`，`false` 对应 `"false"`。无参实例方法表示当前对象的值（字符串拼接时会被隐式调用）；静态重载直接转换指定的基本类型 `boolean`，同样返回 `"true"` 或 `"false"`，结果不加引号。
-
 ```java
 public String toString()
 public static String toString(boolean value)
 ```
+
+## 描述
+
+`toString` 返回布尔值的字符串表示：`true` 对应 `"true"`，`false` 对应 `"false"`。无参实例方法表示当前对象的值（字符串拼接时会被隐式调用），等价于 `Boolean.toString(booleanValue())`；静态重载直接转换指定的基本类型 `boolean`，同样返回 `"true"` 或 `"false"`，结果不加引号。
+
+两个重载对同一个布尔值返回相同内容的字符串。
 
 ## 参数
 
@@ -21,7 +25,7 @@ public static String toString(boolean value)
 
 ## 返回值
 
-返回 `String`：值为 `true` 时返回字符串 `"true"`，否则返回字符串 `"false"`。两个重载对同一个布尔值返回相同内容的字符串；实例方法等价于 `Boolean.toString(booleanValue())`。
+返回 `String`：值为 `true` 时返回字符串 `"true"`，否则返回字符串 `"false"`。
 
 ## 示例
 

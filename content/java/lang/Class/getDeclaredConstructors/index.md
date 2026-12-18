@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredConstructors
 
 # getDeclaredConstructors()
 
-`Class` 的 **`getDeclaredConstructors()`** 方法返回一个数组，包含反射当前 `Class` 所代表类声明的所有构造器的 `Constructor` 对象。
-
 ```java
 public Constructor<?>[] getDeclaredConstructors()
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredConstructors()`** 方法返回一个数组，包含反射当前 `Class` 所代表类声明的所有构造器的 `Constructor` 对象。
 
 这里包括 `public`、`protected`、包级访问和 `private` 构造器。返回数组的元素不排序，也不按任何特定顺序排列。如果类有默认构造器，它也会包含在返回数组中。如果当前 `Class` 表示接口、基本类型、数组类或 `void`，返回长度为 0 的数组。
 

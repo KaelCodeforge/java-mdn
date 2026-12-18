@@ -5,15 +5,17 @@ compat: java.util.ArrayList#trimToSize
 
 # trimToSize()
 
-`ArrayList` 的 **`trimToSize`** 把底层数组缩到刚好装下现有元素，把预留的空位还给内存。
-
 ```java
 public void trimToSize()
 ```
 
+## 描述
+
+`ArrayList` 的 **`trimToSize`** 把底层数组缩到刚好装下现有元素，把预留的空位还给内存。
+
 它只动容量，不动内容：`size()` 和元素顺序完全不变，只是「还能再放几个而不扩容」变成 0。下一次 `add` 会重新触发扩容。
 
-## 什么时候用
+### 什么时候用
 
 | 场景 | 说明 |
 |---|---|

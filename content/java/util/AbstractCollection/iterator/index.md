@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#iterator
 
 # iterator()
 
-返回一个遍历本集合元素的迭代器。这是 `AbstractCollection` 的**抽象方法**：子类必须实现它，否则子类本身也得声明为 `abstract`。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
+
+## 描述
+
+返回一个遍历本集合元素的迭代器。这是 `AbstractCollection` 的**抽象方法**：子类必须实现它，否则子类本身也得声明为 `abstract`。
 
 `AbstractCollection` 的其余默认实现几乎全靠这个迭代器工作：`contains`、`remove`、`clear`、`removeAll`、`retainAll`、`toArray`、`toString` 都在内部调用 `iterator()`。实现只读集合时，这个迭代器必须实现 `hasNext` 和 `next`；实现可修改集合时，迭代器还必须实现 `remove`，否则 `clear`、`remove` 等默认方法在真正需要删除元素时会抛 `UnsupportedOperationException`。
 

@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#clear
 
 # clear()
 
-移除这个 map 中的所有键值映射。方法返回后 map 为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+移除这个 map 中的所有键值映射。方法返回后 map 为空。
 
 ## 返回值
 

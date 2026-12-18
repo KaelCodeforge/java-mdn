@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#clear
 
 # clear()
 
-`PriorityQueue` 的 **`clear`** 移除队列中的所有元素，调用返回后队列为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`clear`** 移除队列中的所有元素，调用返回后队列为空。
 
 它把底层数组里的元素引用逐个清空并将大小归零，适合在复用队列前一次性重置状态。
 

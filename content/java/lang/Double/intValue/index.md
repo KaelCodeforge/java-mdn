@@ -5,11 +5,13 @@ compat: java.lang.Double#intValue
 
 # intValue()
 
-把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `int`，效果等同于 `(int) value`：向零舍入丢弃小数部分，并且做饱和截断而不是回绕。
-
 ```java
 public int intValue()
 ```
+
+## 描述
+
+把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `int`，效果等同于 `(int) value`：向零舍入丢弃小数部分，并且做饱和截断而不是回绕。
 
 转换规则（Java 语言规范中的窄化基本类型转换）：
 

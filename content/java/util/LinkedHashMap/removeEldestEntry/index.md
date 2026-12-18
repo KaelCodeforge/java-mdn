@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#removeEldestEntry
 
 # removeEldestEntry()
 
-`LinkedHashMap` 的 **`removeEldestEntry`** 决定 map 是否应当移除最旧的条目。`put` 和 `putAll` 在插入新条目之后会调用本方法，给实现者提供一个在每次新增时淘汰最旧条目的机会。该策略适合把 map 当作缓存使用：允许 map 删除陈旧条目以减少内存占用。
-
 ```java
 protected boolean removeEldestEntry(java.util.Map.Entry<K, V> eldest)
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`removeEldestEntry`** 决定 map 是否应当移除最旧的条目。`put` 和 `putAll` 在插入新条目之后会调用本方法，给实现者提供一个在每次新增时淘汰最旧条目的机会。该策略适合把 map 当作缓存使用：允许 map 删除陈旧条目以减少内存占用。
 
 本方法是 `protected` 的，默认实现只返回 `false`（因此 map 表现得像普通映射，永远不会移除最旧的元素），需要自定义淘汰策略时在子类中重写它。典型用法是限制 map 的大小：
 

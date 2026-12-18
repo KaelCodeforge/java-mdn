@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#getMax
 
 # getMax()
 
-`IntSummaryStatistics` 的 **`getMax`** 返回已记录数值中的最大值；如果还没有记录任何值，返回 `Integer.MIN_VALUE`。
-
 ```java
 public final int getMax()
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`getMax`** 返回已记录数值中的最大值；如果还没有记录任何值，返回 `Integer.MIN_VALUE`。
 
 `Integer.MIN_VALUE` 是空实例的哨兵初值，因为任何 `int` 值都大于等于它，第一个被记录的负值也能正常更新最大值。这意味着只看返回值**无法区分**「没有记录」和「确实记录过 `Integer.MIN_VALUE`」，需要区分时请结合 {{Jref java.util.IntSummaryStatistics#getCount}} 是否为 `0`。
 

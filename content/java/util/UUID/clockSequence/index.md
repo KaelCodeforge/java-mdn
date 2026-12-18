@@ -5,11 +5,13 @@ compat: java.util.UUID#clockSequence
 
 # clockSequence()
 
-返回与此 UUID 关联的时钟序列值。这个 14 位的时钟序列值由 UUID 的 `clock_seq` 字段构造而来，该字段用于在基于时间的 UUID 中保证时间上的唯一性。
-
 ```java
 public int clockSequence()
 ```
+
+## 描述
+
+返回与此 UUID 关联的时钟序列值。这个 14 位的时钟序列值由 UUID 的 `clock_seq` 字段构造而来，该字段用于在基于时间的 UUID 中保证时间上的唯一性。
 
 `clockSequence` 只在基于时间的 UUID（版本类型 1）中有意义。如果这个 UUID 不是基于时间的 UUID，这个方法会抛出 `UnsupportedOperationException`。
 

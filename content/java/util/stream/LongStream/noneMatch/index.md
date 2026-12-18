@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#noneMatch
 
 # noneMatch()
 
-`noneMatch` 返回本流是否没有任何元素匹配给定谓词。它不一定对所有元素都求值：只要有一个元素匹配就可以立即得出 `false`（短路）。如果流为空则返回 `true`，且不会调用谓词。它是短路终结操作，等价于对谓词的否定做全称量化。
-
 ```java
 public abstract boolean noneMatch(java.util.function.LongPredicate predicate)
 ```
+
+## 描述
+
+`noneMatch` 返回本流是否没有任何元素匹配给定谓词。它不一定对所有元素都求值：只要有一个元素匹配就可以立即得出 `false`（短路）。如果流为空则返回 `true`，且不会调用谓词。它是短路终结操作，等价于对谓词的否定做全称量化。
 
 ## 参数
 

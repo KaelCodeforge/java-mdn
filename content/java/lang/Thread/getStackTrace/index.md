@@ -5,17 +5,19 @@ compat: java.lang.Thread#getStackTrace
 
 # getStackTrace()
 
-`Thread` 的实例方法 **`getStackTrace()`** 返回表示这个线程调用栈转储的 `StackTraceElement` 数组。
-
 ```java
 public StackTraceElement[] getStackTrace()
 ```
 
+## 描述
+
+`Thread` 的实例方法 **`getStackTrace()`** 返回表示这个线程调用栈转储的 `StackTraceElement` 数组。
+
+如果安装了安全管理器，而且这个线程不是当前线程，取得栈之前会以 `RuntimePermission("getStackTrace")` 权限调用安全管理器的 `checkPermission`，可能抛出 `SecurityException`。某些虚拟机在特定情况下可能省略一个或多个栈帧。
+
 ## 返回值
 
 返回 `StackTraceElement[]`，每个元素代表一个栈帧，不会返回 `null`。以下情况返回长度为 `0` 的数组：这个线程尚未启动、已经启动但还未被系统调度运行、已经终止，或者虚拟机没有它的栈信息。数组非空时，**第一个元素代表栈顶**，也就是序列中最近的一次方法调用；最后一个元素代表栈底，也就是最早的一次调用。
-
-如果安装了安全管理器，而且这个线程不是当前线程，取得栈之前会以 `RuntimePermission("getStackTrace")` 权限调用安全管理器的 `checkPermission`。某些虚拟机在特定情况下可能省略一个或多个栈帧；极端情况下，没有任何栈信息的虚拟机允许返回长度为 0 的数组。
 
 ## 异常
 

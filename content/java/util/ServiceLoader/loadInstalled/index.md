@@ -5,11 +5,13 @@ compat: java.util.ServiceLoader#loadInstalled
 
 # loadInstalled()
 
-`loadInstalled` 为给定服务类型创建一个使用**扩展类加载器**的服务加载器，只查找已安装到当前虚拟机中的提供者。
-
 ```java
 public static ServiceLoader<S> loadInstalled(Class<S> service)
 ```
+
+## 描述
+
+`loadInstalled` 为给定服务类型创建一个使用**扩展类加载器**的服务加载器，只查找已安装到当前虚拟机中的提供者。
 
 它会找到扩展类加载器（记作 `extClassLoader`），然后返回 `ServiceLoader.load(service, extClassLoader)`。如果找不到扩展类加载器，就用系统类加载器；如果没有系统类加载器，就用引导类加载器。这个方法是给「只想要已安装提供者」的场景设计的：结果只会发现和加载已安装到当前 Java 虚拟机里的提供者，应用类路径上的提供者会被忽略。
 

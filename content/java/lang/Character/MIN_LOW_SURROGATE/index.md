@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_LOW_SURROGATE
 
 # MIN_LOW_SURROGATE
 
-`Character` 的 **`MIN_LOW_SURROGATE`** 常量是 UTF-16 编码中低代理码元（low-surrogate code unit，也叫 trailing-surrogate）的最小值，固定为 `'\uDC00'`。
-
 ```java
 public static final char MIN_LOW_SURROGATE
 ```
+
+## 描述
+
+`Character` 的 **`MIN_LOW_SURROGATE`** 常量是 UTF-16 编码中低代理码元（low-surrogate code unit，也叫 trailing-surrogate）的最小值，固定为 `'\uDC00'`。
 
 ## 字段值
 

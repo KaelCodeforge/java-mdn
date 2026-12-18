@@ -5,12 +5,19 @@ compat: java.lang.Boolean#constructors
 
 # Boolean(...)
 
-`Boolean` 有两个公开构造器：`Boolean(boolean)` 把基本类型 `boolean` 值包装成一个对象，`Boolean(String)` 先用 `parseBoolean` 的规则解析字符串，再把结果包装成对象。官方 javadoc 提醒：除非确实需要一个全新的实例，否则应优先使用静态工厂 `valueOf`，它通常能带来显著更好的时间和空间性能。
-
 ```java
 public Boolean(String string)
 public Boolean(boolean value)
 ```
+
+## 描述
+
+`Boolean` 有两个公开构造器：
+
+- `Boolean(boolean value)`：把基本类型 `boolean` 值包装成一个对象。
+- `Boolean(String string)`：先用 `parseBoolean` 的规则解析字符串，再把结果包装成对象。
+
+官方 javadoc 提醒：除非确实需要一个全新的实例，否则应优先使用静态工厂 `valueOf`，它通常能带来显著更好的时间和空间性能。
 
 ## 参数
 

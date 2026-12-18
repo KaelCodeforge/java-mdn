@@ -5,11 +5,13 @@ compat: java.util.TreeSet#lower
 
 # lower()
 
-`TreeSet` 的 **`lower`** 返回集合中**严格小于**给定元素的最大元素；集合里没有这样的元素时返回 `null`。与 `floor` 的区别是它不接受相等：给定的值本身就在集合里时，`lower` 也不会返回它。它只查找，不修改集合。
-
 ```java
 public E lower(E element)
 ```
+
+## 描述
+
+`TreeSet` 的 **`lower`** 返回集合中**严格小于**给定元素的最大元素；集合里没有这样的元素时返回 `null`。与 `floor` 的区别是它不接受相等：给定的值本身就在集合里时，`lower` 也不会返回它。它只查找，不修改集合。
 
 ## 参数
 

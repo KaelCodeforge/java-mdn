@@ -5,11 +5,13 @@ compat: java.util.Deque#addLast
 
 # addLast()
 
-`Deque` 的 **`addLast`** 把指定元素插入双端队列的**尾部（末端）**；如果当前空间足够就立即加入，否则抛 `IllegalStateException`。它与 {{Jref java.util.Deque#add}} 完全等价。
-
 ```java
 public abstract void addLast(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`addLast`** 把指定元素插入双端队列的**尾部（末端）**；如果当前空间足够就立即加入，否则抛 `IllegalStateException`。它与 {{Jref java.util.Deque#add}} 完全等价。
 
 容量受限时优先用 {{Jref java.util.Deque#offerLast}}。要和队列语义对齐：`add` 加在尾部、从头部取，就是先进先出。
 

@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#summaryStatistics
 
 # summaryStatistics()
 
-`IntStream` 的 **`summaryStatistics()`** 遍历一次流，收集元素个数、总和、最小值、最大值和平均值，打包成一个 `IntSummaryStatistics` 返回。它是**终端操作**，是规约的一种特例。
-
 ```java
 public abstract IntSummaryStatistics summaryStatistics()
 ```
+
+## 描述
+
+`IntStream` 的 **`summaryStatistics()`** 遍历一次流，收集元素个数、总和、最小值、最大值和平均值，打包成一个 `IntSummaryStatistics` 返回。它是**终端操作**，是规约的一种特例。
+
+取最值和平均值前先用 `getCount() == 0` 判断更稳妥。统计对象还可以用 `accept` / `combine` 继续累积其他值或在并行规约时合并。
 
 ## 返回值
 
@@ -23,7 +27,7 @@ public abstract IntSummaryStatistics summaryStatistics()
 | `getMax()` | 最大值 | `Integer.MIN_VALUE` |
 | `getAverage()` | 平均值（`double`） | `0.0` |
 
-空流并不会返回空 Optional，而是返回一个计数为 0 的统计对象，取最值和平均值前先用 `getCount() == 0` 判断更稳妥。统计对象还可以用 `accept` / `combine` 继续累积其他值或在并行规约时合并。
+空流并不会返回空 Optional，而是返回一个计数为 0 的统计对象。
 
 ## 示例
 

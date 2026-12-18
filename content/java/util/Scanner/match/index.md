@@ -5,11 +5,13 @@ compat: java.util.Scanner#match
 
 # match()
 
-`Scanner` 的 **`match`** 返回扫描器最近一次扫描操作产生的匹配结果 `MatchResult`。
-
 ```java
 public MatchResult match()
 ```
+
+## 描述
+
+`Scanner` 的 **`match`** 返回扫描器最近一次扫描操作产生的匹配结果 `MatchResult`。
 
 如果没有执行过匹配，或者最近一次匹配没有成功，会抛出 `IllegalStateException`。各种 `next` 方法在正常完成而没有抛异常时会留下匹配结果：例如调用 `nextInt` 成功返回后，`match()` 返回对 `Integer` 正则表达式搜索的匹配结果；`findInLine`、`findWithinHorizon`、`skip` 成功时也会留下匹配结果。
 

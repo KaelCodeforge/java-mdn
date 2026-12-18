@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#StackTraceElement
 
 # StackTraceElement(...)
 
-`StackTraceElement` 的构造器根据给定的类名、方法名、文件名和行号创建一个表示指定执行点的栈帧元素，通常用于手工构造或替换栈追踪条目。
-
 ```java
 public StackTraceElement(String declaringClass, String methodName, String fileName, int lineNumber)
 ```
+
+## 描述
+
+`StackTraceElement` 的构造器根据给定的类名、方法名、文件名和行号创建一个表示指定执行点的栈帧元素，通常用于手工构造或替换栈追踪条目。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.Random#nextGaussian
 
 # nextGaussian()
 
-`Random` 的 **`nextGaussian`** 返回下一个伪随机、高斯（「正态」）分布的 `double` 值，均值为 `0.0`、标准差为 `1.0`。
-
 ```java
 public double nextGaussian()
 ```
+
+## 描述
+
+`Random` 的 **`nextGaussian`** 返回下一个伪随机、高斯（「正态」）分布的 `double` 值，均值为 `0.0`、标准差为 `1.0`。
 
 `nextGaussian` 的一般约定是：从均值 `0.0`、标准差 `1.0` 的（近似）标准正态分布中选出一个 `double` 值并返回。
 

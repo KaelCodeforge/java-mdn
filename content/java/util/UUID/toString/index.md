@@ -5,11 +5,13 @@ compat: java.util.UUID#toString
 
 # toString()
 
-返回表示这个 UUID 的 `String` 对象。UUID 的字符串表示由下面的 BNF 描述：
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回表示这个 UUID 的 `String` 对象。UUID 的字符串表示由下面的 BNF 描述：
 
 ```text
 UUID                   = <time_low> "-" <time_mid> "-"

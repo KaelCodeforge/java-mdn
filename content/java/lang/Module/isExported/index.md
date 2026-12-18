@@ -5,12 +5,14 @@ compat: java.lang.Module#isExported
 
 # isExported()
 
-`Module` 的 **`isExported`** 判断本模块是否导出指定包，有两个重载：单参数版本检查是否**无条件**导出，双参数版本检查是否至少导出给指定模块。
-
 ```java
 public boolean isExported(String pn)
 public boolean isExported(String pn, Module other)
 ```
+
+## 描述
+
+`Module` 的 **`isExported`** 判断本模块是否导出指定包，有两个重载：单参数版本检查是否**无条件**导出，双参数版本检查是否至少导出给指定模块。
 
 - `isExported(String pn)`：本模块无条件导出该包时返回 `true`。在未命名模块上调用总是返回 `true`。无条件开放的包在运行期被视为无条件导出，所以对这样的包也返回 `true`。
 - `isExported(String pn, Module other)`：本模块至少把该包导出给 `other` 时返回 `true`。如果测试的是本模块里的包是否导出给自身，返回 `true`。在未命名模块上调用总是返回 `true`。对 `other` 开放的包在运行期被视为导出给 `other`，所以也返回 `true`。

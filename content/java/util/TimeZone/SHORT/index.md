@@ -5,11 +5,13 @@ compat: java.util.TimeZone#SHORT
 
 # SHORT
 
-`TimeZone` 的 **`SHORT`** 是传给 {{Jref java.util.TimeZone#getDisplayName}} 的样式常量，表示"短名称"（缩写），例如 `PST`；与之相对的是表示完整名称的 {{Jref java.util.TimeZone#LONG}}。
-
 ```java
 public static final int SHORT
 ```
+
+## 描述
+
+`TimeZone` 的 **`SHORT`** 是传给 {{Jref java.util.TimeZone#getDisplayName}} 的样式常量，表示"短名称"（缩写），例如 `PST`；与之相对的是表示完整名称的 {{Jref java.util.TimeZone#LONG}}。
 
 ## 字段值
 

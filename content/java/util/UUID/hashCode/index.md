@@ -5,11 +5,13 @@ compat: java.util.UUID#hashCode
 
 # hashCode()
 
-返回这个 UUID 的哈希码。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回这个 UUID 的哈希码。
 
 当前实现先把高 64 位与低 64 位异或（`hilo = mostSigBits ^ leastSigBits`），再把结果的低 32 位与其高 32 位异或作为 `int` 返回。因此相等的 UUID 哈希值必然相同，全零 UUID 的哈希码是 0。
 

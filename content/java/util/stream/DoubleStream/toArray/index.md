@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#toArray
 
 # toArray()
 
-`DoubleStream` 的 **`toArray`** 返回一个包含流中全部元素的 `double[]` 数组。
-
 ```java
 public abstract double[] toArray()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`toArray`** 返回一个包含流中全部元素的 `double[]` 数组。
 
 这是**终止操作**（terminal operation）。调用后流即被消费，不能再执行其他流操作。返回的是新分配的数组，修改它不会影响流本身或其它数据；元素按流的遍历顺序依次放入数组中。
 

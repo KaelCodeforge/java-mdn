@@ -5,23 +5,15 @@ compat: java.lang.Thread#interrupt
 
 # interrupt()
 
-中断该线程。中断是一种协作式的停止信号：它不会强行杀死线程，而是设置线程的中断状态，并在某些阻塞点上让阻塞调用抛出 `InterruptedException`。
-
 ```java
 public void interrupt()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
+中断该线程。中断是一种协作式的停止信号：它不会强行杀死线程，而是设置线程的中断状态，并在某些阻塞点上让阻塞调用抛出 `InterruptedException`。
 
-## 异常
-
-| 情况 | 抛出的异常 |
-|---|---|
-| 当前线程无权修改该线程 | `SecurityException` |
-
-## 中断的效果
+### 中断的效果
 
 除了当前线程中断自身（总是允许）之外，调用本方法会先执行该线程的 `checkAccess`，可能抛出 `SecurityException`。随后按线程当时的状态产生不同效果：
 
@@ -33,6 +25,16 @@ public void interrupt()
 | 其他情况 | 线程的中断状态被置位 |
 
 对尚未存活或已经结束的线程调用 `interrupt` 不一定有任何效果。
+
+## 返回值
+
+没有返回值。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 当前线程无权修改该线程 | `SecurityException` |
 
 ## 示例
 

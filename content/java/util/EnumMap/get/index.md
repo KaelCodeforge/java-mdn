@@ -5,11 +5,13 @@ compat: java.util.EnumMap#get
 
 # get()
 
-`EnumMap` 的 **`get`** 返回指定键所映射的值；如果这张 map 没有该键的映射，返回 `null`。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+`EnumMap` 的 **`get`** 返回指定键所映射的值；如果这张 map 没有该键的映射，返回 `null`。
 
 键按引用相等（`key == k`）匹配，最多只有一个这样的映射。返回 `null` 并不一定表示键不存在，也可能是该键被显式映射到了 `null`，需要区分时用 {{Jref java.util.EnumMap#containsKey}}。传 `null` 或者不属于本表键类型的枚举常量时，不会抛异常，直接返回 `null`。
 

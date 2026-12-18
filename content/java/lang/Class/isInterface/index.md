@@ -5,11 +5,13 @@ compat: java.lang.Class#isInterface
 
 # isInterface()
 
-`Class` 的 `isInterface` 判断当前对象是否代表一个**接口类型**。注解类型（`@interface`）本质上是接口，所以它们也返回 `true`。
-
 ```java
 public boolean isInterface()
 ```
+
+## 描述
+
+`Class` 的 `isInterface` 判断当前对象是否代表一个**接口类型**。注解类型（`@interface`）本质上是接口，所以它们也返回 `true`。
 
 ## 返回值
 

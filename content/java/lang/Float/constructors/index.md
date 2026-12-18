@@ -5,13 +5,15 @@ compat: java.lang.Float#constructors
 
 # Float(...)
 
-`Float` 的构造器重载组，共 3 个：用 `float` 值、`double` 值或字符串创建 `Float` 对象。新代码里装箱通常优先用 `Float.valueOf`，而不是直接 `new`。
-
 ```java
 public Float(String string)
 public Float(double value)
 public Float(float value)
 ```
+
+## 描述
+
+`Float` 的构造器重载组，共 3 个：用 `float` 值、`double` 值或字符串创建 `Float` 对象。新代码里装箱通常优先用 `Float.valueOf`，而不是直接 `new`。
 
 三个重载的行为分别是：
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#replaceAll
 
 # replaceAll()
 
-`LinkedHashMap` 的 **`replaceAll`** 用给定函数作用于每个条目，并用函数结果替换该条目的值，直到所有条目处理完毕或函数抛出异常为止；函数抛出的异常会原样传给调用方。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`replaceAll`** 用给定函数作用于每个条目，并用函数结果替换该条目的值，直到所有条目处理完毕或函数抛出异常为止；函数抛出的异常会原样传给调用方。
 
 `LinkedHashMap` 按自身的迭代顺序（插入顺序或访问顺序）逐个处理条目，与默认实现「遍历 `entrySet()` 并对每个条目调用 `entry.setValue(function.apply(key, value))`」效果相同。`LinkedHashMap` 允许 `null` 值，因此函数返回 `null` 是合法的，对应条目的值会被设为 `null`。函数不能为 `null`；处理过程中不能对 map 做结构性修改，否则会抛出 `ConcurrentModificationException`。
 

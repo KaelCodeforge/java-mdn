@@ -5,11 +5,13 @@ compat: java.util.AbstractList#removeRange
 
 # removeRange()
 
-`removeRange(int fromIndex, int toIndex)` 从此列表中删除索引在 `[fromIndex, toIndex)` 范围内的所有元素：包含 `fromIndex`，不包含 `toIndex`。后继元素向左移动（索引减小），列表长度减少 `toIndex - fromIndex` 个元素；如果 `toIndex == fromIndex`，这个操作没有任何效果。
-
 ```java
 protected void removeRange(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`removeRange(int fromIndex, int toIndex)` 从此列表中删除索引在 `[fromIndex, toIndex)` 范围内的所有元素：包含 `fromIndex`，不包含 `toIndex`。后继元素向左移动（索引减小），列表长度减少 `toIndex - fromIndex` 个元素；如果 `toIndex == fromIndex`，这个操作没有任何效果。
 
 这个方法由本列表及其子列表的 `clear()` 调用。重写它以利用列表内部的存储结构，可以**显著**提升 `clear` 的性能。
 

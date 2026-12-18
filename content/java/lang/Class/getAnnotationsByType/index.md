@@ -5,11 +5,13 @@ compat: java.lang.Class#getAnnotationsByType
 
 # getAnnotationsByType()
 
-`Class` 的 **`getAnnotationsByType(Class<A>)`** 方法返回与当前元素关联的指定类型的所有注解；如果没有任何该类型的注解，返回长度为 0 的数组。
-
 ```java
 public A[] getAnnotationsByType(Class<A> annotationClass)
 ```
+
+## 描述
+
+`Class` 的 **`getAnnotationsByType(Class<A>)`** 方法返回与当前元素关联的指定类型的所有注解；如果没有任何该类型的注解，返回长度为 0 的数组。
 
 它与 {{Jref java.lang.Class#getAnnotation}} 的区别在于：如果参数是可重复注解类型，本方法会“穿透”容器注解，找出一个或多个该类型的注解并展开返回。在 `Class` 上调用时，若当前类上没有直接找到，而参数类型是可继承的注解类型且父类非 `null`，还会到父类上继续查找。
 

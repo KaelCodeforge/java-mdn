@@ -5,11 +5,13 @@ compat: java.util.Vector#contains
 
 # contains()
 
-`Vector.contains(Object)` 判断这个 `Vector` 是否包含指定元素。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+`Vector.contains(Object)` 判断这个 `Vector` 是否包含指定元素。
 
 更正式地说，当且仅当 `Vector` 中至少存在一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。比较用的是元素自己的 `equals` 方法，线性扫描全部元素；`null` 也是合法的查找目标。
 

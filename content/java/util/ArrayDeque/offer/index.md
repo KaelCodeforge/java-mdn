@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#offer
 
 # offer()
 
-`ArrayDeque` 的 **`offer`** 把指定元素插入双端队列的末尾（队尾），等价于 `offerLast`。它是 `Queue` 接口约定的「尝试插入」方法：插入成功返回 `true`，失败返回 `false`（对于有容量限制的队列）。
-
 ```java
 public boolean offer(E element)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`offer`** 把指定元素插入双端队列的末尾（队尾），等价于 `offerLast`。它是 `Queue` 接口约定的「尝试插入」方法：插入成功返回 `true`，失败返回 `false`（对于有容量限制的队列）。
 
 `ArrayDeque` 容量不受限制，只要有元素就能插入，所以成功时总是返回 `true`，不会走「队列已满返回 `false`」的分支；唯一会失败的情况是传入 `null`，此时抛出 `NullPointerException`。
 

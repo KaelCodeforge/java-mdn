@@ -5,17 +5,19 @@ compat: java.util.OptionalInt#hashCode
 
 # hashCode()
 
-`OptionalInt` 的 **`hashCode`** 返回所持有值的哈希码；没有值时返回 `0`。
-
 ```java
 public int hashCode()
 ```
 
+## 描述
+
+`OptionalInt` 的 **`hashCode`** 返回所持有值的哈希码；没有值时返回 `0`。
+
+它与 {{Jref java.util.OptionalInt#equals}} 满足同一套约定：两个 `equals` 为 `true` 的实例哈希码一定相同。需要注意空实例的哈希码固定为 `0`，而持有 `0` 的实例哈希码也是 `0`，所以哈希值相同并不代表两个实例相等，判等仍然要用 `equals`。
+
 ## 返回值
 
 有值时返回 `Integer.hashCode(值)` 的结果，对这个范围来说就是值本身；空实例返回 `0`。
-
-它与 {{Jref java.util.OptionalInt#equals}} 满足同一套约定：两个 `equals` 为 `true` 的实例哈希码一定相同。需要注意空实例的哈希码固定为 `0`，而持有 `0` 的实例哈希码也是 `0`，所以哈希值相同并不代表两个实例相等，判等仍然要用 `equals`。
 
 ## 示例
 

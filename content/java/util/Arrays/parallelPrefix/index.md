@@ -5,14 +5,16 @@ compat: java.util.Arrays#parallelPrefix
 
 # parallelPrefix()
 
-`Arrays` 的 **`parallelPrefix`** 对数组做**原地前缀累积**：填完后每个位置是「从头到这里的累积值」。求前缀和是最典型的用法——`{1, 2, 3, 4}` 变成 `{1, 3, 6, 10}`。
-
 ```java
 public static void parallelPrefix(int[] array, IntBinaryOperator operation)
 public static void parallelPrefix(int[] array, int fromIndex, int toIndex, IntBinaryOperator operation)
 public static void parallelPrefix(T[] array, BinaryOperator<T> operation)
 public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryOperator<T> operation)
 ```
+
+## 描述
+
+`Arrays` 的 **`parallelPrefix`** 对数组做**原地前缀累积**：填完后每个位置是「从头到这里的累积值」。求前缀和是最典型的用法——`{1, 2, 3, 4}` 变成 `{1, 3, 6, 10}`。
 
 共 8 个重载：`int` / `long` / `double` / 对象数组 4 种 × 全数组版 + 区间版。
 

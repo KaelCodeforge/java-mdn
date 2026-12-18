@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#getLast
 
 # getLast()
 
-`ArrayDeque` 的 **`getLast`** 取出（但不移除）双端队列的**最后一个元素**（队尾）。它与 `peekLast` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
-
 ```java
 public E getLast()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`getLast`** 取出（但不移除）双端队列的**最后一个元素**（队尾）。它与 `peekLast` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
 
 元素仍留在队列中，调用不会改变队列。注意它与 `descendingIterator` 的第一次 `next()` 取到的是同一个元素。
 

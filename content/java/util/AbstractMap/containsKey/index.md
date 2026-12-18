@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#containsKey
 
 # containsKey()
 
-判断 map 中**是否存在指定键的映射**。`AbstractMap` 的默认实现线性遍历 `entrySet()`，逐个用 `equals` 比较键；如果 map 自己能用哈希或有序结构定位键，应当重写它，因为默认实现的时间复杂度是 O(n)。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+判断 map 中**是否存在指定键的映射**。`AbstractMap` 的默认实现线性遍历 `entrySet()`，逐个用 `equals` 比较键；如果 map 自己能用哈希或有序结构定位键，应当重写它，因为默认实现的时间复杂度是 O(n)。
 
 默认实现专门处理了 `key == null` 的情况：逐条检查 `getKey() == null`，不会因为调用 `key.equals(...)` 而抛出 `NullPointerException`。
 

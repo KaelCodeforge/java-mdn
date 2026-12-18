@@ -5,11 +5,13 @@ compat: java.util.HashMap#getOrDefault
 
 # getOrDefault()
 
-`HashMap` 的 **`getOrDefault`** 返回指定键所映射的值；如果 map 中没有该键的映射，则返回给定的默认值 `defaultValue`。
-
 ```java
 public V getOrDefault(Object key, V defaultValue)
 ```
+
+## 描述
+
+`HashMap` 的 **`getOrDefault`** 返回指定键所映射的值；如果 map 中没有该键的映射，则返回给定的默认值 `defaultValue`。
 
 与 {{Jref java.util.HashMap#get}} 的区别只在「键不存在」这一种情况：`get` 返回 `null`，`getOrDefault` 返回调用方给的默认值。注意，如果键存在但被显式映射为 `null`，同样按「有映射」处理，返回的是那个 `null`，不会回退到 `defaultValue`。查询本身不会向 map 写入任何映射。
 

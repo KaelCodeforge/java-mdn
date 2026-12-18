@@ -5,14 +5,22 @@ compat: java.util.ConcurrentModificationException#constructors
 
 # ConcurrentModificationException(...)
 
-`ConcurrentModificationException` 的构造器重载组，共 4 个：可以创建不带消息的异常，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本异常。
-
 ```java
 public ConcurrentModificationException()
 public ConcurrentModificationException(String message)
 public ConcurrentModificationException(String message, Throwable cause)
 public ConcurrentModificationException(Throwable cause)
 ```
+
+## 描述
+
+`ConcurrentModificationException` 的构造器重载组，共 4 个：可以创建不带消息的异常，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本异常。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息；消息允许为 `null`。
+- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回 `message`，不会自动并入 cause 的消息。
+- `(Throwable cause)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。
+- 四个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。集合的 fail-fast 迭代器在检测到修改时通常就是使用无参构造器抛出的，因此 `getMessage()` 往往为 `null`。
 
 ## 参数
 
@@ -26,14 +34,6 @@ public ConcurrentModificationException(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息；消息允许为 `null`。
-- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回 `message`，不会自动并入 cause 的消息。
-- `(Throwable cause)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。
-- 四个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。集合的 fail-fast 迭代器在检测到修改时通常就是使用无参构造器抛出的，因此 `getMessage()` 往往为 `null`。
 
 ## 示例
 

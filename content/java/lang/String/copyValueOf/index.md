@@ -5,18 +5,16 @@ compat: java.lang.String#copyValueOf
 
 # copyValueOf()
 
-`String` 的 **`copyValueOf()`** 有两个重载，都用字符数组（或数组中的一段）构造字符串。它和 `valueOf(char[])`、`valueOf(char[], int, int)` 是同一份行为，名字是历史遗留，至今没有废弃标记。
-
-新代码直接写 {{Jref java.lang.String#valueOf-char}}；这一页说明两个名字为什么都在，以及 `copy` 到底指什么。
-
 ```java
 public static String copyValueOf(char[] data)
 public static String copyValueOf(char[] data, int offset, int count)
 ```
 
-## 返回值
+## 描述
 
-新字符串，内容等于字符数组（或指定区间）的字符；行为与 `valueOf(char[])` 完全一致，空数组返回 `""`，数组为 `null` 抛 `NullPointerException`。
+`String` 的 **`copyValueOf()`** 有两个重载，都用字符数组（或数组中的一段）构造字符串。它和 `valueOf(char[])`、`valueOf(char[], int, int)` 是同一份行为，名字是历史遗留，至今没有废弃标记。
+
+新代码直接写 {{Jref java.lang.String#valueOf-char}}；这一页说明两个名字为什么都在，以及 `copy` 到底指什么。
 
 **和 valueOf 是同一份行为**
 
@@ -42,17 +40,7 @@ public static String copyValueOf(char[] data, int offset, int count) {
 - 见到别人的代码写 `copyValueOf` 不必改造，行为一致，可以混用。
 - 它还在的唯一理由是向后兼容：删掉会破坏已有字节码。
 
-**共同的参数规则**
-
-| 参数 | 规则 |
-|---|---|
-| `data` | 不能为 `null`（抛 `NullPointerException`），空数组合法 |
-| `offset` | 起点下标（含），从 0 开始，不能为负 |
-| `count` | **长度**，不是结束下标；区间是 `[offset, offset + count)` |
-
-`offset < 0`、`count < 0`、`offset + count > data.length` 抛 `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类）。`count` 为 0 返回空串而不是 `null`。
-
-#### 从字符数组构造
+### 从字符数组构造
 
 **String.copyValueOf(char[])**
 
@@ -64,7 +52,41 @@ public static String copyValueOf(char[] data)
 
 整个数组拷贝成字符串，长度等于 `data.length`。三个等价写法：`copyValueOf(data)`、`valueOf(data)`、`new String(data)`。
 
+**String.copyValueOf(char[], int, int)**
+
+<span id="copyValueOf-char-int-int"></span>
+
+```java
+public static String copyValueOf(char[] data, int offset, int count)
+```
+
+取数组的一段，`count` 是长度。和 `substring(begin, end)` 的「起点 + 终点」相反，写惯了 `substring` 容易多拿一个字符——而且只要不越界就不会报错。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>data</code></dt>
+<dd>字符数组，不能为 <code>null</code>，空数组合法。</dd>
+<dt><code>offset</code></dt>
+<dd>起点下标（含），从 0 开始，不能为负。</dd>
+<dt><code>count</code></dt>
+<dd><strong>长度</strong>，不是结束下标；区间是 <code>[offset, offset + count)</code>。</dd>
+</dl>
+
+## 返回值
+
+返回新字符串（类型 `String`），内容等于字符数组（或指定区间 `[offset, offset + count)`）的字符；空数组返回 `""`，`count` 为 0 时返回空串而不是 `null`。返回值与传入数组不共享内存。两个重载的行为分别与 `valueOf(char[])`、`valueOf(char[], int, int)` 完全一致。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `data` 为 `null` | `NullPointerException` |
+| `offset < 0`、`count < 0` 或 `offset + count > data.length` | `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类） |
+
 ## 示例
+
+**String.copyValueOf(char[])**
 
 <!-- doctest java/lang/String/StaticFactory.java#copyValueOf-basic -->
 ```java
@@ -81,14 +103,6 @@ System.out.println("与 valueOf 等价   -> " + copied.equals(String.valueOf("he
 <!-- /doctest -->
 
 **String.copyValueOf(char[], int, int)**
-
-<span id="copyValueOf-char-int-int"></span>
-
-```java
-public static String copyValueOf(char[] data, int offset, int count)
-```
-
-取数组的一段，`count` 是长度。和 `substring(begin, end)` 的「起点 + 终点」相反，写惯了 `substring` 容易多拿一个字符——而且只要不越界就不会报错。
 
 <!-- doctest java/lang/String/StaticFactory.java#copyValueOf-range -->
 ```java

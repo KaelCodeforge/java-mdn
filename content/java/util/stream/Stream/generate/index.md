@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#generate
 
 # generate()
 
-`Stream` 的静态方法 **`generate`** 返回一个无限的顺序无序流，每个元素由传入的 `Supplier` 生成。它适合生成常量流、随机元素流以及其他按需计算的序列。
-
 ```java
 public static Stream<T> generate(java.util.function.Supplier<T> supplier)
 ```
+
+## 描述
+
+`Stream` 的静态方法 **`generate`** 返回一个无限的顺序无序流，每个元素由传入的 `Supplier` 生成。它适合生成常量流、随机元素流以及其他按需计算的序列。
 
 ## 参数
 

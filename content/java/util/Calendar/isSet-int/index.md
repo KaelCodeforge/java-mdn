@@ -5,11 +5,17 @@ compat: java.util.Calendar#isSet-int
 
 # isSet()
 
-`Calendar` 的 **`isSet(int)`** 方法判断指定的日历字段当前是否已经设值。它不仅包含通过 `set` 显式设置的值，也包含 `get` 等方法触发内部字段计算后填入的值。
-
 ```java
 public final boolean isSet(int field)
 ```
+
+## 描述
+
+`Calendar` 的 **`isSet(int)`** 方法判断指定的日历字段当前是否已经设值。它不仅包含通过 `set` 显式设置的值，也包含 `get` 等方法触发内部字段计算后填入的值。
+
+新建的 `Calendar` 所有字段都处于未设置状态；`clear()` 会把全部字段重新标成未设置，`clear(int)` 只清指定字段。一旦某个读取方法（如 `get`、`getTimeInMillis`）触发了字段计算，被计算出来的字段也会被视为已经设置，这正是文档强调“包括由 `get` 调用触发的内部字段计算设置的值”的原因。
+
+`field` 超出合法范围（小于 0 或不小于 `Calendar.FIELD_COUNT`）时，读取内部标志数组会抛出 `ArrayIndexOutOfBoundsException`。
 
 ## 参数
 
@@ -21,10 +27,6 @@ public final boolean isSet(int field)
 ## 返回值
 
 返回 `boolean`：该字段已有值返回 `true`，没有值返回 `false`。
-
-新建的 `Calendar` 所有字段都处于未设置状态；`clear()` 会把全部字段重新标成未设置，`clear(int)` 只清指定字段。一旦某个读取方法（如 `get`、`getTimeInMillis`）触发了字段计算，被计算出来的字段也会被视为已经设置，这正是文档强调“包括由 `get` 调用触发的内部字段计算设置的值”的原因。
-
-`field` 超出合法范围（小于 0 或不小于 `Calendar.FIELD_COUNT`）时，读取内部标志数组会抛出 `ArrayIndexOutOfBoundsException`。
 
 ## 示例
 

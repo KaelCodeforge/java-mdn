@@ -5,11 +5,13 @@ compat: java.util.Iterator#forEachRemaining
 
 # forEachRemaining()
 
-对迭代器**剩下的**每个元素依次执行给定的动作，直到全部处理完或动作抛出异常。已经走过了几个元素（调用过几次 `next`）不会重来，只消费当前位置之后的部分。
-
 ```java
 public void forEachRemaining(java.util.function.Consumer<? super E> action)
 ```
+
+## 描述
+
+对迭代器**剩下的**每个元素依次执行给定的动作，直到全部处理完或动作抛出异常。已经走过了几个元素（调用过几次 `next`）不会重来，只消费当前位置之后的部分。
 
 如果迭代顺序有规定，动作就按该顺序执行。动作自己抛出的异常（包括运行时异常）会原样传给调用方，后面的元素不再处理。默认实现等价于：
 

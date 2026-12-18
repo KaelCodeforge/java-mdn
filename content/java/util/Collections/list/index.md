@@ -5,11 +5,13 @@ compat: java.util.Collections#list
 
 # list()
 
-`Collections.list` 返回一个 `ArrayList`，按指定枚举返回元素的顺序包含这些元素。它在返回 `Enumeration` 的旧式 API 与需要集合的新式 API 之间提供互操作。
-
 ```java
 public static ArrayList<T> list(java.util.Enumeration<T> enumeration)
 ```
+
+## 描述
+
+`Collections.list` 返回一个 `ArrayList`，按指定枚举返回元素的顺序包含这些元素。它在返回 `Enumeration` 的旧式 API 与需要集合的新式 API 之间提供互操作。
 
 ## 参数
 

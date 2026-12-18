@@ -5,11 +5,13 @@ compat: java.util.Collection#size
 
 # size()
 
-返回这个集合里元素的个数。如果集合中的元素超过 `Integer.MAX_VALUE` 个，则返回 `Integer.MAX_VALUE`。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+返回这个集合里元素的个数。如果集合中的元素超过 `Integer.MAX_VALUE` 个，则返回 `Integer.MAX_VALUE`。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatConversionException#getArgumentClass
 
 # getArgumentClass()
 
-返回与格式转换符不兼容的那个参数的实际类。
-
 ```java
 public Class<?> getArgumentClass()
 ```
+
+## 描述
+
+返回与格式转换符不兼容的那个参数的实际类。
 
 例如 `String.format("%d", "abc")` 抛出异常时，此方法返回 `String.class`（类型名 `java.lang.String`）。这个类来自运行时对象的 `getClass()`，所以以基本类型传入的参数会以包装类型出现（如 `42` 对应 `Integer.class`），而不是 `int.class`；数组参数则是对应的数组类（如 `int[].class`）。
 

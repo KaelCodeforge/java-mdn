@@ -5,15 +5,13 @@ compat: java.lang.String#stripLeading
 
 # stripLeading()
 
-`String` 的 **`stripLeading()`** 方法去掉字符串**开头**连续的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，与 {{Jref java.lang.String#strip}} 同一套口径。
-
 ```java
 public String stripLeading()
 ```
 
-## 返回值
+## 描述
 
-去掉前导空白后的字符串。没有前导空白时返回原对象本身（`s.stripLeading() == s` 为 `true`）。方法无参数、不抛异常。
+`String` 的 **`stripLeading()`** 方法去掉字符串**开头**连续的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，与 {{Jref java.lang.String#strip}} 同一套口径。
 
 `stripLeading()` 从下标 0 开始向右扫，跳过开头连续的 `isWhitespace` 字符，返回剩余部分。它**只处理开头**：尾随空白和字符串中间的空白原样保留——要去尾部配合 {{Jref java.lang.String#stripTrailing}}，要两端一起去用 {{Jref java.lang.String#strip}}。
 
@@ -22,6 +20,10 @@ public String stripLeading()
 与 `strip()` 的关系值得实测一下：当字符串**没有尾随空白**时，`stripLeading()` 的结果和 `strip()` 内容相等（`equals` 为 `true`）；但实测两者 `==` 为 `false`——各自新建了字符串对象，不是同一引用。只有首尾都没有可删空白时，两个方法才都返回原对象。所以别用 `==` 比较它们的返回值。
 
 `String` 不可变，原字符串不受影响。`trim()` 虽然也删前导，但判定范围不同（见 {{Jref java.lang.String#trim}}）。
+
+## 返回值
+
+去掉前导空白后的字符串。没有前导空白时返回原对象本身（`s.stripLeading() == s` 为 `true`）。方法无参数、不抛异常。
 
 ## 示例
 

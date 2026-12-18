@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#setDSTSavings
 
 # setDSTSavings()
 
-`SimpleTimeZone` 的 **`setDSTSavings`** 设置夏令时期间时钟提前的毫秒数。
-
 ```java
 public void setDSTSavings(int daylightSavings)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`setDSTSavings`** 设置夏令时期间时钟提前的毫秒数。
 
 通常夏令时提前一小时，即 `3600000` 毫秒；少数时区使用 30 分钟（`1800000`）等其他值。传入值必须为正数。若时区当前不使用夏令时，设置的值会保留，但 {{Jref java.util.SimpleTimeZone#getDSTSavings}} 仍返回 `0`，直到起止规则都设置完整。
 

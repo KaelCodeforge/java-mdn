@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#log
 
 # log()
 
-`StrictMath.log` 返回 `double` 值的自然对数（以 *e* 为底），即 ln(value)。
-
 ```java
 public static double log(double value)
 ```
+
+## 描述
+
+`StrictMath.log` 返回 `double` 值的自然对数（以 *e* 为底），即 ln(value)。
 
 它只对正数给出实数结果；零、负数或 `NaN` 按特殊值规则返回负无穷或 `NaN`，不会抛异常。要算其他底的对数可以用换底公式，以 10 为底时直接用 {{Jref java.lang.StrictMath#log10}} 更准确。
 

@@ -5,11 +5,13 @@ compat: java.lang.Short#TYPE
 
 # TYPE
 
-`Short` 的 **`TYPE`** 字段是表示基本类型 `short` 的 `Class` 实例，效果等同于 `short.class`。
-
 ```java
 public static final Class<Short> TYPE
 ```
+
+## 描述
+
+`Short` 的 **`TYPE`** 字段是表示基本类型 `short` 的 `Class` 实例，效果等同于 `short.class`。
 
 ## 字段值
 

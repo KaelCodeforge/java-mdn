@@ -5,12 +5,16 @@ compat: java.lang.Character#getNumericValue
 
 # getNumericValue()
 
-`Character` 的 **`getNumericValue`** 方法返回字符所代表的数值：数字字符返回对应数字，罗马数字等有数值的字符也返回其数值，拉丁字母 `A` 到 `Z`（含大小写与全角形式）按约定返回 10 到 35；没有数值返回 `-1`，数值不是非负整数（如分数）返回 `-2`。
-
 ```java
 public static int getNumericValue(char character)
 public static int getNumericValue(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`getNumericValue`** 方法返回字符所代表的数值：数字字符返回对应数字，罗马数字等有数值的字符也返回其数值，拉丁字母 `A` 到 `Z`（含大小写与全角形式）按约定返回 10 到 35；没有数值返回 `-1`，数值不是非负整数（如分数）返回 `-2`。
+
+注意 `char` 重载不能处理增补字符，要支持所有 Unicode 字符请用 `int` 重载。
 
 ## 参数
 
@@ -30,7 +34,7 @@ public static int getNumericValue(int codePoint)
 - 字符没有数值时返回 `-1`。
 - 字符有数值但不能表示为非负整数（例如 `'\u00BD'` 这样的分数）时返回 `-2`。
 
-返回值是基本类型，不涉及返回原对象。注意 `char` 重载不能处理增补字符，要支持所有 Unicode 字符请用 `int` 重载。方法不抛异常。
+返回值是基本类型，不涉及返回原对象。方法不抛异常。
 
 ## 示例
 

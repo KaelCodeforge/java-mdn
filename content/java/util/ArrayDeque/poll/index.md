@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#poll
 
 # poll()
 
-`ArrayDeque` 的 **`poll`** 取出并移除队列所代表的队头元素（即双端队列的第一个元素）；如果队列为空则返回 `null`。它等价于 `pollFirst`。
-
 ```java
 public E poll()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`poll`** 取出并移除队列所代表的队头元素（即双端队列的第一个元素）；如果队列为空则返回 `null`。它等价于 `pollFirst`。
 
 与 `remove` 的区别在于空队列时的行为：`poll` 返回 `null`，`remove` 抛 `NoSuchElementException`。需要循环消费队列时，常写成 `while ((e = poll()) != null)`；因为队列不允许 `null` 元素，这个条件不会和正常元素混淆。
 

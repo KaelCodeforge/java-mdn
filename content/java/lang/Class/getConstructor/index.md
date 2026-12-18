@@ -5,11 +5,13 @@ compat: java.lang.Class#getConstructor
 
 # getConstructor()
 
-`Class` 的 **`getConstructor(Class<?>[])`** 方法返回一个 `Constructor` 对象，反射当前 `Class` 所代表类的指定 `public` 构造器。
-
 ```java
 public Constructor<T> getConstructor(Class<?>[] parameterTypes)
 ```
+
+## 描述
+
+`Class` 的 **`getConstructor(Class<?>[])`** 方法返回一个 `Constructor` 对象，反射当前 `Class` 所代表类的指定 `public` 构造器。
 
 `parameterTypes` 是按声明顺序标识构造器形参类型的 `Class` 对象数组。如果要反射的类是在非静态上下文中声明的内部类，其形参列表的第一个参数类型是显式的封闭实例类型。被反射的是该 `Class` 所代表类中形参类型与 `parameterTypes` 匹配的 `public` 构造器；非 `public` 的构造器不会被找到。找不到匹配的构造器时抛出 `NoSuchMethodException`。
 

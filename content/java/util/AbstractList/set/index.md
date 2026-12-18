@@ -5,11 +5,13 @@ compat: java.util.AbstractList#set
 
 # set()
 
-`set(int index, E element)` 把列表中指定位置的元素替换为指定元素（可选操作），并返回该位置原先存放的旧元素。`AbstractList` 的默认实现**总是抛出 `UnsupportedOperationException`**；需要支持替换的子类必须重写它，`ListIterator.set` 也依赖这个方法才能工作。
-
 ```java
 public E set(int index, E element)
 ```
+
+## 描述
+
+`set(int index, E element)` 把列表中指定位置的元素替换为指定元素（可选操作），并返回该位置原先存放的旧元素。`AbstractList` 的默认实现**总是抛出 `UnsupportedOperationException`**；需要支持替换的子类必须重写它，`ListIterator.set` 也依赖这个方法才能工作。
 
 ## 参数
 

@@ -5,11 +5,15 @@ compat: java.util.SortedMap#subMap
 
 # subMap()
 
-`SortedMap` 的 **`subMap(K fromKey, K toKey)`** 返回本映射中键介于 `fromKey`（包含）到 `toKey`（不包含）之间的部分的视图；两个端点相等时返回空映射。
-
 ```java
 public abstract SortedMap<K, V> subMap(K fromKey, K toKey)
 ```
+
+## 描述
+
+`SortedMap` 的 **`subMap(K fromKey, K toKey)`** 返回本映射中键介于 `fromKey`（包含）到 `toKey`（不包含）之间的部分的视图；两个端点相等时返回空映射。
+
+视图支持本映射支持的所有可选映射操作；向其中插入范围之外的键时会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract SortedMap<K, V> subMap(K fromKey, K toKey)
 
 ## 返回值
 
-返回一个 `SortedMap<K, V>` 视图，包含本映射中键从 `fromKey`（包含）到 `toKey`（不包含）的部分。若 `fromKey` 与 `toKey` 相等，返回的映射为空。视图由本映射**支撑**，不是拷贝：在返回映射中的修改会反映到本映射中，反之亦然。它支持本映射支持的所有可选映射操作；向其中插入范围之外的键时会抛出 `IllegalArgumentException`。
+返回一个 `SortedMap<K, V>` 视图，包含本映射中键从 `fromKey`（包含）到 `toKey`（不包含）的部分。若 `fromKey` 与 `toKey` 相等，返回的映射为空。视图由本映射**支撑**，不是拷贝：在返回映射中的修改会反映到本映射中，反之亦然。
 
 ## 异常
 

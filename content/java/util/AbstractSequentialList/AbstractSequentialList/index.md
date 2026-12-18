@@ -5,21 +5,21 @@ compat: java.util.AbstractSequentialList#AbstractSequentialList
 
 # AbstractSequentialList(...)
 
-唯一的构造器，声明为 `protected`，只供子类构造器调用（通常由子类构造器隐式地调用 `super()`）。
-
 ```java
 protected AbstractSequentialList()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+唯一的构造器，声明为 `protected`，只供子类构造器调用（通常由子类构造器隐式地调用 `super()`）。
 
 它是「唯一构造器（sole constructor）」。由于类是抽象的，不能在外部直接 `new AbstractSequentialList()`，但可以在匿名子类或继承它的类里使用；子类构造器第一行不写 `super(...)` 时会自动调用它。
 
 `protected` 的构造器意味着只用这个类本身的方法无法创建实例：必须先写一个子类（至少要给出 `listIterator(int)` 与 `size()` 的实现，见类页的说明），再通过子类来构造列表。
+
+## 返回值
+
+没有返回值。
 
 ## 示例
 

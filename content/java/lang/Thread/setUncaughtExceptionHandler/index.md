@@ -5,11 +5,13 @@ compat: java.lang.Thread#setUncaughtExceptionHandler
 
 # setUncaughtExceptionHandler()
 
-设置当该线程因未捕获异常而突然终止时所调用的处理器。线程通过显式设置处理器，可以完全控制自己如何响应未捕获异常；如果没有设置处理器，则由线程的 `ThreadGroup` 对象充当处理器。
-
 ```java
 public void setUncaughtExceptionHandler(Thread.UncaughtExceptionHandler handler)
 ```
+
+## 描述
+
+设置当该线程因未捕获异常而突然终止时所调用的处理器。线程通过显式设置处理器，可以完全控制自己如何响应未捕获异常；如果没有设置处理器，则由线程的 `ThreadGroup` 对象充当处理器。
 
 ## 参数
 

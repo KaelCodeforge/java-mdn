@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#getDSTSavings
 
 # getDSTSavings()
 
-`SimpleTimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟提前的毫秒数。
-
 ```java
 public int getDSTSavings()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟提前的毫秒数。
 
 ## 返回值
 

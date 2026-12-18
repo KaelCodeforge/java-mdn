@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#getMethodName
 
 # getMethodName()
 
-返回包含该栈帧元素所表示执行点的方法名。如果执行点位于实例初始化器或类初始化器内，则返回相应的特殊方法名 `<init>` 或 `<clinit>`（见《Java Virtual Machine Specification》3.9 节）。
-
 ```java
 public String getMethodName()
 ```
+
+## 描述
+
+返回包含该栈帧元素所表示执行点的方法名。如果执行点位于实例初始化器或类初始化器内，则返回相应的特殊方法名 `<init>` 或 `<clinit>`（见《Java Virtual Machine Specification》3.9 节）。
 
 ## 返回值
 

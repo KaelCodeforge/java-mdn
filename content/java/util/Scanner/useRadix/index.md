@@ -5,11 +5,13 @@ compat: java.util.Scanner#useRadix
 
 # useRadix()
 
-`Scanner` 的 **`useRadix`** 设置扫描器的默认基数（进制）。基数会影响数字匹配正则表达式如何解释后续读取的数字 token。
-
 ```java
 public Scanner useRadix(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`useRadix`** 设置扫描器的默认基数（进制）。基数会影响数字匹配正则表达式如何解释后续读取的数字 token。
 
 基数初始为 10；调用 {{Jref java.util.Scanner#reset}} 会把它恢复为 10。
 

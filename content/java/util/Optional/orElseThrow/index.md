@@ -5,11 +5,13 @@ compat: java.util.Optional#orElseThrow
 
 # orElseThrow()
 
-`Optional` 的 **`orElseThrow`** 在有值时返回其中的值，没有值时抛出由给定 `Supplier` 生成的异常。
-
 ```java
 public T orElseThrow(java.util.function.Supplier<? extends X> exceptionSupplier)
 ```
+
+## 描述
+
+`Optional` 的 **`orElseThrow`** 在有值时返回其中的值，没有值时抛出由给定 `Supplier` 生成的异常。
 
 异常类型由泛型参数 `X` 决定，可以是任意 `Throwable` 子类。`Supplier` 只在没有值时调用，所以有值时传 `null` 也不会出异常；没有值且 `exceptionSupplier` 为 `null` 时会抛 `NullPointerException`。`@apiNote` 提到：可以直接把无参异常构造器的方法引用当作 `Supplier` 传入，例如 `IllegalStateException::new`。
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#hashCode
 
 # hashCode()
 
-返回本日历的哈希码。计算所用状态与 {{Jref java.util.Calendar#equals}} 保持一致：时间值、宽松模式、一周首日、首周最少天数以及时区都参与其中，因此两个 `equals` 判定相等的 `Calendar` 一定具有相同的哈希码，可以把日历对象放进 `HashMap`、`HashSet` 等集合。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回本日历的哈希码。计算所用状态与 {{Jref java.util.Calendar#equals}} 保持一致：时间值、宽松模式、一周首日、首周最少天数以及时区都参与其中，因此两个 `equals` 判定相等的 `Calendar` 一定具有相同的哈希码，可以把日历对象放进 `HashMap`、`HashSet` 等集合。
 
 ## 返回值
 

@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#peek
 
 # peek()
 
-`IntStream` 的 **`peek(IntConsumer)`** 返回一个与原流元素相同的流，并在元素从结果流被消费时附带执行给定的动作。它是**中间操作**，主要用途是调试：在管道中间观察流过的元素。
-
 ```java
 public abstract IntStream peek(java.util.function.IntConsumer action)
 ```
+
+## 描述
+
+`IntStream` 的 **`peek(IntConsumer)`** 返回一个与原流元素相同的流，并在元素从结果流被消费时附带执行给定的动作。它是**中间操作**，主要用途是调试：在管道中间观察流过的元素。
+
+`peek` 是惰性的：没有终端操作时 `action` 一次也不会执行；只有当终端操作真正拉取元素时才逐个触发，短路操作（如 `anyMatch`、`limit`）可能只触发前面几个元素的 `action`。在顺序管道里，`action` 按遇到顺序对每个被消费的元素恰好调用一次。在并行管道里，元素可能在任意时间、任意线程被处理，动作的执行顺序不确定，修改共享状态前必须同步。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public abstract IntStream peek(java.util.function.IntConsumer action)
 
 ## 返回值
 
-返回一个包含原流全部元素的新 `IntStream`，元素本身不变。`peek` 是惰性的：没有终端操作时 `action` 一次也不会执行；只有当终端操作真正拉取元素时才逐个触发，短路操作（如 `anyMatch`、`limit`）可能只触发前面几个元素的 `action`。
-
-在顺序管道里，`action` 按遇到顺序对每个被消费的元素恰好调用一次。在并行管道里，元素可能在任意时间、任意线程被处理，动作的执行顺序不确定，修改共享状态前必须同步。
+返回一个包含原流全部元素的新 `IntStream`，元素本身不变。
 
 ## 示例
 

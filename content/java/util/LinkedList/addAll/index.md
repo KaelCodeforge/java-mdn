@@ -5,12 +5,14 @@ compat: java.util.LinkedList#addAll
 
 # addAll()
 
-`LinkedList.addAll` 有两个重载：`addAll(Collection)` 把指定集合的全部元素按迭代器返回的顺序追加到链表末尾；`addAll(int, Collection)` 从指定下标开始插入，原位置及其后的元素整体右移，新元素保持集合迭代器的顺序。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`LinkedList.addAll` 有两个重载：`addAll(Collection)` 把指定集合的全部元素按迭代器返回的顺序追加到链表末尾；`addAll(int, Collection)` 从指定下标开始插入，原位置及其后的元素整体右移，新元素保持集合迭代器的顺序。
 
 如果操作进行期间指定的集合被修改，行为未定义；当传入的集合就是本链表自身且非空时就会发生这种情况，调用时应当避免自我追加。两个重载都要遍历集合，因此添加时间与要加入的元素个数成正比。
 

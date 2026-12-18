@@ -5,11 +5,13 @@ compat: java.util.Calendar#getMaximum
 
 # getMaximum()
 
-返回本 `Calendar` 实例中给定日历字段的理论最大值：它是任何可能的时间值下 {{Jref java.util.Calendar#get}} 方法能返回的最大值。该值与日历系统的参数有关，是固定上界，不随当前日期变化；某一天期下的实际上限要用 {{Jref java.util.Calendar#getActualMaximum}} 查询。例如公历中 `DAY_OF_MONTH` 的最大值是 31，`DAY_OF_YEAR` 是 366，`WEEK_OF_YEAR` 是 53，`MONTH` 是 11。本方法是抽象方法，由具体的日历子类实现。
-
 ```java
 public abstract int getMaximum(int field)
 ```
+
+## 描述
+
+返回本 `Calendar` 实例中给定日历字段的理论最大值：它是任何可能的时间值下 {{Jref java.util.Calendar#get}} 方法能返回的最大值。该值与日历系统的参数有关，是固定上界，不随当前日期变化；某一天期下的实际上限要用 {{Jref java.util.Calendar#getActualMaximum}} 查询。例如公历中 `DAY_OF_MONTH` 的最大值是 31，`DAY_OF_YEAR` 是 366，`WEEK_OF_YEAR` 是 53，`MONTH` 是 11。本方法是抽象方法，由具体的日历子类实现。
 
 ## 参数
 

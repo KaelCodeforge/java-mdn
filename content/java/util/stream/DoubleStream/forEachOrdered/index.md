@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#forEachOrdered
 
 # forEachOrdered()
 
-`forEachOrdered` 对本流的每个元素执行给定的动作 `action`，并保证：对于定义了遇到顺序的流，每个元素按遇到顺序被处理。它是终结操作。
-
 ```java
 public abstract void forEachOrdered(java.util.function.DoubleConsumer action)
 ```
+
+## 描述
+
+`forEachOrdered` 对本流的每个元素执行给定的动作 `action`，并保证：对于定义了遇到顺序的流，每个元素按遇到顺序被处理。它是终结操作。
 
 ## 参数
 

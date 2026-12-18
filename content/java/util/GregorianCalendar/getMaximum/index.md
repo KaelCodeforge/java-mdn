@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getMaximum
 
 # getMaximum()
 
-`GregorianCalendar` 的 **`getMaximum`** 返回指定日历字段的**最大理论值**：也就是该日历系统下 `get` 方法对任意可能时间值能返回的最大值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
-
 ```java
 public int getMaximum(int field)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getMaximum`** 返回指定日历字段的**最大理论值**：也就是该日历系统下 `get` 方法对任意可能时间值能返回的最大值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
 
 它返回的是固定的上界，不随当前日期变化。例如 `DAY_OF_MONTH` 的 `getMaximum` 永远是 31，而具体月份的实际最大天数要看 `getActualMaximum`。
 

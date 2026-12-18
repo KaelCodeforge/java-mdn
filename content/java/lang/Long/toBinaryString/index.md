@@ -5,11 +5,15 @@ compat: java.lang.Long#toBinaryString
 
 # toBinaryString()
 
-把 `long` 参数当作无符号整数，返回它的二进制（基数 2）字符串表示。
-
 ```java
 public static String toBinaryString(long value)
 ```
+
+## 描述
+
+把 `long` 参数当作无符号整数，返回它的二进制（基数 2）字符串表示。
+
+返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 2)` 还原出原来的 64 位模式。因为按无符号输出，`-1L` 得到的是 64 个 `1`，而不是带负号的 `"-1"`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public static String toBinaryString(long value)
 ## 返回值
 
 返回无符号 `long` 值的二进制字符串。参数为负时，无符号值是参数加 2^64；非负时就是参数本身。转换出的二进制数字不带多余的前导 `0`，无符号值为 0 时用单个 `'0'` 表示。
-
-返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 2)` 还原出原来的 64 位模式。因为按无符号输出，`-1L` 得到的是 64 个 `1`，而不是带负号的 `"-1"`。
 
 ## 示例
 

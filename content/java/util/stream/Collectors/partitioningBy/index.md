@@ -5,15 +5,19 @@ compat: java.util.stream.Collectors#partitioningBy
 
 # partitioningBy()
 
+```java
+public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T> predicate)
+public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T> predicate, java.util.stream.Collector<? super T, A, D> downstream)
+```
+
+## 描述
+
 `Collectors` 的 **`partitioningBy`** 返回一个按 `Predicate` 把输入元素分成两个分区的收集器，组织成 `Map<Boolean, List<T>>`，共 2 个重载：
 
 - `partitioningBy(predicate)`：条件为 `true` 的元素放进 `true` 分区，其余放进 `false` 分区，每个分区是一个 `List`。
 - `partitioningBy(predicate, downstream)`：对每个分区再用下游收集器归约，得到 `Map<Boolean, D>`。
 
-```java
-public static Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(java.util.function.Predicate<? super T> predicate)
-public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function.Predicate<? super T> predicate, java.util.stream.Collector<? super T, A, D> downstream)
-```
+结果映射**始终同时包含 `true` 和 `false` 两个键**：即使某个分区没有任何元素，也会保留对应键，值是对应下游收集器的初始结果（单参数时为空列表，求和时为 `0` 等）。对返回的 `Map` 的具体类型、可变性、可序列化性或线程安全性不作保证。
 
 ## 参数
 
@@ -31,7 +35,7 @@ public static Collector<T, ?, Map<Boolean, D>> partitioningBy(java.util.function
 - 单参数重载返回 `Collector<T, ?, Map<Boolean, List<T>>>`。
 - 双参数重载返回 `Collector<T, ?, Map<Boolean, D>>`。
 
-结果映射**始终同时包含 `true` 和 `false` 两个键**：即使某个分区没有任何元素，也会保留对应键，值是对应下游收集器的初始结果（单参数时为空列表，求和时为 `0` 等）。对返回的 `Map` 的具体类型、可变性、可序列化性或线程安全性不作保证。
+结果映射始终同时包含 `true` 和 `false` 两个键。
 
 ## 示例
 

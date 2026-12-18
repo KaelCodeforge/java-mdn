@@ -5,23 +5,28 @@ compat: java.lang.ProcessHandle#current
 
 # current()
 
-`ProcessHandle` 的 **`current`** 返回代表当前运行进程的 `ProcessHandle`。
-
 ```java
 public static ProcessHandle current()
 ```
 
-## 返回值
+## 描述
 
-返回代表当前 Java 进程的 `ProcessHandle`，非 `null`。它不能被用来销毁当前进程本身（调用 `destroy` 会抛 `IllegalStateException`），要退出当前进程请使用 `System.exit`。
+`ProcessHandle` 的 **`current`** 返回代表当前运行进程的 `ProcessHandle`。
+
+这个句柄不能被用来销毁当前进程本身（调用 `destroy` 会抛 `IllegalStateException`），要退出当前进程请使用 `System.exit`。
 
 工厂方法返回的句柄是值对象且不可变，比较身份请用 {{Jref java.lang.ProcessHandle#equals}} 或 {{Jref java.lang.ProcessHandle#compareTo}}，不要依赖 `==`。
+
+## 返回值
+
+返回代表当前 Java 进程的 `ProcessHandle`，非 `null`。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | 实现不支持此操作 | `UnsupportedOperationException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#current -->

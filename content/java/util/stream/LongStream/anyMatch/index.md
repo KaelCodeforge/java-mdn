@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#anyMatch
 
 # anyMatch()
 
-判断流中是否有**任意**元素满足给定谓词。一旦找到匹配的元素就立即返回 `true`，不需要判定结果时不会对全部元素求值；流为空时返回 `false`，且不会调用谓词。
-
 ```java
 public abstract boolean anyMatch(java.util.function.LongPredicate predicate)
 ```
+
+## 描述
+
+判断流中是否有**任意**元素满足给定谓词。一旦找到匹配的元素就立即返回 `true`，不需要判定结果时不会对全部元素求值；流为空时返回 `false`，且不会调用谓词。
 
 这是一个**短路终结操作**，计算的是谓词在流元素上的存在量化（存在某个 x 使 P(x) 成立）。
 

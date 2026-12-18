@@ -5,12 +5,14 @@ compat: java.lang.Float#hashCode
 
 # hashCode()
 
-返回 `Float` 的哈希码。有两个重载：无参实例方法 `hashCode()` 返回当前 `Float` 对象包装值的哈希码；静态方法 `Float.hashCode(float)` 返回一个 `float` 值的哈希码，两者结果一致。
-
 ```java
 public int hashCode()
 public static int hashCode(float value)
 ```
+
+## 描述
+
+返回 `Float` 的哈希码。有两个重载：无参实例方法 `hashCode()` 返回当前 `Float` 对象包装值的哈希码；静态方法 `Float.hashCode(float)` 返回一个 `float` 值的哈希码，两者结果一致。
 
 实现上返回的正是 `Float.floatToIntBits(value)` 的结果，也就是该 `float` 的 32 位 IEEE 754 位模式。这一选择保证哈希码与 `Float.equals` 口径一致：
 

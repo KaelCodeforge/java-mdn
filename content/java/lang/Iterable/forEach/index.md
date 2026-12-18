@@ -5,11 +5,13 @@ compat: java.lang.Iterable#forEach
 
 # forEach()
 
-`Iterable` 的 **`forEach`** 默认方法对每个元素执行给定的操作，直到所有元素都处理完，或操作抛出异常为止。
-
 ```java
 public void forEach(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Iterable` 的 **`forEach`** 默认方法对每个元素执行给定的操作，直到所有元素都处理完，或操作抛出异常为止。
 
 默认实现等价于对自身做一次 for-each 并逐个调用 `action.accept(t)`：
 

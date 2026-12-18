@@ -5,8 +5,6 @@ compat: java.util.Formatter#constructors
 
 # Formatter(...)
 
-创建一个 `Formatter`，同时指定格式化输出的**目标**（`StringBuilder`、`Appendable`、文件、输出流或打印流）、可选的**字符集**以及可选的**区域设置**。
-
 ```java
 public Formatter()
 public Formatter(Appendable appendable)
@@ -23,6 +21,10 @@ public Formatter(String fileName)
 public Formatter(String fileName, String charsetName)
 public Formatter(String fileName, String charsetName, java.util.Locale locale)
 ```
+
+## 描述
+
+创建一个 `Formatter`，同时指定格式化输出的**目标**（`StringBuilder`、`Appendable`、文件、输出流或打印流）、可选的**字符集**以及可选的**区域设置**。
 
 这些重载可以按目标分四组：
 

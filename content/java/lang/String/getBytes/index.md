@@ -5,8 +5,6 @@ compat: java.lang.String#getBytes
 
 # getBytes()
 
-`String` 的 **`getBytes()`** 以字节数组的形式返回字符串的编码结果。前三个重载的差别只在「用哪个字符集」；第四个是老接口，已废弃，而且根本不是编码。
-
 ```java
 public byte[] getBytes()
 public byte[] getBytes(Charset charset)
@@ -15,6 +13,10 @@ public byte[] getBytes(String charsetName) throws UnsupportedEncodingException
 @Deprecated
 public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)
 ```
+
+## 描述
+
+`String` 的 **`getBytes()`** 以字节数组的形式返回字符串的编码结果。前三个重载的差别只在「用哪个字符集」；第四个是老接口，已废弃，而且根本不是编码。
 
 **字符集三选一**
 
@@ -53,7 +55,7 @@ public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int des
 
 `getBytes` 处理的是**字节**，中间必然经过一次字符集转换；{{Jref java.lang.String#getChars}} 和 {{Jref java.lang.String#toCharArray}} 处理的是**字符**（UTF-16 代码单元），长度等于 `length()`，不涉及字符集。要字节用前者，要字符用后者。
 
-#### 编码为字节数组
+### 编码为字节数组
 
 **String.getBytes()**
 
@@ -65,11 +67,91 @@ public byte[] getBytes()
 
 按默认字符集编码整个字符串，返回新数组；空串返回长度为 0 的数组（不是 `null`），方法不抛受检异常。默认值的来源与风险见通用规则里的「默认字符集不能假设」。
 
+**String.getBytes(Charset charset)**
+
+<span id="getBytes-Charset"></span>
+
+```java
+public byte[] getBytes(Charset charset)
+```
+
+这一族里最该用的重载：字符集是 `Charset` 对象，编译期可查，没有受检异常，也不会随运行环境漂移。`charset` 为 `null` 抛 `NullPointerException`；字符集名字拼错时错误在 `Charset.forName` 那一步就暴露，抛的是非受检的 `UnsupportedCharsetException` / `IllegalCharsetNameException`。
+
+**String.getBytes(String charsetName)**
+
+<span id="getBytes-String"></span>
+
+```java
+public byte[] getBytes(String charsetName) throws UnsupportedEncodingException
+```
+
+编码结果与 `getBytes(Charset.forName(charsetName))` 一样，区别只在错误处理：这里是**受检异常**，每个调用点都要 `try/catch` 或往外抛。名字大小写不敏感、支持别名（`"utf8"`、`"UTF-8"` 都行）；名字未注册或不合法都抛 `UnsupportedEncodingException`，`getMessage()` 就是你传进去的名字；`charsetName` 为 `null` 抛的是 `NullPointerException`。
+
+字符集名字固定不变时优先用 `Charset` 版本：名字只解析一次，也不必写 `try/catch`。这个重载留给配置驱动的场景。
+
+### 已废弃的按字符截断版本
+
+**String.getBytes(int, int, byte[], int)　（已废弃）**
+
+<span id="getBytes-int-int-byte-int"></span>
+
+```java
+@Deprecated
+public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)
+```
+
+它做的事是逐字符截断后写进目标数组：
+
+```java
+destination[destinationBegin + i] = (byte) charAt(sourceBegin + i);
+```
+
+也就是只留每个 `char` 的低 8 位。这**不是编码**：`中` 是 `U+4E2D`，只剩 `0x2D`，高 8 位的信息直接丢了，所以任何非 ASCII 字符都无法正确表示。已用 `getBytes()` 系列取代它。
+
+区间参数与其它重载不同：`sourceBegin` / `sourceEnd` 是**字符下标**（起点 + 终点，左闭右开），而每个字符恰好写 1 个字节，所以 `destination` 至少要空出 `sourceEnd - sourceBegin` 个位置。
+
+异常：`sourceBegin`、`sourceEnd` 越界或 `sourceBegin > sourceEnd` 抛 `StringIndexOutOfBoundsException`；`destination` 为 `null` 抛 `NullPointerException`；`destination` 空间不够抛 `ArrayIndexOutOfBoundsException`。
+
+同样的活现在这么写：`s.substring(sourceBegin, sourceEnd).getBytes(StandardCharsets.US_ASCII)`——意图清楚，不必解释位截断。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>charset</code></dt>
+<dd>编码使用的字符集，不能为 <code>null</code>；常用值在 <code>StandardCharsets</code> 里有常量。</dd>
+<dt><code>charsetName</code></dt>
+<dd>编码使用的字符集名字，大小写不敏感、支持别名；名字来自配置或协议时使用，不能为 <code>null</code>。</dd>
+<dt><code>sourceBegin</code></dt>
+<dd>已废弃重载的起始字符下标（含）。</dd>
+<dt><code>sourceEnd</code></dt>
+<dd>已废弃重载的结束字符下标（不含）；<code>sourceBegin</code> 与 <code>sourceEnd</code> 是左闭右开的字符下标。</dd>
+<dt><code>destination</code></dt>
+<dd>已废弃重载写入的目标数组，不能为 <code>null</code>；至少要有 <code>sourceEnd - sourceBegin</code> 个可用位置。</dd>
+<dt><code>destinationBegin</code></dt>
+<dd>已废弃重载写入 <code>destination</code> 的起始下标。</dd>
+</dl>
+
 ## 返回值
 
-`getBytes()`、`getBytes(Charset)`、`getBytes(String)` 返回 `byte[]`；`getBytes(int, int, byte[], int)` 没有返回值。
+- `getBytes()`：返回按默认字符集编码整个字符串得到的新 `byte[]`；空串返回长度为 0 的数组（不是 `null`）。
+- `getBytes(Charset charset)`：返回按指定字符集编码得到的新 `byte[]`。
+- `getBytes(String charsetName)`：返回按指定字符集名字编码得到的新 `byte[]`。
+- `getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)`（已废弃）：没有返回值，结果写入 `destination`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `getBytes(Charset)` 的 `charset` 为 `null` | `NullPointerException` |
+| `getBytes(String)` 的 `charsetName` 为 `null` | `NullPointerException` |
+| `getBytes(String)` 的字符集名字未注册或不被支持 | `UnsupportedEncodingException`（受检异常） |
+| `getBytes(int, int, byte[], int)` 的 `sourceBegin`、`sourceEnd` 越界，或 `sourceBegin > sourceEnd` | `StringIndexOutOfBoundsException` |
+| `getBytes(int, int, byte[], int)` 的 `destination` 为 `null` | `NullPointerException` |
+| `getBytes(int, int, byte[], int)` 的 `destination` 空间不够 | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
+
+**String.getBytes()**
 
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-default -->
 ```java
@@ -99,14 +181,6 @@ System.out.println("用 GBK 解码    -> " + new String(raw, Charset.forName("GB
 <!-- /doctest -->
 
 **String.getBytes(Charset charset)**
-
-<span id="getBytes-Charset"></span>
-
-```java
-public byte[] getBytes(Charset charset)
-```
-
-这一族里最该用的重载：字符集是 `Charset` 对象，编译期可查，没有受检异常，也不会随运行环境漂移。`charset` 为 `null` 抛 `NullPointerException`；字符集名字拼错时错误在 `Charset.forName` 那一步就暴露，抛的是非受检的 `UnsupportedCharsetException` / `IllegalCharsetNameException`。
 
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-charset -->
 ```java
@@ -159,16 +233,6 @@ System.out.println("解回来         -> " + new String(lossy, StandardCharsets.
 
 **String.getBytes(String charsetName)**
 
-<span id="getBytes-String"></span>
-
-```java
-public byte[] getBytes(String charsetName) throws UnsupportedEncodingException
-```
-
-编码结果与 `getBytes(Charset.forName(charsetName))` 一样，区别只在错误处理：这里是**受检异常**，每个调用点都要 `try/catch` 或往外抛。名字大小写不敏感、支持别名（`"utf8"`、`"UTF-8"` 都行）；名字未注册或不合法都抛 `UnsupportedEncodingException`，`getMessage()` 就是你传进去的名字；`charsetName` 为 `null` 抛的是 `NullPointerException`。
-
-字符集名字固定不变时优先用 `Charset` 版本：名字只解析一次，也不必写 `try/catch`。这个重载留给配置驱动的场景。
-
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-name -->
 ```java
 try {
@@ -184,30 +248,7 @@ try {
 ```
 <!-- /doctest -->
 
-#### 已废弃的按字符截断版本
-
-**String.getBytes(int, int, byte[], int)　（已废弃）**
-
-<span id="getBytes-int-int-byte-int"></span>
-
-```java
-@Deprecated
-public void getBytes(int sourceBegin, int sourceEnd, byte[] destination, int destinationBegin)
-```
-
-它做的事是逐字符截断后写进目标数组：
-
-```java
-destination[destinationBegin + i] = (byte) charAt(sourceBegin + i);
-```
-
-也就是只留每个 `char` 的低 8 位。这**不是编码**：`中` 是 `U+4E2D`，只剩 `0x2D`，高 8 位的信息直接丢了，所以任何非 ASCII 字符都无法正确表示。已用 `getBytes()` 系列取代它。
-
-区间参数与其它重载不同：`sourceBegin` / `sourceEnd` 是**字符下标**（起点 + 终点，左闭右开），而每个字符恰好写 1 个字节，所以 `destination` 至少要空出 `sourceEnd - sourceBegin` 个位置。
-
-异常：`sourceBegin`、`sourceEnd` 越界或 `sourceBegin > sourceEnd` 抛 `StringIndexOutOfBoundsException`；`destination` 为 `null` 抛 `NullPointerException`；`destination` 空间不够抛 `ArrayIndexOutOfBoundsException`。
-
-同样的活现在这么写：`s.substring(sourceBegin, sourceEnd).getBytes(StandardCharsets.US_ASCII)`——意图清楚，不必解释位截断。
+**String.getBytes(int, int, byte[], int)（已废弃）**
 
 <!-- doctest java/lang/String/StaticFactory.java#getBytes-legacy -->
 ```java

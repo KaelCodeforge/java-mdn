@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#mapToLong
 
 # mapToLong()
 
-`DoubleStream` 的 **`mapToLong`** 把流里的每个 `double` 通过给定的 `DoubleToLongFunction` 转成 `long`，返回一个新的 `LongStream`。
-
 ```java
 public abstract LongStream mapToLong(java.util.function.DoubleToLongFunction mapper)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`mapToLong`** 把流里的每个 `double` 通过给定的 `DoubleToLongFunction` 转成 `long`，返回一个新的 `LongStream`。
 
 这是一个**中间操作**（intermediate operation）：调用时不会立即计算，只有终止操作执行时，`mapper` 才会作用在每个流过的元素上。`mapper` 必须是无干扰、无状态的函数。
 

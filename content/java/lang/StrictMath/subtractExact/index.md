@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#subtractExact
 
 # subtractExact()
 
-`StrictMath` 的 **`subtractExact`** 返回两个参数的差，如果结果超出 `int` 或 `long` 的表示范围就抛出 `ArithmeticException`，而不是静默回绕。
-
 ```java
 public static int subtractExact(int value, int other)
 public static long subtractExact(long value, long other)
 ```
+
+## 描述
+
+`StrictMath` 的 **`subtractExact`** 返回两个参数的差，如果结果超出 `int` 或 `long` 的表示范围就抛出 `ArithmeticException`，而不是静默回绕。
 
 普通的 `value - other` 溢出后会按二进制补码回绕；需要保证减法结果正确时用 `subtractExact`，让溢出立刻以异常暴露。
 

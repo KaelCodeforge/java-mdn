@@ -5,17 +5,19 @@ compat: java.util.SimpleTimeZone#getOffset
 
 # getOffset()
 
-`SimpleTimeZone` 的 **`getOffset`** 返回某一时刻当地相对 UTC 的总偏移量：先取原始偏移，若该时刻正处于夏令时，再加上夏令时偏移。
-
 ```java
 public int getOffset(int era, int year, int month, int day, int dayOfWeek, int milliseconds)
 public int getOffset(long date)
 ```
 
+## 描述
+
+`SimpleTimeZone` 的 **`getOffset`** 返回某一时刻当地相对 UTC 的总偏移量：先取原始偏移，若该时刻正处于夏令时，再加上夏令时偏移。
+
 两个重载分别以「时间戳」和「日历字段」给出时刻：
 
 - `getOffset(long)` 接收自 Epoch 起的毫秒数，按本时区的夏令时规则判断是否处于夏令时并调整偏移。
-- `getOffset(int, int, ...)` 接收纪元、年、月、日、星期和当天内毫秒数，内部使用默认的 `GregorianCalendar` 规则（例如闰年判断）。它假定起始月和结束月不同；结果不应用于其他历法。注意这个方法一般不直接调用，客户端通常用 `Calendar.get(ZONE_OFFSET) + Calendar.get(DST_OFFSET)` 获取偏移。
+- `getOffset(int, int, ...)` 接收纪元、年、月、日、星期和当天内毫秒数，内部使用默认的 `GregorianCalendar` 规则（例如闰年判断）。它假定起始月和结束月不同；结果不应用于其他历法。传入的 `era` 不是 AD 且不是 BC 时会报错。注意这个方法一般不直接调用，客户端通常用 `Calendar.get(ZONE_OFFSET) + Calendar.get(DST_OFFSET)` 获取偏移。
 
 ## 参数
 
@@ -38,7 +40,7 @@ public int getOffset(long date)
 
 ## 返回值
 
-两个重载都返回 `int`：为得到当地时间而需要加到 UTC 上的毫秒数，即「原始偏移 + 夏令时生效时的夏令时偏移」。对固定偏移、不使用夏令时的时区，它等于 {{Jref java.util.SimpleTimeZone#getRawOffset}}。`getOffset(int, ...)` 在 `era` 不是 AD 且不是 BC 时报错，在 `era` 为 BC、年份早于起始年或未使用夏令时时都直接返回原始偏移。
+两个重载都返回 `int`：为得到当地时间而需要加到 UTC 上的毫秒数，即「原始偏移 + 夏令时生效时的夏令时偏移」。对固定偏移、不使用夏令时的时区，它等于 {{Jref java.util.SimpleTimeZone#getRawOffset}}。`getOffset(int, ...)` 在 `era` 为 BC、年份早于起始年或未使用夏令时时都直接返回原始偏移。
 
 ## 异常
 

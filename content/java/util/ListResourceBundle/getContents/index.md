@@ -5,19 +5,25 @@ compat: java.util.ListResourceBundle#getContents
 
 # getContents()
 
-`getContents` 是 `ListResourceBundle` 的抽象方法，子类必须实现它：返回一个二维 `Object` 数组，每个元素是一对「键、值」。
-
 ```java
 protected abstract Object[][] getContents()
 ```
 
-## 返回值
+## 描述
 
-返回 `Object[][]`：每个元素都是一个长度为 2 的 `Object` 数组，`[0]` 是键（必须为 `String`），`[1]` 是与该键关联的值（可以是任意对象）。`ListResourceBundle` 在首次访问时调用本方法并把结果建成查找表，因此：
+`getContents` 是 `ListResourceBundle` 的抽象方法，子类必须实现它：返回一个二维 `Object` 数组，每个元素是一对「键、值」。
+
+返回的数组本身就是资源包的「数据源」：值的类型不受限制，字符串、数组、自定义对象都可以直接放进去。
+
+`ListResourceBundle` 在首次访问时调用本方法并把结果建成查找表，因此：
 
 - 数组里的键或值为 `null` 时，建立查找表会抛 `NullPointerException`；
 - 键重复时，后出现的值覆盖先出现的值；
 - 键区分大小写。
+
+## 返回值
+
+返回 `Object[][]`：每个元素都是一个长度为 2 的 `Object` 数组，`[0]` 是键（必须为 `String`），`[1]` 是与该键关联的值（可以是任意对象）。
 
 ## 示例
 
@@ -36,8 +42,6 @@ for (Object[] pair : contents) {
 }
 ```
 <!-- /doctest -->
-
-返回的数组本身就是资源包的「数据源」：值的类型不受限制，字符串、数组、自定义对象都可以直接放进去。
 
 ## 版本兼容性
 

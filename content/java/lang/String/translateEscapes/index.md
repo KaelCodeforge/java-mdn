@@ -5,15 +5,13 @@ compat: java.lang.String#translateEscapes
 
 # translateEscapes()
 
-`String` 的 **`translateEscapes()`** 方法把字符串里的转义序列（`\n`、`\t`、`\\`、八进制……）按字符串字面量的规则翻译成真实字符，返回新字符串。
-
 ```java
 public String translateEscapes()
 ```
 
-## 返回值
+## 描述
 
-翻译后的新字符串。没有转义序列时内容原样返回；含未识别的转义序列时抛 `IllegalArgumentException`。
+`String` 的 **`translateEscapes()`** 方法把字符串里的转义序列（`\n`、`\t`、`\\`、八进制……）按字符串字面量的规则翻译成真实字符，返回新字符串。
 
 能识别的序列：
 
@@ -32,6 +30,10 @@ public String translateEscapes()
 - **八进制最多吃 3 位**：首位是 `0`–`3` 时取满 3 位（上限 `\377`），首位是 `4`–`7` 时只取 2 位。`"\101"` 是 `A`；`"\400"` 只吃 `\40`（那是空格），后面的 `0` 当普通字符，结果长度 2。
 
 用途很具体：从配置文件、命令行参数、日志里读到的字符串通常带的是两个字符 `\` 和 `n`，需要还原成控制字符时用它。
+
+## 返回值
+
+翻译后的新字符串。没有转义序列时内容原样返回；含未识别的转义序列时抛 `IllegalArgumentException`。
 
 ## 示例
 

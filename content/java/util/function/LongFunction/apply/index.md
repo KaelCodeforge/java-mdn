@@ -5,13 +5,15 @@ compat: java.util.function.LongFunction#apply
 
 # apply()
 
-对给定的 `long` 参数应用这个函数，返回结果 `R`。
-
-`apply` 是 `LongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> "值=" + v` 就是在实现这个方法。
-
 ```java
 public abstract R apply(long value)
 ```
+
+## 描述
+
+对给定的 `long` 参数应用这个函数，返回结果 `R`。
+
+`apply` 是 `LongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> "值=" + v` 就是在实现这个方法。
 
 ## 参数
 

@@ -5,12 +5,14 @@ compat: java.util.StringTokenizer#nextToken
 
 # nextToken()
 
-`StringTokenizer.nextToken()` 返回分词器中的下一个 token。无参重载使用当前分隔符集合；带 `String delimiter` 的重载会先把分隔符集合换成给定字符串里的字符，再返回下一个 token。
-
 ```java
 public String nextToken()
 public String nextToken(String delimiter)
 ```
+
+## 描述
+
+`StringTokenizer.nextToken()` 返回分词器中的下一个 token。无参重载使用当前分隔符集合；带 `String delimiter` 的重载会先把分隔符集合换成给定字符串里的字符，再返回下一个 token。
 
 带参数的版本会推进当前位置越过识别出的 token，而且**新的分隔符集合在本次调用之后继续保留**，后续调用 `nextToken()` 仍按新分隔符切分。
 

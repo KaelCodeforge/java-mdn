@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredMethod
 
 # getDeclaredMethod()
 
-按方法名和参数类型查找当前类或接口**自己声明**的某个方法，不限访问级别，能找到 `private`、`protected` 和包级方法，但不查找继承来的方法。找不到时抛出 `NoSuchMethodException`。
-
 ```java
 public Method getDeclaredMethod(String name, Class<?>[] parameterTypes)
 ```
+
+## 描述
+
+按方法名和参数类型查找当前类或接口**自己声明**的某个方法，不限访问级别，能找到 `private`、`protected` 和包级方法，但不查找继承来的方法。找不到时抛出 `NoSuchMethodException`。
 
 `name` 是方法简单名，`parameterTypes` 按声明顺序列出形参类型的 `Class` 对象。同一个类里若有多个同名同参数类型、仅返回类型不同的方法（例如桥接方法与被覆写的方法），其中返回类型更具体的那个会被返回；否则任选其一。名字是 `"<init>"` 或 `"<clinit>"` 时直接抛 `NoSuchMethodException`。数组类型上调用本方法不会找到 `clone()`。
 
@@ -26,7 +28,7 @@ public Method getDeclaredMethod(String name, Class<?>[] parameterTypes)
 
 ## 返回值
 
-返回匹配的 `Method` 对象，即使它声明为 `private` 等非 `public` 访问级别也会返回；是否找到只看「名字 + 参数类型」。没有匹配的方法时不返回，而是抛出 `NoSuchMethodException`。返回的 `Method` 只是描述符，真正调用要再调用 `invoke`，非 `public` 方法需先 `setAccessible(true)`。
+返回匹配的 `Method` 对象，即使它声明为 `private` 等非 `public` 访问级别也会返回；是否找到只看「名字 + 参数类型」。没有匹配的方法时不返回，而是抛出 `NoSuchMethodException`。
 
 ## 异常
 

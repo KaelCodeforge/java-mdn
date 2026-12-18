@@ -5,17 +5,19 @@ compat: java.lang.ProcessHandle#children
 
 # children()
 
-`ProcessHandle` 的 **`children`** 返回当前直接子进程快照的串行 `Stream<ProcessHandle>`。
-
 ```java
 public abstract Stream<ProcessHandle> children()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`children`** 返回当前直接子进程快照的串行 `Stream<ProcessHandle>`。
+
+通常一个已经不再存活的进程没有子进程。注意进程是异步创建和终止的，流里的进程不保证仍然存活，调用时也可能已经退出。
+
 ## 返回值
 
-返回该进程**当前直接子进程**的串行 `Stream<ProcessHandle>`；每个直接子进程的 `parent()` 就是这个进程。通常一个已经不再存活的进程没有子进程。
-
-注意进程是异步创建和终止的，流里的进程不保证仍然存活，调用时也可能已经退出。
+返回该进程**当前直接子进程**的串行 `Stream<ProcessHandle>`；每个直接子进程的 `parent()` 就是这个进程。
 
 ## 示例
 

@@ -5,8 +5,6 @@ compat: java.lang.StringBuffer#insert
 
 # insert()
 
-`StringBuffer` 的 **`insert`** 把第二个参数转成字符串或字符序列，插入到指定的 `offset` 位置，原来在该位置及其后的字符整体后移；共 12 个重载，覆盖基本类型、`Object`、`String`、`char[]` 与 `CharSequence`。它返回**当前这个** `StringBuffer` 对象本身，可链式调用。
-
 ```java
 public StringBuffer insert(int destinationOffset, CharSequence charSequence)
 public StringBuffer insert(int destinationOffset, CharSequence charSequence, int start, int end)
@@ -21,6 +19,10 @@ public StringBuffer insert(int offset, float value)
 public StringBuffer insert(int offset, int value)
 public StringBuffer insert(int offset, long value)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`insert`** 把第二个参数转成字符串或字符序列，插入到指定的 `offset` 位置，原来在该位置及其后的字符整体后移；共 12 个重载，覆盖基本类型、`Object`、`String`、`char[]` 与 `CharSequence`。所有重载返回的都是**当前这个** `StringBuffer` 对象本身，可链式调用。插入失败抛出异常时，原序列保持不变。
 
 `offset` 必须大于等于 0，且小于等于当前 `length()`（等于 `length()` 时相当于追加到末尾）。插入后序列变长，长度增加插入内容的长度。各重载的取值规则：
 
@@ -62,7 +64,7 @@ public StringBuffer insert(int offset, long value)
 
 ## 返回值
 
-返回**当前这个 `StringBuffer` 对象本身**（`this`），而不是新建的缓冲区；插入后的内容直接反映在原对象上，所以可以链式调用。插入失败抛出异常时，原序列保持不变。
+返回**当前这个 `StringBuffer` 对象本身**（`this`），而不是新建的缓冲区；插入后的内容直接反映在原对象上。12 个重载的返回值含义完全相同。
 
 ## 异常
 

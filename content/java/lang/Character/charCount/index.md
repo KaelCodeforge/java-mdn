@@ -5,11 +5,15 @@ compat: java.lang.Character#charCount
 
 # charCount()
 
-`Character` 的 **`charCount`** 方法返回表示指定码点需要多少个 `char`（UTF-16 代码单元）：增补字符需要 2 个，其余情况返回 1。
-
 ```java
 public static int charCount(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`charCount`** 方法返回表示指定码点需要多少个 `char`（UTF-16 代码单元）：增补字符需要 2 个，其余情况返回 1。
+
+方法**不校验**传入值是不是合法 Unicode 码点：`charCount(-1)` 仍返回 `1`，`charCount(0x110000)` 仍返回 `2`。如果输入可能来自外部，应先用 {{Jref java.lang.Character#isValidCodePoint}} 校验。方法不抛异常。
 
 ## 参数
 
@@ -24,8 +28,6 @@ public static int charCount(int codePoint)
 
 - 码点大于或等于 `0x10000`（增补字符范围）时返回 `2`。
 - 其余情况返回 `1`。
-
-方法**不校验**传入值是不是合法 Unicode 码点：`charCount(-1)` 仍返回 `1`，`charCount(0x110000)` 仍返回 `2`。如果输入可能来自外部，应先用 {{Jref java.lang.Character#isValidCodePoint}} 校验。方法不抛异常。
 
 ## 示例
 

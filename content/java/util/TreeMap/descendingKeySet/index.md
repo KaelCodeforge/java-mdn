@@ -5,11 +5,13 @@ compat: java.util.TreeMap#descendingKeySet
 
 # descendingKeySet()
 
-`TreeMap` 的 **`descendingKeySet`** 返回这个映射所含键的逆序 `NavigableSet` 视图：集合的迭代器按降序返回键。
-
 ```java
 public NavigableSet<K> descendingKeySet()
 ```
+
+## 描述
+
+`TreeMap` 的 **`descendingKeySet`** 返回这个映射所含键的逆序 `NavigableSet` 视图：集合的迭代器按降序返回键。
 
 这个集合由映射支撑，对映射的修改会反映到集合上，反之亦然。如果在迭代集合的过程中修改了映射（迭代器自身的 `remove` 操作除外），迭代结果是未定义的。集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 移除元素（对应移除映射中的条目），不支持 `add` 与 `addAll`。
 

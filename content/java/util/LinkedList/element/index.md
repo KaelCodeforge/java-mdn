@@ -5,11 +5,13 @@ compat: java.util.LinkedList#element
 
 # element()
 
-`LinkedList.element` 返回链表的头部（第一个元素），但不会把它移除。它等价于 `getFirst()`，是 `Queue` 接口的约定：队列为空时不像 `peek()` 那样返回 `null`，而是抛出 `NoSuchElementException`。
-
 ```java
 public E element()
 ```
+
+## 描述
+
+`LinkedList.element` 返回链表的头部（第一个元素），但不会把它移除。它等价于 `getFirst()`，是 `Queue` 接口的约定：队列为空时不像 `peek()` 那样返回 `null`，而是抛出 `NoSuchElementException`。
 
 ## 返回值
 

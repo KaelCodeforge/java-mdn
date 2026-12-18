@@ -5,23 +5,25 @@ compat: java.util.Vector#iterator
 
 # iterator()
 
-返回一个按正确顺序（下标从 `0` 到 `size() - 1`）遍历此 `Vector` 元素的迭代器。
-
 ```java
 public Iterator<E> iterator()
 ```
 
-返回的迭代器是 **fail-fast** 的：创建之后如果向量被结构修改（除了调用迭代器自身的 `remove()`），继续调用 `next()` 会抛出 `ConcurrentModificationException`，而不是给出不确定的结果。
+## 描述
 
-## 返回值
+返回一个按正确顺序（下标从 `0` 到 `size() - 1`）遍历此 `Vector` 元素的迭代器。
 
-返回 `Iterator<E>`，每次调用都新建一个从第一个元素之前的游标开始的迭代器。它支持 `hasNext()`、`next()` 和 `remove()`，但不支持 `add` / `set` 等位置操作；需要这些操作时改用 `listIterator()`。
+返回的迭代器是 **fail-fast** 的：创建之后如果向量被结构修改（除了调用迭代器自身的 `remove()`），继续调用 `next()` 会抛出 `ConcurrentModificationException`，而不是给出不确定的结果。它支持 `hasNext()`、`next()` 和 `remove()`，但不支持 `add` / `set` 等位置操作；需要这些操作时改用 `listIterator()`。
 
 | 情况 | 行为 |
 |---|---|
 | 正常遍历 | 按向量当前顺序依次返回元素 |
 | 调用迭代器 `remove()` | 删除上一个 `next()` 返回的元素 |
 | 遍历期间向量被外部结构修改 | 下一次 `next()` 抛 `ConcurrentModificationException` |
+
+## 返回值
+
+返回 `Iterator<E>`，每次调用都新建一个从第一个元素之前的游标开始的迭代器。
 
 ## 示例
 

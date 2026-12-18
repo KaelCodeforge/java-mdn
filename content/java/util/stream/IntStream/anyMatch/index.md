@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#anyMatch
 
 # anyMatch()
 
-`IntStream` 的 **`anyMatch`** 判断流中是否有任意元素匹配给定的谓词，是短路终端操作：找到一个匹配的元素就立即返回 `true`。流为空时返回 `false`，并且不调用谓词。
-
 ```java
 public abstract boolean anyMatch(java.util.function.IntPredicate predicate)
 ```
+
+## 描述
+
+`IntStream` 的 **`anyMatch`** 判断流中是否有任意元素匹配给定的谓词，是短路终端操作：找到一个匹配的元素就立即返回 `true`。流为空时返回 `false`，并且不调用谓词。
+
+由于是短路操作，谓词可能在找到匹配后不再被调用。这个操作求值的是谓词在元素上的**存在量词**（存在 x 使 P(x) 成立）。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract boolean anyMatch(java.util.function.IntPredicate predicate)
 ## 返回值
 
 返回 `boolean`：至少有一个元素匹配返回 `true`，否则返回 `false`。流为空时返回 `false`。
-
-由于是短路操作，谓词可能在找到匹配后不再被调用。这个操作求值的是谓词在元素上的**存在量词**（存在 x 使 P(x) 成立）。
 
 ## 异常
 

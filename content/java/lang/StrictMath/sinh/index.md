@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#sinh
 
 # sinh()
 
-`StrictMath` 的 **`sinh(double)`** 返回一个 `double` 值的双曲正弦，定义为 (e^x - e^-x) / 2，其中 e 是自然对数的底。
-
 ```java
 public static double sinh(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`sinh(double)`** 返回一个 `double` 值的双曲正弦，定义为 (e^x - e^-x) / 2，其中 e 是自然对数的底。
 
 和三角函数以弧度为单位不同，双曲函数的参数和返回值都是普通的实数；它是奇函数，`sinh(-x) == -sinh(x)`。`StrictMath` 按 `fdlibm` 算法计算，结果跨平台逐位一致。
 

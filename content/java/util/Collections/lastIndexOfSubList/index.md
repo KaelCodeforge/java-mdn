@@ -5,11 +5,13 @@ compat: java.util.Collections#lastIndexOfSubList
 
 # lastIndexOfSubList()
 
-`Collections.lastIndexOfSubList` 返回目标列表 `target` 在源列表 `source` 中**最后一次出现**的起始下标；不存在这样的连续片段时返回 `-1`。更正式地说，返回满足 `source.subList(i, i+target.size()).equals(target)` 的最大下标 `i`，不存在时返回 `-1`。若 `target.size() > source.size()`，也返回 `-1`。
-
 ```java
 public static int lastIndexOfSubList(java.util.List<?> source, java.util.List<?> target)
 ```
+
+## 描述
+
+`Collections.lastIndexOfSubList` 返回目标列表 `target` 在源列表 `source` 中**最后一次出现**的起始下标；不存在这样的连续片段时返回 `-1`。更正式地说，返回满足 `source.subList(i, i+target.size()).equals(target)` 的最大下标 `i`，不存在时返回 `-1`。若 `target.size() > source.size()`，也返回 `-1`。
 
 ## 参数
 

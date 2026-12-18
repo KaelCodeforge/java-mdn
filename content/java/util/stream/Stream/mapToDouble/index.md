@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#mapToDouble
 
 # mapToDouble()
 
-`Stream` 的 **`mapToDouble`** 把每个元素经给定函数映射成一个 `double`，得到一条 `DoubleStream`。用原始类型流承接结果，后续的 `sum`、`average`、`max` 等聚合不必把 `double` 装箱成 `Double`。
-
 ```java
 public abstract DoubleStream mapToDouble(java.util.function.ToDoubleFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`mapToDouble`** 把每个元素经给定函数映射成一个 `double`，得到一条 `DoubleStream`。用原始类型流承接结果，后续的 `sum`、`average`、`max` 等聚合不必把 `double` 装箱成 `Double`。
 
 这是**中间操作**：调用时不会立刻执行 `mapper`，只有遇到终结操作时元素才逐个流过并转换；它返回一条新的流，原流不变，消费后不能再复用。
 

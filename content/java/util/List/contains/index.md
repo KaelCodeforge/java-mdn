@@ -5,11 +5,15 @@ compat: java.util.List#contains
 
 # contains()
 
-`List` 的 **`contains(Object)`** 判断列表中是否包含指定元素，包含时返回 `true`。
-
 ```java
 public abstract boolean contains(Object object)
 ```
+
+## 描述
+
+`List` 的 **`contains(Object)`** 判断列表中是否包含指定元素，包含时返回 `true`。
+
+`contains` 按顺序扫描，通常是线性查找；对大型列表频繁调用时要注意性能，有大量成员资格查询需求时可以考虑换成 `HashSet` 之类的结构。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract boolean contains(Object object)
 ## 返回值
 
 返回 `boolean`。更正式地说，当且仅当列表中存在至少一个元素 `e` 满足 `(object == null ? e == null : object.equals(e))` 时返回 `true`。也就是说比较走的是元素的 `equals` 方法，`null` 则用引用相等判断；因此列表允许 `null` 时，`contains(null)` 返回该 `null` 是否存在。
-
-`contains` 按顺序扫描，通常是线性查找；对大型列表频繁调用时要注意性能，有大量成员资格查询需求时可以考虑换成 `HashSet` 之类的结构。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#isIdeographic
 
 # isIdeographic()
 
-判断指定的 Unicode 码点是否是 CJKV（中文、日文、韩文、越南文）表意文字（ideograph），判定依据是 Unicode 标准。只有 `int` 码点重载，可以直接判断增补平面中的扩展区汉字。
-
 ```java
 public static boolean isIdeographic(int codePoint)
 ```
+
+## 描述
+
+判断指定的 Unicode 码点是否是 CJKV（中文、日文、韩文、越南文）表意文字（ideograph），判定依据是 Unicode 标准。只有 `int` 码点重载，可以直接判断增补平面中的扩展区汉字。
 
 ## 参数
 

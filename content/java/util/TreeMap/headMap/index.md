@@ -5,12 +5,14 @@ compat: java.util.TreeMap#headMap
 
 # headMap()
 
-`TreeMap` 的 **`headMap`** 返回这个映射中键小于（或等于，取决于 `inclusive`）`toKey` 的那部分视图。返回的映射由原映射支撑，因此对返回映射的修改会反映到原映射上，反之亦然；返回映射支持原映射支持的所有可选操作。
-
 ```java
 public SortedMap<K, V> headMap(K toKey)
 public NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 ```
+
+## 描述
+
+`TreeMap` 的 **`headMap`** 返回这个映射中键小于（或等于，取决于 `inclusive`）`toKey` 的那部分视图。返回的映射由原映射支撑，因此对返回映射的修改会反映到原映射上，反之亦然；返回映射支持原映射支持的所有可选操作。
 
 单参数调用等价于 `headMap(toKey, false)`，即上界不含 `toKey`；双参数版本用 `inclusive` 决定是否把 `toKey` 包含在视图中。试图向返回的映射插入范围外的键时，会抛 `IllegalArgumentException`。
 
@@ -25,7 +27,7 @@ public NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 
 ## 返回值
 
-返回键范围受限的映射视图：单参数重载返回 `SortedMap<K, V>`，双参数重载返回 `NavigableMap<K, V>`。它是由原映射支撑的视图而不是副本，不复制条目。
+返回键范围受限的映射视图：单参数重载返回 `SortedMap<K, V>`，双参数重载返回 `NavigableMap<K, V>`。
 
 ## 异常
 

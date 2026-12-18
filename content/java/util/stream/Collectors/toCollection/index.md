@@ -5,11 +5,15 @@ compat: java.util.stream.Collectors#toCollection
 
 # toCollection()
 
-`Collectors` 的 **`toCollection`** 返回一个把输入元素按遇到顺序累积到新集合的收集器，集合由 `collectionFactory` 创建。与 `toList` 不同，它允许指定最终的集合类型，例如 `TreeSet::new`、`ArrayDeque::new` 或 `LinkedList::new`。
-
 ```java
 public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C> collectionFactory)
 ```
+
+## 描述
+
+`Collectors` 的 **`toCollection`** 返回一个把输入元素按遇到顺序累积到新集合的收集器，集合由 `collectionFactory` 创建。与 `toList` 不同，它允许指定最终的集合类型，例如 `TreeSet::new`、`ArrayDeque::new` 或 `LinkedList::new`。
+
+元素按遇到顺序依次加入集合；因此 `ArrayList::new` / `ArrayDeque::new` / `LinkedList::new` 保留顺序，`TreeSet::new` 则按自然顺序排列并去重。每次收集会调用一次 `collectionFactory` 创建新容器。
 
 ## 参数
 
@@ -21,9 +25,6 @@ public static Collector<T, ?, C> toCollection(java.util.function.Supplier<C> col
 ## 返回值
 
 返回 `Collector<T, ?, C>`，其中 `C extends Collection<T>` 由 `collectionFactory` 决定，收集结果就是该工厂创建并装入全部元素的集合实例。
-
-- 元素按遇到顺序依次加入集合；因此 `ArrayList::new` / `ArrayDeque::new` / `LinkedList::new` 保留顺序，`TreeSet::new` 则按自然顺序排列并去重。
-- 每次收集会调用一次 `collectionFactory` 创建新容器。
 
 ## 示例
 

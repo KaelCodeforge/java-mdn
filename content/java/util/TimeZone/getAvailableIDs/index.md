@@ -5,12 +5,14 @@ compat: java.util.TimeZone#getAvailableIDs
 
 # getAvailableIDs()
 
-`TimeZone` 的 **`getAvailableIDs`** 是静态方法，用来列出系统支持的全部时区 ID；带 `rawOffset` 参数的重载只返回原始偏移等于给定值的那些时区 ID。
-
 ```java
 public static String[] getAvailableIDs()
 public static String[] getAvailableIDs(int rawOffset)
 ```
+
+## 描述
+
+`TimeZone` 的 **`getAvailableIDs`** 是静态方法，用来列出系统支持的全部时区 ID；带 `rawOffset` 参数的重载只返回原始偏移等于给定值的那些时区 ID。
 
 无参重载返回所有已知时区 ID（如 `"Asia/Shanghai"`、`"America/Los_Angeles"`、`"UTC"`）；带参数的重载按原始偏移筛选，例如偏移相同但夏令时规则不同的 `"America/Phoenix"` 和 `"America/Denver"` 会同时出现在同一偏移的结果里。
 

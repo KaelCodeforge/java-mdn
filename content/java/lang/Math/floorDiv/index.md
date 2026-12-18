@@ -5,12 +5,19 @@ compat: java.lang.Math#floorDiv
 
 # floorDiv()
 
-返回小于或等于两参数代数商的最大整数，也就是向下取整（向负无穷取整）的整数除法。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int floorDiv(int dividend, int divisor)
 public static long floorDiv(long dividend, long divisor)
 ```
+
+## 描述
+
+返回小于或等于两参数代数商的最大整数，也就是向下取整（向负无穷取整）的整数除法。有 `int` 和 `long` 两个重载。
+
+普通的 `/` 向零截断，`floorDiv` 向负无穷取整，因此两参数异号且不能整除时结果不同：
+
+- 两参数同号时与 `/` 结果相同，例如 `floorDiv(4, 3) == 1`、`4 / 3 == 1`。
+- 两参数异号时商会是负数，`floorDiv` 返回小于或等于商的那个更小的整数，例如 `floorDiv(-4, 3) == -2`，而 `-4 / 3 == -1`。
 
 ## 参数
 
@@ -23,12 +30,7 @@ public static long floorDiv(long dividend, long divisor)
 
 ## 返回值
 
-返回小于或等于代数商的最大 `int` / `long` 值。普通的 `/` 向零截断，`floorDiv` 向负无穷取整，因此两参数异号且不能整除时结果不同：
-
-- 两参数同号时与 `/` 结果相同，例如 `floorDiv(4, 3) == 1`、`4 / 3 == 1`。
-- 两参数异号时商会是负数，`floorDiv` 返回小于或等于商的那个更小的整数，例如 `floorDiv(-4, 3) == -2`，而 `-4 / 3 == -1`。
-
-有一个特殊情况：被除数为 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）且除数为 `-1` 时发生整数溢出，结果是 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）。除数为 0 时抛 `ArithmeticException`。
+返回小于或等于代数商的最大 `int` / `long` 值。有一个特殊情况：被除数为 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）且除数为 `-1` 时发生整数溢出，结果是 `Integer.MIN_VALUE`（或 `Long.MIN_VALUE`）。除数为 0 时抛 `ArithmeticException`。
 
 ## 异常
 

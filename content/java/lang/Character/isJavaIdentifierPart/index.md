@@ -5,12 +5,14 @@ compat: java.lang.Character#isJavaIdentifierPart
 
 # isJavaIdentifierPart()
 
-判断指定字符能否作为 Java 标识符中除第一个字符以外的部分。只要满足下列任一条件即可：是字母；是货币符号（如 `'$'`）；是连接标点（如 `'_'`）；是数字；是数字字母（如罗马数字字符）；是组合标记；是非间距标记；或 `isIdentifierIgnorable` 对它返回 `true`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isJavaIdentifierPart(char character)
 public static boolean isJavaIdentifierPart(int codePoint)
 ```
+
+## 描述
+
+判断指定字符能否作为 Java 标识符中除第一个字符以外的部分。只要满足下列任一条件即可：是字母；是货币符号（如 `'$'`）；是连接标点（如 `'_'`）；是数字；是数字字母（如罗马数字字符）；是组合标记；是非间距标记；或 `isIdentifierIgnorable` 对它返回 `true`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

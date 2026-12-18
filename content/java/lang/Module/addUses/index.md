@@ -5,11 +5,13 @@ compat: java.lang.Module#addUses
 
 # addUses()
 
-`Module` 的 **`addUses(Class<?>)`** 在调用方模块就是本模块时，更新本模块，增加对指定服务类型的服务依赖（相当于在模块声明里加一条 `uses`）。
-
 ```java
 public Module addUses(Class<?> service)
 ```
+
+## 描述
+
+`Module` 的 **`addUses(Class<?>)`** 在调用方模块就是本模块时，更新本模块，增加对指定服务类型的服务依赖（相当于在模块声明里加一条 `uses`）。
 
 这个方法是给框架用的：框架代表其他模块调用 `java.util.ServiceLoader`，或者框架从其他代码那里拿到服务类型的引用。对未命名模块或自动模块调用是空操作。本方法**不会**让 `Configuration.resolveAndBind` 重新运行：它只更新运行期的服务依赖记录，不重新解析模块图。在命名模块（非自动模块）上，调用方模块不是本模块时抛 `IllegalCallerException`。
 

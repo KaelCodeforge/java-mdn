@@ -5,22 +5,19 @@ compat: java.util.AbstractMap#entrySet
 
 # entrySet()
 
-`AbstractMap` 里**唯一声明为 `abstract` 的方法**：返回 map 所含映射的 `Set` 视图。`AbstractMap` 的其他所有方法都建立在它之上，所以子类必须实现它，否则无法编译。
-
 ```java
 public abstract Set<Map.Entry<K, V>> entrySet()
 ```
 
-返回的集合应当是一个**视图**而不是副本：地图的修改会反映到集合中，集合上的删除（以及条目的 `setValue`）也会写回 map。`AbstractMap` 的默认实现假定这个集合的迭代器支持 `remove()`。
+## 描述
+
+`AbstractMap` 里**唯一声明为 `abstract` 的方法**：返回 map 所含映射的 `Set` 视图。`AbstractMap` 的其他所有方法都建立在它之上，所以子类必须实现它，否则无法编译。
+
+返回的集合应当是一个**视图**而不是副本：地图的修改会反映到集合中，集合上的删除（以及条目的 `setValue`）也会写回 map。`AbstractMap` 的默认实现假定这个集合的迭代器支持 `remove()`。集合只支持删除元素，不支持直接 `add`；迭代顺序取决于具体实现（`AbstractMap` 不规定顺序）。
 
 ## 返回值
 
-返回 `Set<Map.Entry<K, V>>`，按 `Map.entrySet` 的约定：
-
-- 如果 map 有映射，返回的集合非空，每个元素是一个键值对条目；
-- 集合由 map 支撑（backed by），对 map 的修改会反映在集合里；
-- 集合只应支持删除元素，不支持直接 `add`；
-- 迭代顺序取决于具体实现（`AbstractMap` 不规定顺序）。
+返回 `Set<Map.Entry<K, V>>`：由 map 支撑（backed by）的视图，包含 map 中的全部映射，每个元素是一个键值对条目；如果 map 有映射，返回的集合非空。
 
 ## 示例
 

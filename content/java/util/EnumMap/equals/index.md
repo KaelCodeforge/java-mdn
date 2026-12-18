@@ -5,11 +5,13 @@ compat: java.util.EnumMap#equals
 
 # equals()
 
-`EnumMap` 的 **`equals`** 按 `Map.equals` 的约定比较映射内容：对方也是 map 且两张 map 表示相同的键值映射时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`EnumMap` 的 **`equals`** 按 `Map.equals` 的约定比较映射内容：对方也是 map 且两张 map 表示相同的键值映射时返回 `true`。
 
 比较只看映射内容，不看具体实现类，所以与内容相同的 `HashMap` 也相等。键用引用相等（枚举常量本身）匹配，值用 `equals` 比较；键显式映射为 `null` 与键不存在是两种不同状态，需要对方也把同一个键映射为 `null` 才相等。有一个特例：两张键类型不同的 `EnumMap` 都为空时，也视为相等。
 

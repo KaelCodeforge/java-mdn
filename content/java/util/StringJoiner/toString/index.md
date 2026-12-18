@@ -5,11 +5,13 @@ compat: java.util.StringJoiner#toString
 
 # toString()
 
-`StringJoiner.toString()` 返回当前值：由前缀、到目前为止添加的若干元素（以分隔符相隔）和后缀组成。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`StringJoiner.toString()` 返回当前值：由前缀、到目前为止添加的若干元素（以分隔符相隔）和后缀组成。
 
 如果还没有添加任何元素，则返回 `prefix + suffix`，或者在调用过 {{Jref java.util.StringJoiner#setEmptyValue}} 的情况下返回设定的 `emptyValue`。
 

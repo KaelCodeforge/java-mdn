@@ -5,17 +5,21 @@ compat: java.util.Base64#getUrlEncoder
 
 # getUrlEncoder()
 
-返回一个使用 **URL and Filename safe**（URL 与文件名安全）类型 Base64 编码方案进行编码的 `Encoder`。
-
 ```java
 public static Base64.Encoder getUrlEncoder()
 ```
 
-## 返回值
+## 描述
 
-返回一个使用 URL 与文件名安全方案的 `Base64.Encoder` 实例。它使用 RFC 4648 表 2 的字母表：把标准字母表中的 `+` 换成 `-`、`/` 换成 `_`，其余字符相同；按需在末尾补填充字符 `=`，且**不添加任何换行符**。返回的编码器是线程安全的，可以被多个线程并发使用。
+返回一个使用 **URL and Filename safe**（URL 与文件名安全）类型 Base64 编码方案进行编码的 `Encoder`。
+
+它使用 RFC 4648 表 2 的字母表：把标准字母表中的 `+` 换成 `-`、`/` 换成 `_`，其余字符相同；按需在末尾补填充字符 `=`，且**不添加任何换行符**。
 
 因为结果只含 URL 和文件名中合法的字符（不再出现 `+`、`/`，也就无需再转义），它适合用于 URL 查询参数、路径片段或文件名。
+
+## 返回值
+
+返回一个使用 URL 与文件名安全方案的 `Base64.Encoder` 实例。返回的编码器是线程安全的，可以被多个线程并发使用。
 
 ## 示例
 

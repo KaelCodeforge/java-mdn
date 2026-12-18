@@ -5,11 +5,13 @@ compat: java.util.Optional#hashCode
 
 # hashCode()
 
-`Optional` 的 **`hashCode`** 返回当前值的哈希码；没有值时返回 `0`。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`Optional` 的 **`hashCode`** 返回当前值的哈希码；没有值时返回 `0`。
 
 有值时直接返回该值的 `hashCode()`，所以与持有相等值的 `Optional` 得到相同结果；空 `Optional` 的哈希码固定为 `0`。实现与 {{Jref java.util.Optional#equals}} 一致：两个 `Optional` 相等时它们的哈希码也相等。
 

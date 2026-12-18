@@ -5,11 +5,13 @@ compat: java.lang.Integer#toOctalString
 
 # toOctalString()
 
-静态工具：转**八进制字符串**。负数同样按补码全 32 位输出（`-1` → 37777777777）。
-
 ```java
 public static String toOctalString(int value)
 ```
+
+## 描述
+
+静态工具：转**八进制字符串**。负数同样按补码全 32 位输出（`-1` → 37777777777）。
 
 ## 返回值
 

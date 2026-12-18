@@ -5,11 +5,13 @@ compat: java.lang.Byte#byteValue
 
 # byteValue()
 
-`Byte` 的实例方法 **`byteValue()`** 返回这个 `Byte` 对象所包装的原始 `byte` 值，等价于自动拆箱。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`byteValue()`** 返回这个 `Byte` 对象所包装的原始 `byte` 值，等价于自动拆箱。
 
 ## 返回值
 

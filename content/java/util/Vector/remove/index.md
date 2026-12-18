@@ -5,12 +5,14 @@ compat: java.util.Vector#remove
 
 # remove()
 
-`Vector` 上的 `remove` 有两个重载：一个按元素值删除，一个按下标删除。
-
 ```java
 public boolean remove(Object object)
 public E remove(int index)
 ```
+
+## 描述
+
+`Vector` 上的 `remove` 有两个重载：一个按元素值删除，一个按下标删除。
 
 - `remove(Object)` 删除第一个出现的指定元素（下标最小的那个）；若向量不包含该元素则保持不变。
 - `remove(int)` 删除指定位置的元素，其后所有元素左移一位（下标减 1），并返回被删除的元素。

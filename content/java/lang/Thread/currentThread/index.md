@@ -5,11 +5,13 @@ compat: java.lang.Thread#currentThread
 
 # currentThread()
 
-`Thread` 的静态方法 **`currentThread()`** 返回对当前正在执行的线程对象的引用。
-
 ```java
 public static Thread currentThread()
 ```
+
+## 描述
+
+`Thread` 的静态方法 **`currentThread()`** 返回对当前正在执行的线程对象的引用。
 
 ## 返回值
 

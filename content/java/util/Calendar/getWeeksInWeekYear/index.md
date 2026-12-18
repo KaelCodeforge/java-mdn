@@ -5,11 +5,13 @@ compat: java.util.Calendar#getWeeksInWeekYear
 
 # getWeeksInWeekYear()
 
-返回本 `Calendar` 所表示的周纪年（见 {{Jref java.util.Calendar#getWeekYear}}）中包含的周数，由周规则决定为 52 或 53。默认实现抛出 `UnsupportedOperationException`；支持周日期编号的子类（如 `GregorianCalendar`）会覆写本方法。
-
 ```java
 public int getWeeksInWeekYear()
 ```
+
+## 描述
+
+返回本 `Calendar` 所表示的周纪年（见 {{Jref java.util.Calendar#getWeekYear}}）中包含的周数，由周规则决定为 52 或 53。默认实现抛出 `UnsupportedOperationException`；支持周日期编号的子类（如 `GregorianCalendar`）会覆写本方法。
 
 ## 返回值
 

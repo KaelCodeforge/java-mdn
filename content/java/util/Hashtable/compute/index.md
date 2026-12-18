@@ -5,11 +5,13 @@ compat: java.util.Hashtable#compute
 
 # compute()
 
-`Hashtable` 的 **`compute(K key, BiFunction remappingFunction)`** 方法尝试为指定键计算新值，并把结果写回表中。无论键当前是否存在，都会调用 `remappingFunction`：键不存在时传入的旧值是 `null`，键存在时传入当前映射值。
-
 ```java
 public V compute(K key, java.util.function.BiFunction<? super K, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`Hashtable` 的 **`compute(K key, BiFunction remappingFunction)`** 方法尝试为指定键计算新值，并把结果写回表中。无论键当前是否存在，都会调用 `remappingFunction`：键不存在时传入的旧值是 `null`，键存在时传入当前映射值。
 
 计算结果分三种情况：
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#SECOND
 
 # SECOND
 
-`Calendar` 中表示一分钟内的秒的字段编号，值为 `13`。`get(Calendar.SECOND)` 取出该字段，`set(Calendar.SECOND, value)` 设置它；例如时刻 22:04:15.250 时，`SECOND` 字段的值为 `15`。
-
 ```java
 public static final int SECOND
 ```
+
+## 描述
+
+`Calendar` 中表示一分钟内的秒的字段编号，值为 `13`。`get(Calendar.SECOND)` 取出该字段，`set(Calendar.SECOND, value)` 设置它；例如时刻 22:04:15.250 时，`SECOND` 字段的值为 `15`。
 
 ## 字段值
 

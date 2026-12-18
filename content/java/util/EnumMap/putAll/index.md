@@ -5,11 +5,13 @@ compat: java.util.EnumMap#putAll
 
 # putAll()
 
-`EnumMap` 的 **`putAll`** 把指定 map 中的全部映射复制到这张 map，覆盖目标中同键的旧值。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`EnumMap` 的 **`putAll`** 把指定 map 中的全部映射复制到这张 map，覆盖目标中同键的旧值。
 
 如果传入的也是 `EnumMap`，且键类型相同，会直接按数组位置复制，只复制源表中有映射的条目。如果键类型不同：源表为空则什么也不做，源表非空则抛 `ClassCastException`。传入普通 `Map` 时逐个复制条目，源 map 中不能含 `null` 键。
 

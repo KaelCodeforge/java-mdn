@@ -5,11 +5,13 @@ compat: java.util.Calendar#DECEMBER
 
 # DECEMBER
 
-`MONTH` 字段的取值，表示公历和儒略历的第十二个月，即十二月，值为 `11`。
-
 ```java
 public static final int DECEMBER
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的第十二个月，即十二月，值为 `11`。
 
 ## 字段值
 

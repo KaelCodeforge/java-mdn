@@ -5,14 +5,18 @@ compat: java.util.AbstractList#listIterator
 
 # listIterator()
 
-`listIterator` 返回列表的列表迭代器，支持双向遍历、获取前后索引，以及通过迭代器执行 `set`、`add`、`remove`。无参重载等价于 `listIterator(0)`，从列表开头开始；带参重载把游标放在指定位置 `index` 之前，第一次 `next()` 返回下标为 `index` 的元素。
-
 ```java
 public ListIterator<E> listIterator()
 public ListIterator<E> listIterator(int index)
 ```
 
+## 描述
+
+`listIterator` 返回列表的列表迭代器，支持双向遍历、获取前后索引，以及通过迭代器执行 `set`、`add`、`remove`。无参重载等价于 `listIterator(0)`，从列表开头开始；带参重载把游标放在指定位置 `index` 之前，第一次 `next()` 返回下标为 `index` 的元素。
+
 `AbstractList` 的默认实现返回一个在 `iterator()` 实现基础上扩展的 `ListIterator`，依赖底层列表的 `get(int)`、`set(int, E)`、`add(int, E)` 和 `remove(int)` 方法。因此：只读列表的列表迭代器在调用 `remove`、`set`、`add` 时会抛 `UnsupportedOperationException`；迭代期间若列表被结构性修改导致 `modCount` 不符，会抛 `ConcurrentModificationException`。
+
+返回的迭代器允许移动到末尾之后或开头之前，但 `previous()` 在开头之前、`next()` 在末尾处调用时抛 `NoSuchElementException`。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public ListIterator<E> listIterator(int index)
 
 ## 返回值
 
-返回 `ListIterator<E>`：新的列表迭代器。无参重载从索引 0 开始；带参重载从 `index` 开始（此时 `nextIndex()` 为 `index`，`previousIndex()` 为 `index - 1`）。迭代器允许移动到末尾之后或开头之前，但 `previous()` 在开头之前、`next()` 在末尾处调用时抛 `NoSuchElementException`。
+返回 `ListIterator<E>`：新的列表迭代器。无参重载从索引 0 开始；带参重载从 `index` 开始（此时 `nextIndex()` 为 `index`，`previousIndex()` 为 `index - 1`）。
 
 ## 异常
 

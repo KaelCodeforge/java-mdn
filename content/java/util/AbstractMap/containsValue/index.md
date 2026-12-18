@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#containsValue
 
 # containsValue()
 
-判断 map 中**是否至少有一个键映射到指定的值**。`AbstractMap` 的默认实现线性遍历 `entrySet()`，逐个用值的 `equals` 比较；时间复杂度是 O(n)，除非具体实现另有索引，一般难以更快。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+判断 map 中**是否至少有一个键映射到指定的值**。`AbstractMap` 的默认实现线性遍历 `entrySet()`，逐个用值的 `equals` 比较；时间复杂度是 O(n)，除非具体实现另有索引，一般难以更快。
 
 默认实现对 `value == null` 单独处理：检查是否存在 `getValue() == null` 的条目。
 

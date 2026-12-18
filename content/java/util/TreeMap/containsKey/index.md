@@ -5,11 +5,13 @@ compat: java.util.TreeMap#containsKey
 
 # containsKey()
 
-`TreeMap` 的 **`containsKey`** 判断这个映射是否包含指定键的映射关系，包含则返回 `true`。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`containsKey`** 判断这个映射是否包含指定键的映射关系，包含则返回 `true`。
 
 ## 参数
 

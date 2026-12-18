@@ -5,11 +5,13 @@ compat: java.lang.Class#getEnclosingConstructor
 
 # getEnclosingConstructor()
 
-如果这个 `Class` 代表的类或接口是**写在某个构造器里的局部类或匿名类**，返回它所在的立即外围构造器的 `Constructor` 对象；否则返回 `null`。
-
 ```java
 public Constructor<?> getEnclosingConstructor()
 ```
+
+## 描述
+
+如果这个 `Class` 代表的类或接口是**写在某个构造器里的局部类或匿名类**，返回它所在的立即外围构造器的 `Constructor` 对象；否则返回 `null`。
 
 以下几个情况都返回 `null`：
 

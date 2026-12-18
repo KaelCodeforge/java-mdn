@@ -5,11 +5,13 @@ compat: java.util.EnumSet#range
 
 # range()
 
-`EnumSet` 的 **`range`** 创建一个初始包含两个指定端点之间全部枚举常量的枚举集合，按枚举常量的自然顺序取值，两端都包含在内。
-
 ```java
 public static EnumSet<E> range(E from, E to)
 ```
+
+## 描述
+
+`EnumSet` 的 **`range`** 创建一个初始包含两个指定端点之间全部枚举常量的枚举集合，按枚举常量的自然顺序取值，两端都包含在内。
 
 返回值会包含 `from` 与 `to` 本身；两端可以相同（得到只含这一个元素的集合），但不能颠倒顺序：`from` 在枚举自然顺序中排在 `to` 之后时抛 `IllegalArgumentException`。枚举常量的自然顺序就是它们的声明顺序。
 

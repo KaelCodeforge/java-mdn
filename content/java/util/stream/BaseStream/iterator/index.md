@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#iterator
 
 # iterator()
 
-`BaseStream` 的 **`iterator()`** 返回一个用于遍历这条流全部元素的 `Iterator`。这是一项**终结操作**：一旦调用，这条流就被消费，不能再进行其他流操作。
-
 ```java
 public abstract Iterator<T> iterator()
 ```
+
+## 描述
+
+`BaseStream` 的 **`iterator()`** 返回一个用于遍历这条流全部元素的 `Iterator`。这是一项**终结操作**：一旦调用，这条流就被消费，不能再进行其他流操作。
 
 拿到迭代器后，流的元素改为通过 `hasNext()`、`next()` 逐个取出，之后用的就是老式 `Iterator` 那套写法。如果只想让流内部执行遍历，通常用 `forEach` 更直接；需要把流适配到只接受 `Iterator` 的旧 API 时，`iterator()` 就派上用场。
 

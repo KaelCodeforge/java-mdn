@@ -5,11 +5,13 @@ compat: java.util.Vector#removeElementAt
 
 # removeElementAt()
 
-删除指定下标处的元素。下标大于或等于 `index` 的所有后续元素整体前移一位（下标减 1），向量大小减 1。
-
 ```java
 public void removeElementAt(int index)
 ```
+
+## 描述
+
+删除指定下标处的元素。下标大于或等于 `index` 的所有后续元素整体前移一位（下标减 1），向量大小减 1。
 
 `index` 必须大于等于 `0` 且小于当前 `size()`。它与 `remove(int)` 功能相同，区别在于它不返回被删掉的旧值，而 `remove(int)` 会返回。
 

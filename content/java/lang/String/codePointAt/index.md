@@ -5,22 +5,13 @@ compat: java.lang.String#codePointAt
 
 # codePointAt()
 
-`String` 的 **`codePointAt(int)`** 方法返回指定下标处的 Unicode 码点（code point）。下标落在代理对开头时，它把两个代码单元合并成一个码点返回。
-
 ```java
 public int codePointAt(int index)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>index</code></dt>
-<dd>代码单元下标，合法范围 <code>0</code> 到 <code>length() - 1</code>。越界抛 <code>StringIndexOutOfBoundsException</code>（<code>IndexOutOfBoundsException</code> 的子类，JDK 文档按父类描述）。</dd>
-</dl>
-
-## 返回值
-
-该位置的码点，类型 `int`，范围 `0` 到 `0x10FFFF`。若该位置的 `char` 是高代理且后一个 `char` 是低代理，返回合并后的完整码点（大于 `0xFFFF`）；否则返回这个 `char` 的数值。
+`String` 的 **`codePointAt(int)`** 方法返回指定下标处的 Unicode 码点（code point）。下标落在代理对开头时，它把两个代码单元合并成一个码点返回。
 
 `char` 只有 16 位，BMP 之外的字符（emoji、部分生僻字）在 UTF-16 里存成两个代码单元：高代理（`0xD800`–`0xDBFF`）+ 低代理（`0xDC00`–`0xDFFF`）。`codePointAt` 就是负责把这种组合还原成一个码点的方法。和 {{Jref java.lang.String#charAt}} 的具体差别：
 
@@ -32,6 +23,17 @@ public int codePointAt(int index)
 | `codePointAt(1)` | `56832`，低代理本身——**不是**一个合法码点 |
 
 只有「高代理 + 低代理」才算完整字符，所以遍历要看串里有没有 BMP 之外的字符：只有 BMP 字符（纯中文、ASCII）时，`for (int i = 0; i < s.length(); i++) s.charAt(i)` 就够；可能有 emoji 或生僻字时按码点走，用 `i += Character.charCount(s.codePointAt(i))` 推进，或者直接用 {{Jref java.lang.String#codePoints}}。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>代码单元下标，合法范围 <code>0</code> 到 <code>length() - 1</code>。越界抛 <code>StringIndexOutOfBoundsException</code>（<code>IndexOutOfBoundsException</code> 的子类，JDK 文档按父类描述）。</dd>
+</dl>
+
+## 返回值
+
+该位置的码点，类型 `int`，范围 `0` 到 `0x10FFFF`。若该位置的 `char` 是高代理且后一个 `char` 是低代理，返回合并后的完整码点（大于 `0xFFFF`）；否则返回这个 `char` 的数值。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#clear
 
 # clear()
 
-清空集合。`AbstractCollection` 的默认实现遍历本集合，用 `Iterator.remove` 逐个删除元素；大多数实现会为效率考虑重写这个方法。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+清空集合。`AbstractCollection` 的默认实现遍历本集合，用 `Iterator.remove` 逐个删除元素；大多数实现会为效率考虑重写这个方法。
 
 默认实现会在迭代器不支持 `remove` 时抛异常：如果集合为空，循环一次都不执行，所以不会抛；如果集合非空，调用第一次 `remove` 就会抛 `UnsupportedOperationException`。
 

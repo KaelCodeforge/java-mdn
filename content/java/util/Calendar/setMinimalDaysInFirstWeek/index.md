@@ -5,11 +5,13 @@ compat: java.util.Calendar#setMinimalDaysInFirstWeek
 
 # setMinimalDaysInFirstWeek()
 
-`Calendar` 的 **`setMinimalDaysInFirstWeek(int)`** 方法设置一年的第一周至少需要包含多少天。如果第一周定义为“包含当年第一个月第一天的那一周”，传 1；如果要求第一周必须满一周，传 7。
-
 ```java
 public void setMinimalDaysInFirstWeek(int value)
 ```
+
+## 描述
+
+`Calendar` 的 **`setMinimalDaysInFirstWeek(int)`** 方法设置一年的第一周至少需要包含多少天。如果第一周定义为“包含当年第一个月第一天的那一周”，传 1；如果要求第一周必须满一周，传 7。
 
 这个值决定了 `WEEK_OF_YEAR` 等周字段的划分边界：年初不足 `value` 天的那些天会被算作上一年的最后一周。修改后周相关的缓存字段会失效，下次读取时重新计算。默认值来自创建日历时的 `Locale`。
 

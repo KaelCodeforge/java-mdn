@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#ensureCapacity
 
 # ensureCapacity()
 
-`StringBuffer` 的 **`ensureCapacity`** 保证容量至少达到指定的最小值：如果当前容量小于参数，就重新分配一个更大的内部数组，避免后续多次追加时反复扩容。
-
 ```java
 public void ensureCapacity(int minimumCapacity)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`ensureCapacity`** 保证容量至少达到指定的最小值：如果当前容量小于参数，就重新分配一个更大的内部数组，避免后续多次追加时反复扩容。
 
 扩容后的新容量取 `minimumCapacity` 与「旧容量的两倍加 2」两者中的较大者。如果 `minimumCapacity` 非正，本方法什么也不做直接返回。需要注意，之后对该对象的操作仍可能把实际容量降到请求值以下（例如 `trimToSize`）。
 

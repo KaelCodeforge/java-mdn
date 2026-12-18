@@ -27,9 +27,7 @@ function escapeHtml(s: string): string {
 /** 左栏里状态徽标直接拼进 SidebarItem.text（VPSidebarItem 对 text 用 v-html） */
 const STATUS_BADGE = {
   removed: '<span class="badge badge--removed">已删除</span>',
-  someRemoved: '<span class="badge badge--removed">含已删除</span>',
   deprecated: '<span class="badge badge--deprecated">已废弃</span>',
-  someDeprecated: '<span class="badge badge--deprecated">含已废弃</span>',
 }
 
 function classStatusBadges(cls: string): string {
@@ -39,7 +37,8 @@ function classStatusBadges(cls: string): string {
   return ''
 }
 
-/** 重载共页时按整组判断：全删才写「已删除」，部分删写「含已删除」 */
+/** 重载共页时只在整组状态一致时显示徽标；部分重载已废弃或已删除时，
+ *  不在左栏写模糊的「含…」，而是在成员页正文中逐项写明。 */
 function memberStatusBadges(
   cls: string,
   group: ReadonlyArray<{ removed?: boolean; deprecated?: boolean }>
@@ -49,14 +48,8 @@ function memberStatusBadges(
   const removed = group.map((m) => !!m.removed || classRemoved)
   const deprecated = group.map((m) => !!m.deprecated || classDeprecated)
   const allRemoved = removed.every(Boolean)
-  let out = ''
-  if (allRemoved) out += STATUS_BADGE.removed
-  else if (removed.some(Boolean)) out += STATUS_BADGE.someRemoved
-  if (!allRemoved) {
-    if (deprecated.every(Boolean)) out += STATUS_BADGE.deprecated
-    else if (deprecated.some(Boolean)) out += STATUS_BADGE.someDeprecated
-  }
-  return out
+  if (allRemoved) return STATUS_BADGE.removed
+  return deprecated.every(Boolean) ? STATUS_BADGE.deprecated : ''
 }
 
 /** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */

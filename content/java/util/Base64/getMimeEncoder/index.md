@@ -5,12 +5,17 @@ compat: java.util.Base64#getMimeEncoder
 
 # getMimeEncoder()
 
-返回使用 **MIME** 类型 Base64 编码方案进行编码的 `Encoder`，有两个重载：无参版本按默认的每行最多 76 个字符、CRLF 换行；带参版本可以自定义每行长度和行分隔符。
-
 ```java
 public static Base64.Encoder getMimeEncoder()
 public static Base64.Encoder getMimeEncoder(int lineLength, byte[] lineSeparator)
 ```
+
+## 描述
+
+返回使用 **MIME** 类型 Base64 编码方案进行编码的 `Encoder`，有两个重载：
+
+- `getMimeEncoder()`：按默认的每行最多 76 个字符、CRLF 换行；使用 RFC 2045 表 1 的标准字母表，行之间用回车加换行（`\r\n`）分隔，编码输出末尾不追加分隔符。
+- `getMimeEncoder(int lineLength, byte[] lineSeparator)`：可以自定义每行长度和行分隔符；使用同样的标准字母表，按 `lineLength`（向下取整到 4 的倍数）切分输出行，并在行之间插入 `lineSeparator`；`lineLength <= 0` 时等价于不折行（与基本编码器的输出一样）。
 
 ## 参数
 
@@ -25,8 +30,8 @@ public static Base64.Encoder getMimeEncoder(int lineLength, byte[] lineSeparator
 
 两个重载都返回 `Base64.Encoder`：
 
-- 无参版本使用 RFC 2045 表 1 的标准字母表，每行不超过 76 个字符，行之间用回车加换行（`\r\n`）分隔，编码输出末尾不追加分隔符；
-- 带参版本使用同样的标准字母表，按 `lineLength`（向下取整到 4 的倍数）切分输出行，并在行之间插入 `lineSeparator`；`lineLength <= 0` 时等价于不折行（与基本编码器的输出一样）。
+- `getMimeEncoder()`：返回按每行不超过 76 个字符、`\r\n` 换行的编码器。
+- `getMimeEncoder(int lineLength, byte[] lineSeparator)`：返回按指定 `lineLength` 和 `lineSeparator` 折行的编码器。
 
 返回的编码器是线程安全的，可以被多个线程并发使用。
 

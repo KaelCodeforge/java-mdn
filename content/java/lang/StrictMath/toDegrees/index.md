@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#toDegrees
 
 # toDegrees()
 
-`StrictMath` 的 **`toDegrees(double)`** 把以弧度表示的角近似换算成以度表示的角。
-
 ```java
 public static double toDegrees(double angleRadians)
 ```
+
+## 描述
+
+`StrictMath` 的 **`toDegrees(double)`** 把以弧度表示的角近似换算成以度表示的角。
 
 换算公式是 `弧度 × 180 / π`。由于 π 和换算系数都无法用 IEEE 754 浮点数精确表示，弧度到度的转换一般是不精确的；官方特别提醒不要指望 `cos(toRadians(90.0))` 恰好等于 `0.0`。该方法声明为 `strictfp`，结果在所有平台上一致。
 

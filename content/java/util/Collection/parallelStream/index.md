@@ -5,11 +5,13 @@ compat: java.util.Collection#parallelStream
 
 # parallelStream()
 
-返回以当前集合为源、可能并行的 `Stream`。这个方法允许返回顺序流——是否真正并行由实现决定。
-
 ```java
 public Stream<E> parallelStream()
 ```
+
+## 描述
+
+返回以当前集合为源、可能并行的 `Stream`。这个方法允许返回顺序流——是否真正并行由实现决定。
 
 当 `spliterator()` 无法返回 `IMMUTABLE`、`CONCURRENT` 或**延迟绑定**的 spliterator 时，应当覆写这个方法（细节见 `spliterator()`）。默认实现从集合的 `Spliterator` 创建一个并行流。
 

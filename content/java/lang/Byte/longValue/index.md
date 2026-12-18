@@ -5,11 +5,13 @@ compat: java.lang.Byte#longValue
 
 # longValue()
 
-`Byte` 的实例方法 **`longValue()`** 把当前对象的值经拓宽基本类型转换后作为 `long` 返回。
-
 ```java
 public long longValue()
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`longValue()`** 把当前对象的值经拓宽基本类型转换后作为 `long` 返回。
 
 ## 返回值
 

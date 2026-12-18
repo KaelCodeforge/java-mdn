@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#random
 
 # random()
 
-`StrictMath` 的 **`random()`** 返回一个带正号、大于等于 `0.0` 且小于 `1.0` 的伪随机 `double` 值。
-
 ```java
 public static double random()
 ```
+
+## 描述
+
+`StrictMath` 的 **`random()`** 返回一个带正号、大于等于 `0.0` 且小于 `1.0` 的伪随机 `double` 值。
 
 返回值在该区间内近似均匀分布。第一次调用时会新建一个单一的伪随机数生成器，效果等同于 `new java.util.Random()`；此后所有对 `random()` 的调用都使用这个生成器，其他地方不会用到它。方法本身是正确的同步的，多线程可以安全调用；但如果很多线程都以很高的频率生成随机数，为每个线程准备自己的生成器（如 `ThreadLocalRandom` 或各自的 `Random` 实例）可以减少竞争。
 

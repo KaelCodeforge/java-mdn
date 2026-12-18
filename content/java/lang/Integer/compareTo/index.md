@@ -5,11 +5,13 @@ compat: java.lang.Integer#compareTo
 
 # compareTo()
 
-实现 `Comparable<Integer>`：按数值比较两个 `Integer` 对象。排序、`TreeMap` 的键都靠它。null 参数抛 `NullPointerException`。
-
 ```java
 public int compareTo(Integer anotherInteger)
 ```
+
+## 描述
+
+实现 `Comparable<Integer>`：按数值比较两个 `Integer` 对象。排序、`TreeMap` 的键都靠它。null 参数抛 `NullPointerException`。
 
 ## 参数
 

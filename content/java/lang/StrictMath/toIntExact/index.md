@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#toIntExact
 
 # toIntExact()
 
-`StrictMath` 的 **`toIntExact(long)`** 把 `long` 参数的值作为 `int` 返回，如果值超出 `int` 的表示范围就抛出 `ArithmeticException`。
-
 ```java
 public static int toIntExact(long value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`toIntExact(long)`** 把 `long` 参数的值作为 `int` 返回，如果值超出 `int` 的表示范围就抛出 `ArithmeticException`。
 
 直接写 `(int) longValue` 会把高位截掉，得到一个完全不同的数；需要安全地把 `long` 收窄成 `int` 时用 `toIntExact`，越界会以异常报出。
 

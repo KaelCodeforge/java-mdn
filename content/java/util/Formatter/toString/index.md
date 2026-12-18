@@ -5,11 +5,13 @@ compat: java.util.Formatter#toString
 
 # toString()
 
-对输出目标调用 `toString()` 并返回结果；它的行为与 `out().toString()` 完全一致。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+对输出目标调用 `toString()` 并返回结果；它的行为与 `out().toString()` 完全一致。
 
 把格式化文本写进 `StringBuilder` 再取出结果字符串，是这个方法最典型的用法：
 

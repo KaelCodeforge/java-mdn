@@ -5,15 +5,17 @@ compat: java.lang.Thread#isInterrupted
 
 # isInterrupted()
 
-测试该线程是否已被中断。与静态的 `interrupted()` 不同，本方法**不会**改变线程的中断状态，因此可以反复查询。
-
 ```java
 public boolean isInterrupted()
 ```
 
+## 描述
+
+测试该线程是否已被中断。与静态的 `interrupted()` 不同，本方法**不会**改变线程的中断状态，因此可以反复查询。调用本方法前后中断状态保持不变，连续调用会得到相同结果，直到中断状态被清除（例如通过 `interrupted()` 或抛出 `InterruptedException`）。
+
 ## 返回值
 
-该线程处于中断状态时返回 `true`，否则返回 `false`。调用本方法前后中断状态保持不变，连续调用会得到相同结果，直到中断状态被清除（例如通过 `interrupted()` 或抛出 `InterruptedException`）。
+该线程处于中断状态时返回 `true`，否则返回 `false`。
 
 如果某次中断因为线程当时尚未存活而被忽略，本方法同样返回 `false`。
 

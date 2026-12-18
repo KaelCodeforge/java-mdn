@@ -5,11 +5,13 @@ compat: java.util.Currency#getAvailableCurrencies
 
 # getAvailableCurrencies()
 
-`Currency` 的 **`getAvailableCurrencies()`** 返回运行时所有可用货币的集合。集合里可能包含代表已废止 ISO 4217 代码的货币；返回的集合是一份拷贝，修改它不会影响运行时的可用货币。
-
 ```java
 public static Set<Currency> getAvailableCurrencies()
 ```
+
+## 描述
+
+`Currency` 的 **`getAvailableCurrencies()`** 返回运行时所有可用货币的集合。集合里可能包含代表已废止 ISO 4217 代码的货币；返回的集合是一份拷贝，修改它不会影响运行时的可用货币。
 
 ## 返回值
 

@@ -5,11 +5,15 @@ compat: java.util.stream.Stream#forEachOrdered
 
 # forEachOrdered()
 
-`Stream` 的 **`forEachOrdered`** 对流中的每个元素执行给定动作；如果流有定义的遇到顺序，就严格按遇到顺序执行。它是终端操作。
-
 ```java
 public abstract void forEachOrdered(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Stream` 的 **`forEachOrdered`** 对流中的每个元素执行给定动作；如果流有定义的遇到顺序，就严格按遇到顺序执行。它是终端操作。
+
+与 `forEach` 不同，`forEachOrdered` 一次只处理一个元素，并且按遇到顺序处理：对某个元素执行动作 happens-before 对后续元素执行动作。不过对任意给定元素，动作仍可能在库选择的任意线程上执行。在并行流中它保留顺序保证，但会损失部分并行带来的收益。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public abstract void forEachOrdered(java.util.function.Consumer<? super T> actio
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-与 `forEach` 不同，`forEachOrdered` 一次只处理一个元素，并且按遇到顺序处理：对某个元素执行动作 happens-before 对后续元素执行动作。不过对任意给定元素，动作仍可能在库选择的任意线程上执行。在并行流中它保留顺序保证，但会损失部分并行带来的收益。
 
 ## 异常
 

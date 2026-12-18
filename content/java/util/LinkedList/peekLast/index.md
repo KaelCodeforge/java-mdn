@@ -5,11 +5,13 @@ compat: java.util.LinkedList#peekLast
 
 # peekLast()
 
-`LinkedList.peekLast` 返回链表的最后一个元素，但不会移除它；链表为空时返回 `null`。它是 `Deque` 接口的查询方法，与 `getLast()` 相比，空链表时不会抛异常。
-
 ```java
 public E peekLast()
 ```
+
+## 描述
+
+`LinkedList.peekLast` 返回链表的最后一个元素，但不会移除它；链表为空时返回 `null`。它是 `Deque` 接口的查询方法，与 `getLast()` 相比，空链表时不会抛异常。
 
 ## 返回值
 

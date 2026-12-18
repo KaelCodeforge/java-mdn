@@ -5,11 +5,15 @@ compat: java.util.stream.DoubleStream#collect
 
 # collect()
 
-`collect` 对本流元素执行可变归约。可变归约的归约结果是一个可变结果容器（例如 `ArrayList`），元素通过更新容器的状态被并入，而不是每次替换结果对象。它等价于：`R result = supplier.get(); for (double element : 此流) accumulator.accept(result, element); return result;`。和 `reduce` 一样，`collect` 操作可以并行化而不需要额外的同步。它是终结操作。
-
 ```java
 public abstract R collect(java.util.function.Supplier<R> supplier, java.util.function.ObjDoubleConsumer<R> accumulator, java.util.function.BiConsumer<R, R> combiner)
 ```
+
+## 描述
+
+`collect` 对本流元素执行可变归约。可变归约的归约结果是一个可变结果容器（例如 `ArrayList`），元素通过更新容器的状态被并入，而不是每次替换结果对象。它等价于：`R result = supplier.get(); for (double element : 此流) accumulator.accept(result, element); return result;`。和 `reduce` 一样，`collect` 操作可以并行化而不需要额外的同步。它是终结操作。
+
+类型参数 `R` 是结果容器的类型。若要收集成 `List`、`Set`、`Map` 等常见容器，用 `boxed()` 后接 `Collectors` 里的收集器通常更简洁。
 
 ## 参数
 
@@ -25,8 +29,6 @@ public abstract R collect(java.util.function.Supplier<R> supplier, java.util.fun
 ## 返回值
 
 返回归约结果 `R`，通常就是 `supplier` 创建并逐步累积元素的结果容器本身。空流时返回容器处于初始状态（仅由 `supplier` 创建）的结果。
-
-类型参数 `R` 是结果容器的类型。若要收集成 `List`、`Set`、`Map` 等常见容器，用 `boxed()` 后接 `Collectors` 里的收集器通常更简洁。
 
 ## 示例
 

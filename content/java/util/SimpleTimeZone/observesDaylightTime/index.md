@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#observesDaylightTime
 
 # observesDaylightTime()
 
-`SimpleTimeZone` 的 **`observesDaylightTime`** 返回这个时区是否实行夏令时，效果与 {{Jref java.util.SimpleTimeZone#useDaylightTime}} 完全相同。
-
 ```java
 public boolean observesDaylightTime()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`observesDaylightTime`** 返回这个时区是否实行夏令时，效果与 {{Jref java.util.SimpleTimeZone#useDaylightTime}} 完全相同。
 
 该方法重写自 `TimeZone`，实现就是直接调用 `useDaylightTime()`。时区是否使用夏令时取决于起止规则是否都已设置（`startDay` 与 `endDay` 都不为 0）。
 

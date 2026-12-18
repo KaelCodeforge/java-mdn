@@ -5,14 +5,16 @@ compat: java.util.HashMap#constructors
 
 # HashMap(...)
 
-`HashMap` 有四个构造器：无参构造器用默认初始容量 16 与默认负载因子 0.75 创建空表；两个带容量参数的构造器允许指定初始容量和负载因子；还有一个从已有 `Map` 复制全部映射的构造器。
-
 ```java
 public HashMap()
 public HashMap(java.util.Map<? extends K, ? extends V> map)
 public HashMap(int initialCapacity)
 public HashMap(int initialCapacity, float loadFactor)
 ```
+
+## 描述
+
+`HashMap` 有四个构造器：无参构造器用默认初始容量 16 与默认负载因子 0.75 创建空表；两个带容量参数的构造器允许指定初始容量和负载因子；还有一个从已有 `Map` 复制全部映射的构造器。
 
 初始容量决定哈希桶的数量，负载因子决定表在自动扩容前能装多满。条目数超过「容量 × 负载因子」时会触发再哈希，容量大约翻倍。默认负载因子 0.75 在时间与空间开销之间取得较好的平衡；如果事先知道要存多少条目，按「预计条目数 ÷ 负载因子」或稍大的值指定初始容量，可以避免多次扩容带来的开销。
 

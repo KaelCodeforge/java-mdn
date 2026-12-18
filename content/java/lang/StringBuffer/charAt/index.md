@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#charAt
 
 # charAt()
 
-`StringBuffer` 的 **`charAt`** 返回序列中指定下标处的 `char` 值。下标从 `0` 开始，依次递增，合法范围是 `0` 到 `length() - 1`，和访问数组下标的方式一样。
-
 ```java
 public char charAt(int index)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`charAt`** 返回序列中指定下标处的 `char` 值。下标从 `0` 开始，依次递增，合法范围是 `0` 到 `length() - 1`，和访问数组下标的方式一样。
 
 它按 UTF-16 代码单元取值：如果该位置是代理项（surrogate），返回的就是那个代理 `char`，而不是完整的 Unicode 字符。要按 Unicode 码点访问，见 {{Jref java.lang.StringBuffer#codePointAt}}。
 

@@ -5,24 +5,13 @@ compat: java.lang.String#replaceFirst
 
 # replaceFirst()
 
-`String` 的 **`replaceFirst(String regex, String replacement)`** 方法只替换**第一个**匹配正则 `regex` 的子串，其余保持原样。参数语义与 {{Jref java.lang.String#replaceAll}} 完全相同，区别只在次数。
-
 ```java
 public String replaceFirst(String regex, String replacement)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>regex</code></dt>
-<dd>正则表达式。不能为 <code>null</code>；语法错误抛 <code>PatternSyntaxException</code>。</dd>
-<dt><code>replacement</code></dt>
-<dd>替换文本，同样是正则语义：<code>$1</code> 是组引用，<code>\</code> 转义下一个字符。</dd>
-</dl>
-
-## 返回值
-
-替换掉第一处匹配后的字符串。没有匹配时返回**原对象本身**；引用不存在的捕获组抛 `IndexOutOfBoundsException`；替换串里孤立的 `$` 抛 `IllegalArgumentException`。
+`String` 的 **`replaceFirst(String regex, String replacement)`** 方法只替换**第一个**匹配正则 `regex` 的子串，其余保持原样。参数语义与 {{Jref java.lang.String#replaceAll}} 完全相同，区别只在次数。
 
 「第一个」是按匹配的**起始位置**算的，不是按最长/最短。匹配从左往右扫，碰到的第一个成功匹配就替换，然后把剩余部分原样拼上去——后面的匹配即使存在也不会被处理。
 
@@ -39,6 +28,19 @@ public String replaceFirst(String regex, String replacement)
 `^` 这类零宽位置在 `replaceFirst` 下很实用：`"hello".replaceFirst("^", "#")` 只是加前缀。而空匹配的正则（如 `x*`）只会命中一次，`"abc".replaceFirst("x*", "-")` 得到 `-abc`。
 
 每次调用都重新编译正则，没有缓存。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>regex</code></dt>
+<dd>正则表达式。不能为 <code>null</code>；语法错误抛 <code>PatternSyntaxException</code>。</dd>
+<dt><code>replacement</code></dt>
+<dd>替换文本，同样是正则语义：<code>$1</code> 是组引用，<code>\</code> 转义下一个字符。</dd>
+</dl>
+
+## 返回值
+
+替换掉第一处匹配后的字符串。没有匹配时返回**原对象本身**；引用不存在的捕获组抛 `IndexOutOfBoundsException`；替换串里孤立的 `$` 抛 `IllegalArgumentException`。
 
 ## 示例
 

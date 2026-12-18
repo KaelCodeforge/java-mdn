@@ -5,14 +5,22 @@ compat: java.lang.UnsupportedOperationException#constructors
 
 # UnsupportedOperationException(...)
 
-`UnsupportedOperationException` 的构造器重载组，共 4 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器设置详细消息；接收 `Throwable` 的构造器把异常对象作为 cause；同时接收两者的构造器分别设置消息和 cause。
-
 ```java
 public UnsupportedOperationException()
 public UnsupportedOperationException(String message)
 public UnsupportedOperationException(String message, Throwable cause)
 public UnsupportedOperationException(Throwable cause)
 ```
+
+## 描述
+
+`UnsupportedOperationException` 的构造器重载组，共 4 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器设置详细消息；接收 `Throwable` 的构造器把异常对象作为 cause；同时接收两者的构造器分别设置消息和 cause。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String message)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- `(String message, Throwable cause)`：同时设置消息和 cause；`cause` 自带的详细消息**不会**自动并入本异常的消息。
+- `(Throwable cause)`：只设置 cause，详细消息取 `(cause==null ? null : cause.toString())`；适合把其它异常包装一层再抛出。
+- 这个类继承自 `RuntimeException`，属于非受检异常；按 `RuntimeException` 捕获即可。
 
 ## 参数
 
@@ -26,14 +34,6 @@ public UnsupportedOperationException(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String message)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- `(String message, Throwable cause)`：同时设置消息和 cause；`cause` 自带的详细消息**不会**自动并入本异常的消息。
-- `(Throwable cause)`：只设置 cause，详细消息取 `(cause==null ? null : cause.toString())`；适合把其它异常包装一层再抛出。
-- 这个类继承自 `RuntimeException`，属于非受检异常；按 `RuntimeException` 捕获即可。
 
 ## 示例
 

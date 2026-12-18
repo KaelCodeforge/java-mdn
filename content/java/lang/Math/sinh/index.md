@@ -5,11 +5,13 @@ compat: java.lang.Math#sinh
 
 # sinh()
 
-`Math` 的 **`sinh`** 返回 `double` 值的双曲正弦，定义为 `(e^x - e^-x) / 2`，其中 `e` 是自然对数的底。
-
 ```java
 public static double sinh(double value)
 ```
+
+## 描述
+
+`Math` 的 **`sinh`** 返回 `double` 值的双曲正弦，定义为 `(e^x - e^-x) / 2`，其中 `e` 是自然对数的底。
 
 双曲正弦与三角函数 {{Jref java.lang.Math#sin}} 形式相似但语义不同：没有周期性，随 `x` 增大迅速发散到无穷。计算结果必须在精确结果的 2.5 ulp 以内。
 

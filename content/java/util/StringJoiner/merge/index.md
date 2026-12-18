@@ -5,11 +5,13 @@ compat: java.util.StringJoiner#merge
 
 # merge()
 
-`StringJoiner.merge(StringJoiner)` 把另一个 `StringJoiner` 的内容（不含其前缀和后缀）作为一个元素并入当前对象；如果另一个对象为空，则调用没有任何效果。
-
 ```java
 public StringJoiner merge(java.util.StringJoiner other)
 ```
+
+## 描述
+
+`StringJoiner.merge(StringJoiner)` 把另一个 `StringJoiner` 的内容（不含其前缀和后缀）作为一个元素并入当前对象；如果另一个对象为空，则调用没有任何效果。
 
 “为空”的判定是：`add()` 从未被调用过，而且 `merge()` 也从未以非空的 `StringJoiner` 参数调用过。如果 `other` 使用了不同的分隔符，则 `other` 中的元素先按它自己的分隔符拼成一个整体，再作为单个元素追加到当前对象中。
 

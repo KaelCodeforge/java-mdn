@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#peek
 
 # peek()
 
-`PriorityQueue` 的 **`peek`** 返回队列的队首（按队列顺序最小的元素）但不移除它；队列为空时返回 `null`。
-
 ```java
 public E peek()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`peek`** 返回队列的队首（按队列顺序最小的元素）但不移除它；队列为空时返回 `null`。
 
 队首元素就是底层数组的第一个位置，所以这个操作是常数时间。它适合在真正取出元素前先看一眼当前的最小值。
 

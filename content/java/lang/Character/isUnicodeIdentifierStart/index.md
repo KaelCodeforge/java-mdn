@@ -5,14 +5,16 @@ compat: java.lang.Character#isUnicodeIdentifierStart
 
 # isUnicodeIdentifierStart()
 
-`Character` 的 **`isUnicodeIdentifierStart`** 判断一个字符能否作为 Unicode 标识符的**首字符**：当且仅当 `isLetter` 返回 `true`，或 `getType` 返回 `LETTER_NUMBER` 时为 `true`。
-
 ```java
 public static boolean isUnicodeIdentifierStart(char character)
 public static boolean isUnicodeIdentifierStart(int codePoint)
 ```
 
-Unicode 标识符允许的范围比 Java 标识符更宽，但首字符只认「字母」和「字母数字（LETTER_NUMBER，如罗马数字 `Ⅷ`）」。`_`、数字、标点都不能开头。`char` 重载无法处理增补字符（代理对），要覆盖全部 Unicode 字符请用 `int` 重载。
+## 描述
+
+`Character` 的 **`isUnicodeIdentifierStart`** 判断一个字符能否作为 Unicode 标识符的**首字符**：当且仅当 `isLetter` 返回 `true`，或 `getType` 返回 `LETTER_NUMBER` 时为 `true`。
+
+Unicode 标识符允许的范围比 Java 标识符更宽，但首字符只认「字母」和「字母数字（LETTER_NUMBER，如罗马数字 `Ⅷ`）」。`_`、数字、标点都不能开头。`char` 重载无法处理增补字符（代理对），要覆盖全部 Unicode 字符请用 `int` 重载。两个重载都不抛异常，任何值都只是返回布尔结果。
 
 ## 参数
 
@@ -25,9 +27,7 @@ Unicode 标识符允许的范围比 Java 标识符更宽，但首字符只认「
 
 ## 返回值
 
-可以作 Unicode 标识符首字符时返回 `true`，否则返回 `false`。两个重载都不抛异常，任何值都只是返回布尔结果。
-
-## 示例
+可以作 Unicode 标识符首字符时返回 `true`，否则返回 `false`。
 
 ## 示例
 

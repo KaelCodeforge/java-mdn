@@ -5,11 +5,13 @@ compat: java.lang.Class#getEnumConstants
 
 # getEnumConstants()
 
-如果这个 `Class` 代表一个枚举类型，返回该枚举的全部常量；否则返回 `null`。
-
 ```java
 public T[] getEnumConstants()
 ```
+
+## 描述
+
+如果这个 `Class` 代表一个枚举类型，返回该枚举的全部常量；否则返回 `null`。
 
 它相当于在运行期拿到编译器为枚举生成的 `values()` 结果：返回的数组按源码里的**声明顺序**排列，元素类型是枚举对应的数组类型。一个常见误区是：带类体的枚举常量（每个常量覆写了抽象方法的那种）本身是枚举类的匿名子类，对那个子类的 `Class` 调用 `getEnumConstants()` 会得到 `null`，因为它已经不是一个枚举类型了；要拿常量，请对枚举类型本身的 `Class` 调用。
 

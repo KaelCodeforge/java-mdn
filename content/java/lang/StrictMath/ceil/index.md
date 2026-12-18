@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#ceil
 
 # ceil()
 
-`StrictMath.ceil` 返回不小于参数的最小 `double` 值，且该值等于某个数学整数，也就是向上取整。
-
 ```java
 public static double ceil(double value)
 ```
+
+## 描述
+
+`StrictMath.ceil` 返回不小于参数的最小 `double` 值，且该值等于某个数学整数，也就是向上取整。
 
 结果是 `double` 而不是整数类型：`ceil(1.2)` 得 `2.0`，保留浮点形式。注意 `StrictMath.ceil(x)` 恰好等于 `-StrictMath.floor(-x)`。
 

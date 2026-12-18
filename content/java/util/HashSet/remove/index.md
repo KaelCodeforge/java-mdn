@@ -5,11 +5,13 @@ compat: java.util.HashSet#remove
 
 # remove()
 
-如果指定元素存在，就把它从集合中移除。更正式地说，如果集合中存在满足 `object == null ? e == null : object.equals(e)` 的元素 `e`，就移除这个元素。
-
 ```java
 public boolean remove(Object object)
 ```
+
+## 描述
+
+如果指定元素存在，就把它从集合中移除。更正式地说，如果集合中存在满足 `object == null ? e == null : object.equals(e)` 的元素 `e`，就移除这个元素。
 
 元素按 `equals` 匹配，不要求传入的是同一个实例。本方法返回后，集合中不会再包含与 `object` 相等的元素（原本就没有的话自然也没有变化）。
 

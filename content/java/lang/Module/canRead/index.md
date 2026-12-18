@@ -5,11 +5,13 @@ compat: java.lang.Module#canRead
 
 # canRead()
 
-`Module` 的 **`canRead(Module)`** 判断本模块是否读取指定模块。
-
 ```java
 public boolean canRead(Module other)
 ```
+
+## 描述
+
+`Module` 的 **`canRead(Module)`** 判断本模块是否读取指定模块。
 
 以下情况返回 `true`：本模块是未命名模块（未命名模块读取所有模块）；本模块读取自己；本模块在模块图中读取了该模块；或者通过 {{Jref java.lang.Module#addReads}} 之类的方式添加过读取关系。
 

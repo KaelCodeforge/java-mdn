@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#add
 
 # add()
 
-在不违反容量限制的前提下立即把指定元素插入此队列：成功时返回 `true`，当前没有可用空间时抛出 `IllegalStateException`。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+在不违反容量限制的前提下立即把指定元素插入此队列：成功时返回 `true`，当前没有可用空间时抛出 `IllegalStateException`。
 
 `AbstractQueue` 的实现直接调用 {{Jref java.util.Queue#offer}}：`offer` 返回 `true` 就返回 `true`，否则抛出 `IllegalStateException`。因此子类的 `offer` 负责判断能否加入（例如队列已满时返回 `false`），而 `add` 把这种「暂时加不进去」升级成异常，符合 `Queue` 接口对 `add` 的约定。
 

@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#rint
 
 # rint()
 
-`StrictMath` 的 **`rint(double)`** 返回与参数最接近、且等于某个数学整数的 `double` 值；如果两个整数同样接近，取**偶数**那个。
-
 ```java
 public static double rint(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`rint(double)`** 返回与参数最接近、且等于某个数学整数的 `double` 值；如果两个整数同样接近，取**偶数**那个。
 
 它采用 IEEE 754 的“四舍六入五成双”（银行家舍入）：`rint(2.5)` 是 `2.0`，`rint(3.5)` 是 `4.0`。返回值仍然是 `double`，不会像 `round` 那样转成 `long` 或 `int`，也不做溢出钳制。
 

@@ -5,18 +5,16 @@ compat: java.lang.String#join
 
 # join()
 
-`String` 的 **`join()`** 用一个分隔符把若干元素连成一串，是静态方法。两个重载只差元素从哪来：可变参数，还是 `Iterable`（`List`、`Set`、队列）。
-
-它解决的是「拼接时最后一个元素后面不要多一个分隔符」这个老问题，替掉手写 `StringBuilder` 加 `if (first)` 的模板代码。
-
 ```java
 public static String join(CharSequence delimiter, CharSequence... elements)
 public static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements)
 ```
 
-## 返回值
+## 描述
 
-用 `delimiter` 连起来的新字符串（每次调用都新建）：没有元素时返回空串 `""`，只有一个元素时内容等于那个元素；`null` 元素输出文本 `"null"`。
+`String` 的 **`join()`** 用一个分隔符把若干元素连成一串，是静态方法。两个重载只差元素从哪来：可变参数，还是 `Iterable`（`List`、`Set`、队列）。
+
+它解决的是「拼接时最后一个元素后面不要多一个分隔符」这个老问题，替掉手写 `StringBuilder` 加 `if (first)` 的模板代码。
 
 **分隔符只插在元素之间**
 
@@ -46,7 +44,7 @@ public static String join(CharSequence delimiter, Iterable<? extends CharSequenc
 
 元素只有两三个时，`a + "," + b` 更短，也不必绕一层方法调用。
 
-#### 可变参数版本
+### 可变参数版本
 
 **String.join(CharSequence, CharSequence...)**
 
@@ -58,7 +56,41 @@ public static String join(CharSequence delimiter, CharSequence... elements)
 
 把 `elements` 逐个连起来，中间插 `delimiter`。可以直接传若干字符串，也可以传一个 `String[]`（可变参数就是数组）。
 
+### Iterable 版本
+
+**String.join(CharSequence, Iterable<? extends CharSequence>)**
+
+<span id="join-CharSequence-Iterable"></span>
+
+```java
+public static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements)
+```
+
+拼接行为与上一个完全相同，只是参数形态不同：收 `Iterable`，所以能直接传 `List`、`Set`、`Deque`，不必先 `toArray()`。方法只遍历一次，不预先复制集合。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>delimiter</code></dt>
+<dd>插在相邻元素之间的分隔符，不能为 <code>null</code>；可以是空串。</dd>
+<dt><code>elements</code></dt>
+<dd>要拼接的元素，类型为 <code>CharSequence</code>。可变参数版本可传若干元素或一个 <code>CharSequence[]</code>；Iterable 版本接受 <code>Iterable&lt;? extends CharSequence&gt;</code>（<code>List</code>、<code>Set</code>、<code>Deque</code> 等）。元素可以为 <code>null</code>（输出文本 <code>"null"</code>）；集合本身不能为 <code>null</code>，空集合合法。</dd>
+</dl>
+
+## 返回值
+
+两个重载都返回用 `delimiter` 连起来的新字符串（每次调用都新建）：没有元素时返回空串 `""`，只有一个元素时内容等于那个元素（但仍是新对象，`join("-", s) == s` 为 `false`）；`null` 元素输出文本 `"null"`。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `delimiter` 为 `null` | `NullPointerException` |
+| 两个重载的 `elements` 为 `null` | `NullPointerException` |
+
 ## 示例
+
+**String.join(CharSequence, CharSequence...)**
 
 <!-- doctest java/lang/String/StaticFactory.java#join-varargs -->
 ```java
@@ -81,17 +113,7 @@ try {
 ```
 <!-- /doctest -->
 
-#### Iterable 版本
-
 **String.join(CharSequence, Iterable<? extends CharSequence>)**
-
-<span id="join-CharSequence-Iterable"></span>
-
-```java
-public static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements)
-```
-
-拼接行为与上一个完全相同，只是参数形态不同：收 `Iterable`，所以能直接传 `List`、`Set`、`Deque`，不必先 `toArray()`。方法只遍历一次，不预先复制集合。
 
 <!-- doctest java/lang/String/StaticFactory.java#join-iterable -->
 ```java

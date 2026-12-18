@@ -5,11 +5,13 @@ compat: java.lang.Double#toHexString
 
 # toHexString()
 
-`Double.toHexString(double)` 返回 `double` 参数的**十六进制字符串表示**，输出里出现的字符都是 ASCII。它把浮点数的符号、尾数和指数直接写出来，适合精确调试、生成可往返解析的文本；需要十进制可读文本时用 `toString(double)`。
-
 ```java
 public static String toHexString(double value)
 ```
+
+## 描述
+
+`Double.toHexString(double)` 返回 `double` 参数的**十六进制字符串表示**，输出里出现的字符都是 ASCII。它把浮点数的符号、尾数和指数直接写出来，适合精确调试、生成可往返解析的文本；需要十进制可读文本时用 `toString(double)`。
 
 格式规则按以下顺序应用：
 

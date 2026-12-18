@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#iterator
 
 # iterator()
 
-`IntStream` 的 **`iterator`** 返回遍历当前流元素的原始 `int` 迭代器 `PrimitiveIterator.OfInt`。这是终端操作。
-
 ```java
 public abstract PrimitiveIterator.OfInt iterator()
 ```
+
+## 描述
+
+`IntStream` 的 **`iterator`** 返回遍历当前流元素的原始 `int` 迭代器 `PrimitiveIterator.OfInt`。这是终端操作。
 
 `PrimitiveIterator.OfInt` 的 `nextInt()` 返回原始 `int`，避免逐个装箱；它也继承了 `Iterator` 接口，`next()` 返回装箱后的 `Integer`，`forEachRemaining` 可以接受 `IntConsumer` 一次性遍历剩余元素。拿到迭代器后，流由这个迭代器消费，不能再对原流执行其他终端操作。
 

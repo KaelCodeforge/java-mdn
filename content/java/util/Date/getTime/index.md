@@ -5,11 +5,13 @@ compat: java.util.Date#getTime
 
 # getTime()
 
-`Date` 的 **`getTime()`** 返回本 `Date` 对象所表示的自 1970 年 1 月 1 日 00:00:00 GMT 起的毫秒数。
-
 ```java
 public long getTime()
 ```
+
+## 描述
+
+`Date` 的 **`getTime()`** 返回本 `Date` 对象所表示的自 1970 年 1 月 1 日 00:00:00 GMT 起的毫秒数。
 
 `Date` 在内部只保存这样一个毫秒时间点，所有字段读取方法（`getYear`、`getHours` 等）都是基于它和默认时区换算出来的，所以 `getTime()` 的结果不受时区影响，也不涉及闰秒。
 

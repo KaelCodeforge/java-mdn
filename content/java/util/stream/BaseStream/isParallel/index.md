@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#isParallel
 
 # isParallel()
 
-`BaseStream` 的 **`isParallel()`** 返回这条流在执行终结操作时是否会并行执行。
-
 ```java
 public abstract boolean isParallel()
 ```
+
+## 描述
+
+`BaseStream` 的 **`isParallel()`** 返回这条流在执行终结操作时是否会并行执行。
 
 在调用过终结操作之后再调用本方法，结果可能不可预测，因为那时流已经被消费了。默认创建的流（例如 `Stream.of`、集合的 `stream()`）是顺序的；通过 [`parallel()`](../parallel/index.md) 或集合的 `parallelStream()` 得到的流是并行的。在 [`sequential()`](../sequential/index.md) 与 [`parallel()`](../parallel/index.md) 之间反复切换时，以最后一次切换后的模式为准。
 

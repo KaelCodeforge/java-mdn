@@ -5,12 +5,16 @@ compat: java.lang.Boolean#hashCode
 
 # hashCode()
 
-`hashCode` 返回 `Boolean` 的哈希码：`true` 对应整数 `1231`，`false` 对应整数 `1237`。无参实例方法把计算委托给静态重载 `hashCode(boolean)`；静态重载则可以直接对基本类型 `boolean` 计算哈希，结果与 `Boolean.hashCode()` 兼容。
-
 ```java
 public int hashCode()
 public static int hashCode(boolean value)
 ```
+
+## 描述
+
+`hashCode` 返回 `Boolean` 的哈希码：`true` 对应整数 `1231`，`false` 对应整数 `1237`。无参实例方法把计算委托给静态重载 `hashCode(boolean)`；静态重载则可以直接对基本类型 `boolean` 计算哈希，结果与 `Boolean.hashCode()` 兼容。
+
+两个重载对同一个布尔值返回相同的整数，因此 `equals` 为 `true` 的两个 `Boolean` 对象哈希码必然相等。
 
 ## 参数
 
@@ -21,7 +25,10 @@ public static int hashCode(boolean value)
 
 ## 返回值
 
-返回 `int`：值为 `true` 时返回 `1231`，值为 `false` 时返回 `1237`。两个重载对同一个布尔值返回相同的整数，因此 `equals` 为 `true` 的两个 `Boolean` 对象哈希码必然相等。
+返回 `int`：
+
+- `hashCode()`：按对象保存的布尔值返回 `1231` 或 `1237`。
+- `hashCode(boolean)`：按参数值返回 `1231` 或 `1237`。
 
 ## 示例
 

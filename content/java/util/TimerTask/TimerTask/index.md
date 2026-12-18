@@ -5,11 +5,13 @@ compat: java.util.TimerTask#TimerTask
 
 # TimerTask(...)
 
-`TimerTask` 的受保护构造器，创建一个新的定时任务对象。它只能由子类的构造器通过 `super()` 调用；因为 `TimerTask` 是抽象类，实际使用时总是先定义一个子类（或匿名类），再在子类里实例化。
-
 ```java
 protected TimerTask()
 ```
+
+## 描述
+
+`TimerTask` 的受保护构造器，创建一个新的定时任务对象。它只能由子类的构造器通过 `super()` 调用；因为 `TimerTask` 是抽象类，实际使用时总是先定义一个子类（或匿名类），再在子类里实例化。
 
 新建的任务处于「尚未调度」状态，此时调用 `cancel()` 会返回 `false`。要让它执行，需要把它交给 `Timer` 的 `schedule` 或 `scheduleAtFixedRate` 方法。
 

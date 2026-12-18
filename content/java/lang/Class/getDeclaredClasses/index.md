@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredClasses
 
 # getDeclaredClasses()
 
-`Class` 的 **`getDeclaredClasses()`** 方法返回一个 `Class` 数组，包含反射当前 `Class` 所代表类声明的所有成员类和接口。
-
 ```java
 public Class<?>[] getDeclaredClasses()
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredClasses()`** 方法返回一个 `Class` 数组，包含反射当前 `Class` 所代表类声明的所有成员类和接口。
 
 结果包含该类的 `public`、`protected`、包级（默认）访问以及 `private` 的成员类和接口，但不包括从父类继承来的成员类型。如果该类没有声明任何作为成员的类或接口，或者当前 `Class` 表示基本类型、数组类或 `void`，返回长度为 0 的数组。返回元素不排序，顺序不确定。
 

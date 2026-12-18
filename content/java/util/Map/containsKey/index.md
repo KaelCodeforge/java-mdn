@@ -5,11 +5,13 @@ compat: java.util.Map#containsKey
 
 # containsKey()
 
-`Map` 的 **`containsKey`** 判断这个 map 是否包含指定键的映射。形式化地说，当且仅当存在一个键 `k` 满足 `(key==null ? k==null : key.equals(k))` 的映射时返回 `true`。
-
 ```java
 public abstract boolean containsKey(Object key)
 ```
+
+## 描述
+
+`Map` 的 **`containsKey`** 判断这个 map 是否包含指定键的映射。形式化地说，当且仅当存在一个键 `k` 满足 `(key==null ? k==null : key.equals(k))` 的映射时返回 `true`。
 
 它只查键，通常比 {{Jref java.util.Map#containsValue}} 快得多，后者在多数实现中需要线性扫描整个 map。注意 `get(key)` 返回 `null` 既可能是没有映射，也可能是映射到 `null`，用 `containsKey` 可以把这两种情况区分开。
 

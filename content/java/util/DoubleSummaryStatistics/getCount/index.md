@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#getCount
 
 # getCount()
 
-返回已经记录到统计对象中的数值个数。
-
 ```java
 public final long getCount()
 ```
+
+## 描述
+
+返回已经记录到统计对象中的数值个数。
 
 每次调用 {{Jref java.util.DoubleSummaryStatistics#accept}} 计数加一，调用 {{Jref java.util.DoubleSummaryStatistics#combine}} 则把另一个统计对象的计数加进来。计数对 `NaN`、无穷大和 `-0.0` 一视同仁，都会计入。
 

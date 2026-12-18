@@ -5,11 +5,13 @@ compat: java.util.Locale#forLanguageTag
 
 # forLanguageTag()
 
-根据 IETF BCP 47 语言标签字符串（如 `"zh-CN"`、`"en-US-u-ca-buddhist"`）解析出对应的 `Locale`。遇到不合法的子标签时，从第一个不合法的子标签起及其后的内容全部被忽略；这一点与 `Locale.Builder#setLanguageTag` 不同，后者会直接抛异常。
-
 ```java
 public static Locale forLanguageTag(String languageTag)
 ```
+
+## 描述
+
+根据 IETF BCP 47 语言标签字符串（如 `"zh-CN"`、`"en-US-u-ca-buddhist"`）解析出对应的 `Locale`。遇到不合法的子标签时，从第一个不合法的子标签起及其后的内容全部被忽略；这一点与 `Locale.Builder#setLanguageTag` 不同，后者会直接抛异常。
 
 解析过程会做以下转换：
 

@@ -5,11 +5,13 @@ compat: java.lang.Math#cbrt
 
 # cbrt()
 
-返回参数的立方根。对正有限值 x 有 `cbrt(-x) == -cbrt(x)`，也就是说负数的立方根等于其绝对值立方根的相反数。
-
 ```java
 public static double cbrt(double value)
 ```
+
+## 描述
+
+返回参数的立方根。对正有限值 x 有 `cbrt(-x) == -cbrt(x)`，也就是说负数的立方根等于其绝对值立方根的相反数。
 
 ## 参数
 

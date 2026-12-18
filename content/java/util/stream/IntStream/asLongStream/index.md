@@ -5,17 +5,19 @@ compat: java.util.stream.IntStream#asLongStream
 
 # asLongStream()
 
-`IntStream` 的 **`asLongStream`** 返回一个 `LongStream`，其元素是当前流中的每个 `int` 转换为 `long` 后的结果。这是中间操作，延迟执行。
-
 ```java
 public abstract LongStream asLongStream()
 ```
 
+## 描述
+
+`IntStream` 的 **`asLongStream`** 返回一个 `LongStream`，其元素是当前流中的每个 `int` 转换为 `long` 后的结果。这是中间操作，延迟执行。
+
+转换后的 `LongStream` 可以用 `long` 运算，例如把多个 `Integer.MAX_VALUE` 相加时不会再像 `int` 那样溢出。
+
 ## 返回值
 
 返回一个**新的** `LongStream`，每个元素按拓宽原始类型转换由 `int` 变为 `long`。原流不会被修改，调用本方法不会开始消费元素；空流得到空的 `LongStream`。
-
-转换后的 `LongStream` 可以用 `long` 运算，例如把多个 `Integer.MAX_VALUE` 相加时不会再像 `int` 那样溢出。
 
 ## 示例
 

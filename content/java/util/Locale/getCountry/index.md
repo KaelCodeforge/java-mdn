@@ -5,17 +5,21 @@ compat: java.util.Locale#getCountry
 
 # getCountry()
 
-返回该 `Locale` 的国家/地区代码。规范上应该是：空字符串、大写的 ISO 3166 两字母代码，或者 UN M.49 三位数字代码。没有指定国家/地区时返回空字符串。
-
 ```java
 public String getCountry()
 ```
 
-## 返回值
+## 描述
 
-返回国家/地区代码字符串；未定义时返回 `""`。例如 `Locale.US.getCountry()` 是 `"US"`，`Locale.SIMPLIFIED_CHINESE.getCountry()` 是 `"CN"`，只指定语言的 `Locale.ENGLISH.getCountry()` 是 `""`。`es-419` 这种 UN M.49 区域返回 `"419"`。构造器会把国家代码归一成大写，所以 `new Locale("en", "gb").getCountry()` 返回 `"GB"`。
+返回该 `Locale` 的国家/地区代码。规范上应该是：空字符串、大写的 ISO 3166 两字母代码，或者 UN M.49 三位数字代码。没有指定国家/地区时返回空字符串。
+
+例如 `Locale.US.getCountry()` 是 `"US"`，`Locale.SIMPLIFIED_CHINESE.getCountry()` 是 `"CN"`，只指定语言的 `Locale.ENGLISH.getCountry()` 是 `""`。`es-419` 这种 UN M.49 区域返回 `"419"`。构造器会把国家代码归一成大写，所以 `new Locale("en", "gb").getCountry()` 返回 `"GB"`。
 
 要给人看的是国家名称（如 `中国`、`United States`），用 {{Jref java.util.Locale#getDisplayCountry}}。
+
+## 返回值
+
+返回国家/地区代码字符串（大写 ISO 3166 两字母代码或 UN M.49 三位数字代码）；未定义时返回 `""`。
 
 ## 示例
 

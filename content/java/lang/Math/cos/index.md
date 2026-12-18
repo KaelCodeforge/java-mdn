@@ -5,11 +5,13 @@ compat: java.lang.Math#cos
 
 # cos()
 
-返回角度的三角余弦值，角度以弧度为单位。
-
 ```java
 public static double cos(double value)
 ```
+
+## 描述
+
+返回角度的三角余弦值，角度以弧度为单位。
 
 ## 参数
 

@@ -5,11 +5,15 @@ compat: java.util.stream.Collectors#averagingLong
 
 # averagingLong()
 
-`Collectors` 的 **`averagingLong`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `long` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
-
 ```java
 public static Collector<T, ?, Double> averagingLong(java.util.function.ToLongFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`averagingLong`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `long` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
+
+内部用 `long` 累加映射值和元素个数，再做浮点除法。因为结果容器是 `Double`，小数部分会被保留。要与其它统计量一起获取，用 {{Jref java.util.stream.Collectors#summarizingLong}}。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public static Collector<T, ?, Double> averagingLong(java.util.function.ToLongFun
 ## 返回值
 
 返回 `Collector<T, ?, Double>`，收集结果是所有映射值的算术平均数；输入为空时返回 `0.0`。
-
-## 说明
-
-内部用 `long` 累加映射值和元素个数，再做浮点除法。因为结果容器是 `Double`，小数部分会被保留。要与其它统计量一起获取，用 {{Jref java.util.stream.Collectors#summarizingLong}}。
 
 ## 示例
 

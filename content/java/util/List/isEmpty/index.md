@@ -5,11 +5,13 @@ compat: java.util.List#isEmpty
 
 # isEmpty()
 
-`List` 的 **`isEmpty()`** 判断列表是否不含任何元素，为空时返回 `true`。
-
 ```java
 public abstract boolean isEmpty()
 ```
+
+## 描述
+
+`List` 的 **`isEmpty()`** 判断列表是否不含任何元素，为空时返回 `true`。
 
 ## 返回值
 

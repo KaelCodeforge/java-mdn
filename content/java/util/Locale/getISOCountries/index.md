@@ -5,17 +5,19 @@ compat: java.util.Locale#getISOCountries
 
 # getISOCountries()
 
-静态方法，返回全部 ISO 3166 两字母国家/地区代码的列表，可以直接拿来构造 `Locale`。
-
 ```java
 public static String[] getISOCountries()
 ```
 
+## 描述
+
+静态方法，返回全部 ISO 3166 两字母国家/地区代码的列表，可以直接拿来构造 `Locale`。
+
+注意这个列表**不是**所有可用于 `Locale` 的地区代码：`Locale` 还支持 UN M.49 三位数字地区代码（如 `"419"`），它们不在返回的数组里。
+
 ## 返回值
 
 返回 `String[]`，每个元素是两位大写字母的国家/地区代码（如 `"US"`、`"CN"`、`"GB"`）。每次调用都返回一个新数组，修改数组内容不会影响下一次调用。
-
-注意这个列表**不是**所有可用于 `Locale` 的地区代码：`Locale` 还支持 UN M.49 三位数字地区代码（如 `"419"`），它们不在返回的数组里。
 
 ## 示例
 

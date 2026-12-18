@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatFlagsException#IllegalFormatFlagsException
 
 # IllegalFormatFlagsException(...)
 
-用包含非法组合的格式标志集合构造异常实例。通常由格式化器在解析格式说明符失败时自动创建，也可以直接构造用来携带一组非法的标志。
-
 ```java
 public IllegalFormatFlagsException(String string)
 ```
+
+## 描述
+
+用包含非法组合的格式标志集合构造异常实例。通常由格式化器在解析格式说明符失败时自动创建，也可以直接构造用来携带一组非法的标志。
 
 构造器保存标志字符串，由 `getFlags()` 原样返回；`getMessage()` 把它拼成 `Flags = '<标志>'` 的消息。传入 `null` 时构造器立即抛出 `NullPointerException`。
 

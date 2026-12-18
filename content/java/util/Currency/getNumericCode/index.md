@@ -5,11 +5,13 @@ compat: java.util.Currency#getNumericCode
 
 # getNumericCode()
 
-`Currency` 的 **`getNumericCode()`** 返回这个货币的 ISO 4217 三位数字代码，例如美元是 `840`、日元是 `392`、欧元是 `978`。
-
 ```java
 public int getNumericCode()
 ```
+
+## 描述
+
+`Currency` 的 **`getNumericCode()`** 返回这个货币的 ISO 4217 三位数字代码，例如美元是 `840`、日元是 `392`、欧元是 `978`。
 
 与三个字母的货币代码相比，数字代码主要用于不便于使用字母的金融报文和数据处理场景。
 

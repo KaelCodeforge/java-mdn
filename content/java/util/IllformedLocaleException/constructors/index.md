@@ -5,13 +5,15 @@ compat: java.util.IllformedLocaleException#constructors
 
 # IllformedLocaleException(...)
 
-`IllformedLocaleException` 的三个构造器：无参构造、只给详细消息、以及同时给出详细消息与错误索引。无参和只带消息的构造器把错误索引置为 `-1`；带索引的构造器在索引非负时会把 ` [at index N]` 追加到消息末尾。
-
 ```java
 public IllformedLocaleException()
 public IllformedLocaleException(String message)
 public IllformedLocaleException(String message, int errorIndex)
 ```
+
+## 描述
+
+`IllformedLocaleException` 的三个构造器：无参构造、只给详细消息、以及同时给出详细消息与错误索引。无参和只带消息的构造器把错误索引置为 `-1`；带索引的构造器在索引非负时会把 ` [at index N]` 追加到消息末尾。
 
 ## 参数
 

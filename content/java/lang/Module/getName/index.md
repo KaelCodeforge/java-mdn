@@ -5,11 +5,13 @@ compat: java.lang.Module#getName
 
 # getName()
 
-`Module` 的 **`getName()`** 返回模块名；未命名模块没有名字，返回 `null`。
-
 ```java
 public String getName()
 ```
+
+## 描述
+
+`Module` 的 **`getName()`** 返回模块名；未命名模块没有名字，返回 `null`。
 
 命名模块的名字来自模块声明，例如 `Object.class.getModule().getName()` 是 `"java.base"`。未命名模块没有名字：每个 `ClassLoader` 都有一个未命名模块（通过 `ClassLoader.getUnnamedModule()` 获取），不属于任何命名模块的类型都属于其定义类加载器的未命名模块。要判断是命名模块还是未命名模块，可以用 {{Jref java.lang.Module#isNamed}}。
 

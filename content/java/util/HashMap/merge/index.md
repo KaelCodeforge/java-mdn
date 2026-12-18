@@ -5,11 +5,13 @@ compat: java.util.HashMap#merge
 
 # merge()
 
-`HashMap` 的 **`merge`** 把给定值合并到指定键：如果键还没有映射，或者映射到 `null`，就直接把它关联到给定的非 `null` 值；否则用重映射函数结合旧值和给定值算出新值，函数返回 `null` 时删除映射。
-
 ```java
 public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`HashMap` 的 **`merge`** 把给定值合并到指定键：如果键还没有映射，或者映射到 `null`，就直接把它关联到给定的非 `null` 值；否则用重映射函数结合旧值和给定值算出新值，函数返回 `null` 时删除映射。
 
 当键已有非 `null` 值时，`remappingFunction` 接收到两个参数：第一个是旧值，第二个是传入的 `value`。若函数返回非 `null`，该值替换旧值并作为结果返回；若函数返回 `null`，该键的映射被移除，方法返回 `null`。如果函数本身抛出未受检异常，异常会原样重抛，当前映射保持不变。
 

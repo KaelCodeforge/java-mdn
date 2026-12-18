@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableNavigableSet
 
 # unmodifiableNavigableSet()
 
-`Collections.unmodifiableNavigableSet` 返回指定可导航集合的**不可修改视图**。它让模块可以把内部可导航集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用、通过迭代器，还是通过 `subSet`、`headSet`、`tailSet` 视图，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static NavigableSet<T> unmodifiableNavigableSet(java.util.NavigableSet<T> set)
 ```
+
+## 描述
+
+`Collections.unmodifiableNavigableSet` 返回指定可导航集合的**不可修改视图**。它让模块可以把内部可导航集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用、通过迭代器，还是通过 `subSet`、`headSet`、`tailSet` 视图，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层集合做的修改，会反映在返回的集合上。导航方法（如 `lower`、`floor`、`ceiling`、`higher`、`descendingSet`）仍然可用，只是其中会改动集合的操作（如 `pollFirst`、`pollLast`）被禁止。
 

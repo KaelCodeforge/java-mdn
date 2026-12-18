@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#concat
 
 # concat()
 
-`IntStream` 的静态方法 **`concat`** 创建一个延迟拼接的流：元素依次是第一个流的全部元素，接着是第二个流的全部元素。
-
 ```java
 public static IntStream concat(java.util.stream.IntStream stream, java.util.stream.IntStream otherStream)
 ```
+
+## 描述
+
+`IntStream` 的静态方法 **`concat`** 创建一个延迟拼接的流：元素依次是第一个流的全部元素，接着是第二个流的全部元素。
 
 结果流在两个输入流都有序时是有序的，在两个输入流任一为并行流时是并行的。当结果流被关闭时，两个输入流的关闭处理器都会被调用。
 

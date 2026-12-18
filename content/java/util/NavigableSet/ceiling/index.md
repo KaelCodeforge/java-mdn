@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#ceiling
 
 # ceiling()
 
-`NavigableSet` 的 **`ceiling`** 返回集合中**大于或等于**给定元素的**最小**元素，也就是「不小于它的最近一个」；不存在这样的元素时返回 `null`。
-
-它与 {{Jref java.util.NavigableSet#higher}} 只在边界上不同：`ceiling(x)` 在集合里正好有 `x` 时返回 `x` 本身，`higher(x)` 则要求严格大于。
-
 ```java
 public abstract E ceiling(E element)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`ceiling`** 返回集合中**大于或等于**给定元素的**最小**元素，也就是「不小于它的最近一个」；不存在这样的元素时返回 `null`。
+
+它与 {{Jref java.util.NavigableSet#higher}} 只在边界上不同：`ceiling(x)` 在集合里正好有 `x` 时返回 `x` 本身，`higher(x)` 则要求严格大于。
 
 ## 参数
 

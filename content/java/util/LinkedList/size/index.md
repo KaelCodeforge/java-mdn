@@ -5,11 +5,13 @@ compat: java.util.LinkedList#size
 
 # size()
 
-返回列表中元素的个数。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+返回列表中元素的个数。
 
 `LinkedList` 内部维护了一个元素计数，`size()` 直接返回这个计数值，不需要遍历链表，时间是常数级。空列表的 `size()` 为 `0`；`add` / `remove` / `clear` 都会同步更新它。
 

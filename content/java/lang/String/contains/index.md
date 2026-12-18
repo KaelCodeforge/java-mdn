@@ -5,11 +5,22 @@ compat: java.lang.String#contains
 
 # contains()
 
-`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答「能不能找到」，不返回位置。
-
 ```java
 public boolean contains(CharSequence string)
 ```
+
+## 描述
+
+`String` 的 **`contains()`** 方法判断本字符串里有没有指定的字符序列，有就返回 `true`。它只回答「能不能找到」，不返回位置。
+
+`contains` 只回答「有没有」，不告诉你命中在哪儿；要位置见 {{Jref java.lang.String#indexOf-String}}。
+
+几个容易忽略的点：
+
+- **空串永远被包含**。`"abc".contains("")` 是 `true`，因为空串在每个位置都算匹配。
+- **区分大小写**，不做任何归一化。`"Hello".contains("hello")` 是 `false`；要忽略大小写得两边先 `toLowerCase()`，或者改用带 `Pattern.CASE_INSENSITIVE` 的正则。
+- **参数是 `CharSequence` 而不是 `String`**，这是它和 `indexOf(String)` 唯一的签名差异，好处是能直接传 `StringBuilder`，不必先 `toString()`。
+- **字面匹配，不认正则**。`"axb".contains("a.b")` 是 `false`——点号就只是一个点。要正则用 {{Jref java.lang.String#matches}}。
 
 ## 参数
 
@@ -21,15 +32,6 @@ public boolean contains(CharSequence string)
 ## 返回值
 
 找到返回 `true`，找不到返回 `false`。找不到不是异常——只有参数为 `null` 时才抛 `NullPointerException`。
-
-`contains` 只回答「有没有」，不告诉你命中在哪儿；要位置见 {{Jref java.lang.String#indexOf-String}}。
-
-几个容易忽略的点：
-
-- **空串永远被包含**。`"abc".contains("")` 是 `true`，因为空串在每个位置都算匹配。
-- **区分大小写**，不做任何归一化。`"Hello".contains("hello")` 是 `false`；要忽略大小写得两边先 `toLowerCase()`，或者改用带 `Pattern.CASE_INSENSITIVE` 的正则。
-- **参数是 `CharSequence` 而不是 `String`**，这是它和 `indexOf(String)` 唯一的签名差异，好处是能直接传 `StringBuilder`，不必先 `toString()`。
-- **字面匹配，不认正则**。`"axb".contains("a.b")` 是 `false`——点号就只是一个点。要正则用 {{Jref java.lang.String#matches}}。
 
 ## 示例
 

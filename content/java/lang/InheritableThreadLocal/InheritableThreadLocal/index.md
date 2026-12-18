@@ -5,11 +5,13 @@ compat: java.lang.InheritableThreadLocal#InheritableThreadLocal
 
 # InheritableThreadLocal(...)
 
-构造一个新的**可继承线程局部变量**。刚构造时没有任何线程为它存过值，所以在第一次 `set` 之前调用 `get()` 得到的是 `initialValue()` 的结果，默认是 `null`。
-
 ```java
 public InheritableThreadLocal()
 ```
+
+## 描述
+
+构造一个新的**可继承线程局部变量**。刚构造时没有任何线程为它存过值，所以在第一次 `set` 之前调用 `get()` 得到的是 `initialValue()` 的结果，默认是 `null`。
 
 ## 返回值
 

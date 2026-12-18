@@ -5,11 +5,13 @@ compat: java.lang.Float#NEGATIVE_INFINITY
 
 # NEGATIVE_INFINITY
 
-`Float.NEGATIVE_INFINITY` 是 `float` 类型的**负无穷大**常量，数值上等于 `-1.0f / 0.0f`，也等于 `Float.intBitsToFloat(0xff800000)` 的结果。
-
 ```java
 public static final float NEGATIVE_INFINITY
 ```
+
+## 描述
+
+`Float.NEGATIVE_INFINITY` 是 `float` 类型的**负无穷大**常量，数值上等于 `-1.0f / 0.0f`，也等于 `Float.intBitsToFloat(0xff800000)` 的结果。
 
 浮点运算在负方向溢出时得到它，例如 `-Float.MAX_VALUE * 2`。负无穷小于一切有限数和正无穷，`Float.NEGATIVE_INFINITY == -Float.MAX_VALUE * 2` 为 `true`；与正无穷相加会得到 `NaN`；`Float.isInfinite(Float.NEGATIVE_INFINITY)` 返回 `true`。
 

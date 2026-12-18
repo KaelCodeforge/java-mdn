@@ -5,11 +5,13 @@ compat: java.lang.Double#doubleToLongBits
 
 # doubleToLongBits()
 
-按照 IEEE 754 浮点「double 格式」位布局，给出指定浮点值（`double` 参数）的位表示。返回的 `long` 与 `doubleToRawLongBits` 唯一不同的是：**所有 `NaN` 都被折叠为一个规范的 `NaN` 值** `0x7ff8000000000000L`。
-
 ```java
 public static long doubleToLongBits(double value)
 ```
+
+## 描述
+
+按照 IEEE 754 浮点「double 格式」位布局，给出指定浮点值（`double` 参数）的位表示。返回的 `long` 与 `doubleToRawLongBits` 唯一不同的是：**所有 `NaN` 都被折叠为一个规范的 `NaN` 值** `0x7ff8000000000000L`。
 
 位布局如下：
 

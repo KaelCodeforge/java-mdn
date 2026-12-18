@@ -5,16 +5,18 @@ compat: java.lang.Character#toTitleCase
 
 # toTitleCase()
 
-`Character` 的 **`toTitleCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成标题格（titlecase）：
-- 字符没有显式标题格映射、自身也不是标题格字符时，返回大写映射作为等价的标题格映射；
-- 参数本身已是标题格字符时原样返回。
-
 ```java
 public static char toTitleCase(char character)
 public static int toTitleCase(int codePoint)
 ```
 
-注意 `isTitleCase(toTitleCase(ch))` 对某些字符范围并不总是 `true`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符请用 `int` 重载。典型场景是标题格字符 `ǅ`（U+01C5）与大小写 `Ǆ`、`ǆ` 三者互不相同。
+## 描述
+
+`Character` 的 **`toTitleCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成标题格（titlecase）：
+- 字符没有显式标题格映射、自身也不是标题格字符时，返回大写映射作为等价的标题格映射；
+- 参数本身已是标题格字符时原样返回。
+
+注意 `isTitleCase(toTitleCase(ch))` 对某些字符范围并不总是 `true`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符请用 `int` 重载。典型场景是标题格字符 `ǅ`（U+01C5）与大小写 `Ǆ`、`ǆ` 三者互不相同。本方法不抛异常。
 
 ## 参数
 
@@ -27,9 +29,7 @@ public static int toTitleCase(int codePoint)
 
 ## 返回值
 
-有标题格等价形式时返回对应的标题格字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。不抛异常。
-
-## 示例
+有标题格等价形式时返回对应的标题格字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。
 
 ## 示例
 

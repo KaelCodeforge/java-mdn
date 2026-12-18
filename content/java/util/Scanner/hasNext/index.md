@@ -5,13 +5,15 @@ compat: java.util.Scanner#hasNext
 
 # hasNext()
 
-`Scanner` 的 **`hasNext`** 判断扫描器后面是否还有下一个 token；带模式的重载还可以判断下一个 token 是否匹配指定模式。
-
 ```java
 public boolean hasNext()
 public boolean hasNext(java.util.regex.Pattern pattern)
 public boolean hasNext(String pattern)
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNext`** 判断扫描器后面是否还有下一个 token；带模式的重载还可以判断下一个 token 是否匹配指定模式。
 
 无参版本在输入中还有另一个 token 时返回 `true`，方法可能阻塞等待输入，且**不会前进**越过任何输入。带模式的两个版本要求下一个完整 token 匹配给定模式（完整 token 的前后都由分隔符模式包围），同样不会前进，也可能阻塞；传入字符串的重载等价于 `hasNext(Pattern.compile(pattern))`。`hasNext` 是否阻塞与随后的 `next` 是否阻塞没有必然联系。
 

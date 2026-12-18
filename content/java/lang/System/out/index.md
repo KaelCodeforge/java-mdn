@@ -5,11 +5,13 @@ compat: java.lang.System#out
 
 # out
 
-`System` 的 **`out`** 字段是“标准”输出流。这个流已经打开，可以直接接收输出数据。它通常对应显示输出，或宿主环境、用户指定的其他输出目标。对于简单的独立 Java 应用，写一行输出数据的典型方式就是 `System.out.println(data)`；可用的打印方法见 `PrintStream` 的各个 `println` 重载。
-
 ```java
 public static final PrintStream out
 ```
+
+## 描述
+
+`System` 的 **`out`** 字段是“标准”输出流。这个流已经打开，可以直接接收输出数据。它通常对应显示输出，或宿主环境、用户指定的其他输出目标。对于简单的独立 Java 应用，写一行输出数据的典型方式就是 `System.out.println(data)`；可用的打印方法见 `PrintStream` 的各个 `println` 重载。
 
 ## 字段值
 

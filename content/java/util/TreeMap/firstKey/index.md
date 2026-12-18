@@ -5,11 +5,13 @@ compat: java.util.TreeMap#firstKey
 
 # firstKey()
 
-`TreeMap` 的 **`firstKey`** 返回映射中当前最小的键。
-
 ```java
 public K firstKey()
 ```
+
+## 描述
+
+`TreeMap` 的 **`firstKey`** 返回映射中当前最小的键。
 
 ## 返回值
 

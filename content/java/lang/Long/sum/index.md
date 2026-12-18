@@ -5,11 +5,13 @@ compat: java.lang.Long#sum
 
 # sum()
 
-把两个 `long` 按 `+` 运算符相加并返回结果。
-
 ```java
 public static long sum(long value, long other)
 ```
+
+## 描述
+
+把两个 `long` 按 `+` 运算符相加并返回结果。它主要方便当作方法引用使用，例如 `stream.reduce(0L, Long::sum)`。
 
 ## 参数
 
@@ -23,8 +25,6 @@ public static long sum(long value, long other)
 ## 返回值
 
 返回 `value + other` 的 `long` 结果。溢出时按补码整数规则静默回绕，不抛异常：`sum(Long.MAX_VALUE, 1L)` 得到 `Long.MIN_VALUE`。需要在溢出时抛异常，请用 `Math.addExact`。
-
-它主要方便当作方法引用使用，例如 `stream.reduce(0L, Long::sum)`。
 
 ## 示例
 

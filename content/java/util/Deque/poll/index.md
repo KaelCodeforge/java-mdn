@@ -5,11 +5,13 @@ compat: java.util.Deque#poll
 
 # poll()
 
-`Deque` 的 **`poll`** 取出并移除这个双端队列所表示的队列的头部（即双端队列的第一个元素）；如果双端队列为空，返回 `null`。它与 {{Jref java.util.Deque#remove}} 的无参重载的唯一区别是：空队列时 `poll` 返回 `null`，而 `remove()` 抛 `NoSuchElementException`。
-
 ```java
 public abstract E poll()
 ```
+
+## 描述
+
+`Deque` 的 **`poll`** 取出并移除这个双端队列所表示的队列的头部（即双端队列的第一个元素）；如果双端队列为空，返回 `null`。它与 {{Jref java.util.Deque#remove}} 的无参重载的唯一区别是：空队列时 `poll` 返回 `null`，而 `remove()` 抛 `NoSuchElementException`。
 
 它等价于 {{Jref java.util.Deque#pollFirst}}。
 

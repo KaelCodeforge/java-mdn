@@ -5,11 +5,13 @@ compat: java.util.LinkedHashSet#spliterator
 
 # spliterator()
 
-在本集合的元素上创建一个**延迟绑定**且 **fail-fast** 的 `Spliterator`。
-
 ```java
 public Spliterator<E> spliterator()
 ```
+
+## 描述
+
+在本集合的元素上创建一个**延迟绑定**且 **fail-fast** 的 `Spliterator`。
 
 `Spliterator` 报告 `Spliterator.SIZED`（遍历前能准确估计元素个数）、`Spliterator.DISTINCT`（元素互不相同）和 `Spliterator.ORDERED`（有确定的遍历顺序）三个特征：顺序就是集合的插入顺序。实现说明：具体实现从集合的 `Iterator` 创建延迟绑定的 `Spliterator`，因此继承了集合迭代器的 fail-fast 特性，并额外报告 `Spliterator.SUBSIZED`。重写此方法的实现应当说明自己额外报告了哪些特征值。
 

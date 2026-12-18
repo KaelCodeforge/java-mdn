@@ -5,11 +5,13 @@ compat: java.util.Date#setMinutes
 
 # setMinutes()
 
-`Date` 的 **`setMinutes(int)`** 把本 `Date` 对象的分钟设为指定值。对象会被修改为这一小时内指定分钟之内的时间点，年、月、日、时、秒保持原样，按**本地时区**解释。
-
 ```java
 public void setMinutes(int minutes)
 ```
+
+## 描述
+
+`Date` 的 **`setMinutes(int)`** 把本 `Date` 对象的分钟设为指定值。对象会被修改为这一小时内指定分钟之内的时间点，年、月、日、时、秒保持原样，按**本地时区**解释。
 
 该方法已废弃，官方建议改用 `Calendar.set(Calendar.MINUTE, minutes)`。
 

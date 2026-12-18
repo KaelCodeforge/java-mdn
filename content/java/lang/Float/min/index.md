@@ -5,11 +5,13 @@ compat: java.lang.Float#min
 
 # min()
 
-`Float` 的静态方法 **`min(float, float)`** 返回两个 `float` 值中较小的一个，行为与调用 `Math.min(float, float)` 相同。
-
 ```java
 public static float min(float value, float other)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`min(float, float)`** 返回两个 `float` 值中较小的一个，行为与调用 `Math.min(float, float)` 相同。
 
 ## 参数
 

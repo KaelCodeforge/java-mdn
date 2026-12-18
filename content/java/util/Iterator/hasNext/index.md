@@ -5,11 +5,13 @@ compat: java.util.Iterator#hasNext
 
 # hasNext()
 
-判断迭代是否还有更多元素：还有下一个时返回 `true`，否则返回 `false`。换个说法，它回答的是「现在调用 `next()` 会拿到一个元素，而不是抛异常吗」。
-
 ```java
 public abstract boolean hasNext()
 ```
+
+## 描述
+
+判断迭代是否还有更多元素：还有下一个时返回 `true`，否则返回 `false`。换个说法，它回答的是「现在调用 `next()` 会拿到一个元素，而不是抛异常吗」。
 
 典型用法是作为 `while` 循环（或 `for` 循环的步进条件），每次取元素前先问一句：
 

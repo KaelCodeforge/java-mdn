@@ -5,12 +5,14 @@ compat: java.util.Comparator#comparing
 
 # comparing()
 
-`Comparator` 的 **`comparing`** 方法接收一个从元素里提取排序键的函数，返回一个按键排序的比较器：单参数重载要求键自身实现 `Comparable`，两参数重载额外传入一个比较器来决定键之间的顺序。它是写「按某个字段排序」最常用的一层。
-
 ```java
 public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U> keyExtractor)
 public static Comparator<T> comparing(java.util.function.Function<? super T, ? extends U> keyExtractor, java.util.Comparator<? super U> keyComparator)
 ```
+
+## 描述
+
+`Comparator` 的 **`comparing`** 方法接收一个从元素里提取排序键的函数，返回一个按键排序的比较器：单参数重载要求键自身实现 `Comparable`，两参数重载额外传入一个比较器来决定键之间的顺序。它是写「按某个字段排序」最常用的一层。如果传入的函数（以及两参数重载里的比较器）都是可序列化的，返回的比较器也可序列化。
 
 ## 参数
 
@@ -27,8 +29,6 @@ public static Comparator<T> comparing(java.util.function.Function<? super T, ? e
 
 - 单参数重载：键要求实现 `Comparable`，返回的比较器用 `compareTo` 比较两个键。
 - 两参数重载：用传入的 `keyComparator` 比较两个键。
-
-如果传入的函数（以及两参数重载里的比较器）都是可序列化的，返回的比较器也可序列化。
 
 ## 异常
 

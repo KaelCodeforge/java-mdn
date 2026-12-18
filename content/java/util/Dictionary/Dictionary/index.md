@@ -5,11 +5,13 @@ compat: java.util.Dictionary#Dictionary
 
 # Dictionary(...)
 
-`Dictionary` 唯一的构造器。它没有参数，通常不由使用者直接调用，而是由子类的构造器隐式调用（`super()`）；因为 `Dictionary` 是抽象类，本身不能被直接实例化。
-
 ```java
 public Dictionary()
 ```
+
+## 描述
+
+`Dictionary` 唯一的构造器。它没有参数，通常不由使用者直接调用，而是由子类的构造器隐式调用（`super()`）；因为 `Dictionary` 是抽象类，本身不能被直接实例化。
 
 子类里写不写 `super()` 都一样：编译器会在子类构造器的第一条语句自动插入对它的调用，用来初始化父类部分。它没有返回值。
 

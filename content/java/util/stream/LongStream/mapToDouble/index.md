@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#mapToDouble
 
 # mapToDouble()
 
-`mapToDouble` 返回一个 `DoubleStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
-
 ```java
 public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction mapper)
 ```
+
+## 描述
+
+`mapToDouble` 返回一个 `DoubleStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
 
 ## 参数
 

@@ -5,12 +5,14 @@ compat: java.lang.Math#addExact
 
 # addExact()
 
-返回两个参数之和，并在结果溢出时抛出 `ArithmeticException`。有 `int` 和 `long` 两个重载，用来替代可能悄悄溢出的 `+` 运算。
-
 ```java
 public static int addExact(int value, int other)
 public static long addExact(long value, long other)
 ```
+
+## 描述
+
+返回两个参数之和，并在结果溢出时抛出 `ArithmeticException`。有 `int` 和 `long` 两个重载，用来替代可能悄悄溢出的 `+` 运算。
 
 ## 参数
 

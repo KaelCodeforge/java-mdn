@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#comparator
 
 # comparator()
 
-`PriorityQueue` 的 **`comparator`** 返回用来给队列元素排序的比较器；如果队列按元素的自然顺序排序，则返回 `null`。
-
 ```java
 public Comparator<? super E> comparator()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`comparator`** 返回用来给队列元素排序的比较器；如果队列按元素的自然顺序排序，则返回 `null`。
 
 构造队列时传入的比较器会被保存下来，这里原样返回同一个对象（可以用 `==` 判断）。
 

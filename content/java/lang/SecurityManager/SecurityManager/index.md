@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#SecurityManager
 
 # SecurityManager(...)
 
-`SecurityManager` 的 **构造器**创建一个新的安全管理器实例。如果当前已经安装了一个安全管理器，构造时会先调用已安装管理器的 `checkPermission`，检查调用线程是否拥有 `RuntimePermission("createSecurityManager")` 权限；没有安装时直接完成初始化。
-
 ```java
 public SecurityManager()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **构造器**创建一个新的安全管理器实例。如果当前已经安装了一个安全管理器，构造时会先调用已安装管理器的 `checkPermission`，检查调用线程是否拥有 `RuntimePermission("createSecurityManager")` 权限；没有安装时直接完成初始化。
 
 ## 返回值
 

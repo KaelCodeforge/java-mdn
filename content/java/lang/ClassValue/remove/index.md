@@ -5,11 +5,13 @@ compat: java.lang.ClassValue#remove
 
 # remove()
 
-`ClassValue` 的 `remove` 移除给定类对应的关联值。如果之后再次为同一个类读取值，会通过调用 {{Jref java.lang.ClassValue#computeValue}} 重新初始化，可能导致该方法为这个类被额外调用一次。
-
 ```java
 public void remove(Class<?> type)
 ```
+
+## 描述
+
+`ClassValue` 的 `remove` 移除给定类对应的关联值。如果之后再次为同一个类读取值，会通过调用 {{Jref java.lang.ClassValue#computeValue}} 重新初始化，可能导致该方法为这个类被额外调用一次。
 
 为了说明 `get` 与 `remove` 的交互，需要把类值的状态转换模型化：从零开始依次给状态编号，未初始化（或已移除）状态用偶数编号，已初始化（或重新初始化）状态用奇数编号。
 

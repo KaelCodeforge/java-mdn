@@ -5,16 +5,14 @@ compat: java.lang.String#toLowerCase
 
 # toLowerCase()
 
-`String` 的 **`toLowerCase()`** 方法按 locale 规则把字符映射成小写，返回新字符串。两个重载只差规则从哪儿来：无参版用默认 locale，另一个用你传进来的 `Locale`。
-
 ```java
 public String toLowerCase()
 public String toLowerCase(Locale locale)
 ```
 
-## 返回值
+## 描述
 
-小写后的字符串；**没有字符需要改时返回原对象本身**（`==` 为 `true`）。个别字符映射后长度会变（`İ` → 两个 `char`）。
+`String` 的 **`toLowerCase()`** 方法按 locale 规则把字符映射成小写，返回新字符串。两个重载只差规则从哪儿来：无参版用默认 locale，另一个用你传进来的 `Locale`。
 
 **两个重载只差 locale 的来源**
 
@@ -51,9 +49,7 @@ public String toLowerCase(Locale locale)
 
 实测 `"abc".toLowerCase() == "abc"` 为 `true`，本页示例也基于这个观察；但 Javadoc 没有承诺这一点，别用 `==` 判断有没有变化，要判断就写 `s.equals(s.toLowerCase(Locale.ROOT))`。
 
-#### 默认 locale：String.toLowerCase()
-
-**String.toLowerCase()**
+### 默认 locale：String.toLowerCase()
 
 <span id="toLowerCase"></span>
 
@@ -68,7 +64,32 @@ public String toLowerCase()
 - 默认 locale 为 `tr` 时，`"I".toLowerCase()` 是 `ı`（U+0131，无点 i），`"ID"` 变成 `"ıd"`，拿去当键名就和 `"id"` 对不上。
 - 希腊语 `"ΣΣ".toLowerCase()` 在 `Locale.ROOT` 下也得到 `σς`——词尾形 `ς` 属于希腊语正字法，不是土耳其语那样的 locale 特例。
 
+### 显式 Locale：String.toLowerCase(Locale)
+
+<span id="toLowerCase-Locale"></span>
+
+```java
+public String toLowerCase(Locale locale)
+```
+
+locale 决定用哪套规则，怎么选：
+
+| 传什么 | 什么时候用 |
+|---|---|
+| `Locale.ROOT` | **默认答案**。语言中立，任何机器结果一致；机器消费场景一律用它 |
+| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当「更具体的 ROOT」没有额外好处 |
+| `Locale.forLanguageTag("tr-TR")` | 语言/地区来自配置、`Accept-Language`、BCP 47 标签时，它直接接受 `tr-TR` 这种写法 |
+| `new Locale("tr", "TR")` | 老写法，与上一行等价；新代码用 `forLanguageTag` 更省事 |
+
+土耳其语、立陶宛语的规则由**语言部分**触发（`tr`、`az`、`lt`），`Locale.US` 不会触发它们——`"I".toLowerCase(Locale.US)` 仍是 `i`。
+
+## 返回值
+
+小写后的字符串；**没有字符需要改时返回原对象本身**（`==` 为 `true`）。个别字符映射后长度会变（`İ` → 两个 `char`）。
+
 ## 示例
+
+**基本转换与无变化返回原对象**
 
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-basic -->
 ```java
@@ -78,6 +99,8 @@ System.out.println("无变化时返回原对象 -> " + ("abc123".toLowerCase() =
 // => 无变化时返回原对象 -> true
 ```
 <!-- /doctest -->
+
+**默认 locale 为土耳其语**
 
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-turkish -->
 ```java
@@ -97,6 +120,8 @@ java.util.Locale.setDefault(old);
 ```
 <!-- /doctest -->
 
+**希腊语词尾 sigma**
+
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-greek -->
 ```java
 String sigmas = "\u03A3\u03A3";
@@ -112,26 +137,7 @@ System.out.println("\"ΟΣ ΑΣ\".toLowerCase() -> " + word.toLowerCase());
 ```
 <!-- /doctest -->
 
-#### 显式 Locale：String.toLowerCase(Locale)
-
-**String.toLowerCase(Locale locale)**
-
-<span id="toLowerCase-Locale"></span>
-
-```java
-public String toLowerCase(Locale locale)
-```
-
-locale 决定用哪套规则，怎么选：
-
-| 传什么 | 什么时候用 |
-|---|---|
-| `Locale.ROOT` | **默认答案**。语言中立，任何机器结果一致；机器消费场景一律用它 |
-| `Locale.US` | 数据明确属于美式英语时。对 ASCII 字母结果与 `ROOT` 相同，把它当「更具体的 ROOT」没有额外好处 |
-| `Locale.forLanguageTag("tr-TR")` | 语言/地区来自配置、`Accept-Language`、BCP 47 标签时，它直接接受 `tr-TR` 这种写法 |
-| `new Locale("tr", "TR")` | 老写法，与上一行等价；新代码用 `forLanguageTag` 更省事 |
-
-土耳其语、立陶宛语的规则由**语言部分**触发（`tr`、`az`、`lt`），`Locale.US` 不会触发它们——`"I".toLowerCase(Locale.US)` 仍是 `i`。
+**显式 Locale：ROOT 与 tr**
 
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-locale-root -->
 ```java
@@ -143,6 +149,8 @@ System.out.println("\"ID\".toLowerCase(Locale.ROOT) -> [" + key.toLowerCase(java
 // => "ID".toLowerCase(Locale.ROOT) -> [id]
 ```
 <!-- /doctest -->
+
+**Locale 的选择与 null**
 
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-locale-choice -->
 ```java
@@ -163,6 +171,8 @@ try {
 }
 ```
 <!-- /doctest -->
+
+**İ 的长度变化**
 
 <!-- doctest java/lang/String/CaseWhitespace.java#lower-locale-tr-dotted-i -->
 ```java

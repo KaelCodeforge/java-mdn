@@ -5,11 +5,13 @@ compat: java.util.Hashtable#putIfAbsent
 
 # putIfAbsent()
 
-`Hashtable` 的 **`putIfAbsent`** 是「键还没映射时才写入」的原子操作：键不存在就把给定值放进去并返回 `null`；键已经存在则保留原值不动，返回已有的值。
-
 ```java
 public V putIfAbsent(K key, V value)
 ```
+
+## 描述
+
+`Hashtable` 的 **`putIfAbsent`** 是「键还没映射时才写入」的原子操作：键不存在就把给定值放进去并返回 `null`；键已经存在则保留原值不动，返回已有的值。
 
 它对应 `Map` 接口的 `putIfAbsent` 默认方法，`Hashtable` 把它重写成了 `synchronized` 方法，因此在并发场景下「检查不存在」和「写入」是一步完成的。由于 `Hashtable` 不允许 `null` 值，键一旦存在就一定有非 `null` 值，不会出现「已映射到 `null`」需要区分的情况。
 

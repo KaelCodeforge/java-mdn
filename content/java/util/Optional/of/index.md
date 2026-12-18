@@ -5,11 +5,13 @@ compat: java.util.Optional#of
 
 # of()
 
-`Optional` 的静态方法 **`of`** 用指定的非 `null` 值创建一个有值的 `Optional`。
-
 ```java
 public static Optional<T> of(T value)
 ```
+
+## 描述
+
+`Optional` 的静态方法 **`of`** 用指定的非 `null` 值创建一个有值的 `Optional`。
 
 传 `null` 会立刻抛 `NullPointerException`，所以只有确定值非空时才用它；值可能为 `null` 时应改用 {{Jref java.util.Optional#ofNullable}}。
 

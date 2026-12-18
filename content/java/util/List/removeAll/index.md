@@ -5,11 +5,13 @@ compat: java.util.List#removeAll
 
 # removeAll()
 
-`List` 的 **`removeAll(Collection<?>)`** 删除当前列表中所有出现在指定集合里的元素。
-
 ```java
 public abstract boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`List` 的 **`removeAll(Collection<?>)`** 删除当前列表中所有出现在指定集合里的元素。
 
 ## 参数
 

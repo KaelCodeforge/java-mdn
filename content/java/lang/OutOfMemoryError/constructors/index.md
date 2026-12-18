@@ -5,12 +5,14 @@ compat: java.lang.OutOfMemoryError#constructors
 
 # OutOfMemoryError(...)
 
-`OutOfMemoryError` 的构造器重载组，共 2 个重载：无参构造器构造不带详细消息的错误，带 `String` 的构造器指定详细消息。两者都把异常记为错误对象，`getCause()` 均为 `null`。
-
 ```java
 public OutOfMemoryError()
 public OutOfMemoryError(String string)
 ```
+
+## 描述
+
+`OutOfMemoryError` 的构造器重载组，共 2 个重载：无参构造器构造不带详细消息的错误，带 `String` 的构造器指定详细消息。两者都把异常记为错误对象，`getCause()` 均为 `null`。
 
 - `OutOfMemoryError()`：详细消息为 `null`。
 - `OutOfMemoryError(String string)`：指定详细消息，之后由 `getMessage()` 取出。

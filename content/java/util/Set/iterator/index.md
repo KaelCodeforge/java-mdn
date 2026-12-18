@@ -5,17 +5,21 @@ compat: java.util.Set#iterator
 
 # iterator()
 
-返回一个遍历这个 set 元素的迭代器。除非这个 set 所属的类另有顺序保证，否则元素以**不特定的顺序**返回。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
 
+## 描述
+
+返回一个遍历这个 set 元素的迭代器。除非这个 set 所属的类另有顺序保证，否则元素以**不特定的顺序**返回。
+
 `Set` 本身不规定顺序，但具体实现可以给出保证：`LinkedHashSet` 按插入顺序遍历，`TreeSet` 按排序顺序遍历，`HashSet` 不保证与插入顺序或比较顺序一致。
+
+迭代器提供 `hasNext()`、`next()` 和 `remove()`；边遍历边删除元素时应当调用迭代器的 `remove`，如果直接调用 set 的 `remove` 修改集合，迭代器通常会抛出 `ConcurrentModificationException`（这是实现选择的 fail-fast 行为，不是所有实现都必须遵守）。
 
 ## 返回值
 
-返回遍历这个 set 元素的 `Iterator<E>`。迭代器提供 `hasNext()`、`next()` 和 `remove()`；边遍历边删除元素时应当调用迭代器的 `remove`，如果直接调用 set 的 `remove` 修改集合，迭代器通常会抛出 `ConcurrentModificationException`（这是实现选择的 fail-fast 行为，不是所有实现都必须遵守）。
+返回遍历这个 set 元素的 `Iterator<E>`。
 
 ## 示例
 

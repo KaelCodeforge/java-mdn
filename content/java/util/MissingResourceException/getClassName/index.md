@@ -5,11 +5,13 @@ compat: java.util.MissingResourceException#getClassName
 
 # getClassName()
 
-返回构造时传入的资源类名。
-
 ```java
 public String getClassName()
 ```
+
+## 描述
+
+返回构造时传入的资源类名。
 
 返回值就是构造器 `className` 参数的引用，即请求的资源类（资源包）名称。由 `ResourceBundle.getBundle` 抛出时，它通常是基名加下划线加 locale 后缀，例如 `no.such.Bundle_en_US`；缺键时则是资源包自身的类名。构造时传了 `null` 的情况下，这里也返回 `null`。
 

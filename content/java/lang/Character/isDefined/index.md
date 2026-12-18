@@ -5,12 +5,14 @@ compat: java.lang.Character#isDefined
 
 # isDefined()
 
-判断字符在 Unicode 中是否有定义：只要它在 UnicodeData 文件中有条目，或落在 UnicodeData 文件定义的区间内，就认为它有定义。`char` 重载作用于单个 UTF-16 代码单元，无法处理增补字符；要判断任意 Unicode 码点，用 `int` 重载。
-
 ```java
 public static boolean isDefined(char character)
 public static boolean isDefined(int codePoint)
 ```
+
+## 描述
+
+判断字符在 Unicode 中是否有定义：只要它在 UnicodeData 文件中有条目，或落在 UnicodeData 文件定义的区间内，就认为它有定义。`char` 重载作用于单个 UTF-16 代码单元，无法处理增补字符；要判断任意 Unicode 码点，用 `int` 重载。
 
 ## 参数
 
@@ -23,7 +25,7 @@ public static boolean isDefined(int codePoint)
 
 ## 返回值
 
-字符在 Unicode 中有定义的含义时返回 `true`，否则返回 `false`。未分配的码位（类型为 `UNASSIGNED`）返回 `false`；代理项等已分配码位返回 `true`。两个重载都只返回布尔值，不返回字符本身。
+字符在 Unicode 中有定义时返回 `true`，否则返回 `false`。未分配的码位（类型为 `UNASSIGNED`）返回 `false`；代理项等已分配码位返回 `true`。两个重载都只返回布尔值，不返回字符本身。
 
 ## 示例
 

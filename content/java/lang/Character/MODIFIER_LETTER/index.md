@@ -5,11 +5,13 @@ compat: java.lang.Character#MODIFIER_LETTER
 
 # MODIFIER_LETTER
 
-`Character` 的 **`MODIFIER_LETTER`** 常量是 Unicode 通用类别「修饰字母」（Modifier Letter）的类别值，固定为 `4`。
-
 ```java
 public static final byte MODIFIER_LETTER
 ```
+
+## 描述
+
+`Character` 的 **`MODIFIER_LETTER`** 常量是 Unicode 通用类别「修饰字母」（Modifier Letter）的类别值，固定为 `4`。
 
 ## 字段值
 

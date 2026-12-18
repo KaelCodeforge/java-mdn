@@ -5,11 +5,13 @@ compat: java.lang.ScopedValue#isBound
 
 # isBound()
 
-判断该作用域值在当前线程中是否处于绑定状态。
-
 ```java
 public boolean isBound()
 ```
+
+## 描述
+
+判断该作用域值在当前线程中是否处于绑定状态。
 
 ## 返回值
 
@@ -31,7 +33,6 @@ ScopedValue.where(NAME, "duke").run(() -> {
 });
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

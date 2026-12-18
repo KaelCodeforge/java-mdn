@@ -5,11 +5,13 @@ compat: java.lang.Boolean#TRUE
 
 # TRUE
 
-`Boolean.TRUE` 是表示基本值 `true` 的那个 `Boolean` 对象：静态工厂 `valueOf(true)` 以及能解析为 `true` 的 `valueOf(String)` 都返回这个共享实例。
-
 ```java
 public static final Boolean TRUE
 ```
+
+## 描述
+
+`Boolean.TRUE` 是表示基本值 `true` 的那个 `Boolean` 对象：静态工厂 `valueOf(true)` 以及能解析为 `true` 的 `valueOf(String)` 都返回这个共享实例。
 
 ## 字段值
 

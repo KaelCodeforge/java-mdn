@@ -5,11 +5,15 @@ compat: java.util.SortedSet#headSet
 
 # headSet()
 
-返回本集合中**严格小于** `toElement` 的那一部分元素构成的视图。
-
 ```java
 public abstract SortedSet<E> headSet(E toElement)
 ```
+
+## 描述
+
+返回本集合中**严格小于** `toElement` 的那一部分元素构成的视图。
+
+视图支持原集合支持的全部可选集合操作。视图只接受范围内的元素：尝试向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -22,9 +26,7 @@ public abstract SortedSet<E> headSet(E toElement)
 
 返回一个 `SortedSet<E>` 视图，包含本集合中所有严格小于 `toElement` 的元素（如果元素按逆序比较器排序，"小于"按该比较器的顺序理解）。
 
-这个视图**由本集合支撑**（backed by this set），不是一份拷贝：在视图中做的修改会反映到原集合，原集合的修改也会反映到视图中。视图支持原集合支持的全部可选集合操作。
-
-视图只接受范围内的元素：尝试向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
+这个视图**由本集合支撑**（backed by this set），不是一份拷贝：在视图中做的修改会反映到原集合，原集合的修改也会反映到视图中。
 
 ## 异常
 

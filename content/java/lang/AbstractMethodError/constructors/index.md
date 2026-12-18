@@ -5,14 +5,19 @@ compat: java.lang.AbstractMethodError#constructors
 
 # AbstractMethodError(...)
 
-`AbstractMethodError` 的构造器重载组，共 2 个：无参构造器创建没有明细消息的错误，带 `String` 参数的构造器把该字符串作为明细消息。
-
 ```java
 public AbstractMethodError()
 public AbstractMethodError(String string)
 ```
 
-两个构造器都只是把参数（或没有消息）交给父类 `IncompatibleClassChangeError` 的构造器，实例的 `getMessage()` 分别是 `null` 和传入的字符串。这个错误通常由虚拟机在执行链接或调用时抛出，业务代码里创建它多见于测试和模拟。
+## 描述
+
+`AbstractMethodError` 的构造器重载组，共 2 个，二者都只是把参数（或没有消息）交给父类 `IncompatibleClassChangeError` 的构造器：
+
+- `()`：创建没有明细消息的错误，实例的 `getMessage()` 返回 `null`。
+- `(String)`：把传入的字符串作为明细消息，实例的 `getMessage()` 返回这个字符串。
+
+这个错误通常由虚拟机在执行链接或调用时抛出，业务代码里创建它多见于测试和模拟。
 
 ## 参数
 

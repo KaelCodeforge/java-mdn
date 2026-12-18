@@ -5,11 +5,15 @@ compat: java.lang.Character#Character
 
 # Character(...)
 
-`Character` 的构造器只有一个重载：接收一个 `char` 原始值，返回一个包装了该值的 `Character` 对象。
-
 ```java
 public Character(char value)
 ```
+
+## 描述
+
+`Character` 的构造器只有一个重载：接收一个 `char` 原始值，返回一个包装了该值的 `Character` 对象。
+
+构造器会新分配一个 `Character` 对象，每次 `new Character('A')` 都是独立的对象，即使值相同用 `==` 比较也为 `false`。如果只需要表示常见字符的包装对象，优先用静态工厂 `Character.valueOf(char)`，它会复用缓存，空间和时间开销更小。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public Character(char value)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-构造器会新分配一个 `Character` 对象，每次 `new Character('A')` 都是独立的对象，即使值相同用 `==` 比较也为 `false`。如果只需要表示常见字符的包装对象，优先用静态工厂 `Character.valueOf(char)`，它会复用缓存，空间和时间开销更小。
 
 ## 示例
 

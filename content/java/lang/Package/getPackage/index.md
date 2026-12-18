@@ -5,11 +5,13 @@ compat: java.lang.Package#getPackage
 
 # getPackage()
 
-按包名查找 `Package` 对象。查找范围是**调用方类的类加载器**：用它已定义的包来匹配；如果调用方由引导类加载器加载（其类加载器为 `null`），则改为搜索系统类加载器已知的包。
-
 ```java
 public static Package getPackage(String name)
 ```
+
+## 描述
+
+按包名查找 `Package` 对象。查找范围是**调用方类的类加载器**：用它已定义的包来匹配；如果调用方由引导类加载器加载（其类加载器为 `null`），则改为搜索系统类加载器已知的包。
 
 包只有在类加载器创建 `Package` 实例时带上了对应属性，才会有版本与规范信息；这些属性通常来自随类一起分发的清单（manifest）。
 

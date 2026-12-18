@@ -5,17 +5,19 @@ compat: java.util.Locale#getISO3Language
 
 # getISO3Language()
 
-返回该 `Locale` 的语言对应的 ISO 639-2/T 三位小写字母缩写。语言是 ISO 639-1 两字母代码时换成对应的三位代码；构造时本来就给了三字母语言则原样返回；没有指定语言时返回空字符串。
-
 ```java
 public String getISO3Language()
 ```
 
+## 描述
+
+返回该 `Locale` 的语言对应的 ISO 639-2/T 三位小写字母缩写。语言是 ISO 639-1 两字母代码时换成对应的三位代码；构造时本来就给了三字母语言则原样返回；没有指定语言时返回空字符串。
+
+语言代码没有对应的三位缩写时抛 `MissingResourceException`。
+
 ## 返回值
 
 返回三位小写字母的语言代码，类型是 `String`。`Locale.ENGLISH` 返回 `"eng"`，`Locale.CHINESE` 返回 `"zho"`，`Locale.JAPANESE` 返回 `"jpn"`。`new Locale("fil").getISO3Language()` 这种三字母语言直接返回 `"fil"`。`Locale.ROOT` 或只指定了国家/地区的 `new Locale("", "GB")` 返回 `""`。
-
-语言代码没有对应的三位缩写时抛 `MissingResourceException`。
 
 ## 异常
 

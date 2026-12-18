@@ -5,12 +5,19 @@ compat: java.util.Collections#min
 
 # min()
 
-`Collections.min` 返回给定集合中的最小元素：不带比较器的重载按元素的**自然顺序**找最小，带 `Comparator` 的重载按指定比较器确定的顺序找最小。方法会遍历整个集合，运行时间为线性时间。
-
 ```java
 public static T min(java.util.Collection<? extends T> collection)
 public static T min(java.util.Collection<? extends T> collection, java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Collections.min` 返回给定集合中的最小元素：
+
+- `min(Collection)`：按元素的**自然顺序**找最小。集合中所有元素都必须实现 `Comparable` 接口并且两两可比较：对任意元素 `e1` 和 `e2`，`e1.compareTo(e2)` 不能抛 `ClassCastException`。
+- `min(Collection, Comparator)`：按指定比较器确定的顺序找最小，要求 `comparator.compare(e1, e2)` 不抛 `ClassCastException`；`comparator` 为 `null` 时使用元素的自然顺序，等同于不带比较器的重载。
+
+方法会遍历整个集合，运行时间为线性时间。
 
 ## 参数
 
@@ -23,7 +30,7 @@ public static T min(java.util.Collection<? extends T> collection, java.util.Comp
 
 ## 返回值
 
-返回 `T`：按自然顺序（或指定比较器）最小的元素。集合中所有元素都必须实现 `Comparable` 接口并且两两可比较：对任意元素 `e1` 和 `e2`，`e1.compareTo(e2)` 不能抛 `ClassCastException`；使用比较器的重载则要求 `comparator.compare(e1, e2)` 不抛 `ClassCastException`。有多个元素并列最小时返回其中哪一个不做保证。
+返回 `T`：按自然顺序（或指定比较器）最小的元素。有多个元素并列最小时返回其中哪一个不做保证。
 
 ## 异常
 

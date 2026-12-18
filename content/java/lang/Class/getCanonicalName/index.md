@@ -5,11 +5,13 @@ compat: java.lang.Class#getCanonicalName
 
 # getCanonicalName()
 
-`Class` 的 **`getCanonicalName()`** 方法返回底层类的规范名称（canonical name），即 Java 语言规范所定义的名称。如果底层类没有规范名称（例如局部类、匿名类，或者组件类型没有规范名称的数组类），返回 `null`。
-
 ```java
 public String getCanonicalName()
 ```
+
+## 描述
+
+`Class` 的 **`getCanonicalName()`** 方法返回底层类的规范名称（canonical name），即 Java 语言规范所定义的名称。如果底层类没有规范名称（例如局部类、匿名类，或者组件类型没有规范名称的数组类），返回 `null`。
 
 普通类的规范名称是包名加点号加类名；成员类的规范名称使用外层类名加点号连接（如 `Outer.Inner`）；数组的规范名称是组件类型的规范名称后接 `[]`；基本类型的规范名称就是类型关键字。
 

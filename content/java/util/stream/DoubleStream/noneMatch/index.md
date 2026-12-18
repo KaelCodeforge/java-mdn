@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#noneMatch
 
 # noneMatch()
 
-`DoubleStream` 的 **`noneMatch`** 判断流中是否**没有任何**元素满足给定谓词；流为空时返回 `true`。
-
 ```java
 public abstract boolean noneMatch(java.util.function.DoublePredicate predicate)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`noneMatch`** 判断流中是否**没有任何**元素满足给定谓词；流为空时返回 `true`。
 
 这是**短路终止操作**（short-circuiting terminal operation）：一旦找到第一个满足谓词的元素就可以立刻返回 `false`，不必检查后面的元素；空流上谓词不会被调用，直接返回 `true`。它等价于对谓词的否定做全称判断。
 

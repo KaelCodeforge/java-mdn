@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableList
 
 # unmodifiableList()
 
-`Collections.unmodifiableList` 返回指定列表的**不可修改视图**。它让模块可以把内部列表以“只读”的方式交给调用方：查询操作直接读到底层列表，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static List<T> unmodifiableList(java.util.List<? extends T> list)
 ```
+
+## 描述
+
+`Collections.unmodifiableList` 返回指定列表的**不可修改视图**。它让模块可以把内部列表以“只读”的方式交给调用方：查询操作直接读到底层列表，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层列表做的修改，会反映在返回的列表上。需要彻底只读时，不要保留原列表的可变引用。
 

@@ -5,17 +5,17 @@ compat: java.util.ArrayList#spliterator
 
 # spliterator()
 
-`ArrayList` 的 **`spliterator`** 返回一个可分片的遍历器，Stream 的并行能力全靠它：`trySplit()` 把一段元素切成两半，交给两个线程各跑各的。
-
 ```java
 public Spliterator<E> spliterator()
 ```
 
+## 描述
+
+`ArrayList` 的 **`spliterator`** 返回一个可分片的遍历器，Stream 的并行能力全靠它：`trySplit()` 把一段元素切成两半，交给两个线程各跑各的。
+
 `Iterator` 只能顺序取、不能切；`Spliterator` 既能顺序取（`tryAdvance`）也能切成子片（`trySplit`）。所以 `list.parallelStream()` 背后调用它就是这里。
 
-## 返回值
-
-返回 `Spliterator<E>`，常用方法：
+返回的 `Spliterator` 常用方法：
 
 | 方法 | 作用 |
 |---|---|
@@ -24,7 +24,9 @@ public Spliterator<E> spliterator()
 | `tryAdvance(action)` | 取一个元素喂给 action，返回是否取到了 |
 | `forEachRemaining(action)` | 剩下的全喂给 action |
 
-`ArrayList` 返回的 `Spliterator` 还带 `SIZED` 与 `ORDERED` 特性：元素个数已知、遍历顺序就是列表顺序。
+## 返回值
+
+返回 `Spliterator<E>`。`ArrayList` 返回的 `Spliterator` 带 `SIZED` 与 `ORDERED` 特性：元素个数已知、遍历顺序就是列表顺序。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#addElement
 
 # addElement()
 
-`Vector.addElement(E)` 把指定元素追加到表的末尾，使大小加一；如果大小超过容量，会自动扩容。功能上与 `List` 接口的 `add(E)` 完全相同。
-
 ```java
 public void addElement(E object)
 ```
+
+## 描述
+
+`Vector.addElement(E)` 把指定元素追加到表的末尾，使大小加一；如果大小超过容量，会自动扩容。功能上与 `List` 接口的 `add(E)` 完全相同。
 
 这是集合框架之前就有的老式方法：参数顺序和语义都与今天一致，只是不返回布尔值。新代码通常直接写 `add(E)`。
 

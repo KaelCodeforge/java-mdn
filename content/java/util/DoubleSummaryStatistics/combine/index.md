@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#combine
 
 # combine()
 
-把另一个 `DoubleSummaryStatistics` 的状态并入当前对象：计数与总和相加，最小值取两者较小者，最大值取两者较大者；传入的 `other` 本身保持不变。
-
 ```java
 public void combine(java.util.DoubleSummaryStatistics other)
 ```
+
+## 描述
+
+把另一个 `DoubleSummaryStatistics` 的状态并入当前对象：计数与总和相加，最小值取两者较小者，最大值取两者较大者；传入的 `other` 本身保持不变。
 
 这个方法用于合并两份分别统计的结果，最典型的场景是并行流或分治计算中把各分区的局部统计合并成全局统计。合并后当前对象的状态相当于按任意顺序记录过两者的全部数值，计数、总和、极值都正确。
 

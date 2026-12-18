@@ -5,11 +5,19 @@ compat: java.util.stream.LongStream#concat
 
 # concat()
 
-创建一个惰性拼接的流：元素是第一个流的全部元素后面紧跟上第二个流的全部元素。
-
 ```java
 public static LongStream concat(java.util.stream.LongStream stream, java.util.stream.LongStream otherStream)
 ```
+
+## 描述
+
+创建一个惰性拼接的流：元素是第一个流的全部元素后面紧跟上第二个流的全部元素。
+
+两个输入流都有序时结果有序；只要任一输入流是并行的，结果就是并行的。拼接是惰性的，直到终结操作才读取元素；当结果流被关闭时，两个输入流的关闭处理器都会被调用。
+
+两个参数都必须非 `null`，否则立即抛 `NullPointerException`。
+
+实现提示：不要靠反复拼接来构造超长的流。对深度拼接的流访问元素可能形成很深的调用链，严重时会引发 `StackOverflowError`。
 
 ## 参数
 
@@ -22,11 +30,7 @@ public static LongStream concat(java.util.stream.LongStream stream, java.util.st
 
 ## 返回值
 
-返回拼接两个输入流得到的新 `LongStream`。两个输入流都有序时结果有序；只要任一输入流是并行的，结果就是并行的。拼接是惰性的，直到终结操作才读取元素；当结果流被关闭时，两个输入流的关闭处理器都会被调用。
-
-两个参数都必须非 `null`，否则立即抛 `NullPointerException`。
-
-实现提示：不要靠反复拼接来构造超长的流。对深度拼接的流访问元素可能形成很深的调用链，严重时会引发 `StackOverflowError`。
+返回拼接两个输入流得到的新 `LongStream`。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#size
 
 # size()
 
-返回 map 中**键值映射的数量**，即键不重复的条目个数。`AbstractMap` 的默认实现直接返回 `entrySet().size()`，子类如果自己维护了计数，重写它会更高效。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+返回 map 中**键值映射的数量**，即键不重复的条目个数。`AbstractMap` 的默认实现直接返回 `entrySet().size()`，子类如果自己维护了计数，重写它会更高效。
 
 如果 map 包含的映射数量超过 `Integer.MAX_VALUE`，返回值是 `Integer.MAX_VALUE`（`Map.size` 的约定）。
 

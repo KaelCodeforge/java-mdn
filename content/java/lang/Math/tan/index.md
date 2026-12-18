@@ -5,11 +5,13 @@ compat: java.lang.Math#tan
 
 # tan()
 
-`Math` 的 **`tan`** 返回角度的三角函数正切值，参数以弧度为单位。
-
 ```java
 public static double tan(double value)
 ```
+
+## 描述
+
+`Math` 的 **`tan`** 返回角度的三角函数正切值，参数以弧度为单位。
 
 角度值要先换成弧度（见 {{Jref java.lang.Math#toRadians}}）。计算结果在精确结果的 1 ulp 以内，并且半单调；在 π/2 的奇数倍附近，正切的理论值趋向无穷，`tan` 的有限精度输入会得到很大的有限值或负值，这是浮点输入近似导致的正常现象。
 

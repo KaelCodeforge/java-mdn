@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_LOW_SURROGATE
 
 # MAX_LOW_SURROGATE
 
-UTF-16 编码中低代理项（low-surrogate code unit，也称尾随代理项 trailing-surrogate）的最大值，常量 `\uDFFF`。低代理项的范围是 `\uDC00` 到 `\uDFFF`，必须跟在一个高代理项之后组成代理对，才能表示增补字符。
-
 ```java
 public static final char MAX_LOW_SURROGATE
 ```
+
+## 描述
+
+UTF-16 编码中低代理项（low-surrogate code unit，也称尾随代理项 trailing-surrogate）的最大值，常量 `\uDFFF`。低代理项的范围是 `\uDC00` 到 `\uDFFF`，必须跟在一个高代理项之后组成代理对，才能表示增补字符。
 
 ## 字段值
 

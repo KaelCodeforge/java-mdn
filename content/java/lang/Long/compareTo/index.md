@@ -5,11 +5,15 @@ compat: java.lang.Long#compareTo
 
 # compareTo()
 
-把当前 `Long` 对象与另一个 `Long` 对象按数值做**有符号**比较，是 `Comparable<Long>` 的实现。
-
 ```java
 public int compareTo(Long anotherLong)
 ```
+
+## 描述
+
+把当前 `Long` 对象与另一个 `Long` 对象按数值做**有符号**比较，是 `Comparable<Long>` 的实现。
+
+`compareTo` 只比较数值，不看对象身份；返回 `0` 时两个对象用 `equals` 也一定相等，这与 `Long` 的 `equals` 和 `hashCode` 约定一致，所以可以直接用于排序和 `TreeMap` / `TreeSet`。
 
 ## 参数
 
@@ -27,10 +31,6 @@ public int compareTo(Long anotherLong)
 | 情况 | 抛出的异常 |
 |---|---|
 | `anotherLong` 为 `null` | `NullPointerException` |
-
-## 说明
-
-`compareTo` 只比较数值，不看对象身份；返回 `0` 时两个对象用 `equals` 也一定相等，这与 `Long` 的 `equals` 和 `hashCode` 约定一致，所以可以直接用于排序和 `TreeMap` / `TreeSet`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Throwable#fillInStackTrace
 
 # fillInStackTrace()
 
-`Throwable` 的 **`fillInStackTrace`** 方法重新填充执行栈回溯：把当前线程此刻的栈帧信息记录到这个 `Throwable` 对象里，覆盖之前记录的栈。通常不需要手动调用；构造器会自动调用它，捕获异常后重新抛出而想刷新栈顶时才会用到。
-
 ```java
 public Throwable fillInStackTrace()
 ```
+
+## 描述
+
+`Throwable` 的 **`fillInStackTrace`** 方法重新填充执行栈回溯：把当前线程此刻的栈帧信息记录到这个 `Throwable` 对象里，覆盖之前记录的栈。通常不需要手动调用；构造器会自动调用它，捕获异常后重新抛出而想刷新栈顶时才会用到。
 
 如果本对象的栈回溯在创建时被设为不可写（通过受保护的构造器传入 `writableStackTrace = false`），调用这个方法没有任何效果，也不会记录新的栈帧。
 

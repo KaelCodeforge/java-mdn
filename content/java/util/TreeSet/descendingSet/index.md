@@ -5,15 +5,17 @@ compat: java.util.TreeSet#descendingSet
 
 # descendingSet()
 
-`TreeSet` 的 **`descendingSet`** 返回一个包含本集合中全部元素的**逆序视图**。视图由原集合支撑（backed by this set），两边共用同一份数据：改动其中一边，另一边立刻可见。
-
 ```java
 public NavigableSet<E> descendingSet()
 ```
 
+## 描述
+
+`TreeSet` 的 **`descendingSet`** 返回一个包含本集合中全部元素的**逆序视图**。视图由原集合支撑（backed by this set），两边共用同一份数据：改动其中一边，另一边立刻可见。视图的顺序等价于 `Collections.reverseOrder(comparator())`：原来最小变最大。因为视图与原集合互相反映修改，迭代任一集合期间修改另一个集合（通过迭代器自己的 `remove` 除外）结果未定义。表达式 `s.descendingSet().descendingSet()` 返回的视图基本等价于 `s` 本身。
+
 ## 返回值
 
-返回一个逆序的 `NavigableSet<E>` 视图，**不是拷贝**。它的顺序等价于 `Collections.reverseOrder(comparator())`：原来最小变最大。因为视图与原集合互相反映修改，迭代任一集合期间修改另一个集合（通过迭代器自己的 `remove` 除外）结果未定义。表达式 `s.descendingSet().descendingSet()` 返回的视图基本等价于 `s` 本身。返回的新视图对象与原集合不是同一个对象，但底层共享数据。
+返回一个逆序的 `NavigableSet<E>` 视图，**不是拷贝**。返回的新视图对象与原集合不是同一个对象，但底层共享数据。
 
 ## 示例
 

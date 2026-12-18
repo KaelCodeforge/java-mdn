@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#removeLast
 
 # removeLast()
 
-`ArrayDeque` 的 **`removeLast()`** 移除并返回 deque 的最后一个元素（队尾）。它遵循 `Deque.removeLast` 的约定：deque 为空时抛出 `NoSuchElementException`。与 `pollLast()` 的区别只在于空 deque 时的行为。
-
 ```java
 public E removeLast()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`removeLast()`** 移除并返回 deque 的最后一个元素（队尾）。它遵循 `Deque.removeLast` 的约定：deque 为空时抛出 `NoSuchElementException`。与 `pollLast()` 的区别只在于空 deque 时的行为。
 
 ## 返回值
 

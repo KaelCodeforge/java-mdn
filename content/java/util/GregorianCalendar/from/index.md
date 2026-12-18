@@ -5,13 +5,15 @@ compat: java.util.GregorianCalendar#from
 
 # from()
 
-`GregorianCalendar` 的 **`from`** 是静态工厂方法，用默认语言区域从给定的 `ZonedDateTime` 创建公历日历实例，两者表示时间轴上的同一个时间点。
-
 ```java
 public static GregorianCalendar from(java.time.ZonedDateTime zonedDateTime)
 ```
 
-由于 `ZonedDateTime` 不支持儒略历到公历的改历日期，并且使用 ISO 日历系统，返回的 `GregorianCalendar` 是一个**纯公历**日历，采用 ISO 8601 标准的一周定义：一周第一天是 `MONDAY`，一周最少天数是 `4`。转换得到的日历时区与 `zonedDateTime` 的时区一致。
+## 描述
+
+`GregorianCalendar` 的 **`from`** 是静态工厂方法，用默认语言区域从给定的 `ZonedDateTime` 创建公历日历实例，两者表示时间轴上的同一个时间点。
+
+由于 `ZonedDateTime` 不支持儒略历到公历的改历日期，并且使用 ISO 日历系统，返回的 `GregorianCalendar` 是一个**纯公历**日历（改历日期被设为 `Long.MIN_VALUE`），采用 ISO 8601 标准的一周定义：一周第一天是 `MONDAY`，一周最少天数是 `4`。转换得到的日历时区与 `zonedDateTime` 的时区一致。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public static GregorianCalendar from(java.time.ZonedDateTime zonedDateTime)
 
 ## 返回值
 
-返回一个新的 `GregorianCalendar`，表示与传入的 `zonedDateTime` 相同的时间点。它的时区对应 `zonedDateTime` 的时区，改历日期被设为 `Long.MIN_VALUE`（纯公历），`getFirstDayOfWeek()` 为 `MONDAY`，`getMinimalDaysInFirstWeek()` 为 `4`。
+返回一个新的 `GregorianCalendar`，表示与传入的 `zonedDateTime` 相同的时间点，时区对应 `zonedDateTime` 的时区。
 
 ## 异常
 

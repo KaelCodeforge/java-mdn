@@ -5,11 +5,13 @@ compat: java.util.Deque#push
 
 # push()
 
-`Deque` 的 **`push`** 把一个元素压入这个双端队列所表示的栈（也就是插入双端队列的**头部**），只要不违反容量限制就立即完成；没有空间时抛 `IllegalStateException`。
-
 ```java
 public abstract void push(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`push`** 把一个元素压入这个双端队列所表示的栈（也就是插入双端队列的**头部**），只要不违反容量限制就立即完成；没有空间时抛 `IllegalStateException`。
 
 它等价于 {{Jref java.util.Deque#addFirst}}，与 {{Jref java.util.Deque#pop}} 配对使用，实现后进先出（LIFO）的栈。
 

@@ -5,11 +5,13 @@ compat: java.lang.Runtime#halt
 
 # halt()
 
-`Runtime` 的 **`halt(int)`** 强行终止当前运行的 Java 虚拟机，**永远不会正常返回**。
-
 ```java
 public void halt(int status)
 ```
+
+## 描述
+
+`Runtime` 的 **`halt(int)`** 强行终止当前运行的 Java 虚拟机，**永远不会正常返回**。
 
 这个方法必须极其谨慎地使用。与 {{Jref java.lang.Runtime#exit}} 不同，`halt` **不会启动关闭钩子**，也**不会运行**尚未执行的 finalizer（即使启用了退出时终结）。如果关闭序列已经开始，`halt` 也不会等待正在运行的钩子或 finalizer 完成。
 

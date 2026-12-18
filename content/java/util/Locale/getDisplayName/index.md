@@ -5,12 +5,16 @@ compat: java.util.Locale#getDisplayName
 
 # getDisplayName()
 
-返回适合展示给用户看的区域完整名称：把 `getDisplayLanguage()`、`getDisplayScript()`、`getDisplayCountry()`、`getDisplayVariant()` 的显示名拼成一个字符串。非空的值按顺序使用，第二个及之后的名称放在括号里，格式例如 `language (script, country, variant)`、`language (country)`、`language (variant)`、`script (country)`、`country`，取决于该区域指定了哪些字段。语言、script、国家、variant 字段全为空时返回空字符串。
-
 ```java
 public final String getDisplayName()
 public String getDisplayName(java.util.Locale locale)
 ```
+
+## 描述
+
+返回适合展示给用户看的区域完整名称：把 `getDisplayLanguage()`、`getDisplayScript()`、`getDisplayCountry()`、`getDisplayVariant()` 的显示名拼成一个字符串。非空的值按顺序使用，第二个及之后的名称放在括号里，格式例如 `language (script, country, variant)`、`language (country)`、`language (variant)`、`script (country)`、`country`，取决于该区域指定了哪些字段。语言、script、国家、variant 字段全为空时返回空字符串。
+
+无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
 
 ## 参数
 
@@ -21,8 +25,7 @@ public String getDisplayName(java.util.Locale locale)
 
 ## 返回值
 
-返回拼接好的区域显示名。例如 `Locale.US.getDisplayName(Locale.US)` 返回 `English (United States)`，`Locale.FRANCE.getDisplayName(Locale.ENGLISH)` 返回 `French (France)`，带 script 的 `zh-Hant-TW` 在英文下返回 `Chinese (Traditional Han,Taiwan)`；`Locale.ROOT` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
-
+返回拼接好的区域显示名。例如 `Locale.US.getDisplayName(Locale.US)` 返回 `English (United States)`，`Locale.FRANCE.getDisplayName(Locale.ENGLISH)` 返回 `French (France)`，带 script 的 `zh-Hant-TW` 在英文下返回 `Chinese (Traditional Han,Taiwan)`；`Locale.ROOT` 返回 `""`。
 ## 异常
 
 | 情况 | 抛出的异常 |

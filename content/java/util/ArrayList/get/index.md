@@ -5,11 +5,13 @@ compat: java.util.ArrayList#get
 
 # get()
 
-`ArrayList` 的 **`get`** 按下标取元素。这是它最擅长的操作：数组直接寻址，**常数时间**，跟列表有多长完全无关。
-
 ```java
 public E get(int index)
 ```
+
+## 描述
+
+`ArrayList` 的 **`get`** 按下标取元素。这是它最擅长的操作：数组直接寻址，**常数时间**，跟列表有多长完全无关。
 
 `LinkedList.get(i)` 要从头走 `i` 步，`ArrayList.get(i)` 一步到位——这就是 `ArrayList` 敢实现 `RandomAccess` 标记接口的底气。
 

@@ -5,14 +5,22 @@ compat: java.lang.LayerInstantiationException#constructors
 
 # LayerInstantiationException(...)
 
-`LayerInstantiationException` 的构造器重载组，共 4 个：无参构造器创建一个没有详细消息的实例；可以只指定详细消息、只指定根因，或者同时指定详细消息与根因。
-
 ```java
 public LayerInstantiationException()
 public LayerInstantiationException(String message)
 public LayerInstantiationException(String message, Throwable cause)
 public LayerInstantiationException(Throwable cause)
 ```
+
+## 描述
+
+`LayerInstantiationException` 的构造器重载组，共 4 个：无参构造器创建一个没有详细消息的实例；可以只指定详细消息、只指定根因，或者同时指定详细消息与根因。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回传入的 `message`，不会自动并入 cause 的消息。
+- `(Throwable)`：只指定 cause。cause 不为 `null` 时，详细消息取 `cause.toString()`，并通过 `initCause` 把 cause 记下；cause 为 `null` 时，`getMessage()` 与 `getCause()` 都返回 `null`。
+- 四个构造器创建的对象都继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
 
 ## 参数
 
@@ -26,14 +34,6 @@ public LayerInstantiationException(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回传入的 `message`，不会自动并入 cause 的消息。
-- `(Throwable)`：只指定 cause。cause 不为 `null` 时，详细消息取 `cause.toString()`，并通过 `initCause` 把 cause 记下；cause 为 `null` 时，`getMessage()` 与 `getCause()` 都返回 `null`。
-- 四个构造器创建的对象都继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
 
 ## 示例
 

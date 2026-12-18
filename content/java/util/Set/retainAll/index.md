@@ -5,11 +5,13 @@ compat: java.util.Set#retainAll
 
 # retainAll()
 
-只保留这个 set 中同时也包含在指定集合里的元素（可选操作）。换句话说，删除这个 set 中所有不在指定集合里的元素。如果指定集合本身也是一个 set，那么本次操作实际上把这个 set 修改为两个 set 的**交集**。
-
 ```java
 public abstract boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+只保留这个 set 中同时也包含在指定集合里的元素（可选操作）。换句话说，删除这个 set 中所有不在指定集合里的元素。如果指定集合本身也是一个 set，那么本次操作实际上把这个 set 修改为两个 set 的**交集**。
 
 ## 参数
 

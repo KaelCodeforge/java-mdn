@@ -5,11 +5,13 @@ compat: java.lang.Character#FORMAT
 
 # FORMAT
 
-Unicode 通用类别 `Cf`（Format，格式字符）的类别常量。格式字符本身通常不显示，用于影响文本的排版或解析，例如零宽空格 U+200B 和软连字符 U+00AD，`Character.getType('\u200B')` 返回这个值。
-
 ```java
 public static final byte FORMAT
 ```
+
+## 描述
+
+Unicode 通用类别 `Cf`（Format，格式字符）的类别常量。格式字符本身通常不显示，用于影响文本的排版或解析，例如零宽空格 U+200B 和软连字符 U+00AD，`Character.getType('\u200B')` 返回这个值。
 
 ## 字段值
 

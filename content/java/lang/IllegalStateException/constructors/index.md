@@ -5,14 +5,22 @@ compat: java.lang.IllegalStateException#constructors
 
 # IllegalStateException(...)
 
-`IllegalStateException` 的构造器重载组，共 4 个：可以只创建不带消息的异常，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本异常。
-
 ```java
 public IllegalStateException()
 public IllegalStateException(String string)
 public IllegalStateException(String message, Throwable cause)
 public IllegalStateException(Throwable cause)
 ```
+
+## 描述
+
+`IllegalStateException` 的构造器重载组，共 4 个：可以只创建不带消息的异常，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本异常。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息。
+- `(String, Throwable)`：同时设置详细消息与 cause。注意 cause 自带的详细消息**不会**自动并入本异常的详细消息，`getMessage()` 返回的仍然只是 `message`。
+- `(Throwable cause)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。它适合作为“只是包装另一个 throwable”的异常的构造器。
+- 四个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。
 
 ## 参数
 
@@ -28,14 +36,6 @@ public IllegalStateException(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息。
-- `(String, Throwable)`：同时设置详细消息与 cause。注意 cause 自带的详细消息**不会**自动并入本异常的详细消息，`getMessage()` 返回的仍然只是 `message`。
-- `(Throwable cause)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。它适合作为“只是包装另一个 throwable”的异常的构造器。
-- 四个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。
 
 ## 示例
 

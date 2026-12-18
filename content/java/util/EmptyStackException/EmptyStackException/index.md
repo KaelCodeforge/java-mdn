@@ -5,21 +5,21 @@ compat: java.util.EmptyStackException#EmptyStackException
 
 # EmptyStackException(...)
 
-`EmptyStackException` 只有一个无参构造器，创建一个以 `null` 作为错误消息字符串的空栈异常。
-
 ```java
 public EmptyStackException()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+`EmptyStackException` 只有一个无参构造器，创建一个以 `null` 作为错误消息字符串的空栈异常。
 
 - 构造出的异常对象 `getMessage()` 与 `getCause()` 都返回 `null`。
 - 它继承自 `RuntimeException`，属于非受检异常。
 - `Stack.pop()`、`Stack.peek()` 在栈为空时会抛出这个异常。
+
+## 返回值
+
+没有返回值。
 
 ## 示例
 

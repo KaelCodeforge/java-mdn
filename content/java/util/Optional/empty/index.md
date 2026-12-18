@@ -5,11 +5,13 @@ compat: java.util.Optional#empty
 
 # empty()
 
-`Optional` 的静态方法 **`empty`** 返回一个不包含任何值的空 `Optional` 实例。
-
 ```java
 public static Optional<T> empty()
 ```
+
+## 描述
+
+`Optional` 的静态方法 **`empty`** 返回一个不包含任何值的空 `Optional` 实例。
 
 需要一个「明确没有值」的占位对象时用它，例如方法没有找到结果时返回 `Optional.empty()`。不要用 `==` 去和 `Optional.empty()` 的实例比较来判断某个 `Optional` 是否为空：规范并不保证每次返回的都是同一个单例，应该用 {{Jref java.util.Optional#isPresent}} 或 `equals` 判断。
 

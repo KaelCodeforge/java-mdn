@@ -5,11 +5,13 @@ compat: java.util.HashMap#compute
 
 # compute()
 
-`HashMap` 的 **`compute`** 尝试为指定键及其当前映射值计算新映射：无论键是否存在都会调用重映射函数，键不存在时函数收到的旧值为 `null`。
-
 ```java
 public V compute(K key, java.util.function.BiFunction<? super K, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`HashMap` 的 **`compute`** 尝试为指定键及其当前映射值计算新映射：无论键是否存在都会调用重映射函数，键不存在时函数收到的旧值为 `null`。
 
 函数返回非 `null` 时，返回值会被存入 map（键不存在则新建映射，已存在则替换）；函数返回 `null` 时，该键的映射会被删除（原本不存在则保持不存在）。如果函数本身抛出未受检异常，异常会原样重抛，当前映射保持不变。
 

@@ -5,11 +5,13 @@ compat: java.util.FormatFlagsConversionMismatchException#getFlags
 
 # getFlags()
 
-返回导致这次异常的、与转换符不兼容的标志字符串。
-
 ```java
 public String getFlags()
 ```
+
+## 描述
+
+返回导致这次异常的、与转换符不兼容的标志字符串。
 
 返回值就是构造异常时传入的那个标志字符串，例如 `"+"`、`"#"`、`"0"`、`","` 或空格 `" "`。异常由格式化器抛出时，它对应格式说明符里 `%` 与转换符之间出现的那个引发冲突的标志。
 

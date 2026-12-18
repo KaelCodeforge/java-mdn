@@ -5,15 +5,19 @@ compat: java.lang.ModuleLayer#parents
 
 # parents()
 
-`ModuleLayer` 的 **`parents`** 方法返回本层的父层列表：一个按搜索顺序排列的不可修改 `List<ModuleLayer>`。查找模块和类加载器时，父层就按这个顺序依次搜索。
-
 ```java
 public List<ModuleLayer> parents()
 ```
 
+## 描述
+
+`ModuleLayer` 的 **`parents`** 方法返回本层的父层列表：一个按搜索顺序排列的不可修改 `List<ModuleLayer>`。查找模块和类加载器时，父层就按这个顺序依次搜索。
+
+空层没有父层，返回空列表；用实例方法（如 {{Jref java.lang.ModuleLayer#defineModulesWithOneLoader-Configuration-ClassLoader}}）创建的层只有一个父层，就是调用该方法的层；静态建层方法可以指定多个父层。
+
 ## 返回值
 
-返回一个可能为空的不可修改 `List<ModuleLayer>`。空层没有父层，返回空列表；用实例方法（如 {{Jref java.lang.ModuleLayer#defineModulesWithOneLoader-Configuration-ClassLoader}}）创建的层只有一个父层，就是调用该方法的层；静态建层方法可以指定多个父层。修改返回的列表会抛 `UnsupportedOperationException`。
+返回一个可能为空的不可修改 `List<ModuleLayer>`，修改返回的列表会抛 `UnsupportedOperationException`。
 
 ## 示例
 

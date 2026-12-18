@@ -5,11 +5,13 @@ compat: java.util.BitSet#cardinality
 
 # cardinality()
 
-`BitSet` 的 **`cardinality`** 返回这个位集中被置为 `true` 的位的个数。
-
 ```java
 public int cardinality()
 ```
+
+## 描述
+
+`BitSet` 的 **`cardinality`** 返回这个位集中被置为 `true` 的位的个数。
 
 它统计的是"有多少位是 `true`"，与位的位置无关。空位集返回 0；调用 `set` / `clear` / `flip` 改变置位后，结果随之变化。
 

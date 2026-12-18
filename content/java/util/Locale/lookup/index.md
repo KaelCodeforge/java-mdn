@@ -5,11 +5,15 @@ compat: java.util.Locale#lookup
 
 # lookup()
 
-静态方法，按 RFC 4647 的 **lookup** 机制，从候选 `Locale` 集合里选出与用户语言优先级列表最匹配的一个。
-
 ```java
 public static Locale lookup(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales)
 ```
+
+## 描述
+
+静态方法，按 RFC 4647 的 **lookup** 机制，从候选 `Locale` 集合里选出与用户语言优先级列表最匹配的一个。
+
+它按优先级依次处理每个范围：把范围从末尾逐个截掉子标签后与候选 Locale 的语言标签做匹配（不区分大小写），第一个匹配上的就是结果；通配符 `*` 在 lookup 中被忽略。lookup 只截短范围，不会补全或改写候选标签，所以范围 `zh-CN-x-private` 可以截断到 `zh-CN` 命中，而 `zh-Hans-CN` 截断到 `zh` 后不会命中 `zh-CN`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public static Locale lookup(java.util.List<java.util.Locale.LanguageRange> prior
 
 ## 返回值
 
-返回最匹配的 `Locale`，没有匹配时返回 `null`。它按优先级依次处理每个范围：把范围从末尾逐个截掉子标签后与候选 Locale 的语言标签做匹配（不区分大小写），第一个匹配上的就是结果；通配符 `*` 在 lookup 中被忽略。lookup 只截短范围，不会补全或改写候选标签，所以范围 `zh-CN-x-private` 可以截断到 `zh-CN` 命中，而 `zh-Hans-CN` 截断到 `zh` 后不会命中 `zh-CN`。
+返回最匹配的 `Locale`，没有匹配时返回 `null`。
 
 ## 异常
 

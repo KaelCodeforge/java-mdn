@@ -5,13 +5,20 @@ compat: java.lang.ArrayIndexOutOfBoundsException#constructors
 
 # ArrayIndexOutOfBoundsException(...)
 
-`ArrayIndexOutOfBoundsException` 的构造器重载组，共 3 个：无参构造器不带详细消息；`String` 构造器指定详细消息；`int` 构造器接收非法下标，并自动生成 `Array index out of range: 下标` 形式的详细消息。
-
 ```java
 public ArrayIndexOutOfBoundsException()
 public ArrayIndexOutOfBoundsException(String string)
 public ArrayIndexOutOfBoundsException(int index)
 ```
+
+## 描述
+
+`ArrayIndexOutOfBoundsException` 的构造器重载组，共 3 个：无参构造器不带详细消息；`String` 构造器指定详细消息；`int` 构造器接收非法下标，并自动生成 `Array index out of range: 下标` 形式的详细消息。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- `(int index)`：详细消息固定为 `"Array index out of range: " + index`，例如传入 `5` 时 `getMessage()` 返回 `Array index out of range: 5`。
+- 三个构造器创建的异常都继承自 `IndexOutOfBoundsException`，属于非受检异常。
 
 ## 参数
 
@@ -25,13 +32,6 @@ public ArrayIndexOutOfBoundsException(int index)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- `(int index)`：详细消息固定为 `"Array index out of range: " + index`，例如传入 `5` 时 `getMessage()` 返回 `Array index out of range: 5`。
-- 三个构造器创建的异常都继承自 `IndexOutOfBoundsException`，属于非受检异常。
 
 ## 示例
 

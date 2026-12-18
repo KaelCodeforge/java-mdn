@@ -5,13 +5,15 @@ compat: java.util.LinkedList#remove
 
 # remove()
 
-`LinkedList` 的 `remove` 有三个重载：无参版移除并返回列表头部（队列出队）；`remove(Object)` 按值删除第一次出现的元素；`remove(int)` 按下标删除并返回被删元素。
-
 ```java
 public E remove()
 public boolean remove(Object object)
 public E remove(int index)
 ```
+
+## 描述
+
+`LinkedList` 的 `remove` 有三个重载：无参版移除并返回列表头部（队列出队）；`remove(Object)` 按值删除第一次出现的元素；`remove(int)` 按下标删除并返回被删元素。
 
 三个重载的语义分别是：
 

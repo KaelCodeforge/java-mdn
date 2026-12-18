@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#clone
 
 # clone()
 
-`SimpleTimeZone` 的 **`clone`** 返回当前实例的一份副本：内容和规则完全相同，但修改副本不会影响原对象。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`clone`** 返回当前实例的一份副本：内容和规则完全相同，但修改副本不会影响原对象。
 
 由于 `SimpleTimeZone` 保存的都是基本类型字段和一个不可变的 ID 字符串，克隆得到的对象与原对象互相独立；副本的 `equals` 为 `true`，但二者不是同一个引用。
 

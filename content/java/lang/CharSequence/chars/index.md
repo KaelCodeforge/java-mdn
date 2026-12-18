@@ -5,19 +5,23 @@ compat: java.lang.CharSequence#chars
 
 # chars()
 
-返回一个 `IntStream`，逐个输出本序列的 `char` 值并零扩展为 `int`。
-
 ```java
 public IntStream chars()
 ```
 
-## 返回值
+## 描述
 
-返回本序列 `char` 值的 `IntStream`。每个元素是序列中的一个 `char`（16 位代码单元）做无符号零扩展到 `int` 的结果：普通 BMP 字符直接得到其 `char` 数值，代理项也**原样透传、不做解释**，不会合并成码点。
+返回一个 `IntStream`，逐个输出本序列的 `char` 值并零扩展为 `int`。
 
-流按序列顺序输出，每个 `char` 恰好对应流中的一个元素。如果流在读取过程中序列被修改，结果是未定义的。
+每个元素是序列中的一个 `char`（16 位代码单元）做无符号零扩展到 `int` 的结果：普通 BMP 字符直接得到其 `char` 数值，代理项也**原样透传、不做解释**，不会合并成码点。
+
+如果流在读取过程中序列被修改，结果是未定义的。
 
 该方法是一个默认方法。要合并代理对、按 Unicode 码点遍历，见 {{Jref java.lang.CharSequence#codePoints}}。
+
+## 返回值
+
+返回本序列 `char` 值的 `IntStream`，按序列顺序输出，每个 `char` 恰好对应流中的一个元素，元素值为该 `char` 零扩展后的 `int`。
 
 ## 示例
 

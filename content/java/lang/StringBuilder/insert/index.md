@@ -5,8 +5,6 @@ compat: java.lang.StringBuilder#insert
 
 # insert()
 
-`StringBuilder` 的 **`insert`** 把指定数据转成字符串后插入到字符序列的指定偏移处，原来该位置及其后面的字符整体后移。共有 12 个重载，接受 `int`、`long`、`float`、`double`、`boolean`、`char`、`char[]`、`String`、`Object` 与 `CharSequence` 等类型，返回当前对象本身。
-
 ```java
 public StringBuilder insert(int destinationOffset, CharSequence charSequence)
 public StringBuilder insert(int destinationOffset, CharSequence charSequence, int start, int end)
@@ -21,6 +19,10 @@ public StringBuilder insert(int offset, float value)
 public StringBuilder insert(int offset, int value)
 public StringBuilder insert(int offset, long value)
 ```
+
+## 描述
+
+`StringBuilder` 的 **`insert`** 把指定数据转成字符串后插入到字符序列的指定偏移处，原来该位置及其后面的字符整体后移。共有 12 个重载，接受 `int`、`long`、`float`、`double`、`boolean`、`char`、`char[]`、`String`、`Object` 与 `CharSequence` 等类型，返回当前对象本身，可链式调用。
 
 插入位置 `offset` 的合法范围是 `0` 到 `length()`（含）：`0` 表示插到最前面，`length()` 等价于 `append`。各重载的转换规则：
 
@@ -64,7 +66,7 @@ public StringBuilder insert(int offset, long value)
 
 ## 返回值
 
-返回**当前这个 `StringBuilder` 对象本身**（`this`），不是新建的对象；所以可以链式调用多次 `insert`。插入成功时返回的就是传入接收者本身。
+返回**当前这个 `StringBuilder` 对象本身**（`this`），不是新建的对象；12 个重载的返回值含义完全相同。
 
 ## 异常
 

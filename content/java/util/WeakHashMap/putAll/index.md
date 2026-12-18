@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#putAll
 
 # putAll()
 
-把指定 map 中的所有映射复制到本 map 中。这些映射会替换本 map 中针对参数 map 所含任意键已有的映射。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+把指定 map 中的所有映射复制到本 map 中。这些映射会替换本 map 中针对参数 map 所含任意键已有的映射。
 
 实现上先看参数 map 的大小：为空时直接返回，不做任何改动；映射数量较大时可能会先把本 map 扩容一次，然后遍历参数 map 的 `entrySet()`，对每个条目调用 `put`。复制构造器 `WeakHashMap(Map)` 内部也是通过 `putAll` 装入映射的。
 

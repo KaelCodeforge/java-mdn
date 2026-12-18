@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#toString
 
 # toString()
 
-`IntSummaryStatistics` 的 **`toString`** 返回一个**非空**的字符串表示，适合调试时打印查看，包含当前的各项统计量。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`toString`** 返回一个**非空**的字符串表示，适合调试时打印查看，包含当前的各项统计量。
 
 官方明确说明：**具体的呈现格式未作规定**，可能因实现和版本而异，所以不要依赖这个字符串做解析或比较。默认实现会给出形如 `IntSummaryStatistics{count=…, sum=…, min=…, average=…, max=…}` 的文本，其中平均值按浮点数格式化；需要精确数值时仍应调用对应的方法读取。
 

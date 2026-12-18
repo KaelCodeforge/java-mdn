@@ -5,11 +5,13 @@ compat: java.util.EnumSet#clone
 
 # clone()
 
-`EnumSet` 的 **`clone()`** 返回这个集合的一个副本。
-
 ```java
 public EnumSet<E> clone()
 ```
+
+## 描述
+
+`EnumSet` 的 **`clone()`** 返回这个集合的一个副本。
 
 返回值是与原集合元素类型相同、元素内容相同的新枚举集合，但位向量是独立的：修改副本不会影响原集合。本方法把 `Object.clone` 提升为 `public`，并且不声明 `CloneNotSupportedException`，所以可以直接调用。元素本身是枚举常量（全局唯一的实例），无需也不应该复制元素对象。
 

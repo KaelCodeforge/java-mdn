@@ -5,12 +5,14 @@ compat: java.lang.Math#nextAfter
 
 # nextAfter()
 
-`Math` 的 **`nextAfter`** 返回与第一个参数相邻的浮点数，方向由第二个参数决定：第二个参数比第一个大，就取比它大的紧邻浮点数；比它小，就取比它小的紧邻浮点数；两者相等时返回第二个参数。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double nextAfter(double start, double direction)
 public static float nextAfter(float start, double direction)
 ```
+
+## 描述
+
+`Math` 的 **`nextAfter`** 返回与第一个参数相邻的浮点数，方向由第二个参数决定：第二个参数比第一个大，就取比它大的紧邻浮点数；比它小，就取比它小的紧邻浮点数；两者相等时返回第二个参数。有 `double` 和 `float` 两个重载。
 
 `float` 重载的 `direction` 仍然是 `double`：它只用来判断方向，返回值仍是 `float`。想要“沿着某个方向走最小的一步”时用它；只想明确往上或往下走一步，用更直接的 {{Jref java.lang.Math#nextUp-double}} 或 {{Jref java.lang.Math#nextDown-double}}。
 

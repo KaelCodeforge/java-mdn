@@ -5,11 +5,13 @@ compat: java.lang.Class#isSynthetic
 
 # isSynthetic()
 
-`Class` 的 `isSynthetic` 判断这个类是否是**合成类**，也就是源码里没有直接写出、由编译器为了语言实现需要生成的类（例如某些编译器生成的辅助类）。普通源码声明的类返回 `false`。
-
 ```java
 public boolean isSynthetic()
 ```
+
+## 描述
+
+`Class` 的 `isSynthetic` 判断这个类是否是**合成类**，也就是源码里没有直接写出、由编译器为了语言实现需要生成的类（例如某些编译器生成的辅助类）。普通源码声明的类返回 `false`。
 
 ## 返回值
 

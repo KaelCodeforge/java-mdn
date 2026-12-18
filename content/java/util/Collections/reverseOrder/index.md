@@ -5,14 +5,23 @@ compat: java.util.Collections#reverseOrder
 
 # reverseOrder()
 
-`Collections.reverseOrder` 返回一个比较器。无参重载返回的是**自然顺序的逆序**：对实现 `Comparable` 接口的对象集合，按对象自身 `compareTo` 方法定义的顺序反向比较。带 `Comparator` 的重载返回指定比较器顺序的逆序；若传入 `null`，等价于无参重载。由此可以用一个简洁的写法把 `Comparable` 对象组成的集合或数组按逆序排序：
-
 ```java
 public static Comparator<T> reverseOrder()
 public static Comparator<T> reverseOrder(java.util.Comparator<T> comparator)
 ```
 
+## 描述
+
+`Collections.reverseOrder` 返回一个比较器：
+
+- `reverseOrder()`：返回**自然顺序的逆序**比较器，对实现 `Comparable` 接口的对象集合，按对象自身 `compareTo` 方法定义的顺序反向比较。
+- `reverseOrder(Comparator)`：返回指定比较器顺序的逆序比较器；若传入 `null`，等价于无参重载。
+
+由此可以用一个简洁的写法把 `Comparable` 对象组成的集合或数组按逆序排序：
+
 例如 `a` 是字符串数组时，调用 `Arrays.sort(a, Collections.reverseOrder())` 会按逆字典序（字母表倒序）排序。
+
+返回的比较器可序列化；带参重载要求传入的比较器本身也可序列化（或为 `null`）时，返回的比较器才同样可序列化。
 
 ## 参数
 
@@ -23,7 +32,7 @@ public static Comparator<T> reverseOrder(java.util.Comparator<T> comparator)
 
 ## 返回值
 
-返回 `Comparator<T>`：无参重载返回施加自然顺序逆序的比较器；带参重载返回施加 `comparator` 顺序逆序的比较器，`comparator` 为 `null` 时等同于无参重载。返回的比较器可序列化；带参重载要求传入的比较器本身也可序列化（或为 `null`）时，返回的比较器才同样可序列化。
+返回 `Comparator<T>`：无参重载返回施加自然顺序逆序的比较器；带参重载返回施加 `comparator` 顺序逆序的比较器，`comparator` 为 `null` 时等同于无参重载。
 
 ## 示例
 

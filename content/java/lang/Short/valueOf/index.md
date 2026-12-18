@@ -5,13 +5,15 @@ compat: java.lang.Short#valueOf
 
 # valueOf()
 
-`Short` 的 **`valueOf`** 有三个重载：`valueOf(String)` 把十进制字符串解析成 `Short`，`valueOf(String, int)` 按指定进制解析字符串，`valueOf(short)` 把 `short` 基本类型装箱成 `Short`。
-
 ```java
 public static Short valueOf(String string)
 public static Short valueOf(String string, int radix)
 public static Short valueOf(short value)
 ```
+
+## 描述
+
+`Short` 的 **`valueOf`** 有三个重载：`valueOf(String)` 把十进制字符串解析成 `Short`，`valueOf(String, int)` 按指定进制解析字符串，`valueOf(short)` 把 `short` 基本类型装箱成 `Short`。
 
 两个字符串重载的行为与 `Short.parseShort` 完全一致：第一个参数按有符号 `short` 解析（允许前导 `+` 或 `-`），解析范围是 -32768 到 32767，越界或含有非法字符都会抛 `NumberFormatException`。按 `radix` 解析时，进制必须在 2 到 36 之间。返回值等价于 `new Short(Short.parseShort(s))` 或 `new Short(Short.parseShort(s, radix))`。
 
@@ -30,9 +32,9 @@ public static Short valueOf(short value)
 
 ## 返回值
 
-`valueOf(String)` 返回一个表示该十进制字符串数值的 `Short` 对象；`valueOf(String, int)` 返回一个表示该字符串在指定进制下数值的 `Short` 对象。两者都等价于先调用 `Short.parseShort` 再用结果构造 `Short`。
+`valueOf(String)` 返回一个表示该十进制字符串数值的 `Short` 对象；`valueOf(String, int)` 返回一个表示该字符串在指定进制下数值的 `Short` 对象。
 
-`valueOf(short)` 返回表示该 `short` 值的 `Short` 实例。值在 -128 到 127（含两端）之间时，多次调用返回缓存中的同一个对象；范围外的值不保证是同一个对象，需要比较数值时请用 `equals` 或 `compareTo`。
+`valueOf(short)` 返回表示该 `short` 值的 `Short` 实例。值在 -128 到 127（含两端）之间时，多次调用返回缓存中的同一个对象；范围外的值不保证是同一个对象。
 
 ## 异常
 

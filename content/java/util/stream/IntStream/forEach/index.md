@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#forEach
 
 # forEach()
 
-`IntStream` 的 **`forEach`** 对流中的每个元素执行给定动作。这是终端操作。
-
 ```java
 public abstract void forEach(java.util.function.IntConsumer action)
 ```
+
+## 描述
+
+`IntStream` 的 **`forEach`** 对流中的每个元素执行给定动作。这是终端操作。
 
 对**并行流**，本操作**不保证**遵守流的遇到顺序（遵守顺序会牺牲并行带来的收益）。对任意一个元素，动作在什么时间、由哪个线程执行都由库决定。如果动作访问共享状态，调用方要自己负责提供所需的同步。需要按遇到顺序处理时，用 `forEachOrdered`。
 

@@ -5,11 +5,13 @@ compat: java.util.LinkedList#indexOf
 
 # indexOf()
 
-`LinkedList.indexOf` 返回指定元素在链表中**第一次出现**的下标；如果链表不包含该元素则返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最小下标 `i`，不存在这样的下标时返回 `-1`。
-
 ```java
 public int indexOf(Object object)
 ```
+
+## 描述
+
+`LinkedList.indexOf` 返回指定元素在链表中**第一次出现**的下标；如果链表不包含该元素则返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最小下标 `i`，不存在这样的下标时返回 `-1`。
 
 查找从头开始线性扫描，比较使用 `equals`，并正确处理 `null`。链表允许重复元素和 `null`，所以可能出现多个匹配，这里只报告最靠前的那个。
 

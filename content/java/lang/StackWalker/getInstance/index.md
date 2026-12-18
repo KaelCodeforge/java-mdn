@@ -5,14 +5,16 @@ compat: java.lang.StackWalker#getInstance
 
 # getInstance()
 
-取得一个 `StackWalker` 实例。四个重载分别对应：不指定选项、指定单个选项、指定一组选项、以及一组选项外加一个深度估计值。
-
 ```java
 public static StackWalker getInstance()
 public static StackWalker getInstance(java.util.Set<java.lang.StackWalker.Option> options)
 public static StackWalker getInstance(java.util.Set<java.lang.StackWalker.Option> options, int estimateDepth)
 public static StackWalker getInstance(StackWalker.Option option)
 ```
+
+## 描述
+
+取得一个 `StackWalker` 实例。四个重载分别对应：不指定选项、指定单个选项、指定一组选项、以及一组选项外加一个深度估计值。
 
 `getInstance()` 返回的遍历器会跳过所有隐藏帧，并且不保留 `Class` 引用，也就是默认只提供类名和方法信息。传入空的 `options` 集合效果相同，实现上会复用同一个默认实例。
 
@@ -33,10 +35,10 @@ public static StackWalker getInstance(StackWalker.Option option)
 
 ## 返回值
 
-返回配置好的 `StackWalker` 实例（每次调用都返回 `StackWalker`，不会返回 `null`）：
+返回配置好的 `StackWalker` 实例，不会返回 `null`：
 
-- `getInstance()` 和空的 `options`：返回跳过隐藏帧、不保留类引用的遍历器；无参调用在实现上复用同一个默认实例。
-- 传入非空选项：返回应用了这些选项的新遍历器（同一次配置的多个选项由 `Set` 传入；带 `estimateDepth` 的版本按该提示分配缓冲区）。
+- `getInstance()` 和空的 `options`：返回跳过隐藏帧、不保留类引用的默认遍历器；无参调用与传入空集合可能返回同一个实例。
+- 传入非空选项：返回应用了这些选项的遍历器；带 `estimateDepth` 的重载把该值作为深度提示使用。
 
 ## 异常
 

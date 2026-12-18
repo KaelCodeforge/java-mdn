@@ -5,11 +5,13 @@ compat: java.lang.Character#isJavaLetter
 
 # isJavaLetter()
 
-判断指定字符是否可以作为 Java 标识符的首字符。当且仅当满足下列任一条件时可以：`isLetter(ch)` 返回 `true`；`getType(ch)` 返回 `LETTER_NUMBER`；字符是货币符号（如 `'$'`）；字符是连接标点（如 `'_'`）。该方法已废弃，等价于 `isJavaIdentifierStart(char)`，新代码应直接调用后者。
-
 ```java
 public static boolean isJavaLetter(char character)
 ```
+
+## 描述
+
+判断指定字符是否可以作为 Java 标识符的首字符。当且仅当满足下列任一条件时可以：`isLetter(ch)` 返回 `true`；`getType(ch)` 返回 `LETTER_NUMBER`；字符是货币符号（如 `'$'`）；字符是连接标点（如 `'_'`）。该方法已废弃，等价于 `isJavaIdentifierStart(char)`，新代码应直接调用后者。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#getConstructors
 
 # getConstructors()
 
-`Class` 的 **`getConstructors()`** 方法返回一个数组，包含反射当前 `Class` 所代表类的所有 `public` 构造器的 `Constructor` 对象。
-
 ```java
 public Constructor<?>[] getConstructors()
 ```
+
+## 描述
+
+`Class` 的 **`getConstructors()`** 方法返回一个数组，包含反射当前 `Class` 所代表类的所有 `public` 构造器的 `Constructor` 对象。
 
 如果该类没有 `public` 构造器，或者当前 `Class` 表示数组类、基本类型或 `void`，返回长度为 0 的数组。返回元素不排序，顺序不确定。
 

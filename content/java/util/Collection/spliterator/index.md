@@ -5,11 +5,13 @@ compat: java.util.Collection#spliterator
 
 # spliterator()
 
-在集合的元素上创建一个 `Spliterator`（可切分迭代器），供流和并行遍历使用。
-
 ```java
 public Spliterator<E> spliterator()
 ```
+
+## 描述
+
+在集合的元素上创建一个 `Spliterator`（可切分迭代器），供流和并行遍历使用。
 
 实现应当文档化该 spliterator 报告的特征值；如果 spliterator 报告了 `SIZED` 且集合没有元素，则可以不报告这些特征值。默认实现应当被那些能返回更高效 spliterator 的子类覆写。
 

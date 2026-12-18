@@ -5,11 +5,13 @@ compat: java.lang.Process#destroyForcibly
 
 # destroyForcibly()
 
-杀死子进程。这个 `Process` 对象代表的子进程会被强制终止。
-
 ```java
 public Process destroyForcibly()
 ```
+
+## 描述
+
+杀死子进程。这个 `Process` 对象代表的子进程会被强制终止。
 
 默认实现只是调用 `destroy()`，因此不一定能强制终止进程；`Process` 的具体实现被强烈建议以符合要求的方式重写这个方法。对 `ProcessBuilder.start()` 与 `Runtime.exec` 返回的 `Process` 对象调用本方法，会强制终止子进程。
 

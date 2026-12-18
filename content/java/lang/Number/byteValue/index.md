@@ -5,11 +5,13 @@ compat: java.lang.Number#byteValue
 
 # byteValue()
 
-`Number` 的 **`byteValue()`** 返回此数值转换为 `byte` 后的值，转换过程可能涉及舍入或截断。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+`Number` 的 **`byteValue()`** 返回此数值转换为 `byte` 后的值，转换过程可能涉及舍入或截断。
 
 `Number` 给出的默认实现等价于 `(byte) intValue()`：先通过 [`intValue()`](../intValue/index.md) 得到 `int`，再截成低 8 位的有符号数。因此结果范围固定是 `-128` 到 `127`，超出范围的值会按补码回绕。具体子类可以重写本方法以提供符合自身语义的转换。
 

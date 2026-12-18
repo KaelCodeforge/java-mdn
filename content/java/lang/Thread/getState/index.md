@@ -5,17 +5,19 @@ compat: java.lang.Thread#getState
 
 # getState()
 
-`Thread` 的实例方法 **`getState()`** 返回这个线程当前所处的状态。
-
 ```java
 public Thread.State getState()
 ```
 
-## 返回值
+## 描述
 
-返回 `Thread.State` 枚举值，表示这个线程当前的状态，可能为 `NEW`、`RUNNABLE`、`BLOCKED`、`WAITING`、`TIMED_WAITING` 或 `TERMINATED`，不会返回 `null`。这些状态是虚拟机层面的线程状态，不反映操作系统的线程状态。
+`Thread` 的实例方法 **`getState()`** 返回这个线程当前所处的状态。这些状态是虚拟机层面的线程状态，不反映操作系统的线程状态。
 
 这个方法是为**监控系统状态**设计的，不应用于同步控制：状态的读取只是某一瞬间的快照，读完就可能已经变化，不能拿它代替 `join()`、`wait()` 等同步手段判断线程是否结束或某个条件是否成立。各个状态的含义见 {{Jref java.lang.Thread#State}}。
+
+## 返回值
+
+返回 `Thread.State` 枚举值，表示这个线程当前的状态，可能为 `NEW`、`RUNNABLE`、`BLOCKED`、`WAITING`、`TIMED_WAITING` 或 `TERMINATED`，不会返回 `null`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#isHighSurrogate
 
 # isHighSurrogate()
 
-判断给定的 `char` 是否是 Unicode 高代理项代码单元（high-surrogate code unit，也叫 leading-surrogate code unit）。这类值本身不代表字符，而是在 UTF-16 编码中与低代理项配对，用来表示增补字符。
-
 ```java
 public static boolean isHighSurrogate(char character)
 ```
+
+## 描述
+
+判断给定的 `char` 是否是 Unicode 高代理项代码单元（high-surrogate code unit，也叫 leading-surrogate code unit）。这类值本身不代表字符，而是在 UTF-16 编码中与低代理项配对，用来表示增补字符。
 
 ## 参数
 

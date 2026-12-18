@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#orElse
 
 # orElse()
 
-`OptionalLong` 的 **`orElse`** 在有值时返回保存的值，否则返回调用方给出的默认值 `other`。
-
 ```java
 public long orElse(long other)
 ```
+
+## 描述
+
+`OptionalLong` 的 **`orElse`** 在有值时返回保存的值，否则返回调用方给出的默认值 `other`。
 
 它是最直接的兜底写法：无论实例有没有值，`other` 这个参数都会在调用时被求值并传入；如果默认值的计算代价较高、或者只在缺失时才想执行，用 {{Jref java.util.OptionalLong#orElseGet}}。
 

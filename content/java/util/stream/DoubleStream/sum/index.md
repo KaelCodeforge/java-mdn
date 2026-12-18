@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#sum
 
 # sum()
 
-`DoubleStream` 的 **`sum`** 返回流中所有元素的和。
-
 ```java
 public abstract double sum()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`sum`** 返回流中所有元素的和。
 
 这是**终止操作**（terminal operation），也是规约的特例。浮点求和并不精确，因此它不等同于简单循环里的加法：加法的顺序由实现自行决定（为了兼顾速度与精度，实现可能使用补偿求和等方式），不保证固定顺序。
 

@@ -5,11 +5,13 @@ compat: java.util.TimeZone#LONG
 
 # LONG
 
-`TimeZone` 的 **`LONG`** 是传给 {{Jref java.util.TimeZone#getDisplayName}} 的样式常量，表示"长名称"，例如 `Pacific Standard Time`；与之相对的是表示缩写（如 `PST`）的 {{Jref java.util.TimeZone#SHORT}}。
-
 ```java
 public static final int LONG
 ```
+
+## 描述
+
+`TimeZone` 的 **`LONG`** 是传给 {{Jref java.util.TimeZone#getDisplayName}} 的样式常量，表示"长名称"，例如 `Pacific Standard Time`；与之相对的是表示缩写（如 `PST`）的 {{Jref java.util.TimeZone#SHORT}}。
 
 ## 字段值
 

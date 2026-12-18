@@ -5,13 +5,21 @@ compat: java.lang.ExceptionInInitializerError#constructors
 
 # ExceptionInInitializerError(...)
 
-`ExceptionInInitializerError` 的构造器重载组，共 3 个：无参构造器创建一个没有详细消息、没有保存 throwable 的实例；带 `String` 的构造器保存详细消息；带 `Throwable` 的构造器把传入的异常保存为原因，供 `getException()` 与 `getCause()` 读取，并把详细消息设为 `null`。
-
 ```java
 public ExceptionInInitializerError()
 public ExceptionInInitializerError(String string)
 public ExceptionInInitializerError(Throwable thrown)
 ```
+
+## 描述
+
+`ExceptionInInitializerError` 的构造器重载组，共 3 个：无参构造器创建一个没有详细消息、没有保存 throwable 的实例；带 `String` 的构造器保存详细消息；带 `Throwable` 的构造器把传入的异常保存为原因，供 `getException()` 与 `getCause()` 读取，并把详细消息设为 `null`。
+
+- `ExceptionInInitializerError()`：详细消息为 `null`，没有保存 throwable 对象，`getCause()` 与 `getException()` 都返回 `null`。
+- `ExceptionInInitializerError(String)`：把传入字符串保存为详细消息，`getMessage()` 返回它；没有保存 throwable 对象，`getCause()` 与 `getException()` 都返回 `null`。
+- `ExceptionInInitializerError(Throwable)`：保存 `thrown` 的引用供 `getException()` 和 `getCause()` 返回；详细消息为 `null`，`getMessage()` 返回 `null`。
+- 三个构造器都在内部调用 `initCause(null)`，把 `Throwable` 的 cause 字段置为 `null` 并禁止之后再次设置，所以构造完成后再调用 `initCause` 会抛 `IllegalStateException`。要附带原因，请用接收 `Throwable` 的构造器。
+- 传入 `Throwable` 时只保存引用，不复制、不修改那个异常，`getException() == thrown` 为 `true`。
 
 ## 参数
 
@@ -25,14 +33,6 @@ public ExceptionInInitializerError(Throwable thrown)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `ExceptionInInitializerError()`：详细消息为 `null`，没有保存 throwable 对象，`getCause()` 与 `getException()` 都返回 `null`。
-- `ExceptionInInitializerError(String)`：把传入字符串保存为详细消息，`getMessage()` 返回它；没有保存 throwable 对象，`getCause()` 与 `getException()` 都返回 `null`。
-- `ExceptionInInitializerError(Throwable)`：保存 `thrown` 的引用供 `getException()` 和 `getCause()` 返回；详细消息为 `null`，`getMessage()` 返回 `null`。
-- 三个构造器都在内部调用 `initCause(null)`，把 `Throwable` 的 cause 字段置为 `null` 并禁止之后再次设置，所以构造完成后再调用 `initCause` 会抛 `IllegalStateException`。要附带原因，请用接收 `Throwable` 的构造器。
-- 传入 `Throwable` 时只保存引用，不复制、不修改那个异常，`getException() == thrown` 为 `true`。
 
 ## 示例
 

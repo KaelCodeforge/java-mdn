@@ -5,17 +5,19 @@ compat: java.util.stream.DoubleStream#iterator
 
 # iterator()
 
-`iterator` 返回一个用于遍历本流元素的基础类型迭代器 `PrimitiveIterator.OfDouble`。它是继承自 `BaseStream` 的终结操作：调用后本流被消费，不能再用于其它终结操作。
-
 ```java
 public abstract PrimitiveIterator.OfDouble iterator()
 ```
 
+## 描述
+
+`iterator` 返回一个用于遍历本流元素的基础类型迭代器 `PrimitiveIterator.OfDouble`。它是继承自 `BaseStream` 的终结操作：调用后本流被消费，不能再用于其它终结操作。
+
+可用 `hasNext()`、`nextDouble()`（或 `next()`）逐个取出 `double` 元素，不需要装箱。迭代器按流的遇到顺序返回元素。若只需要遍历一遍并执行动作，`forEach` 或 `forEachOrdered` 更直接。
+
 ## 返回值
 
-返回本流的元素迭代器 `PrimitiveIterator.OfDouble`，可用 `hasNext()`、`nextDouble()`（或 `next()`）逐个取出 `double` 元素，不需要装箱。
-
-迭代器按流的遇到顺序返回元素。若只需要遍历一遍并执行动作，`forEach` 或 `forEachOrdered` 更直接。
+返回本流的元素迭代器 `PrimitiveIterator.OfDouble`。
 
 ## 示例
 

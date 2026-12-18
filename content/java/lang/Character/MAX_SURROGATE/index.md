@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_SURROGATE
 
 # MAX_SURROGATE
 
-UTF-16 编码中代理项码元（surrogate code unit）的最大值，常量 `\uDFFF`。代理项范围从 `MIN_SURROGATE`（`\uD800`）到 `MAX_SURROGATE`（`\uDFFF`），涵盖高代理项和低代理项两段。
-
 ```java
 public static final char MAX_SURROGATE
 ```
+
+## 描述
+
+UTF-16 编码中代理项码元（surrogate code unit）的最大值，常量 `\uDFFF`。代理项范围从 `MIN_SURROGATE`（`\uD800`）到 `MAX_SURROGATE`（`\uDFFF`），涵盖高代理项和低代理项两段。
 
 ## 字段值
 

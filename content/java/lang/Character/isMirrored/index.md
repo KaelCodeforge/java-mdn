@@ -5,12 +5,14 @@ compat: java.lang.Character#isMirrored
 
 # isMirrored()
 
-按 Unicode 规范判断字符是否是镜像字符（mirrored）。镜像字符在从右到左排列的文本中显示时应将字形水平镜像：例如 `'('` 左括号在语义上是“开括号”，在从左到右的文本里显示为 `(`，在从右到左的文本里则显示为 `)`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isMirrored(char character)
 public static boolean isMirrored(int codePoint)
 ```
+
+## 描述
+
+按 Unicode 规范判断字符是否是镜像字符（mirrored）。镜像字符在从右到左排列的文本中显示时应将字形水平镜像：例如 `'('` 左括号在语义上是“开括号”，在从左到右的文本里显示为 `(`，在从右到左的文本里则显示为 `)`。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

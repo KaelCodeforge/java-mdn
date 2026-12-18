@@ -5,11 +5,13 @@ compat: java.util.Deque#offerFirst
 
 # offerFirst()
 
-`Deque` 的 **`offerFirst`** 把指定元素插入双端队列的**头部（前端）**，除非会违反容量限制。它适合容量受限的双端队列：插入失败时返回 `false`，而 {{Jref java.util.Deque#addFirst}} 只会靠抛异常来报告失败。
-
 ```java
 public abstract boolean offerFirst(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`offerFirst`** 把指定元素插入双端队列的**头部（前端）**，除非会违反容量限制。它适合容量受限的双端队列：插入失败时返回 `false`，而 {{Jref java.util.Deque#addFirst}} 只会靠抛异常来报告失败。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Package#getAnnotations
 
 # getAnnotations()
 
-返回这个包上**当前存在的全部注解**。包上的注解来自同包的 `package-info` 类；没有 `package-info` 或它没标任何注解时，返回长度为 0 的数组。
-
 ```java
 public Annotation[] getAnnotations()
 ```
+
+## 描述
+
+返回这个包上**当前存在的全部注解**。包上的注解来自同包的 `package-info` 类；没有 `package-info` 或它没标任何注解时，返回长度为 0 的数组。
 
 可重复注解如果在 `package-info` 上写了多次，编译器会把它们放进一个容器注解；`getAnnotations()` 返回的是**容器注解**本身，而不会展开成多个单个注解。需要展开时用 `getAnnotationsByType`。
 

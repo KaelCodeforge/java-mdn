@@ -5,17 +5,21 @@ compat: java.util.Base64#getEncoder
 
 # getEncoder()
 
-返回一个使用 **Basic** 类型 Base64 编码方案进行编码的 `Encoder`。
-
 ```java
 public static Base64.Encoder getEncoder()
 ```
 
-## 返回值
+## 描述
 
-返回一个使用基本（Basic）方案的 `Base64.Encoder` 实例。它使用 RFC 4648 与 RFC 2045 表 1 的标准字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`），按需在末尾补填充字符 `=`，且**不添加任何换行符**。返回的编码器是线程安全的，可以被多个线程并发使用。
+返回一个使用 **Basic** 类型 Base64 编码方案进行编码的 `Encoder`。
+
+它使用 RFC 4648 与 RFC 2045 表 1 的标准字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`），按需在末尾补填充字符 `=`，且**不添加任何换行符**。
 
 这是最常用的编码器，用于生成标准 Base64 文本（例如放入 JSON 字段、配置项等）；如果结果要放进 URL 或文件名，改用 [`getUrlEncoder`](../getUrlEncoder/index.md)，需要按 76 字符折行的 MIME 输出则用 [`getMimeEncoder`](../getMimeEncoder/index.md)。
+
+## 返回值
+
+返回一个使用基本（Basic）方案的 `Base64.Encoder` 实例。返回的编码器是线程安全的，可以被多个线程并发使用。
 
 ## 示例
 

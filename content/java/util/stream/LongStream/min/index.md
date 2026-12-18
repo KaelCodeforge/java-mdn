@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#min
 
 # min()
 
-`min` 返回描述本流最小元素的 `OptionalLong`；如果流为空则返回空的 `OptionalLong`。它是终结操作，也是归约的特例，等价于 `reduce(Long::min)`。
-
 ```java
 public abstract OptionalLong min()
 ```
+
+## 描述
+
+`min` 返回描述本流最小元素的 `OptionalLong`；如果流为空则返回空的 `OptionalLong`。它是终结操作，也是归约的特例，等价于 `reduce(Long::min)`。
 
 ## 返回值
 

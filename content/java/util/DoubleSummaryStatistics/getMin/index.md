@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#getMin
 
 # getMin()
 
-返回已记录数值中的最小值；如果有记录值是 `NaN`，返回 `NaN`；如果一个值都没记录，返回 `Double.POSITIVE_INFINITY`（正无穷）。
-
 ```java
 public final double getMin()
 ```
+
+## 描述
+
+返回已记录数值中的最小值；如果有记录值是 `NaN`，返回 `NaN`；如果一个值都没记录，返回 `Double.POSITIVE_INFINITY`（正无穷）。
 
 与数值比较运算符（`>`、`<`）不同，这个方法把负零 `-0.0` 视为严格小于正零 `0.0`：同时记录过 `-0.0` 和 `0.0` 时，`getMin()` 返回 `-0.0`。传入过 `NaN` 后最小值变为 `NaN`，且之后无法恢复为普通数值。
 

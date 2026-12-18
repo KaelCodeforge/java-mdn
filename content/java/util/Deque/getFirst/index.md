@@ -5,11 +5,13 @@ compat: java.util.Deque#getFirst
 
 # getFirst()
 
-`Deque` 的 **`getFirst`** 返回双端队列的**头部（第一个）元素，但不移除**它。它与 {{Jref java.util.Deque#peekFirst}} 的唯一区别是：队列为空时 `getFirst` 抛 `NoSuchElementException`，而 `peekFirst` 返回 `null`。
-
 ```java
 public abstract E getFirst()
 ```
+
+## 描述
+
+`Deque` 的 **`getFirst`** 返回双端队列的**头部（第一个）元素，但不移除**它。它与 {{Jref java.util.Deque#peekFirst}} 的唯一区别是：队列为空时 `getFirst` 抛 `NoSuchElementException`，而 `peekFirst` 返回 `null`。
 
 和队列接口对齐，它等价于 {{Jref java.util.Deque#element}}。
 

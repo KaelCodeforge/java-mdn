@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableSortedMap
 
 # unmodifiableSortedMap()
 
-`Collections.unmodifiableSortedMap` 返回指定有序映射的**不可修改视图**。它让模块可以把内部有序映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用、通过其集合视图，还是通过 `subMap`、`headMap`、`tailMap` 视图，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static SortedMap<K, V> unmodifiableSortedMap(java.util.SortedMap<K, ? extends V> map)
 ```
+
+## 描述
+
+`Collections.unmodifiableSortedMap` 返回指定有序映射的**不可修改视图**。它让模块可以把内部有序映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用、通过其集合视图，还是通过 `subMap`、`headMap`、`tailMap` 视图，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层映射做的修改，会反映在返回的映射上。有序方法（`firstKey`、`lastKey`、`comparator`、范围视图）仍然可用，只是范围视图上的写操作同样被禁止。
 

@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#put
 
 # put()
 
-在 identity hash map 中把指定值与指定键关联。如果 map 此前已经包含该键的映射（键按引用相等判断），旧值会被替换。内容相等但引用不同的另一个对象会被当作不同的键，各自保存一条映射。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+在 identity hash map 中把指定值与指定键关联。如果 map 此前已经包含该键的映射（键按引用相等判断），旧值会被替换。内容相等但引用不同的另一个对象会被当作不同的键，各自保存一条映射。
 
 ## 参数
 

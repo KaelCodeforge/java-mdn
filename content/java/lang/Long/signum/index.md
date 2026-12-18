@@ -5,11 +5,15 @@ compat: java.lang.Long#signum
 
 # signum()
 
-返回指定 `long` 的符号函数值：负数返回 `-1`，零返回 `0`，正数返回 `1`。
-
 ```java
 public static int signum(long value)
 ```
+
+## 描述
+
+返回指定 `long` 的符号函数值：负数返回 `-1`，零返回 `0`，正数返回 `1`。
+
+写法上比 `(value > 0) ? 1 : (value < 0 ? -1 : 0)` 更简洁，也比 `value == 0 ? 0 : (value > 0 ? 1 : -1)` 更不容易写漏分支。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public static int signum(long value)
 ## 返回值
 
 返回 `int`：`value` 为负时是 `-1`，为 `0` 时是 `0`，为正时是 `1`。边界值同样适用：`Long.MIN_VALUE` 返回 `-1`，`Long.MAX_VALUE` 返回 `1`，不会出现取绝对值溢出的问题。
-
-写法上比 `(value > 0) ? 1 : (value < 0 ? -1 : 0)` 更简洁，也比 `value == 0 ? 0 : (value > 0 ? 1 : -1)` 更不容易写漏分支。
 
 ## 示例
 

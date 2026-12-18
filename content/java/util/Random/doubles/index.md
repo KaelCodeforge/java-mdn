@@ -5,14 +5,16 @@ compat: java.util.Random#doubles
 
 # doubles()
 
-`Random` 的 **`doubles`** 返回伪随机 `double` 值的流：四个重载分别指定流的长度，以及每个值所在的范围 `[origin, bound)`。
-
 ```java
 public DoubleStream doubles()
 public DoubleStream doubles(double randomNumberOrigin, double randomNumberBound)
 public DoubleStream doubles(long streamSize)
 public DoubleStream doubles(long streamSize, double randomNumberOrigin, double randomNumberBound)
 ```
+
+## 描述
+
+`Random` 的 **`doubles`** 返回伪随机 `double` 值的流：四个重载分别指定流的长度，以及每个值所在的范围 `[origin, bound)`。
 
 - 无参重载返回**实际无限**的流，每个值在 `0.0`（含）到 `1.0`（不含）之间，相当于调用 `nextDouble()` 的结果。
 - 带 `streamSize` 的重载返回正好 `streamSize` 个值，范围同样是 `[0.0, 1.0)`。

@@ -5,11 +5,13 @@ compat: java.util.HashSet#isEmpty
 
 # isEmpty()
 
-如果集合不含任何元素就返回 `true`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+如果集合不含任何元素就返回 `true`。
 
 它等价于 `size() == 0`，但不必计算元素个数，读起来也更直接，适合在遍历或取值前做守卫判断。刚构造出来或者刚调用过 `clear()` 的集合为空。
 

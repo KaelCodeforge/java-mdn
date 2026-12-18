@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#size
 
 # size()
 
-返回这个 identity hash map 中键值映射的数量。键按引用相等，因此同一个对象引用重复 `put` 只会覆盖，不算两个映射；内容相等但引用不同的两个对象则算两个键。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+返回这个 identity hash map 中键值映射的数量。键按引用相等，因此同一个对象引用重复 `put` 只会覆盖，不算两个映射；内容相等但引用不同的两个对象则算两个键。
 
 ## 返回值
 

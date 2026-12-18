@@ -5,11 +5,17 @@ compat: java.lang.CharSequence#charAt
 
 # charAt()
 
-返回本字符序列在指定下标处的 `char` 值。
-
 ```java
 public abstract char charAt(int index)
 ```
+
+## 描述
+
+返回本字符序列在指定下标处的 `char` 值。
+
+下标像数组索引一样工作：序列的第一个 `char` 在 0 号位，下一个在 1 号位，依此类推。如果该下标处的 `char` 值是代理项（surrogate），就原样返回这个代理项的 `char` 值，不会把它和相邻的 `char` 组合成完整字符。要按码点取字符，见 {{Jref java.lang.CharSequence#codePoints}}。
+
+`index` 为负数或不小于 `length()` 时抛出 `IndexOutOfBoundsException`。具体抛出的异常子类由实现决定，例如 `String` 抛出 `StringIndexOutOfBoundsException`。
 
 ## 参数
 
@@ -20,11 +26,7 @@ public abstract char charAt(int index)
 
 ## 返回值
 
-返回下标 `index` 处的 `char` 值，类型为 `char`。下标像数组索引一样工作：序列的第一个 `char` 在 0 号位，下一个在 1 号位，依此类推。
-
-如果该下标处的 `char` 值是代理项（surrogate），就原样返回这个代理项的 `char` 值，不会把它和相邻的 `char` 组合成完整字符。要按码点取字符，见 {{Jref java.lang.CharSequence#codePoints}}。
-
-`index` 为负数或不小于 `length()` 时抛出 `IndexOutOfBoundsException`。具体抛出的异常子类由实现决定，例如 `String` 抛出 `StringIndexOutOfBoundsException`。
+返回下标 `index` 处的 `char` 值，类型为 `char`。
 
 ## 异常
 

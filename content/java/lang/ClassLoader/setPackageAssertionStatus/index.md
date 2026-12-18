@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#setPackageAssertionStatus
 
 # setPackageAssertionStatus()
 
-`ClassLoader` 的 **`setPackageAssertionStatus(String packageName, boolean enabled)`** 为指定包设置包级别的默认断言状态。该默认值决定了今后初始化的、属于该包及其任何“子包”的类使用什么断言状态。
-
 ```java
 public void setPackageAssertionStatus(String packageName, boolean enabled)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`setPackageAssertionStatus(String packageName, boolean enabled)`** 为指定包设置包级别的默认断言状态。该默认值决定了今后初始化的、属于该包及其任何“子包”的类使用什么断言状态。
 
 一个名为 p 的包的子包，是指名字以 `p.` 开头的任何包。例如 `javax.swing.text` 是 `javax.swing` 的子包，而 `java.util` 和 `java.lang.reflect` 都是 `java` 的子包。
 

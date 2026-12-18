@@ -5,11 +5,13 @@ compat: java.lang.Class#isAnnotation
 
 # isAnnotation()
 
-`Class` 的 `isAnnotation` 判断当前对象是否代表一个**注解类型**（`@interface`）。注解类型在语言层面也是接口，所以对注解类型调用 `isInterface()` 同样返回 `true`。
-
 ```java
 public boolean isAnnotation()
 ```
+
+## 描述
+
+`Class` 的 `isAnnotation` 判断当前对象是否代表一个**注解类型**（`@interface`）。注解类型在语言层面也是接口，所以对注解类型调用 `isInterface()` 同样返回 `true`。
 
 ## 返回值
 

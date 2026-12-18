@@ -5,11 +5,13 @@ compat: java.lang.Integer#shortValue
 
 # shortValue()
 
-继承自 `Number`：把数值窄化成 `short`。高 16 位截断、不检查范围——65537 变 1。与 `byteValue` 一样是「看补码」而不是「看数值」。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+继承自 `Number`：把数值窄化成 `short`。高 16 位截断、不检查范围——65537 变 1。与 `byteValue` 一样是「看补码」而不是「看数值」。
 
 ## 返回值
 

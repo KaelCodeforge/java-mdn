@@ -5,11 +5,13 @@ compat: java.lang.Byte#BYTES
 
 # BYTES
 
-`Byte` 的静态常量 **`BYTES`** 表示一个 `byte` 值在二进制补码形式下占用的字节数，值恒为 `1`。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`Byte` 的静态常量 **`BYTES`** 表示一个 `byte` 值在二进制补码形式下占用的字节数，值恒为 `1`。
 
 ## 字段值
 

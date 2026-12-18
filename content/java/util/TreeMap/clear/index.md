@@ -5,11 +5,13 @@ compat: java.util.TreeMap#clear
 
 # clear()
 
-`TreeMap` 的 **`clear`** 移除映射中的所有条目；调用返回后映射为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`TreeMap` 的 **`clear`** 移除映射中的所有条目；调用返回后映射为空。
 
 ## 返回值
 

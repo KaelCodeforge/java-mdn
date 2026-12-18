@@ -5,11 +5,13 @@ compat: java.lang.System#setIn
 
 # setIn()
 
-`System` 的 **`setIn`** 把虚拟机的“标准”输入流 `System.in` 替换成指定的 `InputStream`。之后所有从 `System.in` 读取的代码都会改从新流读取，常用于把测试数据喂给依赖标准输入的代码。
-
 ```java
 public static void setIn(java.io.InputStream inputStream)
 ```
+
+## 描述
+
+`System` 的 **`setIn`** 把虚拟机的“标准”输入流 `System.in` 替换成指定的 `InputStream`。之后所有从 `System.in` 读取的代码都会改从新流读取，常用于把测试数据喂给依赖标准输入的代码。
 
 重定向是**全局状态**：它改的是 `System.in` 指向的流，进程里任何读取 `System.in` 的代码都会受影响。替换前后最好保存原流，用完及时恢复。如果安装了安全管理器，调用前会先以 `RuntimePermission("setIO")` 检查权限。
 

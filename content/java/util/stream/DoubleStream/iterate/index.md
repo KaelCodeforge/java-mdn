@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#iterate
 
 # iterate()
 
-`iterate` 返回一个无限的顺序有序流，由对初始元素 `seed` 反复应用函数 `function` 产生，元素序列为 `seed`、`f(seed)`、`f(f(seed))` 等。流中位置 0 的元素就是给定的 `seed`；对于 `n > 0`，位置 `n` 的元素是把函数 `f` 应用到位置 `n - 1` 的元素上的结果。
-
 ```java
 public static DoubleStream iterate(double seed, java.util.function.DoubleUnaryOperator function)
 ```
+
+## 描述
+
+`iterate` 返回一个无限的顺序有序流，由对初始元素 `seed` 反复应用函数 `function` 产生，元素序列为 `seed`、`f(seed)`、`f(f(seed))` 等。流中位置 0 的元素就是给定的 `seed`；对于 `n > 0`，位置 `n` 的元素是把函数 `f` 应用到位置 `n - 1` 的元素上的结果。
 
 ## 参数
 

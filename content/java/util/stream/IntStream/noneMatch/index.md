@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#noneMatch
 
 # noneMatch()
 
-`IntStream` 的 **`noneMatch(IntPredicate)`** 判断是否**没有任何**元素满足给定谓词。它是**短路终端操作**：一旦发现一个匹配的元素就可以立刻返回 `false`，不必看完剩下的元素。
-
 ```java
 public abstract boolean noneMatch(java.util.function.IntPredicate predicate)
 ```
+
+## 描述
+
+`IntStream` 的 **`noneMatch(IntPredicate)`** 判断是否**没有任何**元素满足给定谓词。它是**短路终端操作**：一旦发现一个匹配的元素就可以立刻返回 `false`，不必看完剩下的元素。
 
 ## 参数
 

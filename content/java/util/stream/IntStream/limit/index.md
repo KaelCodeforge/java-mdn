@@ -5,11 +5,17 @@ compat: java.util.stream.IntStream#limit
 
 # limit()
 
-`IntStream` 的 **`limit(long)`** 把流截断到最多 `maximumSize` 个元素，返回一个新流。它是**有状态的中间操作**，还带短路性质：截断够数后不再向上游要元素，所以可以安全地配无限流（如 `iterate`、`generate`）使用。
-
 ```java
 public abstract IntStream limit(long maximumSize)
 ```
+
+## 描述
+
+`IntStream` 的 **`limit(long)`** 把流截断到最多 `maximumSize` 个元素，返回一个新流。它是**有状态的中间操作**，还带短路性质：截断够数后不再向上游要元素，所以可以安全地配无限流（如 `iterate`、`generate`）使用。
+
+顺序管道里 `limit` 很便宜；但在**有序的并行管道**里它可能很贵，尤其是 `maximumSize` 较大时：`limit(n)` 要的不是任意 n 个元素，而是遇到顺序里的前 n 个。如果业务上不在乎顺序，可以用无序源（例如 `generate`）或去掉顺序约束来换取并行加速；如果必须保持顺序又在并行下性能不佳，改用 `sequential()` 切回串行往往更好。
+
+流本身只是管道描述，调用 `limit` 不会立刻消费元素，要到终端操作执行时才生效。
 
 ## 参数
 
@@ -20,7 +26,7 @@ public abstract IntStream limit(long maximumSize)
 
 ## 返回值
 
-返回截断后的新 `IntStream`。流本身只是管道描述，调用 `limit` 不会立刻消费元素，要到终端操作执行时才生效。
+返回截断后的新 `IntStream`：
 
 - 原流元素不足 `maximumSize` 个时，返回全部元素。
 - `maximumSize` 为 `0` 时，结果为空流。
@@ -31,10 +37,6 @@ public abstract IntStream limit(long maximumSize)
 | 情况 | 抛出的异常 |
 |---|---|
 | `maximumSize` 为负数 | `IllegalArgumentException` |
-
-## 说明
-
-顺序管道里 `limit` 很便宜；但在**有序的并行管道**里它可能很贵，尤其是 `maximumSize` 较大时：`limit(n)` 要的不是任意 n 个元素，而是遇到顺序里的前 n 个。如果业务上不在乎顺序，可以用无序源（例如 `generate`）或去掉顺序约束来换取并行加速；如果必须保持顺序又在并行下性能不佳，改用 `sequential()` 切回串行往往更好。
 
 ## 示例
 

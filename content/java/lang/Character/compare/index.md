@@ -5,11 +5,13 @@ compat: java.lang.Character#compare
 
 # compare()
 
-`Character` 的 **`compare`** 方法按数值比较两个 `char`：返回值与 `Character.valueOf(x).compareTo(Character.valueOf(y))` 完全相同。
-
 ```java
 public static int compare(char character, char otherCharacter)
 ```
+
+## 描述
+
+`Character` 的 **`compare`** 方法按数值比较两个 `char`：返回值与 `Character.valueOf(x).compareTo(Character.valueOf(y))` 完全相同。比较按 `char` 的无符号 16 位数值进行（因此 `'\uFFFF'` 大于 `'\u0000'`），结果不受区域设置影响；实现上返回的就是两个 `char` 数值之差。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public static int compare(char character, char otherCharacter)
 
 ## 返回值
 
-返回 `int`：相等返回 `0`，`character < otherCharacter` 返回小于 `0` 的值，`character > otherCharacter` 返回大于 `0` 的值。比较按 `char` 的无符号 16 位数值进行（因此 `'\uFFFF'` 大于 `'\u0000'`），结果不受区域设置影响；实现上返回的就是两个 `char` 数值之差。方法不抛异常。
+返回 `int`：相等返回 `0`，`character < otherCharacter` 返回小于 `0` 的值，`character > otherCharacter` 返回大于 `0` 的值。方法不抛异常。
 
 ## 示例
 

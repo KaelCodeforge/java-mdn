@@ -5,11 +5,13 @@ compat: java.util.Deque#offerLast
 
 # offerLast()
 
-`Deque` 的 **`offerLast`** 把指定元素插入双端队列的**尾部（末端）**，除非会违反容量限制。它是容量受限场景下 {{Jref java.util.Deque#addLast}} 的替代：插不进去时返回 `false` 而不是抛异常。
-
 ```java
 public abstract boolean offerLast(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`offerLast`** 把指定元素插入双端队列的**尾部（末端）**，除非会违反容量限制。它是容量受限场景下 {{Jref java.util.Deque#addLast}} 的替代：插不进去时返回 `false` 而不是抛异常。
 
 ## 参数
 

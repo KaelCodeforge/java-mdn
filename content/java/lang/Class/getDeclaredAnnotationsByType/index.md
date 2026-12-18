@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredAnnotationsByType
 
 # getDeclaredAnnotationsByType()
 
-`Class` 的 **`getDeclaredAnnotationsByType(Class<A>)`** 方法返回直接或间接存在于当前元素上的指定类型注解，忽略从父类继承来的注解。
-
 ```java
 public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredAnnotationsByType(Class<A>)`** 方法返回直接或间接存在于当前元素上的指定类型注解，忽略从父类继承来的注解。
 
 如果既没有直接存在、也没有通过容器间接存在的指定类型注解，返回长度为 0 的数组。与 {{Jref java.lang.Class#getDeclaredAnnotation}} 的区别是：本方法能识别可重复注解类型，会穿透容器注解找出一个或多个该类型的注解并展开返回。如果同类型的注解既有直接出现的又有通过容器间接出现的，返回数组的元素顺序由 `getDeclaredAnnotations()` 的结果决定。
 

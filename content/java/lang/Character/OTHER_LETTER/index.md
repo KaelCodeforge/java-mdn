@@ -5,11 +5,13 @@ compat: java.lang.Character#OTHER_LETTER
 
 # OTHER_LETTER
 
-`Character` 的 **`OTHER_LETTER`** 常量是 Unicode 通用类别「其他字母」（Other Letter）的类别值，固定为 `5`。
-
 ```java
 public static final byte OTHER_LETTER
 ```
+
+## 描述
+
+`Character` 的 **`OTHER_LETTER`** 常量是 Unicode 通用类别「其他字母」（Other Letter）的类别值，固定为 `5`。
 
 ## 字段值
 

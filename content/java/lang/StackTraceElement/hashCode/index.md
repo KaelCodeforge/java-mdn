@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#hashCode
 
 # hashCode()
 
-返回该栈帧元素的哈希码。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回该栈帧元素的哈希码。
 
 ## 返回值
 

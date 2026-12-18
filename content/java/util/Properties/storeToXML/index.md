@@ -5,12 +5,14 @@ compat: java.util.Properties#storeToXML
 
 # storeToXML()
 
-`Properties` 的 **`storeToXML`** 生成表示本表中所有属性的 XML 文档并写出到指定的输出流。
-
 ```java
 public void storeToXML(java.io.OutputStream outputStream, String comment)
 public void storeToXML(java.io.OutputStream outputStream, String comment, String encoding)
 ```
+
+## 描述
+
+`Properties` 的 **`storeToXML`** 生成表示本表中所有属性的 XML 文档并写出到指定的输出流。
 
 两参数形式等价于使用 `"UTF-8"` 编码的三参数调用：`props.storeToXML(os, comment)` 与 `props.storeToXML(os, comment, "UTF-8")` 行为完全相同。
 

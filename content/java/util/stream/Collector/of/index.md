@@ -5,12 +5,19 @@ compat: java.util.stream.Collector#of
 
 # of()
 
-用给定的 supplier、accumulator、combiner（以及可选的 finisher）函数构造一个新的 `Collector`。
-
 ```java
 public static Collector<T, A, R> of(java.util.function.Supplier<A> supplier, java.util.function.BiConsumer<A, T> accumulator, java.util.function.BinaryOperator<A> combiner, java.util.function.Function<A, R> finisher, java.util.stream.Collector.Characteristics[] characteristics)
 public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, T> accumulator, java.util.function.BinaryOperator<R> combiner, java.util.stream.Collector.Characteristics[] characteristics)
 ```
+
+## 描述
+
+用给定的 supplier、accumulator、combiner（以及可选的 finisher）函数构造一个新的 `Collector`。两个重载的区别在于最终结果：
+
+- **四参数重载**（只有 supplier、accumulator、combiner 与特性）：结果容器本身就是最终结果，返回的收集器总是带有 `IDENTITY_FINISH` 特性。不传特性时特性集合是 `[IDENTITY_FINISH]`；传了特性时会在传入特性的基础上再加入 `IDENTITY_FINISH`（例如传入 `UNORDERED` 得到 `[UNORDERED, IDENTITY_FINISH]`）。
+- **五参数重载**（多一个 finisher 函数）：先把中间容器 `A` 交给 finisher 转换得到 `R`。返回的收集器只带有调用方显式传入的特性，不传入时特性集合为空。注意这个重载不会自动加上 `IDENTITY_FINISH`。
+
+两个重载返回的收集器的 `characteristics()` 都是不可修改的集合。
 
 ## 参数
 
@@ -29,14 +36,7 @@ public static Collector<T, R, R> of(java.util.function.Supplier<R> supplier, jav
 
 ## 返回值
 
-返回新的 `Collector<T, A, R>`（四参数重载的签名是 `Collector<T, R, R>`，中间容器与最终结果同为 `R`）。
-
-两个重载的区别在于最终结果：
-
-- **四参数重载**（只有 supplier、accumulator、combiner 与特性）：结果容器本身就是最终结果，返回的收集器总是带有 `IDENTITY_FINISH` 特性。不传特性时特性集合是 `[IDENTITY_FINISH]`；传了特性时会在传入特性的基础上再加入 `IDENTITY_FINISH`（例如传入 `UNORDERED` 得到 `[UNORDERED, IDENTITY_FINISH]`）。
-- **五参数重载**（多一个 finisher 函数）：先把中间容器 `A` 交给 finisher 转换得到 `R`。返回的收集器只带有调用方显式传入的特性，不传入时特性集合为空。注意这个重载不会自动加上 `IDENTITY_FINISH`。
-
-两个重载返回的收集器的 `characteristics()` 都是不可修改的集合。
+返回一个新的 `Collector<T, A, R>`；四参数重载返回的收集器中间容器与最终结果同为 `R`（签名即 `Collector<T, R, R>`）。
 
 ## 异常
 

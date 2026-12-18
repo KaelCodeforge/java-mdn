@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getResource
 
 # getResource()
 
-`ClassLoader` 的 **`getResource`** 按资源名查找资源并返回可读取它的 `URL`。资源是图片、音频、文本等数据，类代码可以用与代码位置无关的方式访问。资源名是 `/` 分隔的路径名。
-
 ```java
 public URL getResource(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getResource`** 按资源名查找资源并返回可读取它的 `URL`。资源是图片、音频、文本等数据，类代码可以用与代码位置无关的方式访问。资源名是 `/` 分隔的路径名。
 
 查找顺序是先**委派父类加载器**：父加载器非 `null` 时调用 `parent.getResource(name)`；父加载器为 `null` 时查找虚拟机内置的引导类加载器路径。父级找不到时，才调用当前加载器的 `findResource(name)`。
 

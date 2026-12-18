@@ -5,11 +5,13 @@ compat: java.util.Vector#removeIf
 
 # removeIf()
 
-删除这个 `Vector` 中所有满足给定谓词的元素。
-
 ```java
 public boolean removeIf(java.util.function.Predicate<? super E> filter)
 ```
+
+## 描述
+
+删除这个 `Vector` 中所有满足给定谓词的元素。
 
 `Vector` 重写了 `Collection` 的默认实现，在同步下执行删除：先对全部元素执行 `filter.test` 记录命中位置，再统一前移存活元素并置空尾部。这样即使条件判断过程中抛异常，向量也保持调用前的状态不被部分修改；遍历期间若向量被外部并发修改，则抛 `ConcurrentModificationException`。
 

@@ -5,11 +5,13 @@ compat: java.util.Map#equals
 
 # equals()
 
-`Map` 的 **`equals`** 按“键值对集合”比较这个 map 与另一个对象是否相等：当且仅当给定对象也是一个 map，且两个 map 表示相同的映射时返回 `true`。
-
 ```java
 public abstract boolean equals(Object object)
 ```
+
+## 描述
+
+`Map` 的 **`equals`** 按“键值对集合”比较这个 map 与另一个对象是否相等：当且仅当给定对象也是一个 map，且两个 map 表示相同的映射时返回 `true`。
 
 形式化地说，两个 map `m1` 和 `m2` 表示相同的映射，当且仅当 `m1.entrySet().equals(m2.entrySet())`。这保证 `equals` 方法在 `Map` 接口的不同实现之间也能正确工作，例如 `HashMap` 与 `TreeMap` 只要包含相同的键值对就彼此相等。比较与迭代顺序无关。
 

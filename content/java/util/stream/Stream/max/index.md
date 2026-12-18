@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#max
 
 # max()
 
-`Stream` 的 **`max`** 按给定比较器求出流中最大的元素。它是归约（reduction）的特例，也是**终结操作**：调用后流即被消费，不能再使用。
-
 ```java
 public abstract Optional<T> max(java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Stream` 的 **`max`** 按给定比较器求出流中最大的元素。它是归约（reduction）的特例，也是**终结操作**：调用后流即被消费，不能再使用。
 
 用 `Optional<T>` 承接返回值，是为了把「流里没有元素」这一情况显式表达出来：空流返回 `Optional.empty()`，调用方必须自己决定取默认值还是报错。最大元素本身为 `null` 时会抛 `NullPointerException`，因为 `Optional` 不能包裹 `null`。
 

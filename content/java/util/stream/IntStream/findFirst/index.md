@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#findFirst
 
 # findFirst()
 
-`IntStream` 的 **`findFirst`** 返回一个 `OptionalInt`，描述当前流的第一个元素；流为空时返回空的 `OptionalInt`。这是短路终端操作。如果流没有遇到顺序，则可能返回任意元素。
-
 ```java
 public abstract OptionalInt findFirst()
 ```
+
+## 描述
+
+`IntStream` 的 **`findFirst`** 返回一个 `OptionalInt`，描述当前流的第一个元素；流为空时返回空的 `OptionalInt`。这是短路终端操作。如果流没有遇到顺序，则可能返回任意元素。
 
 ## 返回值
 

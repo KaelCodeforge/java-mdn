@@ -5,12 +5,14 @@ compat: java.lang.Double#isInfinite
 
 # isInfinite()
 
-判断一个 `double` 值是否为**无穷大**（正无穷 `POSITIVE_INFINITY` 或负无穷 `NEGATIVE_INFINITY`）。它有两个重载：无参实例方法判断当前 `Double` 对象包装的值，静态方法判断传入的原始 `double`。
-
 ```java
 public boolean isInfinite()
 public static boolean isInfinite(double value)
 ```
+
+## 描述
+
+判断一个 `double` 值是否为**无穷大**（正无穷 `POSITIVE_INFINITY` 或负无穷 `NEGATIVE_INFINITY`）。它有两个重载：无参实例方法判断当前 `Double` 对象包装的值，静态方法判断传入的原始 `double`。
 
 浮点运算溢出（如 `Double.MAX_VALUE * 2`）或非零数除以零都不会抛异常，而是得到无穷大；`isInfinite` 用来识别这种结果。`NaN` 不算无穷大，对 `NaN` 返回 `false`。
 

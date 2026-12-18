@@ -5,11 +5,13 @@ compat: java.lang.Character#CURRENCY_SYMBOL
 
 # CURRENCY_SYMBOL
 
-Unicode 通用类别 `Sc`（Symbol, currency，货币符号）的类别常量。美元符号 `$` 等货币符号属于这一类，`Character.getType('$')` 返回这个值。
-
 ```java
 public static final byte CURRENCY_SYMBOL
 ```
+
+## 描述
+
+Unicode 通用类别 `Sc`（Symbol, currency，货币符号）的类别常量。美元符号 `$` 等货币符号属于这一类，`Character.getType('$')` 返回这个值。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#getAvailableLocales
 
 # getAvailableLocales()
 
-返回一个 `Locale` 数组，列出本类的 {{Jref java.util.Calendar#getInstance}} 方法可以为其返回本地化日历实例的所有地区。返回的数组至少包含一个与 `Locale.US` 相等的实例。
-
 ```java
 public static Locale[] getAvailableLocales()
 ```
+
+## 描述
+
+返回一个 `Locale` 数组，列出本类的 {{Jref java.util.Calendar#getInstance}} 方法可以为其返回本地化日历实例的所有地区。返回的数组至少包含一个与 `Locale.US` 相等的实例。
 
 ## 返回值
 

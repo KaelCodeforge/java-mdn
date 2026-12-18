@@ -5,11 +5,13 @@ compat: java.util.TreeSet#pollLast
 
 # pollLast()
 
-`TreeSet` 的 **`pollLast`** 取出并移除集合中最后一个（最大）元素；如果集合为空，返回 `null` 而不抛异常。
-
 ```java
 public E pollLast()
 ```
+
+## 描述
+
+`TreeSet` 的 **`pollLast`** 取出并移除集合中最后一个（最大）元素；如果集合为空，返回 `null` 而不抛异常。
 
 ## 返回值
 

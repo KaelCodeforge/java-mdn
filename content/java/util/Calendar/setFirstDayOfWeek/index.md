@@ -5,11 +5,13 @@ compat: java.util.Calendar#setFirstDayOfWeek
 
 # setFirstDayOfWeek()
 
-`Calendar` 的 **`setFirstDayOfWeek(int)`** 方法设置一周的第一天是星期几，例如美国习惯用 `SUNDAY`，法国习惯用 `MONDAY`。
-
 ```java
 public void setFirstDayOfWeek(int value)
 ```
+
+## 描述
+
+`Calendar` 的 **`setFirstDayOfWeek(int)`** 方法设置一周的第一天是星期几，例如美国习惯用 `SUNDAY`，法国习惯用 `MONDAY`。
 
 修改后，按周计算的字段（如 `WEEK_OF_YEAR`、`WEEK_OF_MONTH`、`DAY_OF_WEEK_IN_MONTH`）的缓存会失效，下次读取时按新的规则重新计算。默认值来自创建日历时的 `Locale`。
 

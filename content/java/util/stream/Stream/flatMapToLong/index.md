@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#flatMapToLong
 
 # flatMapToLong()
 
-`Stream` 的 **`flatMapToLong`** 对每个元素应用映射函数得到一条 `LongStream`，再把所有映射出的流的内容摊平成一条 `LongStream`。它是中间操作，惰性执行。
-
 ```java
 public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`flatMapToLong`** 对每个元素应用映射函数得到一条 `LongStream`，再把所有映射出的流的内容摊平成一条 `LongStream`。它是中间操作，惰性执行。
 
 ## 参数
 

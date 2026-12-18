@@ -5,11 +5,13 @@ compat: java.util.TreeSet#ceiling
 
 # ceiling()
 
-`TreeSet` 的 **`ceiling`** 返回集合中**大于或等于**给定元素的最小元素（「天花板」）；集合里没有这样的元素时返回 `null`。它只查找，不修改集合。
-
 ```java
 public E ceiling(E element)
 ```
+
+## 描述
+
+`TreeSet` 的 **`ceiling`** 返回集合中**大于或等于**给定元素的最小元素（「天花板」）；集合里没有这样的元素时返回 `null`。它只查找，不修改集合。
 
 ## 参数
 

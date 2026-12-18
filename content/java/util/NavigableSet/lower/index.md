@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#lower
 
 # lower()
 
-`NavigableSet` 的 **`lower`** 返回集合中**严格小于**给定元素的**最大**元素；不存在这样的元素时返回 `null`。
-
-即便集合里正好包含目标值，`lower` 也会跳过它继续往前找；需要包含目标本身时用 {{Jref java.util.NavigableSet#floor}}。
-
 ```java
 public abstract E lower(E element)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`lower`** 返回集合中**严格小于**给定元素的**最大**元素；不存在这样的元素时返回 `null`。
+
+即便集合里正好包含目标值，`lower` 也会跳过它继续往前找；需要包含目标本身时用 {{Jref java.util.NavigableSet#floor}}。
 
 ## 参数
 

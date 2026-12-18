@@ -5,15 +5,17 @@ compat: java.lang.Thread#getPriority
 
 # getPriority()
 
-`Thread` 的实例方法 **`getPriority()`** 返回这个线程的优先级。
-
 ```java
 public final int getPriority()
 ```
 
+## 描述
+
+`Thread` 的实例方法 **`getPriority()`** 返回这个线程的优先级。新线程创建时继承创建者的优先级；大多数程序里创建者主线程的优先级是 `NORM_PRIORITY`（`5`），所以新线程通常返回 `5`。优先级可以用 `setPriority` 修改，它只是给线程调度器的提示，具体调度行为依平台而定。
+
 ## 返回值
 
-返回 `int` 类型的线程优先级，取值在 `MIN_PRIORITY`（`1`）到 `MAX_PRIORITY`（`10`）之间。新线程创建时继承创建者的优先级；大多数程序里创建者主线程的优先级是 `NORM_PRIORITY`（`5`），所以新线程通常返回 `5`。优先级可以用 `setPriority` 修改，它只是给线程调度器的提示，具体调度行为依平台而定。
+返回 `int` 类型的线程优先级，取值在 `MIN_PRIORITY`（`1`）到 `MAX_PRIORITY`（`10`）之间；未修改过优先级的新线程通常返回 `5`（`NORM_PRIORITY`）。
 
 ## 示例
 

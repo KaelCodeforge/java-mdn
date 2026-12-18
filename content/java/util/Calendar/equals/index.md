@@ -5,11 +5,13 @@ compat: java.util.Calendar#equals
 
 # equals()
 
-将本 `Calendar` 与指定对象比较。当且仅当参数是一个 `Calendar`、与本对象属于同一日历系统、表示相同的时间值（距纪元的毫秒偏移），并且日历参数（`isLenient`、`getFirstDayOfWeek`、`getMinimalDaysInFirstWeek` 与 `getTimeZone` 的返回值）全部相同时，结果才为 `true`；任一参数不同都返回 `false`。只比较时间值时请使用 `compareTo`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+将本 `Calendar` 与指定对象比较。当且仅当参数是一个 `Calendar`、与本对象属于同一日历系统、表示相同的时间值（距纪元的毫秒偏移），并且日历参数（`isLenient`、`getFirstDayOfWeek`、`getMinimalDaysInFirstWeek` 与 `getTimeZone` 的返回值）全部相同时，结果才为 `true`；任一参数不同都返回 `false`。只比较时间值时请使用 `compareTo`。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatFlagsException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：把非法的标志集合按 `Flags = '<标志>'` 的格式拼成一个字符串。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：把非法的标志集合按 `Flags = '<标志>'` 的格式拼成一个字符串。
 
 实现等价于 `"Flags = '" + flags + "'"`，其中 `flags` 是构造时传入并由 `getFlags()` 返回的字符串。
 

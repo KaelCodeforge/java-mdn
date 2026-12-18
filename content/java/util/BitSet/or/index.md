@@ -5,11 +5,13 @@ compat: java.util.BitSet#or
 
 # or()
 
-`BitSet` 的 **`or`** 对当前位集与参数位集做逻辑 **OR**，结果直接写回当前位集。
-
 ```java
 public void or(java.util.BitSet set)
 ```
+
+## 描述
+
+`BitSet` 的 **`or`** 对当前位集与参数位集做逻辑 **OR**，结果直接写回当前位集。
 
 修改后，当前位集中的某一位为 `true`，当且仅当它**原本就是 `true`**，或者参数 `set` 中对应的位是 `true`。结果原地写入当前位集。参数 `set` 不会被修改。和自己做 `or` 不会改变任何位。
 

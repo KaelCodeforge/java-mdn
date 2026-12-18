@@ -5,13 +5,20 @@ compat: java.lang.ClassNotFoundException#constructors
 
 # ClassNotFoundException(...)
 
-`ClassNotFoundException` 的构造器重载组，共 3 个：无参构造器创建一个没有详细消息、没有附带异常的实例；只带消息的构造器保存详细消息；三参形式同时保存详细消息和加载类时抛出的底层异常，后者可以通过 `getException()` 或 `getCause()` 取回。
-
 ```java
 public ClassNotFoundException()
 public ClassNotFoundException(String string)
 public ClassNotFoundException(String string, Throwable exception)
 ```
+
+## 描述
+
+`ClassNotFoundException` 的构造器重载组，共 3 个：无参构造器创建一个没有详细消息、没有附带异常的实例；只带消息的构造器保存详细消息；三参形式同时保存详细消息和加载类时抛出的底层异常，后者可以通过 `getException()` 或 `getCause()` 取回。
+
+- `ClassNotFoundException()`：详细消息为 `null`，`getCause()` 与 `getException()` 都返回 `null`。
+- `ClassNotFoundException(String)`：详细消息通过 `getMessage()` 读取，`getCause()` 与 `getException()` 仍为 `null`。
+- `ClassNotFoundException(String, Throwable)`：详细消息是第一个参数，第二个参数存入私有字段，`getException()` 与 `getCause()` 都返回这同一个对象；传 `null` 则两者都返回 `null`。
+- 三个构造器都在内部把 `Throwable` 的 cause 字段设成了 `null`，因此之后再调用 `initCause` 会抛 `IllegalStateException`（提示无法覆盖已有的 cause）。需要附带底层异常时，应该通过带 `Throwable` 的构造器传入，而不是事后 `initCause`。
 
 ## 参数
 
@@ -25,13 +32,6 @@ public ClassNotFoundException(String string, Throwable exception)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `ClassNotFoundException()`：详细消息为 `null`，`getCause()` 与 `getException()` 都返回 `null`。
-- `ClassNotFoundException(String)`：详细消息通过 `getMessage()` 读取，`getCause()` 与 `getException()` 仍为 `null`。
-- `ClassNotFoundException(String, Throwable)`：详细消息是第一个参数，第二个参数存入私有字段，`getException()` 与 `getCause()` 都返回这同一个对象；传 `null` 则两者都返回 `null`。
-- 三个构造器都在内部把 `Throwable` 的 cause 字段设成了 `null`，因此之后再调用 `initCause` 会抛 `IllegalStateException`（提示无法覆盖已有的 cause）。需要附带底层异常时，应该通过带 `Throwable` 的构造器传入，而不是事后 `initCause`。
 
 ## 示例
 

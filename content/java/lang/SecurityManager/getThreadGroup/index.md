@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#getThreadGroup
 
 # getThreadGroup()
 
-`SecurityManager.getThreadGroup` 返回“此刻创建的新线程应当实例化到哪个线程组”。默认实现返回当前线程所在的线程组；具体的 `SecurityManager` 子类可以重写它，按安全策略为新线程指定合适的线程组。
-
 ```java
 public ThreadGroup getThreadGroup()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.getThreadGroup` 返回“此刻创建的新线程应当实例化到哪个线程组”。默认实现返回当前线程所在的线程组；具体的 `SecurityManager` 子类可以重写它，按安全策略为新线程指定合适的线程组。
 
 ## 返回值
 

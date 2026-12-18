@@ -5,12 +5,14 @@ compat: java.util.Timer#scheduleAtFixedRate
 
 # scheduleAtFixedRate()
 
-`scheduleAtFixedRate` 安排一个 `TimerTask` 按**固定速率**（fixed-rate）重复执行：从指定时刻或延迟之后开始，之后每隔约 `period` 毫秒执行一次。
-
 ```java
 public void scheduleAtFixedRate(java.util.TimerTask task, java.util.Date firstTime, long period)
 public void scheduleAtFixedRate(java.util.TimerTask task, long delay, long period)
 ```
+
+## 描述
+
+`scheduleAtFixedRate` 安排一个 `TimerTask` 按**固定速率**（fixed-rate）重复执行：从指定时刻或延迟之后开始，之后每隔约 `period` 毫秒执行一次。
 
 固定速率执行中，每次执行都相对**初始执行的预定执行时间**排期。如果某次执行因任何原因（如垃圾回收或其他后台活动）被推迟，会有两次或更多次执行紧接着快速发生，以「追赶」进度；长期来看，执行频率恰好等于指定周期的倒数（假设 `Object.wait(long)` 依赖的系统时钟准确）。如果预定的首次执行时间已经过去，错过的那几次执行会被安排为立即补执行。
 

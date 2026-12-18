@@ -5,15 +5,6 @@ compat: java.util.Date#constructors
 
 # Date(...)
 
-`Date` 共有 6 个构造器，用来得到一个表示特定时间点、精确到毫秒的 `Date` 对象：
-
-- `Date()`：表示分配该对象时的当前时刻，精确到最近的毫秒。
-- `Date(long)`：表示自基准时刻（称为 epoch，即 1970 年 1 月 1 日 00:00:00 GMT）起指定的毫秒数；可以是负数，表示 epoch 之前的时间。
-- `Date(int, int, int)`：表示本地时区中由年、月、日指定的那一天开始处的午夜（00:00:00.000）。
-- `Date(int, int, int, int, int)`：表示本地时区中指定那一分钟开始处的时刻（秒和毫秒为 0）。
-- `Date(int, int, int, int, int, int)`：表示本地时区中指定那一秒开始处的时刻（毫秒为 0）。
-- `Date(String)`：表示字符串 `string` 所指的日期和时间，解释规则与 `Date.parse(String)` 相同。
-
 ```java
 public Date()
 public Date(String string)
@@ -22,6 +13,17 @@ public Date(int year, int month, int date, int hours, int minutes)
 public Date(int year, int month, int date, int hours, int minutes, int seconds)
 public Date(long date)
 ```
+
+## 描述
+
+`Date` 共有 6 个构造器，用来得到一个表示特定时间点、精确到毫秒的 `Date` 对象：
+
+- `Date()`：表示分配该对象时的当前时刻，精确到最近的毫秒。
+- `Date(long)`：表示自基准时刻（称为 epoch，即 1970 年 1 月 1 日 00:00:00 GMT）起指定的毫秒数；可以是负数，表示 epoch 之前的时间。
+- `Date(int, int, int)`：表示本地时区中由年、月、日指定的那一天开始处的午夜（00:00:00.000）。
+- `Date(int, int, int, int, int)`：表示本地时区中指定那一分钟开始处的时刻（秒和毫秒为 0）。
+- `Date(int, int, int, int, int, int)`：表示本地时区中指定那一秒开始处的时刻（毫秒为 0）。
+- `Date(String)`：表示字符串 `string` 所指的日期和时间，解释规则与 `Date.parse(String)` 相同。
 
 接收年月日字段的几个构造器和接收字符串的构造器都已废弃。字段换算官方建议改用 `Calendar.set(year + 1900, month, date, ...)` 或 `GregorianCalendar` 构造器，字符串解析改用 `DateFormat.parse(String)`；新代码更适合使用 `java.time` 包里的不可变时间类型。
 

@@ -5,11 +5,13 @@ compat: java.util.Spliterators#emptyDoubleSpliterator
 
 # emptyDoubleSpliterator()
 
-`Spliterators` 的 **`emptyDoubleSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfDouble`。
-
 ```java
 public static Spliterator.OfDouble emptyDoubleSpliterator()
 ```
+
+## 描述
+
+`Spliterators` 的 **`emptyDoubleSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfDouble`。
 
 它返回的是 `double` 基本类型特化的空 spliterator，可以直接与 `DoubleConsumer` 或 `PrimitiveIterator.OfDouble` 配合使用，不需要装箱。
 

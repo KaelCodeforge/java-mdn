@@ -5,11 +5,13 @@ compat: java.lang.Double#byteValue
 
 # byteValue()
 
-把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `byte`。转换规则同 `(byte) value`：先把 `double` 向零舍入成整数，再取低 8 位。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `byte`。转换规则同 `(byte) value`：先把 `double` 向零舍入成整数，再取低 8 位。
 
 因为多了一步 `int` 到 `byte` 的截断，小数部分被丢弃之后还会按 8 位补码回绕：`200.0` 转成 `byte` 是 `-56`；`NaN` 先转成 `int` 的 `0`，结果也是 `0`；正无穷先变成 `Integer.MAX_VALUE`，取低 8 位得到 `-1`。需要保留更大范围时用 `intValue()`、`longValue()` 或 `doubleValue()`。
 

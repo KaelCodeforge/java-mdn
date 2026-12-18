@@ -5,11 +5,13 @@ compat: java.lang.ProcessHandle#supportsNormalTermination
 
 # supportsNormalTermination()
 
-`ProcessHandle` 的 **`supportsNormalTermination`** 判断该实现中的 `destroy` 是否会对进程执行「正常终止」。
-
 ```java
 public abstract boolean supportsNormalTermination()
 ```
+
+## 描述
+
+`ProcessHandle` 的 **`supportsNormalTermination`** 判断该实现中的 `destroy` 是否会对进程执行「正常终止」。
 
 ## 返回值
 

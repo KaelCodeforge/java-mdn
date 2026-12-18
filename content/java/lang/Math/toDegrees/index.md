@@ -5,11 +5,13 @@ compat: java.lang.Math#toDegrees
 
 # toDegrees()
 
-`Math.toDegrees(double)` 把以弧度计量的角度换算成近似等价的、以度计量的角度。
-
 ```java
 public static double toDegrees(double angleRadians)
 ```
+
+## 描述
+
+`Math.toDegrees(double)` 把以弧度计量的角度换算成近似等价的、以度计量的角度。
 
 从弧度到度的换算通常是不精确的：不要指望 `Math.cos(Math.toRadians(90.0))` 恰好等于 `0.0`。需要比较时留出误差范围，或改用 `Math.toDegrees` / `Math.toRadians` 的方向判断。
 

@@ -5,11 +5,13 @@ compat: java.lang.StackWalker#forEach
 
 # forEach()
 
-对当前线程栈帧流中的每个 `StackFrame` 执行指定动作，从调用本方法的栈顶帧开始，自顶向下遍历到栈底。
-
 ```java
 public void forEach(java.util.function.Consumer<? super java.lang.StackWalker.StackFrame> action)
 ```
+
+## 描述
+
+对当前线程栈帧流中的每个 `StackFrame` 执行指定动作，从调用本方法的栈顶帧开始，自顶向下遍历到栈底。
 
 它等价于调用 `walk(s -> { s.forEach(action); return null; })`：不返回值，只把每一帧交给回调。回调拿到的 `StackFrame` 仍然受该 `StackWalker` 的 `Option` 配置影响（例如未开启反射帧时看不到反射帧，未开启 `RETAIN_CLASS_REFERENCE` 时不能从帧上取 `Class`）。
 

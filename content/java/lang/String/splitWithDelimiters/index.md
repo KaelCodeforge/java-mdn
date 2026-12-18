@@ -5,24 +5,13 @@ compat: java.lang.String#splitWithDelimiters
 
 # splitWithDelimiters()
 
-`String` 的 **`splitWithDelimiters(String regex, int limit)`** 按正则拆字符串，但把**分隔符本身也留下**：返回「片段、分隔符、片段、分隔符……」交替排列的数组。
-
 ```java
 public String[] splitWithDelimiters(String regex, int limit)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>regex</code></dt>
-<dd>分隔符正则。不能为 <code>null</code>，写错（如 <code>"["</code>）抛 <code>PatternSyntaxException</code>。</dd>
-<dt><code>limit</code></dt>
-<dd>正数限制片段数，<code>0</code> 丢弃尾部空片段，负数保留尾部空片段——与 <code>split</code> 相同的约定。</dd>
-</dl>
-
-## 返回值
-
-`String[]`：下标 `0`、`2`、`4`…… 是片段，`1`、`3`、`5`…… 是对应的分隔符原文。没有匹配时分隔符不存在，数组只有原串一个元素。
+`String` 的 **`splitWithDelimiters(String regex, int limit)`** 按正则拆字符串，但把**分隔符本身也留下**：返回「片段、分隔符、片段、分隔符……」交替排列的数组。
 
 `limit` 的语义和 `split` 相同，但数组长度要注意：
 
@@ -36,6 +25,19 @@ public String[] splitWithDelimiters(String regex, int limit)
 一般数组长度是 `2n - 1`（`n` 是片段数，末尾是片段）。但因为 `limit == 0` 会丢掉尾部空片段，数组可能以分隔符结尾：`"a,b,,".splitWithDelimiters(",", 0)` 长度 6、末位是 `","`；同一输入给 `-1` 才是长度 7 的完整交替。要保留末尾空串就显式传 `-1`。
 
 其余行为与 `split` 一样：没有匹配返回长度 1 的数组，空串返回 `[""]`，`regex` 为 `null` 抛 `NullPointerException`。两者的差别只在于——`split` 把分隔符扔了，想还原就得回头猜原文。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>regex</code></dt>
+<dd>分隔符正则。不能为 <code>null</code>，写错（如 <code>"["</code>）抛 <code>PatternSyntaxException</code>。</dd>
+<dt><code>limit</code></dt>
+<dd>正数限制片段数，<code>0</code> 丢弃尾部空片段，负数保留尾部空片段——与 <code>split</code> 相同的约定。</dd>
+</dl>
+
+## 返回值
+
+`String[]`：下标 `0`、`2`、`4`…… 是片段，`1`、`3`、`5`…… 是对应的分隔符原文。没有匹配时分隔符不存在，数组只有原串一个元素。
 
 ## 示例
 

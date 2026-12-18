@@ -5,17 +5,19 @@ compat: java.lang.Object#toString
 
 # toString()
 
-返回对象的字符串表示。`Object` 的默认格式是 `类名@身份哈希的十六进制`，如 `java.lang.Object@1b6d3586`；覆写它主要是给人看日志、调试器、错误消息。
-
 ```java
 public String toString()
 ```
 
+## 描述
+
+返回对象的字符串表示。`Object` 的默认格式是 `类名@身份哈希的十六进制`，如 `java.lang.Object@1b6d3586`；覆写它主要是给人看日志、调试器、错误消息。
+
+`println` 与字符串拼接遇到对象会自动调它，所以覆写一次到处受益：
+
 ## 返回值
 
 非 `null` 的字符串，默认格式是 `类名@十六进制身份哈希`；原始 `Object.toString()` 从不抛异常。
-
-`println` 与字符串拼接遇到对象会自动调它，所以覆写一次到处受益：
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#toGenericString
 
 # toGenericString()
 
-`Class` 的 `toGenericString` 返回描述当前类型的字符串，比 `toString()` 多出**修饰符**和**类型参数**。格式依次是：按规范顺序排列的类型修饰符、类型种类（基本类型没有这一段，其余是 `class`、`enum`、`interface` 或 `@interface`）、类型名，以及尖括号包裹、逗号分隔的类型参数列表（没有类型参数就省略）。
-
 ```java
 public String toGenericString()
 ```
+
+## 描述
+
+`Class` 的 `toGenericString` 返回描述当前类型的字符串，比 `toString()` 多出**修饰符**和**类型参数**。格式依次是：按规范顺序排列的类型修饰符、类型种类（基本类型没有这一段，其余是 `class`、`enum`、`interface` 或 `@interface`）、类型名，以及尖括号包裹、逗号分隔的类型参数列表（没有类型参数就省略）。
 
 ## 返回值
 

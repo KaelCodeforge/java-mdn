@@ -5,11 +5,13 @@ compat: java.util.Calendar#compareTo
 
 # compareTo()
 
-比较两个 `Calendar` 对象表示的时间值（距纪元的毫秒偏移）。该方法只比较时间先后，不比较时区、宽松模式或一周起始日等日历参数；若需要连同这些参数一起比较，请使用 `equals`。
-
 ```java
 public int compareTo(java.util.Calendar anotherCalendar)
 ```
+
+## 描述
+
+比较两个 `Calendar` 对象表示的时间值（距纪元的毫秒偏移）。该方法只比较时间先后，不比较时区、宽松模式或一周起始日等日历参数；若需要连同这些参数一起比较，请使用 `equals`。
 
 ## 参数
 

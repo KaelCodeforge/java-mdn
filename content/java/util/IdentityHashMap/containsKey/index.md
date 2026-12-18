@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#containsKey
 
 # containsKey()
 
-判断指定的对象引用是否是这个 identity hash map 中的键。键按引用相等判断，内容相等但引用不同的对象不算命中。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+判断指定的对象引用是否是这个 identity hash map 中的键。键按引用相等判断，内容相等但引用不同的对象不算命中。
 
 ## 参数
 

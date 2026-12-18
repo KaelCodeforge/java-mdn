@@ -5,11 +5,13 @@ compat: java.util.BitSet#xor
 
 # xor()
 
-`BitSet` 的 **`xor`** 对当前位集和参数位集做逻辑**异或**，并把结果直接写回当前位集（原地修改）。运算后某一位为 `true` 当且仅当它原来在两个位集中**恰好有一个**是 `true`：原本为 `true` 且参数中为 `false`，或原本为 `false` 且参数中为 `true`。
-
 ```java
 public void xor(java.util.BitSet set)
 ```
+
+## 描述
+
+`BitSet` 的 **`xor`** 对当前位集和参数位集做逻辑**异或**，并把结果直接写回当前位集（原地修改）。运算后某一位为 `true` 当且仅当它原来在两个位集中**恰好有一个**是 `true`：原本为 `true` 且参数中为 `false`，或原本为 `false` 且参数中为 `true`。
 
 它等价于「对两个集合取对称差」：交集里的位被清除，只在一边出现的位被置上。结果写回当前位集对象本身，引用不变；参数 `set` 不会被修改。和自己异或（`a.xor(a)`）会把所有位清空；如果按位与/或运算，见 {{Jref java.util.BitSet#and}} 和 {{Jref java.util.BitSet#or}}。
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#remove
 
 # remove()
 
-删除集合中与指定元素相等的**一个**元素。`AbstractCollection` 的默认实现遍历本集合查找该元素，找到后调用迭代器的 `remove` 方法把它删掉。
-
 ```java
 public boolean remove(Object object)
 ```
+
+## 描述
+
+删除集合中与指定元素相等的**一个**元素。`AbstractCollection` 的默认实现遍历本集合查找该元素，找到后调用迭代器的 `remove` 方法把它删掉。
 
 相等判断的约定与 `contains` 一致：存在元素 `e` 使得 `object == null ? e == null : object.equals(e)`。默认实现对 `null` 做了特判，参数为 `null` 时用 `==` 找到第一个 `null` 元素。找到第一个匹配项后立即调用 `it.remove()` 并返回 `true`，不会继续删除后面的重复元素。
 

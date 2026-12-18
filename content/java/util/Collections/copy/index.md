@@ -5,11 +5,13 @@ compat: java.util.Collections#copy
 
 # copy()
 
-`Collections.copy` 把一个列表的**全部元素**复制到另一个列表里：复制完成后，每个元素在目标列表中的下标与它在源列表中的下标一致。目标列表必须至少和源列表一样长；如果目标更长，超出源列表长度的尾部元素保持不变。运行时间为线性时间。
-
 ```java
 public static void copy(java.util.List<? super T> destination, java.util.List<? extends T> source)
 ```
+
+## 描述
+
+`Collections.copy` 把一个列表的**全部元素**复制到另一个列表里：复制完成后，每个元素在目标列表中的下标与它在源列表中的下标一致。目标列表必须至少和源列表一样长；如果目标更长，超出源列表长度的尾部元素保持不变。运行时间为线性时间。
 
 ## 参数
 

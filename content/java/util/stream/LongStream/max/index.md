@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#max
 
 # max()
 
-`max` 返回描述本流最大元素的 `OptionalLong`；如果流为空则返回空的 `OptionalLong`。它是终结操作，也是归约的特例，等价于 `reduce(Long::max)`。
-
 ```java
 public abstract OptionalLong max()
 ```
+
+## 描述
+
+`max` 返回描述本流最大元素的 `OptionalLong`；如果流为空则返回空的 `OptionalLong`。它是终结操作，也是归约的特例，等价于 `reduce(Long::max)`。
 
 ## 返回值
 

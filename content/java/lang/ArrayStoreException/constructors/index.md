@@ -5,12 +5,19 @@ compat: java.lang.ArrayStoreException#constructors
 
 # ArrayStoreException(...)
 
-`ArrayStoreException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public ArrayStoreException()
 public ArrayStoreException(String string)
 ```
+
+## 描述
+
+`ArrayStoreException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 虚拟机在数组存储类型不符时会自动创建并抛出该异常；也可以在自定义的数组检查逻辑中用这两个构造器主动创建。
+- 两个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public ArrayStoreException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 虚拟机在数组存储类型不符时会自动创建并抛出该异常；也可以在自定义的数组检查逻辑中用这两个构造器主动创建。
-- 两个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常。
 
 ## 示例
 

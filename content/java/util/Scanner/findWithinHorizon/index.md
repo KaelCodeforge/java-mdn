@@ -5,12 +5,14 @@ compat: java.util.Scanner#findWithinHorizon
 
 # findWithinHorizon()
 
-`Scanner` 的 **`findWithinHorizon`** 忽略分隔符，从当前位置起在指定范围内查找指定模式的第一次出现。
-
 ```java
 public String findWithinHorizon(java.util.regex.Pattern pattern, int horizon)
 public String findWithinHorizon(String pattern, int horizon)
 ```
+
+## 描述
+
+`Scanner` 的 **`findWithinHorizon`** 忽略分隔符，从当前位置起在指定范围内查找指定模式的第一次出现。
 
 在找到模式时，扫描器越过匹配到的输入并返回匹配到的字符串；没找到时返回 `null`，位置保持不变，方法可能阻塞等待输入。扫描器最多只向后检查 `horizon` 个码点，匹配可能被这个范围截断；它把范围当作透明、非锚定的边界处理。`horizon` 为 `0` 时忽略范围限制，会一直搜索，因此可能缓冲全部输入；为负数时抛 `IllegalArgumentException`。传入字符串的重载等价于用同一范围编译该模式后调用。
 

@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#offer
 
 # offer()
 
-`PriorityQueue` 的 **`offer`** 把指定元素插入优先队列，插入后维护堆序并返回 `true`；它的行为与 `add` 完全相同。
-
 ```java
 public boolean offer(E element)
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`offer`** 把指定元素插入优先队列，插入后维护堆序并返回 `true`；它的行为与 `add` 完全相同。
 
 因为优先队列是无界的，合法元素的插入不会失败，所以返回值总是 `true`。新元素会沿着堆向上调整到合适的位置，使队首仍是最小元素。
 

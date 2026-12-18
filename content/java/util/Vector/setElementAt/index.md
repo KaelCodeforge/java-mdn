@@ -5,11 +5,13 @@ compat: java.util.Vector#setElementAt
 
 # setElementAt()
 
-把 `Vector` 指定下标处的元素设置为指定对象，原有元素被丢弃。
-
 ```java
 public void setElementAt(E object, int index)
 ```
+
+## 描述
+
+把 `Vector` 指定下标处的元素设置为指定对象，原有元素被丢弃。
 
 `index` 必须大于等于 `0` 且小于当前 `size()`。它与 `set(int, E)` 功能相同，但参数顺序相反（对象在前、下标在后），并且不返回旧值。若想拿到被替换掉的元素，应使用 `set`。
 

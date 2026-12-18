@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#contains
 
 # contains()
 
-`PriorityQueue` 的 **`contains`** 判断队列是否包含指定元素：当且仅当队列中存在至少一个元素 `e` 使得 `o.equals(e)` 时返回 `true`。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`contains`** 判断队列是否包含指定元素：当且仅当队列中存在至少一个元素 `e` 使得 `o.equals(e)` 时返回 `true`。
 
 判断基于 `equals` 而不是排序规则，因此它会线性扫描底层数组中的元素，时间复杂度为 `O(n)`。
 

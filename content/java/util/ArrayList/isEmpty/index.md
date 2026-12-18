@@ -5,22 +5,17 @@ compat: java.util.ArrayList#isEmpty
 
 # isEmpty()
 
-`ArrayList` 的 **`isEmpty`** 告诉你列表里有没有元素，等价于 `size() == 0`，读起来更清楚。
-
 ```java
 public boolean isEmpty()
 ```
 
+## 描述
+
+`ArrayList` 的 **`isEmpty`** 告诉你列表里有没有元素，等价于 `size() == 0`，读起来更清楚。
+
 判断一个列表空不空时，`isEmpty()` 比 `size() == 0` 更好：一眼看出意图，而且对 `LinkedList` 这种 `size()` 可能要数的实现来说更省事（`ArrayList` 两者完全等价）。
 
-## 返回值
-
-| 情况 | 返回值 |
-|---|---|
-| `size() == 0` | `true` |
-| 至少一个元素 | `false` |
-
-## 别用 `null` 判断代替它
+### 别用 `null` 判断代替它
 
 ```java
 List<String> list = ...;
@@ -30,6 +25,13 @@ if (list != null && !list.isEmpty()) {   // 正确：先判 null 再判空
 ```
 
 `list != null` 只说明「这个变量指向某个列表」，不代表列表里有东西。反过来，`isEmpty()` 为 `true` 的列表是**正常的空列表**，不是 `null`——这两件事在 Java 里完全不同，空列表调用任何方法都安全。
+
+## 返回值
+
+| 情况 | 返回值 |
+|---|---|
+| `size() == 0` | `true` |
+| 至少一个元素 | `false` |
 
 ## 示例
 

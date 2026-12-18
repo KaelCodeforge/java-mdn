@@ -5,11 +5,13 @@ compat: java.util.TimeZone#hasSameRules
 
 # hasSameRules()
 
-`TimeZone` 的 **`hasSameRules`** 判断当前时区与另一个时区是否有相同的规则和偏移：也就是说，两者最多只有 ID 不同。
-
 ```java
 public boolean hasSameRules(java.util.TimeZone other)
 ```
+
+## 描述
+
+`TimeZone` 的 **`hasSameRules`** 判断当前时区与另一个时区是否有相同的规则和偏移：也就是说，两者最多只有 ID 不同。
 
 默认实现比较原始偏移和是否使用夏令时（`getRawOffset()` 与 `useDaylightTime()`）。内置的规则实现还会比较完整的夏令时规则历史，因此即使两个时区当前的原始偏移和"是否使用夏令时"看起来相同，只要规则来源不同也可能返回 `false`；而要判断同一时区只改了 ID 的情况，结果通常是 `true`。
 

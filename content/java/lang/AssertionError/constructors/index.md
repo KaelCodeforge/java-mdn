@@ -5,8 +5,6 @@ compat: java.lang.AssertionError#constructors
 
 # AssertionError(...)
 
-`AssertionError` 的构造器重载组，共 9 个：无参构造器不带详细消息；`Object` 与六个基本类型 `boolean`、`char`、`int`、`long`、`float`、`double` 的单参数构造器把实参转换成字符串作为详细消息；`(String, Throwable)` 同时指定详细消息与根因。
-
 ```java
 public AssertionError()
 public AssertionError(Object detailMessage)
@@ -18,6 +16,16 @@ public AssertionError(float detailMessage)
 public AssertionError(int detailMessage)
 public AssertionError(long detailMessage)
 ```
+
+## 描述
+
+`AssertionError` 的构造器重载组，共 9 个：无参构造器不带详细消息；`Object` 与六个基本类型 `boolean`、`char`、`int`、`long`、`float`、`double` 的单参数构造器把实参转换成字符串作为详细消息；`(String, Throwable)` 同时指定详细消息与根因。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(Object detailMessage)`：详细消息取该对象的字符串转换结果。如果对象是 `Throwable` 的实例，它还会成为新错误的 cause，可以通过 `getCause()` 读取。
+- `(boolean)`、`(char)`、`(int)`、`(long)`、`(float)`、`(double)`：把基本类型实参转换成字符串作为详细消息，分别使用 `String.valueOf` 对应重载的转换结果。
+- `(String message, Throwable cause)`：同时指定详细消息与 cause，两者都允许为 `null`。注意 cause 自带的详细消息**不会**自动并入本错误的详细消息。
+- 九个构造器创建的对象都继承自 `Error`，属于非受检错误。
 
 ## 参数
 
@@ -33,14 +41,6 @@ public AssertionError(long detailMessage)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(Object detailMessage)`：详细消息取该对象的字符串转换结果。如果对象是 `Throwable` 的实例，它还会成为新错误的 cause，可以通过 `getCause()` 读取。
-- `(boolean)`、`(char)`、`(int)`、`(long)`、`(float)`、`(double)`：把基本类型实参转换成字符串作为详细消息，分别使用 `String.valueOf` 对应重载的转换结果。
-- `(String message, Throwable cause)`：同时指定详细消息与 cause，两者都允许为 `null`。注意 cause 自带的详细消息**不会**自动并入本错误的详细消息。
-- 九个构造器创建的对象都继承自 `Error`，属于非受检错误。
 
 ## 示例
 

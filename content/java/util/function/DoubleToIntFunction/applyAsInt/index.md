@@ -5,13 +5,15 @@ compat: java.util.function.DoubleToIntFunction#applyAsInt
 
 # applyAsInt()
 
-对给定的 `double` 参数应用这个函数，返回 `int` 结果。
-
-`applyAsInt` 是 `DoubleToIntFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> (int) value` 就是在实现这个方法。
-
 ```java
 public abstract int applyAsInt(double value)
 ```
+
+## 描述
+
+对给定的 `double` 参数应用这个函数，返回 `int` 结果。
+
+`applyAsInt` 是 `DoubleToIntFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> (int) value` 就是在实现这个方法。
 
 ## 参数
 

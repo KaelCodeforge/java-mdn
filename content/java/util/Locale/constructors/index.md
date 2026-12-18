@@ -5,13 +5,15 @@ compat: java.util.Locale#constructors
 
 # Locale(...)
 
-`Locale` 的三个公开构造器用**语言**、**国家（地区）**和可选的**变体**创建区域对象。构造器会把语言值规范化为小写、国家值规范化为大写，但**不指定** script 和扩展；需要表达文字、扩展或需要严格校验 BCP 47 语法时，用 {{Jref java.util.Locale#Builder}} 或 {{Jref java.util.Locale#forLanguageTag}}。
-
 ```java
 public Locale(String language)
 public Locale(String language, String country)
 public Locale(String language, String country, String variant)
 ```
+
+## 描述
+
+`Locale` 的三个公开构造器用**语言**、**国家（地区）**和可选的**变体**创建区域对象。构造器会把语言值规范化为小写、国家值规范化为大写，但**不指定** script 和扩展；需要表达文字、扩展或需要严格校验 BCP 47 语法时，用 {{Jref java.util.Locale#Builder}} 或 {{Jref java.util.Locale#forLanguageTag}}。
 
 - 单参数重载：只指定语言，国家与变体都是空字符串。
 - 双参数重载：指定语言和国家，变体为空字符串。

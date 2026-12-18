@@ -5,11 +5,13 @@ compat: java.lang.Integer#lowestOneBit
 
 # lowestOneBit()
 
-静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `value & -value`（补码性质：`-value` 是 `value` 按位取反加一）。`0` 得 `0`。
-
 ```java
 public static int lowestOneBit(int value)
 ```
+
+## 描述
+
+静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `value & -value`（补码性质：`-value` 是 `value` 按位取反加一）。`0` 得 `0`。
 
 ## 返回值
 

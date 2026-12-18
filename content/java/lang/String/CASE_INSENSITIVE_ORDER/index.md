@@ -5,11 +5,13 @@ compat: java.lang.String#CASE_INSENSITIVE_ORDER
 
 # CASE_INSENSITIVE_ORDER
 
-`String` 的 **`CASE_INSENSITIVE_ORDER`** 字段是一个**不区分大小写**的 `Comparator<String>`，比较规则等价于 {{Jref java.lang.String#compareToIgnoreCase}}。
-
 ```java
 public static final Comparator<String> CASE_INSENSITIVE_ORDER
 ```
+
+## 描述
+
+`String` 的 **`CASE_INSENSITIVE_ORDER`** 字段是一个**不区分大小写**的 `Comparator<String>`，比较规则等价于 {{Jref java.lang.String#compareToIgnoreCase}}。
 
 **字段值：全 JVM 唯一的那个比较器**
 

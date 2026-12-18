@@ -5,11 +5,13 @@ compat: java.util.Locale#FRANCE
 
 # FRANCE
 
-`Locale.FRANCE` 是表示法国的区域常量，相当于 `new Locale("fr", "FR")`：语言为 `fr`，国家为 `FR`，`toString()` 得到 `fr_FR`。
-
 ```java
 public static final Locale FRANCE
 ```
+
+## 描述
+
+`Locale.FRANCE` 是表示法国的区域常量，相当于 `new Locale("fr", "FR")`：语言为 `fr`，国家为 `FR`，`toString()` 得到 `fr_FR`。
 
 它是“国家”类常量：同时指定了语言和国家。只指定法语语言时用 {{Jref java.util.Locale#FRENCH}}。
 

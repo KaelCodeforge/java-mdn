@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#removeAll
 
 # removeAll()
 
-删除本集合中**也包含在指定集合里**的全部元素。`AbstractCollection` 的默认实现遍历本集合，对迭代器返回的每个元素检查它是否在参数集合中，若在则调用迭代器的 `remove` 方法删除。
-
 ```java
 public boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+删除本集合中**也包含在指定集合里**的全部元素。`AbstractCollection` 的默认实现遍历本集合，对迭代器返回的每个元素检查它是否在参数集合中，若在则调用迭代器的 `remove` 方法删除。
 
 调用返回后，本集合与参数集合不再有公共元素。实现上会先调用 `Objects.requireNonNull(collection)`，所以参数为 `null` 时即使本集合为空也会立刻抛 `NullPointerException`。
 

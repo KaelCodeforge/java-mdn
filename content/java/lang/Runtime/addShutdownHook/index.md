@@ -5,11 +5,13 @@ compat: java.lang.Runtime#addShutdownHook
 
 # addShutdownHook()
 
-`Runtime` 的 **`addShutdownHook(Thread)`** 注册一个虚拟机关闭钩子：当 JVM 开始关闭时，所有已注册的钩子线程会被启动并并发执行。
-
 ```java
 public void addShutdownHook(Thread hook)
 ```
+
+## 描述
+
+`Runtime` 的 **`addShutdownHook(Thread)`** 注册一个虚拟机关闭钩子：当 JVM 开始关闭时，所有已注册的钩子线程会被启动并并发执行。
 
 JVM 会在两种情况下关闭：程序正常退出（最后一个非守护线程结束，或调用了 `exit` / `System.exit`），或者虚拟机收到外部终止（如用户按下 `^C`、系统注销或关机）。所谓关闭钩子，就是一个**已初始化但尚未启动**的 `Thread`。关闭序列开始时，JVM 会以不保证的顺序启动所有已注册的钩子，等它们全部结束后再运行未执行的 finalizer（如果启用了退出时终结），最后停机。
 

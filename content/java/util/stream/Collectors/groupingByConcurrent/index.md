@@ -5,17 +5,25 @@ compat: java.util.stream.Collectors#groupingByConcurrent
 
 # groupingByConcurrent()
 
+```java
+public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier)
+public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier, java.util.stream.Collector<? super T, A, D> downstream)
+public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier, java.util.function.Supplier<M> mapFactory, java.util.stream.Collector<? super T, A, D> downstream)
+```
+
+## 描述
+
 `Collectors` 的 **`groupingByConcurrent`** 返回一个**并发且无序**的分组收集器，按分类函数分组并把结果放进 `ConcurrentMap`，共 3 个重载：
 
 - `groupingByConcurrent(classifier)`：按 `classifier` 分组，得到 `ConcurrentMap<K, List<T>>`。
 - `groupingByConcurrent(classifier, downstream)`：分组后对每组用 `downstream` 归约，得到 `ConcurrentMap<K, D>`。
 - `groupingByConcurrent(classifier, mapFactory, downstream)`：用 `mapFactory` 创建结果用的并发映射，例如 `ConcurrentSkipListMap::new` 让键按顺序排列。
 
-```java
-public static Collector<T, ?, ConcurrentMap<K, List<T>>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier)
-public static Collector<T, ?, ConcurrentMap<K, D>> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier, java.util.stream.Collector<? super T, A, D> downstream)
-public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Function<? super T, ? extends K> classifier, java.util.function.Supplier<M> mapFactory, java.util.stream.Collector<? super T, A, D> downstream)
-```
+并行流下，并发收集器可以让多个分片直接把元素写入同一个 `ConcurrentHashMap`，不需要再合并各分片的映射；代价是结果不保留元素的遇到顺序。若需要稳定的顺序，可用三参数重载传入 `ConcurrentSkipListMap::new`（按自然顺序排列键），或在收集完成后自行排序。
+
+与 {{Jref java.util.stream.Collectors#groupingBy}} 一样，`classifier` 必须为每个元素返回非 `null` 的键。
+
+对返回的 `Map` 与 `List` 的具体类型、可变性、可序列化性不作保证，对返回的 `List` 的线程安全性也不作保证。单参数形式使用 `ConcurrentHashMap`，因此键不能为 `null`。
 
 ## 参数
 
@@ -35,14 +43,6 @@ public static Collector<T, ?, M> groupingByConcurrent(java.util.function.Functio
 - 单参数重载返回 `Collector<T, ?, ConcurrentMap<K, List<T>>>`，等价于 `groupingByConcurrent(classifier, toList())`。
 - 双参数重载返回 `Collector<T, ?, ConcurrentMap<K, D>>`，默认用 `ConcurrentHashMap`。
 - 三参数重载返回 `Collector<T, ?, M>`，其中 `M extends ConcurrentMap<K, D>`，具体类型由 `mapFactory` 决定。
-
-对返回的 `Map` 与 `List` 的具体类型、可变性、可序列化性不作保证，对返回的 `List` 的线程安全性也不作保证。单参数形式使用 `ConcurrentHashMap`，因此键不能为 `null`。
-
-## 说明
-
-并行流下，并发收集器可以让多个分片直接把元素写入同一个 `ConcurrentHashMap`，不需要再合并各分片的映射；代价是结果不保留元素的遇到顺序。若需要稳定的顺序，可用三参数重载传入 `ConcurrentSkipListMap::new`（按自然顺序排列键），或在收集完成后自行排序。
-
-与 {{Jref java.util.stream.Collectors#groupingBy}} 一样，`classifier` 必须为每个元素返回非 `null` 的键。
 
 ## 异常
 

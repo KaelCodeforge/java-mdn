@@ -5,12 +5,14 @@ compat: java.util.TimeZone#getTimeZone
 
 # getTimeZone()
 
-`TimeZone` 的 **`getTimeZone`** 是静态工厂方法，按 ID 或 `ZoneId` 获取对应的 `TimeZone` 对象。
-
 ```java
 public static TimeZone getTimeZone(String date)
 public static TimeZone getTimeZone(java.time.ZoneId zoneId)
 ```
+
+## 描述
+
+`TimeZone` 的 **`getTimeZone`** 是静态工厂方法，按 ID 或 `ZoneId` 获取对应的 `TimeZone` 对象。
 
 `String` 重载可以接收：
 
@@ -20,7 +22,7 @@ public static TimeZone getTimeZone(java.time.ZoneId zoneId)
 
 如果传入的字符串不符合语法或无法识别，方法不会抛异常，而是返回 GMT 时区。
 
-`ZoneId` 重载从 `zoneId.getId()` 取 ID 再委托给 `String` 重载；以 `+` 或 `-` 开头的偏移量 ID 会补上 `GMT` 前缀，纯 `"Z"` 会转换为 `"UTC"`。
+`ZoneId` 重载从 `zoneId.getId()` 取 ID 再委托给 `String` 重载；以 `+` 或 `-` 开头的偏移量 ID 会补上 `GMT` 前缀，纯 `"Z"` 会转换为 `"UTC"`。返回对象是从时区数据库构造出来的实例，修改前建议先克隆。
 
 ## 参数
 
@@ -33,7 +35,7 @@ public static TimeZone getTimeZone(java.time.ZoneId zoneId)
 
 ## 返回值
 
-返回 `TimeZone`，即对应的时区对象。无法识别的 ID 返回 GMT 时区。返回对象是从时区数据库构造出来的实例，修改前建议先克隆。
+返回 `TimeZone`，即对应的时区对象。无法识别的 ID 返回 GMT 时区。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableSet
 
 # unmodifiableSet()
 
-`Collections.unmodifiableSet` 返回指定集合（`Set`）的**不可修改视图**。它让模块可以把内部集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static Set<T> unmodifiableSet(java.util.Set<? extends T> set)
 ```
+
+## 描述
+
+`Collections.unmodifiableSet` 返回指定集合（`Set`）的**不可修改视图**。它让模块可以把内部集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层集合做的修改，会反映在返回的集合上。需要彻底只读时，不要保留原集合的可变引用。
 

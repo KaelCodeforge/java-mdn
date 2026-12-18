@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#entrySet
 
 # entrySet()
 
-返回这个 map 中映射的 `Set` 视图，集合中的每个元素都是**基于引用相等**的 `Map.Entry`。该集合由 map 支撑，所以对 map 的修改会反映到集合上，反之亦然。在迭代集合的过程中修改 map，迭代结果未定义。集合支持删除元素（通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear`），相应地删除 map 中的映射；不支持 `add` 或 `addAll`。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+返回这个 map 中映射的 `Set` 视图，集合中的每个元素都是**基于引用相等**的 `Map.Entry`。该集合由 map 支撑，所以对 map 的修改会反映到集合上，反之亦然。在迭代集合的过程中修改 map，迭代结果未定义。集合支持删除元素（通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear`），相应地删除 map 中的映射；不支持 `add` 或 `addAll`。
 
 与背后的 map 一样，返回的 `Map.Entry` 对象以引用相等定义键和值的相等性，这影响条目的 `equals` 和 `hashCode`：条目 `e` 等于对象 `o`，当且仅当 `o` 也是 `Map.Entry` 且 `e.getKey() == o.getKey()`、`e.getValue() == o.getValue()`；与之配套，`hashCode` 返回 `System.identityHashCode(e.getKey()) ^ System.identityHashCode(e.getValue())`。
 

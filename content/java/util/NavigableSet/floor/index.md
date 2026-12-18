@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#floor
 
 # floor()
 
-`NavigableSet` 的 **`floor`** 返回集合中**小于或等于**给定元素的**最大**元素，也就是「不大于它的最近一个」；不存在这样的元素时返回 `null`。
-
-它与 {{Jref java.util.NavigableSet#lower}} 只在边界上不同：`floor(x)` 在集合里正好有 `x` 时返回 `x` 本身，`lower(x)` 则要求严格小于。
-
 ```java
 public abstract E floor(E element)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`floor`** 返回集合中**小于或等于**给定元素的**最大**元素，也就是「不大于它的最近一个」；不存在这样的元素时返回 `null`。
+
+它与 {{Jref java.util.NavigableSet#lower}} 只在边界上不同：`floor(x)` 在集合里正好有 `x` 时返回 `x` 本身，`lower(x)` 则要求严格小于。
 
 ## 参数
 

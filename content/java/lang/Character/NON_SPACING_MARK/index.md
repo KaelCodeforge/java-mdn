@@ -5,11 +5,13 @@ compat: java.lang.Character#NON_SPACING_MARK
 
 # NON_SPACING_MARK
 
-`Character` 的 **`NON_SPACING_MARK`** 常量是 Unicode 通用类别「非间距标记」（Nonspacing Mark）的类别值，固定为 `6`。
-
 ```java
 public static final byte NON_SPACING_MARK
 ```
+
+## 描述
+
+`Character` 的 **`NON_SPACING_MARK`** 常量是 Unicode 通用类别「非间距标记」（Nonspacing Mark）的类别值，固定为 `6`。
 
 ## 字段值
 

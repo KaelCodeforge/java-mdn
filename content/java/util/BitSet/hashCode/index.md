@@ -5,11 +5,13 @@ compat: java.util.BitSet#hashCode
 
 # hashCode()
 
-`BitSet` 的 **`hashCode`** 返回这个位集的哈希值。哈希值**只取决于哪些位被置为 `true`**，与位集的容量大小或内部存储布局无关；修改置位集合后哈希值也会变化。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`BitSet` 的 **`hashCode`** 返回这个位集的哈希值。哈希值**只取决于哪些位被置为 `true`**，与位集的容量大小或内部存储布局无关；修改置位集合后哈希值也会变化。
 
 哈希值按下面的公式计算：
 

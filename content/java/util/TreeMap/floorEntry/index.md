@@ -5,11 +5,15 @@ compat: java.util.TreeMap#floorEntry
 
 # floorEntry()
 
-`TreeMap` 的 **`floorEntry`** 返回与「小于或等于给定 key 的最大 key」关联的键值对；不存在这样的 key 时返回 `null`。
-
 ```java
 public Map.Entry<K, V> floorEntry(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`floorEntry`** 返回与「小于或等于给定 key 的最大 key」关联的键值对；不存在这样的 key 时返回 `null`。
+
+返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public Map.Entry<K, V> floorEntry(K key)
 ## 返回值
 
 返回一个 `Map.Entry<K, V>`：键为映射中小于或等于 `key` 的最大键；没有这样的键时返回 `null`。精确命中 `key` 时返回该键对应的条目。
-
-返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
 
 ## 异常
 

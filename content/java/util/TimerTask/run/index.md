@@ -5,11 +5,13 @@ compat: java.util.TimerTask#run
 
 # run()
 
-这个定时任务要执行的动作。`TimerTask` 是抽象类，子类必须实现 `run()` 来定义任务内容；任务被调度后，由 `Timer` 在它的后台线程中调用这个方法。
-
 ```java
 public abstract void run()
 ```
+
+## 描述
+
+这个定时任务要执行的动作。`TimerTask` 是抽象类，子类必须实现 `run()` 来定义任务内容；任务被调度后，由 `Timer` 在它的后台线程中调用这个方法。
 
 一次性任务到点后运行一次；重复任务按调度方式周期性重复调用。方法签名来自 `Runnable` 接口，所以一个 `TimerTask` 也可以直接当作 `Runnable` 交给线程或其他执行器（通常不这样做，定时语义由 `Timer` 负责）。
 

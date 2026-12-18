@@ -5,11 +5,13 @@ compat: java.util.LinkedList#clear
 
 # clear()
 
-`LinkedList.clear` 移除链表中的全部元素。方法返回后链表为空，`size()` 为 `0`；链表对象本身仍然可以继续使用。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`LinkedList.clear` 移除链表中的全部元素。方法返回后链表为空，`size()` 为 `0`；链表对象本身仍然可以继续使用。
 
 它清除的是链表持有的所有元素引用，而不是对元素对象做任何修改。如果链表本来就是空的，调用它是空操作。
 

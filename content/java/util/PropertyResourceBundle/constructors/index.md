@@ -5,12 +5,14 @@ compat: java.util.PropertyResourceBundle#constructors
 
 # PropertyResourceBundle(...)
 
-`PropertyResourceBundle` 有两个公开构造器，都是从一份 `.properties` 格式的输入创建资源包：一个接收 `InputStream`，一个接收 `Reader`。两者都会把属性文件读进内部的键值映射，之后通过 `getString` / `getObject` / `handleGetObject` 取值。
-
 ```java
 public PropertyResourceBundle(java.io.InputStream stream)
 public PropertyResourceBundle(java.io.Reader reader)
 ```
+
+## 描述
+
+`PropertyResourceBundle` 有两个公开构造器，都是从一份 `.properties` 格式的输入创建资源包：一个接收 `InputStream`，一个接收 `Reader`。两者都会把属性文件读进内部的键值映射，之后通过 `getString` / `getObject` / `handleGetObject` 取值。
 
 两个重载的差别只在**输入的字符编码**：
 

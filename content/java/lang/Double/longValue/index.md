@@ -5,11 +5,13 @@ compat: java.lang.Double#longValue
 
 # longValue()
 
-把 `Double` 对象包装的 `double` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `long` 返回，效果等同于对原始值写 `(long) value`。它继承自 `Number`，与 `intValue`、`shortValue`、`byteValue` 一起提供从浮点到整数的转换。
-
 ```java
 public long longValue()
 ```
+
+## 描述
+
+把 `Double` 对象包装的 `double` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `long` 返回，效果等同于对原始值写 `(long) value`。它继承自 `Number`，与 `intValue`、`shortValue`、`byteValue` 一起提供从浮点到整数的转换。
 
 转换规则按基本类型窄化处理，而不是抛异常：
 

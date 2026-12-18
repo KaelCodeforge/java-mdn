@@ -5,12 +5,17 @@ compat: java.lang.Character#codePointCount
 
 # codePointCount()
 
-`Character` 的 **`codePointCount`** 方法统计指定范围里的 Unicode 码点个数：合法代理对算作 1 个码点，不成对的代理项也各自算 1 个码点。
-
 ```java
 public static int codePointCount(CharSequence sequence, int beginIndex, int endIndex)
 public static int codePointCount(char[] array, int offset, int count)
 ```
+
+## 描述
+
+`Character` 的 **`codePointCount`** 方法统计指定范围里的 Unicode 码点个数：合法代理对算作 1 个码点，不成对的代理项也各自算 1 个码点。
+
+- `codePointCount(CharSequence, int, int)`：统计半开区间 `[beginIndex, endIndex)`。
+- `codePointCount(char[], int, int)`：统计子数组 `[offset, offset + count)`。
 
 ## 参数
 
@@ -33,8 +38,6 @@ public static int codePointCount(char[] array, int offset, int count)
 
 返回 `int`，指定范围内的 Unicode 码点个数。返回值是基本类型，不涉及返回原对象。
 
-- 字符序列重载统计半开区间 `[beginIndex, endIndex)`。
-- 数组重载统计子数组 `[offset, offset + count)`。
 - 范围内的合法代理对合并计为 1 个码点；不成对的代理项每个单独计 1。
 - 范围为空（`beginIndex == endIndex` 或 `count == 0`）时返回 `0`。
 

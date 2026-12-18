@@ -5,11 +5,13 @@ compat: java.util.Objects#equals
 
 # equals()
 
-`Objects` 的 **`equals`** 是「两边都可能是 `null`」的安全版 `equals`：`object.equals(other)` 在 `object` 为 `null` 时直接崩，`Objects.equals(object, other)` 不会。
-
 ```java
 public static boolean equals(Object object, Object other)
 ```
+
+## 描述
+
+`Objects` 的 **`equals`** 是「两边都可能是 `null`」的安全版 `equals`：`object.equals(other)` 在 `object` 为 `null` 时直接崩，`Objects.equals(object, other)` 不会。
 
 它的实现就是两行：
 
@@ -20,6 +22,8 @@ public static boolean equals(Object object, Object other) {
 ```
 
 先比引用（同一个对象省一次 `equals`），再判 `object` 非空后调 `object.equals(other)`。所以判断规则完全由 `object` 的 `equals` 决定。
+
+注意 `equals` 不对称是个真问题：`object` 的 `equals` 认为相等、`other` 的 `equals` 认为不等时，`Objects.equals(object, other)` 和 `Objects.equals(other, object)` 结果会不一样。所以自己写 `equals` 时参数类型要用具体类或接口，别用 `Object` 随便兼容。
 
 ## 参数
 
@@ -38,8 +42,6 @@ public static boolean equals(Object object, Object other) {
 | 只有一个是 `null` | `false` |
 | 同一个对象（`object == other`） | `true` |
 | 否则 | `object.equals(other)` 的结果 |
-
-注意 `equals` 不对称是个真问题：`object` 的 `equals` 认为相等、`other` 的 `equals` 认为不等时，`Objects.equals(object, other)` 和 `Objects.equals(other, object)` 结果会不一样。所以自己写 `equals` 时参数类型要用具体类或接口，别用 `Object` 随便兼容。
 
 ## 示例
 

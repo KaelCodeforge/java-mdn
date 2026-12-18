@@ -5,11 +5,13 @@ compat: java.lang.Character#compareTo
 
 # compareTo()
 
-`Character` 的实例方法 **`compareTo`** 按数值比较两个 `Character` 对象，是 `Comparable<Character>` 的实现。
-
 ```java
 public int compareTo(Character anotherCharacter)
 ```
+
+## 描述
+
+`Character` 的实例方法 **`compareTo`** 按数值比较两个 `Character` 对象，是 `Comparable<Character>` 的实现。比较按无符号数值进行（`char` 本身是无符号 16 位），严格按数值比较，不受区域设置影响；实现上返回的就是两个对象所表示的 `char` 数值之差。
 
 ## 参数
 
@@ -20,13 +22,11 @@ public int compareTo(Character anotherCharacter)
 
 ## 返回值
 
-返回 `int`，也就是两个对象所表示的 `char` 数值之差：
+返回 `int`：
 
 - 两者相等返回 `0`。
 - 当前对象数值上小于参数返回小于 `0` 的值。
 - 当前对象数值上大于参数返回大于 `0` 的值。
-
-比较按无符号数值进行（`char` 本身是无符号 16 位），严格按数值比较，不受区域设置影响。方法不返回原对象。
 
 ## 异常
 

@@ -5,11 +5,17 @@ compat: java.lang.MatchException#MatchException
 
 # MatchException(...)
 
-`MatchException` 只有一个构造器：同时指定详细消息与根因，创建一个表示模式匹配意外失败的非受检异常。
-
 ```java
 public MatchException(String message, Throwable cause)
 ```
+
+## 描述
+
+`MatchException` 只有一个构造器：同时指定详细消息与根因，创建一个表示模式匹配意外失败的非受检异常。
+
+- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回传入的 `message`，不会自动并入 cause 的消息。
+- 模式匹配过程中因为访问器方法抛出异常而由运行时抛出的 `MatchException`，会把原始异常设置为 cause。
+- 它继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
 
 ## 参数
 
@@ -23,12 +29,6 @@ public MatchException(String message, Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `(String, Throwable)`：同时设置详细消息与 cause，两者都允许为 `null`；`getMessage()` 返回传入的 `message`，不会自动并入 cause 的消息。
-- 模式匹配过程中因为访问器方法抛出异常而由运行时抛出的 `MatchException`，会把原始异常设置为 cause。
-- 它继承自 `RuntimeException`，属于非受检异常，可以在方法中直接抛出而无需声明 `throws`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Optional#get
 
 # get()
 
-`Optional` 的 **`get`** 在有值时返回其中包含的值，否则抛出 `NoSuchElementException`。
-
 ```java
 public T get()
 ```
+
+## 描述
+
+`Optional` 的 **`get`** 在有值时返回其中包含的值，否则抛出 `NoSuchElementException`。
 
 只有确定 `Optional` 非空时才适合调用 `get`；否则应先判断或使用带默认值的 {{Jref java.util.Optional#orElse}}。想在没有值时自定义异常类型，可用 {{Jref java.util.Optional#orElseThrow}}。
 

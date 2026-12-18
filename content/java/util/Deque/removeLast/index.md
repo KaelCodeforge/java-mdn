@@ -5,11 +5,13 @@ compat: java.util.Deque#removeLast
 
 # removeLast()
 
-`Deque` 的 **`removeLast`** 检索并移除双端队列的最后一个元素（队尾），把它返回。它与 {{Jref java.util.Deque#pollLast}} 的唯一区别是：队列为空时 `removeLast` 抛异常，而 `pollLast` 返回 `null`。
-
 ```java
 public abstract E removeLast()
 ```
+
+## 描述
+
+`Deque` 的 **`removeLast`** 检索并移除双端队列的最后一个元素（队尾），把它返回。它与 {{Jref java.util.Deque#pollLast}} 的唯一区别是：队列为空时 `removeLast` 抛异常，而 `pollLast` 返回 `null`。
 
 双端队列把队尾当作栈底或队列尾部时的「弹出」操作用它：作为栈使用时弹出栈顶的是 `removeFirst` / `pop`，而 `removeLast` 取的是最早放进去的那一端。
 

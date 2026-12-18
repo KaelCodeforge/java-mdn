@@ -5,11 +5,13 @@ compat: java.util.PropertyPermission#getActions
 
 # getActions()
 
-`getActions()` 返回动作的「规范字符串表示」：只包含本权限实际拥有的动作，并始终按 `read`、`write` 的固定顺序排列。
-
 ```java
 public String getActions()
 ```
+
+## 描述
+
+`getActions()` 返回动作的「规范字符串表示」：只包含本权限实际拥有的动作，并始终按 `read`、`write` 的固定顺序排列。
 
 例如，同时允许读取和写入的 `PropertyPermission`，调用 `getActions` 会返回 `"read,write"`；即使构造时传入的是 `"write,read"`，结果也一样。动作名一律小写。
 

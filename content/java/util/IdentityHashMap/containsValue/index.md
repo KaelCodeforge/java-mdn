@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#containsValue
 
 # containsValue()
 
-判断指定的对象引用是否是这个 identity hash map 中的值。判断同样按引用相等（==），而不是 `equals`。与 `containsKey` 不同，这个方法需要线性扫描整个表。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+判断指定的对象引用是否是这个 identity hash map 中的值。判断同样按引用相等（==），而不是 `equals`。与 `containsKey` 不同，这个方法需要线性扫描整个表。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.Random#nextBytes
 
 # nextBytes()
 
-`Random` 的 **`nextBytes`** 生成随机字节并填入用户提供的字节数组，产生的随机字节数等于数组的长度。
-
 ```java
 public void nextBytes(byte[] bytes)
 ```
+
+## 描述
+
+`Random` 的 **`nextBytes`** 生成随机字节并填入用户提供的字节数组，产生的随机字节数等于数组的长度。
 
 类 `Random` 对 `nextBytes` 的实现等价于：循环调用 `nextInt()`，每次把得到的 32 位按 4 个字节依次写入数组，直到把数组填满。
 

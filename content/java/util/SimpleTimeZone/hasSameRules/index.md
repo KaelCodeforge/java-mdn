@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#hasSameRules
 
 # hasSameRules()
 
-`SimpleTimeZone` 的 **`hasSameRules`** 判断另一个时区是否与本时区具有相同的原始偏移和夏令时规则，比较时不看时区 ID。
-
 ```java
 public boolean hasSameRules(java.util.TimeZone other)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`hasSameRules`** 判断另一个时区是否与本时区具有相同的原始偏移和夏令时规则，比较时不看时区 ID。
 
 判断逻辑：如果是同一个对象（`this == other`）直接返回 `true`；如果 `other` 不是 `SimpleTimeZone` 实例返回 `false`；否则比较原始偏移、是否使用夏令时，以及在使用夏令时的情况下比较夏令时偏移量、起止规则各项参数和起始年份。与 {{Jref java.util.SimpleTimeZone#equals}} 的区别在于，`hasSameRules` 不比较时区 ID。
 

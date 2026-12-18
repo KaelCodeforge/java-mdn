@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#replaceAll
 
 # replaceAll()
 
-对 map 中每个条目的值执行给定的函数，并用函数的返回值替换原来的值，直到所有条目处理完毕或函数抛出异常为止。函数抛出的异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；遍历期间如果 map 被结构修改，会抛出 `ConcurrentModificationException`。条目处理顺序没有保证。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+对 map 中每个条目的值执行给定的函数，并用函数的返回值替换原来的值，直到所有条目处理完毕或函数抛出异常为止。函数抛出的异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；遍历期间如果 map 被结构修改，会抛出 `ConcurrentModificationException`。条目处理顺序没有保证。
 
 ## 参数
 

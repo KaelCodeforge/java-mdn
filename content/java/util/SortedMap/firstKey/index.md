@@ -5,11 +5,13 @@ compat: java.util.SortedMap#firstKey
 
 # firstKey()
 
-`SortedMap` 的 **`firstKey()`** 返回当前映射中第一个（最低的）键。
-
 ```java
 public abstract K firstKey()
 ```
+
+## 描述
+
+`SortedMap` 的 **`firstKey()`** 返回当前映射中第一个（最低的）键。
 
 ## 返回值
 

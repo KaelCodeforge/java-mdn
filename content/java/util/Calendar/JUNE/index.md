@@ -5,11 +5,13 @@ compat: java.util.Calendar#JUNE
 
 # JUNE
 
-`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第六个月（六月），值为 `5`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，六月是 `5`。判断日历对象是否为六月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.JUNE)`。
-
 ```java
 public static final int JUNE
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第六个月（六月），值为 `5`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，六月是 `5`。判断日历对象是否为六月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.JUNE)`。
 
 ## 字段值
 

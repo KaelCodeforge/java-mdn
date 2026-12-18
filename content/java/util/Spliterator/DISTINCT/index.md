@@ -5,11 +5,13 @@ compat: java.util.Spliterator#DISTINCT
 
 # DISTINCT
 
-`Spliterator` 的 **`DISTINCT`** 特征常量表示相遇顺序里任意两个元素 `x`、`y` 都满足 `!x.equals(y)`，即元素互不相同。基于 `Set` 的 Spliterator 通常报告这个特征。
-
 ```java
 public static final int DISTINCT
 ```
+
+## 描述
+
+`Spliterator` 的 **`DISTINCT`** 特征常量表示相遇顺序里任意两个元素 `x`、`y` 都满足 `!x.equals(y)`，即元素互不相同。基于 `Set` 的 Spliterator 通常报告这个特征。
 
 它只是对元素内容的一个承诺：实现者只有在确实保证不会遇到相等元素时才会报告 `DISTINCT`。`HashSet`、`TreeSet` 的 spliterator 报告它，而 `ArrayList` 不报告，因为列表允许重复元素。
 

@@ -5,11 +5,13 @@ compat: java.util.TreeMap#put
 
 # put()
 
-`TreeMap` 的 **`put(K key, V value)`** 把指定键关联到指定值；如果 map 之前已经有这个键的映射，旧值会被替换，并返回旧值。`TreeMap` 的查找和插入基于红黑树，键按自然顺序或构造时传入的 `Comparator` 排序，`put` 的定位开销是 `O(log n)`。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+`TreeMap` 的 **`put(K key, V value)`** 把指定键关联到指定值；如果 map 之前已经有这个键的映射，旧值会被替换，并返回旧值。`TreeMap` 的查找和插入基于红黑树，键按自然顺序或构造时传入的 `Comparator` 排序，`put` 的定位开销是 `O(log n)`。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#clone
 
 # clone()
 
-`Vector.clone()` 返回这个 `Vector` 的一份克隆。副本持有的是内部数据数组的拷贝，而不是原 `Vector` 的内部数组引用。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`Vector.clone()` 返回这个 `Vector` 的一份克隆。副本持有的是内部数据数组的拷贝，而不是原 `Vector` 的内部数组引用。
 
 也就是说，修改副本的元素（增删、替换槽位）不会影响原对象，反之亦然。这是**浅拷贝**：元素对象本身没有被复制，原表和副本里对应位置指向同一个元素实例。
 

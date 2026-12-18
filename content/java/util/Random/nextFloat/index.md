@@ -5,11 +5,13 @@ compat: java.util.Random#nextFloat
 
 # nextFloat()
 
-`Random` 的 **`nextFloat`** 返回下一个伪随机、均匀分布的 `float` 值，取值范围从 `0.0f`（包含）到 `1.0f`（不含）。
-
 ```java
 public float nextFloat()
 ```
+
+## 描述
+
+`Random` 的 **`nextFloat`** 返回下一个伪随机、均匀分布的 `float` 值，取值范围从 `0.0f`（包含）到 `1.0f`（不含）。
 
 `nextFloat` 的一般约定是：从 `[0.0f, 1.0f)` 中（近似）均匀地选出一个 `float` 值并返回。所有形如 `m × 2⁻²⁴`（`m` 是小于 2²⁴ 的正整数）的 2²⁴ 个 `float` 值以近似相等的概率产生。类 `Random` 的实现等价于：
 

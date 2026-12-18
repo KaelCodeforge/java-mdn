@@ -5,11 +5,13 @@ compat: java.lang.Boolean#compareTo
 
 # compareTo()
 
-`compareTo(Boolean)` 把当前 `Boolean` 实例与另一个 `Boolean` 实例比较大小，是 `Comparable<Boolean>` 接口的实现，约定 `false` 小于 `true`。
-
 ```java
 public int compareTo(Boolean value)
 ```
+
+## 描述
+
+`compareTo(Boolean)` 把当前 `Boolean` 实例与另一个 `Boolean` 实例比较大小，是 `Comparable<Boolean>` 接口的实现，约定 `false` 小于 `true`。
 
 ## 参数
 

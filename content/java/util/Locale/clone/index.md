@@ -5,17 +5,21 @@ compat: java.util.Locale#clone
 
 # clone()
 
-`Locale` 重写了 `Object` 的 `clone`（并实现 `Cloneable`）：返回当前 `Locale` 的一个浅拷贝。`Locale` 对象本身不可变，所以拷贝出来的对象与原对象内容一致、彼此不会影响，日常几乎不需要手动调用。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`Locale` 重写了 `Object` 的 `clone`（并实现 `Cloneable`）：返回当前 `Locale` 的一个浅拷贝。`Locale` 对象本身不可变，所以拷贝出来的对象与原对象内容一致、彼此不会影响，日常几乎不需要手动调用。
+
+实现里调用 `super.clone()`；`Locale` 实现了 `Cloneable`，所以不会抛 `CloneNotSupportedException`。
 
 ## 返回值
 
 返回一个新的 `Locale` 实例，内容是当前区域的拷贝。返回类型在签名里是 `Object`，要当 `Locale` 用需要强转 `(Locale)`。
 
-这是**拷贝**而不是原对象本身：`copy == original` 为 `false`，但 `copy.equals(original)` 为 `true`，`copy.getClass()` 仍是 `java.util.Locale`。实现里调用 `super.clone()`；`Locale` 实现了 `Cloneable`，所以不会抛 `CloneNotSupportedException`。
+这是**拷贝**而不是原对象本身：`copy == original` 为 `false`，但 `copy.equals(original)` 为 `true`，`copy.getClass()` 仍是 `java.util.Locale`。
 
 ## 示例
 

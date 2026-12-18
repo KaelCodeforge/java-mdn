@@ -5,14 +5,23 @@ compat: java.lang.VirtualMachineError#constructors
 
 # VirtualMachineError(...)
 
-`VirtualMachineError` 的构造器重载组，共 4 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器设置详细消息；接收 `Throwable` 的构造器把异常对象作为 cause；同时接收两者的构造器分别设置消息和 cause。由于 `VirtualMachineError` 是抽象类，这些构造器都由子类在自身构造器里通过 `super(...)` 调用。
-
 ```java
 public VirtualMachineError()
 public VirtualMachineError(String message)
 public VirtualMachineError(String message, Throwable cause)
 public VirtualMachineError(Throwable cause)
 ```
+
+## 描述
+
+`VirtualMachineError` 的构造器重载组，共 4 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器设置详细消息；接收 `Throwable` 的构造器把异常对象作为 cause；同时接收两者的构造器分别设置消息和 cause。由于 `VirtualMachineError` 是抽象类，这些构造器都由子类在自身构造器里通过 `super(...)` 调用。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String message)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- `(String message, Throwable cause)`：同时设置消息和 cause；`cause` 自带的详细消息**不会**自动并入本错误的详细消息。
+- `(Throwable cause)`：只设置 cause，详细消息取 `(cause==null ? null : cause.toString())`；`cause` 为 `null` 时消息也为 `null`。
+- 这个类继承自 `Error`，属于非受检错误；按 `Error` 或 `VirtualMachineError` 捕获即可。
+- 自定义子类时，通常让子类构造器把参数原样传给 `super(...)`。
 
 ## 参数
 
@@ -26,15 +35,6 @@ public VirtualMachineError(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String message)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- `(String message, Throwable cause)`：同时设置消息和 cause；`cause` 自带的详细消息**不会**自动并入本错误的详细消息。
-- `(Throwable cause)`：只设置 cause，详细消息取 `(cause==null ? null : cause.toString())`；`cause` 为 `null` 时消息也为 `null`。
-- 这个类继承自 `Error`，属于非受检错误；按 `Error` 或 `VirtualMachineError` 捕获即可。
-- 自定义子类时，通常让子类构造器把参数原样传给 `super(...)`。
 
 ## 示例
 

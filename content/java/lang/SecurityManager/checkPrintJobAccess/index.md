@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkPrintJobAccess
 
 # checkPrintJobAccess()
 
-`SecurityManager` 的 **`checkPrintJobAccess()`** 检查调用线程是否有权发起打印任务请求；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("queuePrintJob")`。
-
 ```java
 public void checkPrintJobAccess()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkPrintJobAccess()`** 检查调用线程是否有权发起打印任务请求；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("queuePrintJob")`。
 
 ## 返回值
 

@@ -5,17 +5,19 @@ compat: java.util.Locale#getISO3Country
 
 # getISO3Country()
 
-返回该 `Locale` 的国家/地区对应的 ISO 3166-1 alpha-3 三位大写字母缩写：国家代码能对上 ISO 3166-1 alpha-2 两字母代码时，返回对应的三位代码；没指定国家/地区时返回空字符串。
-
 ```java
 public String getISO3Country()
 ```
 
+## 描述
+
+返回该 `Locale` 的国家/地区对应的 ISO 3166-1 alpha-3 三位大写字母缩写：国家代码能对上 ISO 3166-1 alpha-2 两字母代码时，返回对应的三位代码；没指定国家/地区时返回空字符串。
+
+国家代码不在 ISO 3166-1 表里（比如 `new Locale("en", "ZZ")`）时找不到对应的三位代码，抛 `MissingResourceException`。
+
 ## 返回值
 
 返回三位大写字母的国家/地区代码，类型是 `String`。例如 `Locale.US.getISO3Country()` 是 `"USA"`，`Locale.CHINA.getISO3Country()` 是 `"CHN"`，`Locale.FRANCE.getISO3Country()` 是 `"FRA"`。`Locale.ENGLISH`、`Locale.ROOT` 这类没有国家/地区的 Locale 返回 `""`。
-
-国家代码不在 ISO 3166-1 表里（比如 `new Locale("en", "ZZ")`）时找不到对应的三位代码，抛 `MissingResourceException`。
 
 ## 异常
 

@@ -5,11 +5,15 @@ compat: java.util.stream.Stream#forEach
 
 # forEach()
 
-`Stream` 的 **`forEach`** 对流中的每个元素执行给定动作，是终端操作。执行后流被消费，不再有返回值。
-
 ```java
 public abstract void forEach(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Stream` 的 **`forEach`** 对流中的每个元素执行给定动作，是终端操作。执行后流被消费，不再有返回值。
+
+这个操作的行为明确是不确定的。对并行流管道，`forEach` **不保证**遵守流的遇到顺序，因为保序会牺牲并行的收益：对任意元素，动作在什么时间、在哪个线程执行都由库决定。如果动作访问共享状态，由调用方负责同步。需要按遇到顺序执行时用 `forEachOrdered`；只想观察或调试中间元素时可用 `peek`。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public abstract void forEach(java.util.function.Consumer<? super T> action)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-这个操作的行为明确是不确定的。对并行流管道，`forEach` **不保证**遵守流的遇到顺序，因为保序会牺牲并行的收益：对任意元素，动作在什么时间、在哪个线程执行都由库决定。如果动作访问共享状态，由调用方负责同步。需要按遇到顺序执行时用 `forEachOrdered`；只想观察或调试中间元素时可用 `peek`。
 
 ## 异常
 

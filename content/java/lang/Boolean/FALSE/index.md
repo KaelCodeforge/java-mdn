@@ -5,11 +5,13 @@ compat: java.lang.Boolean#FALSE
 
 # FALSE
 
-`Boolean.FALSE` 是表示基本值 `false` 的那个 `Boolean` 对象：静态工厂 `valueOf(false)` 和 `valueOf` 解析失败的字符串都会返回这个共享实例。
-
 ```java
 public static final Boolean FALSE
 ```
+
+## 描述
+
+`Boolean.FALSE` 是表示基本值 `false` 的那个 `Boolean` 对象：静态工厂 `valueOf(false)` 和 `valueOf` 解析失败的字符串都会返回这个共享实例。
 
 ## 字段值
 

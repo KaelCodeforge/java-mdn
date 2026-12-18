@@ -5,14 +5,16 @@ compat: java.util.Random#ints
 
 # ints()
 
-`Random` 的 **`ints`** 返回伪随机 `int` 值的流：四个重载分别指定流的长度，以及每个值所在的范围 `[origin, bound)`。
-
 ```java
 public IntStream ints()
 public IntStream ints(int randomNumberOrigin, int randomNumberBound)
 public IntStream ints(long streamSize)
 public IntStream ints(long streamSize, int randomNumberOrigin, int randomNumberBound)
 ```
+
+## 描述
+
+`Random` 的 **`ints`** 返回伪随机 `int` 值的流：四个重载分别指定流的长度，以及每个值所在的范围 `[origin, bound)`。
 
 - 无参重载返回**实际无限**的流，每个值相当于调用 `nextInt()` 的结果。
 - 带 `streamSize` 的重载返回正好 `streamSize` 个值，每个值相当于 `nextInt()` 的结果。

@@ -5,11 +5,15 @@ compat: java.lang.Character#equals
 
 # equals()
 
-`Character` 的 **`equals`** 方法按内容比较两个对象：当且仅当参数不是 `null`、是 `Character` 对象，且表示与当前对象相同的 `char` 值时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Character` 的 **`equals`** 方法按内容比较两个对象：当且仅当参数不是 `null`、是 `Character` 对象，且表示与当前对象相同的 `char` 值时返回 `true`。
+
+`equals` 只比较所包装的 16 位 `char` 值，与对象身份无关：两次 `Character.valueOf('A')` 得到的结果相等。它与 `hashCode()` 一致：相等的对象哈希码也相同。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public boolean equals(Object object)
 ## 返回值
 
 返回 `boolean`：参数是 `Character` 且 `charValue()` 与当前对象相等时返回 `true`；参数为 `null`、不是 `Character`（例如 `String`），或表示不同的 `char` 值时返回 `false`。不抛异常。
-
-`equals` 只比较所包装的 16 位 `char` 值，与对象身份无关：两次 `Character.valueOf('A')` 得到的结果相等。它与 `hashCode()` 一致：相等的对象哈希码也相同。
 
 ## 示例
 

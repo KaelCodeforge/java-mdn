@@ -5,11 +5,13 @@ compat: java.util.Calendar#getMinimalDaysInFirstWeek
 
 # getMinimalDaysInFirstWeek()
 
-获取一年第一周最少需要包含多少天。例如，如果第一周定义为包含一年第一个月第一天的那个星期，本方法返回 1；如果要求第一周必须是完整的一周，本方法返回 7。该值由地区数据决定，也可以通过 {{Jref java.util.Calendar#setMinimalDaysInFirstWeek}} 修改；它与 {{Jref java.util.Calendar#getFirstDayOfWeek}} 一起决定周字段（如 {{Jref java.util.Calendar#WEEK_OF_YEAR}}）的编号规则。
-
 ```java
 public int getMinimalDaysInFirstWeek()
 ```
+
+## 描述
+
+获取一年第一周最少需要包含多少天。例如，如果第一周定义为包含一年第一个月第一天的那个星期，本方法返回 1；如果要求第一周必须是完整的一周，本方法返回 7。该值由地区数据决定，也可以通过 {{Jref java.util.Calendar#setMinimalDaysInFirstWeek}} 修改；它与 {{Jref java.util.Calendar#getFirstDayOfWeek}} 一起决定周字段（如 {{Jref java.util.Calendar#WEEK_OF_YEAR}}）的编号规则。
 
 ## 返回值
 

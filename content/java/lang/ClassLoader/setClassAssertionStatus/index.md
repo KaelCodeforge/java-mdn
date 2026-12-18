@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#setClassAssertionStatus
 
 # setClassAssertionStatus()
 
-`ClassLoader` 的 **`setClassAssertionStatus(String className, boolean enabled)`** 为当前类加载器将来初始化（如果会被初始化）的指定顶层类以及其中包含的所有嵌套类设置期望的断言状态。这个设置优先级最高：高于类加载器的默认断言状态，也高于任何适用的包默认断言状态。
-
 ```java
 public void setClassAssertionStatus(String className, boolean enabled)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`setClassAssertionStatus(String className, boolean enabled)`** 为当前类加载器将来初始化（如果会被初始化）的指定顶层类以及其中包含的所有嵌套类设置期望的断言状态。这个设置优先级最高：高于类加载器的默认断言状态，也高于任何适用的包默认断言状态。
 
 如果指定的类已经初始化，此调用没有效果（类一旦初始化，断言状态就不能再改变）。如果传入的类名不是顶层类，该调用不会对任何类的实际断言状态产生影响。
 

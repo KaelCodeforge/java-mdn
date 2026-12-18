@@ -5,11 +5,13 @@ compat: java.util.OptionalDouble#ifPresent
 
 # ifPresent()
 
-`OptionalDouble` 的 **`ifPresent`** 在有值时把保存的值交给给定的 `DoubleConsumer` 执行；空实例什么都不做。它相当于一句 `if (isPresent()) consumer.accept(getAsDouble());`。
-
 ```java
 public void ifPresent(java.util.function.DoubleConsumer consumer)
 ```
+
+## 描述
+
+`OptionalDouble` 的 **`ifPresent`** 在有值时把保存的值交给给定的 `DoubleConsumer` 执行；空实例什么都不做。它相当于一句 `if (isPresent()) consumer.accept(getAsDouble());`。
 
 ## 参数
 

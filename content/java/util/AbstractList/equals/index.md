@@ -5,11 +5,13 @@ compat: java.util.AbstractList#equals
 
 # equals()
 
-`equals(Object)` 把指定对象与当前列表比较是否相等：当且仅当指定对象也是一个列表（`instanceof List`）、两个列表大小相同、且所有对应位置的元素都相等时返回 `true`。两个元素 `e1` 与 `e2` 相等是指 `(e1 == null ? e2 == null : e1.equals(e2))`。换句话说，两个列表只要包含相同顺序的相同元素就相等，与具体的列表实现类无关。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`equals(Object)` 把指定对象与当前列表比较是否相等：当且仅当指定对象也是一个列表（`instanceof List`）、两个列表大小相同、且所有对应位置的元素都相等时返回 `true`。两个元素 `e1` 与 `e2` 相等是指 `(e1 == null ? e2 == null : e1.equals(e2))`。换句话说，两个列表只要包含相同顺序的相同元素就相等，与具体的列表实现类无关。
 
 默认实现先检查 `object == this`，是则返回 `true`；再检查它是不是 `List`，不是则返回 `false`；然后用两个 `listIterator()` 同步遍历并逐一比较元素，任何一对不相等或有一方先遍历完都返回 `false`，全部走完才返回 `true`。
 

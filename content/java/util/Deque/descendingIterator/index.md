@@ -5,11 +5,13 @@ compat: java.util.Deque#descendingIterator
 
 # descendingIterator()
 
-`Deque` 的 **`descendingIterator`** 返回一个按**逆序**遍历队列的迭代器：元素从尾部（最后一个）依次返回到头部（第一个）。
-
 ```java
 public abstract Iterator<E> descendingIterator()
 ```
+
+## 描述
+
+`Deque` 的 **`descendingIterator`** 返回一个按**逆序**遍历队列的迭代器：元素从尾部（最后一个）依次返回到头部（第一个）。
 
 普通的 {{Jref java.util.Deque#iterator}} 是从头到尾；两者都不修改队列，只是观察方向相反。
 

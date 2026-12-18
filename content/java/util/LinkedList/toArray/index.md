@@ -5,12 +5,14 @@ compat: java.util.LinkedList#toArray
 
 # toArray()
 
-把列表中的全部元素按正确顺序（从第一个到最后一个）拷贝到一个数组中。无参版返回 `Object[]`；`toArray(T[] array)` 由调用方指定数组类型，并可以在容量足够时直接复用传入的数组。
-
 ```java
 public Object[] toArray()
 public T[] toArray(T[] array)
 ```
+
+## 描述
+
+把列表中的全部元素按正确顺序（从第一个到最后一个）拷贝到一个数组中。无参版返回 `Object[]`；`toArray(T[] array)` 由调用方指定数组类型，并可以在容量足够时直接复用传入的数组。
 
 两个重载的行为差异：
 

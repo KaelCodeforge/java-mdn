@@ -5,11 +5,13 @@ compat: java.util.Calendar#NOVEMBER
 
 # NOVEMBER
 
-`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第十一个月（十一月），值为 `10`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，十一月是 `10`。判断日历对象是否为十一月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.NOVEMBER)`。
-
 ```java
 public static final int NOVEMBER
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第十一个月（十一月），值为 `10`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，十一月是 `10`。判断日历对象是否为十一月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.NOVEMBER)`。
 
 ## 字段值
 

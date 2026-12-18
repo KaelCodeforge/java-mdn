@@ -5,11 +5,13 @@ compat: java.util.TimeZone#setDefault
 
 # setDefault()
 
-`TimeZone` 的 **`setDefault`** 是静态方法，用来设置 {{Jref java.util.TimeZone#getDefault}} 返回的默认时区。传入的 `zone` 会被缓存；传入 `null` 则清除缓存的默认时区，下次 `getDefault` 时重新检测。
-
 ```java
 public static void setDefault(java.util.TimeZone zone)
 ```
+
+## 描述
+
+`TimeZone` 的 **`setDefault`** 是静态方法，用来设置 {{Jref java.util.TimeZone#getDefault}} 返回的默认时区。传入的 `zone` 会被缓存；传入 `null` 则清除缓存的默认时区，下次 `getDefault` 时重新检测。
 
 它**不会**修改系统属性 `user.timezone`。注意缓存的是传入对象本身（`getDefault` 返回它的克隆），如果之后继续修改这个对象，默认时区的规则也会跟着变，如果不希望如此请先克隆再传入。
 

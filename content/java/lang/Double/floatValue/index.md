@@ -5,11 +5,13 @@ compat: java.lang.Double#floatValue
 
 # floatValue()
 
-把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `float`，效果等同于 `(float) value`。
-
 ```java
 public float floatValue()
 ```
+
+## 描述
+
+把该 `Double` 对象表示的 `double` 值经过**窄化基本类型转换**转成 `float`，效果等同于 `(float) value`。
 
 `float` 只有 24 位有效精度（十进制约 7 位有效数字），而 `double` 有 53 位，因此转换通常要舍入：数值过大超出 `Float.MAX_VALUE` 时变成 `Float.POSITIVE_INFINITY`（例如 `1e300`），过小的非零值可能变成 `0.0`。`NaN`、两个无穷和带符号零会原样保留。需要精确表示时请继续使用 `doubleValue()`。
 

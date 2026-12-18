@@ -5,11 +5,13 @@ compat: java.lang.ProcessBuilder#inheritIO
 
 # inheritIO()
 
-把子进程的标准输入、标准输出、标准错误全部设为与**当前 Java 进程**相同的来源和目的地。
-
 ```java
 public ProcessBuilder inheritIO()
 ```
+
+## 描述
+
+把子进程的标准输入、标准输出、标准错误全部设为与**当前 Java 进程**相同的来源和目的地。
 
 这是一个便利方法。调用 `pb.inheritIO()` 与依次调用下面三行完全等价：
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredField
 
 # getDeclaredField()
 
-`Class` 的 **`getDeclaredField(String)`** 方法返回一个 `Field` 对象，反射当前 `Class` 所代表类或接口中指定的已声明字段。
-
 ```java
 public Field getDeclaredField(String name)
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredField(String)`** 方法返回一个 `Field` 对象，反射当前 `Class` 所代表类或接口中指定的已声明字段。
 
 `name` 是字段的简单名称。方法只查找当前类自己声明的字段，包括各种访问级别，但不包括继承来的字段。如果当前 `Class` 表示数组类型，它不会找到数组的 `length` 字段，因为 `length` 不是类声明的字段。
 

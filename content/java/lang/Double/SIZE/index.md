@@ -5,11 +5,13 @@ compat: java.lang.Double#SIZE
 
 # SIZE
 
-`Double.SIZE` 是表示一个 `double` 值所用的**二进制位数**，值为 `64`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Double.SIZE` 是表示一个 `double` 值所用的**二进制位数**，值为 `64`。
 
 它是编译期常量（`static final` 且由常量表达式初始化）。对应的字节数常量是 `BYTES`，满足 `SIZE == BYTES * 8`。`double` 的 64 位布局是：1 位符号、11 位指数、52 位尾数，详见 `doubleToLongBits`。
 

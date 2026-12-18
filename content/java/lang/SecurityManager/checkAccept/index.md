@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkAccept
 
 # checkAccept()
 
-`SecurityManager` 的 **`checkAccept(String host, int port)`** 检查调用线程是否有权接受来自指定主机和端口的套接字连接；没有权限时抛出 `SecurityException`。`ServerSocket.accept` 会在当前安全管理器上调用它。默认实现把检查委托给 `checkPermission`，传入 `SocketPermission(host + ":" + port, "accept")`。
-
 ```java
 public void checkAccept(String host, int port)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkAccept(String host, int port)`** 检查调用线程是否有权接受来自指定主机和端口的套接字连接；没有权限时抛出 `SecurityException`。`ServerSocket.accept` 会在当前安全管理器上调用它。默认实现把检查委托给 `checkPermission`，传入 `SocketPermission(host + ":" + port, "accept")`。
 
 ## 参数
 

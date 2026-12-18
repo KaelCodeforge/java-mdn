@@ -5,11 +5,13 @@ compat: java.util.function.Predicate#and
 
 # and()
 
-`Predicate` 的 `and` 返回一个**组合谓词**，表示当前谓词与另一个谓词的**短路逻辑与**：当前谓词为 `false` 时不再评估另一个谓词。
-
 ```java
 public Predicate<T> and(java.util.function.Predicate<? super T> other)
 ```
+
+## 描述
+
+`Predicate` 的 `and` 返回一个**组合谓词**，表示当前谓词与另一个谓词的**短路逻辑与**：当前谓词为 `false` 时不再评估另一个谓词。
 
 两个谓词中任意一个在求值时抛出异常，异常都会原样传递给调用方；如果当前谓词抛出异常，`other` 不会被评估。
 

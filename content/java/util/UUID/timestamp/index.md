@@ -5,17 +5,19 @@ compat: java.util.UUID#timestamp
 
 # timestamp()
 
-返回与此 UUID 关联的时间戳值。这个 60 位的时间戳由 UUID 的 `time_low`、`time_mid` 和 `time_hi` 三个字段构造而来，单位是 100 纳秒，起点是 1582 年 10 月 15 日 UTC 午夜。
-
 ```java
 public long timestamp()
 ```
+
+## 描述
+
+返回与此 UUID 关联的时间戳值。这个 60 位的时间戳由 UUID 的 `time_low`、`time_mid` 和 `time_hi` 三个字段构造而来，单位是 100 纳秒，起点是 1582 年 10 月 15 日 UTC 午夜。它不是 `System.currentTimeMillis()` 那种毫秒时间戳，需要换算才能得到常见的日期时间。
 
 时间戳只在基于时间的 UUID（版本类型 1）中有意义。如果这个 UUID 不是基于时间的 UUID，这个方法会抛出 `UnsupportedOperationException`。
 
 ## 返回值
 
-返回这个 UUID 的时间戳，类型为 `long`：从高 64 位中按 `time_hi`、`time_mid`、`time_low` 的顺序拼出的 60 位无符号数，表示自 1582-10-15 00:00:00 UTC 起经过的 100 纳秒间隔数。它不是 `System.currentTimeMillis()` 那种毫秒时间戳，需要换算才能得到常见的日期时间。
+返回这个 UUID 的时间戳，类型为 `long`：表示自 1582-10-15 00:00:00 UTC 起经过的 100 纳秒间隔数。
 
 ## 异常
 

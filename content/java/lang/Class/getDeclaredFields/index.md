@@ -5,20 +5,21 @@ compat: java.lang.Class#getDeclaredFields
 
 # getDeclaredFields()
 
-返回当前 `Class` 所代表的类或接口**自己声明**的全部字段，`Field[]` 里包含 `public`、`protected`、包级（默认）访问和 `private` 字段，但**不包含从父类、父接口继承来的字段**。
-
 ```java
 public Field[] getDeclaredFields()
 ```
 
-它和 `getFields` 的区别只在「访问级别」与「是否继承」两点：无论字段对外是否可见，只要你写在这个类里，`getDeclaredFields` 都能拿到；反过来，父类里再 `public` 的字段，只要本类没有重新声明，就不会出现在结果里。
+## 描述
+
+返回当前 `Class` 所代表的类或接口**自己声明**的全部字段，`Field[]` 里包含 `public`、`protected`、包级（默认）访问和 `private` 字段，但**不包含从父类、父接口继承来的字段**。
+
+它和 `getFields` 的区别只在「访问级别」与「是否继承」两点：无论字段对外是否可见，只要你写在这个类里，`getDeclaredFields` 都能拿到；反过来，父类里再 `public` 的字段，只要本类没有重新声明，就不会出现在结果里。返回的数组顺序不保证：元素既没有排序，也不保证任何特定次序，展示或断言前应先按名字排序。数组里的 `Field` 对象只是反射视图，要读取 `private` 字段的值还需要先 `setAccessible(true)`。
 
 ## 返回值
 
 - 返回 `Field[]`：每个元素代表一个本类声明的字段，四种访问级别全部包含。
 - 本类（或接口）没有声明任何字段时返回长度为 0 的数组；数组类型、基本类型和 `void` 也返回长度为 0 的数组，不会返回 `null`。
-- **顺序不保证**：元素既没有排序，也不保证任何特定次序，展示或断言前应先按名字排序。
-- 返回的是一个新的数组，但数组里的 `Field` 对象只是反射视图，要读取 `private` 字段的值还需要先 `setAccessible(true)`。
+- 每次调用都返回一个新的数组。
 
 ## 异常
 

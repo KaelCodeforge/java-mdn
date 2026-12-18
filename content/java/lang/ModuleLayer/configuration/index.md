@@ -5,17 +5,19 @@ compat: java.lang.ModuleLayer#configuration
 
 # configuration()
 
-`ModuleLayer` 的 **`configuration`** 方法返回创建本层时使用的 `Configuration`，也就是这个层的模块图：它记录了层里解析出的模块，以及这些模块之间的可读性关系。
-
 ```java
 public Configuration configuration()
 ```
 
+## 描述
+
+`ModuleLayer` 的 **`configuration`** 方法返回创建本层时使用的 `Configuration`，也就是这个层的模块图：它记录了层里解析出的模块，以及这些模块之间的可读性关系。
+
+配置只描述模块解析结果，不包含类加载器映射；模块与类加载器的对应关系要看层本身（如 {{Jref java.lang.ModuleLayer#findLoader}}）。创建子层时，父配置就是通过 `parent.configuration()` 拿到的。
+
 ## 返回值
 
 返回本层的 `Configuration`，每次调用都返回同一个对象。空层的配置是 `Configuration.empty()`。新建的层保存的是创建时传入的那个配置对象本身（`layer.configuration() == cf`）。
-
-配置只描述模块解析结果，不包含类加载器映射；模块与类加载器的对应关系要看层本身（如 {{Jref java.lang.ModuleLayer#findLoader}}）。创建子层时，父配置就是通过 `parent.configuration()` 拿到的。
 
 ## 示例
 

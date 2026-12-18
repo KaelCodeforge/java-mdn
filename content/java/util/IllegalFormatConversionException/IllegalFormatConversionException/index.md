@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatConversionException#IllegalFormatConversionExcept
 
 # IllegalFormatConversionException(...)
 
-用不兼容的转换符和该参数的实际类型构造异常实例。通常由格式化器在格式化失败时自动创建，不需要自己构造。
-
 ```java
 public IllegalFormatConversionException(char character, Class<?> argumentClass)
 ```
+
+## 描述
+
+用不兼容的转换符和该参数的实际类型构造异常实例。通常由格式化器在格式化失败时自动创建，不需要自己构造。
 
 构造器保存转换符字符 `character` 与参数类 `argumentClass`，分别由 `getConversion()`、`getArgumentClass()` 返回；`getMessage()` 会把它们拼成 `转换符 != 参数类型名` 的消息。`argumentClass` 为 `null` 时构造器直接抛出 `NullPointerException`。
 

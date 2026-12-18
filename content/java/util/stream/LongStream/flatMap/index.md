@@ -5,13 +5,19 @@ compat: java.util.stream.LongStream#flatMap
 
 # flatMap()
 
-把每个元素映射成一个 `LongStream`，再把这些流的元素扁平化合并到结果流中。
-
 ```java
 public abstract LongStream flatMap(java.util.function.LongFunction<? extends java.util.stream.LongStream> mapper)
 ```
 
+## 描述
+
+把每个元素映射成一个 `LongStream`，再把这些流的元素扁平化合并到结果流中。
+
 每个映射出来的流在它的内容被放入本流之后会被关闭；如果 `mapper` 返回 `null`，则按空流处理。
+
+这是中间操作（惰性执行），不消耗原流。
+
+与 `map` 的一对一不同，`flatMap` 是一对多：每个输入元素可以展开成零个、一个或多个输出元素。
 
 ## 参数
 
@@ -22,9 +28,7 @@ public abstract LongStream flatMap(java.util.function.LongFunction<? extends jav
 
 ## 返回值
 
-返回新的 `LongStream`，由对每个元素应用 `mapper` 得到的各个流的内容按顺序拼接而成。这是中间操作（惰性执行），不消耗原流。
-
-与 `map` 的一对一不同，`flatMap` 是一对多：每个输入元素可以展开成零个、一个或多个输出元素。
+返回新的 `LongStream`，由对每个元素应用 `mapper` 得到的各个流的内容按顺序拼接而成。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.BitSet#nextSetBit
 
 # nextSetBit()
 
-`BitSet` 的 **`nextSetBit`** 返回从指定下标开始（包含该下标）向后遇到的第一个**为 `true`** 的位的下标；不存在这样的位时返回 `-1`。
-
 ```java
 public int nextSetBit(int fromIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`nextSetBit`** 返回从指定下标开始（包含该下标）向后遇到的第一个**为 `true`** 的位的下标；不存在这样的位时返回 `-1`。
 
 要遍历位集中所有为 `true` 的位，可以按下面的循环写：
 

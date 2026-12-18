@@ -5,17 +5,19 @@ compat: java.util.function.LongPredicate#negate
 
 # negate()
 
-返回一个新的 `LongPredicate`，其判断结果与当前判断**正好相反**。
-
 ```java
 public LongPredicate negate()
 ```
 
-## 返回值
+## 描述
 
-返回一个**新的** `LongPredicate`，当前判断本身不受影响。对任意 `long` 值，新判断的 `test` 返回 `!当前判断.test(值)`：原判断为 `true` 时得 `false`，原判断为 `false` 时得 `true`。
+返回一个新的 `LongPredicate`，其判断结果与当前判断**正好相反**：对任意 `long` 值，原判断为 `true` 时得 `false`，原判断为 `false` 时得 `true`。
 
 当前判断抛出的异常不会被吞掉，会在求值新判断时原样传给调用方。
+
+## 返回值
+
+返回一个**新的** `LongPredicate`，当前判断本身不受影响；对任意 `long` 值，新判断的 `test` 返回 `!当前判断.test(值)`。
 
 ## 示例
 

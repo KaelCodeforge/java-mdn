@@ -5,11 +5,13 @@ compat: java.util.AbstractSet#equals
 
 # equals()
 
-`AbstractSet` 的 `equals` 实现：把当前集合与指定对象按**内容**比较。当且仅当指定对象也是一个集合（`Set`）、两个集合大小相同，并且指定集合中的每一个成员都包含在当前集合中时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`AbstractSet` 的 `equals` 实现：把当前集合与指定对象按**内容**比较。当且仅当指定对象也是一个集合（`Set`）、两个集合大小相同，并且指定集合中的每一个成员都包含在当前集合中时返回 `true`。
 
 这个实现让 `equals` 能跨不同的 `Set` 实现正确工作：例如一个 `HashSet` 与一个继承 `AbstractSet` 的自定义集合，只要元素相同、大小相同，彼此调用 `equals` 都返回 `true`。
 

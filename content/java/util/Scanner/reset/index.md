@@ -5,11 +5,13 @@ compat: java.util.Scanner#reset
 
 # reset()
 
-`Scanner` 的 **`reset`** 重置扫描器：丢弃之前通过 `useDelimiter`、`useLocale` 或 `useRadix` 修改过的显式状态，恢复到初始配置。
-
 ```java
 public Scanner reset()
 ```
+
+## 描述
+
+`Scanner` 的 **`reset`** 重置扫描器：丢弃之前通过 `useDelimiter`、`useLocale` 或 `useRadix` 修改过的显式状态，恢复到初始配置。
 
 `scanner.reset()` 的效果与依次执行下面三条调用完全相同：
 

@@ -5,11 +5,13 @@ compat: java.util.EnumMap#put
 
 # put()
 
-`EnumMap` 的 **`put`** 把指定值与指定键关联起来；如果原本已有该键的映射，就用新值替换旧值。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+`EnumMap` 的 **`put`** 把指定值与指定键关联起来；如果原本已有该键的映射，就用新值替换旧值。
 
 键必须属于创建 map 时指定的枚举类型，且不能为 `null`；值可以为 `null`。写入按枚举常量的序号直接定位到数组下标，是常数时间操作。
 

@@ -5,11 +5,13 @@ compat: java.util.Deque#iterator
 
 # iterator()
 
-`Deque` 的 **`iterator`** 按正确的顺序返回一个遍历双端队列元素的迭代器：元素从第一个（头部）依次返回到最后一个（尾部）。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
+
+## 描述
+
+`Deque` 的 **`iterator`** 按正确的顺序返回一个遍历双端队列元素的迭代器：元素从第一个（头部）依次返回到最后一个（尾部）。
 
 它和 `Collection` / `Iterable` 约定的正序遍历一致，因此双端队列可以直接用于增强 `for` 循环。需要从尾到头遍历时用 {{Jref java.util.Deque#descendingIterator}}。
 

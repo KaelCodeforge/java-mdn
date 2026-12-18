@@ -5,11 +5,13 @@ compat: java.lang.Character#toCodePoint
 
 # toCodePoint()
 
-`Character` 的 **`toCodePoint`** 把指定的代理对（高代理 + 低代理）组合成对应的增补码点值。本方法**不校验**传入的是不是合法代理对，必要时调用方要先用 `isSurrogatePair` 验证。
-
 ```java
 public static int toCodePoint(char high, char low)
 ```
+
+## 描述
+
+`Character` 的 **`toCodePoint`** 把指定的代理对（高代理 + 低代理）组合成对应的增补码点值。本方法**不校验**传入的是不是合法代理对，必要时调用方要先用 `isSurrogatePair` 验证。
 
 ## 参数
 
@@ -25,6 +27,17 @@ public static int toCodePoint(char high, char low)
 返回由该代理对组合出的增补码点（`int`）。不抛异常；两个参数不是合法代理对时仍按同一公式计算，结果没有意义，不等于任何合法码点。
 
 ## 示例
+
+## 版本兼容性
+
+{{Compat java.lang.Character#toCodePoint}}
+
+## 参见
+
+- {{Jref java.lang.Character#toChars}} —— 反向操作：码点拆成代理对
+- {{Jref java.lang.Character#isSurrogatePair}} —— 调用前校验代理对
+- {{Jref java.lang.Character#highSurrogate}} / {{Jref java.lang.Character#lowSurrogate}} —— 从码点取单个代理
+- [`Character`](../index.md) —— 这个类型的全部成员
 
 ## 示例
 
@@ -44,14 +57,3 @@ System.out.println("不校验代理对：toCodePoint('A', 'B') -> " + bogus
 // => 不校验代理对：toCodePoint('A', 'B') -> -56547262，等于 0x1F600? false
 ```
 <!-- /doctest -->
-
-## 版本兼容性
-
-{{Compat java.lang.Character#toCodePoint}}
-
-## 参见
-
-- {{Jref java.lang.Character#toChars}} —— 反向操作：码点拆成代理对
-- {{Jref java.lang.Character#isSurrogatePair}} —— 调用前校验代理对
-- {{Jref java.lang.Character#highSurrogate}} / {{Jref java.lang.Character#lowSurrogate}} —— 从码点取单个代理
-- [`Character`](../index.md) —— 这个类型的全部成员

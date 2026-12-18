@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatConversionException#UnknownFormatConversionExcept
 
 # UnknownFormatConversionException(...)
 
-用未知的转换符构造异常实例。通常由格式化器在格式说明符含不支持的转换符时自动创建。
-
 ```java
 public UnknownFormatConversionException(String string)
 ```
+
+## 描述
+
+用未知的转换符构造异常实例。通常由格式化器在格式说明符含不支持的转换符时自动创建。
 
 构造器保存传入的转换符字符串（例如 `q`、`5`、`tq`），之后由 `getConversion()` 返回，并由 `getMessage()` 拼进 `Conversion = '<转换符>'` 的诊断消息；传入 `null` 时构造器直接抛出 `NullPointerException`。
 

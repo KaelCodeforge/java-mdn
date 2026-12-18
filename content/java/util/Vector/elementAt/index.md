@@ -5,11 +5,13 @@ compat: java.util.Vector#elementAt
 
 # elementAt()
 
-`Vector.elementAt(int)` 返回指定下标处的元素。功能上与 `List` 接口的 `get(int)` 完全相同。
-
 ```java
 public E elementAt(int index)
 ```
+
+## 描述
+
+`Vector.elementAt(int)` 返回指定下标处的元素。功能上与 `List` 接口的 `get(int)` 完全相同。
 
 这是集合框架之前就有的老式方法；新代码通常直接写 `get(index)`。下标从 0 开始，必须小于 `size()`。
 

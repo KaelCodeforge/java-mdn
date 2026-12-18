@@ -5,11 +5,13 @@ compat: java.lang.Thread#activeCount
 
 # activeCount()
 
-`Thread` 的静态方法 **`activeCount()`** 返回对「当前线程所在线程组及其所有子组中活动线程数量」的**估计值**。它会递归遍历当前线程所属线程组的全部子组。
-
 ```java
 public static int activeCount()
 ```
+
+## 描述
+
+`Thread` 的静态方法 **`activeCount()`** 返回对「当前线程所在线程组及其所有子组中活动线程数量」的**估计值**。它会递归遍历当前线程所属线程组的全部子组。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.Scanner#radix
 
 # radix()
 
-`Scanner` 的 **`radix`** 返回扫描器当前使用的默认基数（进制）。
-
 ```java
 public int radix()
 ```
+
+## 描述
+
+`Scanner` 的 **`radix`** 返回扫描器当前使用的默认基数（进制）。
 
 扫描器的基数会影响其默认数字匹配正则表达式如何解析整数 token。基数初始为 10，可用 {{Jref java.util.Scanner#useRadix}} 修改，{{Jref java.util.Scanner#reset}} 会把它恢复为 10。
 

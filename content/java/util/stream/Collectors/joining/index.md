@@ -5,17 +5,21 @@ compat: java.util.stream.Collectors#joining
 
 # joining()
 
+```java
+public static Collector<CharSequence, ?, String> joining()
+public static Collector<CharSequence, ?, String> joining(CharSequence delimiter)
+public static Collector<CharSequence, ?, String> joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
+```
+
+## 描述
+
 `Collectors` 的 **`joining`** 返回一个把 `CharSequence` 元素按遇到顺序拼接成 `String` 的收集器，共 3 个重载：
 
 - `joining()`：直接首尾相接，不加分隔符。
 - `joining(delimiter)`：相邻元素之间插入 `delimiter`。
 - `joining(delimiter, prefix, suffix)`：除分隔符外，在结果开头加 `prefix`、结尾加 `suffix`。
 
-```java
-public static Collector<CharSequence, ?, String> joining()
-public static Collector<CharSequence, ?, String> joining(CharSequence delimiter)
-public static Collector<CharSequence, ?, String> joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
-```
+元素类型必须是 `CharSequence`（`String`、`StringBuilder`、`StringBuffer` 都可以）；数字等其它类型要先经过 `map(Object::toString)` 再收集。
 
 ## 参数
 
@@ -30,9 +34,8 @@ public static Collector<CharSequence, ?, String> joining(CharSequence delimiter,
 
 ## 返回值
 
-返回 `Collector<CharSequence, ?, String>`，结果是按遇到顺序拼接出的 `String`。
+返回 `Collector<CharSequence, ?, String>`，三个重载的结果都是按遇到顺序拼接出的 `String`。
 
-- 元素类型必须是 `CharSequence`（`String`、`StringBuilder`、`StringBuffer` 都可以）；数字等其它类型要先经过 `map(Object::toString)` 再收集。
 - 空流：不带前后缀的重载返回空串 `""`；带 `prefix` / `suffix` 时返回 `prefix + suffix`（例如 `joining(", ", "[", "]")` 对空流得到 `"[]"`）。
 - 只有一个元素时不会出现分隔符，前后缀仍会保留。
 

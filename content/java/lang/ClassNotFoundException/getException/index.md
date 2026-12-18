@@ -5,23 +5,21 @@ compat: java.lang.ClassNotFoundException#getException
 
 # getException()
 
-`getException()` 返回尝试加载类时如果出错所抛出的那个异常；没有这样的异常时返回 `null`。这是通用异常链机制出现之前就存在的旧式方法，现在更推荐使用 `Throwable.getCause()`。
-
 ```java
 public Throwable getException()
 ```
 
+## 描述
+
+`getException()` 返回尝试加载类时如果出错所抛出的那个异常；没有这样的异常时返回 `null`。这是通用异常链机制出现之前就存在的旧式方法，现在更推荐使用 `Throwable.getCause()`。
+
+- 这个方法早于通用的异常链机制（`Throwable.getCause()` 与 `initCause()`）。在 `getCause()` 出现之前，`ClassNotFoundException` 用自己单独保存的字段来记录“加载类时发生的异常”；后来该异常被纳入了通用的 cause 概念，`getCause()` 也被重写为返回同一个对象。
+- 新代码应该优先使用 `getCause()`；`getException()` 主要为了兼容旧代码而保留，它的语义与 `getCause()` 没有区别：两者读取的是同一个字段，对任何实例都有 `getException() == getCause()`。
+- 和 `getCause()` 一样，这个值只能通过三参构造器 `ClassNotFoundException(String, Throwable)` 传入，无法在构造之后用 `initCause` 设置（会抛 `IllegalStateException`）。
+
 ## 返回值
 
 返回构造时通过 `ClassNotFoundException(String, Throwable)` 传入的 `Throwable`（返回传入对象本身，不是副本）；没有传入，或传入 `null` 时返回 `null`。
-
-本方法的返回值与 `getCause()` 完全一致：两者读取的是同一个字段，对任何实例都有 `getException() == getCause()`。
-
-## 说明
-
-- 这个方法早于通用的异常链机制（`Throwable.getCause()` 与 `initCause()`）。在 `getCause()` 出现之前，`ClassNotFoundException` 用自己单独保存的字段来记录“加载类时发生的异常”；后来该异常被纳入了通用的 cause 概念，`getCause()` 也被重写为返回同一个对象。
-- 新代码应该优先使用 `getCause()`；`getException()` 主要为了兼容旧代码而保留，它的语义与 `getCause()` 没有区别。
-- 和 `getCause()` 一样，这个值只能通过三参构造器 `ClassNotFoundException(String, Throwable)` 传入，无法在构造之后用 `initCause` 设置（会抛 `IllegalStateException`）。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Map#hashCode
 
 # hashCode()
 
-`Map` 的 **`hashCode`** 返回这个 map 的哈希码，定义为其 `entrySet()` 视图中每个条目哈希码的总和。
-
 ```java
 public abstract int hashCode()
 ```
+
+## 描述
+
+`Map` 的 **`hashCode`** 返回这个 map 的哈希码，定义为其 `entrySet()` 视图中每个条目哈希码的总和。
 
 条目 `e` 的哈希码由 `Map.Entry.hashCode` 定义：`(e.getKey()==null ? 0 : e.getKey().hashCode()) ^ (e.getValue()==null ? 0 : e.getValue().hashCode())`。把各条目的哈希相加（而不是再异或）保证了 `m1.equals(m2)` 时必有 `m1.hashCode()==m2.hashCode()`，符合 `Object.hashCode` 的一般约定。
 

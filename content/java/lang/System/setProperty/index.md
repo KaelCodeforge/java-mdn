@@ -5,11 +5,13 @@ compat: java.lang.System#setProperty
 
 # setProperty()
 
-`System` 的 **`setProperty`** 设置一个系统属性，并返回该属性原来的值。属性名和属性值都不能是 `null`，属性名也不能是空字符串。
-
 ```java
 public static String setProperty(String key, String value)
 ```
+
+## 描述
+
+`System` 的 **`setProperty`** 设置一个系统属性，并返回该属性原来的值。属性名和属性值都不能是 `null`，属性名也不能是空字符串。
 
 它等价于对 `System.getProperties()` 返回的 `Properties` 调用 `setProperty`，但多了两项约束：先校验键，再在安装了安全管理器时以 `PropertyPermission(key, "write")` 检查权限。要删除属性请使用 {{Jref java.lang.System#clearProperty}}。
 

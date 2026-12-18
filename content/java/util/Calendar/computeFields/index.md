@@ -5,11 +5,13 @@ compat: java.util.Calendar#computeFields
 
 # computeFields()
 
-把当前毫秒时间值转换为 `fields[]` 中的日历字段值。该方法用于在给日历设置新时间后同步字段值；它不会先重新计算时间值，如果希望先由字段算出时间再计算字段，应调用 `complete()`。本方法是受保护的抽象方法，由具体日历子类实现。
-
 ```java
 protected abstract void computeFields()
 ```
+
+## 描述
+
+把当前毫秒时间值转换为 `fields[]` 中的日历字段值。该方法用于在给日历设置新时间后同步字段值；它不会先重新计算时间值，如果希望先由字段算出时间再计算字段，应调用 `complete()`。本方法是受保护的抽象方法，由具体日历子类实现。
 
 ## 返回值
 

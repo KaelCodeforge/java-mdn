@@ -5,13 +5,15 @@ compat: java.util.function.ObjDoubleConsumer#accept
 
 # accept()
 
-对给定的对象和 `double` 参数执行本消费操作，不返回结果。
-
-`accept` 是 `ObjDoubleConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `(sb, score) -> sb.append(score)` 就是在实现这个方法。调用方通过它触发副作用（修改对象、打印、累加、记录等），结果体现在外部状态或对象状态上而不是返回值里。
-
 ```java
 public abstract void accept(T value, double other)
 ```
+
+## 描述
+
+对给定的对象和 `double` 参数执行本消费操作，不返回结果。
+
+`accept` 是 `ObjDoubleConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `(sb, score) -> sb.append(score)` 就是在实现这个方法。调用方通过它触发副作用（修改对象、打印、累加、记录等），结果体现在外部状态或对象状态上而不是返回值里。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#keySet
 
 # keySet()
 
-返回这个 map 中键的**基于身份**的集合视图。该集合由 map 支撑，所以对 map 的修改会反映到集合上，反之亦然。在迭代集合的过程中修改 map，迭代结果未定义。集合支持删除元素（通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear`），相应地删除 map 中的映射；不支持 `add` 或 `addAll`。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+返回这个 map 中键的**基于身份**的集合视图。该集合由 map 支撑，所以对 map 的修改会反映到集合上，反之亦然。在迭代集合的过程中修改 map，迭代结果未定义。集合支持删除元素（通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear`），相应地删除 map 中的映射；不支持 `add` 或 `addAll`。
 
 返回的对象虽然实现了 `Set` 接口，但**不遵守 `Set` 的通用契约**：与背后的 map 一样，它以引用相等而不是对象相等来定义元素相等，这会影响 `contains`、`remove`、`containsAll`、`equals` 和 `hashCode` 的行为。返回集合的 `equals` 仅当指定对象是包含完全相同对象引用的集合时返回 `true`；其 `hashCode` 是元素**身份哈希码**之和，而非元素哈希码之和。
 

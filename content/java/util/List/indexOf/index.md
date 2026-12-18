@@ -5,11 +5,15 @@ compat: java.util.List#indexOf
 
 # indexOf()
 
-`List` 的 **`indexOf(Object)`** 从前往后查找指定元素，返回它第一次出现的下标；找不到返回 `-1`。
-
 ```java
 public abstract int indexOf(Object object)
 ```
+
+## 描述
+
+`List` 的 **`indexOf(Object)`** 从前往后查找指定元素，返回它第一次出现的下标；找不到返回 `-1`。
+
+大多数实现做的是从头开始的线性扫描，耗时与列表长度成正比；如果要在列表中反复做成员查询，考虑改用 `HashSet`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract int indexOf(Object object)
 ## 返回值
 
 返回 `int`：指定元素第一次出现的下标（从 `0` 开始），列表不包含该元素时返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最小下标 `i`；没有这样的下标就返回 `-1`。比较用 `equals`，所以 `object` 为 `null` 时查找的是列表中的 `null` 元素。
-
-大多数实现做的是从头开始的线性扫描，耗时与列表长度成正比；如果要在列表中反复做成员查询，考虑改用 `HashSet`。
 
 ## 异常
 

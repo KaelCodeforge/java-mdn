@@ -5,11 +5,26 @@ compat: java.lang.String#subSequence
 
 # subSequence()
 
-`String` 的 **`subSequence(int beginIndex, int endIndex)`** 方法返回 `[beginIndex, endIndex)` 这一段字符序列。参数含义与 {{Jref java.lang.String#substring-int-int}} 完全一样，区别只在**返回类型**：声明为 `CharSequence`，实际对象仍然是 `String`。
-
 ```java
 public CharSequence subSequence(int beginIndex, int endIndex)
 ```
+
+## 描述
+
+`String` 的 **`subSequence(int beginIndex, int endIndex)`** 方法返回 `[beginIndex, endIndex)` 这一段字符序列。参数含义与 {{Jref java.lang.String#substring-int-int}} 完全一样，区别只在**返回类型**：声明为 `CharSequence`。
+
+对 `String` 来说，返回的就是 `substring(beginIndex, endIndex)` 的结果：实际对象仍然是 `String`，`getClass().getName()` 是 `java.lang.String`，内容、`equals`、`==` 行为都和 `substring` 一致。
+
+`subSequence` 不是 `String` 自己的设计，而是 `CharSequence` 接口声明的方法。`String`、`StringBuilder`、`StringBuffer`、`CharBuffer` 都实现它，签名统一是 `CharSequence subSequence(int, int)`。所以这个方法的价值在于**多态**：
+
+- 你写的方法只依赖 `CharSequence` 时，调用方传 `String`、`StringBuilder` 都能用，内部用 `subSequence` 取片段不用强转。
+- 拿到返回的 `CharSequence` 后只能用接口上的东西：`length()`、`charAt()`、`toString()`、`subSequence()`。想要 `String` 特有方法（`startsWith`、`split`……）就得先 `toString()`。
+
+`String` 的实现只有一行 `return this.substring(beginIndex, endIndex);`，所以两件事和 `substring` 一模一样：越界抛 `StringIndexOutOfBoundsException`；整段区间返回原对象本身。
+
+一个常见误解是"`subSequence` 会返回某个轻量视图"。不会，`String` 上它就是 `substring`，同样会复制字符数组。传 `StringBuilder` 时才可能有别的实现语义。
+
+选择建议：类型是 `String` 就用 `substring`（返回类型更具体，省得再 `toString()`）；写通用代码、参数是 `CharSequence` 时才用 `subSequence`。
 
 ## 参数
 
@@ -22,18 +37,7 @@ public CharSequence subSequence(int beginIndex, int endIndex)
 
 ## 返回值
 
-区间 `[beginIndex, endIndex)` 的字符序列。对 `String` 来说，返回的就是 `substring(beginIndex, endIndex)` 的结果：`getClass().getName()` 是 `java.lang.String`，内容、`equals`、`==` 行为都和 `substring` 一致。
-
-`subSequence` 不是 `String` 自己的设计，而是 `CharSequence` 接口声明的方法（1.4 引入）。`String`、`StringBuilder`、`StringBuffer`、`CharBuffer` 都实现它，签名统一是 `CharSequence subSequence(int, int)`。所以这个方法的价值在于**多态**：
-
-- 你写的方法只依赖 `CharSequence` 时，调用方传 `String`、`StringBuilder` 都能用，内部用 `subSequence` 取片段不用强转。
-- 拿到返回的 `CharSequence` 后只能用接口上的东西：`length()`、`charAt()`、`toString()`、`subSequence()`。想要 `String` 特有方法（`startsWith`、`split`……）就得先 `toString()`。
-
-`String` 的实现只有一行 `return this.substring(beginIndex, endIndex);`，所以两件事和 `substring` 一模一样：越界抛 `StringIndexOutOfBoundsException`；整段区间返回原对象本身。
-
-一个常见误解是"`subSequence` 会返回某个轻量视图"。不会，`String` 上它就是 `substring`，同样会复制字符数组。传 `StringBuilder` 时才可能有别的实现语义。
-
-选择建议：类型是 `String` 就用 `substring`（返回类型更具体，省得再 `toString()`）；写通用代码、参数是 `CharSequence` 时才用 `subSequence`。
+区间 `[beginIndex, endIndex)` 的字符序列，声明类型为 `CharSequence`，实际对象是 `String`（即 `substring(beginIndex, endIndex)` 的结果，内容、`equals`、`==` 行为都和 `substring` 一致）；整段区间时返回原字符串对象本身。
 
 ## 示例
 

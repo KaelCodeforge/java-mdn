@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#limit
 
 # limit()
 
-返回截断后的流：长度不超过指定的最大元素个数。
-
 ```java
 public abstract LongStream limit(long maximumSize)
 ```
+
+## 描述
+
+返回截断后的流：长度不超过指定的最大元素个数。
 
 这是短路的、有状态的中间操作（惰性执行）。在顺序流管道里 `limit()` 通常很便宜；但在有序的并行管道里，特别是 `maximumSize` 很大时可能相当昂贵，因为 `limit(n)` 被约束为返回遇到顺序中的前 n 个元素，而不只是任意 n 个。如果语义允许，使用无序源（例如 `generate`）或去掉顺序约束可能显著提速；如果必须与遇到顺序保持一致而并行效率差，改回顺序执行即可。
 

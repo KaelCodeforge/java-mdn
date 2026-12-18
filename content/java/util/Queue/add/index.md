@@ -5,11 +5,13 @@ compat: java.util.Queue#add
 
 # add()
 
-`add()` 在**不违反容量限制**的前提下立即把元素插入队列：成功时返回 `true`；如果当前没有可用空间，则抛出 `IllegalStateException`。
-
 ```java
 public abstract boolean add(E element)
 ```
+
+## 描述
+
+`add()` 在**不违反容量限制**的前提下立即把元素插入队列：成功时返回 `true`；如果当前没有可用空间，则抛出 `IllegalStateException`。
 
 这是「失败时抛异常」的插入形式；在容量受限的队列中，如果队列满属于正常情况，应改用 {{Jref java.util.Queue#offer}}，它在插不进去时返回 `false`。
 

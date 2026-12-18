@@ -5,11 +5,17 @@ compat: java.lang.Long#reverse
 
 # reverse()
 
-返回把指定 `long` 的二进制补码表示中的位序完全颠倒后得到的值：第 63 位与第 0 位互换，第 62 位与第 1 位互换，依此类推，一共 64 位。
-
 ```java
 public static long reverse(long value)
 ```
+
+## 描述
+
+返回把指定 `long` 的二进制补码表示中的位序完全颠倒后得到的值：第 63 位与第 0 位互换，第 62 位与第 1 位互换，依此类推，一共 64 位。
+
+只反转比特，不反转字节顺序：`reverse(1L)` 把唯一的 1 从最低位送到最高位，得到 `Long.MIN_VALUE`；`reverse(-1L)` 仍是 `-1L`；0 仍是 0。对同一个值调用两次会还原成原值。
+
+按字节或按位循环移动分别见 `reverseBytes`、`rotateLeft`、`rotateRight`。
 
 ## 参数
 
@@ -20,9 +26,7 @@ public static long reverse(long value)
 
 ## 返回值
 
-返回位序反转后的 `long`。只反转比特，不反转字节顺序：`reverse(1L)` 把唯一的 1 从最低位送到最高位，得到 `Long.MIN_VALUE`；`reverse(-1L)` 仍是 `-1L`；0 仍是 0。对同一个值调用两次会还原成原值。
-
-按字节或按位循环移动分别见 `reverseBytes`、`rotateLeft`、`rotateRight`。
+返回位序反转后的 `long`。
 
 ## 示例
 

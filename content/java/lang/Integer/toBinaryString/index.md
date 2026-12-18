@@ -5,11 +5,13 @@ compat: java.lang.Integer#toBinaryString
 
 # toBinaryString()
 
-静态工具：转**二进制字符串**，不带前缀、不看符号——负数直接是 32 位补码全貌。
-
 ```java
 public static String toBinaryString(int value)
 ```
+
+## 描述
+
+静态工具：转**二进制字符串**，不带前缀、不看符号——负数直接是 32 位补码全貌。
 
 ## 返回值
 

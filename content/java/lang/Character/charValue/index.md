@@ -5,17 +5,19 @@ compat: java.lang.Character#charValue
 
 # charValue()
 
-`Character` 的实例方法 **`charValue()`** 返回这个包装对象所表示的原始 `char` 值，作用与拆箱相同。
-
 ```java
 public char charValue()
 ```
 
+## 描述
+
+`Character` 的实例方法 **`charValue()`** 返回这个包装对象所表示的原始 `char` 值，作用与拆箱相同。
+
+`Character` 是不可变对象：`charValue()` 取出的是内部保存的 16 位代码单元副本，修改返回值不会影响原对象。
+
 ## 返回值
 
 返回 `char`，就是在创建这个 `Character` 时传入的值，不会改变。对任何值（包括恰好落在代理项区间的高、低代理代码单元）都原样返回，不会做字符合法性检查，也不抛异常。
-
-`Character` 是不可变对象：`charValue()` 取出的是内部保存的 16 位代码单元副本，修改返回值不会影响原对象。
 
 ## 示例
 

@@ -5,11 +5,15 @@ compat: java.util.stream.Stream#anyMatch
 
 # anyMatch()
 
-`Stream` 的 **`anyMatch`** 判断流中是否有任意一个元素匹配给定的谓词，是短路终端操作：找到第一个匹配的元素就立即返回 `true`，不必求值剩余元素。流为空时返回 `false`，并且完全不调用谓词。
-
 ```java
 public abstract boolean anyMatch(java.util.function.Predicate<? super T> predicate)
 ```
+
+## 描述
+
+`Stream` 的 **`anyMatch`** 判断流中是否有任意一个元素匹配给定的谓词，是短路终端操作：找到第一个匹配的元素就立即返回 `true`，不必求值剩余元素。流为空时返回 `false`，并且完全不调用谓词。
+
+由于是短路操作，谓词可能只对一部分元素求值。这个操作求值的是谓词在元素上的存在量词（存在 x 使 P(x)）。谓词抛出的异常会原样传给调用方。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract boolean anyMatch(java.util.function.Predicate<? super T> predica
 ## 返回值
 
 返回 `boolean`：至少有一个元素匹配时返回 `true`，否则返回 `false`；流为空时返回 `false`。
-
-由于是短路操作，谓词可能只对一部分元素求值。这个操作求值的是谓词在元素上的存在量词（存在 x 使 P(x)）。谓词抛出的异常会原样传给调用方。
 
 ## 异常
 

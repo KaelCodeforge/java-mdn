@@ -5,11 +5,13 @@ compat: java.lang.Class#isEnum
 
 # isEnum()
 
-`Class` 的 `isEnum` 判断这个类是否在源代码里被声明为**枚举**（`enum`）。只有枚举声明本身返回 `true`；枚举常量如果带有类体，它的运行时类是匿名子类，不代表枚举声明，需要用 `getDeclaringClass()` 取回枚举类型再判断。
-
 ```java
 public boolean isEnum()
 ```
+
+## 描述
+
+`Class` 的 `isEnum` 判断这个类是否在源代码里被声明为**枚举**（`enum`）。只有枚举声明本身返回 `true`；枚举常量如果带有类体，它的运行时类是匿名子类，不代表枚举声明，需要用 `getDeclaringClass()` 取回枚举类型再判断。
 
 ## 返回值
 

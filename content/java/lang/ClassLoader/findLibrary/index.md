@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findLibrary
 
 # findLibrary()
 
-`ClassLoader` 的 **`findLibrary`** 返回一个本地库（native library）的绝对路径。虚拟机在加载属于该加载器的类的本地库时会调用这个方法；如果它返回 `null`，虚拟机会改去 `java.library.path` 系统属性指定的路径里搜索。
-
 ```java
 protected String findLibrary(String libraryName)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findLibrary`** 返回一个本地库（native library）的绝对路径。虚拟机在加载属于该加载器的类的本地库时会调用这个方法；如果它返回 `null`，虚拟机会改去 `java.library.path` 系统属性指定的路径里搜索。
 
 默认实现固定返回 `null`。自定义类加载器如果要把本地库随自己的类一起发布，可以重写本方法，把 `libraryName` 映射到某个绝对路径（通常配合 `System.mapLibraryName` 拼出平台相关的文件名）。
 

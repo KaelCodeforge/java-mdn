@@ -5,11 +5,13 @@ compat: java.lang.System#exit
 
 # exit()
 
-`System` 的 **`exit(int status)`** 终止当前正在运行的 Java 虚拟机。参数用作状态码：按照约定，非零状态码表示异常终止。此方法调用 `Runtime` 类的 `exit` 方法，永远不会正常返回；`System.exit(n)` 等价于 `Runtime.getRuntime().exit(n)`。
-
 ```java
 public static void exit(int status)
 ```
+
+## 描述
+
+`System` 的 **`exit(int status)`** 终止当前正在运行的 Java 虚拟机。参数用作状态码：按照约定，非零状态码表示异常终止。此方法调用 `Runtime` 类的 `exit` 方法，永远不会正常返回；`System.exit(n)` 等价于 `Runtime.getRuntime().exit(n)`。
 
 ## 参数
 

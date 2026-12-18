@@ -5,11 +5,13 @@ compat: java.util.Comparator#thenComparingInt
 
 # thenComparingInt()
 
-`Comparator` 的 **`thenComparingInt`** 方法在当前比较器认为两个元素相等时，再按提取出的 `int` 键继续比较，省掉了装箱。它是 `thenComparing(comparingInt(keyExtractor))` 的便捷写法。
-
 ```java
 public Comparator<T> thenComparingInt(java.util.function.ToIntFunction<? super T> keyExtractor)
 ```
+
+## 描述
+
+`Comparator` 的 **`thenComparingInt`** 方法在当前比较器认为两个元素相等时，再按提取出的 `int` 键继续比较，省掉了装箱。它是 `thenComparing(comparingInt(keyExtractor))` 的便捷写法。
 
 ## 参数
 

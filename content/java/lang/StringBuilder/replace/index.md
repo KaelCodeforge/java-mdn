@@ -5,11 +5,13 @@ compat: java.lang.StringBuilder#replace
 
 # replace()
 
-`StringBuilder` 的 **`replace`** 用指定字符串替换字符序列中区间 `[start, end)` 里的字符，返回当前对象本身。
-
 ```java
 public StringBuilder replace(int start, int end, String string)
 ```
+
+## 描述
+
+`StringBuilder` 的 **`replace`** 用指定字符串替换字符序列中区间 `[start, end)` 里的字符，返回当前对象本身。
 
 替换分两步完成：先删掉子串中的字符，再把指定字符串插入到 `start` 处；如果新字符串更长，序列会相应扩容。若 `end` 超过当前长度，就按长度处理（即替换到末尾）；若 `start` 等于 `end`，相当于在 `start` 处插入新字符串；若 `string` 为 `null`，则当作 `"null"` 插入。
 

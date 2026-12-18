@@ -5,15 +5,15 @@ compat: java.util.List#hashCode
 
 # hashCode()
 
-`List` 的 **`hashCode()`** 按元素顺序计算列表的哈希值，保证内容顺序相同的列表哈希相同，与 `equals` 保持一致。
-
 ```java
 public abstract int hashCode()
 ```
 
-## 返回值
+## 描述
 
-返回 `int`，即列表的哈希值。规范给出的计算公式是：
+`List` 的 **`hashCode()`** 按元素顺序计算列表的哈希值，保证内容顺序相同的列表哈希相同，与 `equals` 保持一致。
+
+规范给出的计算公式是：
 
 ```java
 int hashCode = 1;
@@ -22,6 +22,10 @@ for (E e : list)
 ```
 
 `null` 元素的贡献按 `0` 计算，其余元素取各自的 `hashCode()`，从初始值 `1` 开始逐项乘以 `31` 累加。有了这个定义，只要 `list1.equals(list2)` 为 `true`，就一定有 `list1.hashCode() == list2.hashCode()`，满足 `Object.hashCode` 的一般契约；不同实现的列表（如 `ArrayList` 与 `LinkedList`）内容顺序相同时哈希也相同，因此可以用作 `HashMap` 的键或放入 `HashSet`。
+
+## 返回值
+
+返回 `int`，即列表的哈希值。
 
 ## 示例
 

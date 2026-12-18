@@ -5,11 +5,13 @@ compat: java.lang.Object#notify
 
 # notify()
 
-唤醒**一个**在这个对象的监视器上 `wait` 的线程（选哪个由 JVM 决定，不保证先后）。必须在 `synchronized(this 对象)` 里调用，否则抛 `IllegalMonitorStateException`。
-
 ```java
 public final native void notify()
 ```
+
+## 描述
+
+唤醒**一个**在这个对象的监视器上 `wait` 的线程（选哪个由 JVM 决定，不保证先后）。必须在 `synchronized(this 对象)` 里调用，否则抛 `IllegalMonitorStateException`。
 
 `notify` 只负责「发信号」，被唤醒的线程要**重新竞争锁**才能从 `wait` 返回。下面的握手展示了完整顺序：`wait` 释放锁 → 主线程拿到锁 `notify` → 醒来的线程重新拿到锁：
 

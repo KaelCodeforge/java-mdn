@@ -5,11 +5,13 @@ compat: java.lang.Character#SURROGATE
 
 # SURROGATE
 
-`Character` 的 **`SURROGATE`** 常量是 Unicode 通用类别「代理项」（Surrogate）的类别值，固定为 `19`。
-
 ```java
 public static final byte SURROGATE
 ```
+
+## 描述
+
+`Character` 的 **`SURROGATE`** 常量是 Unicode 通用类别「代理项」（Surrogate）的类别值，固定为 `19`。
 
 ## 字段值
 

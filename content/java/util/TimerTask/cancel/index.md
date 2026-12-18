@@ -5,11 +5,13 @@ compat: java.util.TimerTask#cancel
 
 # cancel()
 
-取消这个定时任务。
-
 ```java
 public boolean cancel()
 ```
+
+## 描述
+
+取消这个定时任务。
 
 取消后的效果按任务当前状态而定：
 

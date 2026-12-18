@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#sequential
 
 # sequential()
 
-`sequential` 返回一个等价的顺序流。它可能返回自身：当流本来已经是顺序流时，或底层流状态被直接改为顺序时。它是一个中间操作，只改变后续终结操作的执行方式，不改变元素。
-
 ```java
 public abstract LongStream sequential()
 ```
+
+## 描述
+
+`sequential` 返回一个等价的顺序流。它可能返回自身：当流本来已经是顺序流时，或底层流状态被直接改为顺序时。它是一个中间操作，只改变后续终结操作的执行方式，不改变元素。
 
 ## 返回值
 

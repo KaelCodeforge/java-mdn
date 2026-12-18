@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getPackages
 
 # getPackages()
 
-`ClassLoader` 的 **`getPackages`** 返回由当前类加载器及其祖先加载器定义的所有 `Package` 对象。当前加载器自己的包与祖先的包按包名合并去重（同名时保留本加载器的定义）。
-
 ```java
 protected Package[] getPackages()
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getPackages`** 返回由当前类加载器及其祖先加载器定义的所有 `Package` 对象。当前加载器自己的包与祖先的包按包名合并去重（同名时保留本加载器的定义）。
 
 ## 返回值
 

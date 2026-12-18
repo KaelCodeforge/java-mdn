@@ -5,12 +5,14 @@ compat: java.util.TreeSet#headSet
 
 # headSet()
 
-`TreeSet` 的 **`headSet`** 返回一个由原集合支撑的视图，包含所有小于 `toElement` 的元素；带 `inclusive` 参数的重载还能决定是否包含 `toElement` 本身（为 `true` 时包含）。
-
 ```java
 public SortedSet<E> headSet(E toElement)
 public NavigableSet<E> headSet(E toElement, boolean inclusive)
 ```
+
+## 描述
+
+`TreeSet` 的 **`headSet`** 返回一个由原集合支撑的视图，包含所有小于 `toElement` 的元素；带 `inclusive` 参数的重载还能决定是否包含 `toElement` 本身（为 `true` 时包含）。视图由原集合支撑，修改视图会反映到原集合，修改原集合也会反映到视图，且视图支持原集合支持的全部可选操作。有界视图会把范围限制在 `toElement` 以内：试图向视图加入范围之外的元素会抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -23,9 +25,7 @@ public NavigableSet<E> headSet(E toElement, boolean inclusive)
 
 ## 返回值
 
-返回这个集合中满足上界条件的元素的视图，**不是拷贝**。视图由原集合支撑，修改视图会反映到原集合，修改原集合也会反映到视图，且视图支持原集合支持的全部可选操作。单参数重载等价于 `headSet(toElement, false)`，它返回 `SortedSet<E>`；带 `inclusive` 的重载返回 `NavigableSet<E>`。
-
-有界视图会把范围限制在 `toElement` 以内：试图向视图加入范围之外的元素会抛 `IllegalArgumentException`。
+返回这个集合中满足上界条件的元素的视图，**不是拷贝**。单参数重载等价于 `headSet(toElement, false)`，它返回 `SortedSet<E>`；带 `inclusive` 的重载返回 `NavigableSet<E>`。
 
 ## 异常
 

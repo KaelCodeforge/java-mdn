@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#round
 
 # round()
 
-`StrictMath` 的 **`round`** 返回与参数最接近的 `long` 或 `int`，恰好居中（`.5`）时向正无穷方向取整。
-
 ```java
 public static long round(double value)
 public static int round(float value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`round`** 返回与参数最接近的 `long` 或 `int`，恰好居中（`.5`）时向正无穷方向取整。
 
 和 `rint` 的“五成双”不同，`round` 对半值一律向上：`round(2.5)` 是 `3`，`round(-1.5)` 是 `-1`。它返回整数类型，真正给浮点数做四舍五入。`StrictMath.round` 直接委托给 `Math.round`。
 

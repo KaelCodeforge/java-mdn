@@ -5,12 +5,14 @@ compat: java.lang.Float#isNaN
 
 # isNaN()
 
-`Float` 的 **`isNaN`** 判断一个值是不是 Not-a-Number（`NaN`）；有检查包装对象的实例重载，也有直接检查原始 `float` 的静态重载。
-
 ```java
 public boolean isNaN()
 public static boolean isNaN(float value)
 ```
+
+## 描述
+
+`Float` 的 **`isNaN`** 判断一个值是不是 Not-a-Number（`NaN`）；有检查包装对象的实例重载，也有直接检查原始 `float` 的静态重载。`NaN` 与任何值都不相等，连 `NaN == NaN` 也是 `false`，所以判断 `NaN` 必须用它（或 `Float.isNaN`），不能拿 `Float.NaN` 做等值比较。`0.0f / 0.0f` 这类无效运算的结果也是 `NaN`。
 
 ## 参数
 
@@ -22,8 +24,6 @@ public static boolean isNaN(float value)
 ## 返回值
 
 两个重载都返回 `boolean`：值是 `NaN` 时返回 `true`，其他情况（有限值和正、负无穷大）返回 `false`。
-
-`NaN` 与任何值都不相等，连 `NaN == NaN` 也是 `false`，所以判断 `NaN` 必须用它（或 `Float.isNaN`），不能拿 `Float.NaN` 做等值比较。`0.0f / 0.0f` 这类无效运算的结果也是 `NaN`。
 
 ## 示例
 

@@ -5,12 +5,17 @@ compat: java.util.Objects#toString
 
 # toString()
 
-`Objects` 的 **`toString`** 是 `null` 安全的 `toString()`：`null` 时返回 `"null"` 或你指定的默认字符串，不会抛 `NullPointerException`。
-
 ```java
 public static String toString(Object object)
 public static String toString(Object object, String nullDefault)
 ```
+
+## 描述
+
+`Objects` 的 **`toString`** 是 `null` 安全的 `toString()`：`null` 时返回 `"null"` 或你指定的默认字符串，不会抛 `NullPointerException`。
+
+- `toString(Object object)`：`null` 时返回字符串 `"null"`。
+- `toString(Object object, String nullDefault)`：`null` 时返回指定的 `nullDefault`。
 
 日志里到处都在拼对象描述，`"user=" + user.getName()` 这种写法一遇到 `null` 就是 `null` 字符串，遇到"没重写 `toString` 的对象"就是 `ClassName@1b6d3586`。这个方法把第一类问题解决掉。
 

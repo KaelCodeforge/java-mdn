@@ -5,11 +5,13 @@ compat: java.util.OptionalInt#ifPresent
 
 # ifPresent()
 
-`OptionalInt` 的 **`ifPresent`** 在有值时把保存的值交给给定的 `IntConsumer` 执行；空实例什么都不做。它相当于一句 `if (isPresent()) consumer.accept(getAsInt());`。
-
 ```java
 public void ifPresent(java.util.function.IntConsumer consumer)
 ```
+
+## 描述
+
+`OptionalInt` 的 **`ifPresent`** 在有值时把保存的值交给给定的 `IntConsumer` 执行；空实例什么都不做。它相当于一句 `if (isPresent()) consumer.accept(getAsInt());`。
 
 ## 参数
 

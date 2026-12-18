@@ -5,11 +5,13 @@ compat: java.lang.Class#getPackage
 
 # getPackage()
 
-获取这个类所属的 `Package` 对象。
-
 ```java
 public Package getPackage()
 ```
+
+## 描述
+
+获取这个类所属的 `Package` 对象。
 
 查找使用该类的类加载器：如果类由引导类加载器加载，则在从 `CLASSPATH` 加载的包集合里查找该类所属的包；如果该类的类加载器没有为它创建过 `Package` 对象，则返回 `null`。基本类型、数组类型以及位于默认（无名）包里的类都没有包对象，同样返回 `null`。
 

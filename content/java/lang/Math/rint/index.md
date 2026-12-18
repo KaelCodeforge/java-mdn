@@ -5,11 +5,13 @@ compat: java.lang.Math#rint
 
 # rint()
 
-`Math` 的 **`rint`** 返回与参数最接近、数值上等于某个数学整数的 `double`；两个整数同样接近时取偶数（俗称“四舍六入五成双”）。它和 {{Jref java.lang.Math#round-double}} 的区别是：返回类型仍是 `double`（不是整数类型），而且平局取偶数而不是总向正无穷。
-
 ```java
 public static double rint(double value)
 ```
+
+## 描述
+
+`Math` 的 **`rint`** 返回与参数最接近、数值上等于某个数学整数的 `double`；两个整数同样接近时取偶数（俗称“四舍六入五成双”）。它和 {{Jref java.lang.Math#round-double}} 的区别是：返回类型仍是 `double`（不是整数类型），而且平局取偶数而不是总向正无穷。
 
 内部通常对应一条“按当前舍入模式取整”的指令。常见用法是把浮点数规整到整数附近的 `double` 值，同时避免 `round` 的 `long` / `int` 范围限制。
 

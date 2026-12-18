@@ -5,11 +5,13 @@ compat: java.util.EnumMap#remove
 
 # remove()
 
-`EnumMap` 的 **`remove`** 如果存在指定键的映射，就把它从这张 map 中删除。
-
 ```java
 public V remove(Object key)
 ```
+
+## 描述
+
+`EnumMap` 的 **`remove`** 如果存在指定键的映射，就把它从这张 map 中删除。
 
 键按引用身份匹配，只有本表的枚举常量才会被删除。传 `null` 或别的枚举类型时不会抛异常，直接返回 `null`。删除后该键不再有映射，即使它之前映射到 `null`。
 

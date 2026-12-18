@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#parentOf
 
 # parentOf()
 
-`parentOf(ThreadGroup)` 测试本线程组是否就是参数给定的线程组，或是它的祖先线程组。
-
 ```java
 public final boolean parentOf(ThreadGroup group)
 ```
+
+## 描述
+
+`parentOf(ThreadGroup)` 测试本线程组是否就是参数给定的线程组，或是它的祖先线程组。
 
 判断会沿父链向上查找：只要本组出现在 `group` 到顶层组的路径上就返回 `true`。注意接收者是「祖先候选」，参数是「后代」。
 

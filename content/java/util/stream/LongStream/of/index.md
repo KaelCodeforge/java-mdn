@@ -5,12 +5,14 @@ compat: java.util.stream.LongStream#of
 
 # of()
 
-`of` 是创建 `LongStream` 的静态工厂方法，有两个重载：`of(long value)` 返回只含一个元素的顺序流；`of(long... values)` 返回按给定顺序包含全部值的顺序有序流，可以传数组，也可以直接写零个或多个 `long` 实参。
-
 ```java
 public static LongStream of(long value)
 public static LongStream of(long[] values)
 ```
+
+## 描述
+
+`of` 是创建 `LongStream` 的静态工厂方法，有两个重载：`of(long value)` 返回只含一个元素的顺序流；`of(long... values)` 返回按给定顺序包含全部值的顺序有序流，可以传数组，也可以直接写零个或多个 `long` 实参。
 
 ## 参数
 

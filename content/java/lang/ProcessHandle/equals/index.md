@@ -5,11 +5,15 @@ compat: java.lang.ProcessHandle#equals
 
 # equals()
 
-`ProcessHandle` 的 **`equals`** 判断另一个对象是否非空、属于同一实现，并且代表同一个系统进程。
-
 ```java
 public abstract boolean equals(Object object)
 ```
+
+## 描述
+
+`ProcessHandle` 的 **`equals`** 判断另一个对象是否非空、属于同一实现，并且代表同一个系统进程。
+
+具体实现是否把「相同 pid 的两个句柄」视为同一进程属于实现细节。实现应当携带额外信息（例如进程启动时间）来唯一标识进程，以识别 pid 是否被复用；除非有信息能区分它们，否则同 pid 的两个 `ProcessHandle` 的 `equals` 应返回 `true`。
 
 ## 参数
 
@@ -17,11 +21,10 @@ public abstract boolean equals(Object object)
 <dt><code>object</code></dt>
 <dd>要比较的另一个对象；可以是 <code>null</code> 或其他任意类型。</dd>
 </dl>
+
 ## 返回值
 
 返回 `boolean`：当且仅当参数非 `null`、与当前句柄属于同一实现类，并且代表同一个系统进程时返回 `true`；否则返回 `false`（包括传入 `null` 或非 `ProcessHandle` 对象）。
-
-具体实现是否把「相同 pid 的两个句柄」视为同一进程属于实现细节。实现应当携带额外信息（例如进程启动时间）来唯一标识进程，以识别 pid 是否被复用；除非有信息能区分它们，否则同 pid 的两个 `ProcessHandle` 的 `equals` 应返回 `true`。
 
 ## 示例
 

@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#currentClassLoader
 
 # currentClassLoader()
 
-`SecurityManager.currentClassLoader` 返回执行栈上最近一个来自**非系统类加载器**所加载类的方法的类加载器。非系统类加载器指不等于系统类加载器（`ClassLoader.getSystemClassLoader()` 的返回值）也不是它的祖先的类加载器。
-
 ```java
 protected ClassLoader currentClassLoader()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.currentClassLoader` 返回执行栈上最近一个来自**非系统类加载器**所加载类的方法的类加载器。非系统类加载器指不等于系统类加载器（`ClassLoader.getSystemClassLoader()` 的返回值）也不是它的祖先的类加载器。
 
 下面三种情况下方法返回 `null`：
 

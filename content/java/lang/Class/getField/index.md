@@ -5,11 +5,13 @@ compat: java.lang.Class#getField
 
 # getField()
 
-按简单名字查找当前类或接口的一个 **`public` 字段**，找不到时抛出 `NoSuchFieldException`。查找会沿着继承链进行：先看本类声明的 `public` 字段，再按声明顺序递归查找直接父接口，最后递归查找父类。
-
 ```java
 public Field getField(String name)
 ```
+
+## 描述
+
+按简单名字查找当前类或接口的一个 **`public` 字段**，找不到时抛出 `NoSuchFieldException`。查找会沿着继承链进行：先看本类声明的 `public` 字段，再按声明顺序递归查找直接父接口，最后递归查找父类。
 
 查找规则（设当前类为 C）：
 

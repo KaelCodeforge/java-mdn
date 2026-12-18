@@ -5,11 +5,13 @@ compat: java.util.Locale#UNICODE_LOCALE_EXTENSION
 
 # UNICODE_LOCALE_EXTENSION
 
-`Locale.UNICODE_LOCALE_EXTENSION` 是 Unicode 区域扩展（BCP 47 标签里的 `-u-` 部分，如 `en-US-u-ca-buddhist`）的键名常量，值为字符 `'u'`。
-
 ```java
 public static final char UNICODE_LOCALE_EXTENSION
 ```
+
+## 描述
+
+`Locale.UNICODE_LOCALE_EXTENSION` 是 Unicode 区域扩展（BCP 47 标签里的 `-u-` 部分，如 `en-US-u-ca-buddhist`）的键名常量，值为字符 `'u'`。
 
 ## 字段值
 

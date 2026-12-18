@@ -5,11 +5,13 @@ compat: java.util.PropertyPermission#hashCode
 
 # hashCode()
 
-`hashCode()` 返回本对象的哈希码。使用的哈希码就是权限名字的哈希码，即 `getName().hashCode()`，其中 `getName` 来自父类 `Permission`。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`hashCode()` 返回本对象的哈希码。使用的哈希码就是权限名字的哈希码，即 `getName().hashCode()`，其中 `getName` 来自父类 `Permission`。
 
 由于只看名字，属性名相同但动作不同的两个权限哈希码相同；这与 `equals` 的约定一致：相等的对象（名字与动作都相同）必然具有相同的哈希码。
 

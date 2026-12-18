@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkPropertiesAccess
 
 # checkPropertiesAccess()
 
-`SecurityManager` 的 **`checkPropertiesAccess()`** 检查调用线程是否有权访问或修改系统属性；没有权限时抛出 `SecurityException`。`System.getProperties` 与 `System.setProperties` 会用到这项检查。默认实现调用 `checkPermission`，传入 `PropertyPermission("*", "read,write")`，即同时要求读取和写入全部属性。
-
 ```java
 public void checkPropertiesAccess()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkPropertiesAccess()`** 检查调用线程是否有权访问或修改系统属性；没有权限时抛出 `SecurityException`。`System.getProperties` 与 `System.setProperties` 会用到这项检查。默认实现调用 `checkPermission`，传入 `PropertyPermission("*", "read,write")`，即同时要求读取和写入全部属性。
 
 ## 返回值
 

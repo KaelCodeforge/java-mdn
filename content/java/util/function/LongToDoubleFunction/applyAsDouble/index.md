@@ -5,13 +5,17 @@ compat: java.util.function.LongToDoubleFunction#applyAsDouble
 
 # applyAsDouble()
 
+```java
+public abstract double applyAsDouble(long value)
+```
+
+## 描述
+
 对给定的 `long` 参数应用这个函数，返回 `double` 结果。
 
 `applyAsDouble` 是 `LongToDoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> v / 2.0` 就是在实现这个方法。
 
-```java
-public abstract double applyAsDouble(long value)
-```
+`long` 到 `double` 的拓宽转换不会抛异常，但只有 53 位尾数：绝对值超过 2 的 53 次方后相邻的 `long` 可能得到同一个 `double`，需要精确整数运算时不要经由 `double`。接口不限制输入范围，实现里抛出的异常会原样传给调用方。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract double applyAsDouble(long value)
 
 ## 返回值
 
-返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。`long` 到 `double` 的拓宽转换不会抛异常，但只有 53 位尾数：绝对值超过 2 的 53 次方后相邻的 `long` 可能得到同一个 `double`，需要精确整数运算时不要经由 `double`。接口不限制输入范围，实现里抛出的异常会原样传给调用方。
+返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。
 
 ## 示例
 

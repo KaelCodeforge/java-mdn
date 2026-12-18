@@ -5,11 +5,13 @@ compat: java.util.Calendar#before
 
 # before()
 
-判断本 `Calendar` 表示的时间是否早于指定对象表示的时间。当且仅当 `when` 是 `Calendar` 实例时，等价于 `compareTo(when) < 0`；如果 `when` 不是 `Calendar`，方法返回 `false`。
-
 ```java
 public boolean before(Object when)
 ```
+
+## 描述
+
+判断本 `Calendar` 表示的时间是否早于指定对象表示的时间。当且仅当 `when` 是 `Calendar` 实例时，等价于 `compareTo(when) < 0`；如果 `when` 不是 `Calendar`，方法返回 `false`。
 
 ## 参数
 

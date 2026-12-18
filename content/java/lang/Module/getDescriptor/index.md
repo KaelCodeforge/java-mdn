@@ -5,11 +5,13 @@ compat: java.lang.Module#getDescriptor
 
 # getDescriptor()
 
-`Module` 的 **`getDescriptor()`** 返回这个模块的模块描述符 `ModuleDescriptor`；未命名模块没有描述符，返回 `null`。
-
 ```java
 public ModuleDescriptor getDescriptor()
 ```
+
+## 描述
+
+`Module` 的 **`getDescriptor()`** 返回这个模块的模块描述符 `ModuleDescriptor`；未命名模块没有描述符，返回 `null`。
 
 命名模块的描述符描述模块名、版本、依赖（`requires`）、导出（`exports`）、开放（`opens`）、服务提供与使用（`provides` / `uses`）等静态信息，在模块创建时确定。自动模块的描述符 `isAutomatic()` 为 `true`，开放模块的描述符 `isOpen()` 为 `true`。未命名模块没有模块声明，所以没有描述符。
 

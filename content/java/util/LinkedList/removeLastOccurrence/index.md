@@ -5,11 +5,13 @@ compat: java.util.LinkedList#removeLastOccurrence
 
 # removeLastOccurrence()
 
-删除指定元素在列表中的**最后一次**出现。如果列表不包含该元素，列表保持不变。
-
 ```java
 public boolean removeLastOccurrence(Object object)
 ```
+
+## 描述
+
+删除指定元素在列表中的**最后一次**出现。如果列表不包含该元素，列表保持不变。
 
 它从列表尾部向前查找，删除最靠近末尾的那个匹配元素（也就是按从头到尾的顺序遍历时遇到的最后一个匹配）。这是 `Deque` 接口定义的按值删除方法；按 `equals` 比较，参数为 `null` 时匹配列表里的 `null` 元素。要删第一次出现，用 `removeFirstOccurrence`。
 

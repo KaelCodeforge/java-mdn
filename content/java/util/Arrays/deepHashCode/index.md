@@ -5,13 +5,19 @@ compat: java.util.Arrays#deepHashCode
 
 # deepHashCode()
 
+```java
+public static int deepHashCode(Object[] array)
+```
+
+## 描述
+
 `Arrays` 的 **`deepHashCode`** 按**深层内容**算哈希：元素还是数组时，就钻进去接着算。
 
 为什么要专门有这么一个方法？因为 {{Jref java.util.Arrays#deepEquals}} 判断两个数组相等时是逐层钻进去比的，而「两个对象相等，哈希值就必须相同」是这个语言里所有哈希容器的前提。一层版 `Arrays.hashCode` 碰到内层数组只看它是不是同一个对象，两个内容一样的数组会算出不同的数，就和 `deepEquals` 的结论打架了。
 
-```java
-public static int deepHashCode(Object[] array)
-```
+外层算法与 {{Jref java.util.Arrays#hashCode}} 相同（`31 * result + e`），区别只在元素 `e` 是数组时：一层版拿的是这个内层数组的**身份哈希**（按「是不是同一个对象」算，不看里面装了什么），`deepHashCode` 钻进去按内容算。
+
+所以这两个方法要**配对用**：比较用 `deepEquals`、哈希却用一层版 `Arrays.hashCode`，就会出现「明明相等、哈希却不同」的情况。这样的数组放进 `HashSet`、或者当 `HashMap` 的键，放进去之后按内容再也找不回来。
 
 ## 参数
 
@@ -22,15 +28,13 @@ public static int deepHashCode(Object[] array)
 
 ## 返回值
 
-一个 `int`。外层算法与 {{Jref java.util.Arrays#hashCode}} 相同（`31 * result + e`），区别只在元素 `e` 是数组时：一层版拿的是这个内层数组的**身份哈希**（按「是不是同一个对象」算，不看里面装了什么），`deepHashCode` 钻进去按内容算。
+返回一个 `int` 哈希值。`array` 为 `null` 时返回 `0`。
 
 | 输入 | 与 `hashCode` 的关系 |
 |---|---|
 | 一维 `Object[]`（元素不是数组） | 完全等价 |
 | 元素是内层数组 | `hashCode` 用内层数组的身份哈希，两个内容相同的数组会算出不同结果；`deepHashCode` 钻进去算，结果相同 |
 | `null` | 返回 `0` |
-
-所以这两个方法要**配对用**：比较用 `deepEquals`、哈希却用一层版 `Arrays.hashCode`，就会出现「明明相等、哈希却不同」的情况。这样的数组放进 `HashSet`、或者当 `HashMap` 的键，放进去之后按内容再也找不回来。
 
 ## 示例
 

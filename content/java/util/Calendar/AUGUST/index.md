@@ -5,11 +5,13 @@ compat: java.util.Calendar#AUGUST
 
 # AUGUST
 
-`MONTH` 字段的取值，表示公历和儒略历的第八个月，即八月，值为 `7`。
-
 ```java
 public static final int AUGUST
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的第八个月，即八月，值为 `7`。
 
 ## 字段值
 

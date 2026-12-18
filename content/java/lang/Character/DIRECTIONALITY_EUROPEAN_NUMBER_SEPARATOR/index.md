@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 
 # DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 
-Unicode 双向类别 `ES`（European Number Separator，欧洲数字分隔符）的常量，属于弱类型（Weak）。正号 `+`、负号 `-` 等紧邻欧洲数字的符号双向类别是 `ES`，`Character.getDirectionality('+')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR
 ```
+
+## 描述
+
+Unicode 双向类别 `ES`（European Number Separator，欧洲数字分隔符）的常量，属于弱类型（Weak）。正号 `+`、负号 `-` 等紧邻欧洲数字的符号双向类别是 `ES`，`Character.getDirectionality('+')` 返回这个值。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.StringTokenizer#hasMoreElements
 
 # hasMoreElements()
 
-`StringTokenizer.hasMoreElements()` 返回与 {{Jref java.util.StringTokenizer#hasMoreTokens}} 相同的值，它存在的目的是让本类能够实现 `Enumeration` 接口。
-
 ```java
 public boolean hasMoreElements()
 ```
+
+## 描述
+
+`StringTokenizer.hasMoreElements()` 返回与 {{Jref java.util.StringTokenizer#hasMoreTokens}} 相同的值，它存在的目的是让本类能够实现 `Enumeration` 接口。
 
 ## 返回值
 

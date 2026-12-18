@@ -5,11 +5,13 @@ compat: java.util.Collection#isEmpty
 
 # isEmpty()
 
-判断这个集合是否不包含任何元素。空集合返回 `true`，只要有一个元素就返回 `false`。
-
 ```java
 public abstract boolean isEmpty()
 ```
+
+## 描述
+
+判断这个集合是否不包含任何元素。空集合返回 `true`，只要有一个元素就返回 `false`。
 
 ## 返回值
 

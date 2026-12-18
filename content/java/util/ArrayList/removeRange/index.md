@@ -5,11 +5,18 @@ compat: java.util.ArrayList#removeRange
 
 # removeRange()
 
-`ArrayList` 的 **`removeRange(int, int)`** 是受保护的实例方法，删除列表中指定下标区间 `[fromIndex, toIndex)` 内的全部元素，区间左闭右开。
-
 ```java
 protected void removeRange(int value, int other)
 ```
+
+## 描述
+
+`ArrayList` 的 **`removeRange(int, int)`** 是受保护的实例方法，删除列表中指定下标区间 `[fromIndex, toIndex)` 内的全部元素，区间左闭右开。
+
+- 被删除区间内的元素全部移除，之后的元素整体左移（下标相应减小），列表长度减少 `toIndex - fromIndex`。
+- 当 `toIndex == fromIndex` 时区间为空，操作不产生任何效果。
+- 这是 `protected` 方法，不能在外部直接对一个 `ArrayList` 实例调用；子类可以继承它，或在子类里公开一个转发方法把自己暴露出去。`ArrayList` 内部的 `subList` 视图在删除区间时也会调用它。
+- 和逐个调用 `remove(int)` 相比，一次删除连续区间只做一次数组搬移，效率更高。
 
 ## 参数
 
@@ -29,13 +36,6 @@ protected void removeRange(int value, int other)
 | 情况 | 抛出的异常 |
 |---|---|
 | `fromIndex` 或 `toIndex` 越界（`fromIndex < 0`、`fromIndex >= size()`、`toIndex > size()` 或 `toIndex < fromIndex`） | `IndexOutOfBoundsException` |
-
-## 说明
-
-- 被删除区间内的元素全部移除，之后的元素整体左移（下标相应减小），列表长度减少 `toIndex - fromIndex`。
-- 当 `toIndex == fromIndex` 时区间为空，操作不产生任何效果。
-- 这是 `protected` 方法，不能在外部直接对一个 `ArrayList` 实例调用；子类可以继承它，或在子类里公开一个转发方法把自己暴露出去。`ArrayList` 内部的 `subList` 视图在删除区间时也会调用它。
-- 和逐个调用 `remove(int)` 相比，一次删除连续区间只做一次数组搬移，效率更高。
 
 ## 示例
 

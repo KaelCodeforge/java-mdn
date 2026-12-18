@@ -5,11 +5,13 @@ compat: java.util.Locale#getExtension
 
 # getExtension()
 
-返回与该 `Locale` 关联的、指定 key 的扩展值（或私有使用扩展值）；该 key 没有对应扩展时返回 `null`。格式良好的 key 必须是 `[0-9A-Za-z]` 中的一个字符。key 不区分大小写，例如 `'z'` 和 `'Z'` 表示同一个扩展。
-
 ```java
 public String getExtension(char key)
 ```
+
+## 描述
+
+返回与该 `Locale` 关联的、指定 key 的扩展值（或私有使用扩展值）；该 key 没有对应扩展时返回 `null`。格式良好的 key 必须是 `[0-9A-Za-z]` 中的一个字符。key 不区分大小写，例如 `'z'` 和 `'Z'` 表示同一个扩展。
 
 ## 参数
 

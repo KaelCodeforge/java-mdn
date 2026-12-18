@@ -5,11 +5,15 @@ compat: java.util.stream.Collectors#averagingInt
 
 # averagingInt()
 
-`Collectors` 的 **`averagingInt`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `int` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
-
 ```java
 public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`averagingInt`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `int` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
+
+内部用 `long` 累加映射值和元素个数，最后再做浮点除法，因此不会因为求和过程中的整数溢出而影响平均值。要与其它统计量一起获取，用 {{Jref java.util.stream.Collectors#summarizingInt}}。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public static Collector<T, ?, Double> averagingInt(java.util.function.ToIntFunct
 ## 返回值
 
 返回 `Collector<T, ?, Double>`，收集结果是所有映射值的算术平均数；输入为空时返回 `0.0`。返回值是 `Double` 而不是整数，所以 `1` 和 `2` 的平均是 `1.5`，不会发生整数除法截断。
-
-## 说明
-
-内部用 `long` 累加映射值和元素个数，最后再做浮点除法，因此不会因为求和过程中的整数溢出而影响平均值。要与其它统计量一起获取，用 {{Jref java.util.stream.Collectors#summarizingInt}}。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Number#intValue
 
 # intValue()
 
-`Number` 的 **`intValue()`** 返回此数值转换为 `int` 后的值，转换过程可能涉及舍入或截断。
-
 ```java
 public abstract int intValue()
 ```
+
+## 描述
+
+`Number` 的 **`intValue()`** 返回此数值转换为 `int` 后的值，转换过程可能涉及舍入或截断。
 
 这是抽象方法，每个具体的 `Number` 子类都必须实现它，由实现决定转换语义。对平台数值类来说，规则通常类似于向 `int` 的窄化基本类型转换：
 

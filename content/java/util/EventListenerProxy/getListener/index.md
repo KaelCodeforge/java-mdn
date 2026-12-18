@@ -5,11 +5,13 @@ compat: java.util.EventListenerProxy#getListener
 
 # getListener()
 
-返回与这个代理关联的监听器，也就是构造代理时传入、由父类保存的那个对象。
-
 ```java
 public T getListener()
 ```
+
+## 描述
+
+返回与这个代理关联的监听器，也就是构造代理时传入、由父类保存的那个对象。
 
 ## 返回值
 

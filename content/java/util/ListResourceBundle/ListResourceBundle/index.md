@@ -5,11 +5,13 @@ compat: java.util.ListResourceBundle#ListResourceBundle
 
 # ListResourceBundle(...)
 
-`ListResourceBundle` 唯一的构造器：通常由子类构造器隐式调用（`super()`），创建一个尚未加载键值对的资源包实例。
-
 ```java
 public ListResourceBundle()
 ```
+
+## 描述
+
+`ListResourceBundle` 唯一的构造器：通常由子类构造器隐式调用（`super()`），创建一个尚未加载键值对的资源包实例。
 
 ## 返回值
 

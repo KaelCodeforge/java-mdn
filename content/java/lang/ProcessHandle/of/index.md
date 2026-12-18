@@ -5,11 +5,15 @@ compat: java.lang.ProcessHandle#of
 
 # of()
 
-`ProcessHandle` 的 **`of`** 按本机进程 ID 查找已存在的进程，返回包含其 `ProcessHandle` 的 `Optional`；进程不存在时返回空 `Optional`。
-
 ```java
 public static Optional<ProcessHandle> of(long pid)
 ```
+
+## 描述
+
+`ProcessHandle` 的 **`of`** 按本机进程 ID 查找已存在的进程，返回包含其 `ProcessHandle` 的 `Optional`；进程不存在时返回空 `Optional`。
+
+进程可能随时退出或被复用，查到的句柄不代表进程会一直存活；可再用 {{Jref java.lang.ProcessHandle#isAlive}} 检查。
 
 ## 参数
 
@@ -17,17 +21,17 @@ public static Optional<ProcessHandle> of(long pid)
 <dt><code>pid</code></dt>
 <dd>要查找的本机进程 ID（操作系统赋予进程的编号）。</dd>
 </dl>
+
 ## 返回值
 
 返回 `Optional<ProcessHandle>`：给定 pid 对应的进程存在时包含代表它的句柄，不存在时为空 `Optional`（不抛异常）。
-
-进程可能随时退出或被复用，查到的句柄不代表进程会一直存活；可再用 {{Jref java.lang.ProcessHandle#isAlive}} 检查。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | 实现不支持此操作 | `UnsupportedOperationException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#of -->

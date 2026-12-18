@@ -5,12 +5,14 @@ compat: java.lang.ThreadGroup#constructors
 
 # ThreadGroup(...)
 
-`ThreadGroup` 有两个公开构造器，用来创建一个新的线程组：单参数版本把新组挂到**当前运行线程所在的线程组**下，双参数版本把新组挂到指定的父组下。
-
 ```java
 public ThreadGroup(String name)
 public ThreadGroup(ThreadGroup parent, String name)
 ```
+
+## 描述
+
+`ThreadGroup` 有两个公开构造器，用来创建一个新的线程组：单参数版本把新组挂到**当前运行线程所在的线程组**下，双参数版本把新组挂到指定的父组下。
 
 新组会继承父组的最大优先级和守护（daemon）状态。创建之前会调用父组的 `checkAccess()`：启用安全管理器且当前线程没有 `modifyThreadGroup` 权限时，构造会抛 `SecurityException`；双参数版本传入的 `parent` 为 `null` 时抛 `NullPointerException`。
 

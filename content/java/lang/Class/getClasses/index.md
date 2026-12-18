@@ -5,11 +5,13 @@ compat: java.lang.Class#getClasses
 
 # getClasses()
 
-`Class` 的 **`getClasses()`** 方法返回一个数组，包含当前 `Class` 对象所代表类的所有 `public` 成员类和接口的 `Class` 对象。
-
 ```java
 public Class<?>[] getClasses()
 ```
+
+## 描述
+
+`Class` 的 **`getClasses()`** 方法返回一个数组，包含当前 `Class` 对象所代表类的所有 `public` 成员类和接口的 `Class` 对象。
 
 结果包括从父类继承来的 `public` 成员类与接口，以及当前类自己声明的 `public` 成员类与接口；非 `public` 的成员类型和仅通过接口继承来的成员类型不在结果中。如果该类没有 `public` 成员类或接口，或者当前 `Class` 表示基本类型、数组类或 `void`，返回长度为 0 的数组。
 

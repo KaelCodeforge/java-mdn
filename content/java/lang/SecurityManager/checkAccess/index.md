@@ -5,15 +5,19 @@ compat: java.lang.SecurityManager#checkAccess
 
 # checkAccess()
 
-`SecurityManager` 的 **`checkAccess`** 检查调用线程能否修改指定的线程或线程组；不允许时抛出 `SecurityException`。两个重载分别对应 `Thread` 和 `ThreadGroup`：
-
-- `checkAccess(Thread thread)`：由 `Thread` 的 `stop`、`suspend`、`resume`、`setPriority`、`setName`、`setDaemon` 调用。
-- `checkAccess(ThreadGroup group)`：在创建子线程/子线程组时，以及由 `ThreadGroup` 的 `setDaemon`、`setMaxPriority`、`stop`、`suspend`、`resume`、`destroy` 调用。
-
 ```java
 public void checkAccess(Thread thread)
 public void checkAccess(ThreadGroup group)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkAccess`** 检查调用线程能否修改指定的线程或线程组；不允许时抛出 `SecurityException`。两个重载分别对应 `Thread` 和 `ThreadGroup`：
+
+- `checkAccess(Thread thread)`：由 `Thread` 的 `stop`、`suspend`、`resume`、`setPriority`、`setName`、`setDaemon` 调用。
+- `checkAccess(ThreadGroup group)`：在创建子线程/子线程组时，以及由 `ThreadGroup` 的 `setDaemon`、`setMaxPriority`、`stop`、`suspend`、`resume`、`destroy` 调用。
 
 ## 参数
 

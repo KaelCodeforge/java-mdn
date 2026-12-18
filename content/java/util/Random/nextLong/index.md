@@ -5,11 +5,13 @@ compat: java.util.Random#nextLong
 
 # nextLong()
 
-`Random` 的 **`nextLong`** 返回下一个伪随机、均匀分布的 `long` 值。
-
 ```java
 public long nextLong()
 ```
+
+## 描述
+
+`Random` 的 **`nextLong`** 返回下一个伪随机、均匀分布的 `long` 值。
 
 `nextLong` 的一般约定是：伪随机产生并返回一个 `long` 值。类 `Random` 的实现等价于：
 

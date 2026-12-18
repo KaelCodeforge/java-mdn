@@ -5,11 +5,13 @@ compat: java.lang.Package#hashCode
 
 # hashCode()
 
-返回**由包名计算出的哈希值**，结果与 `getName().hashCode()` 完全相同。它由包名而非包对象身份决定，因此两个名字相同的 `Package` 对象（即使来自不同的类加载器）哈希值也相等。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回**由包名计算出的哈希值**，结果与 `getName().hashCode()` 完全相同。它由包名而非包对象身份决定，因此两个名字相同的 `Package` 对象（即使来自不同的类加载器）哈希值也相等。
 
 ## 返回值
 

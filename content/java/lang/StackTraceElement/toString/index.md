@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#toString
 
 # toString()
 
-返回该栈帧元素的字符串表示，通常显示为 `类名.方法名(文件名:行号)` 的形式。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回该栈帧元素的字符串表示，通常显示为 `类名.方法名(文件名:行号)` 的形式。
 
 ## 返回值
 

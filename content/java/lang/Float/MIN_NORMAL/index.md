@@ -5,11 +5,13 @@ compat: java.lang.Float#MIN_NORMAL
 
 # MIN_NORMAL
 
-`Float.MIN_NORMAL` 是 `float` 类型能表示的**最小正规格化值**，等于 `2^-126`，十进制约为 `1.17549435E-38`。
-
 ```java
 public static final float MIN_NORMAL
 ```
+
+## 描述
+
+`Float.MIN_NORMAL` 是 `float` 类型能表示的**最小正规格化值**，等于 `2^-126`，十进制约为 `1.17549435E-38`。
 
 它等于十六进制浮点字面量 `0x1.0p-126f`，也等于 `Float.intBitsToFloat(0x00800000)`。比它更小的正数是**非规格化数**，精度随数值减小而逐渐损失，一直可以小到 `Float.MIN_VALUE`（`2^-149`）。所以比 `MIN_NORMAL` 小并不意味着就是零，只是进入了非规格化区间。
 

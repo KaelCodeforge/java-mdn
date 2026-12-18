@@ -5,11 +5,13 @@ compat: java.lang.Class#getSigners
 
 # getSigners()
 
-返回这个类的**签名者**（signers）。
-
 ```java
 public Object[] getSigners()
 ```
+
+## 描述
+
+返回这个类的**签名者**（signers）。
 
 它用于查看类的代码来源是否经过签名：当一个类从签名的 JAR 等归档里加载时，类加载器会把验证签名的证书链关联到类上，签名者数组里的元素就是这些签名者对象（通常是证书）。由普通类路径目录加载的未签名类、以及基本类型和 `void`，都没有签名者。
 

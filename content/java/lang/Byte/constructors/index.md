@@ -5,12 +5,19 @@ compat: java.lang.Byte#constructors
 
 # Byte(...)
 
-`Byte` 的构造器重载组：一个把 `String` 解析成 `byte` 后包装，另一个直接包装给定的 `byte` 值。
-
 ```java
 public Byte(String string)
 public Byte(byte value)
 ```
+
+## 描述
+
+`Byte` 的构造器重载组：
+
+- `Byte(byte value)`：直接包装给定的 `byte` 值。
+- `Byte(String string)`：把 `String` 解析成 `byte` 后包装。
+
+`new Byte(byte)` 每次调用都会分配新对象；需要装箱时优先用 `Byte.valueOf(byte)` 或自动装箱，后者对全部 `byte` 取值都复用缓存对象。`new Byte(String)` 等价于 `Byte.valueOf(Byte.parseByte(string))`，但不会复用缓存。
 
 ## 参数
 
@@ -30,10 +37,6 @@ public Byte(byte value)
 | 情况 | 抛出的异常 |
 |---|---|
 | `string` 不是合法的十进制 `byte`（空串、非法字符或超出 `-128` 到 `127`） | `NumberFormatException` |
-
-## 说明
-
-`new Byte(byte)` 每次调用都会分配新对象；需要装箱时优先用 `Byte.valueOf(byte)` 或自动装箱，后者对全部 `byte` 取值都复用缓存对象。`new Byte(String)` 等价于 `Byte.valueOf(Byte.parseByte(string))`，但不会复用缓存。
 
 ## 示例
 

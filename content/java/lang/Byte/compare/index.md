@@ -5,11 +5,13 @@ compat: java.lang.Byte#compare
 
 # compare()
 
-`Byte` 的静态方法 **`compare(byte, byte)`** 按数值比较两个 `byte`，返回 `0`、负数或正数。
-
 ```java
 public static int compare(byte value, byte other)
 ```
+
+## 描述
+
+`Byte` 的静态方法 **`compare(byte, byte)`** 按数值比较两个 `byte`，返回 `0`、负数或正数。
 
 ## 参数
 

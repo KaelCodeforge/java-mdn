@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#hashCode
 
 # hashCode()
 
-`OptionalLong` 的 **`hashCode`** 返回所持有值的哈希值；空实例返回 `0`。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`OptionalLong` 的 **`hashCode`** 返回所持有值的哈希值；空实例返回 `0`。
 
 它与 {{Jref java.util.OptionalLong#equals}} 保持一致：两个 `equals` 判为相等的实例（包括两个空实例）哈希码相同。
 

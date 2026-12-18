@@ -5,12 +5,14 @@ compat: java.util.Calendar#clear
 
 # clear()
 
-把本 `Calendar` 的日历字段与时间值（距纪元的毫秒偏移）清为未定义。`clear()` 无参重载清除所有日历字段，使 `isSet()` 对所有字段返回 `false`，后续日期时间计算会把这些字段当作从未设置，由实现类使用自身默认值（例如 `GregorianCalendar` 在 `YEAR` 未定义时使用 1970）；`clear(int field)` 重载只清除指定的单个字段，使 `isSet(field)` 返回 `false`。
-
 ```java
 public final void clear()
 public final void clear(int field)
 ```
+
+## 描述
+
+把本 `Calendar` 的日历字段与时间值（距纪元的毫秒偏移）清为未定义。`clear()` 无参重载清除所有日历字段，使 `isSet()` 对所有字段返回 `false`，后续日期时间计算会把这些字段当作从未设置，由实现类使用自身默认值（例如 `GregorianCalendar` 在 `YEAR` 未定义时使用 1970）；`clear(int field)` 重载只清除指定的单个字段，使 `isSet(field)` 返回 `false`。
 
 ## 参数
 

@@ -5,12 +5,14 @@ compat: java.lang.StringBuffer#substring
 
 # substring()
 
-`StringBuffer` 的 **`substring`** 从当前字符序列中截取一段，返回新的 `String`。单参数版从 `start` 截到末尾；双参数版截取左闭右开区间 `[start, end)`。它只读取缓冲区，不修改缓冲区本身。
-
 ```java
 public String substring(int start)
 public String substring(int start, int end)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`substring`** 从当前字符序列中截取一段，返回新的 `String`。单参数版从 `start` 截到末尾；双参数版截取左闭右开区间 `[start, end)`。它只读取缓冲区，不修改缓冲区本身。返回的 `String` 与缓冲区不共享存储：之后再通过 `append` 等方法修改 `StringBuffer`，已经返回的字符串不会变化。
 
 ## 参数
 
@@ -23,7 +25,7 @@ public String substring(int start, int end)
 
 ## 返回值
 
-返回截取出的新 `String`，与缓冲区不共享存储：之后再通过 `append` 等方法修改 `StringBuffer`，已经返回的字符串不会变化。区间里没有字符时（`start == end`）返回空字符串 `""`。返回值的类型是 `String`，不是 `StringBuffer` 本身。
+返回截取出的新 `String`（类型是 `String`，不是 `StringBuffer` 本身）。区间里没有字符时（`start == end`）返回空字符串 `""`。两个重载返回值类型相同：单参数版返回从 `start` 到末尾的字符串，双参数版返回 `[start, end)` 的字符串。
 
 ## 异常
 

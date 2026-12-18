@@ -5,16 +5,17 @@ compat: java.util.Map#replace
 
 # replace()
 
-`Map` 的 **`replace`** 有两个重载：两参数版本在键已有映射时替换它的值；三参数版本只在键当前映射到指定旧值时才替换。
-
 ```java
 public V replace(K key, V value)
 public boolean replace(K key, V oldValue, V newValue)
 ```
 
-两参数版本只在指定键当前映射到某个值时才替换该条目。默认实现等价于 `containsKey(key)` 成立时执行 `put(key, value)` 并返回旧值，否则返回 `null`。
+## 描述
 
-三参数版本只在指定键当前映射到 `oldValue` 时才替换为 `newValue`。默认实现等价于检查 `containsKey(key)` 且 `Objects.equals(get(key), oldValue)`，成立则 `put(key, newValue)` 并返回 `true`，否则返回 `false`。对于不支持 `null` 值的 map，当 `oldValue` 为 `null` 且 `newValue` 不为 `null` 时，默认实现不会抛出 `NullPointerException`。
+`Map` 的 **`replace`** 有两个重载：两参数版本在键已有映射时替换它的值；三参数版本只在键当前映射到指定旧值时才替换。
+
+- `replace(K key, V value)`：只在指定键当前映射到某个值时才替换该条目。默认实现等价于 `containsKey(key)` 成立时执行 `put(key, value)`。
+- `replace(K key, V oldValue, V newValue)`：只在指定键当前映射到 `oldValue` 时才替换为 `newValue`。默认实现等价于检查 `containsKey(key)` 且 `Objects.equals(get(key), oldValue)`，成立则 `put(key, newValue)`，否则什么也不做。对于不支持 `null` 值的 map，当 `oldValue` 为 `null` 且 `newValue` 不为 `null` 时，默认实现不会抛出 `NullPointerException`。
 
 两个版本的默认实现都不保证同步或原子性；需要原子性保证的实现类应当重写并说明其并发语义。
 
@@ -33,7 +34,8 @@ public boolean replace(K key, V oldValue, V newValue)
 
 ## 返回值
 
-两参数重载返回该键之前关联的值；如果之前没有该键的映射则返回 `null`（如果实现允许 `null` 值，返回 `null` 也可能表示之前映射到 `null`）。三参数重载在值被替换时返回 `true`，键不存在或当前值不等于 `oldValue` 时返回 `false`。
+- `replace(K key, V value)`：返回该键之前关联的值；如果之前没有该键的映射则返回 `null`（如果实现允许 `null` 值，返回 `null` 也可能表示之前映射到 `null`）。
+- `replace(K key, V oldValue, V newValue)`：值被替换时返回 `true`；键不存在或当前值不等于 `oldValue` 时返回 `false`。
 
 ## 异常
 

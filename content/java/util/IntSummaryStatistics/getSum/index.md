@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#getSum
 
 # getSum()
 
-`IntSummaryStatistics` 的 **`getSum`** 返回已记录数值的总和；如果还没有记录任何值，返回 `0`。
-
 ```java
 public final long getSum()
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`getSum`** 返回已记录数值的总和；如果还没有记录任何值，返回 `0`。
 
 总和用 `long` 保存，所以多个 `int` 相加不会像 `int` 那样在加到约 21 亿时就溢出；但官方说明该实现**不检查总和本身的溢出**，如果累加结果超出 `long` 范围，返回值会按二进制补码回绕。正负值相加按普通算术抵消。
 

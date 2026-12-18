@@ -5,11 +5,13 @@ compat: java.util.TreeSet#remove
 
 # remove()
 
-`TreeSet` 的 **`remove`** 移除集合中的指定元素（如果存在）。更形式化地说，若集合中存在满足 `(o == null ? e == null : o.equals(e))` 的元素 `e` 就把它移除；不过实际查找走的是排序比较路径，比较结果为 0 即视为命中。
-
 ```java
 public boolean remove(Object object)
 ```
+
+## 描述
+
+`TreeSet` 的 **`remove`** 移除集合中的指定元素（如果存在）。更形式化地说，若集合中存在满足 `(o == null ? e == null : o.equals(e))` 的元素 `e` 就把它移除；不过实际查找走的是排序比较路径，比较结果为 0 即视为命中。
 
 ## 参数
 

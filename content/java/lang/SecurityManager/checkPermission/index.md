@@ -5,15 +5,19 @@ compat: java.lang.SecurityManager#checkPermission
 
 # checkPermission()
 
-`SecurityManager` 的 **`checkPermission`** 是权限判定的总入口：根据当前生效的安全策略，检查调用线程（或指定安全上下文）是否被授予某个权限；允许时静默返回，拒绝时抛出 `SecurityException`。其他 `check*` 方法最终都会把检查转交给它，因此自定义策略通常只需覆写相应的方法。两个重载是：
-
-- `checkPermission(java.security.Permission permission)`：在当前执行线程的上下文中检查；默认实现调用 `AccessController.checkPermission(permission)`。
-- `checkPermission(java.security.Permission permission, Object context)`：在指定安全上下文中检查，`context` 必须像 `getSecurityContext` 返回的那样是一个 `AccessControlContext`。
-
 ```java
 public void checkPermission(java.security.Permission permission)
 public void checkPermission(java.security.Permission permission, Object context)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkPermission`** 是权限判定的总入口：根据当前生效的安全策略，检查调用线程（或指定安全上下文）是否被授予某个权限；允许时静默返回，拒绝时抛出 `SecurityException`。其他 `check*` 方法最终都会把检查转交给它，因此自定义策略通常只需覆写相应的方法。两个重载是：
+
+- `checkPermission(java.security.Permission permission)`：在当前执行线程的上下文中检查；默认实现调用 `AccessController.checkPermission(permission)`。
+- `checkPermission(java.security.Permission permission, Object context)`：在指定安全上下文中检查，`context` 必须像 `getSecurityContext` 返回的那样是一个 `AccessControlContext`。
 
 ## 参数
 

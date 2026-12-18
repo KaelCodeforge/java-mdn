@@ -5,13 +5,15 @@ compat: java.util.function.IntUnaryOperator#applyAsInt
 
 # applyAsInt()
 
-对给定的 `int` 操作数执行运算，返回另一个 `int` 结果。
-
-`applyAsInt` 是 `IntUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `x -> x * 2` 就是在实现这个方法。
-
 ```java
 public abstract int applyAsInt(int operand)
 ```
+
+## 描述
+
+对给定的 `int` 操作数执行运算，返回另一个 `int` 结果。
+
+`applyAsInt` 是 `IntUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `x -> x * 2` 就是在实现这个方法。
 
 ## 参数
 

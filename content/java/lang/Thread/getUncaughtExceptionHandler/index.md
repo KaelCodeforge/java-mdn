@@ -5,15 +5,17 @@ compat: java.lang.Thread#getUncaughtExceptionHandler
 
 # getUncaughtExceptionHandler()
 
-返回该线程因未捕获异常而突然终止时所调用的处理器。若该线程没有显式设置过处理器，则返回它的 `ThreadGroup` 对象；若线程已经终止，则返回 `null`。
-
 ```java
 public Thread.UncaughtExceptionHandler getUncaughtExceptionHandler()
 ```
 
+## 描述
+
+`Thread` 的实例方法 **`getUncaughtExceptionHandler()`** 返回该线程因未捕获异常而突然终止时所调用的处理器。若该线程没有显式设置过处理器，则由它的 `ThreadGroup` 对象充当默认处理器。
+
 ## 返回值
 
-该线程的未捕获异常处理器，类型是 `Thread.UncaughtExceptionHandler`。返回值有三种情况：
+该线程的未捕获异常处理器，类型是 `Thread.UncaughtExceptionHandler`；若线程已经终止，则返回 `null`。返回值有三种情况：
 
 | 情况 | 返回值 |
 |---|---|

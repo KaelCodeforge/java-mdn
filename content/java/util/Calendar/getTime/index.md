@@ -5,11 +5,13 @@ compat: java.util.Calendar#getTime
 
 # getTime()
 
-返回一个 `Date` 对象，表示本 `Calendar` 的时间值，即自 Epoch（1970-01-01T00:00:00Z）起的毫秒偏移量。每次调用都返回**新的** `Date` 对象，修改返回的 `Date` 不会影响本 `Calendar`；如果只需要毫秒数值，直接用 {{Jref java.util.Calendar#getTimeInMillis}}，无需创建临时对象。反过来，要把日历重置为某个时刻，见 {{Jref java.util.Calendar#setTime}}。
-
 ```java
 public final Date getTime()
 ```
+
+## 描述
+
+返回一个 `Date` 对象，表示本 `Calendar` 的时间值，即自 Epoch（1970-01-01T00:00:00Z）起的毫秒偏移量。每次调用都返回**新的** `Date` 对象，修改返回的 `Date` 不会影响本 `Calendar`；如果只需要毫秒数值，直接用 {{Jref java.util.Calendar#getTimeInMillis}}，无需创建临时对象。反过来，要把日历重置为某个时刻，见 {{Jref java.util.Calendar#setTime}}。
 
 ## 返回值
 

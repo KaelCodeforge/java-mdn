@@ -5,11 +5,13 @@ compat: java.util.TreeSet#addAll
 
 # addAll()
 
-`TreeSet` 的 **`addAll`** 把另一个集合里的全部元素加入当前集合，按当前集合的排序规则重新排列；已经存在的元素会被忽略。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`TreeSet` 的 **`addAll`** 把另一个集合里的全部元素加入当前集合，按当前集合的排序规则重新排列；已经存在的元素会被忽略。
 
 ## 参数
 

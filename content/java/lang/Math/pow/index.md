@@ -5,13 +5,17 @@ compat: java.lang.Math#pow
 
 # pow()
 
-`Math` 的 **`pow`** 返回第一个参数的第二次幂，即 `value` 的 `exponent` 次方（a^b）。
-
 ```java
 public static double pow(double value, double exponent)
 ```
 
+## 描述
+
+`Math` 的 **`pow`** 返回第一个参数的第二次幂，即 `value` 的 `exponent` 次方（a^b）。
+
 两个参数都是 `double`，返回值也是 `double`。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，下表列出了完整的规则。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
+
+下表中的“整数”指有限且为 `ceil` 方法不动点的值；`-0.0` 与无穷作为底数时的符号规则同样遵循 IEEE 754，细节与返回值表一致。
 
 ## 参数
 
@@ -40,8 +44,6 @@ public static double pow(double value, double exponent)
 | 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `Math.pow(-value, exponent)`，即绝对值的该次幂 |
 | 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `Math.pow(-value, exponent)` |
 | 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |
-
-表中的“整数”指有限且为 `ceil` 方法不动点的值；`-0.0` 与无穷作为底数时的符号规则同样遵循 IEEE 754，细节与上表一致。
 
 ## 示例
 

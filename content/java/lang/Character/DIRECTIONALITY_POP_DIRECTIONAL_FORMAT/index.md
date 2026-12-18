@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_POP_DIRECTIONAL_FORMAT
 
 # DIRECTIONALITY_POP_DIRECTIONAL_FORMAT
 
-Unicode 双向类别 `PDF`（Pop Directional Format，弹出方向格式）的常量，属于弱类型（Weak）。格式化字符 U+202C 的双向类别是 `PDF`，`Character.getDirectionality('\u202C')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_POP_DIRECTIONAL_FORMAT
 ```
+
+## 描述
+
+Unicode 双向类别 `PDF`（Pop Directional Format，弹出方向格式）的常量，属于弱类型（Weak）。格式化字符 U+202C 的双向类别是 `PDF`，`Character.getDirectionality('\u202C')` 返回这个值。
 
 ## 字段值
 

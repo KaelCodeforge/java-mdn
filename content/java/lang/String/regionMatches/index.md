@@ -5,16 +5,14 @@ compat: java.lang.String#regionMatches
 
 # regionMatches()
 
-`String` 的 **`regionMatches()`** 方法比较**本字符串的一段**与**另一个字符串的一段**是否逐字符相同，共有两个重载：区分大小写的四参版本，和多一个 `ignoreCase` 开关的五参版本。
-
 ```java
 public boolean regionMatches(int offset, String other, int otherOffset, int length)
 public boolean regionMatches(boolean ignoreCase, int offset, String other, int otherOffset, int length)
 ```
 
-## 返回值
+## 描述
 
-`boolean`：两段区间逐字符相同返回 `true`。`length` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。
+`String` 的 **`regionMatches()`** 方法比较**本字符串的一段**与**另一个字符串的一段**是否逐字符相同，共有两个重载：区分大小写的四参版本，和多一个 `ignoreCase` 开关的五参版本。
 
 语义：比较 `this` 从 `offset` 开始的 `length` 个字符，与 `other` 从 `otherOffset` 开始的 `length` 个字符，两个区间都左闭右开。`offset` 与 `otherOffset` 指的是**各自字符串**里的下标，互不相干——本字符串取一段、参数字符串取另一段，两个起点可以完全不同，`length` 是**长度**而不是结束下标。
 
@@ -28,7 +26,7 @@ public boolean regionMatches(boolean ignoreCase, int offset, String other, int o
 
 与相近方法的关系：{{Jref java.lang.String#startsWith-String-int}} 相当于 `regionMatches(offset, prefix, 0, prefix.length())`；需要拿到那段内容再比较时用 `substring` 后 `equals`，代价是新建对象。
 
-**String.regionMatches(int, String, int, int)**
+### regionMatches(int, String, int, int)
 
 <span id="regionMatches-int-String-int-int"></span>
 
@@ -37,6 +35,14 @@ public boolean regionMatches(int offset, String other, int otherOffset, int leng
 ```
 
 区分大小写的版本。要区分大小写就写它，别写成 `regionMatches(false, ...)`——选哪个重载是表达意图的问题，不是性能问题。
+
+### regionMatches(boolean, int, String, int, int)
+
+比四参版本多一个 `ignoreCase` 开关，其余语义完全相同。`ignoreCase` 为 `true` 时逐个字符折叠大小写再比较：先按 `Character.toUpperCase` 比一次，仍不等再按 `Character.toLowerCase` 比一次——与 {{Jref java.lang.String#equalsIgnoreCase}} 同一套折叠规则，不读默认 `Locale`。范围判断、`length == 0`、`null` 抛 `NullPointerException` 的行为都与四参版本一致。
+
+## 返回值
+
+两个重载都返回 `boolean`：两段区间逐字符相同返回 `true`。`length` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。
 
 ## 示例
 

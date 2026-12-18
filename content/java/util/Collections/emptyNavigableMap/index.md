@@ -5,11 +5,13 @@ compat: java.util.Collections#emptyNavigableMap
 
 # emptyNavigableMap()
 
-`Collections.emptyNavigableMap` 返回一个**不可变的空可导航映射**（`NavigableMap`），并且提供类型安全：返回类型是 `NavigableMap<K, V>`，可以直接赋给任意具体键值类型的变量，不需要强转。这个映射可序列化。
-
 ```java
 public static final NavigableMap<K, V> emptyNavigableMap()
 ```
+
+## 描述
+
+`Collections.emptyNavigableMap` 返回一个**不可变的空可导航映射**（`NavigableMap`），并且提供类型安全：返回类型是 `NavigableMap<K, V>`，可以直接赋给任意具体键值类型的变量，不需要强转。这个映射可序列化。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.Integer#compareUnsigned
 
 # compareUnsigned()
 
-把两个 `int` 的 32 位**当无符号数**比较。`-1` 的位模式按无符号解释是 4294967295，比 1 大。
-
 ```java
 public static int compareUnsigned(int value, int other)
 ```
+
+## 描述
+
+把两个 `int` 的 32 位**当无符号数**比较。`-1` 的位模式按无符号解释是 4294967295，比 1 大。
 
 ## 返回值
 

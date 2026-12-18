@@ -5,15 +5,21 @@ compat: java.util.Arrays#toString
 
 # toString()
 
-`Arrays` 的 **`toString`** 把数组变成 `[1, 2, 3]` 这样的字符串。它是**一维**数组的打印方法；直接 `System.out.println(array)` 只会输出 `[I@1b6d3586` 这种「类型 + 哈希」，因为数组没覆写 `Object.toString`。
-
 ```java
 public static String toString(int[] array)
 public static String toString(Object[] array)
 public static String toString(char[] array)
 ```
 
+## 描述
+
+`Arrays` 的 **`toString`** 把数组变成 `[1, 2, 3]` 这样的字符串。它是**一维**数组的打印方法；直接 `System.out.println(array)` 只会输出 `[I@1b6d3586` 这种「类型 + 哈希」，因为数组没覆写 `Object.toString`。
+
 共 9 个重载：8 个基本类型 + `Object[]`。
+
+元素本身是对象时，输出的是它的 `toString()` 结果。所以 `Object[]` 里装数组的话，内层数组仍然打印成 `[I@…` 地址——`Arrays.toString` 只走一层。多层数组要用 {{Jref java.util.Arrays#deepToString}}。
+
+这个方法的实用价值在调试：日志里 `log.info("ids={}", Arrays.toString(ids))` 才能看到内容。SLF4J 的 `{}` 占位符和 `String.format("%s")` 都不会自动展开数组，都得自己调 `Arrays.toString`。
 
 ## 参数
 
@@ -24,7 +30,7 @@ public static String toString(char[] array)
 
 ## 返回值
 
-一个字符串，格式是方括号包住、逗号加空格分隔的元素列表：
+9 个重载（8 个基本类型 + `Object[]`）都返回一个字符串，格式是方括号包住、逗号加空格分隔的元素列表：
 
 | 输入 | 返回 |
 |---|---|
@@ -33,10 +39,6 @@ public static String toString(char[] array)
 | `new String[]{"a", null}` | `"[a, null]"` |
 | `null` | `"null"`（四个字母的字符串，不是 `null` 引用） |
 | `new char[]{'a', 'b'}` | `"[a, b]"`，字符原样输出，不是码点 |
-
-元素本身是对象时，输出的是它的 `toString()` 结果。所以 `Object[]` 里装数组的话，内层数组仍然打印成 `[I@…` 地址——`Arrays.toString` 只走一层。多层数组要用 {{Jref java.util.Arrays#deepToString}}。
-
-这个方法的实用价值在调试：日志里 `log.info("ids={}", Arrays.toString(ids))` 才能看到内容。SLF4J 的 `{}` 占位符和 `String.format("%s")` 都不会自动展开数组，都得自己调 `Arrays.toString`。
 
 ## 示例
 

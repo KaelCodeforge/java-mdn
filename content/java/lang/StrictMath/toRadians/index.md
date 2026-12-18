@@ -5,11 +5,17 @@ compat: java.lang.StrictMath#toRadians
 
 # toRadians()
 
-`StrictMath` 的 **`toRadians(double)`** 静态方法把以**度**为单位的角度换算成近似等价的**弧度**角度，常用于把用户习惯的度数传给 `sin`、`cos`、`atan2` 等按弧度计算的方法。
-
 ```java
 public static double toRadians(double angleDegrees)
 ```
+
+## 描述
+
+`StrictMath` 的 **`toRadians(double)`** 静态方法把以**度**为单位的角度换算成近似等价的**弧度**角度，常用于把用户习惯的度数传给 `sin`、`cos`、`atan2` 等按弧度计算的方法。
+
+从度到弧度的换算**通常是不精确的**：因为 π 无法用二进制浮点数精确表示，大多数角度换算后只是近似值。
+
+`StrictMath` 的算术是逐位可复现的：同样的参数在任意平台上得到完全相同的 `double` 结果，这一点与允许平台差异的 `Math` 对应方法不同。若需要反方向的换算，见 {{Jref java.lang.StrictMath#toDegrees}}。
 
 ## 参数
 
@@ -20,7 +26,7 @@ public static double toRadians(double angleDegrees)
 
 ## 返回值
 
-换算后的弧度值，类型是 `double`，等于 `angleDegrees / 180.0 * π`。从度到弧度的换算**通常是不精确的**：因为 π 无法用二进制浮点数精确表示，大多数角度换算后只是近似值。换算结果与参数的关系如下：
+换算后的弧度值，类型是 `double`，等于 `angleDegrees / 180.0 * π`。换算结果与参数的关系如下：
 
 | 参数 `angleDegrees` | 返回值 |
 |---|---|
@@ -30,8 +36,6 @@ public static double toRadians(double angleDegrees)
 | `90.0` | 近似 `π/2`，即 `1.5707963267948966` |
 | `NaN` | `NaN` |
 | `±Infinity` | 同号的无穷大 |
-
-`StrictMath` 的算术是逐位可复现的：同样的参数在任意平台上得到完全相同的 `double` 结果，这一点与允许平台差异的 `Math` 对应方法不同。若需要反方向的换算，见 {{Jref java.lang.StrictMath#toDegrees}}。
 
 ## 示例
 

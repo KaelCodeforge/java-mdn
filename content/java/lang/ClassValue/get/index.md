@@ -5,11 +5,13 @@ compat: java.lang.ClassValue#get
 
 # get()
 
-`ClassValue` 的 `get` 返回给定类型对应的值：如果还没有计算过，就调用 {{Jref java.lang.ClassValue#computeValue}} 得到值。
-
 ```java
 public T get(Class<?> type)
 ```
+
+## 描述
+
+`ClassValue` 的 `get` 返回给定类型对应的值：如果还没有计算过，就调用 {{Jref java.lang.ClassValue#computeValue}} 得到值。
 
 值的安装是**原子**的：如果多个竞争线程都算出了值，会选出其中一个安装，并把同一个值返回给所有竞争线程。`type` 通常是一个类，但也可以是接口、基本类型（如 `int.class`）或 `void.class`。在没有 `remove` 调用的情况下，类值只有「未初始化」与「已初始化」两种状态；存在 `remove` 交错时观察规则更复杂，见 {{Jref java.lang.ClassValue#remove}}。
 

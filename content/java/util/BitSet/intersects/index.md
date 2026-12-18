@@ -5,11 +5,13 @@ compat: java.util.BitSet#intersects
 
 # intersects()
 
-`BitSet` 的 **`intersects`** 判断两个位集是否存在至少一个**同时置位**的位。
-
 ```java
 public boolean intersects(java.util.BitSet set)
 ```
+
+## 描述
+
+`BitSet` 的 **`intersects`** 判断两个位集是否存在至少一个**同时置位**的位。
 
 如果参数 `set` 中存在某个位为 `true`，且当前位集中同一个位也为 `true`，返回 `true`；否则返回 `false`。空位集与任何位集都不相交。当前位集和参数位集都不会被修改。
 

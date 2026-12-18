@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findResource
 
 # findResource()
 
-`ClassLoader` 的 **`findResource`** 在当前类加载器自己的位置查找资源，返回可读取该资源的 `URL`。类加载器实现应当重写这个方法来指定去哪里找资源；默认实现直接返回 `null`。
-
 ```java
 protected URL findResource(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findResource`** 在当前类加载器自己的位置查找资源，返回可读取该资源的 `URL`。类加载器实现应当重写这个方法来指定去哪里找资源；默认实现直接返回 `null`。
 
 `getResource` 会先在父加载器里查找，找不到时才调用本方法。因此通常不直接调用 `findResource`，而是通过 `getResource` 走完整的委派查找。资源名是 `/` 分隔的路径名，不区分相对位置之外的语义。
 

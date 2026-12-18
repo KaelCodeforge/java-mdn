@@ -5,11 +5,13 @@ compat: java.util.Calendar#setTimeInMillis
 
 # setTimeInMillis()
 
-`Calendar` 的 **`setTimeInMillis(long)`** 方法用给定的 `long` 毫秒值设置当前时间。毫秒值表示自 1970 年 1 月 1 日 0 点 0 分 0 秒 GMT 起的 UTC 毫秒数，设置后会按当前时区重新计算全部日历字段。
-
 ```java
 public void setTimeInMillis(long milliseconds)
 ```
+
+## 描述
+
+`Calendar` 的 **`setTimeInMillis(long)`** 方法用给定的 `long` 毫秒值设置当前时间。毫秒值表示自 1970 年 1 月 1 日 0 点 0 分 0 秒 GMT 起的 UTC 毫秒数，设置后会按当前时区重新计算全部日历字段。
 
 ## 参数
 

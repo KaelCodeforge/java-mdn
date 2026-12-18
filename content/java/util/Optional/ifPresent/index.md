@@ -5,11 +5,13 @@ compat: java.util.Optional#ifPresent
 
 # ifPresent()
 
-`Optional` 的 **`ifPresent`** 在有值时把值交给指定的消费函数执行，没有值时什么也不做。
-
 ```java
 public void ifPresent(java.util.function.Consumer<? super T> consumer)
 ```
+
+## 描述
+
+`Optional` 的 **`ifPresent`** 在有值时把值交给指定的消费函数执行，没有值时什么也不做。
 
 它把「先判断 `isPresent()` 再取 `get()`」合并成一步。只要值存在，`consumer` 就必须非 `null`，否则抛 `NullPointerException`；反过来，如果本实例没有值，`consumer` 根本不会被检查，传 `null` 也不会出异常。
 

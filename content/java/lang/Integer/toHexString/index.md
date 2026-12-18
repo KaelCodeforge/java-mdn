@@ -5,11 +5,13 @@ compat: java.lang.Integer#toHexString
 
 # toHexString()
 
-静态工具：转**十六进制字符串**。负数按补码全 32 位输出（`-1` → `ffffffff`），没有负号。
-
 ```java
 public static String toHexString(int value)
 ```
+
+## 描述
+
+静态工具：转**十六进制字符串**。负数按补码全 32 位输出（`-1` → `ffffffff`），没有负号。
 
 ## 返回值
 

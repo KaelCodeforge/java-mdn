@@ -5,11 +5,13 @@ compat: java.util.ListIterator#next
 
 # next()
 
-`ListIterator` 的 **`next`** 返回列表中的下一个元素，并把游标位置向后移动一位。它可以重复调用以正向遍历列表，也可以和 {{Jref java.util.ListIterator#previous}} 交替调用来回移动。
-
 ```java
 public abstract E next()
 ```
+
+## 描述
+
+`ListIterator` 的 **`next`** 返回列表中的下一个元素，并把游标位置向后移动一位。它可以重复调用以正向遍历列表，也可以和 {{Jref java.util.ListIterator#previous}} 交替调用来回移动。
 
 交替调用 `next()` 与 `previous()` 会反复返回**同一个元素**：例如游标在元素 `a` 之前，`next()` 返回 `a` 并把游标移到 `a` 之后；紧接着 `previous()` 又把游标移回 `a` 之前并返回 `a`。每次 `next()` 返回的元素同时会成为后面 {{Jref java.util.ListIterator#set}} 与 {{Jref java.util.ListIterator#remove}} 的作用对象。
 

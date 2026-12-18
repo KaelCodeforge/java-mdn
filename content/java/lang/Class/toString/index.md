@@ -5,11 +5,13 @@ compat: java.lang.Class#toString
 
 # toString()
 
-`Class` 的 `toString` 返回这个类对象的字符串表示：以 `"class"` 或 `"interface"` 开头，后接一个空格和 `getName()` 返回的全限定名。如果当前对象代表基本类型，返回基本类型的名字；代表 `void` 时返回 `"void"`。这和直接打印 `SomeClass.class` 得到的结果一致。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Class` 的 `toString` 返回这个类对象的字符串表示：以 `"class"` 或 `"interface"` 开头，后接一个空格和 `getName()` 返回的全限定名。如果当前对象代表基本类型，返回基本类型的名字；代表 `void` 时返回 `"void"`。这和直接打印 `SomeClass.class` 得到的结果一致。
 
 ## 返回值
 

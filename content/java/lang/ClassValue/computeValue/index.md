@@ -5,11 +5,13 @@ compat: java.lang.ClassValue#computeValue
 
 # computeValue()
 
-`ClassValue` 的抽象方法 `computeValue` 为给定的类型计算这个 `ClassValue` 派生出的值。它由第一个通过 `get` 访问该类型值的线程调用。
-
 ```java
 protected abstract T computeValue(Class<?> type)
 ```
+
+## 描述
+
+`ClassValue` 的抽象方法 `computeValue` 为给定的类型计算这个 `ClassValue` 派生出的值。它由第一个通过 `get` 访问该类型值的线程调用。
 
 通常每个类最多调用一次；如果之后调用了 {{Jref java.lang.ClassValue#remove}}，再次读取时可能重新调用。如果本方法抛出异常，对应的 `get` 调用会以该异常异常终止，并且不会记录任何类值。
 

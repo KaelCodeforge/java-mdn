@@ -5,11 +5,15 @@ compat: java.lang.Character#isBmpCodePoint
 
 # isBmpCodePoint()
 
-`Character` 的 **`isBmpCodePoint`** 方法判断指定码点是否位于基本多文种平面（BMP，Basic Multilingual Plane）内：在 BMP 内的码点可以用单个 `char` 表示。
-
 ```java
 public static boolean isBmpCodePoint(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`isBmpCodePoint`** 方法判断指定码点是否位于基本多文种平面（BMP，Basic Multilingual Plane）内：在 BMP 内的码点可以用单个 `char` 表示。
+
+BMP 外的增补字符在 UTF-16 里需要两个 `char` 表示，需要几个 `char` 可以用 `charCount` 查询。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public static boolean isBmpCodePoint(int codePoint)
 ## 返回值
 
 返回 `boolean`：码点在 `MIN_VALUE`（`0x0000`）到 `MAX_VALUE`（`0xFFFF`）之间（含两端）时返回 `true`，否则返回 `false`。负数、大于 `0xFFFF` 的码点（包括 `0x10000` 到 `0x10FFFF` 的增补字符以及超过 `0x10FFFF` 的非法值）都返回 `false`。返回值是基本类型，不涉及返回原对象。方法不抛异常。
-
-BMP 外的增补字符在 UTF-16 里需要两个 `char` 表示，需要几个 `char` 可以用 `charCount` 查询。
 
 ## 示例
 

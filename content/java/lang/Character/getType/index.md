@@ -5,12 +5,16 @@ compat: java.lang.Character#getType
 
 # getType()
 
-`Character` 的 **`getType`** 方法返回一个 `int`，表示字符的 Unicode 通用类别（general category），取值是 `Character` 上的一批类别常量（如 `UPPERCASE_LETTER`、`DECIMAL_DIGIT_NUMBER`、`UNASSIGNED`）。
-
 ```java
 public static int getType(char character)
 public static int getType(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`getType`** 方法返回一个 `int`，表示字符的 Unicode 通用类别（general category），取值是 `Character` 上的一批类别常量（如 `UPPERCASE_LETTER`、`DECIMAL_DIGIT_NUMBER`、`UNASSIGNED`）。
+
+`char` 重载不能处理增补字符，对增补字符（如 `U+1F600`）请用 `int` 重载；代理项代码单元本身的类别是 `SURROGATE`。
 
 ## 参数
 
@@ -34,7 +38,7 @@ public static int getType(int codePoint)
 | `' '` | `SPACE_SEPARATOR` |
 | 未分配码点（如 `U+0378`） | `UNASSIGNED` |
 
-返回值是基本类型，不涉及返回原对象。`char` 重载不能处理增补字符，对增补字符（如 `U+1F600`）请用 `int` 重载；代理项代码单元本身的类别是 `SURROGATE`。方法不抛异常。
+返回值是基本类型，不涉及返回原对象。方法不抛异常。
 
 ## 示例
 

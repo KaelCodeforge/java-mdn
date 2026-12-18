@@ -5,11 +5,13 @@ compat: java.util.Hashtable#containsKey
 
 # containsKey()
 
-`Hashtable` 的 **`containsKey(Object key)`** 方法测试指定对象是否是此哈希表中的一个键，键是否相等按 `equals` 方法判定。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+`Hashtable` 的 **`containsKey(Object key)`** 方法测试指定对象是否是此哈希表中的一个键，键是否相等按 `equals` 方法判定。
 
 ## 参数
 

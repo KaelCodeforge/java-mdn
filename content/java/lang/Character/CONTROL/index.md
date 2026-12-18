@@ -5,11 +5,13 @@ compat: java.lang.Character#CONTROL
 
 # CONTROL
 
-Unicode 通用类别 `Cc`（Control，控制字符）的类别常量。换行符 `\n`、制表符 `\t`、空字符 `\u0000` 等不可打印的控制字符属于这一类，`Character.getType(char)` 对它们返回这个值。
-
 ```java
 public static final byte CONTROL
 ```
+
+## 描述
+
+Unicode 通用类别 `Cc`（Control，控制字符）的类别常量。换行符 `\n`、制表符 `\t`、空字符 `\u0000` 等不可打印的控制字符属于这一类，`Character.getType(char)` 对它们返回这个值。
 
 ## 字段值
 

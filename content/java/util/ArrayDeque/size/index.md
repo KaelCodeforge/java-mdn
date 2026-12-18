@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#size
 
 # size()
 
-`ArrayDeque` 的 **`size()`** 返回 deque 中当前的元素个数。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`size()`** 返回 deque 中当前的元素个数。
 
 ## 返回值
 

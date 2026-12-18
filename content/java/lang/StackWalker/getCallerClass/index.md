@@ -5,11 +5,13 @@ compat: java.lang.StackWalker#getCallerClass
 
 # getCallerClass()
 
-返回**调用者的调用者**的 `Class` 对象：也就是调用了「调用 `getCallerClass` 的那个方法」的类。典型场景是工具方法替调用方做事（例如用调用方的类加载器加载资源），需要知道是谁在调用自己。
-
 ```java
 public Class<?> getCallerClass()
 ```
+
+## 描述
+
+返回**调用者的调用者**的 `Class` 对象：也就是调用了「调用 `getCallerClass` 的那个方法」的类。典型场景是工具方法替调用方做事（例如用调用方的类加载器加载资源），需要知道是谁在调用自己。
 
 方法会过滤掉反射帧、`java.lang.invoke.MethodHandle` 帧和隐藏帧，无论创建这个 `StackWalker` 时是否配置了 `SHOW_REFLECT_FRAMES` 或 `SHOW_HIDDEN_FRAMES`。因此反射调用不会改变它返回的结果。
 

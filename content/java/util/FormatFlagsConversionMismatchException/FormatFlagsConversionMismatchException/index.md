@@ -5,11 +5,13 @@ compat: java.util.FormatFlagsConversionMismatchException#FormatFlagsConversionMi
 
 # FormatFlagsConversionMismatchException(...)
 
-用指定的标志字符串和转换符构造一个异常实例。通常不需要自己构造：向 `String.format` 或 `Formatter` 传入不匹配的标志与转换符时，格式化器会自动抛出携带这两个信息的异常。
-
 ```java
 public FormatFlagsConversionMismatchException(String string, char character)
 ```
+
+## 描述
+
+用指定的标志字符串和转换符构造一个异常实例。通常不需要自己构造：向 `String.format` 或 `Formatter` 传入不匹配的标志与转换符时，格式化器会自动抛出携带这两个信息的异常。
 
 构造器把两个参数原样保存：`string` 存作标志，`character` 存作转换符，之后分别由 `getFlags()` 和 `getConversion()` 返回。`string` 为 `null` 时构造器直接抛出 `NullPointerException`；`getMessage()` 则会把两者拼成 `Conversion = 转换符, Flags = 标志` 的形式。
 

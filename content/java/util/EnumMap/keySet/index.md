@@ -5,11 +5,13 @@ compat: java.util.EnumMap#keySet
 
 # keySet()
 
-`EnumMap` 的 **`keySet`** 返回这张 map 中键的 `Set` 视图，遵守 `Map.keySet` 的通用约定。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+`EnumMap` 的 **`keySet`** 返回这张 map 中键的 `Set` 视图，遵守 `Map.keySet` 的通用约定。
 
 返回集合的迭代器按键的自然顺序（枚举常量声明的顺序）遍历键，与插入顺序无关。视图与 map 双向联动：从集合中删除键会同时删除 map 里的映射，清空集合等同于清空 map；集合不支持添加操作，调用 `add` 会抛 `UnsupportedOperationException`。视图本身不含状态，所以多次调用返回同一个实例。
 

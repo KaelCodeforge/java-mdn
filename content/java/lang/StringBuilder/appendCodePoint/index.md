@@ -5,11 +5,13 @@ compat: java.lang.StringBuilder#appendCodePoint
 
 # appendCodePoint()
 
-`StringBuilder` 的 **`appendCodePoint`** 把一个 Unicode 码点追加到当前字符序列的末尾，按 `Character.charCount(codePoint)` 增加长度（BMP 内的码点占 1 个 `char`，增补字符占 2 个）。
-
 ```java
 public StringBuilder appendCodePoint(int codePoint)
 ```
+
+## 描述
+
+`StringBuilder` 的 **`appendCodePoint`** 把一个 Unicode 码点追加到当前字符序列的末尾，按 `Character.charCount(codePoint)` 增加长度（BMP 内的码点占 1 个 `char`，增补字符占 2 个）。
 
 效果等同于先用 `Character.toChars(codePoint)` 把码点转成 `char` 数组，再调用 `append(char[])`。因此辅助平面字符（例如 emoji）会以一对代理字符的形式写入，长度增加 2。
 

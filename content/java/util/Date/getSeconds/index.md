@@ -5,11 +5,13 @@ compat: java.util.Date#getSeconds
 
 # getSeconds()
 
-`Date` 的 **`getSeconds()`** 返回本日期在分钟内的秒数。返回值在 `0` 到 `61` 之间；数值 `60` 和 `61` 只会在把闰秒考虑在内的那些虚拟机上出现。
-
 ```java
 public int getSeconds()
 ```
+
+## 描述
+
+`Date` 的 **`getSeconds()`** 返回本日期在分钟内的秒数。返回值在 `0` 到 `61` 之间；数值 `60` 和 `61` 只会在把闰秒考虑在内的那些虚拟机上出现。
 
 该方法已废弃，官方建议改用 `Calendar.get(Calendar.SECOND)`。
 

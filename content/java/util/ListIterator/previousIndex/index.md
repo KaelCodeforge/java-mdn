@@ -5,11 +5,13 @@ compat: java.util.ListIterator#previousIndex
 
 # previousIndex()
 
-`ListIterator` 的 **`previousIndex`** 返回**下一次调用 {{Jref java.util.ListIterator#previous}} 将会返回的元素的索引**；如果游标已经在列表开头、前面没有元素，则返回 `-1`。
-
 ```java
 public abstract int previousIndex()
 ```
+
+## 描述
+
+`ListIterator` 的 **`previousIndex`** 返回**下一次调用 {{Jref java.util.ListIterator#previous}} 将会返回的元素的索引**；如果游标已经在列表开头、前面没有元素，则返回 `-1`。
 
 它只查询游标位置，不移动游标。新建的迭代器游标在开头，`previousIndex()` 返回 `-1`；每调用一次 `next()` 下标加一；每调用一次 `previous()` 下标减一；调用 {{Jref java.util.ListIterator#add}} 时也会使下标加一。因此 `previousIndex()` 与 {{Jref java.util.ListIterator#nextIndex}} 始终相差 `1`（`previousIndex() == nextIndex() - 1`）。
 

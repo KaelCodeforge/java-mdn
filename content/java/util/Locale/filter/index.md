@@ -5,14 +5,18 @@ compat: java.util.Locale#filter
 
 # filter()
 
-按 RFC 4647 的 **filtering**（过滤）机制，从一组候选 `Locale` 中筛出匹配用户语言优先级列表的项，按优先级或权重降序返回。两参重载等价于三参传 `FilteringMode.AUTOSELECT_FILTERING`。
-
 ```java
 public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales)
 public static List<Locale> filter(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.util.Locale> locales, java.util.Locale.FilteringMode mode)
 ```
 
+## 描述
+
+按 RFC 4647 的 **filtering**（过滤）机制，从一组候选 `Locale` 中筛出匹配用户语言优先级列表的项，按优先级或权重降序返回。两参重载等价于三参传 `FilteringMode.AUTOSELECT_FILTERING`。
+
 filtering 是「前缀匹配」：范围 `zh` 能匹配 `zh-CN`、`zh-TW`，范围 `en` 能匹配 `en-US`、`en-GB`。它和 {{Jref java.util.Locale#filterTags}} 的区别是候选和结果都是 `Locale` 对象；只给一个最佳匹配用 {{Jref java.util.Locale#lookup}}。
+
+优先级高的范围排在前面：例如范围是 `zh;q=0.9, en;q=0.8`，结果里所有中文区域排在英文区域之前。
 
 ## 参数
 
@@ -28,8 +32,6 @@ filtering 是「前缀匹配」：范围 `zh` 能匹配 `zh-CN`、`zh-TW`，范�
 ## 返回值
 
 返回匹配的 `Locale` 列表，按优先级或权重降序排列；没有任何匹配时返回**空列表**（不是 `null`）。返回的列表是可修改的，调用方可以往里增删元素。列表里是传入的 `locales` 中的实例，不会新建 `Locale`。
-
-优先级高的范围排在前面：例如范围是 `zh;q=0.9, en;q=0.8`，结果里所有中文区域排在英文区域之前。
 
 ## 异常
 

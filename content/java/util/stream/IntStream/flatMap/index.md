@@ -5,13 +5,17 @@ compat: java.util.stream.IntStream#flatMap
 
 # flatMap()
 
-`IntStream` 的 **`flatMap`** 返回一个流，其内容是用给定的映射函数把当前流的**每个元素**替换成一个映射流之后，所有映射流的元素拼接起来的结果。
-
 ```java
 public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.util.stream.IntStream> mapper)
 ```
 
+## 描述
+
+`IntStream` 的 **`flatMap`** 返回一个流，其内容是用给定的映射函数把当前流的**每个元素**替换成一个映射流之后，所有映射流的元素拼接起来的结果。
+
 每个映射流在它的内容被放入结果流之后都会被**关闭**；如果映射函数返回 `null`，就用空流代替它。这是中间操作，延迟执行。
+
+与 `map` 的区别：`map` 一个元素只对应一个新元素，`flatMap` 一个元素可以展开成零个、一个或多个元素。
 
 ## 参数
 
@@ -23,8 +27,6 @@ public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.
 ## 返回值
 
 返回一个**新的** `IntStream`，内容按原流的元素顺序依次展开各个映射流中的元素（一对多映射后再摊平）。原流不会被修改；延迟执行。
-
-与 `map` 的区别：`map` 一个元素只对应一个新元素，`flatMap` 一个元素可以展开成零个、一个或多个元素。
 
 ## 示例
 

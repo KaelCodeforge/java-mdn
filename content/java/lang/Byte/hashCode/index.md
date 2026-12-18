@@ -5,12 +5,16 @@ compat: java.lang.Byte#hashCode
 
 # hashCode()
 
-`Byte` 的 **`hashCode`** 有两个重载：实例方法返回当前对象的哈希值，静态方法返回指定 `byte` 值的哈希值，两者结果一致。
-
 ```java
 public int hashCode()
 public static int hashCode(byte value)
 ```
+
+## 描述
+
+`Byte` 的 **`hashCode`** 有两个重载：实例方法返回当前对象的哈希值，静态方法返回指定 `byte` 值的哈希值，两者结果一致。
+
+因此负数 `byte` 的哈希值也是负数；相等（`equals` 为 `true`）的两个 `Byte` 对象哈希值必然相同。
 
 ## 参数
 
@@ -21,7 +25,7 @@ public static int hashCode(byte value)
 
 ## 返回值
 
-返回 `int`，就是该 `byte` 数值本身：实例方法的结果等于 `intValue()`，静态方法的结果等于 `(int) value`；因此负数 `byte` 的哈希值也是负数。相等（`equals` 为 `true`）的两个 `Byte` 对象哈希值必然相同。
+返回 `int`，就是该 `byte` 数值本身：实例方法的结果等于 `intValue()`，静态方法的结果等于 `(int) value`。
 
 ## 示例
 

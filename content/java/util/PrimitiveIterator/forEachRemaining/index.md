@@ -5,11 +5,13 @@ compat: java.util.PrimitiveIterator#forEachRemaining
 
 # forEachRemaining()
 
-对每个剩余元素执行给定的动作，按迭代顺序依次处理，直到全部元素处理完或动作抛出异常。这里的 `action` 是**原始类型消费者**（如 `IntConsumer`），元素直接以原始类型传入，不经过装箱。
-
 ```java
 public abstract void forEachRemaining(T_CONS action)
 ```
+
+## 描述
+
+对每个剩余元素执行给定的动作，按迭代顺序依次处理，直到全部元素处理完或动作抛出异常。这里的 `action` 是**原始类型消费者**（如 `IntConsumer`），元素直接以原始类型传入，不经过装箱。
 
 这是 `PrimitiveIterator` 声明的抽象方法，与方法签名里的类型参数 `T_CONS` 对应；各原始类型特化接口提供了同类型的默认实现：
 

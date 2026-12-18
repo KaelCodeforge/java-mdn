@@ -5,11 +5,13 @@ compat: java.lang.Float#max
 
 # max()
 
-`Float` 的静态方法 **`max(float, float)`** 返回两个 `float` 值中较大的一个，行为与调用 `Math.max(float, float)` 相同。
-
 ```java
 public static float max(float value, float other)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`max(float, float)`** 返回两个 `float` 值中较大的一个，行为与调用 `Math.max(float, float)` 相同。
 
 ## 参数
 

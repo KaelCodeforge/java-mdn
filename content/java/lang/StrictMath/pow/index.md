@@ -5,13 +5,15 @@ compat: java.lang.StrictMath#pow
 
 # pow()
 
-`StrictMath` 的 **`pow`** 返回第一个参数的第二个参数次幂，即 `value` 的 `other` 次方（a^b）。
-
 ```java
 public static double pow(double value, double other)
 ```
 
-两个参数都是 `double`，返回值也是 `double`。它按 `fdlibm` 算法计算，结果跨平台逐位一致。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，下表列出了完整的规则。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
+## 描述
+
+`StrictMath` 的 **`pow`** 返回第一个参数的第二个参数次幂，即 `value` 的 `other` 次方（a^b）。
+
+两个参数都是 `double`，返回值也是 `double`。它按 `fdlibm` 算法计算，结果跨平台逐位一致。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，返回值一节列出了完整的规则。这里所说的“整数”指有限且为 `ceil` 方法不动点的值（等价于 `floor` 的不动点）。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
 
 ## 参数
 
@@ -48,8 +50,6 @@ public static double pow(double value, double other)
 | 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `pow(-value, other)`，即绝对值的该次幂 |
 | 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `pow(-value, other)` |
 | 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |
-
-表中的“整数”指有限且为 `ceil` 方法不动点的值（等价于 `floor` 的不动点）。
 
 ## 示例
 

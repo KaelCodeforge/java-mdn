@@ -5,11 +5,17 @@ compat: java.util.stream.LongStream#generate
 
 # generate()
 
-返回一个无限的、顺序的、无序的流，每个元素由给定的 `LongSupplier` 生成。适合生成常量流、随机元素流等。
-
 ```java
 public static LongStream generate(java.util.function.LongSupplier supplier)
 ```
+
+## 描述
+
+返回一个无限的、顺序的、无序的流，每个元素由给定的 `LongSupplier` 生成。适合生成常量流、随机元素流等。
+
+每次请求元素都会调用 `supplier`，并采用它返回的 `long`；因为是无限流，必须配合 `limit` 或其他短路操作来限制元素个数，否则终结操作不会结束。`supplier` 必须非 `null`，否则在创建流时立即抛 `NullPointerException`。
+
+生成的流是无序的，没有有意义的遇到顺序；`limit(n)` 等依赖顺序的操作在并行管道里可能不会取到“前 n 次生成”的值（顺序管道通常按调用顺序取）。
 
 ## 参数
 
@@ -20,9 +26,7 @@ public static LongStream generate(java.util.function.LongSupplier supplier)
 
 ## 返回值
 
-返回一个新的、无限的、顺序的、无序的 `LongStream`。每次请求元素都会调用 `supplier`，并采用它返回的 `long`；因为是无限流，必须配合 `limit` 或其他短路操作来限制元素个数，否则终结操作不会结束。`supplier` 必须非 `null`，否则在创建流时立即抛 `NullPointerException`。
-
-生成的流是无序的，没有有意义的遇到顺序；`limit(n)` 等依赖顺序的操作在并行管道里可能不会取到“前 n 次生成”的值（顺序管道通常按调用顺序取）。
+返回一个新的、无限的、顺序的、无序的 `LongStream`。
 
 ## 异常
 

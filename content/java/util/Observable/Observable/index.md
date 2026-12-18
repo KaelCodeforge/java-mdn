@@ -5,11 +5,15 @@ compat: java.util.Observable#Observable
 
 # Observable(...)
 
-`Observable` 的构造器：创建一个观察者集合为空、变更标记为 `false` 的可观察对象。
-
 ```java
 public Observable()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的构造器：创建一个观察者集合为空、变更标记为 `false` 的可观察对象。
 
 刚创建的对象还没有任何观察者，`countObservers()` 返回 `0`，`hasChanged()` 返回 `false`。
 

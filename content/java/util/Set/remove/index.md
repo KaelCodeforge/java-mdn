@@ -5,11 +5,13 @@ compat: java.util.Set#remove
 
 # remove()
 
-如果指定元素存在于这个 set 中，就把它删掉（可选操作）。更正式地，当这个 set 中存在满足 `(object==null ? e==null : object.equals(e))` 的元素 `e` 时删除它。如果这个 set 包含该元素就返回 `true`（等价地说，如果调用改变了这个 set）。
-
 ```java
 public abstract boolean remove(Object object)
 ```
+
+## 描述
+
+如果指定元素存在于这个 set 中，就把它删掉（可选操作）。更正式地，当这个 set 中存在满足 `(object==null ? e==null : object.equals(e))` 的元素 `e` 时删除它。如果这个 set 包含该元素就返回 `true`（等价地说，如果调用改变了这个 set）。
 
 方法返回后，这个 set 不再包含该元素。
 

@@ -5,17 +5,25 @@ compat: java.util.stream.Collectors#groupingBy
 
 # groupingBy()
 
+```java
+public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier)
+public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.stream.Collector<? super T, A, D> downstream)
+public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.function.Supplier<M> mapFactory, java.util.stream.Collector<? super T, A, D> downstream)
+```
+
+## 描述
+
 `Collectors` 的 **`groupingBy`** 返回一个按分类函数对输入元素分组的收集器，共 3 个重载：
 
 - `groupingBy(classifier)`：把元素按 `classifier` 算出的键分组，得到 `Map<K, List<T>>`。
 - `groupingBy(classifier, downstream)`：先按 `classifier` 分组，再对每一组用 `downstream` 收集器做归约，得到 `Map<K, D>`。
 - `groupingBy(classifier, mapFactory, downstream)`：同上，但用 `mapFactory` 创建存放分组结果的 `Map`（例如 `TreeMap::new` 让键有序）。
 
-```java
-public static Collector<T, ?, Map<K, List<T>>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier)
-public static Collector<T, ?, Map<K, D>> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.stream.Collector<? super T, A, D> downstream)
-public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super T, ? extends K> classifier, java.util.function.Supplier<M> mapFactory, java.util.stream.Collector<? super T, A, D> downstream)
-```
+分类函数返回的键不能为 `null`；对每组累积时键由 `classifier` 计算一次，同一组内的元素依次交给下游收集器。
+
+常见的多级归约写法是配合 {{Jref java.util.stream.Collectors#mapping}}、{{Jref java.util.stream.Collectors#counting}}、{{Jref java.util.stream.Collectors#summingInt}} 等下游收集器，例如按城市分组后取每组的人名集合或工资总和。
+
+对返回的 `Map`，接口不保证其具体类型（三参数重载除外）、可变性、可序列化性或线程安全性。返回的收集器**不是并发**收集器：并行流合并时会逐个把分片映射的键并入另一个映射，开销可能较大；如果不需要保留结果顺序，可以考虑 {{Jref java.util.stream.Collectors#groupingByConcurrent}}。
 
 ## 参数
 
@@ -35,14 +43,6 @@ public static Collector<T, ?, M> groupingBy(java.util.function.Function<? super 
 - 单参数重载返回 `Collector<T, ?, Map<K, List<T>>>`，等价于 `groupingBy(classifier, toList())`。
 - 双参数重载返回 `Collector<T, ?, Map<K, D>>`，默认用 `HashMap` 存放分组。
 - 三参数重载返回 `Collector<T, ?, M>`，其中 `M extends Map<K, D>`，由 `mapFactory` 决定具体类型。
-
-对返回的 `Map`，接口不保证其具体类型（三参数重载除外）、可变性、可序列化性或线程安全性。返回的收集器**不是并发**收集器：并行流合并时会逐个把分片映射的键并入另一个映射，开销可能较大；如果不需要保留结果顺序，可以考虑 {{Jref java.util.stream.Collectors#groupingByConcurrent}}。
-
-## 说明
-
-分类函数返回的键不能为 `null`；对每组累积时键由 `classifier` 计算一次，同一组内的元素依次交给下游收集器。
-
-常见的多级归约写法是配合 {{Jref java.util.stream.Collectors#mapping}}、{{Jref java.util.stream.Collectors#counting}}、{{Jref java.util.stream.Collectors#summingInt}} 等下游收集器，例如按城市分组后取每组的人名集合或工资总和。
 
 ## 异常
 

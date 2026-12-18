@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#spliterator
 
 # spliterator()
 
-`DoubleStream` 的 **`spliterator`** 返回流元素的专用分割迭代器 `Spliterator.OfDouble`。
-
 ```java
 public abstract Spliterator.OfDouble spliterator()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`spliterator`** 返回流元素的专用分割迭代器 `Spliterator.OfDouble`。
 
 这是**终止操作**（terminal operation）：调用后原流即被视为已消费，不能再对它执行其他流操作。返回的 `Spliterator.OfDouble` 可以配合 `tryAdvance`、`forEachRemaining` 等逐个遍历元素，也可以用于了解顺序、大小等特征（例如 `ORDERED`、`estimateSize`）。因为针对 `double` 做了特化，使用 `DoubleConsumer` 避免了装箱。
 

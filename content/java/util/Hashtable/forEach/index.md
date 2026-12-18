@@ -5,11 +5,13 @@ compat: java.util.Hashtable#forEach
 
 # forEach()
 
-`Hashtable` 的 **`forEach(BiConsumer action)`** 方法对映射中的每个条目执行指定操作，直到所有条目都被处理或操作抛出异常为止。除非实现另有说明，操作按条目集的迭代顺序执行（若定义了迭代顺序）；操作抛出的异常会传给调用者。
-
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
+
+## 描述
+
+`Hashtable` 的 **`forEach(BiConsumer action)`** 方法对映射中的每个条目执行指定操作，直到所有条目都被处理或操作抛出异常为止。除非实现另有说明，操作按条目集的迭代顺序执行（若定义了迭代顺序）；操作抛出的异常会传给调用者。
 
 此方法在 `Hashtable` 中是同步方法。遍历过程中若表被结构性修改（例如有条目在迭代期间被删除），会抛 `ConcurrentModificationException`。`action` 为 `null` 时立即抛 `NullPointerException`，即使表为空也一样。
 

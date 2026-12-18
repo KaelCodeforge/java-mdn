@@ -5,11 +5,13 @@ compat: java.lang.Class#isAnonymousClass
 
 # isAnonymousClass()
 
-`Class` 的 `isAnonymousClass` 判断底层类是不是**匿名类**（例如 `new Runnable() { ... }` 或 `new Object() { ... }` 产生的类）。只有匿名类返回 `true`。
-
 ```java
 public boolean isAnonymousClass()
 ```
+
+## 描述
+
+`Class` 的 `isAnonymousClass` 判断底层类是不是**匿名类**（例如 `new Runnable() { ... }` 或 `new Object() { ... }` 产生的类）。只有匿名类返回 `true`。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#getMaxPriority
 
 # getMaxPriority()
 
-`getMaxPriority()` 返回本线程组的最大优先级。属于这个组的线程，优先级不能高于这个上限。
-
 ```java
 public final int getMaxPriority()
 ```
+
+## 描述
+
+`getMaxPriority()` 返回本线程组的最大优先级。属于这个组的线程，优先级不能高于这个上限。
 
 新创建的线程组继承父组的最大优先级；之后可以用 {{Jref java.lang.ThreadGroup#setMaxPriority}} 调整，子组会随之递归更新。这个上限只约束之后的行为，已经被设为更高优先级的线程不受影响。
 

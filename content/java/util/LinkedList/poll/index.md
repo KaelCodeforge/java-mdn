@@ -5,19 +5,21 @@ compat: java.util.LinkedList#poll
 
 # poll()
 
-检索并移除列表的头部（第一个元素）。它实现 `Queue.poll` 的语义：**列表为空时返回 `null`，不抛异常**，适合做队列出队。
-
 ```java
 public E poll()
 ```
 
+## 描述
+
+检索并移除列表的头部（第一个元素）。它实现 `Queue.poll` 的语义：**列表为空时返回 `null`，不抛异常**，适合做队列出队。
+
 与 `remove()` 的区别只在空列表：`poll()` 给 `null`，`remove()` 抛 `NoSuchElementException`。在 `LinkedList` 里它相当于 `pollFirst()`，也就是移除并返回第一个节点。
+
+由于 `LinkedList` 允许存 `null` 元素，返回 `null` 时既可能是列表为空，也可能是头部元素本身就是 `null`；要区分时先用 `isEmpty()` 判断。
 
 ## 返回值
 
 返回被移除的头部元素；列表为空时返回 `null`。
-
-`LinkedList` 允许存 `null` 元素，所以返回 `null` 时既可能是列表为空，也可能是头部元素本身就是 `null`；要区分时先用 `isEmpty()` 判断。
 
 ## 示例
 

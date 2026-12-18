@@ -5,21 +5,23 @@ compat: java.util.TreeSet#spliterator
 
 # spliterator()
 
-`TreeSet` 的 **`spliterator`** 返回一个遍历集合元素的分割迭代器：它是**延迟绑定**（late-binding）且 **fail-fast** 的，并且报告自身元素有序、去重、已按集合顺序排序。
-
 ```java
 public Spliterator<E> spliterator()
 ```
 
-## 返回值
+## 描述
 
-返回覆盖这个集合中所有元素的 `Spliterator<E>`。
+`TreeSet` 的 **`spliterator`** 返回一个遍历集合元素的分割迭代器：它是**延迟绑定**（late-binding）且 **fail-fast** 的，并且报告自身元素有序、去重、已按集合顺序排序。
 
 返回的分割迭代器报告以下特征：`Spliterator.SIZED`、`Spliterator.DISTINCT`、`Spliterator.SORTED` 和 `Spliterator.ORDERED`。重写实现应当在文档中说明额外报告的特征值。
 
 分割迭代器的比较器就是集合的比较器：当 `TreeSet` 使用自然顺序（`comparator()` 返回 `null`）时，`Spliterator.getComparator()` 也返回 `null`；否则返回的比较器与集合的比较器是同一个，或者至少给出相同的全序。
 
 它采用延迟绑定与 fail-fast 设计：绑定在首次遍历、首次分割或首次查询大小时才建立；集合在创建分割迭代器之后被结构修改时，后续遍历会抛出 `ConcurrentModificationException`。
+
+## 返回值
+
+返回覆盖这个集合中所有元素的 `Spliterator<E>`。
 
 ## 示例
 

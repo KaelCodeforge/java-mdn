@@ -5,11 +5,13 @@ compat: java.util.Collections#reverse
 
 # reverse()
 
-`Collections.reverse` 把指定列表中元素的顺序**反转**。运行时间为线性时间。
-
 ```java
 public static void reverse(java.util.List<?> list)
 ```
+
+## 描述
+
+`Collections.reverse` 把指定列表中元素的顺序**反转**。运行时间为线性时间。
 
 ## 参数
 

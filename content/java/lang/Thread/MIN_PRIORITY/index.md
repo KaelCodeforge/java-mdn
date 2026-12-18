@@ -5,11 +5,13 @@ compat: java.lang.Thread#MIN_PRIORITY
 
 # MIN_PRIORITY
 
-`Thread` 的 **`MIN_PRIORITY`** 常量表示线程能够拥有的最低优先级，值为 `1`。
-
 ```java
 public static final int MIN_PRIORITY
 ```
+
+## 描述
+
+`Thread` 的 **`MIN_PRIORITY`** 常量表示线程能够拥有的最低优先级，值为 `1`。
 
 ## 字段值
 

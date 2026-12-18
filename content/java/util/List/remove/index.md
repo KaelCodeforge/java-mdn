@@ -5,12 +5,22 @@ compat: java.util.List#remove
 
 # remove()
 
-`List` 的 **`remove`** 有两个重载：`remove(Object)` 按值删除第一个匹配的元素，`remove(int)` 按下标删除元素并返回被删掉的那个元素。
-
 ```java
 public abstract boolean remove(Object object)
 public abstract E remove(int index)
 ```
+
+## 描述
+
+`List` 的 **`remove`** 有两个重载：`remove(Object)` 按值删除第一个匹配的元素，`remove(int)` 按下标删除元素并返回被删掉的那个元素。
+
+两个重载都是可选操作。
+
+注意重载选择的坑：如果列表元素是 `Integer` 之类的数值类型，`list.remove(1)` 会匹配到 `remove(int)`（按**下标**删），而不是按值删 `1`。要按值删除包装类型的数字，需要装箱成对象传参：`list.remove(Integer.valueOf(1))`。
+
+更正式地说，`remove(Object)` 删除满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的**最小下标** `i` 处的元素。
+
+`remove(int)` 删除元素后，该位置之后的所有元素整体左移一位，下标减一。
 
 ## 参数
 
@@ -23,15 +33,9 @@ public abstract E remove(int index)
 
 ## 返回值
 
-`remove(Object)` 返回 `boolean`：列表原本包含该元素（也就是这次调用改变了列表）时返回 `true`，否则列表保持不变并返回 `false`。更正式地说，它删除满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的**最小下标** `i` 处的元素。
+`remove(Object)` 返回 `boolean`：列表原本包含该元素（也就是这次调用改变了列表）时返回 `true`，否则列表保持不变并返回 `false`。
 
-`remove(int)` 返回 `E`：被删除的那个元素。删除后，该位置之后的所有元素整体左移一位，下标减一。
-
-## 说明
-
-两个重载都是可选操作。
-
-注意重载选择的坑：如果列表元素是 `Integer` 之类的数值类型，`list.remove(1)` 会匹配到 `remove(int)`（按**下标**删），而不是按值删 `1`。要按值删除包装类型的数字，需要装箱成对象传参：`list.remove(Integer.valueOf(1))`。
+`remove(int)` 返回 `E`：被删除的那个元素。
 
 ## 异常
 

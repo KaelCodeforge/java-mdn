@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#max
 
 # max()
 
-`DoubleStream` 的 **`max`** 返回流中最大元素的 `OptionalDouble`；流为空时返回空的 `OptionalDouble`。
-
 ```java
 public abstract OptionalDouble max()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`max`** 返回流中最大元素的 `OptionalDouble`；流为空时返回空的 `OptionalDouble`。
 
 这是**终止操作**（terminal operation），也是 `reduce(Double::max)` 的特例。比较使用浮点语义的特殊规则：
 

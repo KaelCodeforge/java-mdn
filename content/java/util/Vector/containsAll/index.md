@@ -5,11 +5,13 @@ compat: java.util.Vector#containsAll
 
 # containsAll()
 
-`Vector.containsAll(Collection)` 判断这个 `Vector` 是否包含指定集合中的全部元素。
-
 ```java
 public boolean containsAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`Vector.containsAll(Collection)` 判断这个 `Vector` 是否包含指定集合中的全部元素。
 
 逐个元素做包含判断，比较规则与 `contains` 相同（元素自己的 `equals`）。传入空集合时，无论 `Vector` 装了什么，结果都是 `true`。
 

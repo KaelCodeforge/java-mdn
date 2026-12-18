@@ -5,17 +5,21 @@ compat: java.lang.SecurityManager#checkRead
 
 # checkRead()
 
-`SecurityManager` 的 **`checkRead`** 检查调用线程（或指定安全上下文）是否有权读取指定文件或文件描述符；没有权限时抛出 `SecurityException`。共有三个重载：
-
-- `checkRead(java.io.FileDescriptor fileDescriptor)`：检查文件描述符，默认调用 `checkPermission` 传入 `RuntimePermission("readFileDescriptor")`。
-- `checkRead(String file)`：检查文件路径，默认调用 `checkPermission` 传入 `FilePermission(file, "read")`。
-- `checkRead(String file, Object context)`：在指定安全上下文中检查文件路径。
-
 ```java
 public void checkRead(java.io.FileDescriptor fileDescriptor)
 public void checkRead(String file)
 public void checkRead(String file, Object context)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkRead`** 检查调用线程（或指定安全上下文）是否有权读取指定文件或文件描述符；没有权限时抛出 `SecurityException`。共有三个重载：
+
+- `checkRead(java.io.FileDescriptor fileDescriptor)`：检查文件描述符，默认调用 `checkPermission` 传入 `RuntimePermission("readFileDescriptor")`。
+- `checkRead(String file)`：检查文件路径，默认调用 `checkPermission` 传入 `FilePermission(file, "read")`。
+- `checkRead(String file, Object context)`：在指定安全上下文中检查文件路径。
 
 ## 参数
 

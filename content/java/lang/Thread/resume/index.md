@@ -5,21 +5,23 @@ compat: java.lang.Thread#resume
 
 # resume()
 
-恢复一个此前被 `suspend` 挂起的线程。首先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`；如果线程存活且处于挂起状态，它会被恢复并允许继续执行。
-
 ```java
 public final void resume()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
 
-## 说明
+恢复一个此前被 `suspend` 挂起的线程。首先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`；如果线程存活且处于挂起状态，它会被恢复并允许继续执行。
 
 本方法已废弃，它只为同样已废弃的 `suspend` 而存在：挂起线程时如果目标线程正持有某个锁，其他线程将无法访问该资源；而负责恢复它的线程如果在调用 `resume` 之前试图获取这个锁，就会发生死锁。新代码不应使用 `suspend`/`resume` 组合，改用标志变量或 `interrupt` 让线程有序地暂停或退出。
 
 对没有被挂起的线程（例如尚未启动的线程）调用 `resume` 不会产生副作用。
+
+## 返回值
+
+没有返回值。
 
 ## 异常
 

@@ -5,11 +5,15 @@ compat: java.lang.ScopedValue#where
 
 # where()
 
-创建一个新的 `Carrier`，其中只包含一个从 `key` 到 `value` 的映射。
-
 ```java
 public static ScopedValue.Carrier where(ScopedValue<T> key, T value)
 ```
+
+## 描述
+
+创建一个新的 `Carrier`，其中只包含一个从 `key` 到 `value` 的映射。
+
+`Carrier` 用来累积多个映射，以便在全部作用域值都绑定到各自的值的情况下执行一个操作；例如 `ScopedValue.where(k1, v1).where(k2, v2).run(() -> ...)` 会让 `k1` 绑定（或重新绑定）到 `v1`，同时让 `k2` 绑定（或重新绑定）到 `v2`。`Carrier` 是不可变的，后续的 `where` 调用会返回新的 `Carrier`，不会修改已有的映射；单次 `where` 调用返回的 `Carrier` 同样可以被安全地共享。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public static ScopedValue.Carrier where(ScopedValue<T> key, T value)
 
 ## 返回值
 
-返回一个新的 {{Jref java.lang.ScopedValue#Carrier}}，其中只包含 `key` 到 `value` 的一个映射。`Carrier` 用来累积多个映射，以便在全部作用域值都绑定到各自的值的情况下执行一个操作；例如 `ScopedValue.where(k1, v1).where(k2, v2).run(() -> ...)` 会让 `k1` 绑定（或重新绑定）到 `v1`，同时让 `k2` 绑定（或重新绑定）到 `v2`。`Carrier` 是不可变的，后续的 `where` 调用会返回新的 `Carrier`，不会修改已有的映射；单次 `where` 调用返回的 `Carrier` 同样可以被安全地共享。
+返回一个新的 {{Jref java.lang.ScopedValue#Carrier}}，其中只包含 `key` 到 `value` 的一个映射。
 
 ## 示例
 
@@ -36,7 +40,6 @@ ScopedValue.where(NAME, null).run(() -> System.out.println("value 为 null 也�
 // => value 为 null 也可以绑定 -> true
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

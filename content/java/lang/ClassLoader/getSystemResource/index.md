@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getSystemResource
 
 # getSystemResource()
 
-`ClassLoader` 的 **`getSystemResource`** 在加载类所用的搜索路径中按名字查找资源，返回可读取它的 `URL`。它通过系统类加载器定位资源（见 `getSystemClassLoader`）；系统类加载器为 `null` 时退回引导类加载器路径。
-
 ```java
 public static URL getSystemResource(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getSystemResource`** 在加载类所用的搜索路径中按名字查找资源，返回可读取它的 `URL`。它通过系统类加载器定位资源（见 `getSystemClassLoader`）；系统类加载器为 `null` 时退回引导类加载器路径。
 
 资源名同样是 `/` 分隔的路径名。这个方法等价于对系统类加载器调用 `getResource(name)`。
 

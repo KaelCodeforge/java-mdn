@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#peek
 
 # peek()
 
-`Stream` 的 **`peek`** 返回一条与原流元素相同的流，并在每个元素被消费时顺手执行一次给定动作（`Consumer`）。它主要用于调试：想看清元素流经管道某个中间点时的样子，把 `peek` 插在那里打印即可。
-
 ```java
 public abstract Stream<T> peek(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Stream` 的 **`peek`** 返回一条与原流元素相同的流，并在每个元素被消费时顺手执行一次给定动作（`Consumer`）。它主要用于调试：想看清元素流经管道某个中间点时的样子，把 `peek` 插在那里打印即可。
 
 这是**中间操作**：动作不是在调用 `peek` 时执行，而是在元素被下游操作消费时逐个执行，因此不经过终结操作就看不到任何输出，动作的调用次数也受短路操作影响。
 

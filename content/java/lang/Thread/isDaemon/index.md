@@ -5,17 +5,17 @@ compat: java.lang.Thread#isDaemon
 
 # isDaemon()
 
-测试该线程是否是守护线程（daemon thread）。
-
 ```java
 public final boolean isDaemon()
 ```
 
+## 描述
+
+测试该线程是否是守护线程（daemon thread）。新建的线程默认是非守护线程，除非创建它的线程本身是守护线程（子线程继承创建者的守护属性）。当 Java Virtual Machine 中只剩下守护线程在运行时，虚拟机就会退出，因此守护线程适合执行不影响程序退出的后台任务。
+
 ## 返回值
 
 如果该线程是守护线程，返回 `true`；否则返回 `false`。
-
-新建的线程默认是非守护线程，除非创建它的线程本身是守护线程（子线程继承创建者的守护属性）。当 Java Virtual Machine 中只剩下守护线程在运行时，虚拟机就会退出，因此守护线程适合执行不影响程序退出的后台任务。
 
 ## 示例
 

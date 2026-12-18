@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#BC
 
 # BC
 
-`GregorianCalendar` 的 **`BC`** 是 `ERA`（纪元）字段的取值之一，值为 `0`，表示公元前（before Christ，也称 BCE）。
-
 ```java
 public static final int BC
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`BC`** 是 `ERA`（纪元）字段的取值之一，值为 `0`，表示公元前（before Christ，也称 BCE）。
 
 在 `ERA` 字段里，年份从 `BC` 切换到 `AD` 时的序列是 `…、2 BC、1 BC、1 AD、2 AD、…`，中间没有年份 0。它是类常量，不需要创建日历实例就能访问。
 

@@ -5,11 +5,13 @@ compat: java.lang.Math#ceil
 
 # ceil()
 
-向上取整：返回大于或等于参数、且等于某个数学整数的最小 `double` 值（最接近负无穷的那个）。
-
 ```java
 public static double ceil(double value)
 ```
+
+## 描述
+
+向上取整：返回大于或等于参数、且等于某个数学整数的最小 `double` 值（最接近负无穷的那个）。
 
 ## 参数
 

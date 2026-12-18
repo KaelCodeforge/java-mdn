@@ -5,11 +5,13 @@ compat: java.lang.Class#isLocalClass
 
 # isLocalClass()
 
-`Class` 的 `isLocalClass` 判断底层类是不是**局部类**，也就是定义在方法体、构造器或初始化块内部的具名类（不是成员类，也不是匿名类）。
-
 ```java
 public boolean isLocalClass()
 ```
+
+## 描述
+
+`Class` 的 `isLocalClass` 判断底层类是不是**局部类**，也就是定义在方法体、构造器或初始化块内部的具名类（不是成员类，也不是匿名类）。
 
 ## 返回值
 

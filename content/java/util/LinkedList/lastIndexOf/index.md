@@ -5,11 +5,13 @@ compat: java.util.LinkedList#lastIndexOf
 
 # lastIndexOf()
 
-`LinkedList.lastIndexOf` 返回指定元素在链表中**最后一次出现**的下标；如果链表不包含该元素则返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最大下标 `i`，不存在这样的下标时返回 `-1`。
-
 ```java
 public int lastIndexOf(Object object)
 ```
+
+## 描述
+
+`LinkedList.lastIndexOf` 返回指定元素在链表中**最后一次出现**的下标；如果链表不包含该元素则返回 `-1`。更正式地说，返回满足 `(object == null ? get(i) == null : object.equals(get(i)))` 的最大下标 `i`，不存在这样的下标时返回 `-1`。
 
 查找从链表尾部向前线性扫描，比较使用 `equals`，并正确处理 `null`。因此越靠后的重复元素越先被找到，但返回的仍然是普通的正向数组下标。
 

@@ -5,11 +5,15 @@ compat: java.util.Observable#countObservers
 
 # countObservers()
 
-`Observable` 的 `countObservers` 返回当前注册在这个 `Observable` 对象上的观察者数量。
-
 ```java
 public int countObservers()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `countObservers` 返回当前注册在这个 `Observable` 对象上的观察者数量。
 
 新创建的对象返回 `0`；`addObserver` 成功添加一个新观察者时加一，`deleteObserver` 删掉已注册的观察者时减一，`deleteObservers` 清空后归零。重复添加同一个观察者不会让数量增加。
 

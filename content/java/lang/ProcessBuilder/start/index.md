@@ -5,11 +5,13 @@ compat: java.lang.ProcessBuilder#start
 
 # start()
 
-使用该 `ProcessBuilder` 的属性启动一个新的操作系统进程，返回用于管理这个子进程的 `Process` 对象。
-
 ```java
 public Process start()
 ```
+
+## 描述
+
+使用该 `ProcessBuilder` 的属性启动一个新的操作系统进程，返回用于管理这个子进程的 `Process` 对象。
 
 新进程会执行 {{Jref java.lang.ProcessBuilder#command}} 给出的命令与参数，使用 {{Jref java.lang.ProcessBuilder#directory}} 给出的工作目录，以及 {{Jref java.lang.ProcessBuilder#environment}} 给出的进程环境。
 

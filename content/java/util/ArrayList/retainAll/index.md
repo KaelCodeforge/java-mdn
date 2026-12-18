@@ -5,11 +5,13 @@ compat: java.util.ArrayList#retainAll
 
 # retainAll()
 
-`ArrayList` 的 **`retainAll`** 是 `removeAll` 的反面：**只保留**那些也出现在另一个集合里的元素，其余全删。
-
 ```java
 public boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`ArrayList` 的 **`retainAll`** 是 `removeAll` 的反面：**只保留**那些也出现在另一个集合里的元素，其余全删。
 
 换成集合论的说法：`a.retainAll(b)` 让 `a` 变成 `a ∩ b`。它是**就地**修改，不返回新列表。
 

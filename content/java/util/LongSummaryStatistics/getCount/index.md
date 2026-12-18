@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#getCount
 
 # getCount()
 
-`LongSummaryStatistics` 的 `getCount` 返回已收录值的个数；没有收录任何值时为 `0`。
-
 ```java
 public final long getCount()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `getCount` 返回已收录值的个数；没有收录任何值时为 `0`。
 
 每次调用 `accept` 计数加一，重复的值也算作独立的一次收录；调用 `combine` 时计数会加上另一方的计数。它也是判断统计对象是否为空的可靠依据：空对象的 `min` 与 `max` 只是哨兵初值，只有计数能说明到底有没有收录过值。
 

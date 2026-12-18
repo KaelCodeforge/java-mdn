@@ -5,15 +5,17 @@ compat: java.util.TreeSet#descendingIterator
 
 # descendingIterator()
 
-`TreeSet` 的 **`descendingIterator`** 返回一个按**降序**（从大到小）遍历集合元素的迭代器，效果等价于 `descendingSet().iterator()`。
-
 ```java
 public Iterator<E> descendingIterator()
 ```
 
+## 描述
+
+`TreeSet` 的 **`descendingIterator`** 返回一个按**降序**（从大到小）遍历集合元素的迭代器，效果等价于 `descendingSet().iterator()`。返回的是新的迭代器对象，不是集合本身；迭代器也支持 `remove()` 移除当前元素，且是 fail-fast 的：迭代器创建后若集合被修改（除了通过迭代器自己的 `remove`），继续迭代会抛 `ConcurrentModificationException`。
+
 ## 返回值
 
-返回一个按降序访问集合元素的 `Iterator<E>`，首个 `next()` 给出集合中的最大元素。返回的是新的迭代器对象，不是集合本身；迭代器也支持 `remove()` 移除当前元素，且是 fail-fast 的：迭代器创建后若集合被修改（除了通过迭代器自己的 `remove`），继续迭代会抛 `ConcurrentModificationException`。
+返回一个按降序访问集合元素的 `Iterator<E>`，首个 `next()` 给出集合中的最大元素。
 
 ## 示例
 

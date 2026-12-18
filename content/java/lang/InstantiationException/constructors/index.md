@@ -5,12 +5,18 @@ compat: java.lang.InstantiationException#constructors
 
 # InstantiationException(...)
 
-`InstantiationException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public InstantiationException()
 public InstantiationException(String string)
 ```
+
+## 描述
+
+`InstantiationException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 它继承自 `ReflectiveOperationException`，是受检异常，抛出时必须在 `try` 中捕获或在方法签名里声明 `throws`。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public InstantiationException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 它继承自 `ReflectiveOperationException`，是受检异常，抛出时必须在 `try` 中捕获或在方法签名里声明 `throws`。
 
 ## 示例
 

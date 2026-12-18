@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_EUROPEAN_NUMBER
 
 # DIRECTIONALITY_EUROPEAN_NUMBER
 
-Unicode 双向类别 `EN`（European Number，欧洲数字）的常量，属于弱类型（Weak）。ASCII 数字 `0` 到 `9` 的双向类别是 `EN`，`Character.getDirectionality('0')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_EUROPEAN_NUMBER
 ```
+
+## 描述
+
+Unicode 双向类别 `EN`（European Number，欧洲数字）的常量，属于弱类型（Weak）。ASCII 数字 `0` 到 `9` 的双向类别是 `EN`，`Character.getDirectionality('0')` 返回这个值。
 
 ## 字段值
 

@@ -5,14 +5,16 @@ compat: java.lang.Math#max
 
 # max()
 
-`Math` 的 **`max`** 返回两个参数中较大的那个，共有 `int`、`long`、`float`、`double` 四个重载。
-
 ```java
 public static double max(double value, double other)
 public static float max(float value, float other)
 public static int max(int value, int other)
 public static long max(long value, long other)
 ```
+
+## 描述
+
+`Math` 的 **`max`** 返回两个参数中较大的那个，共有 `int`、`long`、`float`、`double` 四个重载。
 
 对整数来说就是“取较大值”，和 `value >= other ? value : other` 等价。对 `float` / `double` 有两处和 `>` 运算符不同：**任一参数是 `NaN` 时结果就是 `NaN`**；**`-0.0` 严格小于 `+0.0`**。写浮点比较时如果直接手写三元表达式，很容易在这两点上写错。
 

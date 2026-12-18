@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#filter
 
 # filter()
 
-`Stream` 的 **`filter`** 返回一条只包含满足给定谓词的元素的流。它是中间操作，惰性执行：只有终结操作启动时，谓词才会逐个作用到元素上。
-
 ```java
 public abstract Stream<T> filter(java.util.function.Predicate<? super T> predicate)
 ```
+
+## 描述
+
+`Stream` 的 **`filter`** 返回一条只包含满足给定谓词的元素的流。它是中间操作，惰性执行：只有终结操作启动时，谓词才会逐个作用到元素上。
 
 ## 参数
 

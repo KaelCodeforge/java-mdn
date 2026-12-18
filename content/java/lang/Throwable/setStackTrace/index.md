@@ -5,11 +5,13 @@ compat: java.lang.Throwable#setStackTrace
 
 # setStackTrace()
 
-`Throwable` 的 **`setStackTrace`** 方法设置之后由 {{Jref java.lang.Throwable#getStackTrace}} 返回、由 {{Jref java.lang.Throwable#printStackTrace}} 及相关方法打印的栈帧元素。它面向 RPC 框架等高级系统：在构造或反序列化时默认生成的栈回溯之外，允许调用方用自定义的栈帧覆盖它。
-
 ```java
 public void setStackTrace(StackTraceElement[] stackTrace)
 ```
+
+## 描述
+
+`Throwable` 的 **`setStackTrace`** 方法设置之后由 {{Jref java.lang.Throwable#getStackTrace}} 返回、由 {{Jref java.lang.Throwable#printStackTrace}} 及相关方法打印的栈帧元素。它面向 RPC 框架等高级系统：在构造或反序列化时默认生成的栈回溯之外，允许调用方用自定义的栈帧覆盖它。
 
 如果本异常的栈回溯在创建时被设为不可写（受保护构造器传入 `writableStackTrace = false`），调用这个方法除了校验参数之外没有任何效果。
 

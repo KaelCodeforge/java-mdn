@@ -5,11 +5,13 @@ compat: java.util.Collections#addAll
 
 # addAll()
 
-`Collections.addAll` 把指定的若干元素一次性加到集合里，元素可以逐个作为可变参数传入，也可以整体传一个数组。它的行为等价于 `collection.addAll(Arrays.asList(elements))`，但绝大多数实现下直接调用这个方法会明显更快（不需要先包一层 `Arrays.asList` 视图再迭代）。
-
 ```java
 public static boolean addAll(java.util.Collection<? super T> collection, T[] elements)
 ```
+
+## 描述
+
+`Collections.addAll` 把指定的若干元素一次性加到集合里，元素可以逐个作为可变参数传入，也可以整体传一个数组。它的行为等价于 `collection.addAll(Arrays.asList(elements))`，但绝大多数实现下直接调用这个方法会明显更快（不需要先包一层 `Arrays.asList` 视图再迭代）。
 
 ## 参数
 

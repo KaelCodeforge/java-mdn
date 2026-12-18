@@ -5,11 +5,18 @@ compat: java.lang.Readable#read
 
 # read()
 
-`Readable` 的唯一抽象方法：尝试把字符读入指定的字符缓冲区 `buffer`，返回实际加入缓冲区的 `char` 个数；如果字符源已经到达末尾，返回 `-1`。
-
 ```java
 public abstract int read(java.nio.CharBuffer buffer)
 ```
+
+## 描述
+
+`Readable` 的唯一抽象方法：尝试把字符读入指定的字符缓冲区 `buffer`，返回实际加入缓冲区的 `char` 个数；如果字符源已经到达末尾，返回 `-1`。
+
+读写边界约定：
+
+- 最多只写入 `buffer.remaining()` 个字符，`buffer.position()` 按实际写入的个数向后推进，`limit()` 不变。
+- 方法**不会**对缓冲区执行 `flip()` 或 `rewind()`。刚读完时直接 `toString()` 看到的是剩余空间，需要先 `buffer.flip()` 再读取。
 
 ## 参数
 
@@ -21,11 +28,6 @@ public abstract int read(java.nio.CharBuffer buffer)
 ## 返回值
 
 返回本次**加入缓冲区的 `char` 值个数**（`int`）；如果这个字符源已经到达末尾、没有更多字符可读，则返回 `-1`。
-
-返回值有两条边界约定：
-
-- 最多只写入 `buffer.remaining()` 个字符，`buffer.position()` 按实际写入的个数向后推进，`limit()` 不变。
-- 方法**不会**对缓冲区执行 `flip()` 或 `rewind()`。刚读完时直接 `toString()` 看到的是剩余空间，需要先 `buffer.flip()` 再读取。
 
 ## 异常
 

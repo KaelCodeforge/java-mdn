@@ -5,11 +5,13 @@ compat: java.util.Locale#CANADA
 
 # CANADA
 
-`Locale.CANADA` 是表示加拿大（英语）的区域常量，相当于 `new Locale("en", "CA")`：语言为 `en`，国家为 `CA`，`toString()` 得到 `en_CA`。
-
 ```java
 public static final Locale CANADA
 ```
+
+## 描述
+
+`Locale.CANADA` 是表示加拿大（英语）的区域常量，相当于 `new Locale("en", "CA")`：语言为 `en`，国家为 `CA`，`toString()` 得到 `en_CA`。
 
 它是“国家”类常量：同时指定了语言和国家。要表示加拿大法语，用 {{Jref java.util.Locale#CANADA_FRENCH}}。
 

@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatPrecisionException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：不合法的精度值的十进制字符串。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：不合法的精度值的十进制字符串。
 
 实现等价于 `Integer.toString(p)`，其中 `p` 是构造时传入并由 `getPrecision()` 返回的精度值。
 

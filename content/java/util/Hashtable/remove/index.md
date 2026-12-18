@@ -5,12 +5,14 @@ compat: java.util.Hashtable#remove
 
 # remove()
 
-`Hashtable` 的 **`remove`** 有两个重载，都是同步方法：`remove(key)` 无条件删除键并返回它原来的值；`remove(key, value)` 只在当前映射的值等于给定值时才删除，返回是否删除成功。
-
 ```java
 public V remove(Object key)
 public boolean remove(Object key, Object value)
 ```
+
+## 描述
+
+`Hashtable` 的 **`remove`** 有两个重载，都是同步方法：`remove(key)` 无条件删除键并返回它原来的值；`remove(key, value)` 只在当前映射的值等于给定值时才删除，返回是否删除成功。
 
 - `remove(Object key)`：从表中移除该键及其对应值；键不存在时什么都不做。
 - `remove(Object key, Object value)`：条件删除，对应 `Map` 接口的同名方法，`Hashtable` 用 `synchronized` 重写，把「比较值」和「删除」合并成一个原子操作。键不存在，或键存在但值不相等时返回 `false` 且不修改表。

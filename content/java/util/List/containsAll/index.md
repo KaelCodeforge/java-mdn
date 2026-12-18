@@ -5,11 +5,13 @@ compat: java.util.List#containsAll
 
 # containsAll()
 
-`List` 的 **`containsAll(Collection<?>)`** 判断当前列表是否包含指定集合中的**全部**元素。
-
 ```java
 public abstract boolean containsAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`List` 的 **`containsAll(Collection<?>)`** 判断当前列表是否包含指定集合中的**全部**元素。
 
 ## 参数
 

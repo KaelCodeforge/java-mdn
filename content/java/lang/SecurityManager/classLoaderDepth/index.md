@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#classLoaderDepth
 
 # classLoaderDepth()
 
-`SecurityManager.classLoaderDepth` 返回执行栈上最近一个由**非系统类加载器**加载的类所在方法的栈深度。非系统类加载器指不等于系统类加载器（`ClassLoader.getSystemClassLoader()` 的返回值）也不是它的祖先的类加载器；这类加载器通常用来加载来自远程或不可信位置的代码。
-
 ```java
 protected int classLoaderDepth()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.classLoaderDepth` 返回执行栈上最近一个由**非系统类加载器**加载的类所在方法的栈深度。非系统类加载器指不等于系统类加载器（`ClassLoader.getSystemClassLoader()` 的返回值）也不是它的祖先的类加载器；这类加载器通常用来加载来自远程或不可信位置的代码。
 
 下面三种情况下方法返回 `-1`：
 

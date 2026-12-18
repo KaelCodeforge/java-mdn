@@ -5,11 +5,13 @@ compat: java.util.Locale#CHINA
 
 # CHINA
 
-`Locale.CHINA` 是表示中国大陆中文的区域常量，相当于 `new Locale("zh", "CN")`：语言为 `zh`，国家为 `CN`，`toString()` 得到 `zh_CN`。
-
 ```java
 public static final Locale CHINA
 ```
+
+## 描述
+
+`Locale.CHINA` 是表示中国大陆中文的区域常量，相当于 `new Locale("zh", "CN")`：语言为 `zh`，国家为 `CN`，`toString()` 得到 `zh_CN`。
 
 它是“国家”类常量：同时指定了语言和国家，与 {{Jref java.util.Locale#SIMPLIFIED_CHINESE}} 表示同一个区域；{{Jref java.util.Locale#PRC}} 是与它等价的另一个常量名。
 

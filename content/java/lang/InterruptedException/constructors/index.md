@@ -5,12 +5,19 @@ compat: java.lang.InterruptedException#constructors
 
 # InterruptedException(...)
 
-`InterruptedException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public InterruptedException()
 public InterruptedException(String string)
 ```
+
+## 描述
+
+`InterruptedException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的异常都继承自 `Exception`，属于受检异常，抛出时需要在方法签名上声明 `throws InterruptedException` 或用 `try` / `catch` 处理。
+- 抛出的 `InterruptedException` 不会自动恢复中断状态；如果希望调用方继续感知中断，可在捕获后调用 `Thread.currentThread().interrupt()`。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public InterruptedException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 两个构造器创建的异常都继承自 `Exception`，属于受检异常，抛出时需要在方法签名上声明 `throws InterruptedException` 或用 `try` / `catch` 处理。
-- 抛出的 `InterruptedException` 不会自动恢复中断状态；如果希望调用方继续感知中断，可在捕获后调用 `Thread.currentThread().interrupt()`。
 
 ## 示例
 

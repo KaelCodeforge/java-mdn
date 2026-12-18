@@ -5,11 +5,13 @@ compat: java.util.Vector#isEmpty
 
 # isEmpty()
 
-判断这个 `Vector` 是否不包含任何元素，等价于 `size() == 0`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+判断这个 `Vector` 是否不包含任何元素，等价于 `size() == 0`。
 
 ## 返回值
 

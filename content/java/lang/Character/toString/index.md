@@ -5,12 +5,14 @@ compat: java.lang.Character#toString
 
 # toString()
 
-`Character` 的 **`toString`** 把字符转成字符串。实例方法返回表示当前 `Character` 值的 `String`，结果长度为 1，唯一组成就是该对象包装的原始 `char`；静态重载把指定的 `char` 转成只含该字符、长度为 1 的字符串。
-
 ```java
 public String toString()
 public static String toString(char character)
 ```
+
+## 描述
+
+`Character` 的 **`toString`** 把字符转成字符串。实例方法返回表示当前 `Character` 值的 `String`，结果长度为 1，唯一组成就是该对象包装的原始 `char`；静态重载把指定的 `char` 转成只含该字符、长度为 1 的字符串。两个重载都不抛异常；拼字符串时编译器对 `char` 的隐式转换走的就是静态 `toString(char)`；静态重载每次调用都会新建字符串（不是缓存对象）。
 
 ## 参数
 
@@ -22,11 +24,7 @@ public static String toString(char character)
 ## 返回值
 
 - 实例方法 `toString()`：返回 `String`，长度为 1，内容是此 `Character` 对象的 `char` 值，等价于 `String.valueOf(charValue())`。
-- 静态方法 `toString(char)`：返回长度为 1、仅由参数指定的 `char` 组成的 `String`，每次调用新建字符串（不是缓存对象）。
-
-都不抛异常。拼字符串时编译器对 `char` 的隐式转换走的就是静态 `toString(char)`。
-
-## 示例
+- 静态方法 `toString(char)`：返回长度为 1、仅由参数指定的 `char` 组成的 `String`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#setDefaultAssertionStatus
 
 # setDefaultAssertionStatus()
 
-`ClassLoader` 的 **`setDefaultAssertionStatus(boolean enabled)`** 设置此类的加载器的默认断言状态。该设置决定今后由这个类加载器加载并初始化的类默认启用还是禁用断言。可以再通过 `setPackageAssertionStatus` 或 `setClassAssertionStatus` 按包、按类覆盖这一默认值。
-
 ```java
 public void setDefaultAssertionStatus(boolean enabled)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`setDefaultAssertionStatus(boolean enabled)`** 设置此类的加载器的默认断言状态。该设置决定今后由这个类加载器加载并初始化的类默认启用还是禁用断言。可以再通过 `setPackageAssertionStatus` 或 `setClassAssertionStatus` 按包、按类覆盖这一默认值。
 
 ## 参数
 

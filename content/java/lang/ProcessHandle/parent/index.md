@@ -5,17 +5,19 @@ compat: java.lang.ProcessHandle#parent
 
 # parent()
 
-`ProcessHandle` 的 **`parent`** 返回包含该进程父进程的 `Optional<ProcessHandle>`。
-
 ```java
 public abstract Optional<ProcessHandle> parent()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`parent`** 返回包含该进程父进程的 `Optional<ProcessHandle>`。
+
+处于僵尸（zombie）状态的进程通常没有父进程。进程关系会异步变化，结果只是调用时的快照。
+
 ## 返回值
 
 返回 `Optional<ProcessHandle>`：父进程存在且可用时包含其句柄；子进程没有父进程，或父进程因操作系统限制不可用时返回空 `Optional`。
-
-处于僵尸（zombie）状态的进程通常没有父进程。进程关系会异步变化，结果只是调用时的快照。
 
 ## 示例
 

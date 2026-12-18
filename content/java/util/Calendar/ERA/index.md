@@ -5,11 +5,13 @@ compat: java.util.Calendar#ERA
 
 # ERA
 
-用于 `get` 和 `set` 的字段编号，表示纪元，例如儒略历中的 AD 或 BC。这个字段的取值是日历相关的，详见具体子类的文档。
-
 ```java
 public static final int ERA
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示纪元，例如儒略历中的 AD 或 BC。这个字段的取值是日历相关的，详见具体子类的文档。
 
 ## 字段值
 

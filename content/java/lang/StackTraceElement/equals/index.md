@@ -5,11 +5,15 @@ compat: java.lang.StackTraceElement#equals
 
 # equals()
 
-判断指定对象是否为表示同一执行点的另一个 `StackTraceElement` 实例。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+判断指定对象是否为表示同一执行点的另一个 `StackTraceElement` 实例。
+
+比较时文件名、类名和方法名都用 `Objects.equals` 判断，因此文件名为 `null` 时也能正确比较。
 
 ## 参数
 
@@ -29,7 +33,7 @@ Objects.equals(a.getClassName(), b.getClassName()) &&
 Objects.equals(a.getMethodName(), b.getMethodName())
 ```
 
-其中 `equals` 的语义与 `Objects.equals` 相同，即允许文件名为 `null`。参数为 `null` 或其它类型时返回 `false`；与自身比较返回 `true`。
+参数为 `null` 或其它类型时返回 `false`；与自身比较返回 `true`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Deque#element
 
 # element()
 
-`Deque` 的 **`element`** 查看这个双端队列所表示的队列的头部（即双端队列的第一个元素），但**不移除**它。它与 {{Jref java.util.Deque#peek}} 的唯一区别是：队列为空时 `element` 抛 `NoSuchElementException`，而 `peek` 返回 `null`。
-
 ```java
 public abstract E element()
 ```
+
+## 描述
+
+`Deque` 的 **`element`** 查看这个双端队列所表示的队列的头部（即双端队列的第一个元素），但**不移除**它。它与 {{Jref java.util.Deque#peek}} 的唯一区别是：队列为空时 `element` 抛 `NoSuchElementException`，而 `peek` 返回 `null`。
 
 该方法等价于 {{Jref java.util.Deque#getFirst}}。
 

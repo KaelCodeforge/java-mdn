@@ -5,15 +5,19 @@ compat: java.lang.Boolean#booleanValue
 
 # booleanValue()
 
-`booleanValue()` 返回这个 `Boolean` 对象所包装的基本类型 `boolean` 值。它与 `valueOf(boolean)` 互逆；在需要拆箱（把 `Boolean` 当 `boolean` 用）时，编译器自动插入的也正是这个方法。
-
 ```java
 public boolean booleanValue()
 ```
 
+## 描述
+
+`booleanValue()` 返回这个 `Boolean` 对象所包装的基本类型 `boolean` 值。它与 `valueOf(boolean)` 互逆；在需要拆箱（把 `Boolean` 当 `boolean` 用）时，编译器自动插入的也正是这个方法。
+
+返回值来自对象创建时保存的值，与调用多少次无关；如果 `Boolean` 引用本身是 `null`，调用实例方法会抛 `NullPointerException`（自动拆箱同理）。
+
 ## 返回值
 
-返回 `boolean`：`Boolean.TRUE.booleanValue()` 为 `true`，`Boolean.FALSE.booleanValue()` 为 `false`。返回值来自对象创建时保存的值，与调用多少次无关；如果 `Boolean` 引用本身是 `null`，调用实例方法会抛 `NullPointerException`（自动拆箱同理）。
+返回 `boolean`：`Boolean.TRUE.booleanValue()` 为 `true`，`Boolean.FALSE.booleanValue()` 为 `false`。
 
 ## 示例
 

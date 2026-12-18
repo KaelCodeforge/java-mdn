@@ -5,11 +5,13 @@ compat: java.lang.System#setErr
 
 # setErr()
 
-`System` 的 **`setErr`** 把虚拟机的“标准”错误输出流 `System.err` 替换成指定的 `PrintStream`。之后所有写入 `System.err` 的内容都会进入新流，常用于把错误输出重定向到日志文件或内存缓冲区。
-
 ```java
 public static void setErr(java.io.PrintStream errorStream)
 ```
+
+## 描述
+
+`System` 的 **`setErr`** 把虚拟机的“标准”错误输出流 `System.err` 替换成指定的 `PrintStream`。之后所有写入 `System.err` 的内容都会进入新流，常用于把错误输出重定向到日志文件或内存缓冲区。
 
 重定向是**全局状态**：它改的是 `System.err` 指向的流，进程里任何使用 `System.err` 的代码都会受影响。替换前后最好保存原流，用完及时恢复。如果安装了安全管理器，调用前会先以 `RuntimePermission("setIO")` 检查权限。
 

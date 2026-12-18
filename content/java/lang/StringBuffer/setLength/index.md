@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#setLength
 
 # setLength()
 
-`StringBuffer` 的 **`setLength`** 直接把字符序列的长度设为 `newLength`：变短就截断，变长就用空字符（`'\u0000'`）补齐。
-
 ```java
 public void setLength(int newLength)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`setLength`** 直接把字符序列的长度设为 `newLength`：变短就截断，变长就用空字符（`'\u0000'`）补齐。
 
 具体规则：对每个满足 `0 <= k < newLength` 的下标 `k`，如果 `k` 小于旧长度，新序列下标 `k` 的字符与旧序列相同；否则该字符是空字符 `'\u0000'`。因此 `newLength` 小于当前长度时只保留前 `newLength` 个字符；大于等于当前长度时追加足够多的 `'\u0000'` 使长度达到 `newLength`。`newLength` 必须大于等于 0。
 

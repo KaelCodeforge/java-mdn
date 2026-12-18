@@ -5,11 +5,13 @@ compat: java.lang.Runtime#runFinalization
 
 # runFinalization()
 
-`Runtime` 的 **`runFinalization()`** 运行任何等待终结的对象的终结方法（`finalize`）。
-
 ```java
 public void runFinalization()
 ```
+
+## 描述
+
+`Runtime` 的 **`runFinalization()`** 运行任何等待终结的对象的终结方法（`finalize`）。
 
 调用本方法**建议** Java 虚拟机投入精力去运行那些已经被判定为可丢弃、但 `finalize` 方法尚未运行的对象。当方法返回时，虚拟机已经尽力完成所有未决的终结。即使不显式调用，虚拟机也会在需要时由单独的线程自动执行终结过程。
 

@@ -5,11 +5,13 @@ compat: java.util.FormattableFlags#UPPERCASE
 
 # UPPERCASE
 
-`FormattableFlags` 的 **`UPPERCASE`** 常量是传给 `Formattable.formatTo` 的大写标志位，对应格式说明符里的大写转换符 `S`。设置时要求按照创建 `formatter` 参数时给定的区域设置（locale）规则把输出转换为大写。
-
 ```java
 public static final int UPPERCASE
 ```
+
+## 描述
+
+`FormattableFlags` 的 **`UPPERCASE`** 常量是传给 `Formattable.formatTo` 的大写标志位，对应格式说明符里的大写转换符 `S`。设置时要求按照创建 `formatter` 参数时给定的区域设置（locale）规则把输出转换为大写。
 
 转换后的输出应与对结果调用 `String#toUpperCase(Locale)` 等价，其中的 `Locale` 即 `formatter.locale()`；在 `formatTo` 里通常写成 `out.toUpperCase(formatter.locale())`。用按位与 `(flags & FormattableFlags.UPPERCASE) != 0` 判断是否设置。
 

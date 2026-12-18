@@ -5,13 +5,17 @@ compat: java.lang.Package#isAnnotationPresent
 
 # isAnnotationPresent()
 
-判断这个包上是否存在**指定类型的注解**。它是 `AnnotatedElement` 的默认方法，等价于 `getAnnotation(annotationClass) != null`，主要方便读取标记注解（没有成员的注解）。
-
 ```java
 public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation> annotationClass)
 ```
 
+## 描述
+
+判断这个包上是否存在**指定类型的注解**。它是 `AnnotatedElement` 的默认方法，等价于 `getAnnotation(annotationClass) != null`，主要方便读取标记注解（没有成员的注解）。
+
 和 `getAnnotation` 一样，包上的注解来自同包的 `package-info` 类；如果包里没有 `package-info`，结果就是 `false`。
+
+底层调用的是 `getAnnotation`，因此被包进容器注解的可重复注解，对单个注解类型查询时不会被找到。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotatio
 
 ## 返回值
 
-返回 `boolean`：该类型的注解直接出现在包的 <code>package-info</code> 上时返回 <code>true</code>，否则返回 <code>false</code>。由于底层用的是 <code>getAnnotation</code>，被包进容器注解的可重复注解，对单个注解类型查询时也会返回 <code>false</code>。
+返回 `boolean`：该类型的注解直接出现在包的 `package-info` 上时返回 `true`，否则返回 `false`；被包进容器注解的可重复注解，对单个注解类型查询时也返回 `false`。
 
 ## 异常
 

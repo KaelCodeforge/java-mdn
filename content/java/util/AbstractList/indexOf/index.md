@@ -5,11 +5,13 @@ compat: java.util.AbstractList#indexOf
 
 # indexOf()
 
-`indexOf(Object)` 返回列表中第一次出现指定元素的索引；如果不存在则返回 `-1`。`AbstractList` 的默认实现先通过 `listIterator()` 取得列表迭代器，再从前往后遍历，直到遇到与参数相等（`o.equals(next())`）的元素或走到列表末尾。参数为 `null` 时会专门用 `== null` 查找，因此支持在含 `null` 的列表中搜索 `null`。
-
 ```java
 public int indexOf(Object object)
 ```
+
+## 描述
+
+`indexOf(Object)` 返回列表中第一次出现指定元素的索引；如果不存在则返回 `-1`。`AbstractList` 的默认实现先通过 `listIterator()` 取得列表迭代器，再从前往后遍历，直到遇到与参数相等（`o.equals(next())`）的元素或走到列表末尾。参数为 `null` 时会专门用 `== null` 查找，因此支持在含 `null` 的列表中搜索 `null`。
 
 ## 参数
 

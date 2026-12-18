@@ -5,11 +5,15 @@ compat: java.lang.Float#shortValue
 
 # shortValue()
 
-`Float` 的 **`shortValue()`** 把包装的 `float` 值按收窄基本类型转换（narrowing primitive conversion）转成 `short` 返回。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+`Float` 的 **`shortValue()`** 把包装的 `float` 值按收窄基本类型转换（narrowing primitive conversion）转成 `short`。转换过程不会抛出异常。
+
+因此结果不一定落在原数值附近：`40000f` 先变成 `int` 的 `40000`，再截低 16 位得到 `-25536`；`+Infinity` 先饱和成 `Integer.MAX_VALUE`，再截成 `-1`。
 
 ## 返回值
 
@@ -17,8 +21,6 @@ public short shortValue()
 
 1. 先按浮点到 `int` 的规则转成 `int`：`NaN` 得 `0`，超出 `int` 范围（含正负无穷大）饱和到 `Integer.MAX_VALUE` 或 `Integer.MIN_VALUE`，其余向零截断；
 2. 再把得到的 `int` 收窄成 `short`，只保留低 16 位（按 2 的 16 次方取模）。
-
-因此结果不一定落在原数值附近：`40000f` 先变成 `int` 的 `40000`，再截低 16 位得到 `-25536`；`+Infinity` 先饱和成 `Integer.MAX_VALUE`，再截成 `-1`。不会抛异常。
 
 ## 示例
 

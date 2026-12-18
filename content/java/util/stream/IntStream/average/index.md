@@ -5,17 +5,19 @@ compat: java.util.stream.IntStream#average
 
 # average()
 
-`IntStream` 的 **`average`** 返回一个 `OptionalDouble`，描述当前流中元素的算术平均值；流为空时返回空的 `OptionalDouble`。它是归约的一种特例，也是终端操作。
-
 ```java
 public abstract OptionalDouble average()
 ```
 
+## 描述
+
+`IntStream` 的 **`average`** 返回一个 `OptionalDouble`，描述当前流中元素的算术平均值；流为空时返回空的 `OptionalDouble`。它是归约的一种特例，也是终端操作。
+
+空流结果调用 `isPresent()` 为 `false`，直接调用 `getAsDouble()` 会抛 `NoSuchElementException`，应先用 `orElse(...)` 等方法给出默认值。平均值用 `double` 计算，所以两个 `Integer.MAX_VALUE` 的平均也不会溢出。
+
 ## 返回值
 
-返回 `OptionalDouble`：非空流时包含平均值（以 `double` 计算），空流时是 `OptionalDouble.empty()`，此时 `isPresent()` 为 `false`，直接调用 `getAsDouble()` 会抛 `NoSuchElementException`，应先用 `orElse(...)` 等方法给出默认值。
-
-平均值用 `double` 计算，所以两个 `Integer.MAX_VALUE` 的平均也不会溢出。
+返回 `OptionalDouble`：非空流时包含平均值（以 `double` 计算），空流时是 `OptionalDouble.empty()`。
 
 ## 示例
 

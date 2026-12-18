@@ -5,12 +5,19 @@ compat: java.util.NavigableMap#headMap
 
 # headMap()
 
-`NavigableMap` 的 **`headMap`** 返回键值某上界的视图：键严格小于 `toKey`，或在 `inclusive` 为 `true` 时小于或等于 `toKey`（因此包含 `toKey`）。
-
 ```java
 public abstract SortedMap<K, V> headMap(K toKey)
 public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 ```
+
+## 描述
+
+`NavigableMap` 的 **`headMap`** 返回键值某上界的视图：键严格小于 `toKey`，或在 `inclusive` 为 `true` 时小于或等于 `toKey`（因此包含 `toKey`）。
+
+- `headMap(K toKey)`：等价于 `headMap(toKey, false)`，返回类型为 `SortedMap<K, V>`。
+- `headMap(K toKey, boolean inclusive)`：返回类型为 `NavigableMap<K, V>`，上界的开闭由 `inclusive` 决定。
+
+返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`。对受限子范围再取范围时，端点越界也抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -20,11 +27,10 @@ public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 <dt><code>inclusive</code></dt>
 <dd><code>true</code> 时上界 <code>toKey</code> 本身包含在视图内；<code>false</code> 时视图只包含严格小于 <code>toKey</code> 的键。</dd>
 </dl>
+
 ## 返回值
 
-返回 map 的头部范围视图：单参数 `headMap(toKey)` 等价于 `headMap(toKey, false)`，返回类型为 `SortedMap<K, V>`；双参数版本返回 `NavigableMap<K, V>`，上界的开闭由 `inclusive` 决定。
-
-返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`。对受限子范围再取范围时，端点越界也抛 `IllegalArgumentException`。
+返回 map 的头部范围视图：单参数重载返回 `SortedMap<K, V>`，双参数重载返回 `NavigableMap<K, V>`，上界的开闭由 `inclusive` 决定。
 
 ## 异常
 
@@ -33,6 +39,7 @@ public abstract NavigableMap<K, V> headMap(K toKey, boolean inclusive)
 | `toKey` 无法与 map 的比较器兼容（或 map 无比较器且 `toKey` 未实现 `Comparable`） | `ClassCastException` |
 | `toKey` 为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
 | map 本身已有受限范围，而 `toKey` 落在该范围之外 | `IllegalArgumentException` |
+
 ## 示例
 
 <!-- doctest java/util/NavigableMap/NavigableMapJob059.java#headMap -->

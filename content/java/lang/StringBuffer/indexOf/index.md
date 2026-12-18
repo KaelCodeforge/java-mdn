@@ -5,12 +5,14 @@ compat: java.lang.StringBuffer#indexOf
 
 # indexOf()
 
-`StringBuffer` 的 **`indexOf`** 在序列中从前向后查找指定子串首次出现的位置，返回子串第一个字符的下标；找不到返回 `-1`。它有两个重载：单参数版本从下标 0 开始找，双参数版本从 `fromIndex` 开始找。
-
 ```java
 public int indexOf(String string)
 public int indexOf(String string, int fromIndex)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`indexOf`** 在序列中从前向后查找指定子串首次出现的位置，返回子串第一个字符的下标；找不到返回 `-1`。它有两个重载：单参数版本从下标 0 开始找，双参数版本从 `fromIndex` 开始找。返回的是第一个字符的位置，不是结束位置，也不返回子串本身；要从后往前找最近一次出现的位置，见 {{Jref java.lang.StringBuffer#lastIndexOf-String}}。
 
 单参数版本返回最小的 `k`，使得 `this.toString().startsWith(string, k)` 为 `true`。双参数版本返回最小的 `k`，满足 `k >= Math.min(fromIndex, this.length())` 且 `this.toString().startsWith(string, k)`；不存在这样的 `k` 时返回 `-1`。空串 `""` 在任何位置都算匹配，所以 `indexOf("")` 返回 `0`。
 
@@ -25,7 +27,7 @@ public int indexOf(String string, int fromIndex)
 
 ## 返回值
 
-返回 `int`：子串首次出现的下标（从 0 开始）；找不到返回 `-1`。返回的是第一个字符的位置，不是结束位置；不返回子串本身。要从后往前找最近一次出现的位置，见 {{Jref java.lang.StringBuffer#lastIndexOf-String}}。
+返回 `int`：子串首次出现的下标（从 0 开始）；找不到返回 `-1`。两个重载返回值含义相同。
 
 ## 异常
 

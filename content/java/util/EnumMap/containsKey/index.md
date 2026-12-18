@@ -5,11 +5,13 @@ compat: java.util.EnumMap#containsKey
 
 # containsKey()
 
-`EnumMap` 的 **`containsKey`** 判断这张 map 是否包含指定键的映射；键映射到 `null` 也算「包含」。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+`EnumMap` 的 **`containsKey`** 判断这张 map 是否包含指定键的映射；键映射到 `null` 也算「包含」。
 
 键按引用身份（枚举常量本身）匹配：只有属于本表键类型的枚举常量才可能返回 `true`。传 `null` 或别的枚举类型的常量不会抛异常，只返回 `false`。
 

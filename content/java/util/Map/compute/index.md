@@ -5,11 +5,13 @@ compat: java.util.Map#compute
 
 # compute()
 
-`Map` 的 **`compute`** 按键尝试计算一个新值并写入 map：计算时同时拿到键和该键当前的映射值（没有映射时旧值为 `null`）；如果计算结果是 `null`，则删除该键的映射。
-
 ```java
 public V compute(K key, java.util.function.BiFunction<? super K, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`Map` 的 **`compute`** 按键尝试计算一个新值并写入 map：计算时同时拿到键和该键当前的映射值（没有映射时旧值为 `null`）；如果计算结果是 `null`，则删除该键的映射。
 
 它要么创建、要么更新一个映射。例如给某个键拼接字符串：
 

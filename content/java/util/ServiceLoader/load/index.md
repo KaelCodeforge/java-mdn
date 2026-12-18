@@ -5,12 +5,14 @@ compat: java.util.ServiceLoader#load
 
 # load()
 
-`load` 是创建 `ServiceLoader` 的静态工厂方法：为给定的服务类型创建一个新的服务加载器，可以用当前线程的上下文类加载器，也可以显式指定类加载器。
-
 ```java
 public static ServiceLoader<S> load(Class<S> service)
 public static ServiceLoader<S> load(Class<S> service, ClassLoader loader)
 ```
+
+## 描述
+
+`load` 是创建 `ServiceLoader` 的静态工厂方法：为给定的服务类型创建一个新的服务加载器，可以用当前线程的上下文类加载器，也可以显式指定类加载器。
 
 单参数形式等价于：
 

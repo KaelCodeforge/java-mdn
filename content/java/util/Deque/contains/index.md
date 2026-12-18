@@ -5,11 +5,13 @@ compat: java.util.Deque#contains
 
 # contains()
 
-`Deque` 的 **`contains`** 判断双端队列里是否包含指定元素。更正式地说，当且仅当队列中至少有一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。
-
 ```java
 public abstract boolean contains(Object object)
 ```
+
+## 描述
+
+`Deque` 的 **`contains`** 判断双端队列里是否包含指定元素。更正式地说，当且仅当队列中至少有一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。
 
 比较按 `equals` 进行，与元素在队头、队中还是队尾无关。
 

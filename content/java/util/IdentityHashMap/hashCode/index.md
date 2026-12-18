@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#hashCode
 
 # hashCode()
 
-返回这个 map 的哈希码值。map 的哈希码定义为 `entrySet()` 视图中每个条目的哈希码之和。这保证了对于任意两个 `IdentityHashMap` 实例 `m1` 和 `m2`，`m1.equals(m2)` 蕴含 `m1.hashCode() == m2.hashCode()`，满足 `Object.hashCode` 的通用契约。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回这个 map 的哈希码值。map 的哈希码定义为 `entrySet()` 视图中每个条目的哈希码之和。这保证了对于任意两个 `IdentityHashMap` 实例 `m1` 和 `m2`，`m1.equals(m2)` 蕴含 `m1.hashCode() == m2.hashCode()`，满足 `Object.hashCode` 的通用契约。
 
 由于 `entrySet()` 返回的 `Map.Entry` 实例以引用相等定义键和值的相等性，当比较的一方是 `IdentityHashMap` 而另一方是普通 map 时，上一段提到的 `Object.hashCode` 要求可能被违反。每个条目的哈希码是键和值的**身份哈希码**（`System.identityHashCode`）按位异或的结果。
 

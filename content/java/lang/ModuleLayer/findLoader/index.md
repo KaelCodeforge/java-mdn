@@ -5,11 +5,13 @@ compat: java.lang.ModuleLayer#findLoader
 
 # findLoader()
 
-`ModuleLayer` 的 **`findLoader`** 方法返回定义指定名字模块的 `ClassLoader`。如果本层没有这个模块，就按 {{Jref java.lang.ModuleLayer#findModule}} 的规则继续在父层里查找。
-
 ```java
 public ClassLoader findLoader(String name)
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`findLoader`** 方法返回定义指定名字模块的 `ClassLoader`。如果本层没有这个模块，就按 {{Jref java.lang.ModuleLayer#findModule}} 的规则继续在父层里查找。
 
 ## 参数
 

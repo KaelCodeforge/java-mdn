@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#pollLast
 
 # pollLast()
 
-`ArrayDeque` 的 **`pollLast`** 取出并移除双端队列的最后一个元素（队尾）；如果队列为空则返回 `null`。
-
 ```java
 public E pollLast()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`pollLast`** 取出并移除双端队列的最后一个元素（队尾）；如果队列为空则返回 `null`。
 
 它与 `removeLast` 的区别仅在于空队列时的行为：`pollLast` 返回 `null`，`removeLast` 抛 `NoSuchElementException`。
 

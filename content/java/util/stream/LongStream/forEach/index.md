@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#forEach
 
 # forEach()
 
-对流中的每个元素执行给定动作。
-
 ```java
 public abstract void forEach(java.util.function.LongConsumer action)
 ```
+
+## 描述
+
+对流中的每个元素执行给定动作。
 
 这是终结操作。在并行流管道中，此操作**不保证**遵守流的遇到顺序（要保证顺序会牺牲并行的收益）：对任意元素，动作在什么时间、由哪个线程执行都由库决定。如果动作访问共享状态，调用方需要自行提供所需的同步。顺序流通常按遇到顺序执行，但需要明确保证顺序时应使用 `forEachOrdered`。另外不要用它去修改产生该流的数据源（非干扰要求）。
 

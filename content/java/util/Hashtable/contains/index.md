@@ -5,11 +5,13 @@ compat: java.util.Hashtable#contains
 
 # contains()
 
-`Hashtable` 的 **`contains(Object value)`** 方法测试此哈希表中是否存在某个键映射到指定的值。这个操作比 {{Jref java.util.Hashtable#containsKey}} 更昂贵，因为需要扫描全部条目；它的功能与 {{Jref java.util.Hashtable#containsValue}} 完全相同（后者是集合框架 `Map` 接口的一部分）。
-
 ```java
 public boolean contains(Object value)
 ```
+
+## 描述
+
+`Hashtable` 的 **`contains(Object value)`** 方法测试此哈希表中是否存在某个键映射到指定的值。这个操作比 {{Jref java.util.Hashtable#containsKey}} 更昂贵，因为需要扫描全部条目；它的功能与 {{Jref java.util.Hashtable#containsValue}} 完全相同（后者是集合框架 `Map` 接口的一部分）。
 
 判断值是否相等使用值对象的 `equals` 方法。
 

@@ -5,11 +5,13 @@ compat: java.util.Locale#ITALIAN
 
 # ITALIAN
 
-`Locale.ITALIAN` 是表示意大利语的 `Locale` 常量，相当于 `new Locale("it")`：语言为 `it`，国家（地区）为空字符串，`toString()` 得到 `it`。
-
 ```java
 public static final Locale ITALIAN
 ```
+
+## 描述
+
+`Locale.ITALIAN` 是表示意大利语的 `Locale` 常量，相当于 `new Locale("it")`：语言为 `it`，国家（地区）为空字符串，`toString()` 得到 `it`。
 
 它只指定语言、不指定地区。要表示意大利意大利语，用 {{Jref java.util.Locale#ITALY}}。
 

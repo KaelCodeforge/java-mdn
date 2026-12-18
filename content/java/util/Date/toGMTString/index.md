@@ -5,11 +5,13 @@ compat: java.util.Date#toGMTString
 
 # toGMTString()
 
-`Date` 的 **`toGMTString()`** 方法生成此 `Date` 对象的 GMT 字符串表示，格式为 `d mon yyyy hh:mm:ss GMT`，其中 `d` 是 1 到 31（一位或两位数字），`mon` 是 `Jan` 到 `Dec` 的三字母缩写，`yyyy` 是四位年份，`hh:mm:ss` 是 00 到 23 时、00 到 59 分、00 到 61 秒，结尾固定是 `GMT`。
-
 ```java
 public String toGMTString()
 ```
+
+## 描述
+
+`Date` 的 **`toGMTString()`** 方法生成此 `Date` 对象的 GMT 字符串表示，格式为 `d mon yyyy hh:mm:ss GMT`，其中 `d` 是 1 到 31（一位或两位数字），`mon` 是 `Jan` 到 `Dec` 的三字母缩写，`yyyy` 是四位年份，`hh:mm:ss` 是 00 到 23 时、00 到 59 分、00 到 61 秒，结尾固定是 `GMT`。
 
 结果不依赖本地时区。此方法已废弃，新代码应使用 `DateFormat` 并把时区设为 GMT 来格式化。
 

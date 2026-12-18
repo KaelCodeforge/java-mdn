@@ -5,13 +5,15 @@ compat: java.util.function.IntConsumer#andThen
 
 # andThen()
 
-返回一个组合的 `IntConsumer`：先执行本实例的消费操作，再把同一个 `int` 值交给传入的下一个消费者。
-
-两个操作**按顺序**执行，传入的值对两者完全相同。组合是惰性的，`andThen` 只构造新实例，调用新实例的 `accept` 时才会真正执行；原实例保持不变。这是 `IntConsumer` 里唯一的 `default` 方法。
-
 ```java
 public IntConsumer andThen(java.util.function.IntConsumer value)
 ```
+
+## 描述
+
+返回一个组合的 `IntConsumer`：先执行本实例的消费操作，再把同一个 `int` 值交给传入的下一个消费者。
+
+两个操作**按顺序**执行，传入的值对两者完全相同。组合是惰性的，`andThen` 只构造新实例，调用新实例的 `accept` 时才会真正执行；原实例保持不变。这是 `IntConsumer` 里唯一的 `default` 方法。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Double#parseDouble
 
 # parseDouble()
 
-`Double.parseDouble(String)` 把字符串解析成原始 `double` 值。它和 `Double.valueOf(String)` 的解析规则相同，区别是返回基本类型 `double` 而不是 `Double` 对象，适合不需要装箱的场景。
-
 ```java
 public static double parseDouble(String string)
 ```
+
+## 描述
+
+`Double.parseDouble(String)` 把字符串解析成原始 `double` 值。它和 `Double.valueOf(String)` 的解析规则相同，区别是返回基本类型 `double` 而不是 `Double` 对象，适合不需要装箱的场景。
 
 可接受的输入与 `Double.valueOf(String)` 一致：
 

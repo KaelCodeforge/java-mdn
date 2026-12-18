@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#allMatch
 
 # allMatch()
 
-判断流中**所有**元素是否都满足给定谓词。只要发现一个不满足的就立即返回 `false`，所以不一定会对全部元素求值；流为空时返回 `true`，且不会调用谓词。
-
 ```java
 public abstract boolean allMatch(java.util.function.LongPredicate predicate)
 ```
+
+## 描述
+
+判断流中**所有**元素是否都满足给定谓词。只要发现一个不满足的就立即返回 `false`，所以不一定会对全部元素求值；流为空时返回 `true`，且不会调用谓词。
 
 这是一个**短路终结操作**，计算的是谓词在流元素上的全称量化（对所有 x 都有 P(x)）。流为空时全称量化被视为“空真”，因此恒为 `true`。
 

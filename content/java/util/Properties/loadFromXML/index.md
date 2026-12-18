@@ -5,11 +5,13 @@ compat: java.util.Properties#loadFromXML
 
 # loadFromXML()
 
-`Properties` 的 **`loadFromXML`** 把指定输入流上 XML 文档所表示的全部属性加载进本属性表。
-
 ```java
 public void loadFromXML(java.io.InputStream inputStream)
 ```
+
+## 描述
+
+`Properties` 的 **`loadFromXML`** 把指定输入流上 XML 文档所表示的全部属性加载进本属性表。
 
 XML 文档必须带有如下 DOCTYPE 声明：
 

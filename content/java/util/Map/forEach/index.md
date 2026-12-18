@@ -5,11 +5,13 @@ compat: java.util.Map#forEach
 
 # forEach()
 
-`Map` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目都被处理，或者操作抛出异常为止。
-
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
+
+## 描述
+
+`Map` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目都被处理，或者操作抛出异常为止。
 
 除非实现类另有说明，操作按条目集合的迭代顺序执行（如果该 map 规定了迭代顺序）；操作抛出的异常会转交给调用者。默认实现等价于遍历 `entrySet()` 并对每个条目调用 `action.accept(entry.getKey(), entry.getValue())`。
 

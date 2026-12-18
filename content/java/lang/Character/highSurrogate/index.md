@@ -5,11 +5,15 @@ compat: java.lang.Character#highSurrogate
 
 # highSurrogate()
 
-`Character` 的 **`highSurrogate`** 方法返回 UTF-16 中表示指定增补字符的代理对的前导代理（高代理）代码单元。
-
 ```java
 public static char highSurrogate(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`highSurrogate`** 方法返回 UTF-16 中表示指定增补字符的代理对的前导代理（高代理）代码单元。
+
+如果 `isSupplementaryCodePoint(x)` 为 `true`，那么 `isHighSurrogate(highSurrogate(x))` 和 `toCodePoint(highSurrogate(x), lowSurrogate(x)) == x` 也一定成立。传入非增补字符时，返回的 `char` 是未指定的（不要依赖它的具体值），因此调用前应确认码点属于增补字符。方法不抛异常。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public static char highSurrogate(int codePoint)
 
 ## 返回值
 
-返回 `char`，即该字符在 UTF-16 编码中代理对的高代理代码单元；对合法增补字符，结果落在高代理范围 `0xD800` 到 `0xDBFF` 内。
-
-如果 `isSupplementaryCodePoint(x)` 为 `true`，那么 `isHighSurrogate(highSurrogate(x))` 和 `toCodePoint(highSurrogate(x), lowSurrogate(x)) == x` 也一定成立。传入非增补字符时，返回的 `char` 是未指定的（不要依赖它的具体值），因此调用前应确认码点属于增补字符。返回值是基本类型，不涉及返回原对象。方法不抛异常。
+返回 `char`，即该字符在 UTF-16 编码中代理对的高代理代码单元；对合法增补字符，结果落在高代理范围 `0xD800` 到 `0xDBFF` 内。返回值是基本类型，不涉及返回原对象。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Hashtable#toString
 
 # toString()
 
-`Hashtable` 的 **`toString`** 把整张表渲染成一个字符串：外层是一对花括号，条目之间用逗号和空格分隔，每个条目写成「键=值」，键和值各自通过 `toString()` 转换。空表返回 `"{}"`。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Hashtable` 的 **`toString`** 把整张表渲染成一个字符串：外层是一对花括号，条目之间用逗号和空格分隔，每个条目写成「键=值」，键和值各自通过 `toString()` 转换。空表返回 `"{}"`。
 
 这是 `AbstractMap` 风格的集合表示，例如 `{one=1, two=2}`。条目出现的顺序取决于哈希桶的遍历顺序，**不保证**与插入顺序或键的排序一致，所以不要依赖多个条目时的打印顺序做断言。如果某个键或值就是表自身，该位置会输出 `"(this Map)"`，避免无限递归。方法带 `synchronized`。
 

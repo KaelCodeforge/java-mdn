@@ -5,26 +5,19 @@ compat: java.util.Arrays#hashCode
 
 # hashCode()
 
-`Arrays` 的 **`hashCode`** 按**内容**算哈希：内容相同的两个数组得到相同的值。数组自己的 `hashCode()` 是从 `Object` 继承的身份哈希：只认对象本身，同一个内容每次运行都可能不同。
-
 ```java
 public static int hashCode(int[] array)
 public static int hashCode(Object[] array)
 public static int hashCode(boolean[] array)
 ```
 
+## 描述
+
+`Arrays` 的 **`hashCode`** 按**内容**算哈希：内容相同的两个数组得到相同的值。数组自己的 `hashCode()` 是从 `Object` 继承的身份哈希：只认对象本身，同一个内容每次运行都可能不同。
+
 共 9 个重载：8 个基本类型 + `Object[]`。
 
-## 参数
-
-<dl class="api-list">
-<dt><code>array</code></dt>
-<dd>要算哈希的数组。<code>null</code> 返回 <code>0</code>（不是抛异常）。</dd>
-</dl>
-
-## 返回值
-
-一个 `int`，由数组内容决定。算法与 `List.hashCode()` 同源：从 `1` 出发，逐个元素做 `31 * result + 元素哈希`，`boolean` 用 `1231`（`true`）和 `1237`（`false`）。所以 `{1, 2, 3}` 的哈希可以手算：
+算法与 `List.hashCode()` 同源：从 `1` 出发，逐个元素做 `31 * result + 元素哈希`，`boolean` 用 `1231`（`true`）和 `1237`（`false`）。所以 `{1, 2, 3}` 的哈希可以手算：
 
 ```text
 result = 1
@@ -40,6 +33,17 @@ result = 31 * 994 + 3 = 30817
 - **对象数组只算一层**：元素是数组时用的是它的身份哈希（只看是不是同一个对象），两个内容相同的内层数组会算出不同的值。要按「里面装了什么」算，用 {{Jref java.util.Arrays#deepHashCode}}。
 
 典型用途是把数组当作 `HashMap` / `HashSet` 的键的一部分。直接 `map.put(arr, v)` 是拿身份哈希定位：两个内容相同的数组是不同对象，会落在不同的桶里，取不出来。换成 `Arrays.hashCode` 算出的值当键（或者干脆别用数组当键）才符合预期。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>array</code></dt>
+<dd>要算哈希的数组。<code>null</code> 返回 <code>0</code>（不是抛异常）。</dd>
+</dl>
+
+## 返回值
+
+返回一个 `int`，由数组内容决定；`array` 为 `null` 时返回 `0`，空数组返回 `1`。9 个重载（8 个基本类型 + `Object[]`）的返回值规则一致。
 
 ## 示例
 

@@ -5,15 +5,13 @@ compat: java.util.Locale#getLanguage
 
 # getLanguage()
 
-返回该 `Locale` 的语言代码：通常是 ISO 639 的两字母小写代码，没有指定语言时返回空字符串。
-
 ```java
 public String getLanguage()
 ```
 
-## 返回值
+## 描述
 
-返回语言代码，类型是 `String`；未定义时返回 `""`。`Locale.US.getLanguage()` 是 `"en"`，`Locale.CHINESE.getLanguage()` 是 `"zh"`，`Locale.ROOT.getLanguage()` 是 `""`。构造器会把传入的语言代码归一成小写。
+返回该 `Locale` 的语言代码：通常是 ISO 639 的两字母小写代码，没有指定语言时返回空字符串。构造器会把传入的语言代码归一成小写。
 
 ### 已变更语言的旧代码
 
@@ -24,6 +22,10 @@ ISO 639 不是稳定标准，有些语言的代码改过。`Locale` 的构造器
 ```java
 if (locale.getLanguage().equals(new Locale("he").getLanguage())) { /* ... */ }
 ```
+
+## 返回值
+
+返回语言代码，类型是 `String`；未定义时返回 `""`。`Locale.US.getLanguage()` 是 `"en"`，`Locale.CHINESE.getLanguage()` 是 `"zh"`，`Locale.ROOT.getLanguage()` 是 `""`。
 
 ## 示例
 

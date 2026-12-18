@@ -5,11 +5,13 @@ compat: java.util.Date#from
 
 # from()
 
-`Date.from(Instant)` 从 `Instant` 对象得到对应的 `Date` 实例。`Instant` 的精度是纳秒，而 `Date` 的精度是毫秒，所以转换会截断多余的精度信息，效果相当于把纳秒数做一次除以一百万的整数除法。`Instant` 能表示的时间线范围比 `Date` 更广，超出 `Date` 范围时会抛异常。
-
 ```java
 public static Date from(java.time.Instant instant)
 ```
+
+## 描述
+
+`Date.from(Instant)` 从 `Instant` 对象得到对应的 `Date` 实例。`Instant` 的精度是纳秒，而 `Date` 的精度是毫秒，所以转换会截断多余的精度信息，效果相当于把纳秒数做一次除以一百万的整数除法。`Instant` 能表示的时间线范围比 `Date` 更广，超出 `Date` 范围时会抛异常。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#equals
 
 # equals()
 
-`GregorianCalendar` 的 **`equals`** 把当前日历与指定对象比较。只有当指定对象也是 `GregorianCalendar`，并且在**相同的日历参数和改历日期**下表示**相同的时间值**（自纪元起的毫秒偏移量）时，才返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`equals`** 把当前日历与指定对象比较。只有当指定对象也是 `GregorianCalendar`，并且在**相同的日历参数和改历日期**下表示**相同的时间值**（自纪元起的毫秒偏移量）时，才返回 `true`。
 
 除了时刻相同，时区、宽松模式、一周第一天、一周最少天数等日历参数以及改历日期都会参与比较，任何一项不同都视为不相等。
 

@@ -5,11 +5,13 @@ compat: java.util.UUID#getMostSignificantBits
 
 # getMostSignificantBits()
 
-返回这个 UUID 的 128 位值的最高有效 64 位。
-
 ```java
 public long getMostSignificantBits()
 ```
+
+## 描述
+
+返回这个 UUID 的 128 位值的最高有效 64 位。
 
 在 Leach-Salz 布局里，这 64 位包含 `time_low`、`time_mid`、`version` 和 `time_hi` 字段。返回值与构造器 `UUID(long, long)` 的第一个参数完全相同；把它和 `getLeastSignificantBits()` 一起传到别的系统（例如数据库的两个 `BIGINT` 列）就能无损保存整个 UUID。
 

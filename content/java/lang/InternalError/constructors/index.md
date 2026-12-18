@@ -5,14 +5,22 @@ compat: java.lang.InternalError#constructors
 
 # InternalError(...)
 
-`InternalError` 的构造器重载组，共 4 个：可以只创建不带消息的错误对象，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本错误。
-
 ```java
 public InternalError()
 public InternalError(String message)
 public InternalError(String message, Throwable cause)
 public InternalError(Throwable cause)
 ```
+
+## 描述
+
+`InternalError` 的构造器重载组，共 4 个：可以只创建不带消息的错误对象，也可以提供详细消息、根因（cause），或者把另一个 throwable 包装成本错误。
+
+- `()`：不设置详细消息和 cause，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息。
+- `(String, Throwable)`：同时设置详细消息与 cause。注意 cause 自带的详细消息**不会**自动并入本错误的详细消息，`getMessage()` 返回的仍然只是 `message`。
+- `(Throwable)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。
+- 四个构造器创建的对象都继承自 `VirtualMachineError` 与 `Error`，属于非受检错误。
 
 ## 参数
 
@@ -26,14 +34,6 @@ public InternalError(Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息和 cause，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息。
-- `(String, Throwable)`：同时设置详细消息与 cause。注意 cause 自带的详细消息**不会**自动并入本错误的详细消息，`getMessage()` 返回的仍然只是 `message`。
-- `(Throwable)`：只指定 cause，详细消息取 `(cause == null ? null : cause.toString())`，通常包含 cause 的类名和它自己的消息。
-- 四个构造器创建的对象都继承自 `VirtualMachineError` 与 `Error`，属于非受检错误。
 
 ## 示例
 

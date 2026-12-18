@@ -5,12 +5,18 @@ compat: java.util.NoSuchElementException#constructors
 
 # NoSuchElementException(...)
 
-`NoSuchElementException` 的构造器重载组，共 2 个：一个不设置错误消息，另一个把指定的消息字符串保存下来供 `getMessage()` 读取。
-
 ```java
 public NoSuchElementException()
 public NoSuchElementException(String string)
 ```
+
+## 描述
+
+`NoSuchElementException` 的构造器重载组，共 2 个：一个不设置错误消息，另一个把指定的消息字符串保存下来供 `getMessage()` 读取。
+
+- `()`：以 `null` 作为错误消息字符串，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String string)`：把 `string` 保存为错误消息，`getMessage()` 返回它；传入 `null` 时 `getMessage()` 也返回 `null`。
+- 两个构造器都不设置原因，`getCause()` 返回 `null`。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public NoSuchElementException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：以 `null` 作为错误消息字符串，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String string)`：把 `string` 保存为错误消息，`getMessage()` 返回它；传入 `null` 时 `getMessage()` 也返回 `null`。
-- 两个构造器都不设置原因，`getCause()` 返回 `null`。
 
 ## 示例
 

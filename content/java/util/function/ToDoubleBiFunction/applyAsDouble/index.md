@@ -5,13 +5,17 @@ compat: java.util.function.ToDoubleBiFunction#applyAsDouble
 
 # applyAsDouble()
 
+```java
+public abstract double applyAsDouble(T value, U other)
+```
+
+## 描述
+
 对给定的两个参数应用这个函数，返回 `double` 结果。
 
 `applyAsDouble` 是 `ToDoubleBiFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> (left + right) / 2.0` 就是在实现这个方法。
 
-```java
-public abstract double applyAsDouble(T value, U other)
-```
+参数如何组合、是否可能返回 `NaN` 或无穷、是否接受 `null`，都由实现约定；实现里抛出的异常会原样传给调用方。lambda 里做除法时注意区分整数除法与浮点除法：`left / right` 先按 `int` 截断再拓宽成 `double`，写成 `(double) left / right` 才是浮点除法；浮点除以零得到 `Infinity` 或 `NaN`，而整数除以零抛出 `ArithmeticException`。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public abstract double applyAsDouble(T value, U other)
 
 ## 返回值
 
-返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。参数如何组合、是否可能返回 `NaN` 或无穷、是否接受 `null`，都由实现约定；实现里抛出的异常会原样传给调用方。lambda 里做除法时注意区分整数除法与浮点除法：`left / right` 先按 `int` 截断再拓宽成 `double`，写成 `(double) left / right` 才是浮点除法；浮点除以零得到 `Infinity` 或 `NaN`，而整数除以零抛出 `ArithmeticException`。
+返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。
 
 ## 示例
 

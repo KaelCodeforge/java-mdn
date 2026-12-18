@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#orElseGet
 
 # orElseGet()
 
-`OptionalLong` 的 **`orElseGet`** 在有值时返回保存的值，否则调用给定的 `LongSupplier` 并把它的返回值作为结果。
-
 ```java
 public long orElseGet(java.util.function.LongSupplier other)
 ```
+
+## 描述
+
+`OptionalLong` 的 **`orElseGet`** 在有值时返回保存的值，否则调用给定的 `LongSupplier` 并把它的返回值作为结果。
 
 与 {{Jref java.util.OptionalLong#orElse}} 的区别在于：默认结果是**延迟计算**的，只有实例为空时才会调用 `other.getAsLong()`。
 

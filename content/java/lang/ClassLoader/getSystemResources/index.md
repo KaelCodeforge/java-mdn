@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getSystemResources
 
 # getSystemResources()
 
-`ClassLoader` 的 **`getSystemResources`** 在加载类所用的搜索路径中查找所有指定名字的资源，返回 `URL` 对象的枚举。它通过系统类加载器定位资源（见 `getSystemClassLoader`）；搜索顺序与 `getSystemResource` 相同。
-
 ```java
 public static Enumeration<URL> getSystemResources(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getSystemResources`** 在加载类所用的搜索路径中查找所有指定名字的资源，返回 `URL` 对象的枚举。它通过系统类加载器定位资源（见 `getSystemClassLoader`）；搜索顺序与 `getSystemResource` 相同。
 
 ## 参数
 

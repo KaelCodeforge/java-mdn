@@ -5,11 +5,13 @@ compat: java.util.Comparator#naturalOrder
 
 # naturalOrder()
 
-`Comparator` 的 **`naturalOrder`** 方法返回一个按元素自身 `Comparable` 实现排定的自然顺序做比较的比较器，等价于直接调用元素的 `compareTo`。当排序对象本身已经「可比」、又需要一个 `Comparator` 对象传给别人（例如 `List.sort`、`TreeSet` 构造器）时用它。
-
 ```java
 public static Comparator<T> naturalOrder()
 ```
+
+## 描述
+
+`Comparator` 的 **`naturalOrder`** 方法返回一个按元素自身 `Comparable` 实现排定的自然顺序做比较的比较器，等价于直接调用元素的 `compareTo`。当排序对象本身已经「可比」、又需要一个 `Comparator` 对象传给别人（例如 `List.sort`、`TreeSet` 构造器）时用它。
 
 ## 返回值
 

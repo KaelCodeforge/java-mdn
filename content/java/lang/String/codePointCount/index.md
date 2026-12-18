@@ -5,24 +5,13 @@ compat: java.lang.String#codePointCount
 
 # codePointCount()
 
-`String` 的 **`codePointCount(int, int)`** 方法数出一个下标区间里有几个 Unicode 码点，也就是「肉眼看到几个字符」。
-
 ```java
 public int codePointCount(int beginIndex, int endIndex)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>beginIndex</code></dt>
-<dd>起始下标，包含。不能为负。</dd>
-<dt><code>endIndex</code></dt>
-<dd>结束下标，<strong>不包含</strong>。不能大于 <code>length()</code>，也不能小于 <code>beginIndex</code>。</dd>
-</dl>
-
-## 返回值
-
-区间 `[beginIndex, endIndex)` 内的码点个数，类型 `int`。参数越界或 `beginIndex > endIndex` 时抛 `IndexOutOfBoundsException`。
+`String` 的 **`codePointCount(int, int)`** 方法数出一个下标区间里有几个 Unicode 码点，也就是「肉眼看到几个字符」。
 
 统计区间用左闭右开，和 {{Jref java.lang.String#substring-int-int}} 一致：`codePointCount(1, 3)` 数的正是 `substring(1, 3)` 那两个代码单元里的字符。
 
@@ -36,6 +25,19 @@ public int codePointCount(int beginIndex, int endIndex)
 - **开销是 O(n)**。别在循环里反复调用它来计算长度，提前算一次存起来。
 
 也可以用 {{Jref java.lang.String#codePoints}} 数全串：`s.codePoints().count()` 结果是 `long`，语义与 `codePointCount(0, s.length())` 相同，但要多创建一个流对象。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>beginIndex</code></dt>
+<dd>起始下标，包含。不能为负。</dd>
+<dt><code>endIndex</code></dt>
+<dd>结束下标，<strong>不包含</strong>。不能大于 <code>length()</code>，也不能小于 <code>beginIndex</code>。</dd>
+</dl>
+
+## 返回值
+
+区间 `[beginIndex, endIndex)` 内的码点个数，类型 `int`。参数越界或 `beginIndex > endIndex` 时抛 `IndexOutOfBoundsException`。
 
 ## 示例
 

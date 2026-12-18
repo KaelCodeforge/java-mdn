@@ -5,11 +5,13 @@ compat: java.util.TreeSet#contains
 
 # contains()
 
-`TreeSet` 的 **`contains`** 判断集合是否包含指定元素：存在则返回 `true`，否则返回 `false`。它只查找，不修改集合。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+`TreeSet` 的 **`contains`** 判断集合是否包含指定元素：存在则返回 `true`，否则返回 `false`。它只查找，不修改集合。按规范，形式化条件是存在某个元素 `e` 满足 `(o == null ? e == null : o.equals(e))`；但 `TreeSet` 实际按 `compareTo` / `compare` 的查找路径判断，比较结果为 0 就视为命中，所以排序规则与 `equals` 一致时，两种口径的结果才相同。
 
 ## 参数
 
@@ -20,7 +22,7 @@ public boolean contains(Object object)
 
 ## 返回值
 
-集合包含指定元素时返回 `true`，否则返回 `false`；空集合恒返回 `false`。按规范，形式化条件是存在某个元素 `e` 满足 `(o == null ? e == null : o.equals(e))`；但 `TreeSet` 实际按 `compareTo` / `compare` 的查找路径判断，比较结果为 0 就视为命中，所以排序规则与 `equals` 一致时，两种口径的结果才相同。
+集合包含指定元素时返回 `true`，否则返回 `false`；空集合恒返回 `false`。
 
 ## 异常
 

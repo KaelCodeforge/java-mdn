@@ -5,11 +5,17 @@ compat: java.lang.Thread#countStackFrames
 
 # countStackFrames()
 
-`Thread` 的实例方法 **`countStackFrames()`** 统计这个线程的栈帧数量。调用时目标线程必须处于被挂起（suspended）的状态。本方法已标记为弃用：它的定义依赖同样已弃用的 `suspend()`，而且结果从来没有被良好定义过。
-
 ```java
 public int countStackFrames()
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Thread` 的实例方法 **`countStackFrames()`** 统计这个线程的栈帧数量。调用时目标线程必须处于被挂起（suspended）的状态。本方法已标记为弃用：它的定义依赖同样已弃用的 `suspend()`，而且结果从来没有被良好定义过。
+
+由于 `suspend()` 容易导致死锁、已被弃用，依赖它的 `countStackFrames()` 也一并被弃用。需要查看线程调用栈时，用 `getStackTrace()` 取得栈帧数组，再取 `length` 即可；要获取所有线程的快照则用 `getAllStackTraces()`。
 
 ## 返回值
 
@@ -20,10 +26,6 @@ public int countStackFrames()
 | 情况 | 抛出的异常 |
 |---|---|
 | 这个线程没有处于挂起状态 | `IllegalThreadStateException` |
-
-## 说明
-
-由于 `suspend()` 容易导致死锁、已被弃用，依赖它的 `countStackFrames()` 也一并被弃用。需要查看线程调用栈时，用 `getStackTrace()` 取得栈帧数组，再取 `length` 即可；要获取所有线程的快照则用 `getAllStackTraces()`。
 
 ## 示例
 

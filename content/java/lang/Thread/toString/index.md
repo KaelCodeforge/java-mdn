@@ -5,11 +5,13 @@ compat: java.lang.Thread#toString
 
 # toString()
 
-返回该线程的字符串表示，其中包含线程的名称、优先级和线程组。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回该线程的字符串表示，其中包含线程的名称、优先级和线程组。
 
 ## 返回值
 

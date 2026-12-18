@@ -5,11 +5,13 @@ compat: java.util.Vector#capacity
 
 # capacity()
 
-`Vector.capacity()` 返回这个 `Vector` 当前的容量，也就是内部数据数组 `elementData` 的长度。
-
 ```java
 public int capacity()
 ```
+
+## 描述
+
+`Vector.capacity()` 返回这个 `Vector` 当前的容量，也就是内部数据数组 `elementData` 的长度。
 
 容量是底层数组能装多少元素的「天花板」，`size()` 是实际装了几个元素。容量总是大于或等于 `size()`；往表里加元素使大小超过容量时，容量会按 `capacityIncrement` 增长（增量为 0 或负数时翻倍）。
 

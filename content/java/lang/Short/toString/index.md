@@ -5,12 +5,14 @@ compat: java.lang.Short#toString
 
 # toString()
 
-`Short` 的 **`toString`** 把值转为十进制有符号字符串：实例方法输出当前对象的值，静态方法输出指定 `short` 的值。
-
 ```java
 public String toString()
 public static String toString(short value)
 ```
+
+## 描述
+
+`Short` 的 **`toString`** 把值转为十进制有符号字符串：实例方法输出当前对象的值，静态方法输出指定 `short` 的值。字符串拼接（`"值=" + s`）会自动调用实例方法。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public static String toString(short value)
 
 ## 返回值
 
-返回 `String`。两个重载都按十进制有符号形式输出，不带前导 `+`，与 `Integer.toString` 的结果一致：实例方法的结果等于 `Short.toString(shortValue())`；静态方法返回一个表示指定 `short` 值的新字符串。字符串拼接（`"值=" + s`）会自动调用实例方法。
+返回 `String`。两个重载都按十进制有符号形式输出，不带前导 `+`，与 `Integer.toString` 对同一数值的结果一致：实例方法的结果等于 `Short.toString(shortValue())`；静态方法返回一个表示指定 `short` 值的新字符串。
 
 ## 示例
 

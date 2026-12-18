@@ -5,12 +5,14 @@ compat: java.lang.RuntimePermission#constructors
 
 # RuntimePermission(...)
 
-`RuntimePermission` 的构造器重载组，共 2 个重载：`RuntimePermission(String name)` 只指定名字，`RuntimePermission(String name, String actions)` 额外接收 `actions` 参数，但 `RuntimePermission` 没有动作列表，`actions` 当前未使用、应当传 `null`。
-
 ```java
 public RuntimePermission(String name)
 public RuntimePermission(String name, String actions)
 ```
+
+## 描述
+
+`RuntimePermission` 的构造器重载组，共 2 个重载：`RuntimePermission(String name)` 只指定名字，`RuntimePermission(String name, String actions)` 额外接收 `actions` 参数，但 `RuntimePermission` 没有动作列表，`actions` 当前未使用、应当传 `null`。
 
 - `RuntimePermission(String name)`：创建指定名字的 `RuntimePermission`。名字是运行时权限的符号名，例如 `"exitVM"`、`"setFactory"` 等；星号可以出现在名字末尾、跟在 `.` 之后，或者单独出现，表示通配符匹配。
 - `RuntimePermission(String name, String actions)`：同样创建指定名字的权限；`actions` 当前未使用，应当传 `null`。

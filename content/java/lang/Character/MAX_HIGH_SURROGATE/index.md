@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_HIGH_SURROGATE
 
 # MAX_HIGH_SURROGATE
 
-UTF-16 编码中高代理项（high-surrogate code unit，也称前导代理项 leading-surrogate）的最大值，常量 `\uDBFF`。高代理项的范围是 `\uD800` 到 `\uDBFF`，紧跟在低代理项之前组成代理对。
-
 ```java
 public static final char MAX_HIGH_SURROGATE
 ```
+
+## 描述
+
+UTF-16 编码中高代理项（high-surrogate code unit，也称前导代理项 leading-surrogate）的最大值，常量 `\uDBFF`。高代理项的范围是 `\uD800` 到 `\uDBFF`，紧跟在低代理项之前组成代理对。
 
 ## 字段值
 

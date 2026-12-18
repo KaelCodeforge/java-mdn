@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#filter
 
 # filter()
 
-`IntStream` 的 **`filter`** 返回一个由当前流中**满足给定谓词**的元素组成的流。这是中间操作，延迟执行。
-
 ```java
 public abstract IntStream filter(java.util.function.IntPredicate predicate)
 ```
+
+## 描述
+
+`IntStream` 的 **`filter`** 返回一个由当前流中**满足给定谓词**的元素组成的流。这是中间操作，延迟执行：在终端操作开始消费之前谓词不会被调用。多个 `filter` 可以依次串联，结果相当于各条件同时成立。
 
 ## 参数
 
@@ -20,9 +22,7 @@ public abstract IntStream filter(java.util.function.IntPredicate predicate)
 
 ## 返回值
 
-返回一个**新的** `IntStream`，只包含谓词返回 `true` 的元素，顺序与原流一致。原流不会被修改；延迟执行，在终端操作开始消费之前谓词不会被调用；没有任何元素满足条件时返回空流。
-
-多个 `filter` 可以依次串联，结果相当于各条件同时成立。
+返回一个**新的** `IntStream`，只包含谓词返回 `true` 的元素，顺序与原流一致。原流不会被修改；没有任何元素满足条件时返回空流。
 
 ## 异常
 

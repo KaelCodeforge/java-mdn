@@ -5,13 +5,23 @@ compat: java.util.Arrays#asList
 
 # asList()
 
-`Arrays` 的 **`asList`** 把数组（或一串元素）包装成 `List`——**不复制**：返回的 `List` 背后就是那个数组，`set` 会写回数组，数组的改动也反映到 `List`；但长度固定，`add` / `remove` 一律抛 `UnsupportedOperationException`。
-
 ```java
 public static <T> List<T> asList(T... array)
 ```
 
+## 描述
+
+`Arrays` 的 **`asList`** 把数组（或一串元素）包装成 `List`——**不复制**：返回的 `List` 背后就是那个数组，`set` 会写回数组，数组的改动也反映到 `List`；但长度固定，`add` / `remove` 一律抛 `UnsupportedOperationException`。
+
 参数本身就是可变参数：`Arrays.asList("a", "b")` 和 `Arrays.asList(arr)` 都行。
+
+三个最常见的事故：
+
+- **往它身上 `add`**：编译没问题，一跑就炸。要可变的，`new ArrayList<>(Arrays.asList(...))` 复制一份。
+- **传基本类型数组**：`Arrays.asList(nums)`（`nums` 是 `int[]`）得到的不是 `List<Integer>`，而是**只有一个元素的 `List<int[]>`**——因为 `int[]` 本身是个对象，整个数组被当成一个元素。装箱要靠 `Arrays.stream(nums).boxed()` 或 `IntStream.of` 一类的方法。
+- **当它是 `ArrayList`**：`asList` 返回的 `ArrayList` 在 `java.util.Arrays` 里，与 `java.util.ArrayList` 只是同名，行为差远了，`instanceof java.util.ArrayList` 是 `false`。
+
+用对了它的地方也多：给旧 API 填 `List` 参数、给 `Collections` 的工具方法（如 `Collections.max`）传数据、测试里造只读断言，都是几行就完事的场景。
 
 ## 参数
 
@@ -22,7 +32,7 @@ public static <T> List<T> asList(T... array)
 
 ## 返回值
 
-一个 `java.util.List`，实现类是 `Arrays` 的内部类 `java.util.Arrays$ArrayList`——**不是** `java.util.ArrayList`，别看错了。三条本质特征：
+一个 `java.util.List`，实现类是 `Arrays` 的内部类 `java.util.Arrays$ArrayList`——**不是** `java.util.ArrayList`，别看错了。几条本质特征：
 
 | 操作 | 行为 |
 |---|---|
@@ -30,14 +40,6 @@ public static <T> List<T> asList(T... array)
 | `size()` | 固定，永远等于包装时的数组长度 |
 | `add` / `remove` / `clear` | `UnsupportedOperationException` |
 | `contains` / `indexOf` / `forEach` | 都有，它实现了整个 `List` 接口 |
-
-三个最常见的事故：
-
-- **往它身上 `add`**：编译没问题，一跑就炸。要可变的，`new ArrayList<>(Arrays.asList(...))` 复制一份。
-- **传基本类型数组**：`Arrays.asList(nums)`（`nums` 是 `int[]`）得到的不是 `List<Integer>`，而是**只有一个元素的 `List<int[]>`**——因为 `int[]` 本身是个对象，整个数组被当成一个元素。装箱要靠 `Arrays.stream(nums).boxed()` 或 `IntStream.of` 一类的方法。
-- **当它是 `ArrayList`**：`asList` 返回的 `ArrayList` 在 `java.util.Arrays` 里，与 `java.util.ArrayList` 只是同名，行为差远了，`instanceof java.util.ArrayList` 是 `false`。
-
-用对了它的地方也多：给旧 API 填 `List` 参数、给 `Collections` 的工具方法（如 `Collections.max`）传数据、测试里造只读断言，都是几行就完事的场景。
 
 ## 示例
 

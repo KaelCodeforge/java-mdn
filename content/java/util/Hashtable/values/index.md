@@ -5,11 +5,13 @@ compat: java.util.Hashtable#values
 
 # values()
 
-`Hashtable` 的 **`values`** 返回一个包含所有值的 `Collection` 视图。这个视图**由表支撑**：表的改动会反映到视图里，反过来对视图做删除也会删掉表里对应的映射。
-
 ```java
 public Collection<V> values()
 ```
+
+## 描述
+
+`Hashtable` 的 **`values`** 返回一个包含所有值的 `Collection` 视图。这个视图**由表支撑**：表的改动会反映到视图里，反过来对视图做删除也会删掉表里对应的映射。
 
 视图支持通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，这些操作会移除表中对应的键值对；不支持 `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。如果在遍历视图期间表被修改（除了迭代器自己的 `remove`），迭代结果是未定义的。视图对象会被缓存，重复调用 `values()` 返回同一个被同步包装的实例。
 

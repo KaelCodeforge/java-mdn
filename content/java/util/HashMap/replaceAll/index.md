@@ -5,11 +5,13 @@ compat: java.util.HashMap#replaceAll
 
 # replaceAll()
 
-`HashMap` 的 **`replaceAll`** 用给定函数对每个条目的计算结果替换该条目的值，直到所有条目都被处理或者函数抛出异常。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+`HashMap` 的 **`replaceAll`** 用给定函数对每个条目的计算结果替换该条目的值，直到所有条目都被处理或者函数抛出异常。
 
 函数接收条目的键和当前值，返回要写入的新值。函数抛出的异常会原样传给调用者；如果函数在执行过程中结构性地修改了 map，本轮遍历结束后会抛出 `ConcurrentModificationException`。`HashMap` 允许 `null` 值，所以函数返回 `null` 时该键的值会被设为 `null`，而不是删除映射。等价写法是对 `entrySet()` 中的每个条目调用 `entry.setValue(function.apply(entry.getKey(), entry.getValue()))`。
 

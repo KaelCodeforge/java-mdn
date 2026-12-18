@@ -5,11 +5,13 @@ compat: java.lang.Double#min
 
 # min()
 
-`Double.min(double, double)` 返回两个 `double` 参数中较小的那个，行为与调用 `Math.min` 完全一致，适合写方法引用（如 `Double::min`）或作为 `BinaryOperator<Double>` 的实现。
-
 ```java
 public static double min(double value, double other)
 ```
+
+## 描述
+
+`Double.min(double, double)` 返回两个 `double` 参数中较小的那个，行为与调用 `Math.min` 完全一致，适合写方法引用（如 `Double::min`）或作为 `BinaryOperator<Double>` 的实现。
 
 与 `max` 对称，它的边界规则是：
 

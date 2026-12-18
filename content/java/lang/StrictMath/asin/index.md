@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#asin
 
 # asin()
 
-`StrictMath.asin` 返回一个值的反正弦（arcsin），结果位于 `-π/2` 到 `π/2` 之间。
-
 ```java
 public static double asin(double value)
 ```
+
+## 描述
+
+`StrictMath.asin` 返回一个值的反正弦（arcsin），结果位于 `-π/2` 到 `π/2` 之间。
 
 它是 {{Jref java.lang.StrictMath#sin}} 在区间 `[-π/2, π/2]` 上的反函数。
 

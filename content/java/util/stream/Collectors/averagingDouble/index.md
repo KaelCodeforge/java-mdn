@@ -5,11 +5,18 @@ compat: java.util.stream.Collectors#averagingDouble
 
 # averagingDouble()
 
-`Collectors` 的 **`averagingDouble`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `double` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
-
 ```java
 public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubleFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`averagingDouble`** 返回一个收集器：对每个输入元素应用 `mapper` 取出一个 `double` 值，再计算这些值的算术平均数，结果为 `Double`。没有元素时结果为 `0.0`。
+
+- 由于浮点加法的累积舍入误差，返回的平均值可能随值的记录顺序而变化；按绝对值从小到大的顺序记录时通常能得到更准确的结果。
+- 只要有一个映射值是 `NaN`，或者累加过程中某一步变成了 `NaN`，平均值就是 `NaN`。
+- `double` 可以精确表示 `-2^53` 到 `2^53` 之间的所有连续整数；如果元素个数超过 `2^53`，求平均时的除数会饱和在 `2^53`，带来额外的数值误差。
+- 要同时拿到个数、总和、最小值、最大值和平均值，用 {{Jref java.util.stream.Collectors#summarizingDouble}}。
 
 ## 参数
 
@@ -21,13 +28,6 @@ public static Collector<T, ?, Double> averagingDouble(java.util.function.ToDoubl
 ## 返回值
 
 返回 `Collector<T, ?, Double>`，收集结果是所有映射值的算术平均数；输入为空时返回 `0.0`。结果类型固定是 `Double`，即使原始数据是整数也按双精度求平均。
-
-## 说明
-
-- 由于浮点加法的累积舍入误差，返回的平均值可能随值的记录顺序而变化；按绝对值从小到大的顺序记录时通常能得到更准确的结果。
-- 只要有一个映射值是 `NaN`，或者累加过程中某一步变成了 `NaN`，平均值就是 `NaN`。
-- `double` 可以精确表示 `-2^53` 到 `2^53` 之间的所有连续整数；如果元素个数超过 `2^53`，求平均时的除数会饱和在 `2^53`，带来额外的数值误差。
-- 要同时拿到个数、总和、最小值、最大值和平均值，用 {{Jref java.util.stream.Collectors#summarizingDouble}}。
 
 ## 示例
 

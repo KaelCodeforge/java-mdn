@@ -5,11 +5,13 @@ compat: java.util.Dictionary#isEmpty
 
 # isEmpty()
 
-`Dictionary` 的 **`isEmpty()`** 判断这个字典是否没有任何键映射到值。通用契约是：当且仅当字典中不包含任何条目时返回 `true`。
-
 ```java
 public abstract boolean isEmpty()
 ```
+
+## 描述
+
+`Dictionary` 的 **`isEmpty()`** 判断这个字典是否没有任何键映射到值。通用契约是：当且仅当字典中不包含任何条目时返回 `true`。
 
 ## 返回值
 

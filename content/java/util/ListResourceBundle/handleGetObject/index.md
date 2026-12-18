@@ -5,11 +5,19 @@ compat: java.util.ListResourceBundle#handleGetObject
 
 # handleGetObject()
 
-`handleGetObject` 是 `ListResourceBundle` 对 `ResourceBundle.handleGetObject` 的最终实现：按给定的键在本包的键值对里查找并返回值，找不到返回 `null`。
-
 ```java
 public final Object handleGetObject(String key)
 ```
+
+## 描述
+
+`handleGetObject` 是 `ListResourceBundle` 对 `ResourceBundle.handleGetObject` 的最终实现：按给定的键在本包的键值对里查找并返回值，找不到返回 `null`。
+
+本方法只查本包自己的内容，不会沿父链查找，父包的自动查找由 `ResourceBundle.getObject` 等上层方法完成。
+
+首次调用会先通过 `getContents()` 建立查找表；如果 `getContents()` 返回的数对里键或值为 `null`，会抛 `NullPointerException`。
+
+因为这个方法是 `final` 的，子类不能重写它，只能通过 `getContents()` 提供数据。
 
 ## 参数
 
@@ -20,9 +28,7 @@ public final Object handleGetObject(String key)
 
 ## 返回值
 
-返回该键关联的值，类型是 `Object`（不限于字符串）；键不存在时返回 `null`。本方法只查本包自己的内容，不会沿父链查找，父包的自动查找由 `ResourceBundle.getObject` 等上层方法完成。
-
-首次调用会先通过 `getContents()` 建立查找表；如果 `getContents()` 返回的数对里键或值为 `null`，会抛 `NullPointerException`。
+返回该键关联的值，类型是 `Object`（不限于字符串）；键不存在时返回 `null`。
 
 ## 异常
 
@@ -56,8 +62,6 @@ try {
 }
 ```
 <!-- /doctest -->
-
-因为这个方法是 `final` 的，子类不能重写它，只能通过 `getContents()` 提供数据。
 
 ## 版本兼容性
 

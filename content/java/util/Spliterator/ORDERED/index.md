@@ -5,11 +5,13 @@ compat: java.util.Spliterator#ORDERED
 
 # ORDERED
 
-`Spliterator` 的 **`ORDERED`** 特征常量表示这个 Spliterator 的元素**有相遇顺序**（encounter order）：`trySplit` 切出的是严格前缀，`tryAdvance` 按前缀顺序逐个前进，`forEachRemaining` 按相遇顺序执行动作。
-
 ```java
 public static final int ORDERED
 ```
+
+## 描述
+
+`Spliterator` 的 **`ORDERED`** 特征常量表示这个 Spliterator 的元素**有相遇顺序**（encounter order）：`trySplit` 切出的是严格前缀，`tryAdvance` 按前缀顺序逐个前进，`forEachRemaining` 按相遇顺序执行动作。
 
 对 `Collection` 来说，如果它的 `iterator()` 文档规定了顺序，它就有相遇顺序，并且 Spliterator 的相遇顺序与文档一致；否则这个集合没有相遇顺序。例如任何 `List` 的相遇顺序都保证是索引升序，`LinkedHashSet` 是插入顺序，而 `HashSet` 这类基于哈希的集合不保证任何顺序。
 

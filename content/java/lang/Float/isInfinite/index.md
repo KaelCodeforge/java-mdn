@@ -5,12 +5,14 @@ compat: java.lang.Float#isInfinite
 
 # isInfinite()
 
-`Float` 的 **`isInfinite`** 判断一个值是不是无穷大（正无穷大或负无穷大）；有检查包装对象的实例重载，也有直接检查原始 `float` 的静态重载。
-
 ```java
 public boolean isInfinite()
 public static boolean isInfinite(float value)
 ```
+
+## 描述
+
+`Float` 的 **`isInfinite`** 判断一个值是不是无穷大（正无穷大或负无穷大）；有检查包装对象的实例重载，也有直接检查原始 `float` 的静态重载。实例重载等价于对内部的值调用静态重载。`NaN` 不是无穷大，所以两个判断分属不同的方法（见 `isNaN`）。
 
 ## 参数
 
@@ -22,8 +24,6 @@ public static boolean isInfinite(float value)
 ## 返回值
 
 两个重载都返回 `boolean`：值是正无穷大或负无穷大时返回 `true`，其他情况（包括有限值和 `NaN`）返回 `false`。
-
-实例重载等价于对内部的值调用静态重载。`NaN` 不是无穷大，所以两个判断分属不同的方法（见 `isNaN`）。
 
 ## 示例
 

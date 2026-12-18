@@ -5,11 +5,13 @@ compat: java.util.Spliterator#SORTED
 
 # SORTED
 
-`Spliterator` 的 **`SORTED`** 特征常量表示相遇顺序遵循某种已定义的排序顺序。报告了它时，`getComparator()` 返回对应的比较器；如果全部元素都是 `Comparable` 且按自然顺序排序，`getComparator()` 返回 `null`。
-
 ```java
 public static final int SORTED
 ```
+
+## 描述
+
+`Spliterator` 的 **`SORTED`** 特征常量表示相遇顺序遵循某种已定义的排序顺序。报告了它时，`getComparator()` 返回对应的比较器；如果全部元素都是 `Comparable` 且按自然顺序排序，`getComparator()` 返回 `null`。
 
 报告 `SORTED` 的 Spliterator **必须同时报告** `ORDERED`。例如实现了 `NavigableSet` 或 `SortedSet` 的集合类（如 `TreeSet`），它们的 spliterator 都会报告 `SORTED`。
 

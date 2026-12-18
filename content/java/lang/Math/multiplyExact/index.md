@@ -5,12 +5,14 @@ compat: java.lang.Math#multiplyExact
 
 # multiplyExact()
 
-`Math` 的 **`multiplyExact`** 返回两个参数的乘积；如果乘积超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int multiplyExact(int value, int other)
 public static long multiplyExact(long value, long other)
 ```
+
+## 描述
+
+`Math` 的 **`multiplyExact`** 返回两个参数的乘积；如果乘积超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
 
 普通乘法 `*` 溢出时会静默截断为低位，结果看起来完全合法。金额、计数、容量这类不能悄悄算错的场景，用 `multiplyExact` 让溢出立刻暴露。
 

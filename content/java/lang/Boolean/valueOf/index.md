@@ -5,12 +5,14 @@ compat: java.lang.Boolean#valueOf
 
 # valueOf()
 
-`valueOf` 返回表示指定值的 `Boolean` 实例。`valueOf(boolean)` 在参数为 `true` 时返回 `Boolean.TRUE`，为 `false` 时返回 `Boolean.FALSE`；`valueOf(String)` 按 `parseBoolean` 的规则（非 `null` 且忽略大小写等于 `"true"`）解析字符串，然后同样返回这两个常量之一。官方建议：不需要全新实例时优先使用 `valueOf` 而不是构造器，因为它在时间和空间上通常更高效。
-
 ```java
 public static Boolean valueOf(String string)
 public static Boolean valueOf(boolean value)
 ```
+
+## 描述
+
+`valueOf` 返回表示指定值的 `Boolean` 实例。`valueOf(boolean)` 在参数为 `true` 时返回 `Boolean.TRUE`，为 `false` 时返回 `Boolean.FALSE`；`valueOf(String)` 按 `parseBoolean` 的规则（非 `null` 且忽略大小写等于 `"true"`）解析字符串，然后同样返回这两个常量之一。官方建议：不需要全新实例时优先使用 `valueOf` 而不是构造器，因为它在时间和空间上通常更高效。
 
 ## 参数
 
@@ -23,7 +25,12 @@ public static Boolean valueOf(boolean value)
 
 ## 返回值
 
-返回 `Boolean`：总是共享的常量对象而不是新实例，因此 `Boolean.valueOf(true) == Boolean.TRUE`、`Boolean.valueOf(false) == Boolean.FALSE` 均为 `true`；`valueOf(String)` 解析失败（包括 `null`）时返回 `Boolean.FALSE`，不抛异常。
+返回 `Boolean`，两个重载都返回共享的常量对象而不是新实例：
+
+- `valueOf(boolean)`：参数为 `true` 时返回 `Boolean.TRUE`，为 `false` 时返回 `Boolean.FALSE`。
+- `valueOf(String)`：解析为 `true` 时返回 `Boolean.TRUE`，其余情况（解析失败，包括 `null`）返回 `Boolean.FALSE`，不抛异常。
+
+因此 `Boolean.valueOf(true) == Boolean.TRUE`、`Boolean.valueOf(false) == Boolean.FALSE` 均为 `true`。
 
 ## 示例
 

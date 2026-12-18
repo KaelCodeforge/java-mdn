@@ -5,12 +5,14 @@ compat: java.util.Scanner#hasNextBigInteger
 
 # hasNextBigInteger()
 
-`Scanner` 的 **`hasNextBigInteger`** 判断下一个 token 能否按 `nextBigInteger` 的方式解释为 `BigInteger`，可以按默认进制或指定进制判断。
-
 ```java
 public boolean hasNextBigInteger()
 public boolean hasNextBigInteger(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextBigInteger`** 判断下一个 token 能否按 `nextBigInteger` 的方式解释为 `BigInteger`，可以按默认进制或指定进制判断。
 
 无参版本使用扫描器的默认进制（初始为十进制，可由 `useRadix` 修改）；带 `radix` 的版本用指定进制解释下一个 token。扫描器**不会前进**越过任何输入。
 

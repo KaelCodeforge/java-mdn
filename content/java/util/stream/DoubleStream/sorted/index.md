@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#sorted
 
 # sorted()
 
-`DoubleStream` 的 **`sorted`** 返回一个按升序排列元素的新流。元素按照 `Double.compare(double, double)` 的规则排序。
-
 ```java
 public abstract DoubleStream sorted()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`sorted`** 返回一个按升序排列元素的新流。元素按照 `Double.compare(double, double)` 的规则排序。
 
 这是一个**有状态的中间操作**（stateful intermediate operation）：需要先看到全部元素才能排序，因此不会像无状态操作那样逐个向下游传递。`Double.compare` 给出的顺序与数值比较基本一致，但有两点特殊：`NaN` 排在所有数之后（最大），`-0.0` 排在 `+0.0` 之前。
 

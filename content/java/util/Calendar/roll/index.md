@@ -5,12 +5,14 @@ compat: java.util.Calendar#roll
 
 # roll()
 
-`Calendar` 的 **`roll`** 方法在指定日历字段上加或减若干单位，同时保持比它更大的字段不变：负的 `amount` 表示向下滚动。它有两个重载：`roll(int, boolean)` 是抽象方法，只滚动一个单位；`roll(int, int)` 的默认实现反复调用前者完成指定数量的滚动。
-
 ```java
 public abstract void roll(int field, boolean increasing)
 public void roll(int field, int amount)
 ```
+
+## 描述
+
+`Calendar` 的 **`roll`** 方法在指定日历字段上加或减若干单位，同时保持比它更大的字段不变：负的 `amount` 表示向下滚动。它有两个重载：`roll(int, boolean)` 是抽象方法，只滚动一个单位；`roll(int, int)` 的默认实现反复调用前者完成指定数量的滚动。
 
 滚动在字段自身的取值范围内回绕，不向更大的字段进位或借位。例如对 `DAY_OF_MONTH` 从 31 日向上滚动一天会回到当月 1 日，月份不变；对月份滚动时，为了避免出现不存在的日期，更小的日期字段会随之调整，例如 2024 年 1 月 31 日滚动一个月得到 2024 年 2 月 29 日。
 

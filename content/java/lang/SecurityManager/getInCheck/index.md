@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#getInCheck
 
 # getInCheck()
 
-`SecurityManager.getInCheck` 返回 `inCheck` 字段的当前值，用来测试此刻是否有一个安全检查正在进行。它是早期安全模型留下的查询方法，值完全来自子类自行维护的 `inCheck` 字段。
-
 ```java
 public boolean getInCheck()
 ```
+
+## 描述
+
+> **已废弃并已删除**：`SecurityManager` 已废弃，本成员随之废弃，且已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`SecurityManager.getInCheck` 返回 `inCheck` 字段的当前值，用来测试此刻是否有一个安全检查正在进行。它是早期安全模型留下的查询方法，值完全来自子类自行维护的 `inCheck` 字段。
 
 基类只提供字段和这个读取方法，不会自动把 `inCheck` 置为 `true`；需要这个标记的 `SecurityManager` 子类要在进入自己的检查逻辑时设置字段、结束后恢复。新建的 `SecurityManager` 实例该值为 `false`。
 

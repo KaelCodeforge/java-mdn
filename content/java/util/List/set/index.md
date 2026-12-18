@@ -5,11 +5,15 @@ compat: java.util.List#set
 
 # set()
 
-`List` 的 **`set(int, E)`** 用指定元素替换列表中指定下标处的元素，并返回被换下来的旧元素。
-
 ```java
 public abstract E set(int index, E element)
 ```
+
+## 描述
+
+`List` 的 **`set(int, E)`** 用指定元素替换列表中指定下标处的元素，并返回被换下来的旧元素。
+
+`set` 是可选操作：不可修改的列表会抛 `UnsupportedOperationException`；`Arrays.asList` 返回的固定长度列表支持 `set`。对 `LinkedList` 而言，定位下标本身需要线性时间。
 
 ## 参数
 
@@ -23,10 +27,6 @@ public abstract E set(int index, E element)
 ## 返回值
 
 返回 `E`：**替换前**该下标处原有的元素（旧值）。调用之后列表长度不变。
-
-## 说明
-
-`set` 是可选操作：不可修改的列表会抛 `UnsupportedOperationException`；`Arrays.asList` 返回的固定长度列表支持 `set`。对 `LinkedList` 而言，定位下标本身需要线性时间。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.lang.Module#addOpens
 
 # addOpens()
 
-`Module` 的 **`addOpens(String, Module)`** 在本模块已经至少对调用方模块开放了某个包时，更新本模块，把这个包开放给指定模块。开放一个包后，目标模块不仅能看到包里的 public 类型和 public 成员，还能通过支持私有访问、绕过或抑制默认语言访问控制的反射 API 访问包里所有类型及其所有成员。
-
 ```java
 public Module addOpens(String pn, Module other)
 ```
+
+## 描述
+
+`Module` 的 **`addOpens(String, Module)`** 在本模块已经至少对调用方模块开放了某个包时，更新本模块，把这个包开放给指定模块。开放一个包后，目标模块不仅能看到包里的 public 类型和 public 成员，还能通过支持私有访问、绕过或抑制默认语言访问控制的反射 API 访问包里所有类型及其所有成员。
 
 包已经对 `other` 开放时没有效果。只有在本模块是命名模块、并且该包已经至少对调用方模块开放（或者调用方就是本模块）时，才能继续把它开放给别的模块；否则抛 `IllegalCallerException`。
 

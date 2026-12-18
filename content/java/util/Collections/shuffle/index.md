@@ -5,14 +5,16 @@ compat: java.util.Collections#shuffle
 
 # shuffle()
 
-`Collections.shuffle` 随机地重新排列指定列表中的元素。不带 `Random` 的重载使用默认的随机源，所有排列出现的概率近似相等；带 `Random` 的重载使用指定的随机源，在随机源公平的前提下，所有排列出现的概率相等。
-
-所谓“近似”是因为默认随机源只是近似无偏的独立随机位来源；如果随机位来源完全理想，算法会以相等的概率选择所有排列。
-
 ```java
 public static void shuffle(java.util.List<?> list)
 public static void shuffle(java.util.List<?> list, java.util.Random random)
 ```
+
+## 描述
+
+`Collections.shuffle` 随机地重新排列指定列表中的元素。不带 `Random` 的重载使用默认的随机源，所有排列出现的概率近似相等；带 `Random` 的重载使用指定的随机源，在随机源公平的前提下，所有排列出现的概率相等。
+
+所谓“近似”是因为默认随机源只是近似无偏的独立随机位来源；如果随机位来源完全理想，算法会以相等的概率选择所有排列。
 
 实现上，它从最后一个元素向前遍历到第二个元素，反复把一个随机选中的元素交换到当前位置。因此列表本身被原地修改，元素个数不变，只是顺序变了。
 

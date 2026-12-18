@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#empty
 
 # empty()
 
-`Stream` 的静态方法 **`empty()`** 返回一个空的顺序流，不包含任何元素。需要空流时直接用它，比新建空集合再调用 `stream()` 更直接。
-
 ```java
 public static Stream<T> empty()
 ```
+
+## 描述
+
+`Stream` 的静态方法 **`empty()`** 返回一个空的顺序流，不包含任何元素。需要空流时直接用它，比新建空集合再调用 `stream()` 更直接。
 
 ## 返回值
 

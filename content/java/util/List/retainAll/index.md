@@ -5,11 +5,13 @@ compat: java.util.List#retainAll
 
 # retainAll()
 
-`List` 的 **`retainAll(Collection<?>)`** 只保留当前列表中那些也出现在指定集合里的元素，其余全部删除（也就是求交集）。
-
 ```java
 public abstract boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`List` 的 **`retainAll(Collection<?>)`** 只保留当前列表中那些也出现在指定集合里的元素，其余全部删除（也就是求交集）。留下的元素保持它们在原列表中的相对顺序。这是可选操作。
 
 ## 参数
 
@@ -20,7 +22,7 @@ public abstract boolean retainAll(java.util.Collection<?> collection)
 
 ## 返回值
 
-返回 `boolean`：列表因这次调用发生了改变（至少删掉了一个元素）时返回 `true`，否则返回 `false`。留下的元素保持它们在原列表中的相对顺序。这是可选操作。
+返回 `boolean`：列表因这次调用发生了改变（至少删掉了一个元素）时返回 `true`，否则返回 `false`。
 
 如果 `collection` 就是当前列表本身或包含其全部元素，列表内容不变，返回 `false`。
 

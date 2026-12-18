@@ -5,11 +5,13 @@ compat: java.util.Vector#elementData
 
 # elementData
 
-`elementData` 是 `Vector` 的 `protected` 字段：存放元素的内部数组缓冲区。
-
 ```java
 protected Object[] elementData
 ```
+
+## 描述
+
+`elementData` 是 `Vector` 的 `protected` 字段：存放元素的内部数组缓冲区。
 
 容量就是 `elementData.length`，它总是足够容纳 `Vector` 的全部元素（不小于 `size()`）。有效元素是前 `elementCount` 个槽位；最后一个元素之后的槽位都是 `null`。需要更多容量时，这个字段会被替换为一个更大的新数组。字段是 `protected` 的，只能在 `Vector` 的子类里直接访问。
 

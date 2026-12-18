@@ -5,11 +5,13 @@ compat: java.lang.Byte#SIZE
 
 # SIZE
 
-`Byte` 的静态常量 **`SIZE`** 表示一个 `byte` 值在二进制补码形式下占用的位数，值恒为 `8`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Byte` 的静态常量 **`SIZE`** 表示一个 `byte` 值在二进制补码形式下占用的位数，值恒为 `8`。
 
 ## 字段值
 

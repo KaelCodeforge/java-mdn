@@ -5,11 +5,13 @@ compat: java.util.HashMap#clear
 
 # clear()
 
-`HashMap` 的 **`clear`** 删除这个 map 中的全部映射，调用返回后 map 为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`HashMap` 的 **`clear`** 删除这个 map 中的全部映射，调用返回后 map 为空。
 
 清空后 `size()` 变为 0、`isEmpty()` 为 `true`，所有键都查不到值，但 map 对象本身仍可继续使用，可以立刻再调用 `put` 写入新映射。与 `keySet`、`entrySet` 等视图的关系是双向的：通过视图删除条目也会反映到 map，而 `clear()` 之后这些视图自然变空。
 

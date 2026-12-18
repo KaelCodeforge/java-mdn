@@ -5,11 +5,13 @@ compat: java.util.Calendar#setWeekDate
 
 # setWeekDate()
 
-`Calendar` 的 **`setWeekDate(int, int, int)`** 方法用周历表示设置日期：周历年（week year）、周序号（week of year）和星期几（day of week）。与 {{Jref java.util.Calendar#set-int-int}} 不同，调用返回时所有日历字段和 `time` 值都已经计算完毕。
-
 ```java
 public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 ```
+
+## 描述
+
+`Calendar` 的 **`setWeekDate(int, int, int)`** 方法用周历表示设置日期：周历年（week year）、周序号（week of year）和星期几（day of week）。与 {{Jref java.util.Calendar#set-int-int}} 不同，调用返回时所有日历字段和 `time` 值都已经计算完毕。
 
 如果 `weekOfYear` 超出该 `weekYear` 的合法周范围，宽松模式下会自动调整周历年和周序号，非宽松模式下抛出 `IllegalArgumentException`。`Calendar` 中的默认实现直接抛出 `UnsupportedOperationException`，表示当前实现不支持周历编号；支持周历的子类（如 `GregorianCalendar`）会覆写它。可以先通过 {{Jref java.util.Calendar#isWeekDateSupported}} 判断是否支持。
 

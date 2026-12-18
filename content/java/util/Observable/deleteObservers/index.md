@@ -5,11 +5,15 @@ compat: java.util.Observable#deleteObservers
 
 # deleteObservers()
 
-`Observable` 的 `deleteObservers` 清空观察者列表，使本对象不再拥有任何观察者。
-
 ```java
 public void deleteObservers()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `deleteObservers` 清空观察者列表，使本对象不再拥有任何观察者。
 
 调用后 `countObservers()` 返回 `0`，后续即使发生了变更并调用 `notifyObservers()`，也不会再通知任何人。已经删除的观察者若要重新接收通知，需要再次调用 `addObserver`。
 

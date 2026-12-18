@@ -5,11 +5,15 @@ compat: java.lang.Runtime#runFinalizersOnExit
 
 # runFinalizersOnExit()
 
-`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 是为兼容保留的废弃方法。标准 OpenJDK 中它**总是抛出 `UnsupportedOperationException`**，不会启用或禁用退出时终结；部分旧版 JDK 可能直接返回，同样不应依赖。
-
 ```java
 public static void runFinalizersOnExit(boolean value)
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Runtime` 的静态方法 **`runFinalizersOnExit(boolean)`** 是为兼容保留的废弃方法。标准 OpenJDK 中它**总是抛出 `UnsupportedOperationException`**，不会启用或禁用退出时终结；部分旧版 JDK 可能直接返回，同样不应依赖。
 
 本方法**已废弃**且本质上不安全：它允许在存活对象仍被其他线程操作时调用这些对象的 finalizer，可能导致不可预期的行为甚至死锁。需要释放资源时，应使用 `try-with-resources` 或显式关闭。
 

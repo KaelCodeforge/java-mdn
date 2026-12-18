@@ -5,8 +5,6 @@ compat: java.util.EnumSet#of
 
 # of()
 
-`EnumSet` 的 **`of`** 创建一个初始就包含指定元素的枚举集合，共 6 个重载：1 到 5 个元素的定参重载，加上一个使用可变参数、可容纳任意数量元素的万能重载。
-
 ```java
 public static EnumSet<E> of(E element)
 public static EnumSet<E> of(E element, E otherElement)
@@ -16,7 +14,11 @@ public static EnumSet<E> of(E element, E otherElement, E element3, E element4)
 public static EnumSet<E> of(E element, E otherElement, E element3, E element4, E element5)
 ```
 
-已有 1 到 5 个元素的定参重载，第 6 个重载使用可变参数，用来创建初始包含任意数量元素的枚举集合，但通常比不使用可变参数的重载慢一些，所以元素个数在 5 个以内时编译器会优先匹配定参重载。所有元素都必须来自同一个枚举类型，集合的元素类型由传入元素自动推断；传入重复的枚举常量只保留一份。
+## 描述
+
+`EnumSet` 的 **`of`** 创建一个初始就包含指定元素的枚举集合，共 6 个重载：1 到 5 个元素的定参重载，加上一个使用可变参数、可容纳任意数量元素的万能重载。
+
+第 6 个重载使用可变参数，但通常比不使用可变参数的重载慢一些，所以元素个数在 5 个以内时编译器会优先匹配定参重载。所有元素都必须来自同一个枚举类型，集合的元素类型由传入元素自动推断；传入重复的枚举常量只保留一份。
 
 ## 参数
 
@@ -39,7 +41,7 @@ public static EnumSet<E> of(E element, E otherElement, E element3, E element4, E
 
 ## 返回值
 
-返回 `EnumSet<E>`，一个初始包含指定元素的新枚举集合。元素按枚举常量的声明顺序排列，重复传入同一常量只保留一份；6 个重载的返回语义一致。
+返回 `EnumSet<E>`，一个初始包含指定元素的新枚举集合。元素按枚举常量的声明顺序排列；6 个重载的返回语义一致。
 
 ## 异常
 

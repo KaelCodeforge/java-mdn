@@ -5,11 +5,13 @@ compat: java.lang.Class#getResourceAsStream
 
 # getResourceAsStream()
 
-按给定名字查找与某个类关联的资源，找到时返回可读取的 `InputStream`，找不到返回 `null`。
-
 ```java
 public InputStream getResourceAsStream(String name)
 ```
+
+## 描述
+
+按给定名字查找与某个类关联的资源，找到时返回可读取的 `InputStream`，找不到返回 `null`。
 
 它的查找规则与 `getResource` 完全一致：查找由定义该类的类加载器负责，如果这个对象由引导类加载器加载，则委托给 `ClassLoader.getSystemResourceAsStream`。委托前会先构造绝对资源名：
 

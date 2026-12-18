@@ -5,14 +5,20 @@ compat: java.lang.NoSuchMethodException#constructors
 
 # NoSuchMethodException(...)
 
-`NoSuchMethodException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
-
 ```java
 public NoSuchMethodException()
 public NoSuchMethodException(String string)
 ```
 
+## 描述
+
+`NoSuchMethodException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
+
 两个构造器都调用父类 `ReflectiveOperationException` 的对应构造器。该异常在反射 API 按名称与参数类型查找方法失败时由运行时抛出，手工构造它主要用于自定义反射工具或测试。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。之后仍可通过 `initCause` 设置 cause。
+- 两个构造器创建的异常都继承自 `ReflectiveOperationException`（以及 `Exception`），属于受检异常，抛出时必须捕获或在方法签名里声明 `throws`。
 
 ## 参数
 
@@ -24,12 +30,6 @@ public NoSuchMethodException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。之后仍可通过 `initCause` 设置 cause。
-- 两个构造器创建的异常都继承自 `ReflectiveOperationException`（以及 `Exception`），属于受检异常，抛出时必须捕获或在方法签名里声明 `throws`。
 
 ## 示例
 

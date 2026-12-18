@@ -5,11 +5,13 @@ compat: java.util.Stack#peek
 
 # peek()
 
-`peek()` 查看栈顶的对象，但**不把它从栈中移除**。
-
 ```java
 public E peek()
 ```
+
+## 描述
+
+`peek()` 查看栈顶的对象，但**不把它从栈中移除**。
 
 栈顶就是底层 `Vector` 对象的最后一项。
 

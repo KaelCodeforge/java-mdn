@@ -5,14 +5,18 @@ compat: java.lang.Math#scalb
 
 # scalb()
 
-`Math` 的 **`scalb`** 返回 `value * 2^scaleFactor`：按 2 的整数次幂缩放一个浮点数，就像用一次正确舍入的浮点乘法完成。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double scalb(double value, int scaleFactor)
 public static float scalb(float value, int scaleFactor)
 ```
 
+## 描述
+
+`Math` 的 **`scalb`** 返回 `value * 2^scaleFactor`：按 2 的整数次幂缩放一个浮点数，就像用一次正确舍入的浮点乘法完成。有 `double` 和 `float` 两个重载。
+
 按指数缩放而不是同 `pow(value, 2)` 相比，舍入误差小且不会出现在二进制中无法精确表示的指数值；它直接对应浮点数的指数位调整。
+
+结果变成非规格化数（次正规数）时可能丢失精度，此时 `scalb(scalb(x, n), -n)` 不一定回到 `x`。
 
 ## 参数
 
@@ -29,7 +33,6 @@ public static float scalb(float value, int scaleFactor)
 
 - 结果的指数落在 `Double.MIN_EXPONENT` 到 `Double.MAX_EXPONENT` 之间时精确计算。
 - 结果指数超过上限时返回对应符号的无穷，如 `scalb(1.0, Integer.MAX_VALUE)` 是 `Infinity`。
-- 结果变成非规格化数（次正规数）时可能丢失精度，此时 `scalb(scalb(x, n), -n)` 不一定回到 `x`。
 - 只要结果不是 `NaN`，结果符号与 `value` 相同（包括 `-0.0`、负无穷）。
 
 特殊情况：

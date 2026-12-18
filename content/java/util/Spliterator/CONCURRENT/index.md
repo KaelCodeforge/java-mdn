@@ -5,11 +5,13 @@ compat: java.util.Spliterator#CONCURRENT
 
 # CONCURRENT
 
-`Spliterator` 的 **`CONCURRENT`** 特征常量表示元素源可以被多个线程安全地**并发修改**（允许添加、替换、删除），不需要外部同步。报告了它时，Spliterator 应当有成文的策略说明遍历期间修改带来的影响。
-
 ```java
 public static final int CONCURRENT
 ```
+
+## 描述
+
+`Spliterator` 的 **`CONCURRENT`** 特征常量表示元素源可以被多个线程安全地**并发修改**（允许添加、替换、删除），不需要外部同步。报告了它时，Spliterator 应当有成文的策略说明遍历期间修改带来的影响。
 
 顶层的 Spliterator 不应同时报告 `CONCURRENT` 和 {{Jref java.util.Spliterator#SIZED}}：已知的有限大小在并发修改时可能变化，这样的特征组合是自相矛盾的，基于它的任何计算都没有保证。子 Spliterator 在划分大小已知、且遍历时不会反映源的增删时，可以报告 `SIZED`。
 

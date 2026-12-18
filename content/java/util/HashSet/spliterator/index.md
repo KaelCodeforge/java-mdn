@@ -5,11 +5,13 @@ compat: java.util.HashSet#spliterator
 
 # spliterator()
 
-在此集合的元素上创建一个**延迟绑定**且 **fail-fast** 的 `Spliterator`。
-
 ```java
 public Spliterator<E> spliterator()
 ```
+
+## 描述
+
+在此集合的元素上创建一个**延迟绑定**且 **fail-fast** 的 `Spliterator`。
 
 它报告 `Spliterator.SIZED`（遍历前能准确估计元素个数）与 `Spliterator.DISTINCT`（元素互不相同）两个特征，供并行流等人群按特征优化遍历策略。延迟绑定意味着绑定发生在第一次遍历时：创建 `spliterator` 之后、开始遍历之前对集合做的修改，会在遍历结果中体现出来。fail-fast 与类文档的描述一致：开始绑定之后如果集合被结构性修改，遍历可能抛出 `ConcurrentModificationException`。重写此方法的实现应当说明自己额外报告了哪些特征值。
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#fields
 
 # fields
 
-受保护字段，保存当前设置时间对应的日历字段值。它是一个长度等于 `FIELD_COUNT` 的 `int` 数组，下标就是字段编号，从 `ERA` 排列到 `DST_OFFSET`。
-
 ```java
 protected int[] fields
 ```
+
+## 描述
+
+受保护字段，保存当前设置时间对应的日历字段值。它是一个长度等于 `FIELD_COUNT` 的 `int` 数组，下标就是字段编号，从 `ERA` 排列到 `DST_OFFSET`。
 
 ## 字段值
 

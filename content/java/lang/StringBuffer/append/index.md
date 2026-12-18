@@ -5,8 +5,6 @@ compat: java.lang.StringBuffer#append
 
 # append()
 
-`StringBuffer` 的 **`append`** 把指定数据转成字符串后追加到当前字符序列的末尾，共 13 个重载，覆盖基本类型、`String`、`StringBuffer`、`Object`、`CharSequence` 与 `char[]`。它永远返回**当前这个** `StringBuffer` 对象本身，因此可以链式调用。
-
 ```java
 public StringBuffer append(CharSequence charSequence)
 public StringBuffer append(CharSequence charSequence, int start, int end)
@@ -22,6 +20,10 @@ public StringBuffer append(float value)
 public StringBuffer append(int value)
 public StringBuffer append(long value)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`append`** 把指定数据转成字符串后追加到当前字符序列的末尾，共 13 个重载，覆盖基本类型、`String`、`StringBuffer`、`Object`、`CharSequence` 与 `char[]`。所有重载返回的都是**当前这个** `StringBuffer` 对象本身，因此可以连成一条链。
 
 追加总是发生在末尾，等价于 `insert(length(), x)`。各重载的转换规则：
 
@@ -65,7 +67,7 @@ public StringBuffer append(long value)
 
 ## 返回值
 
-返回**当前这个 `StringBuffer` 对象本身**（`this`），而不是新建的对象；所以 `sb.append("a") == sb` 为 `true`，并且可以把多个 `append` 连成一条链。追加成功时返回的就是传入接收者本身。
+返回**当前这个 `StringBuffer` 对象本身**（`this`），而不是新建的对象；所以 `sb.append("a") == sb` 为 `true`。13 个重载的返回值含义完全相同。
 
 ## 异常
 

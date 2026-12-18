@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#clear
 
 # clear()
 
-`LinkedHashMap` 的 **`clear`** 移除 map 中的全部映射；方法返回后 map 为空。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`clear`** 移除 map 中的全部映射；方法返回后 map 为空。
 
 清空时除了清除哈希表中的条目，还会把维护迭代顺序的双向链表头尾指针置空。所有集合视图（`keySet`、`values`、`entrySet`）都由 map 支撑，因此清空 map 后它们也同步变为空。清空之后 map 可以继续正常使用，重新放入新的键值对，顺序从零开始。
 

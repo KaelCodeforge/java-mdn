@@ -5,11 +5,13 @@ compat: java.lang.System#lineSeparator
 
 # lineSeparator()
 
-`System` 的 **`lineSeparator()`** 返回与系统相关的行分隔符字符串。它始终返回同一个值：系统属性 `line.separator` 的**初始值**。在 UNIX 系统上返回 `"\n"`；在 Microsoft Windows 系统上返回 `"\r\n"`。
-
 ```java
 public static String lineSeparator()
 ```
+
+## 描述
+
+`System` 的 **`lineSeparator()`** 返回与系统相关的行分隔符字符串。它始终返回同一个值：系统属性 `line.separator` 的**初始值**。在 UNIX 系统上返回 `"\n"`；在 Microsoft Windows 系统上返回 `"\r\n"`。
 
 即使之后通过 `System.setProperty` 修改了 `line.separator` 属性，`lineSeparator()` 的返回值也不会改变，因为它在内部保存的是该属性的初始值。
 

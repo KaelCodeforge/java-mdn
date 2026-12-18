@@ -5,11 +5,13 @@ compat: java.util.BitSet#nextClearBit
 
 # nextClearBit()
 
-`BitSet` 的 **`nextClearBit`** 返回从指定下标开始（包含该下标）向后遇到的第一个**为 `false`** 的位的下标。
-
 ```java
 public int nextClearBit(int fromIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`nextClearBit`** 返回从指定下标开始（包含该下标）向后遇到的第一个**为 `false`** 的位的下标。
 
 如果 `fromIndex` 处的位本来就是 `false`，直接返回 `fromIndex`；如果它是 `true`，就继续向更高位查找。超出当前已分配范围的位置都视为 `false`，所以总能找到一个结果，不会返回表示"没有"的哨兵值。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#sort
 
 # sort()
 
-按照指定比较器诱导的顺序对向量中的元素排序。
-
 ```java
 public void sort(java.util.Comparator<? super E> comparator)
 ```
+
+## 描述
+
+按照指定比较器诱导的顺序对向量中的元素排序。
 
 列表中的所有元素在指定比较器下必须两两可比较：对任意两个元素 `e1`、`e2`，`comparator.compare(e1, e2)` 都不应抛 `ClassCastException`。传入 `null` 比较器表示按元素的自然顺序排序，此时元素必须实现 `Comparable`。`Vector` 对实际存放元素的那段数组区间执行排序，排序后大小不变。
 

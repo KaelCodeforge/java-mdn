@@ -5,12 +5,14 @@ compat: java.util.Currency#getInstance
 
 # getInstance()
 
-`Currency` 的 **`getInstance`** 工厂方法有两个重载：按 ISO 4217 货币代码取，或按 `Locale` 的国家代码取。同一种货币在整个运行时只会有一个实例，所以反复调用得到的是同一个对象。
-
 ```java
 public static Currency getInstance(java.util.Locale locale)
 public static Currency getInstance(String currencyCode)
 ```
+
+## 描述
+
+`Currency` 的 **`getInstance`** 工厂方法有两个重载：按 ISO 4217 货币代码取，或按 `Locale` 的国家代码取。同一种货币在整个运行时只会有一个实例，所以反复调用得到的是同一个对象。
 
 `getInstance(Locale)` 只使用 `locale` 的国家代码，语言与变体部分会被忽略；同一个国家随时代更换货币时，结果也会随之变化，例如欧洲货币联盟的创始成员国在欧元启用前返回各自旧国币，启用后返回欧元。没有货币的地区（例如南极洲）返回 `null`。
 

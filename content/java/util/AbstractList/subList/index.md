@@ -5,11 +5,13 @@ compat: java.util.AbstractList#subList
 
 # subList()
 
-`subList(int fromIndex, int toIndex)` 返回此列表中 `[fromIndex, toIndex)` 范围的**视图**，不复制元素。`AbstractList` 的默认实现返回一个继承自 `AbstractList` 的子类对象，它在私有字段里保存子列表在底层列表中的偏移量、子列表大小（在生命周期内可以变化），以及底层列表的期望 `modCount` 值。这个子类有两个变体，其中一个实现 `RandomAccess`：如果当前列表实现了 `RandomAccess`，返回的视图就是实现 `RandomAccess` 的那个变体。
-
 ```java
 public List<E> subList(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`subList(int fromIndex, int toIndex)` 返回此列表中 `[fromIndex, toIndex)` 范围的**视图**，不复制元素。`AbstractList` 的默认实现返回一个继承自 `AbstractList` 的子类对象，它在私有字段里保存子列表在底层列表中的偏移量、子列表大小（在生命周期内可以变化），以及底层列表的期望 `modCount` 值。这个子类有两个变体，其中一个实现 `RandomAccess`：如果当前列表实现了 `RandomAccess`，返回的视图就是实现 `RandomAccess` 的那个变体。
 
 视图各类方法的行为：
 

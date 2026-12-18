@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#count
 
 # count()
 
-`IntStream` 的 **`count`** 返回当前流中元素的个数。它是归约的特例，等价于 `mapToLong(e -> 1L).sum()`，是终端操作。
-
 ```java
 public abstract long count()
 ```
+
+## 描述
+
+`IntStream` 的 **`count`** 返回当前流中元素的个数。它是归约的特例，等价于 `mapToLong(e -> 1L).sum()`，是终端操作。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.Throwable#toString
 
 # toString()
 
-`Throwable` 的 **`toString`** 方法返回这个异常的简短描述：类名、冒号加空格，再接 {{Jref java.lang.Throwable#getLocalizedMessage}} 的结果。如果 `getLocalizedMessage()` 返回 `null`，则只返回类名。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Throwable` 的 **`toString`** 方法返回这个异常的简短描述：类名、冒号加空格，再接 {{Jref java.lang.Throwable#getLocalizedMessage}} 的结果。如果 `getLocalizedMessage()` 返回 `null`，则只返回类名。
 
 正因为用的是 `getLocalizedMessage()` 而不是 `getMessage()`，重写 `getLocalizedMessage` 的子类会改变 `toString()` 的输出。{{Jref java.lang.Throwable#printStackTrace}} 打印的第一行就是 `toString()` 的结果。
 

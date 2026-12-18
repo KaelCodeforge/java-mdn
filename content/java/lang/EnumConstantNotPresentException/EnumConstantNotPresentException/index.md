@@ -5,11 +5,18 @@ compat: java.lang.EnumConstantNotPresentException#EnumConstantNotPresentExceptio
 
 # EnumConstantNotPresentException(...)
 
-构造一个 `EnumConstantNotPresentException`，为指定的枚举常量记录缺失信息：枚举类型和常量名都会保存起来供 `enumType()`、`constantName()` 读取，详细消息由二者拼接而成。
-
 ```java
 public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum> enumType, String constantName)
 ```
+
+## 描述
+
+构造一个 `EnumConstantNotPresentException`，为指定的枚举常量记录缺失信息：枚举类型和常量名都会保存起来供 `enumType()`、`constantName()` 读取，详细消息由二者拼接而成。
+
+- 这是该类唯一的构造器。它调用父类 `RuntimeException` 的构造器，把详细消息设置为 `enumType.getName() + "." + constantName`；因此 `getMessage()` 得到的就是“枚举类型全名.常量名”。
+- 两个参数都会被保存：`enumType()` 返回构造时传入的 `Class` 对象本身，`constantName()` 返回传入的字符串本身。
+- 构造器不会校验枚举类型里是否真的缺少这个常量，也不会校验 `constantName` 是否为合法 Java 标识符；它只负责构造异常对象，判定缺失是调用方（例如反射读取注解的代码）的事。
+- 与大多数异常不同，它不用 `cause` 记录底层原因：`getCause()` 返回 `null`，也没有接收 `Throwable` 的重载。
 
 ## 参数
 
@@ -23,13 +30,6 @@ public EnumConstantNotPresentException(java.lang.Class<? extends java.lang.Enum>
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- 这是该类唯一的构造器。它调用父类 `RuntimeException` 的构造器，把详细消息设置为 `enumType.getName() + "." + constantName`；因此 `getMessage()` 得到的就是“枚举类型全名.常量名”。
-- 两个参数都会被保存：`enumType()` 返回构造时传入的 `Class` 对象本身，`constantName()` 返回传入的字符串本身。
-- 构造器不会校验枚举类型里是否真的缺少这个常量，也不会校验 `constantName` 是否为合法 Java 标识符；它只负责构造异常对象，判定缺失是调用方（例如反射读取注解的代码）的事。
-- 与大多数异常不同，它不用 `cause` 记录底层原因：`getCause()` 返回 `null`，也没有接收 `Throwable` 的重载。
 
 ## 示例
 

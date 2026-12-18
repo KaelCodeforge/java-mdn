@@ -5,14 +5,16 @@ compat: java.lang.Character#toUpperCase
 
 # toUpperCase()
 
-`Character` 的 **`toUpperCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成大写；没有大写映射时原样返回。
-
 ```java
 public static char toUpperCase(char character)
 public static int toUpperCase(int codePoint)
 ```
 
-注意 `isUpperCase(toUpperCase(ch))` 对某些字符范围（尤其是符号或表意文字）并不总是返回 `true`。一般情况下做字符大写转换推荐用 `String.toUpperCase()`：`String` 的大小写方法能按区域设置映射、做上下文相关映射以及一对多映射，而 `Character` 做不到。`char` 重载无法处理增补字符，需要时请用 `int` 重载。
+## 描述
+
+`Character` 的 **`toUpperCase`** 用 UnicodeData 文件中的大小写映射信息，把字符转成大写；没有大写映射时原样返回。
+
+注意 `isUpperCase(toUpperCase(ch))` 对某些字符范围（尤其是符号或表意文字）并不总是返回 `true`。一般情况下做字符大写转换推荐用 `String.toUpperCase()`：`String` 的大小写方法能按区域设置映射、做上下文相关映射以及一对多映射，而 `Character` 做不到。`char` 重载无法处理增补字符，需要时请用 `int` 重载。本方法不抛异常。
 
 ## 参数
 
@@ -25,9 +27,7 @@ public static int toUpperCase(int codePoint)
 
 ## 返回值
 
-有大写等价形式时返回对应的大写字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。不抛异常。
-
-## 示例
+有大写等价形式时返回对应的大写字符（`char` 重载返回 `char`，`int` 重载返回 `int`），否则返回字符本身。
 
 ## 示例
 

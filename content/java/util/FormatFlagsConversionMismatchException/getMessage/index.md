@@ -5,11 +5,13 @@ compat: java.util.FormatFlagsConversionMismatchException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：把不兼容的转换符与标志按固定格式拼成一句可读文本。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：把不兼容的转换符与标志按固定格式拼成一句可读文本。
 
 实现为 `"Conversion = " + c + ", Flags = " + f`，其中 `c` 是转换符，`f` 是标志字符串。例如标志 `+` 配转换符 `s` 时消息为 `Conversion = s, Flags = +`。
 

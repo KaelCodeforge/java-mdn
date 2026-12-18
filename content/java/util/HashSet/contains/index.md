@@ -5,11 +5,13 @@ compat: java.util.HashSet#contains
 
 # contains()
 
-如果集合包含指定元素就返回 `true`。更正式地说，当且仅当集合中存在元素 `e` 满足 `object == null ? e == null : object.equals(e)` 时返回 `true`。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+如果集合包含指定元素就返回 `true`。更正式地说，当且仅当集合中存在元素 `e` 满足 `object == null ? e == null : object.equals(e)` 时返回 `true`。
 
 查找按 `equals` 比较，与对象是否为同一个实例无关；在哈希函数均匀分散元素的前提下，耗时为常数时间。集合允许 `null`，传入 `null` 可以检查是否含有 `null` 元素。
 

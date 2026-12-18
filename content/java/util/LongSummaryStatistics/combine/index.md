@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#combine
 
 # combine()
 
-`LongSummaryStatistics` 的 `combine` 把另一个 `LongSummaryStatistics` 的状态合并进当前对象：计数与总和相加，最小值取两者的较小者，最大值取两者的较大者。
-
 ```java
 public void combine(java.util.LongSummaryStatistics other)
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `combine` 把另一个 `LongSummaryStatistics` 的状态合并进当前对象：计数与总和相加，最小值取两者的较小者，最大值取两者的较大者。
 
 合并之后，平均值等由计数与总和导出的统计量会自动反映两边合起来的结果。它常和 `accept` 一起以 `LongSummaryStatistics::combine` 的方法引用形式交给流的 `collect`，用于合并并行分片各自算出的局部统计。
 

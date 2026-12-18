@@ -5,11 +5,13 @@ compat: java.lang.Class#isAssignableFrom
 
 # isAssignableFrom()
 
-`Class` 的 `isAssignableFrom` 判断当前类型是否与参数类型**相同**，或者是参数类型的父类/父接口。换句话说：类型 `type` 的对象能否在编译期不经过强制转换就赋给当前类型的变量（对应标识转换或拓宽引用转换）。它相当于在运行时检查 `type` 是否为 `this` 的子类型。
-
 ```java
 public boolean isAssignableFrom(Class<?> type)
 ```
+
+## 描述
+
+`Class` 的 `isAssignableFrom` 判断当前类型是否与参数类型**相同**，或者是参数类型的父类/父接口。换句话说：类型 `type` 的对象能否在编译期不经过强制转换就赋给当前类型的变量（对应标识转换或拓宽引用转换）。它相当于在运行时检查 `type` 是否为 `this` 的子类型。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getPackage
 
 # getPackage()
 
-`ClassLoader` 的 **`getPackage`** 按名字查找由当前类加载器或其任意祖先加载器定义的包。先查本加载器的包表，找不到就沿父加载器链向上找；父加载器为 `null` 时查系统包。
-
 ```java
 protected Package getPackage(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getPackage`** 按名字查找由当前类加载器或其任意祖先加载器定义的包。先查本加载器的包表，找不到就沿父加载器链向上找；父加载器为 `null` 时查系统包。
 
 找到的来自祖先加载器的包会缓存到当前加载器的包表中，后续查询直接命中。
 

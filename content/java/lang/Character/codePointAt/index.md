@@ -5,13 +5,18 @@ compat: java.lang.Character#codePointAt
 
 # codePointAt()
 
-`Character` 的 **`codePointAt`** 方法返回字符序列或 `char` 数组在指定下标处的 Unicode 码点：如果该下标是高代理且紧随其后（且在范围内）的是低代理，就把代理对合并成增补码点返回；否则直接返回该下标处的 `char` 值。
-
 ```java
 public static int codePointAt(CharSequence sequence, int index)
 public static int codePointAt(char[] array, int index)
 public static int codePointAt(char[] array, int index, int limit)
 ```
+
+## 描述
+
+`Character` 的 **`codePointAt`** 方法返回字符序列或 `char` 数组在指定下标处的 Unicode 码点：如果该下标是高代理且紧随其后（且在范围内）的是低代理，就把代理对合并成增补码点返回；否则直接返回该下标处的 `char` 值。
+
+- `codePointAt(CharSequence, int)` 与 `codePointAt(char[], int)`：可读取到序列或数组末尾。
+- `codePointAt(char[], int, int)`：可读取范围以 `limit` 为上限，`limit` 把数组后半段挡在代理对合并之外。
 
 ## 参数
 
@@ -32,8 +37,6 @@ public static int codePointAt(char[] array, int index, int limit)
 
 - 下标处的 `char` 在代理对中位于高代理位置、下一个下标小于长度（或三参重载的 `limit`）、且下一个 `char` 是低代理时，返回合并后的增补码点。
 - 其他情况返回下标处 `char` 本身的无符号值：单独的高代理或低代理会原样返回，不会被拒绝。
-
-三参重载与两参 `char[]` 重载的区别只在可读取的范围：`limit` 把数组后半段挡在代理对合并之外。
 
 ## 异常
 

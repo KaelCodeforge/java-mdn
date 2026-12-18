@@ -5,11 +5,13 @@ compat: java.lang.Class#getGenericInterfaces
 
 # getGenericInterfaces()
 
-返回表示这个类或接口**直接实现或继承**的接口的 `Type` 数组，保留源码里写的泛型类型参数。
-
 ```java
 public Type[] getGenericInterfaces()
 ```
+
+## 描述
+
+返回表示这个类或接口**直接实现或继承**的接口的 `Type` 数组，保留源码里写的泛型类型参数。
 
 如果某个父接口是参数化类型，对应的 `Type` 必须是 `ParameterizedType`，准确反映源码里使用的实际类型参数；代表该参数化类型的对象在需要时创建，创建语义见 `ParameterizedType` 的文档。非泛型的接口则直接以 `Class` 对象形式返回。
 

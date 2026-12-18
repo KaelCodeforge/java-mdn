@@ -5,11 +5,13 @@ compat: java.lang.System#clearProperty
 
 # clearProperty()
 
-`System` 的 **`clearProperty(String key)`** 移除指定键对应的系统属性。如果存在安全管理器，会先以 `PropertyPermission(key, "write")` 调用它的 `checkPermission` 方法，可能抛出 `SecurityException`；没有抛出异常时，指定的属性会被移除。
-
 ```java
 public static String clearProperty(String key)
 ```
+
+## 描述
+
+`System` 的 **`clearProperty(String key)`** 移除指定键对应的系统属性。如果存在安全管理器，会先以 `PropertyPermission(key, "write")` 调用它的 `checkPermission` 方法，可能抛出 `SecurityException`；没有抛出异常时，指定的属性会被移除。
 
 ## 参数
 

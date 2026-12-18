@@ -5,11 +5,13 @@ compat: java.lang.Short#byteValue
 
 # byteValue()
 
-`Short` 的实例方法 **`byteValue()`** 把当前对象的值经窄化基本类型转换后作为 `byte` 返回，只保留低 8 位。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+`Short` 的实例方法 **`byteValue()`** 把当前对象的值经窄化基本类型转换后作为 `byte` 返回，只保留低 8 位。
 
 ## 返回值
 

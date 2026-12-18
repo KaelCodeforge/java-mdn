@@ -5,11 +5,13 @@ compat: java.util.BitSet#previousClearBit
 
 # previousClearBit()
 
-`BitSet` 的 **`previousClearBit`** 返回从指定下标开始**向前**（包含该下标）遇到的最近的为 `false` 的位的下标。如果不存在这样的位，或者传入的起始下标是 `-1`，返回 `-1`。
-
 ```java
 public int previousClearBit(int fromIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`previousClearBit`** 返回从指定下标开始**向前**（包含该下标）遇到的最近的为 `false` 的位的下标。如果不存在这样的位，或者传入的起始下标是 `-1`，返回 `-1`。
 
 如果 `fromIndex` 处的位是 `false`，直接返回 `fromIndex`；否则向更小的下标查找。下标 `0` 之前没有位，因此当 `0` 到 `fromIndex` 之间的位全部是 `true` 时返回 `-1`。`fromIndex` 超过当前长度时，该位置本身视为 `false`，直接返回 `fromIndex`。
 

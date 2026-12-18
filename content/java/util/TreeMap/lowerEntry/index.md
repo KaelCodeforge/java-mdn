@@ -5,11 +5,15 @@ compat: java.util.TreeMap#lowerEntry
 
 # lowerEntry()
 
-`TreeMap` 的 **`lowerEntry(K key)`** 返回**严格小于**给定键的最大键所对应的 `Map.Entry`；如果没有更小的键，返回 `null`。它是导航方法：用来定位前一个条目，而不是遍历整张表。
-
 ```java
 public Map.Entry<K, V> lowerEntry(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`lowerEntry(K key)`** 返回**严格小于**给定键的最大键所对应的 `Map.Entry`；如果没有更小的键，返回 `null`。它是导航方法：用来定位前一个条目，而不是遍历整张表。
+
+返回的条目是查询时刻的**快照**，不支持 `setValue`，如需修改映射请对 map 调用 {{Jref java.util.TreeMap#put}}。
 
 ## 参数
 
@@ -20,7 +24,7 @@ public Map.Entry<K, V> lowerEntry(K key)
 
 ## 返回值
 
-返回类型是 `Map.Entry<K, V>`：键严格小于 `key` 的最大键对应条目；不存在这样的键时返回 `null`。返回的条目是查询时刻的**快照**，不支持 `setValue`，如需修改映射请对 map 调用 {{Jref java.util.TreeMap#put}}。
+返回类型是 `Map.Entry<K, V>`：键严格小于 `key` 的最大键对应条目；不存在这样的键时返回 `null`。
 
 `key` 等于 map 中某个键时，不会返回该键自己，而是返回它前一个键的条目。`key` 小于所有键时返回 `null`。
 

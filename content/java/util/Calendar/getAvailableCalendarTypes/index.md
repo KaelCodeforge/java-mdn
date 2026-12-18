@@ -5,11 +5,13 @@ compat: java.util.Calendar#getAvailableCalendarTypes
 
 # getAvailableCalendarTypes()
 
-返回一个不可修改的 `Set`，包含运行时环境中 `Calendar` 支持的全部日历类型。这些类型名称可用于 Unicode 地区扩展，例如 `Locale` 的 `u-ca` 关键字。返回的集合至少包含 `"gregory"`，并且不包含别名，例如 `"gregory"` 的别名 `"gregorian"` 不会出现。
-
 ```java
 public static Set<String> getAvailableCalendarTypes()
 ```
+
+## 描述
+
+返回一个不可修改的 `Set`，包含运行时环境中 `Calendar` 支持的全部日历类型。这些类型名称可用于 Unicode 地区扩展，例如 `Locale` 的 `u-ca` 关键字。返回的集合至少包含 `"gregory"`，并且不包含别名，例如 `"gregory"` 的别名 `"gregorian"` 不会出现。
 
 ## 返回值
 

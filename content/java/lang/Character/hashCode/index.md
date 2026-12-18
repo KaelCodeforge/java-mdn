@@ -5,12 +5,16 @@ compat: java.lang.Character#hashCode
 
 # hashCode()
 
-`Character` 的 **`hashCode()`**（实例方法）返回这个对象的哈希码，结果与调用 `charValue()` 相同；静态重载 **`hashCode(char value)`** 直接返回一个 `char` 值的哈希码，与实例方法保持兼容。
-
 ```java
 public int hashCode()
 public static int hashCode(char value)
 ```
+
+## 描述
+
+`Character` 的 **`hashCode()`**（实例方法）返回这个对象的哈希码，结果与调用 `charValue()` 相同；静态重载 **`hashCode(char value)`** 直接返回一个 `char` 值的哈希码，与实例方法保持兼容。
+
+它与 `equals` 保持一致：两个相等的 `Character` 对象哈希码必然相同。
 
 ## 参数
 
@@ -26,7 +30,7 @@ public static int hashCode(char value)
 - 实例重载返回 `Character.hashCode(value)`，等价于 `charValue()` 的无符号数值（0 到 65535）。
 - 静态重载返回该 `char` 值的无符号数值，也就是 `(int) value`。
 
-返回值是基本类型，不涉及返回原对象。两个重载都不抛异常，并且与 `equals` 保持一致：两个相等的 `Character` 对象哈希码必然相同。
+返回值是基本类型，不涉及返回原对象。两个重载都不抛异常。
 
 ## 示例
 

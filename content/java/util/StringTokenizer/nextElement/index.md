@@ -5,11 +5,13 @@ compat: java.util.StringTokenizer#nextElement
 
 # nextElement()
 
-`StringTokenizer.nextElement()` 返回与 {{Jref java.util.StringTokenizer#nextToken}} 相同的值，只是声明的返回类型是 `Object` 而不是 `String`；它存在的目的是让本类实现 `Enumeration` 接口。
-
 ```java
 public Object nextElement()
 ```
+
+## 描述
+
+`StringTokenizer.nextElement()` 返回与 {{Jref java.util.StringTokenizer#nextToken}} 相同的值，只是声明的返回类型是 `Object` 而不是 `String`；它存在的目的是让本类实现 `Enumeration` 接口。
 
 ## 返回值
 

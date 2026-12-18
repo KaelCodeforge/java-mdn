@@ -5,11 +5,13 @@ compat: java.util.Hashtable#computeIfAbsent
 
 # computeIfAbsent()
 
-`Hashtable` 的 **`computeIfAbsent(K key, Function mappingFunction)`** 方法在指定键尚未关联值（或映射到 `null`）时，用给定的映射函数计算它的值并写入表中；如果键已经有值，则直接返回现有值，不调用函数。
-
 ```java
 public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends V> mappingFunction)
 ```
+
+## 描述
+
+`Hashtable` 的 **`computeIfAbsent(K key, Function mappingFunction)`** 方法在指定键尚未关联值（或映射到 `null`）时，用给定的映射函数计算它的值并写入表中；如果键已经有值，则直接返回现有值，不调用函数。
 
 - 键已存在：不调用 `mappingFunction`，直接返回当前值。
 - 键不存在且函数返回非 `null`：把结果写入表中并返回。

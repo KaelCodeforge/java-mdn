@@ -5,11 +5,13 @@ compat: java.lang.Character#isSupplementaryCodePoint
 
 # isSupplementaryCodePoint()
 
-判断给定的 Unicode 码点是否落在增补字符范围内，即 `0x10000`（`MIN_SUPPLEMENTARY_CODE_POINT`）到 `0x10FFFF`（`MAX_CODE_POINT`）之间。增补字符在 UTF-16 中需要一对代理项 `char` 表示，超出基本多文种平面。
-
 ```java
 public static boolean isSupplementaryCodePoint(int codePoint)
 ```
+
+## 描述
+
+判断给定的 Unicode 码点是否落在增补字符范围内，即 `0x10000`（`MIN_SUPPLEMENTARY_CODE_POINT`）到 `0x10FFFF`（`MAX_CODE_POINT`）之间。增补字符在 UTF-16 中需要一对代理项 `char` 表示，超出基本多文种平面。
 
 ## 参数
 

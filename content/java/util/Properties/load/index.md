@@ -5,31 +5,20 @@ compat: java.util.Properties#load
 
 # load()
 
-`Properties` 的 **`load`** 从输入字节流或字符流中，以简单的面向行格式读取属性表（键和元素对），把读到的属性写入本属性表。
-
 ```java
 public void load(java.io.InputStream inputStream)
 public void load(java.io.Reader reader)
 ```
 
+## 描述
+
+`Properties` 的 **`load`** 从输入字节流或字符流中，以简单的面向行格式读取属性表（键和元素对），把读到的属性写入本属性表。
+
 `load(Reader)` 从字符流读取；`load(InputStream)` 的格式与它相同，只是输入按 **ISO 8859-1** 字符编码解释，每个字节对应一个 Latin-1 字符。不在 Latin-1 范围内以及某些特殊字符，在键和元素中用 Unicode 转义（`\uXXXX`）表示。
 
 方法返回后，指定的流仍然保持打开，不会被关闭。
 
-## 参数
-
-<dl class="api-list">
-<dt><code>inputStream</code></dt>
-<dd>输入的字节流。每个字节按 ISO 8859-1 解释为一个字符，不会按 UTF-8 等多字节编码解码。</dd>
-<dt><code>reader</code></dt>
-<dd>输入的字符流。</dd>
-</dl>
-
-## 返回值
-
-没有返回值。
-
-## 行格式说明
+### 行格式说明
 
 属性按「行」处理，分为**自然行**（natural line）和**逻辑行**（logical line）两种。
 
@@ -77,6 +66,19 @@ cheeses
 - 在无效转义字符前出现的反斜杠 `\` 不会被当作错误，反斜杠会被静默丢弃。例如 `\z` 在这里等价于单个字符 `z`；`\b` 也等价于单个字符 `b`。
 - 单引号和双引号不需要转义；按上一条规则，前面带反斜杠的单引号、双引号仍然得到单引号、双引号本身。
 - Unicode 转义序列中只允许出现单个 `u` 字符（即 `\uXXXX`）。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>inputStream</code></dt>
+<dd>输入的字节流。每个字节按 ISO 8859-1 解释为一个字符，不会按 UTF-8 等多字节编码解码。</dd>
+<dt><code>reader</code></dt>
+<dd>输入的字符流。</dd>
+</dl>
+
+## 返回值
+
+没有返回值。
 
 ## 异常
 

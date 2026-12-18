@@ -5,17 +5,19 @@ compat: java.lang.CharSequence#toString
 
 # toString()
 
-返回一个 `String`，包含本序列中的字符，顺序与本序列相同。
-
 ```java
 public abstract String toString()
 ```
+
+## 描述
+
+返回一个 `String`，包含本序列中的字符，顺序与本序列相同。接口要求实现重写 `toString` 以保证返回内容与序列一致，但不保证对象身份。
 
 ## 返回值
 
 返回 `String`，其中字符与本序列完全一致，字符串长度等于本序列的 `length()`。
 
-是否返回原对象取决于实现：对 `String` 调用 `toString()` 直接返回 `this`（`s.toString() == s` 为 `true`）；`StringBuilder` 等可变实现每次调用通常构造一个新的 `String` 对象。接口要求实现重写 `toString` 以保证返回内容与序列一致，但不保证对象身份。
+是否返回原对象取决于实现：对 `String` 调用 `toString()` 直接返回 `this`（`s.toString() == s` 为 `true`）；`StringBuilder` 等可变实现每次调用通常构造一个新的 `String` 对象。
 
 ## 示例
 

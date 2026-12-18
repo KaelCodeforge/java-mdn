@@ -5,11 +5,17 @@ compat: java.util.List#equals
 
 # equals()
 
-`List` 的 **`equals(Object)`** 按顺序逐个比较元素，只有当另一个对象也是列表、两个列表长度相同且每个对应位置的元素都相等时才返回 `true`。
-
 ```java
 public abstract boolean equals(Object object)
 ```
+
+## 描述
+
+`List` 的 **`equals(Object)`** 按顺序逐个比较元素，只有当另一个对象也是列表、两个列表长度相同且每个对应位置的元素都相等时才返回 `true`。
+
+换句话说，**两个列表相等 = 元素相同且顺序相同**。顺序不同即使元素一样也不相等；不是 `List` 的对象（比如只含相同元素的 `Set`）一律不相等，返回 `false`；和 `null` 比较也返回 `false`。
+
+这个定义保证了 `equals` 能在不同的 `List` 实现之间正确工作，例如 `ArrayList` 与 `LinkedList` 内容顺序相同时彼此相等。
 
 ## 参数
 
@@ -21,10 +27,6 @@ public abstract boolean equals(Object object)
 ## 返回值
 
 返回 `boolean`。更正式地说：当且仅当 `object` 也是一个 `List`、两个列表 `size()` 相同、且所有对应位置的元素对都相等时返回 `true`。两个元素 `e1` 与 `e2` 相等是指 `(e1 == null ? e2 == null : e1.equals(e2))`。
-
-换句话说，**两个列表相等 = 元素相同且顺序相同**。顺序不同即使元素一样也不相等；不是 `List` 的对象（比如只含相同元素的 `Set`）一律不相等，返回 `false`；和 `null` 比较也返回 `false`。
-
-这个定义保证了 `equals` 能在不同的 `List` 实现之间正确工作，例如 `ArrayList` 与 `LinkedList` 内容顺序相同时彼此相等。
 
 ## 示例
 

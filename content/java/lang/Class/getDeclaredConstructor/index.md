@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredConstructor
 
 # getDeclaredConstructor()
 
-`Class` 的 **`getDeclaredConstructor(Class<?>[])`** 方法返回一个 `Constructor` 对象，反射当前 `Class` 所代表类或接口的指定构造器。与 `getConstructor` 不同，它不限制访问级别，`public`、`protected`、包级和 `private` 构造器都能找到。
-
 ```java
 public Constructor<T> getDeclaredConstructor(Class<?>[] parameterTypes)
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredConstructor(Class<?>[])`** 方法返回一个 `Constructor` 对象，反射当前 `Class` 所代表类或接口的指定构造器。与 `getConstructor` 不同，它不限制访问级别，`public`、`protected`、包级和 `private` 构造器都能找到。
 
 `parameterTypes` 是按声明顺序标识构造器形参类型的 `Class` 对象数组。如果当前 `Class` 表示在非静态上下文中声明的内部类，形参列表的第一个参数是显式的封闭实例类型。找不到匹配的构造器时抛出 `NoSuchMethodException`。
 

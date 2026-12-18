@@ -5,11 +5,13 @@ compat: java.lang.Number#longValue
 
 # longValue()
 
-`Number` 的 **`longValue()`** 返回此数值转换为 `long` 后的值，转换过程可能涉及舍入或截断。
-
 ```java
 public abstract long longValue()
 ```
+
+## 描述
+
+`Number` 的 **`longValue()`** 返回此数值转换为 `long` 后的值，转换过程可能涉及舍入或截断。
 
 这是抽象方法，每个具体的 `Number` 子类都必须实现它。对平台数值类来说，语义通常类似于向 `long` 的窄化基本类型转换：
 

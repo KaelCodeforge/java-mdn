@@ -5,14 +5,16 @@ compat: java.util.Timer#schedule
 
 # schedule()
 
-`schedule` 安排一个 `TimerTask`：可以延迟一段时间后执行一次、在指定时刻执行一次，也可以按**固定延迟**（fixed-delay）重复执行。
-
 ```java
 public void schedule(java.util.TimerTask task, java.util.Date time)
 public void schedule(java.util.TimerTask task, java.util.Date firstTime, long period)
 public void schedule(java.util.TimerTask task, long delay)
 public void schedule(java.util.TimerTask task, long delay, long period)
 ```
+
+## 描述
+
+`schedule` 安排一个 `TimerTask`：可以延迟一段时间后执行一次、在指定时刻执行一次，也可以按**固定延迟**（fixed-delay）重复执行。
 
 - **一次执行**：`schedule(task, delay)` 在延迟 `delay` 毫秒后执行；`schedule(task, time)` 在指定的 `Date` 时刻执行，如果该时刻已经过去，则安排为立即执行。
 - **固定延迟重复执行**：`schedule(task, delay, period)` 在延迟 `delay` 毫秒后第一次执行，之后每隔约 `period` 毫秒重复；`schedule(task, firstTime, period)` 从指定时刻开始重复，若首次时刻已过去则立即执行。

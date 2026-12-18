@@ -5,11 +5,13 @@ compat: java.util.Calendar#DAY_OF_WEEK
 
 # DAY_OF_WEEK
 
-用于 `get` 和 `set` 的字段编号，表示星期几。该字段的取值是 `SUNDAY`、`MONDAY`、`TUESDAY`、`WEDNESDAY`、`THURSDAY`、`FRIDAY` 和 `SATURDAY`。
-
 ```java
 public static final int DAY_OF_WEEK
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示星期几。该字段的取值是 `SUNDAY`、`MONDAY`、`TUESDAY`、`WEDNESDAY`、`THURSDAY`、`FRIDAY` 和 `SATURDAY`。
 
 ## 字段值
 

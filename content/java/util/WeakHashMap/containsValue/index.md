@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#containsValue
 
 # containsValue()
 
-判断 `WeakHashMap` 是否把一个或多个键映射到指定值。值相等通过 `value.equals(e.value)` 判断；`WeakHashMap` 支持 `null` 值，传入 `null` 时会检查表中是否存在值显式为 `null` 的条目。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+判断 `WeakHashMap` 是否把一个或多个键映射到指定值。值相等通过 `value.equals(e.value)` 判断；`WeakHashMap` 支持 `null` 值，传入 `null` 时会检查表中是否存在值显式为 `null` 的条目。
 
 与键不同，值是被普通强引用持有的，不会被垃圾回收器单独清除；但条目本身仍会随键被回收而消失。遍历查找时会跳过已失效的条目。
 

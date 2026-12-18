@@ -5,17 +5,21 @@ compat: java.util.Base64#getMimeDecoder
 
 # getMimeDecoder()
 
-返回一个使用 **MIME** 类型 Base64 编码方案进行解码的 `Decoder`。
-
 ```java
 public static Base64.Decoder getMimeDecoder()
 ```
 
-## 返回值
+## 描述
 
-返回一个使用 MIME 方案的 `Base64.Decoder` 实例。它使用标准 Base64 字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`），与基本解码器的区别在于：解码时**忽略所有行分隔符以及字母表之外的其他字符**（空格、制表符、换行等），它们不会导致错误。返回的解码器是线程安全的，可以被多个线程并发使用。
+返回一个使用 **MIME** 类型 Base64 编码方案进行解码的 `Decoder`。
+
+它使用标准 Base64 字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`），与基本解码器的区别在于：解码时**忽略所有行分隔符以及字母表之外的其他字符**（空格、制表符、换行等），它们不会导致错误。
 
 解析带换行或多行格式的 Base64 文本、MIME 邮件内容时用它；如果数据应是严格的标准 Base64，用 [`getDecoder`](../getDecoder/index.md) 以便及时发现非法字符。
+
+## 返回值
+
+返回一个使用 MIME 方案的 `Base64.Decoder` 实例。返回的解码器是线程安全的，可以被多个线程并发使用。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.EventObject#source
 
 # source
 
-保存事件最初发生的对象的字段，声明为 `protected transient Object source`。
-
 ```java
 protected Object source
 ```
+
+## 描述
+
+保存事件最初发生的对象的字段，声明为 `protected transient Object source`。
 
 `protected` 使子类可以直接读取它（例如在 `toString` 或自定义描述方法中），类外部的调用者只能通过 `getSource()` 获取。构造器保证通过正常途径创建的事件对象该字段非 `null`，并把它初始化为传入的事件源引用。
 

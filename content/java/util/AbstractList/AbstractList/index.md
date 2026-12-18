@@ -5,11 +5,13 @@ compat: java.util.AbstractList#AbstractList
 
 # AbstractList(...)
 
-`AbstractList` 唯一的构造器，访问级别为 `protected`：它只供子类构造器调用（通常写成隐式的 `super()`），自身不做任何初始化。由于 `AbstractList` 是抽象类且构造器只对子类可见，不能在类外直接 `new` 它，正确用法是继承它并实现 `get(int)` 与 `size()`。
-
 ```java
 protected AbstractList()
 ```
+
+## 描述
+
+`AbstractList` 唯一的构造器，访问级别为 `protected`：它只供子类构造器调用（通常写成隐式的 `super()`），自身不做任何初始化。由于 `AbstractList` 是抽象类且构造器只对子类可见，不能在类外直接 `new` 它，正确用法是继承它并实现 `get(int)` 与 `size()`。
 
 ## 返回值
 

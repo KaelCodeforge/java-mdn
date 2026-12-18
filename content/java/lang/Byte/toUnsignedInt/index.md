@@ -5,11 +5,13 @@ compat: java.lang.Byte#toUnsignedInt
 
 # toUnsignedInt()
 
-`Byte` 的静态方法 **`toUnsignedInt(byte)`** 把参数按无符号数解释并转换成 `int`。
-
 ```java
 public static int toUnsignedInt(byte value)
 ```
+
+## 描述
+
+`Byte` 的静态方法 **`toUnsignedInt(byte)`** 把参数按无符号数解释并转换成 `int`。
 
 ## 参数
 

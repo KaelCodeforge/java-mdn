@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#getMin
 
 # getMin()
 
-`LongSummaryStatistics` 的 `getMin` 返回已收录值中的最小值；一个值都还没有收录时返回 `Long.MAX_VALUE`。
-
 ```java
 public final long getMin()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `getMin` 返回已收录值中的最小值；一个值都还没有收录时返回 `Long.MAX_VALUE`。
 
 每收录一个值，最小值会用 `Math.min` 更新；`combine` 时取两个统计对象最小值中的较小者。由于空对象用 `Long.MAX_VALUE` 作哨兵，只收录 `Long.MAX_VALUE` 本身的对象返回的也是 `Long.MAX_VALUE`，要区分两种情况需配合 `getCount`（是否大于 `0`）判断。
 

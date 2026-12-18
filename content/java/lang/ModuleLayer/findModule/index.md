@@ -5,11 +5,15 @@ compat: java.lang.ModuleLayer#findModule
 
 # findModule()
 
-`ModuleLayer` 的 **`findModule`** 方法按名字查找模块：先在本层里找，找不到再搜索父层。在父层里查找等价于按搜索顺序对每个父层调用 `findModule`，直到找到模块或所有父层都搜完；在层构成的树里，这相当于深度优先搜索。
-
 ```java
 public Optional<Module> findModule(String name)
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`findModule`** 方法按名字查找模块：先在本层里找，找不到再搜索父层。在父层里查找等价于按搜索顺序对每个父层调用 `findModule`，直到找到模块或所有父层都搜完；在层构成的树里，这相当于深度优先搜索。
+
+子层能找到父层的模块，反过来父层看不到子层里的模块。空层没有父层，对任何名字都返回空 `Optional`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public Optional<Module> findModule(String name)
 ## 返回值
 
 返回一个 `Optional<Module>`：找到时包含本层或某个父层里该名字的模块（模块的 `getLayer()` 告诉你它属于哪一层）；本层及所有父层都没有这个模块时返回 `Optional.empty()`。`name` 为 `null` 时抛 `NullPointerException`。
-
-子层能找到父层的模块，反过来父层看不到子层里的模块。空层没有父层，对任何名字都返回空 `Optional`。
 
 ## 示例
 

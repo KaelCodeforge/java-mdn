@@ -5,11 +5,13 @@ compat: java.util.Date#setTime
 
 # setTime()
 
-`Date` 的 **`setTime(long time)`** 方法把此 `Date` 对象设置为表示 `time` 毫秒之后的时间点，起点是 1970 年 1 月 1 日 00:00:00 GMT。它直接修改当前对象内部保存的时间戳。
-
 ```java
 public void setTime(long time)
 ```
+
+## 描述
+
+`Date` 的 **`setTime(long time)`** 方法把此 `Date` 对象设置为表示 `time` 毫秒之后的时间点，起点是 1970 年 1 月 1 日 00:00:00 GMT。它直接修改当前对象内部保存的时间戳。
 
 `time` 为负数表示起点之前的时刻，也可以传任意 `long` 值；方法本身不做范围检查。
 

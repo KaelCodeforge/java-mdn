@@ -5,11 +5,13 @@ compat: java.util.Collections#newSetFromMap
 
 # newSetFromMap()
 
-`Collections.newSetFromMap` 返回一个由指定映射支撑的 `Set`。返回的集合在顺序、并发行为和性能特性上与背后的映射一致。本质上，这个工厂方法为**任意** `Map` 实现提供对应的 `Set` 实现；如果某个映射已经有现成的对应集合实现（如 `HashMap` 与 `HashSet`、`TreeMap` 与 `TreeSet`），就无需调用它。
-
 ```java
 public static Set<E> newSetFromMap(java.util.Map<E, java.lang.Boolean> map)
 ```
+
+## 描述
+
+`Collections.newSetFromMap` 返回一个由指定映射支撑的 `Set`。返回的集合在顺序、并发行为和性能特性上与背后的映射一致。本质上，这个工厂方法为**任意** `Map` 实现提供对应的 `Set` 实现；如果某个映射已经有现成的对应集合实现（如 `HashMap` 与 `HashSet`、`TreeMap` 与 `TreeSet`），就无需调用它。
 
 ## 参数
 

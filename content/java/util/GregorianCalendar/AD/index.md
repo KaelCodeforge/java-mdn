@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#AD
 
 # AD
 
-`GregorianCalendar` 的 **`AD`** 是 `ERA`（纪元）字段的取值之一，值为 `1`，表示公元（Anno Domini，也称 CE，即共同时代）。
-
 ```java
 public static final int AD
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`AD`** 是 `ERA`（纪元）字段的取值之一，值为 `1`，表示公元（Anno Domini，也称 CE，即共同时代）。
 
 在 `ERA` 字段里，年份从 `BC` 切换到 `AD` 时的序列是 `…、2 BC、1 BC、1 AD、2 AD、…`，中间没有年份 0。它是类常量，不需要创建日历实例就能访问。
 

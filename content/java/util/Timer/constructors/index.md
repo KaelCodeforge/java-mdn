@@ -5,14 +5,16 @@ compat: java.util.Timer#constructors
 
 # Timer(...)
 
-`Timer` 的构造器重载组：每个构造器都会创建并启动一个后台定时器线程，可以选择线程名称以及是否把它设为守护线程。
-
 ```java
 public Timer()
 public Timer(String name)
 public Timer(String name, boolean isDaemon)
 public Timer(boolean isDaemon)
 ```
+
+## 描述
+
+`Timer` 的构造器重载组：每个构造器都会创建并启动一个后台定时器线程，可以选择线程名称以及是否把它设为守护线程。
 
 - 不指定名称时，线程名由实现自动生成；
 - 不指定 `isDaemon` 时，关联线程**不是**守护线程，可能阻止应用退出；

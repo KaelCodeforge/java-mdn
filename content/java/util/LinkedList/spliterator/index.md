@@ -5,11 +5,13 @@ compat: java.util.LinkedList#spliterator
 
 # spliterator()
 
-创建一个覆盖本列表元素的 **`Spliterator`**（可分割迭代器），供 `Stream` 和并行遍历使用。这个 `Spliterator` 是**延迟绑定**（late-binding）且**快速失败**（fail-fast）的，并报告 `SIZED` 与 `ORDERED` 两个特征值。
-
 ```java
 public Spliterator<E> spliterator()
 ```
+
+## 描述
+
+创建一个覆盖本列表元素的 **`Spliterator`**（可分割迭代器），供 `Stream` 和并行遍历使用。这个 `Spliterator` 是**延迟绑定**（late-binding）且**快速失败**（fail-fast）的，并报告 `SIZED` 与 `ORDERED` 两个特征值。
 
 要点：
 

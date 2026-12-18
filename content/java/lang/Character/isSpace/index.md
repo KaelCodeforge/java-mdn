@@ -5,11 +5,13 @@ compat: java.lang.Character#isSpace
 
 # isSpace()
 
-判断指定字符是否是 ISO-LATIN-1 空白字符。该方法**只**对五个字符返回 `true`：`'\t'`（U+0009 HORIZONTAL TABULATION）、`'\n'`（U+000A NEW LINE）、`'\f'`（U+000C FORM FEED）、`'\r'`（U+000D CARRIAGE RETURN）和 `' '`（U+0020 SPACE）。它已被废弃，请改用 `isWhitespace(char)`。
-
 ```java
 public static boolean isSpace(char character)
 ```
+
+## 描述
+
+判断指定字符是否是 ISO-LATIN-1 空白字符。该方法**只**对五个字符返回 `true`：`'\t'`（U+0009 HORIZONTAL TABULATION）、`'\n'`（U+000A NEW LINE）、`'\f'`（U+000C FORM FEED）、`'\r'`（U+000D CARRIAGE RETURN）和 `' '`（U+0020 SPACE）。它已被废弃，请改用 `isWhitespace(char)`。
 
 ## 参数
 

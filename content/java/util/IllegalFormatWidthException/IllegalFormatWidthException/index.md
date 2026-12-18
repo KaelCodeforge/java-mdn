@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatWidthException#IllegalFormatWidthException
 
 # IllegalFormatWidthException(...)
 
-用指定的宽度值构造异常实例。通常由格式化器在解析格式说明符的宽度失败时自动创建，也可以直接构造用来携带一个不合法的宽度值。
-
 ```java
 public IllegalFormatWidthException(int value)
 ```
+
+## 描述
+
+用指定的宽度值构造异常实例。通常由格式化器在解析格式说明符的宽度失败时自动创建，也可以直接构造用来携带一个不合法的宽度值。
 
 构造器把传入的 `int` 原样保存为宽度，不做范围或合法性校验；`getWidth()` 返回这个值，`getMessage()` 返回它的十进制字符串形式。
 

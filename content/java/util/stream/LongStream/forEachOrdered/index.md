@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#forEachOrdered
 
 # forEachOrdered()
 
-对流中的每个元素执行给定动作，并保证对有定义遇到顺序的流按遇到顺序逐个处理。
-
 ```java
 public abstract void forEachOrdered(java.util.function.LongConsumer action)
 ```
+
+## 描述
+
+对流中的每个元素执行给定动作，并保证对有定义遇到顺序的流按遇到顺序逐个处理。
 
 这是终结操作。与 `forEach` 不同，即使流是并行的，它也保证每个元素按遇到顺序被处理；代价是并行时可能需要缓冲等待前面的元素，但顺序流上开销很小。
 

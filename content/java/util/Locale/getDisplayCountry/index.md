@@ -5,12 +5,14 @@ compat: java.util.Locale#getDisplayCountry
 
 # getDisplayCountry()
 
-返回适合展示给用户看的国家/地区名称。无参重载按默认的 `DISPLAY` 区域做本地化；带参重载按传入的 `locale` 做本地化。如果无法按目标区域本地化（例如缺少某语言的译名），先回退到英文名称，最后回退到 ISO 代码。如果该 `Locale` 没有指定国家，返回空字符串。
-
 ```java
 public final String getDisplayCountry()
 public String getDisplayCountry(java.util.Locale locale)
 ```
+
+## 描述
+
+返回适合展示给用户看的国家/地区名称。无参重载按默认的 `DISPLAY` 区域做本地化，等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域；带参重载按传入的 `locale` 做本地化。如果无法按目标区域本地化（例如缺少某语言的译名），先回退到英文名称，最后回退到 ISO 代码。如果该 `Locale` 没有指定国家，返回空字符串。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public String getDisplayCountry(java.util.Locale locale)
 
 ## 返回值
 
-返回本地化后的国家/地区显示名字符串。例如 `Locale.FRANCE.getDisplayCountry(Locale.US)` 返回 `France`，`Locale.US.getDisplayCountry(Locale.FRENCH)` 返回 `Etats-Unis`，`Locale.US.getDisplayCountry(Locale.CHINESE)` 返回 `美国`；没有国家字段的 `Locale.ENGLISH` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，所以它的结果取决于运行环境的默认显示区域。
+返回本地化后的国家/地区显示名字符串。例如 `Locale.FRANCE.getDisplayCountry(Locale.US)` 返回 `France`，`Locale.US.getDisplayCountry(Locale.FRENCH)` 返回 `Etats-Unis`，`Locale.US.getDisplayCountry(Locale.CHINESE)` 返回 `美国`；没有国家字段的 `Locale.ENGLISH` 返回 `""`。
 
 ## 异常
 

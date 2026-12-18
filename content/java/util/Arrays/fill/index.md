@@ -5,13 +5,15 @@ compat: java.util.Arrays#fill
 
 # fill()
 
-`Arrays` 的 **`fill`** 把整个数组（或其中一段）的每个位置都填成同一个值。返回 `void`，就地修改。
-
 ```java
 public static void fill(int[] array, int value)
 public static void fill(int[] array, int fromIndex, int toIndex, int value)
 public static void fill(Object[] array, Object object)
 ```
+
+## 描述
+
+`Arrays` 的 **`fill`** 把整个数组（或其中一段）的每个位置都填成同一个值。返回 `void`，就地修改。
 
 共 18 个重载：9 个类型（8 个基本类型 + `Object[]`）各有一个全数组版和一个区间版。
 

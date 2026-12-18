@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#generate
 
 # generate()
 
-`generate` 返回一个无限的顺序无序流，每个元素都由给定的 `DoubleSupplier` 生成。它适用于生成常量流、随机元素流等场景；必须配合 `limit` 等短路操作或按条件截断的操作使用。
-
 ```java
 public static DoubleStream generate(java.util.function.DoubleSupplier supplier)
 ```
+
+## 描述
+
+`generate` 返回一个无限的顺序无序流，每个元素都由给定的 `DoubleSupplier` 生成。它适用于生成常量流、随机元素流等场景；必须配合 `limit` 等短路操作或按条件截断的操作使用。
 
 ## 参数
 

@@ -5,12 +5,14 @@ compat: java.lang.Module#isOpen
 
 # isOpen()
 
-`Module` 的 **`isOpen`** 判断本模块是否开放指定包，有两个重载：单参数版本检查是否**无条件**开放，双参数版本检查是否至少开放给指定模块。
-
 ```java
 public boolean isOpen(String pn)
 public boolean isOpen(String pn, Module other)
 ```
+
+## 描述
+
+`Module` 的 **`isOpen`** 判断本模块是否开放指定包，有两个重载：单参数版本检查是否**无条件**开放，双参数版本检查是否至少开放给指定模块。
 
 - `isOpen(String pn)`：本模块无条件开放该包时返回 `true`。在未命名模块上调用总是返回 `true`；在开放模块（`ModuleDescriptor.isOpen()` 为 `true`）上测试模块里的包时也总是返回 `true`。
 - `isOpen(String pn, Module other)`：本模块至少把该包开放给 `other` 时返回 `true`。测试本模块里的包是否开放给自身时返回 `true`；在开放模块上测试模块里的包时返回 `true`；在未命名模块上调用总是返回 `true`。

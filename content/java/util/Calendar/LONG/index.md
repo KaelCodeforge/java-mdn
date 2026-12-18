@@ -5,11 +5,13 @@ compat: java.util.Calendar#LONG
 
 # LONG
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示长名称，等价于 `LONG_FORMAT`，值为 `2`。适合在标题、正文里完整写出月份或星期的名称。
-
 ```java
 public static final int LONG
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示长名称，等价于 `LONG_FORMAT`，值为 `2`。适合在标题、正文里完整写出月份或星期的名称。
 
 ## 字段值
 

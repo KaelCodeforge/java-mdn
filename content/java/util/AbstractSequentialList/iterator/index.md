@@ -5,20 +5,21 @@ compat: java.util.AbstractSequentialList#iterator
 
 # iterator()
 
-按正确顺序返回遍历本列表元素的迭代器。
-
 ```java
 public Iterator<E> iterator()
 ```
 
+## 描述
+
+按正确顺序返回遍历本列表元素的迭代器。
+
 本实现只是返回一个列表迭代器：方法体就是 `return listIterator();`，等价于从下标 0 开始遍历。它是 `Collection` / `List` 的通用遍历入口，具体能做什么、修改操作是否可用，都取决于子类 [`listIterator(int)`](../listIterator/index.md) 返回的迭代器。
+
+如果子类返回的迭代器支持 `remove`，那么通过这个迭代器删除元素也会修改列表；只读列表的迭代器则会在 `remove()` 时抛出 `UnsupportedOperationException`。
 
 ## 返回值
 
-返回一个按顺序遍历本列表元素的 `Iterator<E>`。与 `listIterator()` 返回的是同一个列表迭代器对象（从列表开头开始），因此：
-
-- `hasNext()` / `next()` 的顺序与列表下标顺序一致；
-- 如果子类返回的迭代器支持 `remove`，那么通过这个迭代器删除元素也会修改列表；只读列表的迭代器则会在 `remove()` 时抛出 `UnsupportedOperationException`。
+返回一个按顺序遍历本列表元素的 `Iterator<E>`。与 `listIterator()` 返回的是同一个列表迭代器对象（从列表开头开始），`hasNext()` / `next()` 的顺序与列表下标顺序一致。
 
 ## 示例
 

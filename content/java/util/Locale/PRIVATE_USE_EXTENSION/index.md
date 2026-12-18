@@ -5,11 +5,13 @@ compat: java.util.Locale#PRIVATE_USE_EXTENSION
 
 # PRIVATE_USE_EXTENSION
 
-`Locale.PRIVATE_USE_EXTENSION` 是 BCP 47 私有使用扩展（private use extension）的键，值为字符 `'x'`。在 `Locale` 的扩展映射里，用这个键存放不属于语言标识的私有扩展信息，对应的语言标签片段形如 `x-...`。
-
 ```java
 public static final char PRIVATE_USE_EXTENSION
 ```
+
+## 描述
+
+`Locale.PRIVATE_USE_EXTENSION` 是 BCP 47 私有使用扩展（private use extension）的键，值为字符 `'x'`。在 `Locale` 的扩展映射里，用这个键存放不属于语言标识的私有扩展信息，对应的语言标签片段形如 `x-...`。
 
 它的值和 `getExtension(char)`、`Builder.setExtension(char, String)` 的参数键配合使用，例如 `new Locale.Builder().setExtension(Locale.PRIVATE_USE_EXTENSION, "java")` 会生成带 `x-java` 扩展的区域。另一个扩展键是 {{Jref java.util.Locale#UNICODE_LOCALE_EXTENSION}}（`'u'`）。
 

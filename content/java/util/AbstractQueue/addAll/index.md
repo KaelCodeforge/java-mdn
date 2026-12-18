@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#addAll
 
 # addAll()
 
-把指定集合中的所有元素加入此队列。试图把一个队列 `addAll` 给它自己会导致 `IllegalArgumentException`。如果在操作进行期间指定集合被修改，本次操作的行为未定义。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+把指定集合中的所有元素加入此队列。试图把一个队列 `addAll` 给它自己会导致 `IllegalArgumentException`。如果在操作进行期间指定集合被修改，本次操作的行为未定义。
 
 `AbstractQueue` 的实现遍历指定集合的迭代器，按顺序把每个元素通过 {{Jref java.util.AbstractQueue#add}} 加入此队列。由于 `add` 在失败时抛异常，如果在添加某个元素时遇到运行时异常（尤其是遇到 `null` 元素），在异常抛出时可能只有一部分元素已经成功加入。
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#forDigit
 
 # forDigit()
 
-`Character` 的 **`forDigit`** 方法把指定进制下的数字值转换成对应的字符：小于 10 返回 `'0' + digit`，否则返回 `'a' + digit - 10`；进制或数字不合法时返回空字符 `'\u0000'`。
-
 ```java
 public static char forDigit(int digit, int radix)
 ```
+
+## 描述
+
+`Character` 的 **`forDigit`** 方法把指定进制下的数字值转换成对应的字符：小于 10 返回 `'0' + digit`，否则返回 `'a' + digit - 10`；进制或数字不合法时返回空字符 `'\u0000'`。
 
 ## 参数
 

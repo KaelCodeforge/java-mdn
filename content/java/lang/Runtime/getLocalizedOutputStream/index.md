@@ -5,11 +5,15 @@ compat: java.lang.Runtime#getLocalizedOutputStream
 
 # getLocalizedOutputStream()
 
-`Runtime` 的 **`getLocalizedOutputStream(OutputStream)`** 创建一个本地化的输出流：把 Unicode 字符写入流时，自动转换为本地字符集。
-
 ```java
 public OutputStream getLocalizedOutputStream(java.io.OutputStream outputStream)
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Runtime` 的 **`getLocalizedOutputStream(OutputStream)`** 创建一个本地化的输出流：把 Unicode 字符写入流时，自动转换为本地字符集。
 
 该方法接受一个 `OutputStream`，返回一个除了「本地化」之外与原参数完全等价的 `OutputStream`。如果传入的已经是本地化流，则可能直接返回它。
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractSequentialList#addAll
 
 # addAll()
 
-把指定集合中的全部元素插入到本列表的指定位置（可选操作）：当前位置（如果有）及其后的元素向右移，下标增大。新元素按指定集合的迭代器返回的顺序出现在列表中。
-
 ```java
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+把指定集合中的全部元素插入到本列表的指定位置（可选操作）：当前位置（如果有）及其后的元素向右移，下标增大。新元素按指定集合的迭代器返回的顺序出现在列表中。
 
 本实现先取得 `collection` 的迭代器，以及本列表上指向 `index` 位置的列表迭代器（通过 `listIterator(index)`），然后逐个取出集合元素，用 `ListIterator.add` 插入，紧接着调用 `ListIterator.next` 跳过刚插入的元素。因此，如果 `listIterator` 返回的列表迭代器不支持 `add` 操作，本实现会抛出 `UnsupportedOperationException`。
 

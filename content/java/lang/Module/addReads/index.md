@@ -5,11 +5,13 @@ compat: java.lang.Module#addReads
 
 # addReads()
 
-`Module` 的 **`addReads(Module)`** 在调用方模块就是本模块时，更新本模块，使其读取指定模块。
-
 ```java
 public Module addReads(Module other)
 ```
+
+## 描述
+
+`Module` 的 **`addReads(Module)`** 在调用方模块就是本模块时，更新本模块，使其读取指定模块。
 
 以下情况是空操作：`other` 就是本模块（所有模块都读取自己）；本模块是未命名模块（未命名模块读取所有模块）；本模块已经读取 `other`。本模块是命名模块且调用方模块不是本模块时，抛 `IllegalCallerException`。
 

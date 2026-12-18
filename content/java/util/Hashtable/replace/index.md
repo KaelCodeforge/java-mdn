@@ -5,12 +5,14 @@ compat: java.util.Hashtable#replace
 
 # replace()
 
-`Hashtable` 的 **`replace`** 有两个同步重载，都只在键**已经存在**时修改映射，不会像 `put` 那样凭空插入新键：`replace(key, value)` 无条件替换并返回旧值；`replace(key, oldValue, newValue)` 在旧值匹配时才替换，返回布尔值表示是否成功。
-
 ```java
 public V replace(K key, V value)
 public boolean replace(K key, V oldValue, V newValue)
 ```
+
+## 描述
+
+`Hashtable` 的 **`replace`** 有两个同步重载，都只在键**已经存在**时修改映射，不会像 `put` 那样凭空插入新键：`replace(key, value)` 无条件替换并返回旧值；`replace(key, oldValue, newValue)` 在旧值匹配时才替换，返回布尔值表示是否成功。
 
 - `replace(K key, V value)`：键有映射时把值换成 `value`，返回旧值；键不存在时返回 `null` 且不插入。
 - `replace(K key, V oldValue, V newValue)`：只有键存在且当前值等于 `oldValue` 时才把值换成 `newValue` 并返回 `true`；否则返回 `false`，值保持不变。`Hashtable` 用 `synchronized` 重写，比较和替换是原子的。

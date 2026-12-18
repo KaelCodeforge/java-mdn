@@ -5,11 +5,13 @@ compat: java.util.PropertyResourceBundle#handleGetObject
 
 # handleGetObject()
 
-在**本资源包**里查找指定键对应的对象：找到就返回该对象，找不到返回 `null`。它不沿父资源包链查找，父子合并的逻辑由 `ResourceBundle` 的取值方法（如 `getString`、`getObject`）负责。
-
 ```java
 public Object handleGetObject(String key)
 ```
+
+## 描述
+
+在**本资源包**里查找指定键对应的对象：找到就返回该对象，找不到返回 `null`。它不沿父资源包链查找，父子合并的逻辑由 `ResourceBundle` 的取值方法（如 `getString`、`getObject`）负责。
 
 它实现了 `ResourceBundle` 的抽象方法 `handleGetObject`。属性文件里的值在加载后都以字符串形式保存，所以这里取到的对象通常是 `String`。
 

@@ -5,11 +5,13 @@ compat: java.lang.StringBuilder#toString
 
 # toString()
 
-`StringBuilder` 的 **`toString`** 返回一个表示当前序列内容的 `String`：每次调用都会新建一个 `String` 对象，并把此刻的字符序列复制进去，因此之后对 `StringBuilder` 的修改不会影响已经返回的字符串。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`StringBuilder` 的 **`toString`** 返回一个表示当前序列内容的 `String`：每次调用都会新建一个 `String` 对象，并把此刻的字符序列复制进去，因此之后对 `StringBuilder` 的修改不会影响已经返回的字符串。
 
 因为 `StringBuilder` 并没有重写 `equals`，它按引用比较；需要按内容比较时，通常先转成 `String` 或与另一方的 `toString()` 结果比较。本方法继承自 `AbstractStringBuilder`，由其子类提供实现。
 

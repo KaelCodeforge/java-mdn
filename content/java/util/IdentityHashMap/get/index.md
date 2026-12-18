@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#get
 
 # get()
 
-返回指定键所映射到的值，如果 map 中不包含该键的映射则返回 `null`。更正式地说，如果 map 中存在从键 `k` 到值 `v` 的映射且满足 `(key == k)`（引用相等），就返回 `v`，否则返回 `null`；这样的映射最多只有一个。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+返回指定键所映射到的值，如果 map 中不包含该键的映射则返回 `null`。更正式地说，如果 map 中存在从键 `k` 到值 `v` 的映射且满足 `(key == k)`（引用相等），就返回 `v`，否则返回 `null`；这样的映射最多只有一个。
 
 返回 `null` 并不**一定**表示 map 中没有该键的映射：也可能该键被显式映射到了 `null`。想区分这两种情况，应当用 `containsKey`。
 

@@ -5,14 +5,16 @@ compat: java.util.Calendar#set
 
 # set()
 
-`Calendar` 的 **`set`** 方法把日期时间写入日历字段，共有四个重载：按单个字段赋值，或者一次设置年月日（以及时分秒）。所有重载都只负责写值，不会在这一步解释或归一化：越界值在宽松模式下等到读取时才归一，在非宽松模式下等到读取时才发现并抛异常。
-
 ```java
 public void set(int field, int value)
 public final void set(int year, int month, int date)
 public final void set(int year, int month, int date, int hourOfDay, int minute)
 public final void set(int year, int month, int date, int hourOfDay, int minute, int second)
 ```
+
+## 描述
+
+`Calendar` 的 **`set`** 方法把日期时间写入日历字段，共有四个重载：按单个字段赋值，或者一次设置年月日（以及时分秒）。所有重载都只负责写值，不会在这一步解释或归一化：越界值在宽松模式下等到读取时才归一，在非宽松模式下等到读取时才发现并抛异常。
 
 `set(int field, int value)` 把指定字段设为 `value`，值不受宽松模式影响，原样保存，`field` 必须是有效的日历字段常量。其余三个重载分别设置 `YEAR`、`MONTH`、`DAY_OF_MONTH`，以及可选的 `HOUR_OF_DAY`、`MINUTE`、`SECOND`；其他字段此前的值会保留，如果不希望保留，应先调用 `clear()`。`month` 从 0 开始，0 表示一月。
 

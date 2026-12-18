@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#ResourceBundle
 
 # ResourceBundle(...)
 
-`ResourceBundle` 的**唯一构造器**：由子类构造器调用（通常是隐式调用 `super()`），本身不做任何初始化，只负责让子类实例得以创建。`ResourceBundle` 是抽象类，不能直接 `new ResourceBundle()`，要么继承并实现 {{Jref java.util.ResourceBundle#handleGetObject}} 和 {{Jref java.util.ResourceBundle#getKeys}}，要么直接用现成的 `ListResourceBundle`、`PropertyResourceBundle`，更常见的则是通过 {{Jref java.util.ResourceBundle#getBundle-String}} 工厂方法把加载和缓存交给框架完成。
-
 ```java
 public ResourceBundle()
 ```
+
+## 描述
+
+`ResourceBundle` 的**唯一构造器**：由子类构造器调用（通常是隐式调用 `super()`），本身不做任何初始化，只负责让子类实例得以创建。`ResourceBundle` 是抽象类，不能直接 `new ResourceBundle()`，要么继承并实现 {{Jref java.util.ResourceBundle#handleGetObject}} 和 {{Jref java.util.ResourceBundle#getKeys}}，要么直接用现成的 `ListResourceBundle`、`PropertyResourceBundle`，更常见的则是通过 {{Jref java.util.ResourceBundle#getBundle-String}} 工厂方法把加载和缓存交给框架完成。
 
 ## 返回值
 

@@ -5,12 +5,16 @@ compat: java.lang.Character#getDirectionality
 
 # getDirectionality()
 
-`Character` 的 **`getDirectionality`** 方法返回字符的 Unicode 双向性（directionality）属性，用于计算文本在屏幕上的视觉排列顺序。未定义字符的双向性为 `DIRECTIONALITY_UNDEFINED`。
-
 ```java
 public static byte getDirectionality(char character)
 public static byte getDirectionality(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`getDirectionality`** 方法返回字符的 Unicode 双向性（directionality）属性，用于计算文本在屏幕上的视觉排列顺序。未定义字符的双向性为 `DIRECTIONALITY_UNDEFINED`。
+
+注意 `char` 重载不能处理增补字符：它会把传入的单个 `char` 当作代码单元查询，传入高代理或低代理只能得到该代码单元自身的结果。要支持所有 Unicode 字符（包括增补字符）应使用 `int` 重载。
 
 ## 参数
 
@@ -24,8 +28,6 @@ public static byte getDirectionality(int codePoint)
 ## 返回值
 
 返回 `byte`，取值为 `Character` 中定义的某个 `DIRECTIONALITY_*` 常量，例如 `DIRECTIONALITY_LEFT_TO_RIGHT`、`DIRECTIONALITY_RIGHT_TO_LEFT`、`DIRECTIONALITY_EUROPEAN_NUMBER`、`DIRECTIONALITY_WHITESPACE`、`DIRECTIONALITY_OTHER_NEUTRALS`；未定义或未分配的字符返回 `DIRECTIONALITY_UNDEFINED`（值为 `-1`）。返回值是基本类型，不涉及返回原对象。方法不抛异常。
-
-注意 `char` 重载不能处理增补字符：它会把传入的单个 `char` 当作代码单元查询，传入高代理或低代理只能得到该代码单元自身的结果。要支持所有 Unicode 字符（包括增补字符）应使用 `int` 重载。
 
 ## 示例
 

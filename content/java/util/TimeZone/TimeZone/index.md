@@ -5,11 +5,13 @@ compat: java.util.TimeZone#TimeZone
 
 # TimeZone(...)
 
-`TimeZone` 的唯一构造器，没有参数，仅供子类构造对象时显式或隐式调用 `super()`。`TimeZone` 本身是抽象类，不能直接 `new TimeZone()`。
-
 ```java
 public TimeZone()
 ```
+
+## 描述
+
+`TimeZone` 的唯一构造器，没有参数，仅供子类构造对象时显式或隐式调用 `super()`。`TimeZone` 本身是抽象类，不能直接 `new TimeZone()`。
 
 ## 返回值
 
