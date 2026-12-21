@@ -623,6 +623,20 @@ body {
   border-color: var(--jr-line);
 }
 
+/* 顶部「AI」下拉里还没写的题目标题：link 为空，VitePress 渲染成 <span class="VPLink">，
+   没有 .link 类也就没有 href——这里补上菜单行的高度与禁用观感，让它和可点击项对齐 */
+.VPMenu .VPLink:not(.link) {
+  display: block;
+  padding: 0 12px;
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--jr-ink-3);
+  white-space: nowrap;
+  cursor: not-allowed;
+  user-select: none;
+}
+
 /* 左栏成员很多，徽标缩一号，避免长方法名被挤成两行 */
 .VPSidebarItem .text .badge {
   margin-left: 4px;

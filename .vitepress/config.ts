@@ -39,7 +39,32 @@ function classStatusBadges(cls: string): string {
   return ''
 }
 
-/** 重载共页时按整组判断：全删才写「已删除」，部分删写「含已删除」 */
+/** AI 专题的菜单项：页面还没写的题目标「待写」、link 留空。
+ *  VitePress 遇到空 link 会渲染成 <span> 而不是 <a>，天然不可点击；
+ *  灰色禁用样式在 custom.css 的 `.VPMenu .VPLink:not(.link)`。 */
+const plannedNavItem = (text: string) => ({
+  text: `${escapeHtml(text)}<span class="badge badge--todo">待写</span>`,
+  link: '',
+})
+
+/** 顶部「AI」下拉的分组。写好的题目把 plannedNavItem 换成 `{ text, link }` 即可点亮。 */
+const AI_TOPIC_GROUPS = [
+  {
+    text: '工具链',
+    items: [plannedNavItem('CLI'), plannedNavItem('MCP'), plannedNavItem('工具调用')],
+  },
+  {
+    text: '概念',
+    items: [plannedNavItem('Agent'), plannedNavItem('上下文工程'), plannedNavItem('RAG')],
+  },
+  {
+    text: '实践',
+    items: [plannedNavItem('Claude Code'), plannedNavItem('Copilot'), plannedNavItem('Cursor')],
+  },
+]
+
+/** 重载共页时只在整组状态一致时显示徽标；部分重载已废弃或已删除时，
+ *  不在左栏写模糊的「含…」，而是在成员页正文中逐项写明。 */
 function memberStatusBadges(
   cls: string,
   group: ReadonlyArray<{ removed?: boolean; deprecated?: boolean }>
@@ -214,6 +239,8 @@ export default defineConfig({
   cleanUrls: true,
   // 成员已拆成独立页，每页只装一个语法，客户端 chunk 回到正常体量；
   // 但左栏一屏就有几十个成员链接，空闲预取仍然不划算，保持点开时按需加载。
+  // 多个 dev server 并行时会抢同一个 .temp；需要独立构建时用 VP_CACHE_DIR 指个别处
+  cacheDir: process.env.VP_CACHE_DIR,
   router: { prefetchLinks: false },
   head: [
     ['meta', { name: 'theme-color', content: '#f5f7fc', media: '(prefers-color-scheme: light)' }],
@@ -225,9 +252,17 @@ export default defineConfig({
   appearance: true,
   themeConfig: {
     logo: '/logo.svg',
-    // 顶部只放知识域入口：目前是 Java，后续 Python / AI 等按同样结构往下加
+    // 顶部只放知识域入口：Java 已上线，AI 专题是规划中的下拉菜单，
+    // 还没写的题目标「待写」且不可点击（link 留空 → 渲染成 <span>，见 custom.css）
     nav: [
       { text: 'JAVA', link: '/java/' },
+      {
+        text: 'AI',
+        items: [
+          { text: 'AI 专题首页', link: '/ai/' },
+          ...AI_TOPIC_GROUPS,
+        ],
+      },
     ],
     // MDN 右侧是「在本页」，只看 h2：成员在类页里是 h3，靠左栏和成员一览导航
     outline: { label: '在本页', level: [2, 2] },
