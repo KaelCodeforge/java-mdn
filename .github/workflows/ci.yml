@@ -30,6 +30,12 @@ jobs:
           java-version: '21'
           architecture: x64
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          architecture: x64
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -46,6 +52,14 @@ jobs:
           python3 scripts/gen_compat.py
           git diff --exit-code data/compat.json \
             || (echo '::error::compat.json 与 km-members.json 不一致，请先跑 npm run compat'; exit 1)
+
+      - name: 重新盘点 JDK 25 覆盖数据并检查是否有 diff
+        env:
+          JAVA25_HOME: ${{ env.JAVA_HOME_25_X64 }}
+        run: |
+          python3 scripts/scope.py
+          git diff --exit-code data/scope.json \
+            || (echo '::error::scope.json 与 JDK 25 实际类型不一致，请先跑 npm run scope'; exit 1)
 
       - name: 校验文档质量（等价于 MDN 的 flaws）
         run: python3 scripts/flaws.py

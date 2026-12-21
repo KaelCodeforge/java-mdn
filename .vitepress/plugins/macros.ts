@@ -4,6 +4,7 @@ import type MarkdownIt from 'markdown-it'
 import {
   CONTENT_DIR,
   KIND_GROUPS,
+  ROOT,
   classBase,
   compat,
   groupsOf,
@@ -214,6 +215,41 @@ function renderStats() {
   ].join('\n')
 }
 
+/** 首页的覆盖进度：数据来自 scripts/scope.py 对真实 JDK 25 的盘点（data/scope.json）。
+ *  只摆事实——已覆盖几个包、基线里共多少类型、还差哪些——不做「即将上线」之类的承诺。 */
+function renderScope() {
+  const scope = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'scope.json'), 'utf8'))
+  const s = scope.summary
+  const rows: string[] = []
+  for (const [pkg, info] of Object.entries<any>(scope.packages)) {
+    if (!info.covered) continue
+    const missing = info.missing.length
+      ? info.missing
+          .map((t: string) => `<code>${esc(simpleName(t))}</code>`)
+          .join('、') + `（${info.missing.length}）`
+      : '无'
+    const legacy = info.legacy ? `<span class="scope-legacy">另有 ${info.legacy} 个已在后续版本移除</span>` : ''
+    rows.push(
+      `<tr><td><a href="${href('/' + pkg.split('.').join('/') + '/')}"><code>${esc(pkg)}</code></a></td>` +
+        `<td>${info.covered}</td><td>${info.total}</td><td>${missing}</td><td>${legacy}</td></tr>`
+    )
+  }
+  const rest = s.packages - s.packages_covered
+  return [
+    '<div class="scope">',
+    `  <p class="scope-summary">基线 <b>JDK ${scope.baseline}</b>：标准库共 <b>${s.packages}</b> 个包、<b>${s.types_total}</b> 个公开类型；` +
+      `本站已覆盖 <b>${s.packages_covered}</b> 个包、<b>${s.types_covered}</b> 个类型，` +
+      `其余 ${rest} 个包尚未开始，已覆盖包内还差 <b>${s.types_missing_in_covered}</b> 个 JDK 9 之后新增的类型。</p>`,
+    '  <table class="scope-table">',
+    '    <thead><tr><th>包</th><th>已收录</th><th>基线类型数</th><th>基线里待补</th><th>备注</th></tr></thead>',
+    '    <tbody>',
+    ...rows.map((r) => '      ' + r),
+    '    </tbody>',
+    '  </table>',
+    '</div>',
+  ].join('\n')
+}
+
 /** 类页的成员版本总表：成员各自成页后每页有自己的 {{Compat}}，这一张是类页上的总览，
  *  一行一个重载，按分组顺序（合并页的多个重载也分行列出） */
 function renderMemberCompat(cls: string) {
@@ -270,6 +306,59 @@ function breadcrumbs(relPath: string) {
   return `<nav class="crumbs">${crumbs.join(sep)}</nav>\n\n`
 }
 
+/** 包 → 所在的 JDK 模块，拼官方文档 URL 用；不认识的按 java.base 处理 */
+const MODULE_OF: ReadonlyArray<readonly [string, string]> = [
+  ['java.sql', 'java.sql'],
+  ['java.rmi', 'java.rmi'],
+  ['java.awt', 'java.desktop'],
+  ['java.applet', 'java.desktop'],
+  ['java.beans', 'java.desktop'],
+  ['java.management', 'java.management'],
+  ['java.naming', 'java.naming'],
+  ['java.instrument', 'java.instrument'],
+  ['java.logging', 'java.logging'],
+  ['java.prefs', 'java.prefs'],
+  ['java.xml', 'java.xml'],
+]
+
+/** 官方 javadoc 的类页地址：已在后续版本移除的类（Compiler 等）回落到 JDK 8 文档 */
+function officialDocUrl(cls: string): string {
+  const pkg = cls.slice(0, cls.lastIndexOf('.'))
+  const rel = cls.split('.').join('/') + '.html'
+  if (compatClass(cls).removed) return `https://docs.oracle.com/javase/8/docs/api/${rel}`
+  const module = MODULE_OF.find(([p]) => cls === p || cls.startsWith(p + '.'))?.[1] ?? 'java.base'
+  return `https://docs.oracle.com/en/java/javase/25/docs/api/${module}/${rel}`
+}
+
+/** content 相对路径 → 所属类型（取能对上 compat.json 的最长前缀，和左栏同一口径） */
+function classOfRel(rel: string): string | null {
+  const segs = rel.replace(/\.md$/, '').split('/')
+  if (segs[segs.length - 1] === 'index') segs.pop()
+  if (segs[0] !== 'java') return null
+  for (let n = segs.length; n >= 2; n--) {
+    const cls = segs.slice(0, n).join('.')
+    if (compat()[cls]) return cls
+  }
+  return null
+}
+
+const ISSUE_URL = 'https://github.com/KaelCodeforge/java-mdn/issues/new'
+
+/** 页尾的来源与纠错行：任何一页都能一键回到官方 javadoc 原文，也能带页面路径去提 issue */
+function sourceNote(rel: string, cls: string): string {
+  const simple = simpleName(cls)
+  const member = rel.includes(`/${simple}/`) ? rel.split(`/${simple}/`)[1]?.replace(/\/index\.md$/, '') : ''
+  const label = member ? `${cls}#${member}` : cls
+  const title = encodeURIComponent(`[内容问题] ${label}`)
+  const body = encodeURIComponent(`页面：${rel}\n\n问题描述：\n`)
+  return [
+    '<p class="src-note">',
+    `原文依据：<a href="${officialDocUrl(cls)}" target="_blank" rel="noopener">OpenJDK 官方 javadoc · ${esc(cls)}</a>`,
+    `<span class="sep">·</span><a href="${ISSUE_URL}?title=${title}&body=${body}" target="_blank" rel="noopener">发现错误？报告问题</a>`,
+    '</p>',
+  ].join('')
+}
+
 export function macros(md: MarkdownIt) {
   md.core.ruler.before('normalize', 'java_mdn_crumbs', (state) => {
     const rel = (state.env as any)?.relativePath as string | undefined
@@ -283,7 +372,7 @@ export function macros(md: MarkdownIt) {
 
   md.core.ruler.before('normalize', 'java_mdn_macros', (state) => {
     state.src = state.src.replace(
-      /\{\{\s*(Compat|MemberCompat|Members|Jref|Stats)\s*([^}]*?)\s*\}\}/g,
+      /\{\{\s*(Compat|MemberCompat|Members|Jref|Stats|Scope)\s*([^}]*?)\s*\}\}/g,
       (_all, name: string, arg: string) => {
         switch (name) {
           case 'Compat':
@@ -296,11 +385,23 @@ export function macros(md: MarkdownIt) {
             return renderJref(arg)
           case 'Stats':
             return '\n' + renderStats() + '\n'
+          case 'Scope':
+            return '\n' + renderScope() + '\n'
           default:
             return _all
         }
       }
     )
+    return true
+  })
+
+  // 类型页与成员页的末尾追加「原文依据 + 报告问题」，首页、关于页和 AI 专题不掺和
+  md.core.ruler.before('normalize', 'java_mdn_source_note', (state) => {
+    const rel = (state.env as any)?.relativePath as string | undefined
+    if (!rel || !rel.startsWith('java/')) return true
+    const cls = classOfRel(rel)
+    if (!cls || !hasClassPage(cls)) return true
+    state.src = state.src.replace(/\s*$/, '\n\n') + sourceNote(rel, cls) + '\n'
     return true
   })
 }

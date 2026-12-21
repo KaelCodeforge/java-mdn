@@ -1,8 +1,17 @@
 # java-mdn
 
-MDN 风格的中文 Java 标准库参考站，**以 Java 8 为基线**，纯静态，部署在 GitHub Pages。
+MDN 风格的中文 Java 标准库 **API 参考站**，纯静态，部署在 GitHub Pages。
 
-覆盖目标是 `java.lang` 的**全部公开类型**：JDK 8 基线 97 个 + JDK 9 之后新增 10 个（`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`），共 107 个，清单维护在 `content/java/lang/index.md`。覆盖 `java.lang`（107 个类型）、`java.util`（105 个）、`java.util.function`（43 个）与 `java.util.stream`（8 个），共 263 个类型 / 3493 个成员，全部页面均已写完并有真实 doctest：**每个语法一页**，同名重载共用一页。
+**定位是权威的标准库 API 参考，不是语言语法教程。** 版本基线是 **JDK 25 LTS**：每个成员逐版本列出 1.0–25 的可用性；类型宇宙以 `scripts/scope.py` 对真实 JDK 25 的盘点为准（`data/scope.json`），首页的 `{{Scope}}` 覆盖进度与它同源，CI 校验两者一致。已写完的页面以 JDK 8 的公开 API 为底，JDK 9 之后新增的类型与成员按包逐步补齐。
+
+已完成的四个包：`java.lang`（107 个类型）、`java.util`（105 个）、`java.util.function`（43 个）与 `java.util.stream`（8 个），共 263 个类型 / 3493 个成员，全部页面均已写完并有真实 doctest：**每个 API 成员一页**，同名重载共用一页。`java.lang` 的清单维护在 `content/java/lang/index.md`（JDK 8 基线 97 个 + JDK 9 之后新增 10 个：`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`）。
+
+站点权威性相关的约定：
+
+- **定位口径**：界面、README、元描述统一叫「API 参考 / 成员」，不再用「语法」指代成员页；
+- **关于本站**（`content/about.md`）：来源、方法、许可与纠错通道，顶部导航「关于本站」可进；
+- **原文依据**：宏 `java_mdn_source_note` 给每个类型页 / 成员页末尾追加 OpenJDK 官方 javadoc 链接与「报告问题」入口（带页面路径预填 issue）；
+- **覆盖进度**：`{{Scope}}` 只摆事实，不写「即将上线」之类的承诺；待补名单就是 JDK 25 基线与 `compat.json` 的差集。
 
 ## 快速开始
 
@@ -19,6 +28,7 @@ npm run compat       # data/km-members.json + data/members-jdk12plus.json -> dat
 npm run pages        # 给 data/lang-types.json 里还没有页面的类型补骨架页（不覆盖已写好的）
 npm run doctest      # 用真实 JDK 编译运行 examples/**.java，输出注入 content/**.md
 npm run flaws        # 质量检查：类页 / 成员页门槛、孤儿页、反射互校，产出 flaws.json
+npm run scope        # 用 JDK 25 盘点 java.* 包的公开类型，生成 data/scope.json（需 JAVA25_HOME）
 npm run verify       # flaws + doctest --check + build，提交前跑这个
 npm run build        # 产出 .vitepress/dist
 ```
@@ -29,7 +39,7 @@ npm run build        # 产出 .vitepress/dist
 
 | MDN 里的概念 | 本项目对应 |
 |---|---|
-| `mdn/content`（Markdown 仓库） | `content/`（VitePress srcDir，每个语法一页） |
+| `mdn/content`（Markdown 仓库） | `content/`（VitePress srcDir，每个 API 成员一页） |
 | `browser-compat-data`（JSON） | `data/compat.json`（JDK 反射 + javadoc `@since` 生成，唯一事实来源） |
 | `{{Compat}}` 等页面宏 | `.vitepress/plugins/macros.ts`，构建时展开成静态 HTML |
 | Yari 的 flaws（页面质量检查） | `scripts/flaws.py`，产出 `flaws.json` |
@@ -39,9 +49,9 @@ npm run build        # 产出 .vitepress/dist
 
 包页：`content/java/lang/index.md` → `# java.lang` → 一句定义 → `## 描述`（这个包收什么、和别的包怎么分）→ `## 类型清单`（按族**全量**列出，不做"挑几个代表"；类型名带链接 = 已有页面）→ `## 本包已收录` → `## 示例` → `## 参见`。它没有 `compat` 外键，`scripts/flaws.py` 只查带外键的类页。
 
-**页面粒度：每个语法一页。** 类页（`/java/lang/String/`）只装概述与索引：定义句 → `## 描述` → `{{Members}}` 成员一览 → `## 版本兼容性`。每个成员各占一个路由（`/java/lang/String/charAt/`，文件是 `content/java/lang/String/charAt/index.md`），页面里就是这一个语法：签名 → `## 描述` → `## 参数` / `## 返回值` → `## 异常` → `## 示例` → `## 参见`。同名重载共用一页（目录名是 `indexOf`、`constructors` 这样的组名）。MDN 的 `Array` 页 + `Array.prototype.sort()` 页就是这个形状。
+**页面粒度：每个 API 成员一页。** 类页（`/java/lang/String/`）只装概述与索引：定义句 → `## 描述` → `{{Members}}` 成员一览 → `## 版本兼容性`。每个成员各占一个路由（`/java/lang/String/charAt/`，文件是 `content/java/lang/String/charAt/index.md`），页面里就是这一个成员：签名 → `## 描述` → `## 参数` / `## 返回值` → `## 异常` → `## 示例` → `## 参见`。同名重载共用一页（目录名是 `indexOf`、`constructors` 这样的组名）。MDN 的 `Array` 页 + `Array.prototype.sort()` 页就是这个形状。
 
-类页统一为成品结构：`# String` → 一句定义 → 语法声明 → `## 描述`（按官方 javadoc 分段翻译，可选 doctest）→ `{{Members}}` 成员一览，链接指向各个成员页 → `## 版本兼容性` → `## 参见`。类页里**不再有成员小节**，`npm run flaws` 会把又长出来的 `### xxx {#slug}` 报成错。历史上生成的 `stub: true` 骨架页已全部改写为成品（`scripts/gen_pages.py` 只补缺失的页，不覆盖已有正文）。
+类页统一为成品结构：`# String` → 一句定义 → 声明 → `## 描述`（按官方 javadoc 分段翻译，可选 doctest）→ `{{Members}}` 成员一览，链接指向各个成员页 → `## 版本兼容性` → `## 参见`。类页里**不再有成员小节**，`npm run flaws` 会把又长出来的 `### xxx {#slug}` 报成错。历史上生成的 `stub: true` 骨架页已全部改写为成品（`scripts/gen_pages.py` 只补缺失的页，不覆盖已有正文）。
 
 **`## 描述` 必须对着 javadoc 原文写，不是自己总结。** 原文就在本地：
 
@@ -51,11 +61,11 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 规矩：官方 javadoc 的**每一段定义都要在页面上有对应小节**，逐段翻译，再补“怎么写”的示例。容易漏的是这些不定睛在正文里、但官方明写的内容：`@throws` 列表（`Comparable#compareTo` 的 `ClassCastException` 就漏过）、`@param <T>` 的类型参数含义、官方举的**唯一例外**（`BigDecimal` 的 `4.0` vs `4.00`）、以及“推荐措辞”这类具体指令（`Note: this class has a natural ordering that is inconsistent with equals.`）。判断标准很简单：**读者看这一页，应该不需要再去翻英文 javadoc。**
 
-**成员页的内部结构**：`title` / `compat` frontmatter → `# 名字()` → 语法签名代码块 → `## 描述`（定义、行为说明、实现细节、注意事项等）→ `## 参数` → `## 返回值`（字段页用 `## 字段值`）→ `## 异常` → `## 示例`（doctest）→ `## 版本兼容性`（`{{Compat 类#成员}}`，合并页把该页覆盖的每个重载都列一行）→ `## 参见`。旧类页里挤在一行的写法（`**参数**：… **返回**：…`）会被脚本摊成两个 `##`；示例前面漏写标题的，脚本会在 `<!-- doctest` 前补一个 `## 示例`——所以现在 111 个成员页每页都有可点的目录，一行 h2 都没有的页数为 0。
+**成员页的内部结构**：`title` / `compat` frontmatter → `# 名字()` → 签名代码块 → `## 描述`（定义、行为说明、实现细节、注意事项等）→ `## 参数` → `## 返回值`（字段页用 `## 字段值`）→ `## 异常` → `## 示例`（doctest）→ `## 版本兼容性`（`{{Compat 类#成员}}`，合并页把该页覆盖的每个重载都列一行）→ `## 参见`。旧类页里挤在一行的写法（`**参数**：… **返回**：…`）会被脚本摊成两个 `##`；示例前面漏写标题的，脚本会在 `<!-- doctest` 前补一个 `## 示例`——所以现在 111 个成员页每页都有可点的目录，一行 h2 都没有的页数为 0。
 
 **版本事实只有一个出口：`compat.json` → 兼容表。** 每个成员页页尾都有自己的兼容表（多项重载共页时逐行列出，单成员时表下再加一句「首次提供：JDK x」），类页底部另有一张 `{{MemberCompat}}` 总览。正文里**一个版本号都不写**——「Java 11 起才有」「JDK 9 起已废弃」「Java 8 上写 `s.trim().isEmpty()`」这类话术全部不要，也不单独介绍「JDK 8 之后新增了什么」：读者要看版本就去看表，正文只讲这个方法本身怎么用。历史上为此写过 `content/java8.md` 速记页和「JDK 8 之后的变化」小节，已经删掉。这条由 `npm run flaws` 强制：成员页缺 `## 版本兼容性` 报错，**任何页面的正文（代码块以外）出现 `Java N` / `JDK N` 形式的版本话术都报错**（`check_version_prose`）；`java.util.Arrays` 的那几处实现细节（sort 的稳定性表里原有「JDK 8 的实现」一列）也一并删了。
 
-**成员页只讲本语法，不混介绍邻居。** 一页一个成员，读者的注意力在这一个方法/字段上。别的方法可以出现，但只允许两种形态：① 一句指路——「要按字符访问，见 `codePointAt`」配 `{{Jref}}`；② 为说清本方法边界必需的单点对照——「越界只是 `-1`，不抛异常」。**不允许**展开邻居的参数、返回值、实现或使用示例（`charAt` 页曾写过「另外两个常见混淆：`indexOf` 找不到返回 `-1`；`substring(i, i+1)` 得到 `String`，`charAt` 得到 `char`」——那是把另外两页的内容搬过来，已删）。同名重载共处一页时互相比对不受此限，那是同一个语法。类页例外：类页是总览，讨论 `equals` / `Comparator` / `String.compareTo` 这类邻居是它存在的意义。
+**成员页只讲本成员，不混介绍邻居。** 一页一个成员，读者的注意力在这一个方法/字段上。别的方法可以出现，但只允许两种形态：① 一句指路——「要按字符访问，见 `codePointAt`」配 `{{Jref}}`；② 为说清本方法边界必需的单点对照——「越界只是 `-1`，不抛异常」。**不允许**展开邻居的参数、返回值、实现或使用示例（`charAt` 页曾写过「另外两个常见混淆：`indexOf` 找不到返回 `-1`；`substring(i, i+1)` 得到 `String`，`charAt` 得到 `char`」——那是把另外两页的内容搬过来，已删）。同名重载共处一页时互相比对不受此限，那是同一个成员。类页例外：类页是总览，讨论 `equals` / `Comparator` / `String.compareTo` 这类邻居是它存在的意义。
 
 **描述和返回值的口径不能混**：所有描述性内容（定义、行为解释、实现细节、使用建议、与其它方法对比）写在 `## 描述`；方法页的 `## 返回值` 只回答“返回什么”——返回类型、取值/条件、边界、空值，以及“是不是返回原对象本身”（`s.trim() == s` 这类身份断言要明说）。字段没有返回值，写 `## 字段值` 或直接描述，绝不能挂 `## 返回值` 标题（`CASE_INSENSITIVE_ORDER` 就踩过这个坑）。`void` 方法与构造器的 `## 返回值` 只写「没有返回值。」。同名重载共页时：行为和返回值有差异的重载在 `## 描述` 与 `## 返回值` 里分开介绍，语义一致、可以合并的就合并介绍。状态徽标只在整组状态一致时显示（「已废弃」/「已删除」）；部分重载已废弃或已删除时不显示模糊的「含已废弃」「含已删除」，而是在成员页正文中逐项写明；类或成员已废弃/已删除时正文也必须明确说明。`npm run flaws` 强制：方法页缺 `## 返回值` 报错，字段页出现「## 返回值」报错，成员页缺 `## 描述` 报错，没有返回值时 `## 返回值` 只写「没有返回值。」。
 
@@ -71,7 +81,7 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **全静态的类分组标题叫「静态方法」**：`java.util.Arrays` 的 155 个成员全是 `public static`，`kindLabel()` 检查一个类某分组的全部成员都带 `static` 标记时把「实例方法」改叫「静态方法」——kind 与锚点不变（仍是 `method` / `#api-methods`），只改显示文字，左栏与 `{{Members}}` 自动一致。`static` 字段由 `gen_pkg.py` 从 JDK 8 反射写入，`gen_compat.py` 对人工词条按反射清单回填。另外取成员时必须 `Object.hasOwn(members, key)`：成员名叫 `toString` 时普通下标会命中 `Object.prototype.toString`（函数、真值），spread 之后 slug / page 全空。
 
-**显示名一律不带参数**：左栏、成员一览、`{{Jref}}` 里方法只显示 `name()`、字段只显示 `name`、构造器显示 `String(...)`——完整签名只出现在成员页开头的语法代码块和兼容表里，用来区分重载。
+**显示名一律不带参数**：左栏、成员一览、`{{Jref}}` 里方法只显示 `name()`、字段只显示 `name`、构造器显示 `String(...)`——完整签名只出现在成员页开头的签名代码块和兼容表里，用来区分重载。
 
 正文可用的宏：
 
@@ -147,7 +157,7 @@ content/               文档源码（VitePress srcDir）
   java/index.md        java 包的索引页：java.* 的 63 个包分组列全
   java/lang/index.md   包概述页：java.lang 里有什么（107 个类型全量）
   java/lang/String/    String 类页 index.md：概述 + 成员一览 + 版本兼容表
-  java/lang/String/charAt/  成员页：一个语法一页（共 57 页，重载合并）
+  java/lang/String/charAt/  成员页：一个成员一页（共 57 页，重载合并）
   java/lang/Object/    Object 类页：12 个成员（含 protected 的 clone / finalize）
   java/lang/Integer/   Integer 类页：54 个成员（重载合并后 43 页）
   java/lang/<Type>/    其余 106 个类型各一篇 index.md（成品类页，结构同 String）

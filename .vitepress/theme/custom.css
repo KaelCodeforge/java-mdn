@@ -1107,3 +1107,53 @@ body {
     font-size: 11.5px;
   }
 }
+
+/* ------------------------------------------------------ 覆盖进度与来源行 */
+.scope {
+  margin: 28px 0 8px;
+}
+
+.scope-summary {
+  margin-bottom: 12px;
+  color: var(--vp-c-text-2);
+  line-height: 1.75;
+}
+
+.scope-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.scope-table th,
+.scope-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.scope-table th {
+  color: var(--vp-c-text-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.scope-legacy {
+  color: var(--vp-c-text-3);
+  font-size: 12.5px;
+}
+
+.src-note {
+  margin-top: 36px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.src-note .sep {
+  margin: 0 8px;
+  color: var(--vp-c-text-3);
+}
