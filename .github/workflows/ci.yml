@@ -64,6 +64,9 @@ jobs:
       - name: 校验文档质量（等价于 MDN 的 flaws）
         run: python3 scripts/flaws.py
 
+      - name: 校验页面事实与数据一致（audit）
+        run: python3 scripts/audit.py
+
       - name: 校验示例输出与真实 JDK 运行一致
         env:
           JAVA8_HOME: ${{ env.JAVA_HOME_8_X64 }}

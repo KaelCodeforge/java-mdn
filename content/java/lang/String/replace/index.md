@@ -72,6 +72,19 @@ public String replace(CharSequence target, CharSequence replacement)
 
 实现上走 `Pattern.compile(target, Pattern.LITERAL)` 加 `Matcher.quoteReplacement`：语义是字面量，但仍然过了一次正则引擎，比单字符版慢。热路径上反复替换同一个子串时，自己用 `indexOf` 加 `StringBuilder` 扫更划算。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>oldChar</code></dt>
+<dd>仅 <code>replace(char, char)</code> 有：要被替换的单个字符，按 UTF-16 码元匹配，区分大小写。</dd>
+<dt><code>newChar</code></dt>
+<dd>仅 <code>replace(char, char)</code> 有：用来替换的单个字符；与 <code>oldChar</code> 相同时返回原对象。</dd>
+<dt><code>target</code></dt>
+<dd>仅 <code>replace(CharSequence, CharSequence)</code> 有：要被替换的子串，按字面量解释（不是正则）。不能为 <code>null</code>；传空串时在每个字符位置及两端插入 <code>replacement</code>。</dd>
+<dt><code>replacement</code></dt>
+<dd>仅 <code>replace(CharSequence, CharSequence)</code> 有：用来替换的文本，按字面量写入（<code>$</code>、<code>\</code> 没有特殊含义）。不能为 <code>null</code>；传空串即删除 <code>target</code>。</dd>
+</dl>
+
 ## 返回值
 
 替换后的字符串。**没有可替换内容时返回原对象本身**（`==` 为 `true`），否则必是新对象。

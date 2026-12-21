@@ -72,8 +72,14 @@ public static void setDefault(java.util.Locale.Category category, java.util.Loca
         Locale.setDefault(Category.DISPLAY, originalDisplay);
         Locale.setDefault(Category.FORMAT, originalFormat);
     }
-    System.out.println("恢复后 getDefault -> " + Locale.getDefault());
-// => 恢复后 getDefault -> zh_CN
+    System.out.println("恢复后 getDefault 等于原值 -> " + Locale.getDefault().equals(original));
+// => 恢复后 getDefault 等于原值 -> true
+    System.out.println("恢复后 DISPLAY 等于原值 -> "
+            + Locale.getDefault(Category.DISPLAY).equals(originalDisplay));
+// => 恢复后 DISPLAY 等于原值 -> true
+    System.out.println("恢复后 FORMAT 等于原值 -> "
+            + Locale.getDefault(Category.FORMAT).equals(originalFormat));
+// => 恢复后 FORMAT 等于原值 -> true
 }
 ```
 <!-- /doctest -->

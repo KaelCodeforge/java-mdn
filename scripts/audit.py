@@ -63,8 +63,9 @@ MODIFIERS = {'public', 'protected', 'private', 'static', 'final', 'abstract',
 
 
 def norm(sig):
-    """签名归一：压缩空白、去掉行尾分号与注释"""
+    """签名归一：压缩空白、去掉行尾分号与注释，以及 `@Deprecated` 这类注解"""
     sig = sig.split('//')[0].strip().rstrip(';').strip()
+    sig = re.sub(r'@[\w.]+(?:\([^)]*\))?\s*', '', sig).strip()
     return re.sub(r'\s+', ' ', sig)
 
 
@@ -171,9 +172,21 @@ def check_page(path, rel, is_draft, issues, stats):
 
     mem = DETAIL.get(cls, {})
     known = {sig_key(mem[s]['signature']) for s in slugs if s in mem}
+    # 人工词条/后续版本新增的成员可能只有 compat 的 title（没有 returns 的反射签名），
+    # 用 name(params) 做一次兜底结构比对，避免把合法的新重载误报成签名不匹配。
+    compat_known = {
+        sig_key(entry['members'][s]['title'])
+        for s in slugs
+        if s in entry.get('members', {}) and entry['members'][s].get('title')
+    }
+    def head_key(k):
+        return k.split(' -> ', 1)[0] if ' -> ' in k else k
+    valid_heads = {head_key(k) for k in (known | compat_known)}
     for line in sig_lines:
         key_line = sig_key(line)
-        if known and key_line not in known:
+        if not key_line:
+            continue
+        if known and key_line not in known and head_key(key_line) not in valid_heads:
             issues.append((rel, 'error', f'签名跟数据对不上：{line}（{key_line}）'))
 
     # 2) 参数表：按 paramnames 规范化的名字查（单字母/val 会换成 value 这种可读名）

@@ -13,6 +13,15 @@ public static int compareUnsigned(int value, int other)
 
 把两个 `int` 的 32 位**当无符号数**比较。`-1` 的位模式按无符号解释是 4294967295，比 1 大。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>第一个待比较的 <code>int</code>，按 32 位无符号数解释。</dd>
+<dt><code>other</code></dt>
+<dd>第二个待比较的 <code>int</code>，按 32 位无符号数解释。</dd>
+</dl>
+
 ## 返回值
 
 按无符号解释后 `value < other` 为负数、相等为 `0`、`value > other` 为正数。

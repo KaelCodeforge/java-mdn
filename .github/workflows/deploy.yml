@@ -47,7 +47,7 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: python3 scripts/gen_compat.py
-      - run: python3 scripts/doctest.py
+      - run: python3 scripts/doctest.py --check
 
       - name: 构建
         env:

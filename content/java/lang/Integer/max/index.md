@@ -13,6 +13,15 @@ public static int max(int value, int other)
 
 静态工具：返回两者中较大的。语义与 `Math.max(int, int)` 完全一致，为了配合函数式 API（`Integer::max` 直接当 `BinaryOperator` 用）而提供。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>两个待比较的数之一。</dd>
+<dt><code>other</code></dt>
+<dd>两个待比较的数中的另一个。</dd>
+</dl>
+
 ## 返回值
 
 两者中较大的 `int`；相等时返回第一个参数 `value`。

@@ -462,3 +462,85 @@ def build_members(info, text, class_since, home=JDK8_HOME):
                 entry['since_from'] = sup
         members[slug] = entry
     return members
+
+def _resolve_type(name, cls, home=JDK8_HOME):
+    name = re.sub(r'<.*', '', name).strip()
+    if not name:
+        return None
+    if '.' in name:
+        return name
+    pkg = cls.rsplit('.', 1)[0] if '.' in cls else ''
+    for candidate in (f'{pkg}.{name}' if pkg else name, f'java.lang.{name}'):
+        if source_of(candidate, home):
+            return candidate
+    return None
+
+
+def direct_parents(cls, home=JDK8_HOME):
+    """顶层的 extends / implements 类型（按 JDK 源码声明解析，不靠人工表）。"""
+    text = source_of(cls, home)
+    if not text:
+        return []
+    cleaned = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
+    m = re.search(r'\b(?:class|interface)\s+\w+(?:\s*<[^>{}]*>)?\s+([^{]*)\{', cleaned, re.S)
+    if not m:
+        return []
+    out = []
+    for part in re.split(r'\bextends\b|\bimplements\b', m.group(1)):
+        for item in part.split(','):
+            resolved = _resolve_type(item, cls, home)
+            if resolved and resolved != cls and resolved not in out:
+                out.append(resolved)
+    return out
+
+
+def find_inherited_doc(cls, name, params, home=JDK8_HOME):
+    seen, queue = {cls}, [cls]
+    fallback = None
+    want = reflect_key(params or '')
+    while queue:
+        cur = queue.pop(0)
+        text = source_of(cur, home)
+        if text:
+            for n, k, body in docs_from_source(text):
+                if n != name:
+                    continue
+                if k == want or not want:
+                    main, _tags = split_tags(body)
+                    cleaned = re.sub(r'\{@inheritDoc\}|@inheritDoc\b', '', main).strip()
+                    if re.sub(r'<[^>]+>', '', cleaned).strip():
+                        return body
+                    fallback = fallback or body
+        for parent in direct_parents(cur, home):
+            if parent not in seen:
+                seen.add(parent)
+                queue.append(parent)
+    return fallback
+
+
+def inherit_member_docs(fqcn, members, home=JDK8_HOME):
+    """给没有自己 javadoc 的重写方法补上父类型/接口文档；不改 @since 推断。"""
+    for entry in members.values():
+        if entry.get('kind') != 'method' or not fqcn:
+            continue
+        if (entry.get('summary_en') or '').strip():
+            continue
+        body = find_inherited_doc(fqcn, entry['name'], entry.get('params') or '', home=home)
+        if not body:
+            continue
+        main, tags = split_tags(body)
+        entry['summary_en'] = plain(main)
+        for tag in tags:
+            mm = re.match(r'@param\s+(\S+)\s*(.*)', tag)
+            if mm:
+                entry['param_docs'].append({'name': mm.group(1), 'doc': plain(mm.group(2))})
+                continue
+            mm = re.match(r'@return\s+(.*)', tag)
+            if mm:
+                entry['returns'] = plain(mm.group(1))
+                continue
+            mm = re.match(r'@throws?\s+(\S+)\s*(.*)', tag)
+            if mm:
+                entry['throws'].append({'type': mm.group(1), 'doc': plain(mm.group(2))})
+    return members
+

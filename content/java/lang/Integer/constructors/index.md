@@ -21,8 +21,12 @@ public Integer(String string) throws NumberFormatException
 
 ## 参数
 
-- `value` —— 装箱的数值
-- `string` —— 待解析的十进制字符串，规则与 `parseInt(String)` 一致，非法时抛 `NumberFormatException`
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>装箱的数值（<code>Integer(int)</code>）。</dd>
+<dt><code>string</code></dt>
+<dd>待解析的十进制字符串，规则与 <code>parseInt(String)</code> 一致，非法时抛 <code>NumberFormatException</code>（<code>Integer(String)</code>）。</dd>
+</dl>
 
 ## 返回值
 

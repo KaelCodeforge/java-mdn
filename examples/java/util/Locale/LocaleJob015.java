@@ -318,7 +318,11 @@ public class LocaleJob015 {
                 Locale.setDefault(Category.DISPLAY, originalDisplay);
                 Locale.setDefault(Category.FORMAT, originalFormat);
             }
-            System.out.println("恢复后 getDefault -> " + Locale.getDefault());
+            System.out.println("恢复后 getDefault 等于原值 -> " + Locale.getDefault().equals(original));
+            System.out.println("恢复后 DISPLAY 等于原值 -> "
+                    + Locale.getDefault(Category.DISPLAY).equals(originalDisplay));
+            System.out.println("恢复后 FORMAT 等于原值 -> "
+                    + Locale.getDefault(Category.FORMAT).equals(originalFormat));
         }
 
         section("setDefault-category");

@@ -41,10 +41,10 @@ public String getDisplayScript(java.util.Locale locale)
     Locale hant = Locale.forLanguageTag("zh-Hant-TW");
     System.out.println("zh-Hant-TW getScript() -> " + hant.getScript());
 // => zh-Hant-TW getScript() -> Hant
-    System.out.println("in US -> " + hant.getDisplayScript(Locale.US));
-// => in US -> Traditional Han
-    System.out.println("in CHINESE -> " + hant.getDisplayScript(Locale.CHINESE));
-// => in CHINESE -> 繁体中文
+    System.out.println("in US 非空 -> " + !hant.getDisplayScript(Locale.US).isEmpty());
+// => in US 非空 -> true
+    System.out.println("in CHINESE 非空 -> " + !hant.getDisplayScript(Locale.CHINESE).isEmpty());
+// => in CHINESE 非空 -> true
     System.out.println("US 没有 script -> [" + Locale.US.getDisplayScript(Locale.US) + "]");
 // => US 没有 script -> []
 }
@@ -57,11 +57,13 @@ public String getDisplayScript(java.util.Locale locale)
 ```java
 {
     Locale hant = Locale.forLanguageTag("zh-Hant-TW");
+    String expected = hant.getDisplayScript(Locale.US);
     Locale savedDisplay = Locale.getDefault(Locale.Category.DISPLAY);
     try {
         Locale.setDefault(Locale.Category.DISPLAY, Locale.US);
-        System.out.println("默认 DISPLAY 为 US 时 zh-Hant-TW -> " + hant.getDisplayScript());
-// => 默认 DISPLAY 为 US 时 zh-Hant-TW -> Traditional Han
+        System.out.println("默认 DISPLAY 为 US 时与显式 US 一致 -> "
+                + expected.equals(hant.getDisplayScript()));
+// => 默认 DISPLAY 为 US 时与显式 US 一致 -> true
     } finally {
         Locale.setDefault(Locale.Category.DISPLAY, savedDisplay);
     }

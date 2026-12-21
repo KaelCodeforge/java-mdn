@@ -13,6 +13,13 @@ public static int lowestOneBit(int value)
 
 静态位工具：只保留**最低位的 1**（100 → 4），等价于老 trick `value & -value`（补码性质：`-value` 是 `value` 按位取反加一）。`0` 得 `0`。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待处理的 <code>int</code>；为 <code>0</code> 时返回 <code>0</code>。</dd>
+</dl>
+
 ## 返回值
 
 只保留最低位 1 的 `int`；参数为 `0` 时返回 `0`。

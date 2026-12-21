@@ -26,6 +26,34 @@ from lib import javadoc  # noqa: E402
 DATA_FILES = ('lang-members', 'util-members', 'function-members',
               'stream-members', 'lang-later-members')
 
+_SOURCE_HOMES = None
+
+
+def _source_homes():
+    """JDK 8 src.zip 里没有的 JDK 9+ 类型，回退到本机更高版本 JDK 的 src.zip。"""
+    global _SOURCE_HOMES
+    if _SOURCE_HOMES is None:
+        homes = []
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import gen_lang
+            homes = sorted(gen_lang.jdk_homes(), key=gen_lang.major, reverse=True)
+        except Exception:
+            pass
+        _SOURCE_HOMES = homes
+    return _SOURCE_HOMES
+
+
+def source_of(cls):
+    text = javadoc.source_of(cls)
+    if text:
+        return text
+    for home in _source_homes():
+        text = javadoc.source_of(cls, home=home)
+        if text:
+            return text
+    return ''
+
 
 def load_data():
     detail = {}
@@ -63,7 +91,7 @@ def find_source_doc(cls, name, params, seen=None):
     if not cls or cls in seen:
         return None
     seen.add(cls)
-    text = javadoc.source_of(cls)
+    text = source_of(cls)
     if not text:
         return None
     want = javadoc.reflect_key(params or '')
@@ -98,10 +126,10 @@ def _resolve_type(name, cls, known):
         return name
     pkg = cls.rsplit('.', 1)[0] if '.' in cls else ''
     local = f'{pkg}.{name}' if pkg else name
-    if javadoc.source_of(local):
+    if source_of(local):
         return local
     lang = f'java.lang.{name}'
-    if javadoc.source_of(lang):
+    if source_of(lang):
         return lang
     matches = [c for c in known if c.rsplit('.', 1)[-1] == name]
     if matches:
@@ -111,7 +139,7 @@ def _resolve_type(name, cls, known):
 
 def _parents_of(cls, known):
     """Direct superclass/interfaces parsed from the JDK 8 source declaration."""
-    text = javadoc.source_of(cls)
+    text = source_of(cls)
     if not text:
         return []
     head = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
@@ -163,7 +191,7 @@ def print_doc(label, body, raw=False):
 
 
 def print_class(cls, raw=False):
-    text = javadoc.source_of(cls)
+    text = source_of(cls)
     if text:
         doc = javadoc.class_doc(text)
         if doc:
@@ -205,11 +233,11 @@ def print_member(cls, anchor, detail, raw=False):
         # split_tags would otherwise drop). Fall back to recorded facts for later-JDK
         # types without a local source archive.
         if kind == 'field':
-            text = javadoc.source_of(cls)
+            text = source_of(cls)
             if text:
                 doc = javadoc.find_field_doc(text, name)
         elif kind == 'nested':
-            text = javadoc.source_of(cls)
+            text = source_of(cls)
             if text:
                 doc = javadoc.find_type_doc(text, name)
         else:

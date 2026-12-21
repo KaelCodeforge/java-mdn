@@ -118,6 +118,23 @@ public static String valueOf(char[] data, int offset, int count)
 
 `count` 为 0 返回空串。`offset < 0`、`count < 0`、`offset + count > data.length` 抛 `StringIndexOutOfBoundsException`；`data` 为 `null` 抛 `NullPointerException`。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>object</code></dt>
+<dd>仅 <code>valueOf(Object)</code> 有：任意对象；为 <code>null</code> 时返回字符串 <code>"null"</code>，否则返回 <code>object.toString()</code>。</dd>
+<dt><code>value</code></dt>
+<dd><code>boolean</code>、<code>int</code>、<code>long</code>、<code>float</code>、<code>double</code> 重载的参数：待转成字符串的基本类型值。</dd>
+<dt><code>character</code></dt>
+<dd>仅 <code>valueOf(char)</code> 有：待转成字符串的单个字符。</dd>
+<dt><code>data</code></dt>
+<dd><code>char[]</code> 重载的参数：字符数组，不能为 <code>null</code>；空数组返回 <code>""</code>。</dd>
+<dt><code>offset</code></dt>
+<dd>仅 <code>valueOf(char[], int, int)</code> 有：起始下标（含），从 0 开始；不能为负。</dd>
+<dt><code>count</code></dt>
+<dd>仅 <code>valueOf(char[], int, int)</code> 有：要复制的字符数（长度，不是结束下标）；区间为 <code>[offset, offset + count)</code>。</dd>
+</dl>
+
 ## 返回值
 
 返回参数转换后的 `String`；`object` 为 `null` 时返回 `"null"`，`char[]` 重载返回复制出的字符串。
@@ -264,7 +281,7 @@ try { String.valueOf((char[]) null, 0, 1); } catch (NullPointerException e) {
 
 ## 版本兼容性
 
-{{Compat java.lang.String#valueOf-Object, java.lang.String#valueOf-boolean, java.lang.String#valueOf-char, java.lang.String#valueOf-char-int-int}}
+{{Compat java.lang.String#valueOf-Object, java.lang.String#valueOf-boolean, java.lang.String#valueOf-char, java.lang.String#valueOf-char-2, java.lang.String#valueOf-char-int-int, java.lang.String#valueOf-double, java.lang.String#valueOf-float, java.lang.String#valueOf-int, java.lang.String#valueOf-long}}
 
 ## 参见
 

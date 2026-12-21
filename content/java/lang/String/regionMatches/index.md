@@ -40,6 +40,21 @@ public boolean regionMatches(int offset, String other, int otherOffset, int leng
 
 比四参版本多一个 `ignoreCase` 开关，其余语义完全相同。`ignoreCase` 为 `true` 时逐个字符折叠大小写再比较：先按 `Character.toUpperCase` 比一次，仍不等再按 `Character.toLowerCase` 比一次——与 {{Jref java.lang.String#equalsIgnoreCase}} 同一套折叠规则，不读默认 `Locale`。范围判断、`length == 0`、`null` 抛 `NullPointerException` 的行为都与四参版本一致。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>offset</code></dt>
+<dd>本字符串中待比较区间的起点下标（含），从 0 开始；不能为负。</dd>
+<dt><code>other</code></dt>
+<dd>另一个要比较的字符串，不能为 <code>null</code>。</dd>
+<dt><code>otherOffset</code></dt>
+<dd><code>other</code> 中待比较区间的起点下标（含），从 0 开始；不能为负。</dd>
+<dt><code>length</code></dt>
+<dd>要比较的字符数（按 UTF-16 <code>char</code> 计），不是结束下标。</dd>
+<dt><code>ignoreCase</code></dt>
+<dd>仅五参重载有：为 <code>true</code> 时忽略大小写比较（按 <code>Character.toUpperCase</code> / <code>Character.toLowerCase</code> 折叠，不依赖默认 <code>Locale</code>）；四参重载等价于传 <code>false</code>。</dd>
+</dl>
+
 ## 返回值
 
 两个重载都返回 `boolean`：两段区间逐字符相同返回 `true`。`length` 小于等于 `0` 时是**空区间，直接返回 `true`**（不抛异常）；区间越界返回 `false`；`other` 为 `null` 抛 `NullPointerException`。

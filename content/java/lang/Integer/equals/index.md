@@ -15,7 +15,10 @@ public boolean equals(Object object)
 
 ## 参数
 
-`object` —— 待比较对象。
+<dl class="api-list">
+<dt><code>object</code></dt>
+<dd>待比较对象。</dd>
+</dl>
 
 ## 返回值
 

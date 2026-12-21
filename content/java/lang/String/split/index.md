@@ -66,6 +66,15 @@ public String[] split(String regex, int limit)
 
 与上一个的差别只在 `limit`，正则语义完全一样——`limit` 不会把参数变成字面量。`limit == 1` 时一刀不切，返回只含原串的单元素数组。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>regex</code></dt>
+<dd>分隔用的正则表达式，不是字面量；元字符需转义或用 <code>Pattern.quote</code> 包裹。不能为 <code>null</code>，语法错误抛 <code>PatternSyntaxException</code>。</dd>
+<dt><code>limit</code></dt>
+<dd>仅 <code>split(String, int)</code> 有：大于 0 时最多切 <code>limit - 1</code> 刀并保留尾部空串；等于 0 时不限刀数并丢弃尾部空串（单参数版等价于 <code>0</code>）；小于 0 时不限刀数并保留尾部空串。</dd>
+</dl>
+
 ## 返回值
 
 `String[]`：匹配不上的部分依次入数组；`limit` 为 `0` 时丢弃尾部空串，只匹配到开头时返回空数组，对空字符串调用返回 `[""]`。

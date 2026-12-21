@@ -46,7 +46,8 @@ def main():
             'java8': False,
             'summary_en': javadoc.summary_en(javadoc.strip_tags(javadoc.class_doc(text)))
             if text else '',
-            'members': javadoc.build_members(t, text, since, home=home) if text else {},
+            'members': javadoc.inherit_member_docs(
+                fqcn, javadoc.build_members(t, text, since, home=home) if text else {}, home=home),
         }
     OUT.write_text(json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=2) + '\n',
                    encoding='utf-8')

@@ -66,6 +66,8 @@ def main():
         if not text:
             no_doc.append(fqcn)
         since = javadoc.since_of(text) if text else None
+        members = javadoc.build_members(t, text, since) if text else {}
+        javadoc.inherit_member_docs(fqcn, members)
         data[fqcn] = {
             'simple': t['simple'],
             'kind': t['kind'],
@@ -74,7 +76,7 @@ def main():
             'java8': True,
             'summary_en': javadoc.summary_en(javadoc.strip_tags(javadoc.class_doc(text)))
             if text else '',
-            'members': javadoc.build_members(t, text, since) if text else {},
+            'members': members,
         }
 
     path = out_path(args.pkg)

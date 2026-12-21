@@ -15,7 +15,12 @@ public static int compare(int value, int other)
 
 ## 参数
 
-`value`、`other` —— 两个待比较的数。
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>两个待比较的数之一。</dd>
+<dt><code>other</code></dt>
+<dd>两个待比较的数中的另一个。</dd>
+</dl>
 
 ## 返回值
 

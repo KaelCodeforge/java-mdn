@@ -15,7 +15,10 @@ public int compareTo(Integer anotherInteger)
 
 ## 参数
 
-`anotherInteger` —— 待比较的对象，不能为 `null`。
+<dl class="api-list">
+<dt><code>anotherInteger</code></dt>
+<dd>待比较的对象，不能为 <code>null</code>。</dd>
+</dl>
 
 ## 返回值
 

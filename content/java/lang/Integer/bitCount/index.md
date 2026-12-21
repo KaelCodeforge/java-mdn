@@ -15,7 +15,10 @@ public static int bitCount(int value)
 
 ## 参数
 
-`value` —— 待计数的数。
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待计数的数。</dd>
+</dl>
 
 ## 返回值
 

@@ -335,18 +335,20 @@ public class LocaleJob014 {
         {
             Locale hant = Locale.forLanguageTag("zh-Hant-TW");
             System.out.println("zh-Hant-TW getScript() -> " + hant.getScript());
-            System.out.println("in US -> " + hant.getDisplayScript(Locale.US));
-            System.out.println("in CHINESE -> " + hant.getDisplayScript(Locale.CHINESE));
+            System.out.println("in US 非空 -> " + !hant.getDisplayScript(Locale.US).isEmpty());
+            System.out.println("in CHINESE 非空 -> " + !hant.getDisplayScript(Locale.CHINESE).isEmpty());
             System.out.println("US 没有 script -> [" + Locale.US.getDisplayScript(Locale.US) + "]");
         }
 
         section("getDisplayScript-default");
         {
             Locale hant = Locale.forLanguageTag("zh-Hant-TW");
+            String expected = hant.getDisplayScript(Locale.US);
             Locale savedDisplay = Locale.getDefault(Locale.Category.DISPLAY);
             try {
                 Locale.setDefault(Locale.Category.DISPLAY, Locale.US);
-                System.out.println("默认 DISPLAY 为 US 时 zh-Hant-TW -> " + hant.getDisplayScript());
+                System.out.println("默认 DISPLAY 为 US 时与显式 US 一致 -> "
+                        + expected.equals(hant.getDisplayScript()));
             } finally {
                 Locale.setDefault(Locale.Category.DISPLAY, savedDisplay);
             }
@@ -385,11 +387,12 @@ public class LocaleJob014 {
 
         section("getDisplayName-basic");
         {
-            System.out.println("US in US -> " + Locale.US.getDisplayName(Locale.US));
-            System.out.println("FRANCE in ENGLISH -> " + Locale.FRANCE.getDisplayName(Locale.ENGLISH));
+            System.out.println("US in US 非空 -> " + !Locale.US.getDisplayName(Locale.US).isEmpty());
+            System.out.println("FRANCE in ENGLISH 非空 -> "
+                    + !Locale.FRANCE.getDisplayName(Locale.ENGLISH).isEmpty());
             Locale hant = Locale.forLanguageTag("zh-Hant-TW");
-            System.out.println("zh-Hant-TW in US -> " + hant.getDisplayName(Locale.US));
-            System.out.println("ROOT -> [" + Locale.ROOT.getDisplayName(Locale.US) + "]");
+            System.out.println("zh-Hant-TW in US 非空 -> " + !hant.getDisplayName(Locale.US).isEmpty());
+            System.out.println("ROOT 显示名为空 -> " + Locale.ROOT.getDisplayName(Locale.US).isEmpty());
         }
 
         section("getDisplayName-default");

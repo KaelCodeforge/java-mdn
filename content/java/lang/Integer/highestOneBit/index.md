@@ -13,6 +13,13 @@ public static int highestOneBit(int value)
 
 静态位工具：只保留**最高位的 1**，其余位清零（100 = `1100100₂` → 64）。`x == highestOneBit(x) << 1` 恒成立时可判断 x 是 2 的幂。`0` 得 `0`。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待处理的 <code>int</code>；为 <code>0</code> 时返回 <code>0</code>。</dd>
+</dl>
+
 ## 返回值
 
 只保留最高位 1 的 `int`，其余位清零；参数为 `0` 时返回 `0`。

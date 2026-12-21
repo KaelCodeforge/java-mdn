@@ -212,6 +212,48 @@ def types_of(params):
     return out
 
 
+def param_types(params):
+    """参数类型签名，保留数组维度：'char[] data, int offset' -> ('char[]', 'int')。
+    用来跨人工词条与反射清单匹配重载，避免 char 与 char[] 因 slug 相同而错配。"""
+    out = []
+    for p in [x.strip() for x in params.split(',') if x.strip()]:
+        parts = p.rsplit(' ', 1)
+        t = parts[0] if len(parts) == 2 and parts[1].isidentifier() else p
+        t = short_params(t).replace('...', '[]')
+        out.append(re.sub(r'\s+', '', t))
+    return tuple(out)
+
+
+# 人工词条把多个基本类型重载合成一行时，拆成逐重载条目并补各自的摘要
+GROUPED_PRIMITIVE_VALUE_OF = {
+    'boolean': '返回 boolean 参数的字符串表示形式，等价于 Boolean.toString(boolean)',
+    'char': '返回 char 参数的字符串表示形式，即长度为 1 的字符串，等价于 Character.toString(char)',
+    'int': '返回 int 参数的字符串表示形式，等价于 Integer.toString(int)',
+    'long': '返回 long 参数的字符串表示形式，等价于 Long.toString(long)',
+    'float': '返回 float 参数的字符串表示形式，等价于 Float.toString(float)',
+    'double': '返回 double 参数的字符串表示形式，等价于 Double.toString(double)',
+}
+
+
+def expand_grouped(members):
+    """把 title 形如 `valueOf(boolean / char / int / long)` 的合并词条拆成单个重载。"""
+    out = []
+    for m in members:
+        sig = m.get('title') or m.get('sig', '')
+        name, sep, rest = sig.partition('(')
+        params = rest.rstrip(')') if sep else ''
+        if ' / ' in params:
+            for t in [x.strip() for x in params.split('/') if x.strip()]:
+                item = dict(m)
+                item['title'] = '%s(%s)' % (name, t)
+                item['summary'] = GROUPED_PRIMITIVE_VALUE_OF.get(
+                    t, m.get('summary', ''))
+                out.append(item)
+        else:
+            out.append(m)
+    return out
+
+
 def build_slugs(sigs):
     names = {}
     for s in sigs:
@@ -237,6 +279,7 @@ def build_slugs(sigs):
 
 def build_table(members, simple):
     """人工词条 -> 该类在 compat.json 里的 members 表（包含重载合并）"""
+    members = expand_grouped(members)
     sigs = [m['title'] for m in members]
     slugs = build_slugs(sigs)
     table = {}
@@ -334,7 +377,59 @@ def main():
     # 成员清单与 javadoc 来自 JDK 8 反射 + src.zip，版本、参数、返回值都是核过的，不留空。
     # 成员中文说明在 data/<包>-zh.json，还没写到的先留空，由页面显示「待写」。
     zh = load_zh()
-    for fqcn, t in detailed_types().items():
+    detail = detailed_types()
+
+    # 人工词条文件可能把多个重载合成一行（例如 String 的
+    # `valueOf(boolean / char / int / long / float / double)`），而反射清单里是逐个重载。
+    # 用反射清单补齐缺的成员，已有 slug 一律保留人工词条的版本与摘要。
+    for fqcn, table in tables.items():
+        t = detail.get(fqcn)
+        if not t:
+            continue
+        # 按（方法名 + 参数类型）匹配，而不是按 slug：char 与 char[] 的 slug 可能因
+        # 历史命名互换，按 slug 会把同一签名重复加入。
+        existing = {(v['name'], param_types(v['params'])) for v in table.values()}
+        # 人工词条里只有一个重载时，title 可能省略参数列表（如 `charAt`），
+        # 反射清单同名也只有一个重载时视为同一成员。
+        bare = {v['name'] for v in table.values() if not v['params']}
+        counts = {}
+        for m in t['members'].values():
+            counts[m['name']] = counts.get(m['name'], 0) + 1
+        added = []
+        for slug, m in t['members'].items():
+            key = (m['name'], param_types(m['params']))
+            if key in existing or (m['name'] in bare and counts[m['name']] == 1):
+                continue
+            cands = {v.get('summary', '') for v in table.values()
+                     if v['name'] == m['name'] and v.get('summary')}
+            summary = cands.pop() if len(cands) == 1 else ''
+            target = slug
+            i = 2
+            while target in table:
+                target = '%s-%d' % (slug, i)
+                i += 1
+            entry = {
+                'title': m['name'] + ('(%s)' % short_params(m['params']) if m['params'] else ''),
+                'name': m['name'],
+                'slug': target,
+                'kind': m['kind'],
+                'params': m['params'],
+                'since': m['since'],
+                'java8': derive_java8(m['since']),
+                'deprecated': bool(m.get('deprecated')),
+                'static': bool(m.get('static')),
+                'summary': summary,
+            }
+            for flag in ('protected', 'abstract', 'final', 'varargs', 'declaration'):
+                if m.get(flag):
+                    entry[flag] = m[flag]
+            table[target] = entry
+            existing.add(key)
+            added.append(target)
+        if added:
+            merge_overloads(table, t['simple'])
+
+    for fqcn, t in detail.items():
         if fqcn in out:
             continue            # 人工词条（String / Object / Integer / Comparable）优先
         members = {}

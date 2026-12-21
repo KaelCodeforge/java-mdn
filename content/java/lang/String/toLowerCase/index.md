@@ -83,6 +83,13 @@ locale 决定用哪套规则，怎么选：
 
 土耳其语、立陶宛语的规则由**语言部分**触发（`tr`、`az`、`lt`），`Locale.US` 不会触发它们——`"I".toLowerCase(Locale.US)` 仍是 `i`。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>locale</code></dt>
+<dd>仅 <code>toLowerCase(Locale)</code> 有：决定用哪套小写映射规则，如 <code>Locale.ROOT</code>（语言中立）、<code>Locale.US</code>；不能为 <code>null</code>，否则抛 <code>NullPointerException</code>。无参重载没有参数，等价于传 <code>Locale.getDefault()</code>。</dd>
+</dl>
+
 ## 返回值
 
 小写后的字符串；**没有字符需要改时返回原对象本身**（`==` 为 `true`）。个别字符映射后长度会变（`İ` → 两个 `char`）。

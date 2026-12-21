@@ -4827,6 +4827,10 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -4861,6 +4865,10 @@
         "param_docs": [],
         "returns": null,
         "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
           {
             "type": "NullPointerException",
             "doc": ""
@@ -5005,6 +5013,10 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -5039,6 +5051,10 @@
         "param_docs": [],
         "returns": null,
         "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
           {
             "type": "NullPointerException",
             "doc": ""
@@ -5720,6 +5736,10 @@
         "param_docs": [],
         "returns": null,
         "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
           {
             "type": "NullPointerException",
             "doc": ""
@@ -15255,15 +15275,28 @@
         "signature": "public A getAnnotation(Class<A>)",
         "returns_type": "A",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation for the specified type if such an annotation is <em>present</em>, else null.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "this element's annotation for the specified annotation type if present on this element, else null",
         "throws": [
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -15276,11 +15309,11 @@
         "signature": "public Annotation[] getAnnotations()",
         "returns_type": "Annotation[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>present</em> on this element. If there are no annotations <em>present</em> on this element, the return value is an array of length 0. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "annotations present on this element",
         "throws": [],
         "declared_in": "java.lang.reflect.AnnotatedElement"
       },
@@ -15292,15 +15325,28 @@
         "signature": "public A[] getAnnotationsByType(Class<A>)",
         "returns_type": "A[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>associated</em> with this element. If there are no annotations <em>associated</em> with this element, the return value is an array of length 0. The difference between this method and #getAnnotation(Class) is that this method detects if its argument is a <em>repeatable annotation type</em> (JLS 9.6), and if so, attempts to find one or more annotations of that type by \"looking through\" a container annotation. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "all this element's annotations for the specified annotation type if associated with this element, else an array of length zero",
         "throws": [
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -15313,15 +15359,28 @@
         "signature": "public A getDeclaredAnnotation(Class<A>)",
         "returns_type": "A",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation for the specified type if such an annotation is <em>directly present</em>, else null. This method ignores inherited annotations. (Returns null if no annotations are directly present on this element.)",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if directly present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "this element's annotation for the specified annotation type if directly present on this element, else null",
         "throws": [
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -15334,11 +15393,11 @@
         "signature": "public Annotation[] getDeclaredAnnotations()",
         "returns_type": "Annotation[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>directly present</em> on this element. This method ignores inherited annotations. If there are no annotations <em>directly present</em> on this element, the return value is an array of length 0. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "annotations directly present on this element",
         "throws": [],
         "declared_in": "java.lang.reflect.AnnotatedElement"
       },
@@ -15350,15 +15409,28 @@
         "signature": "public A[] getDeclaredAnnotationsByType(Class<A>)",
         "returns_type": "A[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation(s) for the specified type if such annotations are either <em>directly present</em> or <em>indirectly present</em>. This method ignores inherited annotations. If there are no specified annotations directly or indirectly present on this element, the return value is an array of length 0. The difference between this method and #getDeclaredAnnotation(Class) is that this method detects if its argument is a <em>repeatable annotation type</em> (JLS 9.6), and if so, attempts to find one or more annotations of that type by \"looking through\" a container annotation if one is present. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if directly or indirectly present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "all this element's annotations for the specified annotation type if directly or indirectly present on this element, else an array of length zero",
         "throws": [
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -15527,15 +15599,24 @@
         "signature": "public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns true if an annotation for the specified type is <em>present</em> on this element, else false. This method is designed primarily for convenient access to marker annotations. <p>The truth value returned by this method is equivalent to: getAnnotation(annotationClass) != null <p>The body of the default method is specified to be the code above.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "true if an annotation for the specified annotation type is present on this element, else false",
         "throws": [
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -22553,11 +22634,16 @@
         "signature": "public StringBuffer append(boolean)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the boolean argument to the sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(boolean), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "b",
+            "doc": "a boolean."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22569,11 +22655,16 @@
         "signature": "public StringBuffer append(char)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the char argument to this sequence. <p> The argument is appended to the contents of this sequence. The length of this sequence increases by 1. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(char), and the character in that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "a char."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22585,11 +22676,16 @@
         "signature": "public StringBuffer append(char[])",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the char array argument to this sequence. <p> The characters of the array argument are appended, in order, to the contents of this sequence. The length of this sequence increases by the length of the argument. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(char[]), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the characters to be appended."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22601,11 +22697,16 @@
         "signature": "public StringBuffer append(double)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the double argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(double), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "d",
+            "doc": "a double."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22617,11 +22718,16 @@
         "signature": "public StringBuffer append(float)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the float argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(float), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "a float."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22633,11 +22739,16 @@
         "signature": "public StringBuffer append(int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the int argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(int), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "i",
+            "doc": "an int."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22670,11 +22781,16 @@
         "signature": "public StringBuffer append(Object)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the Object argument. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(Object), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "an Object."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22686,11 +22802,16 @@
         "signature": "public StringBuffer append(String)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified string to this character sequence. <p> The characters of the String argument are appended, in order, increasing the length of this sequence by the length of the argument. If str is null, then the four characters \"null\" are appended. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument str.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "a string."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22723,11 +22844,16 @@
         "signature": "public StringBuffer append(long)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the long argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(long), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "l",
+            "doc": "a long."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22739,15 +22865,32 @@
         "signature": "public StringBuffer append(char[], int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of a subarray of the char array argument to this sequence. <p> Characters of the char array str, starting at index offset, are appended, in order, to the contents of this sequence. The length of this sequence increases by the value of len. <p> The overall effect is exactly as if the arguments were converted to a string by the method String#valueOf(char[],int,int), and the characters of that string were then appended to this character sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the characters to be appended."
+          },
+          {
+            "name": "offset",
+            "doc": "the index of the first char to append."
+          },
+          {
+            "name": "len",
+            "doc": "the number of chars to append."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if offset < 0 or len < 0 or offset+len > str.length"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22760,15 +22903,32 @@
         "signature": "public StringBuffer append(CharSequence, int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends a subsequence of the specified CharSequence to this sequence. <p> Characters of the argument s, starting at index start, are appended, in order, to the contents of this sequence up to the (exclusive) index end. The length of this sequence is increased by the value of end - start. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in this character sequence becomes equal to the character at index <i>k</i> in this sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k+start-n</i> in the argument s. <p> If s is null, then this method appends characters as if the s parameter was a sequence containing the four characters \"null\".",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the sequence to append."
+          },
+          {
+            "name": "start",
+            "doc": "the starting index of the subsequence to be appended."
+          },
+          {
+            "name": "end",
+            "doc": "the end index of the subsequence to be appended."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if start is negative, or start is greater than end or end is greater than s.length()"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22781,11 +22941,16 @@
         "signature": "public StringBuffer appendCodePoint(int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the codePoint argument to this sequence. <p> The argument is appended to the contents of this sequence. The length of this sequence increases by Character.charCount(codePoint). <p> The overall effect is exactly as if the argument were converted to a char array by the method Character#toChars(int) and the character in that array were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "codePoint",
+            "doc": "a Unicode code point"
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22797,11 +22962,11 @@
         "signature": "public int capacity()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the current capacity. The capacity is the amount of storage available for newly inserted characters, beyond which an allocation will occur.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the current capacity",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22813,15 +22978,24 @@
         "signature": "public char charAt(int)",
         "returns_type": "char",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the char value in this sequence at the specified index. The first char value is at index 0, the next at index 1, and so on, as in array indexing. <p> The index argument must be greater than or equal to 0, and less than the length of this sequence. <p>If the char value specified by the index is a <a href=\"Character.html#unicode\">surrogate</a>, the surrogate value is returned.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index of the desired char value."
+          }
+        ],
+        "returns": "the char value at the specified index.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if index is negative or greater than or equal to length()."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22834,11 +23008,16 @@
         "signature": "public int codePointAt(int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the character (Unicode code point) at the specified index. The index refers to char values (Unicode code units) and ranges from 0 to #length()- 1. <p> If the char value specified at the given index is in the high-surrogate range, the following index is less than the length of this sequence, and the char value at the following index is in the low-surrogate range, then the supplementary code point corresponding to this surrogate pair is returned. Otherwise, the char value at the given index is returned.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index to the char values"
+          }
+        ],
+        "returns": "the code point value of the character at the index",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22850,11 +23029,16 @@
         "signature": "public int codePointBefore(int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the character (Unicode code point) before the specified index. The index refers to char values (Unicode code units) and ranges from 1 to #length(). <p> If the char value at (index - 1) is in the low-surrogate range, (index - 2) is not negative, and the char value at (index - 2) is in the high-surrogate range, then the supplementary code point value of the surrogate pair is returned. If the char value at index - 1 is an unpaired low-surrogate or a high-surrogate, the surrogate value is returned.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index following the code point that should be returned"
+          }
+        ],
+        "returns": "the Unicode code point value before the given index.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22866,11 +23050,20 @@
         "signature": "public int codePointCount(int, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the number of Unicode code points in the specified text range of this sequence. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. Thus the length (in chars) of the text range is endIndex-beginIndex. Unpaired surrogates within this sequence count as one code point each.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "beginIndex",
+            "doc": "the index to the first char of the text range."
+          },
+          {
+            "name": "endIndex",
+            "doc": "the index after the last char of the text range."
+          }
+        ],
+        "returns": "the number of Unicode code points in the specified text range",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22882,15 +23075,28 @@
         "signature": "public StringBuffer delete(int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the characters in a substring of this sequence. The substring begins at the specified start and extends to the character at index end - 1 or to the end of the sequence if no such character exists. If start is equal to end, no changes are made.",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "The ending index, exclusive."
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start is negative, greater than length(), or greater than end."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22903,15 +23109,24 @@
         "signature": "public StringBuffer deleteCharAt(int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the char at the specified position in this sequence. This sequence is shortened by one char. <p>Note: If the character at the given index is a supplementary character, this method does not remove the entire character. If correct handling of supplementary characters is required, determine the number of chars to remove by calling Character.charCount(thisSequence.codePointAt(index)), where thisSequence is this sequence.",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "Index of char to remove"
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the index is negative or greater than or equal to length()."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22924,10 +23139,15 @@
         "signature": "public void ensureCapacity(int)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Ensures that the capacity is at least equal to the specified minimum. If the current capacity is less than the argument, then a new internal array is allocated with greater capacity. The new capacity is the larger of: <ul> <li>The minimumCapacity argument. <li>Twice the old capacity, plus 2. </ul> If the minimumCapacity argument is nonpositive, this method takes no action and simply returns. Note that subsequent operations on this object can reduce the actual capacity below that requested here.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "minimumCapacity",
+            "doc": "the minimum desired capacity."
+          }
+        ],
         "returns": null,
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22940,15 +23160,36 @@
         "signature": "public void getChars(int, int, char[], int)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Characters are copied from this sequence into the destination character array dst. The first character to be copied is at index srcBegin; the last character to be copied is at index srcEnd-1. The total number of characters to be copied is srcEnd-srcBegin. The characters are copied into the subarray of dst starting at index dstBegin and ending at index: <pre>dstbegin + (srcEnd-srcBegin) - 1 </pre>",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "srcBegin",
+            "doc": "start copying at this offset."
+          },
+          {
+            "name": "srcEnd",
+            "doc": "stop copying at this offset."
+          },
+          {
+            "name": "dst",
+            "doc": "the array to copy the data into."
+          },
+          {
+            "name": "dstBegin",
+            "doc": "offset into dst."
+          }
+        ],
         "returns": null,
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if any of the following is true: <ul> <li>srcBegin is negative <li>dstBegin is negative <li>the srcBegin argument is greater than the srcEnd argument. <li>srcEnd is greater than this.length(). <li>dstBegin+srcEnd-srcBegin is greater than dst.length </ul>"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -22961,11 +23202,16 @@
         "signature": "public int indexOf(String)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the first occurrence of the specified substring. The integer returned is the smallest value <i>k</i> such that: <pre>this.toString().startsWith(str, <i>k</i>) </pre> is true.",
         "since": "1.4",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "any string."
+          }
+        ],
+        "returns": "if the string argument occurs as a substring within this object, then the index of the first character of the first such substring is returned; if it does not occur as a substring, -1 is returned.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22977,11 +23223,20 @@
         "signature": "public int indexOf(String, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the first occurrence of the specified substring, starting at the specified index. The integer returned is the smallest value k for which: <pre>k >= Math.min(fromIndex, this.length()) && this.toString().startsWith(str, k) </pre> If no such value of <i>k</i> exists, then -1 is returned.",
         "since": "1.4",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring for which to search."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index from which to start the search."
+          }
+        ],
+        "returns": "the index within this string of the first occurrence of the specified substring, starting at the specified index.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -22993,15 +23248,28 @@
         "signature": "public StringBuffer insert(int, boolean)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the boolean argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(boolean), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "b",
+            "doc": "a boolean."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23014,15 +23282,28 @@
         "signature": "public StringBuffer insert(int, double)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the double argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(double), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "d",
+            "doc": "a double."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23035,15 +23316,28 @@
         "signature": "public StringBuffer insert(int, float)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the float argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(float), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "f",
+            "doc": "a float."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23056,15 +23350,28 @@
         "signature": "public StringBuffer insert(int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the second int argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(int), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "i",
+            "doc": "an int."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23077,15 +23384,28 @@
         "signature": "public StringBuffer insert(int, CharSequence)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the specified CharSequence into this sequence. <p> The characters of the CharSequence argument are inserted, in order, into this sequence at the indicated offset, moving up any characters originally above that position and increasing the length of this sequence by the length of the argument s. <p> The result of this method is exactly the same as if it were an invocation of this object's insert(dstOffset, s, 0, s.length()) method. <p>If s is null, then the four characters \"null\" are inserted into this sequence.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "dstOffset",
+            "doc": "the offset."
+          },
+          {
+            "name": "s",
+            "doc": "the sequence to be inserted"
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23098,15 +23418,28 @@
         "signature": "public StringBuffer insert(int, long)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the long argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(long), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "l",
+            "doc": "a long."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23119,15 +23452,28 @@
         "signature": "public StringBuffer insert(int, char)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the char argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(char), and the character in that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "c",
+            "doc": "a char."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23140,15 +23486,28 @@
         "signature": "public StringBuffer insert(int, char[])",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the char array argument into this sequence. <p> The characters of the array argument are inserted into the contents of this sequence at the position indicated by offset. The length of this sequence increases by the length of the argument. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(char[]), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "str",
+            "doc": "a character array."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23161,15 +23520,28 @@
         "signature": "public StringBuffer insert(int, Object)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the Object argument into this character sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(Object), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "obj",
+            "doc": "an Object."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23182,15 +23554,28 @@
         "signature": "public StringBuffer insert(int, String)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string into this character sequence. <p> The characters of the String argument are inserted, in order, into this sequence at the indicated offset, moving up any characters originally above that position and increasing the length of this sequence by the length of the argument. If str is null, then the four characters \"null\" are inserted into this sequence. <p> The character at index <i>k</i> in the new character sequence is equal to: <ul> <li>the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than offset <li>the character at index <i>k</i>-offset in the argument str, if <i>k</i> is not less than offset but is less than offset+str.length() <li>the character at index <i>k</i>-str.length() in the old character sequence, if <i>k</i> is not less than offset+str.length() </ul><p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "str",
+            "doc": "a string."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23203,15 +23588,36 @@
         "signature": "public StringBuffer insert(int, char[], int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of a subarray of the str array argument into this sequence. The subarray begins at the specified offset and extends len chars. The characters of the subarray are inserted into this sequence at the position indicated by index. The length of this sequence increases by len chars.",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "position at which to insert subarray."
+          },
+          {
+            "name": "str",
+            "doc": "A char array."
+          },
+          {
+            "name": "offset",
+            "doc": "the index of the first char in subarray to be inserted."
+          },
+          {
+            "name": "len",
+            "doc": "the number of chars in the subarray to be inserted."
+          }
+        ],
+        "returns": "This object",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if index is negative or greater than length(), or offset or len are negative, or (offset+len) is greater than str.length."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23224,15 +23630,36 @@
         "signature": "public StringBuffer insert(int, CharSequence, int, int)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts a subsequence of the specified CharSequence into this sequence. <p> The subsequence of the argument s specified by start and end are inserted, in order, into this sequence at the specified destination offset, moving up any characters originally above that position. The length of this sequence is increased by end - start. <p> The character at index <i>k</i> in this sequence becomes equal to: <ul> <li>the character at index <i>k</i> in this sequence, if <i>k</i> is less than dstOffset <li>the character at index <i>k</i>+start-dstOffset in the argument s, if <i>k</i> is greater than or equal to dstOffset but is less than dstOffset+end-start <li>the character at index <i>k</i>-(end-start) in this sequence, if <i>k</i> is greater than or equal to dstOffset+end-start </ul><p> The dstOffset argument must be greater than or equal to 0, and less than or equal to the length of this sequence. <p>The start argument must be nonnegative, and not greater than end. <p>The end argument must be greater than or equal to start, and less than or equal to the length of s. <p>If s is null, then this method inserts characters as if the s parameter was a sequence containing the four characters \"null\".",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "dstOffset",
+            "doc": "the offset in this sequence."
+          },
+          {
+            "name": "s",
+            "doc": "the sequence to be inserted."
+          },
+          {
+            "name": "start",
+            "doc": "the starting index of the subsequence to be inserted."
+          },
+          {
+            "name": "end",
+            "doc": "the end index of the subsequence to be inserted."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if dstOffset is negative or greater than this.length(), or start or end are negative, or start is greater than end or end is greater than s.length()"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23245,11 +23672,16 @@
         "signature": "public int lastIndexOf(String)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the rightmost occurrence of the specified substring. The rightmost empty string \"\" is considered to occur at the index value this.length(). The returned index is the largest value <i>k</i> such that <pre>this.toString().startsWith(str, k) </pre> is true.",
         "since": "1.4",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring to search for."
+          }
+        ],
+        "returns": "if the string argument occurs one or more times as a substring within this object, then the index of the first character of the last such substring is returned. If it does not occur as a substring, -1 is returned.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23261,11 +23693,20 @@
         "signature": "public int lastIndexOf(String, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the last occurrence of the specified substring. The integer returned is the largest value <i>k</i> such that: <pre>k <= Math.min(fromIndex, this.length()) && this.toString().startsWith(str, k) </pre> If no such value of <i>k</i> exists, then -1 is returned.",
         "since": "1.4",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring to search for."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index to start the search from."
+          }
+        ],
+        "returns": "the index within this sequence of the last occurrence of the specified substring.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23277,11 +23718,11 @@
         "signature": "public int length()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the length (character count).",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the length of the sequence of characters currently represented by this object",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23293,11 +23734,20 @@
         "signature": "public int offsetByCodePoints(int, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this sequence that is offset from the given index by codePointOffset code points. Unpaired surrogates within the text range given by index and codePointOffset count as one code point each.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index to be offset"
+          },
+          {
+            "name": "codePointOffset",
+            "doc": "the offset in code points"
+          }
+        ],
+        "returns": "the index within this sequence",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23309,15 +23759,32 @@
         "signature": "public StringBuffer replace(int, int, String)",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the characters in a substring of this sequence with characters in the specified String. The substring begins at the specified start and extends to the character at index end - 1 or to the end of the sequence if no such character exists. First the characters in the substring are removed and then the specified String is inserted at start. (This sequence will be lengthened to accommodate the specified String if necessary.)",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "The ending index, exclusive."
+          },
+          {
+            "name": "str",
+            "doc": "String that will replace previous contents."
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start is negative, greater than length(), or greater than end."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23330,11 +23797,11 @@
         "signature": "public StringBuffer reverse()",
         "returns_type": "StringBuffer",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Causes this character sequence to be replaced by the reverse of the sequence. If there are any surrogate pairs included in the sequence, these are treated as single characters for the reverse operation. Thus, the order of the high-low surrogates is never reversed. Let <i>n</i> be the character length of this character sequence (not the length in char values) just prior to execution of the reverse method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>n-k-1</i> in the old character sequence. <p>Note that the reverse operation may result in producing surrogate pairs that were unpaired low-surrogates and high-surrogates before the operation. For example, reversing \"\\u005CuDC00\\u005CuD800\" produces \"\\u005CuD800\\u005CuDC00\" which is a valid surrogate pair.",
         "since": "1.0.2",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23346,15 +23813,28 @@
         "signature": "public void setCharAt(int, char)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "The character at the specified index is set to ch. This sequence is altered to represent a new character sequence that is identical to the old character sequence, except that it contains the character ch at position index. <p> The index argument must be greater than or equal to 0, and less than the length of this sequence.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index of the character to modify."
+          },
+          {
+            "name": "ch",
+            "doc": "the new character."
+          }
+        ],
         "returns": null,
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if index is negative or greater than or equal to length()."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23367,15 +23847,24 @@
         "signature": "public void setLength(int)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Sets the length of the character sequence. The sequence is changed to a new character sequence whose length is specified by the argument. For every nonnegative index <i>k</i> less than newLength, the character at index <i>k</i> in the new character sequence is the same as the character at index <i>k</i> in the old sequence if <i>k</i> is less than the length of the old character sequence; otherwise, it is the null character '\\u005Cu0000'. In other words, if the newLength argument is less than the current length, the length is changed to the specified length. <p> If the newLength argument is greater than or equal to the current length, sufficient null characters ('\\u005Cu0000') are appended so that length becomes the newLength argument. <p> The newLength argument must be greater than or equal to 0.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "newLength",
+            "doc": "the new length"
+          }
+        ],
         "returns": null,
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the newLength argument is negative."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23388,15 +23877,28 @@
         "signature": "public CharSequence subSequence(int, int)",
         "returns_type": "CharSequence",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a new character sequence that is a subsequence of this sequence. <p> An invocation of this method of the form <pre>sb.subSequence(begin, end)</pre> behaves in exactly the same way as the invocation <pre>sb.substring(begin, end)</pre> This method is provided so that this class can implement the CharSequence interface.",
         "since": "1.4",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "the start index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "the end index, exclusive."
+          }
+        ],
+        "returns": "the specified subsequence.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if start or end are negative, if end is greater than length(), or if start is greater than end"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23409,15 +23911,24 @@
         "signature": "public String substring(int)",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a new String that contains a subsequence of characters currently contained in this character sequence. The substring begins at the specified index and extends to the end of this sequence.",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          }
+        ],
+        "returns": "The new string.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start is less than zero, or greater than the length of this object."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23430,15 +23941,28 @@
         "signature": "public String substring(int, int)",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a new String that contains a subsequence of characters currently contained in this sequence. The substring begins at the specified start and extends to the character at index end - 1.",
         "since": "1.2",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "The ending index, exclusive."
+          }
+        ],
+        "returns": "The new string.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start or end are negative or greater than length(), or start is greater than end."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23451,11 +23975,11 @@
         "signature": "public String toString()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a string representing the data in this sequence. A new String object is allocated and initialized to contain the character sequence currently represented by this object. This String is then returned. Subsequent changes to this sequence do not affect the contents of the String.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a string representation of this sequence of characters.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23467,7 +23991,7 @@
         "signature": "public void trimToSize()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Attempts to reduce storage used for the character sequence. If the buffer is larger than necessary to hold its current sequence of characters, then it may be resized to become more space efficient. Calling this method may, but is not required to, affect the value returned by a subsequent call to the #capacity() method.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [],
@@ -23573,11 +24097,16 @@
         "signature": "public StringBuilder append(boolean)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the boolean argument to the sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(boolean), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "b",
+            "doc": "a boolean."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23589,11 +24118,16 @@
         "signature": "public StringBuilder append(char)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the char argument to this sequence. <p> The argument is appended to the contents of this sequence. The length of this sequence increases by 1. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(char), and the character in that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "a char."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23605,11 +24139,16 @@
         "signature": "public StringBuilder append(char[])",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the char array argument to this sequence. <p> The characters of the array argument are appended, in order, to the contents of this sequence. The length of this sequence increases by the length of the argument. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(char[]), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the characters to be appended."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23621,11 +24160,16 @@
         "signature": "public StringBuilder append(double)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the double argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(double), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "d",
+            "doc": "a double."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23637,11 +24181,16 @@
         "signature": "public StringBuilder append(float)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the float argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(float), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "f",
+            "doc": "a float."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23653,11 +24202,16 @@
         "signature": "public StringBuilder append(int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the int argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(int), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "i",
+            "doc": "an int."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23669,12 +24223,22 @@
         "signature": "public StringBuilder append(CharSequence)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified character sequence to this <tt>Appendable</tt>. <p> Depending on which class implements the character sequence <tt>csq</tt>, the entire sequence may not be appended. For instance, if <tt>csq</tt> is a java.nio.CharBuffer then the subsequence to append is defined by the buffer's position and limit.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "csq",
+            "doc": "The character sequence to append. If <tt>csq</tt> is <tt>null</tt>, then the four characters <tt>\"null\"</tt> are appended to this Appendable."
+          }
+        ],
+        "returns": "A reference to this <tt>Appendable</tt>",
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "If an I/O error occurs"
+          }
+        ],
         "declared_in": "java.lang.AbstractStringBuilder",
         "since_from": "java.lang.AbstractStringBuilder"
       },
@@ -23686,11 +24250,16 @@
         "signature": "public StringBuilder append(Object)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the Object argument. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(Object), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "an Object."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23702,11 +24271,16 @@
         "signature": "public StringBuilder append(String)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified string to this character sequence. <p> The characters of the String argument are appended, in order, increasing the length of this sequence by the length of the argument. If str is null, then the four characters \"null\" are appended. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k-n</i> in the argument str.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "a string."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23740,11 +24314,16 @@
         "signature": "public StringBuilder append(long)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the long argument to this sequence. <p> The overall effect is exactly as if the argument were converted to a string by the method String#valueOf(long), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "l",
+            "doc": "a long."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23756,15 +24335,32 @@
         "signature": "public StringBuilder append(char[], int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of a subarray of the char array argument to this sequence. <p> Characters of the char array str, starting at index offset, are appended, in order, to the contents of this sequence. The length of this sequence increases by the value of len. <p> The overall effect is exactly as if the arguments were converted to a string by the method String#valueOf(char[],int,int), and the characters of that string were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the characters to be appended."
+          },
+          {
+            "name": "offset",
+            "doc": "the index of the first char to append."
+          },
+          {
+            "name": "len",
+            "doc": "the number of chars to append."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if offset < 0 or len < 0 or offset+len > str.length"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23777,15 +24373,32 @@
         "signature": "public StringBuilder append(CharSequence, int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends a subsequence of the specified CharSequence to this sequence. <p> Characters of the argument s, starting at index start, are appended, in order, to the contents of this sequence up to the (exclusive) index end. The length of this sequence is increased by the value of end - start. <p> Let <i>n</i> be the length of this character sequence just prior to execution of the append method. Then the character at index <i>k</i> in this character sequence becomes equal to the character at index <i>k</i> in this sequence, if <i>k</i> is less than <i>n</i>; otherwise, it is equal to the character at index <i>k+start-n</i> in the argument s. <p> If s is null, then this method appends characters as if the s parameter was a sequence containing the four characters \"null\".",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "s",
+            "doc": "the sequence to append."
+          },
+          {
+            "name": "start",
+            "doc": "the starting index of the subsequence to be appended."
+          },
+          {
+            "name": "end",
+            "doc": "the end index of the subsequence to be appended."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if start is negative, or start is greater than end or end is greater than s.length()"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23798,11 +24411,16 @@
         "signature": "public StringBuilder appendCodePoint(int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the string representation of the codePoint argument to this sequence. <p> The argument is appended to the contents of this sequence. The length of this sequence increases by Character.charCount(codePoint). <p> The overall effect is exactly as if the argument were converted to a char array by the method Character#toChars(int) and the character in that array were then appended to this character sequence.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "codePoint",
+            "doc": "a Unicode code point"
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23814,15 +24432,28 @@
         "signature": "public StringBuilder delete(int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the characters in a substring of this sequence. The substring begins at the specified start and extends to the character at index end - 1 or to the end of the sequence if no such character exists. If start is equal to end, no changes are made.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "The ending index, exclusive."
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start is negative, greater than length(), or greater than end."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23835,15 +24466,24 @@
         "signature": "public StringBuilder deleteCharAt(int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the char at the specified position in this sequence. This sequence is shortened by one char. <p>Note: If the character at the given index is a supplementary character, this method does not remove the entire character. If correct handling of supplementary characters is required, determine the number of chars to remove by calling Character.charCount(thisSequence.codePointAt(index)), where thisSequence is this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "Index of char to remove"
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the index is negative or greater than or equal to length()."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23856,11 +24496,16 @@
         "signature": "public int indexOf(String)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the first occurrence of the specified substring. The integer returned is the smallest value <i>k</i> such that: <pre>this.toString().startsWith(str, <i>k</i>) </pre> is true.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "any string."
+          }
+        ],
+        "returns": "if the string argument occurs as a substring within this object, then the index of the first character of the first such substring is returned; if it does not occur as a substring, -1 is returned.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23872,11 +24517,20 @@
         "signature": "public int indexOf(String, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the first occurrence of the specified substring, starting at the specified index. The integer returned is the smallest value k for which: <pre>k >= Math.min(fromIndex, this.length()) && this.toString().startsWith(str, k) </pre> If no such value of <i>k</i> exists, then -1 is returned.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring for which to search."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index from which to start the search."
+          }
+        ],
+        "returns": "the index within this string of the first occurrence of the specified substring, starting at the specified index.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -23888,15 +24542,28 @@
         "signature": "public StringBuilder insert(int, boolean)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the boolean argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(boolean), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "b",
+            "doc": "a boolean."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23909,15 +24576,28 @@
         "signature": "public StringBuilder insert(int, char)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the char argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(char), and the character in that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "c",
+            "doc": "a char."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23930,15 +24610,28 @@
         "signature": "public StringBuilder insert(int, char[])",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the char array argument into this sequence. <p> The characters of the array argument are inserted into the contents of this sequence at the position indicated by offset. The length of this sequence increases by the length of the argument. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(char[]), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "str",
+            "doc": "a character array."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23951,15 +24644,28 @@
         "signature": "public StringBuilder insert(int, double)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the double argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(double), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "d",
+            "doc": "a double."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23972,15 +24678,28 @@
         "signature": "public StringBuilder insert(int, float)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the float argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(float), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "f",
+            "doc": "a float."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -23993,15 +24712,28 @@
         "signature": "public StringBuilder insert(int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the second int argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(int), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "i",
+            "doc": "an int."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24014,15 +24746,28 @@
         "signature": "public StringBuilder insert(int, CharSequence)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the specified CharSequence into this sequence. <p> The characters of the CharSequence argument are inserted, in order, into this sequence at the indicated offset, moving up any characters originally above that position and increasing the length of this sequence by the length of the argument s. <p> The result of this method is exactly the same as if it were an invocation of this object's insert(dstOffset, s, 0, s.length()) method. <p>If s is null, then the four characters \"null\" are inserted into this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "dstOffset",
+            "doc": "the offset."
+          },
+          {
+            "name": "s",
+            "doc": "the sequence to be inserted"
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24035,15 +24780,28 @@
         "signature": "public StringBuilder insert(int, Object)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the Object argument into this character sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(Object), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "obj",
+            "doc": "an Object."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24056,15 +24814,28 @@
         "signature": "public StringBuilder insert(int, String)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string into this character sequence. <p> The characters of the String argument are inserted, in order, into this sequence at the indicated offset, moving up any characters originally above that position and increasing the length of this sequence by the length of the argument. If str is null, then the four characters \"null\" are inserted into this sequence. <p> The character at index <i>k</i> in the new character sequence is equal to: <ul> <li>the character at index <i>k</i> in the old character sequence, if <i>k</i> is less than offset <li>the character at index <i>k</i>-offset in the argument str, if <i>k</i> is not less than offset but is less than offset+str.length() <li>the character at index <i>k</i>-str.length() in the old character sequence, if <i>k</i> is not less than offset+str.length() </ul><p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "str",
+            "doc": "a string."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24077,15 +24848,28 @@
         "signature": "public StringBuilder insert(int, long)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of the long argument into this sequence. <p> The overall effect is exactly as if the second argument were converted to a string by the method String#valueOf(long), and the characters of that string were then inserted into this character sequence at the indicated offset. <p> The offset argument must be greater than or equal to 0, and less than or equal to the length of this sequence.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "offset",
+            "doc": "the offset."
+          },
+          {
+            "name": "l",
+            "doc": "a long."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if the offset is invalid."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24098,15 +24882,36 @@
         "signature": "public StringBuilder insert(int, char[], int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts the string representation of a subarray of the str array argument into this sequence. The subarray begins at the specified offset and extends len chars. The characters of the subarray are inserted into this sequence at the position indicated by index. The length of this sequence increases by len chars.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "position at which to insert subarray."
+          },
+          {
+            "name": "str",
+            "doc": "A char array."
+          },
+          {
+            "name": "offset",
+            "doc": "the index of the first char in subarray to be inserted."
+          },
+          {
+            "name": "len",
+            "doc": "the number of chars in the subarray to be inserted."
+          }
+        ],
+        "returns": "This object",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if index is negative or greater than length(), or offset or len are negative, or (offset+len) is greater than str.length."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24119,15 +24924,36 @@
         "signature": "public StringBuilder insert(int, CharSequence, int, int)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Inserts a subsequence of the specified CharSequence into this sequence. <p> The subsequence of the argument s specified by start and end are inserted, in order, into this sequence at the specified destination offset, moving up any characters originally above that position. The length of this sequence is increased by end - start. <p> The character at index <i>k</i> in this sequence becomes equal to: <ul> <li>the character at index <i>k</i> in this sequence, if <i>k</i> is less than dstOffset <li>the character at index <i>k</i>+start-dstOffset in the argument s, if <i>k</i> is greater than or equal to dstOffset but is less than dstOffset+end-start <li>the character at index <i>k</i>-(end-start) in this sequence, if <i>k</i> is greater than or equal to dstOffset+end-start </ul><p> The dstOffset argument must be greater than or equal to 0, and less than or equal to the length of this sequence. <p>The start argument must be nonnegative, and not greater than end. <p>The end argument must be greater than or equal to start, and less than or equal to the length of s. <p>If s is null, then this method inserts characters as if the s parameter was a sequence containing the four characters \"null\".",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "dstOffset",
+            "doc": "the offset in this sequence."
+          },
+          {
+            "name": "s",
+            "doc": "the sequence to be inserted."
+          },
+          {
+            "name": "start",
+            "doc": "the starting index of the subsequence to be inserted."
+          },
+          {
+            "name": "end",
+            "doc": "the end index of the subsequence to be inserted."
+          }
+        ],
+        "returns": "a reference to this object.",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if dstOffset is negative or greater than this.length(), or start or end are negative, or start is greater than end or end is greater than s.length()"
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24140,11 +24966,16 @@
         "signature": "public int lastIndexOf(String)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the rightmost occurrence of the specified substring. The rightmost empty string \"\" is considered to occur at the index value this.length(). The returned index is the largest value <i>k</i> such that <pre>this.toString().startsWith(str, k) </pre> is true.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring to search for."
+          }
+        ],
+        "returns": "if the string argument occurs one or more times as a substring within this object, then the index of the first character of the last such substring is returned. If it does not occur as a substring, -1 is returned.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -24156,11 +24987,20 @@
         "signature": "public int lastIndexOf(String, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the index within this string of the last occurrence of the specified substring. The integer returned is the largest value <i>k</i> such that: <pre>k <= Math.min(fromIndex, this.length()) && this.toString().startsWith(str, k) </pre> If no such value of <i>k</i> exists, then -1 is returned.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "str",
+            "doc": "the substring to search for."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the index to start the search from."
+          }
+        ],
+        "returns": "the index within this sequence of the last occurrence of the specified substring.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -24172,15 +25012,32 @@
         "signature": "public StringBuilder replace(int, int, String)",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the characters in a substring of this sequence with characters in the specified String. The substring begins at the specified start and extends to the character at index end - 1 or to the end of the sequence if no such character exists. First the characters in the substring are removed and then the specified String is inserted at start. (This sequence will be lengthened to accommodate the specified String if necessary.)",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "The beginning index, inclusive."
+          },
+          {
+            "name": "end",
+            "doc": "The ending index, exclusive."
+          },
+          {
+            "name": "str",
+            "doc": "String that will replace previous contents."
+          }
+        ],
+        "returns": "This object.",
         "throws": [
           {
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "StringIndexOutOfBoundsException",
+            "doc": "if start is negative, greater than length(), or greater than end."
           }
         ],
         "declared_in": "java.lang.AbstractStringBuilder"
@@ -24193,11 +25050,11 @@
         "signature": "public StringBuilder reverse()",
         "returns_type": "StringBuilder",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Causes this character sequence to be replaced by the reverse of the sequence. If there are any surrogate pairs included in the sequence, these are treated as single characters for the reverse operation. Thus, the order of the high-low surrogates is never reversed. Let <i>n</i> be the character length of this character sequence (not the length in char values) just prior to execution of the reverse method. Then the character at index <i>k</i> in the new character sequence is equal to the character at index <i>n-k-1</i> in the old character sequence. <p>Note that the reverse operation may result in producing surrogate pairs that were unpaired low-surrogates and high-surrogates before the operation. For example, reversing \"\\u005CuDC00\\u005CuD800\" produces \"\\u005CuD800\\u005CuDC00\" which is a valid surrogate pair.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a reference to this object.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       },
@@ -24209,11 +25066,11 @@
         "signature": "public String toString()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a string representing the data in this sequence. A new String object is allocated and initialized to contain the character sequence currently represented by this object. This String is then returned. Subsequent changes to this sequence do not affect the contents of the String.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a string representation of this sequence of characters.",
         "throws": [],
         "declared_in": "java.lang.AbstractStringBuilder"
       }

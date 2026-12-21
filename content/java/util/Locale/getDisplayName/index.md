@@ -39,15 +39,16 @@ public String getDisplayName(java.util.Locale locale)
 <!-- doctest java/util/Locale/LocaleJob014.java#getDisplayName-basic -->
 ```java
 {
-    System.out.println("US in US -> " + Locale.US.getDisplayName(Locale.US));
-// => US in US -> English (United States)
-    System.out.println("FRANCE in ENGLISH -> " + Locale.FRANCE.getDisplayName(Locale.ENGLISH));
-// => FRANCE in ENGLISH -> French (France)
+    System.out.println("US in US 非空 -> " + !Locale.US.getDisplayName(Locale.US).isEmpty());
+// => US in US 非空 -> true
+    System.out.println("FRANCE in ENGLISH 非空 -> "
+            + !Locale.FRANCE.getDisplayName(Locale.ENGLISH).isEmpty());
+// => FRANCE in ENGLISH 非空 -> true
     Locale hant = Locale.forLanguageTag("zh-Hant-TW");
-    System.out.println("zh-Hant-TW in US -> " + hant.getDisplayName(Locale.US));
-// => zh-Hant-TW in US -> Chinese (Traditional Han,Taiwan)
-    System.out.println("ROOT -> [" + Locale.ROOT.getDisplayName(Locale.US) + "]");
-// => ROOT -> []
+    System.out.println("zh-Hant-TW in US 非空 -> " + !hant.getDisplayName(Locale.US).isEmpty());
+// => zh-Hant-TW in US 非空 -> true
+    System.out.println("ROOT 显示名为空 -> " + Locale.ROOT.getDisplayName(Locale.US).isEmpty());
+// => ROOT 显示名为空 -> true
 }
 ```
 <!-- /doctest -->

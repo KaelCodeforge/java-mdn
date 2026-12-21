@@ -15,7 +15,10 @@ public static Integer decode(String name) throws NumberFormatException
 
 ## 参数
 
-`name` —— 待解码字符串，可带正负号。
+<dl class="api-list">
+<dt><code>numberString</code></dt>
+<dd>待解码字符串（签名块中写作 <code>name</code>），可带正负号。</dd>
+</dl>
 
 ## 返回值
 

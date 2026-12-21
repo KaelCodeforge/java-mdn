@@ -25,7 +25,7 @@ public boolean contains(CharSequence string)
 ## 参数
 
 <dl class="api-list">
-<dt><code>string</code></dt>
+<dt><code>charSequence</code></dt>
 <dd>要查找的字符序列。类型是 <code>CharSequence</code>，<code>String</code>、<code>StringBuilder</code>、<code>StringBuffer</code>、<code>CharBuffer</code> 都能直接传；传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
 </dl>
 

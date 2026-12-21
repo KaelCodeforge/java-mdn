@@ -296,11 +296,11 @@
         "signature": "public abstract int size()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the number of elements in this collection. If this collection contains more than <tt>Integer.MAX_VALUE</tt> elements, returns <tt>Integer.MAX_VALUE</tt>.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the number of elements in this collection",
         "throws": [],
         "abstract": true,
         "declared_in": "java.util.Collection"
@@ -566,15 +566,24 @@
         "signature": "public abstract E get(int)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the element at the specified position in this list.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "index of the element to return"
+          }
+        ],
+        "returns": "the element at the specified position in this list",
         "throws": [
           {
             "type": "IndexOutOfBoundsException",
             "doc": ""
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the index is out of range (<tt>index 0 || index = size()</tt>)"
           }
         ],
         "abstract": true,
@@ -845,7 +854,7 @@
         "signature": "public void clear()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes all of the mappings from this map (optional operation). The map will be empty after this call returns.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -854,6 +863,10 @@
           {
             "type": "UnsupportedOperationException",
             "doc": ""
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the <tt>clear</tt> operation is not supported by this map"
           }
         ],
         "declared_in": "java.util.Map"
@@ -883,11 +896,16 @@
         "signature": "public boolean containsKey(Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns <tt>true</tt> if this map contains a mapping for the specified key. More formally, returns <tt>true</tt> if and only if this map contains a mapping for a key <tt>k</tt> such that <tt>(key==null ? k==null : key.equals(k))</tt>. (There can be at most one such mapping.)",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key whose presence in this map is to be tested"
+          }
+        ],
+        "returns": "<tt>true</tt> if this map contains a mapping for the specified key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -896,6 +914,14 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
           }
         ],
         "declared_in": "java.util.Map"
@@ -908,11 +934,16 @@
         "signature": "public boolean containsValue(Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns <tt>true</tt> if this map maps one or more keys to the specified value. More formally, returns <tt>true</tt> if and only if this map contains at least one mapping to a value <tt>v</tt> such that <tt>(value==null ? v==null : value.equals(v))</tt>. This operation will probably require time linear in the map size for most implementations of the <tt>Map</tt> interface.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "value whose presence in this map is to be tested"
+          }
+        ],
+        "returns": "<tt>true</tt> if this map maps one or more keys to the specified value",
         "throws": [
           {
             "type": "ClassCastException",
@@ -921,6 +952,14 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified value is null and this map does not permit null values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
           }
         ],
         "declared_in": "java.util.Map"
@@ -933,11 +972,11 @@
         "signature": "public abstract Set<Map.Entry<K, V>> entrySet()",
         "returns_type": "Set<Map.Entry<K, V>>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Set view of the mappings contained in this map. The set is backed by the map, so changes to the map are reflected in the set, and vice-versa. If the map is modified while an iteration over the set is in progress (except through the iterator's own <tt>remove</tt> operation, or through the <tt>setValue</tt> operation on a map entry returned by the iterator) the results of the iteration are undefined. The set supports element removal, which removes the corresponding mapping from the map, via the <tt>Iterator.remove</tt>, <tt>Set.remove</tt>, <tt>removeAll</tt>, <tt>retainAll</tt> and <tt>clear</tt> operations. It does not support the <tt>add</tt> or <tt>addAll</tt> operations.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a set view of the mappings contained in this map",
         "throws": [],
         "abstract": true,
         "declared_in": "java.util.Map"
@@ -971,11 +1010,16 @@
         "signature": "public V get(Object)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key. <p>More formally, if this map contains a mapping from a key k to a value v such that (key==null ? k==null : key.equals(k)), then this method returns v; otherwise it returns null. (There can be at most one such mapping.) <p>If this map permits null values, then a return value of null does not <i>necessarily</i> indicate that the map contains no mapping for the key; it's also possible that the map explicitly maps the key to null. The #containsKey containsKey operation may be used to distinguish these two cases.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key whose associated value is to be returned"
+          }
+        ],
+        "returns": "the value to which the specified key is mapped, or null if this map contains no mapping for the key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -984,6 +1028,14 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
           }
         ],
         "declared_in": "java.util.Map"
@@ -1012,11 +1064,11 @@
         "signature": "public boolean isEmpty()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns <tt>true</tt> if this map contains no key-value mappings.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "<tt>true</tt> if this map contains no key-value mappings",
         "throws": [],
         "declared_in": "java.util.Map"
       },
@@ -1028,11 +1080,11 @@
         "signature": "public Set<K> keySet()",
         "returns_type": "Set<K>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Set view of the keys contained in this map. The set is backed by the map, so changes to the map are reflected in the set, and vice-versa. If the map is modified while an iteration over the set is in progress (except through the iterator's own <tt>remove</tt> operation), the results of the iteration are undefined. The set supports element removal, which removes the corresponding mapping from the map, via the <tt>Iterator.remove</tt>, <tt>Set.remove</tt>, <tt>removeAll</tt>, <tt>retainAll</tt>, and <tt>clear</tt> operations. It does not support the <tt>add</tt> or <tt>addAll</tt> operations.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a set view of the keys contained in this map",
         "throws": [],
         "declared_in": "java.util.Map"
       },
@@ -1044,11 +1096,20 @@
         "signature": "public V put(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Associates the specified value with the specified key in this map (optional operation). If the map previously contained a mapping for the key, the old value is replaced by the specified value. (A map <tt>m</tt> is said to contain a mapping for a key <tt>k</tt> if and only if m.containsKey(k) would return <tt>true</tt>.)",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with <tt>key</tt>, or <tt>null</tt> if there was no mapping for <tt>key</tt>. (A <tt>null</tt> return can also indicate that the map previously associated <tt>null</tt> with <tt>key</tt>, if the implementation supports <tt>null</tt> values.)",
         "throws": [
           {
             "type": "UnsupportedOperationException",
@@ -1065,6 +1126,22 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the <tt>put</tt> operation is not supported by this map"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null and this map does not permit null keys or values"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map"
           }
         ],
         "declared_in": "java.util.Map"
@@ -1077,10 +1154,15 @@
         "signature": "public void putAll(java.util.Map<? extends K, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Copies all of the mappings from the specified map to this map (optional operation). The effect of this call is equivalent to that of calling v) on this map once for each mapping from key <tt>k</tt> to value <tt>v</tt> in the specified map. The behavior of this operation is undefined if the specified map is modified while the operation is in progress.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "m",
+            "doc": "mappings to be stored in this map"
+          }
+        ],
         "returns": null,
         "throws": [
           {
@@ -1098,6 +1180,22 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the <tt>putAll</tt> operation is not supported by this map"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a key or value in the specified map prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified map is null, or if this map does not permit null keys or values, and the specified map contains null keys or values"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a key or value in the specified map prevents it from being stored in this map"
           }
         ],
         "declared_in": "java.util.Map"
@@ -1110,11 +1208,16 @@
         "signature": "public V remove(Object)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the mapping for a key from this map if it is present (optional operation). More formally, if this map contains a mapping from key <tt>k</tt> to value <tt>v</tt> such that <code>(key==null ? k==null : key.equals(k))</code>, that mapping is removed. (The map can contain at most one such mapping.) <p>Returns the value to which this map previously associated the key, or <tt>null</tt> if the map contained no mapping for the key. <p>If this map permits null values, then a return value of <tt>null</tt> does not <i>necessarily</i> indicate that the map contained no mapping for the key; it's also possible that the map explicitly mapped the key to <tt>null</tt>. <p>The map will not contain a mapping for the specified key once the call returns.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key whose mapping is to be removed from the map"
+          }
+        ],
+        "returns": "the previous value associated with <tt>key</tt>, or <tt>null</tt> if there was no mapping for <tt>key</tt>.",
         "throws": [
           {
             "type": "UnsupportedOperationException",
@@ -1127,6 +1230,18 @@
           {
             "type": "NullPointerException",
             "doc": ""
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the <tt>remove</tt> operation is not supported by this map"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
           }
         ],
         "declared_in": "java.util.Map"
@@ -1139,11 +1254,11 @@
         "signature": "public int size()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the number of key-value mappings in this map. If the map contains more than <tt>Integer.MAX_VALUE</tt> elements, returns <tt>Integer.MAX_VALUE</tt>.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the number of key-value mappings in this map",
         "throws": [],
         "declared_in": "java.util.Map"
       },
@@ -1171,11 +1286,11 @@
         "signature": "public Collection<V> values()",
         "returns_type": "Collection<V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Collection view of the values contained in this map. The collection is backed by the map, so changes to the map are reflected in the collection, and vice-versa. If the map is modified while an iteration over the collection is in progress (except through the iterator's own <tt>remove</tt> operation), the results of the iteration are undefined. The collection supports element removal, which removes the corresponding mapping from the map, via the <tt>Iterator.remove</tt>, <tt>Collection.remove</tt>, <tt>removeAll</tt>, <tt>retainAll</tt> and <tt>clear</tt> operations. It does not support the <tt>add</tt> or <tt>addAll</tt> operations.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a collection view of the values contained in this map",
         "throws": [],
         "declared_in": "java.util.Map"
       },
@@ -1903,11 +2018,11 @@
         "signature": "public Iterator<E> descendingIterator()",
         "returns_type": "Iterator<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an iterator over the elements in this deque in reverse sequential order. The elements will be returned in order from last (tail) to first (head).",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an iterator over the elements in this deque in reverse sequence",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -1940,15 +2055,19 @@
         "signature": "public E getFirst()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves, but does not remove, the first element of this deque. This method differs from peekFirst only in that it throws an exception if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this deque",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this deque is empty"
           }
         ],
         "declared_in": "java.util.Deque"
@@ -1961,15 +2080,19 @@
         "signature": "public E getLast()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves, but does not remove, the last element of this deque. This method differs from peekLast only in that it throws an exception if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the tail of this deque",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this deque is empty"
           }
         ],
         "declared_in": "java.util.Deque"
@@ -2108,11 +2231,11 @@
         "signature": "public E peekFirst()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves, but does not remove, the first element of this deque, or returns null if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this deque, or null if this deque is empty",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -2124,11 +2247,11 @@
         "signature": "public E peekLast()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves, but does not remove, the last element of this deque, or returns null if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the tail of this deque, or null if this deque is empty",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -2156,11 +2279,11 @@
         "signature": "public E pollFirst()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the first element of this deque, or returns null if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this deque, or null if this deque is empty",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -2172,11 +2295,11 @@
         "signature": "public E pollLast()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the last element of this deque, or returns null if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the tail of this deque, or null if this deque is empty",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -2277,15 +2400,19 @@
         "signature": "public E removeFirst()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the first element of this deque. This method differs from pollFirst only in that it throws an exception if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this deque",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this deque is empty"
           }
         ],
         "declared_in": "java.util.Deque"
@@ -2319,15 +2446,19 @@
         "signature": "public E removeLast()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the last element of this deque. This method differs from pollLast only in that it throws an exception if this deque is empty.",
         "since": "1.6",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the tail of this deque",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this deque is empty"
           }
         ],
         "declared_in": "java.util.Deque"
@@ -2698,12 +2829,22 @@
         "signature": "public void forEach(java.util.function.Consumer<? super E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each element of the Iterable until all elements have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of iteration (if an iteration order is specified). Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each element"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          }
+        ],
         "declared_in": "java.lang.Iterable",
         "since_from": "java.lang.Iterable"
       },
@@ -2919,12 +3060,26 @@
         "signature": "public boolean removeIf(java.util.function.Predicate<? super E>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes all of the elements of this collection that satisfy the given predicate. Errors or runtime exceptions thrown during iteration or by the predicate are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "filter",
+            "doc": "a predicate which returns true for elements to be removed"
+          }
+        ],
+        "returns": "true if any elements were removed",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified filter is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if elements cannot be removed from this collection. Implementations may throw this exception if a matching element cannot be removed or if, in general, removal is not supported."
+          }
+        ],
         "declared_in": "java.util.Collection",
         "since_from": "java.util.Collection"
       },
@@ -2958,12 +3113,26 @@
         "signature": "public void replaceAll(java.util.function.UnaryOperator<E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each element of this list with the result of applying the operator to that element. Errors or runtime exceptions thrown by the operator are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "operator",
+            "doc": "the operator to apply to each element"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this list is unmodifiable. Implementations may throw this exception if an element cannot be replaced or if, in general, modification is not supported"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified operator is null or if the operator result is a null value and this list does not permit null elements (<a href=\"Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.List",
         "since_from": "java.util.List"
       },
@@ -3051,12 +3220,30 @@
         "signature": "public void sort(java.util.Comparator<? super E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Sorts this list according to the order induced by the specified Comparator. <p>All elements in this list must be <i>mutually comparable</i> using the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the list). <p>If the specified comparator is null then all elements in this list must implement the Comparable interface and the elements' ordering should be used. <p>This list must be modifiable, but need not be resizable.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "the Comparator used to compare list elements. A null value indicates that the elements' ordering should be used"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the list contains elements that are not <i>mutually comparable</i> using the specified comparator"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the list's list-iterator does not support the set operation"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(<a href=\"Collection.html#optional-restrictions\">optional</a>) if the comparator is found to violate the Comparator contract"
+          }
+        ],
         "declared_in": "java.util.List",
         "since_from": "java.util.List"
       },
@@ -15877,11 +16064,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -16942,11 +17129,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -17945,11 +18132,11 @@
         "signature": "public Object clone()",
         "returns_type": "Object",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Creates and returns a copy of this object.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a copy of this object.",
         "throws": [],
         "declared_in": "java.util.Calendar"
       },
@@ -18194,11 +18381,11 @@
         "signature": "public TimeZone getTimeZone()",
         "returns_type": "TimeZone",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets the time zone.",
         "since": "1.1",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the time zone object associated with this calendar.",
         "throws": [],
         "declared_in": "java.util.Calendar"
       },
@@ -18367,12 +18554,22 @@
         "signature": "public void setTimeZone(java.util.TimeZone)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Sets the time zone parameter to the given zone. If no time zone parameter is given to this Caledar.Builder, the <code>TimeZone</code> will be used in the build method.",
         "since": "1.1",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "zone",
+            "doc": "the TimeZone"
+          }
+        ],
+        "returns": "this Calendar.Builder",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if zone is null"
+          }
+        ],
         "declared_in": "java.util.Calendar"
       },
       "setWeekDate": {
@@ -18563,12 +18760,34 @@
         "signature": "public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Attempts to compute a mapping for the specified key and its current mapped value (or null if there is no current mapping). For example, to either create or append a String msg to a value mapping: <pre> map.compute(key, (k, v) -> (v == null) ? msg : v.concat(msg))</pre> (Method merge() is often simpler to use for such purposes.) <p>If the function returns null, the mapping is removed (or remains absent if initially absent). If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18580,12 +18799,34 @@
         "signature": "public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value (or is mapped to null), attempts to compute its value using the given mapping function and enters it into this map unless null. <p>If the function returns null no mapping is recorded. If the function itself throws an (unchecked) exception, the exception is rethrown, and no mapping is recorded. The most common usage is to construct a new object serving as an initial mapped value or memoized result, as in: <pre> map.computeIfAbsent(key, k -> new Value(f(k))); </pre> <p>Or to implement a multi-value map, Map<K,Collection<V>>, supporting multiple values per key: <pre> map.computeIfAbsent(key, k -> new HashSet<V>()).add(v); </pre>",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "mappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the current (existing or computed) value associated with the specified key, or null if the computed value is null",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the mappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18597,12 +18838,34 @@
         "signature": "public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the value for the specified key is present and non-null, attempts to compute a new mapping given the key and its current mapped value. <p>If the function returns null, the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18672,12 +18935,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18705,12 +18982,30 @@
         "signature": "public V getOrDefault(Object, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key whose associated value is to be returned"
+          },
+          {
+            "name": "defaultValue",
+            "doc": "the default mapping of the key"
+          }
+        ],
+        "returns": "the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18754,12 +19049,38 @@
         "signature": "public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value or is associated with null, associates it with the given non-null value. Otherwise, replaces the associated value with the results of the given remapping function, or removes if the result is null. This method may be of use when combining multiple mapped values for a key. For example, to either create or append a String msg to a value mapping: <pre> map.merge(key, msg, String::concat) </pre> <p>If the function returns null the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the resulting value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to recompute a value if present"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if no value is associated with the key",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys or the value or remappingFunction is null"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18822,12 +19143,38 @@
         "signature": "public V putIfAbsent(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value (or is mapped to null) associates it with the given value and returns null, else returns the current value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the implementation supports null values.)",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key or value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18860,12 +19207,34 @@
         "signature": "public boolean remove(Object, Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the entry for the specified key only if it is currently mapped to the specified value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "value",
+            "doc": "value expected to be associated with the specified key"
+          }
+        ],
+        "returns": "true if the value was removed",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the remove operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key or value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18877,12 +19246,38 @@
         "signature": "public V replace(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if it is currently mapped to some value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the implementation supports null values.)",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18894,12 +19289,46 @@
         "signature": "public boolean replace(K, V, V)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if currently mapped to the specified value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "oldValue",
+            "doc": "value expected to be associated with the specified key"
+          },
+          {
+            "name": "newValue",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "true if the value was replaced",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a specified key or value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if a specified key or newValue is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if oldValue is null and this map does not permit null values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -18911,12 +19340,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19349,12 +19812,34 @@
         "signature": "public V compute(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Attempts to compute a mapping for the specified key and its current mapped value (or null if there is no current mapping). For example, to either create or append a String msg to a value mapping: <pre> map.compute(key, (k, v) -> (v == null) ? msg : v.concat(msg))</pre> (Method merge() is often simpler to use for such purposes.) <p>If the function returns null, the mapping is removed (or remains absent if initially absent). If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19366,12 +19851,34 @@
         "signature": "public V computeIfAbsent(K, java.util.function.Function<? super K, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value (or is mapped to null), attempts to compute its value using the given mapping function and enters it into this map unless null. <p>If the function returns null no mapping is recorded. If the function itself throws an (unchecked) exception, the exception is rethrown, and no mapping is recorded. The most common usage is to construct a new object serving as an initial mapped value or memoized result, as in: <pre> map.computeIfAbsent(key, k -> new Value(f(k))); </pre> <p>Or to implement a multi-value map, Map<K,Collection<V>>, supporting multiple values per key: <pre> map.computeIfAbsent(key, k -> new HashSet<V>()).add(v); </pre>",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "mappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the current (existing or computed) value associated with the specified key, or null if the computed value is null",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the mappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19383,12 +19890,34 @@
         "signature": "public V computeIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the value for the specified key is present and non-null, attempts to compute a new mapping given the key and its current mapped value. <p>If the function returns null, the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to compute a value"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if none",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys, or the remappingFunction is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19525,12 +20054,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19568,12 +20111,30 @@
         "signature": "public V getOrDefault(Object, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key whose associated value is to be returned"
+          },
+          {
+            "name": "defaultValue",
+            "doc": "the default mapping of the key"
+          }
+        ],
+        "returns": "the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19649,12 +20210,38 @@
         "signature": "public V merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value or is associated with null, associates it with the given non-null value. Otherwise, replaces the associated value with the results of the given remapping function, or removes if the result is null. This method may be of use when combining multiple mapped values for a key. For example, to either create or append a String msg to a value mapping: <pre> map.merge(key, msg, String::concat) </pre> <p>If the function returns null the mapping is removed. If the function itself throws an (unchecked) exception, the exception is rethrown, and the current mapping is left unchanged.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the resulting value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "the non-null value to be merged with the existing value associated with the key or, if no existing value or a null value is associated with the key, to be associated with the key"
+          },
+          {
+            "name": "remappingFunction",
+            "doc": "the function to recompute a value if present"
+          }
+        ],
+        "returns": "the new value associated with the specified key, or null if no value is associated with the key",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not support null keys or the value or remappingFunction is null"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19717,12 +20304,38 @@
         "signature": "public V putIfAbsent(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "If the specified key is not already associated with a value (or is mapped to null) associates it with the given value and returns null, else returns the current value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is to be associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the implementation supports null values.)",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key or value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19776,12 +20389,34 @@
         "signature": "public boolean remove(Object, Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes the entry for the specified key only if it is currently mapped to the specified value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "value",
+            "doc": "value expected to be associated with the specified key"
+          }
+        ],
+        "returns": "true if the value was removed",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the remove operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the key or value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19793,12 +20428,38 @@
         "signature": "public V replace(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if it is currently mapped to some value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the implementation supports null values.)",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19810,12 +20471,46 @@
         "signature": "public boolean replace(K, V, V)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if currently mapped to the specified value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "oldValue",
+            "doc": "value expected to be associated with the specified key"
+          },
+          {
+            "name": "newValue",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "true if the value was replaced",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a specified key or value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if a specified key or newValue is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if oldValue is null and this map does not permit null values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -19827,12 +20522,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -20078,12 +20807,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -20231,12 +20974,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -20325,11 +21102,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -20405,11 +21182,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -20475,11 +21252,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -20521,11 +21298,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       },
@@ -20582,11 +21359,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       },
@@ -21192,7 +21969,7 @@
         "signature": "public void clear()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes all of the mappings from this map. The map will be empty after this call returns.",
         "since": "1.4",
         "since_inherited": true,
         "param_docs": [],
@@ -21245,12 +22022,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.HashMap"
       },
       "get": {
@@ -21277,12 +22068,30 @@
         "signature": "public V getOrDefault(Object, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key whose associated value is to be returned"
+          },
+          {
+            "name": "defaultValue",
+            "doc": "the default mapping of the key"
+          }
+        ],
+        "returns": "the value to which the specified key is mapped, or defaultValue if this map contains no mapping for the key",
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the key is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.HashMap"
       },
       "keySet": {
@@ -21330,12 +22139,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.HashMap"
       },
       "values": {
@@ -21738,11 +22581,11 @@
         "signature": "public Iterator<E> descendingIterator()",
         "returns_type": "Iterator<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an iterator over the elements in this deque in reverse sequential order. The elements will be returned in order from last (tail) to first (head).",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "an iterator over the elements in this deque in reverse sequence",
         "throws": [],
         "declared_in": "java.util.Deque"
       },
@@ -23465,11 +24308,16 @@
         "signature": "public final Object handleGetObject(String)",
         "returns_type": "Object",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets an object for the given key from this resource bundle. Returns null if this resource bundle does not contain an object for the given key.",
         "since": "1.1",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key for the desired object"
+          }
+        ],
+        "returns": "the object for the given key, or null",
         "throws": [],
         "final": true,
         "declared_in": "java.util.ResourceBundle"
@@ -25912,11 +26760,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -25973,11 +26821,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -29067,11 +29915,11 @@
         "signature": "public E peek()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves, but does not remove, the head of this queue, or returns null if this queue is empty.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this queue, or null if this queue is empty",
         "throws": []
       },
       "poll": {
@@ -29082,11 +29930,11 @@
         "signature": "public E poll()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the head of this queue, or returns null if this queue is empty.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the head of this queue, or null if this queue is empty",
         "throws": []
       },
       "remove": {
@@ -29118,11 +29966,11 @@
         "signature": "public int size()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the number of elements in this collection. If this collection contains more than <tt>Integer.MAX_VALUE</tt> elements, returns <tt>Integer.MAX_VALUE</tt>.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the number of elements in this collection",
         "throws": [],
         "declared_in": "java.util.AbstractCollection"
       },
@@ -29881,11 +30729,16 @@
         "signature": "public Object handleGetObject(String)",
         "returns_type": "Object",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets an object for the given key from this resource bundle. Returns null if this resource bundle does not contain an object for the given key.",
         "since": "1.1",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key for the desired object"
+          }
+        ],
+        "returns": "the object for the given key, or null",
         "throws": [],
         "declared_in": "java.util.ResourceBundle"
       },
@@ -37798,11 +38651,16 @@
         "signature": "public Map.Entry<K, V> ceilingEntry(K)",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the least key greater than or equal to the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "an entry with the least key greater than or equal to key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -37811,6 +38669,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -37823,11 +38689,16 @@
         "signature": "public K ceilingKey(K)",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the least key greater than or equal to the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "the least key greater than or equal to key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -37836,6 +38707,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -37880,11 +38759,11 @@
         "signature": "public Comparator<? super K> comparator()",
         "returns_type": "Comparator<? super K>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the comparator used to order the keys in this map, or null if this map uses the ordering of its keys.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the comparator used to order the keys in this map, or null if this map uses the natural ordering of its keys",
         "throws": [],
         "declared_in": "java.util.SortedMap"
       },
@@ -37947,11 +38826,11 @@
         "signature": "public NavigableSet<K> descendingKeySet()",
         "returns_type": "NavigableSet<K>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a reverse order NavigableSet view of the keys contained in this map. The set's iterator returns the keys in descending order. The set is backed by the map, so changes to the map are reflected in the set, and vice-versa. If the map is modified while an iteration over the set is in progress (except through the iterator's own remove operation), the results of the iteration are undefined. The set supports element removal, which removes the corresponding mapping from the map, via the Iterator.remove, Set.remove, removeAll, retainAll, and clear operations. It does not support the add or addAll operations.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "a reverse order navigable set view of the keys in this map",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -37963,11 +38842,11 @@
         "signature": "public NavigableMap<K, V> descendingMap()",
         "returns_type": "NavigableMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a reverse order view of the mappings contained in this map. The descending map is backed by this map, so changes to the map are reflected in the descending map, and vice-versa. If either map is modified while an iteration over a collection view of either map is in progress (except through the iterator's own remove operation), the results of the iteration are undefined. <p>The returned map has an ordering equivalent to <tt>Collections.reverseOrder(comparator())</tt>. The expression m.descendingMap().descendingMap() returns a view of m essentially equivalent to m.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "a reverse order view of this map",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -37995,11 +38874,11 @@
         "signature": "public Map.Entry<K, V> firstEntry()",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the least key in this map, or null if the map is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "an entry with the least key, or null if this map is empty",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -38011,15 +38890,19 @@
         "signature": "public K firstKey()",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the first (lowest) key currently in this map.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the first (lowest) key currently in this map",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this map is empty"
           }
         ],
         "declared_in": "java.util.SortedMap"
@@ -38032,11 +38915,16 @@
         "signature": "public Map.Entry<K, V> floorEntry(K)",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the greatest key less than or equal to the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "an entry with the greatest key less than or equal to key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38045,6 +38933,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38057,11 +38953,16 @@
         "signature": "public K floorKey(K)",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the greatest key less than or equal to the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "the greatest key less than or equal to key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38070,6 +38971,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38082,12 +38991,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -38124,7 +39047,7 @@
         "signature": "public SortedMap<K, V> headMap(K)",
         "returns_type": "SortedMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to headMap(toKey, false).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -38141,6 +39064,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38153,11 +39088,20 @@
         "signature": "public NavigableMap<K, V> headMap(K, boolean)",
         "returns_type": "NavigableMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this map whose keys are less than (or equal to, if inclusive is true) toKey. The returned map is backed by this map, so changes in the returned map are reflected in this map, and vice-versa. The returned map supports all optional map operations that this map supports. <p>The returned map will throw an IllegalArgumentException on an attempt to insert a key outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "toKey",
+            "doc": "high endpoint of the keys in the returned map"
+          },
+          {
+            "name": "inclusive",
+            "doc": "true if the high endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this map whose keys are less than (or equal to, if inclusive is true) toKey",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38170,6 +39114,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if toKey is not compatible with this map's comparator (or, if the map has no comparator, if toKey does not implement Comparable). Implementations may, but are not required to, throw this exception if toKey cannot be compared to keys currently in the map."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if toKey is null and this map does not permit null keys"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if this map itself has a restricted range, and toKey lies outside the bounds of the range"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38182,11 +39138,16 @@
         "signature": "public Map.Entry<K, V> higherEntry(K)",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the least key strictly greater than the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "an entry with the least key greater than key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38195,6 +39156,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38207,11 +39176,16 @@
         "signature": "public K higherKey(K)",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the least key strictly greater than the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "the least key greater than key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38220,6 +39194,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38248,11 +39230,11 @@
         "signature": "public Map.Entry<K, V> lastEntry()",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the greatest key in this map, or null if the map is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "an entry with the greatest key, or null if this map is empty",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -38264,15 +39246,19 @@
         "signature": "public K lastKey()",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the last (highest) key currently in this map.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the last (highest) key currently in this map",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this map is empty"
           }
         ],
         "declared_in": "java.util.SortedMap"
@@ -38285,11 +39271,16 @@
         "signature": "public Map.Entry<K, V> lowerEntry(K)",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a key-value mapping associated with the greatest key strictly less than the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "an entry with the greatest key less than key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38298,6 +39289,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38310,11 +39309,16 @@
         "signature": "public K lowerKey(K)",
         "returns_type": "K",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the greatest key strictly less than the given key, or null if there is no such key.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "the key"
+          }
+        ],
+        "returns": "the greatest key less than key, or null if there is no such key",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38323,6 +39327,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified key is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified key cannot be compared with the keys currently in the map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key is null and this map does not permit null keys"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38335,11 +39347,11 @@
         "signature": "public NavigableSet<K> navigableKeySet()",
         "returns_type": "NavigableSet<K>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a NavigableSet view of the keys contained in this map. The set's iterator returns the keys in ascending order. The set is backed by the map, so changes to the map are reflected in the set, and vice-versa. If the map is modified while an iteration over the set is in progress (except through the iterator's own remove operation), the results of the iteration are undefined. The set supports element removal, which removes the corresponding mapping from the map, via the Iterator.remove, Set.remove, removeAll, retainAll, and clear operations. It does not support the add or addAll operations.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "a navigable set view of the keys in this map",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -38351,11 +39363,11 @@
         "signature": "public Map.Entry<K, V> pollFirstEntry()",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes and returns a key-value mapping associated with the least key in this map, or null if the map is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the removed first entry of this map, or null if this map is empty",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -38367,11 +39379,11 @@
         "signature": "public Map.Entry<K, V> pollLastEntry()",
         "returns_type": "Map.Entry<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes and returns a key-value mapping associated with the greatest key in this map, or null if the map is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the removed last entry of this map, or null if this map is empty",
         "throws": [],
         "declared_in": "java.util.NavigableMap"
       },
@@ -38477,12 +39489,38 @@
         "signature": "public V replace(K, V)",
         "returns_type": "V",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if it is currently mapped to some value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "value",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "the previous value associated with the specified key, or null if there was no mapping for the key. (A null return can also indicate that the map previously associated null with the key, if the implementation supports null values.)",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of the specified key or value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified key or value is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of the specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -38494,12 +39532,46 @@
         "signature": "public boolean replace(K, V, V)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces the entry for the specified key only if currently mapped to the specified value.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "key",
+            "doc": "key with which the specified value is associated"
+          },
+          {
+            "name": "oldValue",
+            "doc": "value expected to be associated with the specified key"
+          },
+          {
+            "name": "newValue",
+            "doc": "value to be associated with the specified key"
+          }
+        ],
+        "returns": "true if the value was replaced",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the put operation is not supported by this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a specified key or value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if a specified key or newValue is null, and this map does not permit null keys or values"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if oldValue is null and this map does not permit null values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a specified key or value prevents it from being stored in this map"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -38511,12 +39583,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -38544,7 +39650,7 @@
         "signature": "public SortedMap<K, V> subMap(K, K)",
         "returns_type": "SortedMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to subMap(fromKey, true, toKey, false).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -38557,6 +39663,18 @@
           {
             "type": "NullPointerException",
             "doc": "if fromKey or toKey is null and this map uses natural ordering, or its comparator does not permit null keys"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
           },
           {
             "type": "IllegalArgumentException",
@@ -38573,11 +39691,28 @@
         "signature": "public NavigableMap<K, V> subMap(K, boolean, K, boolean)",
         "returns_type": "NavigableMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this map whose keys range from fromKey to toKey. If fromKey and toKey are equal, the returned map is empty unless fromInclusive and toInclusive are both true. The returned map is backed by this map, so changes in the returned map are reflected in this map, and vice-versa. The returned map supports all optional map operations that this map supports. <p>The returned map will throw an IllegalArgumentException on an attempt to insert a key outside of its range, or to construct a submap either of whose endpoints lie outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "fromKey",
+            "doc": "low endpoint of the keys in the returned map"
+          },
+          {
+            "name": "fromInclusive",
+            "doc": "true if the low endpoint is to be included in the returned view"
+          },
+          {
+            "name": "toKey",
+            "doc": "high endpoint of the keys in the returned map"
+          },
+          {
+            "name": "toInclusive",
+            "doc": "true if the high endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this map whose keys range from fromKey to toKey",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38590,6 +39725,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if fromKey and toKey cannot be compared to one another using this map's comparator (or, if the map has no comparator, using natural ordering). Implementations may, but are not required to, throw this exception if fromKey or toKey cannot be compared to keys currently in the map."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if fromKey or toKey is null and this map does not permit null keys"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if fromKey is greater than toKey; or if this map itself has a restricted range, and fromKey or toKey lies outside the bounds of the range"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38602,7 +39749,7 @@
         "signature": "public SortedMap<K, V> tailMap(K)",
         "returns_type": "SortedMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to tailMap(fromKey, true).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -38619,6 +39766,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38631,11 +39790,20 @@
         "signature": "public NavigableMap<K, V> tailMap(K, boolean)",
         "returns_type": "NavigableMap<K, V>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this map whose keys are greater than (or equal to, if inclusive is true) fromKey. The returned map is backed by this map, so changes in the returned map are reflected in this map, and vice-versa. The returned map supports all optional map operations that this map supports. <p>The returned map will throw an IllegalArgumentException on an attempt to insert a key outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "fromKey",
+            "doc": "low endpoint of the keys in the returned map"
+          },
+          {
+            "name": "inclusive",
+            "doc": "true if the low endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this map whose keys are greater than (or equal to, if inclusive is true) fromKey",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38648,6 +39816,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if fromKey is not compatible with this map's comparator (or, if the map has no comparator, if fromKey does not implement Comparable). Implementations may, but are not required to, throw this exception if fromKey cannot be compared to keys currently in the map."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if fromKey is null and this map does not permit null keys"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if this map itself has a restricted range, and fromKey lies outside the bounds of the range"
           }
         ],
         "declared_in": "java.util.NavigableMap"
@@ -38835,11 +40015,16 @@
         "signature": "public E ceiling(E)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the least element in this set greater than or equal to the given element, or null if there is no such element.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the value to match"
+          }
+        ],
+        "returns": "the least element greater than or equal to e, or null if there is no such element",
         "throws": [
           {
             "type": "ClassCastException",
@@ -38848,6 +40033,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified element is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified element cannot be compared with the elements currently in the set"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this set does not permit null elements"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -38892,11 +40085,11 @@
         "signature": "public Comparator<? super E> comparator()",
         "returns_type": "Comparator<? super E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the comparator used to order the elements in this set, or <tt>null</tt> if this set uses the ordering of its elements.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the comparator used to order the elements in this set, or <tt>null</tt> if this set uses the natural ordering of its elements",
         "throws": [],
         "declared_in": "java.util.SortedSet"
       },
@@ -38954,11 +40147,11 @@
         "signature": "public NavigableSet<E> descendingSet()",
         "returns_type": "NavigableSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a reverse order view of the elements contained in this set. The descending set is backed by this set, so changes to the set are reflected in the descending set, and vice-versa. If either set is modified while an iteration over either set is in progress (except through the iterator's own remove operation), the results of the iteration are undefined. <p>The returned set has an ordering equivalent to <tt>Collections.reverseOrder(comparator())</tt>. The expression s.descendingSet().descendingSet() returns a view of s essentially equivalent to s.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "a reverse order view of this set",
         "throws": [],
         "declared_in": "java.util.NavigableSet"
       },
@@ -38970,15 +40163,19 @@
         "signature": "public E first()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the first (lowest) element currently in this set.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the first (lowest) element currently in this set",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this set is empty"
           }
         ],
         "declared_in": "java.util.SortedSet"
@@ -38991,11 +40188,16 @@
         "signature": "public E floor(E)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the greatest element in this set less than or equal to the given element, or null if there is no such element.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the value to match"
+          }
+        ],
+        "returns": "the greatest element less than or equal to e, or null if there is no such element",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39004,6 +40206,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified element is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified element cannot be compared with the elements currently in the set"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this set does not permit null elements"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39016,7 +40226,7 @@
         "signature": "public SortedSet<E> headSet(E)",
         "returns_type": "SortedSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to headSet(toElement, false).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -39029,6 +40239,18 @@
           {
             "type": "NullPointerException",
             "doc": "if toElement is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
           },
           {
             "type": "IllegalArgumentException",
@@ -39045,11 +40267,20 @@
         "signature": "public NavigableSet<E> headSet(E, boolean)",
         "returns_type": "NavigableSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this set whose elements are less than (or equal to, if inclusive is true) toElement. The returned set is backed by this set, so changes in the returned set are reflected in this set, and vice-versa. The returned set supports all optional set operations that this set supports. <p>The returned set will throw an IllegalArgumentException on an attempt to insert an element outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "toElement",
+            "doc": "high endpoint of the returned set"
+          },
+          {
+            "name": "inclusive",
+            "doc": "true if the high endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this set whose elements are less than (or equal to, if inclusive is true) toElement",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39062,6 +40293,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if toElement is not compatible with this set's comparator (or, if the set has no comparator, if toElement does not implement Comparable). Implementations may, but are not required to, throw this exception if toElement cannot be compared to elements currently in the set."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if toElement is null and this set does not permit null elements"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if this set itself has a restricted range, and toElement lies outside the bounds of the range"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39074,11 +40317,16 @@
         "signature": "public E higher(E)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the least element in this set strictly greater than the given element, or null if there is no such element.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the value to match"
+          }
+        ],
+        "returns": "the least element greater than e, or null if there is no such element",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39087,6 +40335,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified element is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified element cannot be compared with the elements currently in the set"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this set does not permit null elements"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39131,15 +40387,19 @@
         "signature": "public E last()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the last (highest) element currently in this set.",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the last (highest) element currently in this set",
         "throws": [
           {
             "type": "NoSuchElementException",
             "doc": ""
+          },
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this set is empty"
           }
         ],
         "declared_in": "java.util.SortedSet"
@@ -39152,11 +40412,16 @@
         "signature": "public E lower(E)",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the greatest element in this set strictly less than the given element, or null if there is no such element.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the value to match"
+          }
+        ],
+        "returns": "the greatest element less than e, or null if there is no such element",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39165,6 +40430,14 @@
           {
             "type": "NullPointerException",
             "doc": "if the specified element is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified element cannot be compared with the elements currently in the set"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this set does not permit null elements"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39177,11 +40450,11 @@
         "signature": "public E pollFirst()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the first (lowest) element, or returns null if this set is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the first element, or null if this set is empty",
         "throws": [],
         "declared_in": "java.util.NavigableSet"
       },
@@ -39193,11 +40466,11 @@
         "signature": "public E pollLast()",
         "returns_type": "E",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Retrieves and removes the last (highest) element, or returns null if this set is empty.",
         "since": "1.6",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the last element, or null if this set is empty",
         "throws": [],
         "declared_in": "java.util.NavigableSet"
       },
@@ -39271,7 +40544,7 @@
         "signature": "public SortedSet<E> subSet(E, E)",
         "returns_type": "SortedSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to subSet(fromElement, true, toElement, false).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -39284,6 +40557,18 @@
           {
             "type": "NullPointerException",
             "doc": "if fromElement or toElement is null and this set uses natural ordering, or its comparator does not permit null elements"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
           },
           {
             "type": "IllegalArgumentException",
@@ -39300,11 +40585,28 @@
         "signature": "public NavigableSet<E> subSet(E, boolean, E, boolean)",
         "returns_type": "NavigableSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this set whose elements range from fromElement to toElement. If fromElement and toElement are equal, the returned set is empty unless fromInclusive and toInclusive are both true. The returned set is backed by this set, so changes in the returned set are reflected in this set, and vice-versa. The returned set supports all optional set operations that this set supports. <p>The returned set will throw an IllegalArgumentException on an attempt to insert an element outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "fromElement",
+            "doc": "low endpoint of the returned set"
+          },
+          {
+            "name": "fromInclusive",
+            "doc": "true if the low endpoint is to be included in the returned view"
+          },
+          {
+            "name": "toElement",
+            "doc": "high endpoint of the returned set"
+          },
+          {
+            "name": "toInclusive",
+            "doc": "true if the high endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this set whose elements range from fromElement, inclusive, to toElement, exclusive",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39317,6 +40619,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if fromElement and toElement cannot be compared to one another using this set's comparator (or, if the set has no comparator, using natural ordering). Implementations may, but are not required to, throw this exception if fromElement or toElement cannot be compared to elements currently in the set."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if fromElement or toElement is null and this set does not permit null elements"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if fromElement is greater than toElement; or if this set itself has a restricted range, and fromElement or toElement lies outside the bounds of the range."
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39329,7 +40643,7 @@
         "signature": "public SortedSet<E> tailSet(E)",
         "returns_type": "SortedSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "<p>Equivalent to tailSet(fromElement, true).",
         "since": "1.2",
         "since_inherited": true,
         "param_docs": [],
@@ -39346,6 +40660,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": ""
+          },
+          {
+            "type": "NullPointerException",
+            "doc": ""
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": ""
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39358,11 +40684,20 @@
         "signature": "public NavigableSet<E> tailSet(E, boolean)",
         "returns_type": "NavigableSet<E>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a view of the portion of this set whose elements are greater than (or equal to, if inclusive is true) fromElement. The returned set is backed by this set, so changes in the returned set are reflected in this set, and vice-versa. The returned set supports all optional set operations that this set supports. <p>The returned set will throw an IllegalArgumentException on an attempt to insert an element outside its range.",
         "since": "1.6",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "fromElement",
+            "doc": "low endpoint of the returned set"
+          },
+          {
+            "name": "inclusive",
+            "doc": "true if the low endpoint is to be included in the returned view"
+          }
+        ],
+        "returns": "a view of the portion of this set whose elements are greater than or equal to fromElement",
         "throws": [
           {
             "type": "ClassCastException",
@@ -39375,6 +40710,18 @@
           {
             "type": "IllegalArgumentException",
             "doc": ""
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if fromElement is not compatible with this set's comparator (or, if the set has no comparator, if fromElement does not implement Comparable). Implementations may, but are not required to, throw this exception if fromElement cannot be compared to elements currently in the set."
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if fromElement is null and this set does not permit null elements"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if this set itself has a restricted range, and fromElement lies outside the bounds of the range"
           }
         ],
         "declared_in": "java.util.NavigableSet"
@@ -39719,11 +41066,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -39780,11 +41127,11 @@
         "signature": "public String getMessage()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the detail message string of this throwable.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the detail message string of this Throwable instance (which may be null).",
         "throws": [],
         "declared_in": "java.lang.Throwable"
       }
@@ -40307,12 +41654,22 @@
         "signature": "public void forEach(java.util.function.Consumer<? super E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each element of the Iterable until all elements have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of iteration (if an iteration order is specified). Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each element"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          }
+        ],
         "declared_in": "java.lang.Iterable",
         "since_from": "java.lang.Iterable"
       },
@@ -40721,12 +42078,26 @@
         "signature": "public boolean removeIf(java.util.function.Predicate<? super E>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Removes all of the elements of this collection that satisfy the given predicate. Errors or runtime exceptions thrown during iteration or by the predicate are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "filter",
+            "doc": "a predicate which returns true for elements to be removed"
+          }
+        ],
+        "returns": "true if any elements were removed",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified filter is null"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if elements cannot be removed from this collection. Implementations may throw this exception if a matching element cannot be removed or if, in general, removal is not supported."
+          }
+        ],
         "declared_in": "java.util.Collection",
         "since_from": "java.util.Collection"
       },
@@ -40755,12 +42126,26 @@
         "signature": "public void replaceAll(java.util.function.UnaryOperator<E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each element of this list with the result of applying the operator to that element. Errors or runtime exceptions thrown by the operator are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "operator",
+            "doc": "the operator to apply to each element"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this list is unmodifiable. Implementations may throw this exception if an element cannot be replaced or if, in general, modification is not supported"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified operator is null or if the operator result is a null value and this list does not permit null elements (<a href=\"Collection.html#optional-restrictions\">optional</a>)"
+          }
+        ],
         "declared_in": "java.util.List",
         "since_from": "java.util.List"
       },
@@ -40902,12 +42287,30 @@
         "signature": "public void sort(java.util.Comparator<? super E>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Sorts this list according to the order induced by the specified Comparator. <p>All elements in this list must be <i>mutually comparable</i> using the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the list). <p>If the specified comparator is null then all elements in this list must implement the Comparable interface and the elements' ordering should be used. <p>This list must be modifiable, but need not be resizable.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "the Comparator used to compare list elements. A null value indicates that the elements' ordering should be used"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "ClassCastException",
+            "doc": "if the list contains elements that are not <i>mutually comparable</i> using the specified comparator"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the list's list-iterator does not support the set operation"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "(<a href=\"Collection.html#optional-restrictions\">optional</a>) if the comparator is found to violate the Comparator contract"
+          }
+        ],
         "declared_in": "java.util.List",
         "since_from": "java.util.List"
       },
@@ -41224,12 +42627,26 @@
         "signature": "public void forEach(java.util.function.BiConsumer<? super K, ? super V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs the given action for each entry in this map until all entries have been processed or the action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of entry set iteration (if an iteration order is specified.) Exceptions thrown by the action are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "The action to be performed for each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified action is null"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },
@@ -41361,12 +42778,46 @@
         "signature": "public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Replaces each entry's value with the result of invoking the given function on that entry until all entries have been processed or the function throws an exception. Exceptions thrown by the function are relayed to the caller.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "the function to apply to each entry"
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the set operation is not supported by this map's entry set iterator."
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the class of a replacement value prevents it from being stored in this map"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified function is null, or the specified replacement value is null, and this map does not permit null values"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if a replacement value is of an inappropriate type for this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if function or a replacement value is null, and this map does not permit null keys or values (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if some property of a replacement value prevents it from being stored in this map (<a href=\"/java/util/Collection.html#optional-restrictions\">optional</a>)"
+          },
+          {
+            "type": "ConcurrentModificationException",
+            "doc": "if an entry is found to be removed during iteration"
+          }
+        ],
         "declared_in": "java.util.Map",
         "since_from": "java.util.Map"
       },

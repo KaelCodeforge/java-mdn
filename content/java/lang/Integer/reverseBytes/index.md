@@ -13,6 +13,13 @@ public static int reverseBytes(int value)
 
 静态位工具：把 32 位**按 8 位一组反转**（大端 ↔ 小端）。`0x12345678` → `0x78563412`。读网络字节序、文件二进制格式时的标准操作。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待按字节反转的 <code>int</code>，它的 32 位按 8 位一组分成 4 个字节处理。</dd>
+</dl>
+
 ## 返回值
 
 按字节反转后的 `int`（`0x12345678` → `0x78563412`）。

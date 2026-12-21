@@ -13,6 +13,13 @@ public static int numberOfTrailingZeros(int value)
 
 静态位工具：数**最低位 1 后面**有几个 0（`8 = 1000₂` 得 3），等价于 `Integer.log2(i)` 的整数部分。`0` 得 32。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待计数的 <code>int</code>；为 <code>0</code> 时返回 <code>32</code>。</dd>
+</dl>
+
 ## 返回值
 
 最低位 1 后面 0 的个数（`8` 得 3）；参数为 `0` 时返回 `32`。

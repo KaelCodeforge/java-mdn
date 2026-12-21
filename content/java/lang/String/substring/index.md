@@ -64,6 +64,15 @@ public String substring(int beginIndex, int endIndex)
 
 起止都给。比单参数版多两个约束：`endIndex` 不能超过 `length()`，`beginIndex` 不能大于 `endIndex`，违反都抛 `StringIndexOutOfBoundsException`。
 
+## 参数
+
+<dl class="api-list">
+<dt><code>beginIndex</code></dt>
+<dd>起始下标（含），从 0 开始；等于 <code>length()</code> 时返回空串，小于 0 或大于 <code>length()</code> 抛 <code>StringIndexOutOfBoundsException</code>。</dd>
+<dt><code>endIndex</code></dt>
+<dd>仅 <code>substring(int, int)</code> 有：结束下标（不含）；超过 <code>length()</code> 或小于 <code>beginIndex</code> 抛 <code>StringIndexOutOfBoundsException</code>。单参数版默认取 <code>length()</code>。</dd>
+</dl>
+
 ## 返回值
 
 截取出的字符串；区间正好覆盖整串（`0` 到 `length()`）时返回原对象本身。`beginIndex < 0`、`endIndex > length()` 或 `beginIndex > endIndex` 抛 `StringIndexOutOfBoundsException`。

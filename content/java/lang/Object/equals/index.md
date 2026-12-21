@@ -15,6 +15,13 @@ public boolean equals(Object object)
 
 **默认实现比的是身份**：两个 `new` 出来的 `Object` 互不相等，哪怕字段全一样；`String` 覆写后变成内容比较：
 
+## 参数
+
+<dl class="api-list">
+<dt><code>object</code></dt>
+<dd>要与之比较的对象，可以为 <code>null</code>（返回 <code>false</code>）。</dd>
+</dl>
+
 ## 返回值
 
 `boolean`。默认实现下只有 `this == object` 时为 `true`，`object` 为 `null` 也是 `false`；覆写后由类的「相等」定义决定。

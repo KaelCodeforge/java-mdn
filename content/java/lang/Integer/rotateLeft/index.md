@@ -15,7 +15,12 @@ public static int rotateLeft(int value, int distance)
 
 ## 参数
 
-`value` —— 待旋转的数；`distance` —— 左旋位数，可负。
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>待旋转的数。</dd>
+<dt><code>distance</code></dt>
+<dd>左旋位数，可负；按 32 取模，实际生效的是 <code>distance &amp; 31</code>。</dd>
+</dl>
 
 ## 返回值
 
