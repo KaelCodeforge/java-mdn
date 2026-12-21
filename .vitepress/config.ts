@@ -226,10 +226,10 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Java API 中文文档',
   description:
-    'Java 标准库中文参考：每个语法一页，示例与运行输出由真实 JDK 编译运行后注入，版本兼容表一目了然。',
+    'Java 标准库 API 中文参考：每个类型、每个成员各占一页，事实取自 OpenJDK 源码与反射，示例与运行输出由真实 JDK 编译运行后注入，版本兼容表一目了然。',
   srcDir: 'content',
   cleanUrls: true,
-  // 成员已拆成独立页，每页只装一个语法，客户端 chunk 回到正常体量；
+  // 成员已拆成独立页，每页只装一个 API 成员，客户端 chunk 回到正常体量；
   // 但左栏一屏就有几十个成员链接，空闲预取仍然不划算，保持点开时按需加载。
   // 多个 dev server 并行时会抢同一个 .temp；需要独立构建时用 VP_CACHE_DIR 指个别处
   cacheDir: process.env.VP_CACHE_DIR,
@@ -255,7 +255,19 @@ export default defineConfig({
           ...AI_TOPIC_GROUPS,
         ],
       },
+      { text: '关于本站', link: '/about' },
     ],
+    // 权威性靠可回查：每页都能一键回到 GitHub 上的原文，也能按路径汇报错误
+    editLink: {
+      pattern: 'https://github.com/KaelCodeforge/java-mdn/edit/main/content/:path',
+      text: '在 GitHub 上编辑此页',
+    },
+    // 页脚常驻来源与许可，任何一页都能看到内容依据
+    footer: {
+      message: '事实来源：OpenJDK 源码 javadoc、JDK 反射与真实运行结果 · 来源与许可说明见「关于本站」',
+      copyright:
+        '正文译自 OpenJDK javadoc（GPL v2 with Classpath Exception），为社区中文翻译，非 Oracle 官方文档',
+    },
     // MDN 右侧是「在本页」，只看 h2：成员在类页里是 h3，靠左栏和成员一览导航
     outline: { label: '在本页', level: [2, 2] },
     docFooter: { prev: '上一节', next: '下一节' },
@@ -264,7 +276,7 @@ export default defineConfig({
       provider: 'local',
       options: {
         translations: {
-          button: { buttonText: '搜索语法', buttonAriaLabel: '搜索语法' },
+          button: { buttonText: '搜索类、方法、字段', buttonAriaLabel: '搜索类、方法、字段' },
           modal: {
             noResultsText: '没有找到结果',
             resetButtonTitle: '清除',
