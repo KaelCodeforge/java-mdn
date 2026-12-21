@@ -388,7 +388,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getAnnotations": {
         "kind": "method",
@@ -403,7 +404,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getClassLoader": {
         "kind": "method",
@@ -433,7 +435,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDescriptor": {
         "kind": "method",
@@ -651,7 +654,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "The string representation of this module",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       }
     }
   },
@@ -1006,7 +1010,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "A possibly empty string describing this module layer",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "Controller": {
         "kind": "nested",
@@ -1062,11 +1067,11 @@
         "signature": "public abstract Stream<ProcessHandle> children()",
         "returns_type": "Stream<ProcessHandle>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a snapshot of the current direct children of the process. The #parent of a direct child process is the process. Typically, a process that is alive has no children. <p> <em>Note that processes are created and terminate asynchronously. There is no guarantee that a process is alive. </em>",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a sequential Stream of ProcessHandles for processes that are direct children of the process",
         "throws": [],
         "abstract": true
       },
@@ -1078,12 +1083,26 @@
         "signature": "public abstract int compareTo(ProcessHandle)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Compares this ProcessHandle with the specified ProcessHandle for order. The order is not specified, but is consistent with Object#equals, which returns true if and only if two instances of ProcessHandle are of the same implementation and represent the same system process. Comparison is only supported among objects of same implementation. If attempt is made to mutually compare two different implementations of ProcessHandles, ClassCastException is thrown.",
         "since": "9",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "the ProcessHandle to be compared"
+          }
+        ],
+        "returns": "a negative integer, zero, or a positive integer as this object is less than, equal to, or greater than the specified object.",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified object is null"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified object is not of same class as this object"
+          }
+        ],
         "abstract": true
       },
       "current": {
@@ -1114,11 +1133,11 @@
         "signature": "public abstract Stream<ProcessHandle> descendants()",
         "returns_type": "Stream<ProcessHandle>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a snapshot of the descendants of the process. The descendants of a process are the children of the process plus the descendants of those children, recursively. Typically, a process that is alive has no children. <p> <em>Note that processes are created and terminate asynchronously. There is no guarantee that a process is alive. </em>",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a sequential Stream of ProcessHandles for processes that are descendants of the process",
         "throws": [],
         "abstract": true
       },
@@ -1130,12 +1149,17 @@
         "signature": "public abstract boolean destroy()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Requests the process to be killed. Whether the process represented by this ProcessHandle object is terminated or not is implementation dependent. Forcible process destruction is defined as the immediate termination of the process, whereas normal termination allows the process to shut down cleanly. If the process is not alive, no action is taken. The operating system access controls may prevent the process from being killed. <p> The java.util.concurrent.CompletableFuture from #onExit is completed when the process has terminated. <p> Note: The process may not terminate immediately. For example, isAlive() may return true for a brief period after destroy() is called.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "true if termination was successfully requested, otherwise false",
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if the process is the current process"
+          }
+        ],
         "abstract": true
       },
       "destroyForcibly": {
@@ -1146,12 +1170,17 @@
         "signature": "public abstract boolean destroyForcibly()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Requests the process to be killed forcibly. The process represented by this ProcessHandle object is forcibly terminated. Forcible process destruction is defined as the immediate termination of the process, whereas normal termination allows the process to shut down cleanly. If the process is not alive, no action is taken. The operating system access controls may prevent the process from being killed. <p> The java.util.concurrent.CompletableFuture from #onExit is completed when the process has terminated. <p> Note: The process may not terminate immediately. For example, isAlive() may return true for a brief period after destroyForcibly() is called.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "true if termination was successfully requested, otherwise false",
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if the process is the current process"
+          }
+        ],
         "abstract": true
       },
       "equals": {
@@ -1162,11 +1191,16 @@
         "signature": "public abstract boolean equals(Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns true if other object is non-null, is of the same implementation, and represents the same system process; otherwise it returns false.",
         "since": "9",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "another object"
+          }
+        ],
+        "returns": "true if the other object is non-null, is of the same implementation class and represents the same system process; otherwise returns false",
         "throws": [],
         "abstract": true
       },
@@ -1178,11 +1212,11 @@
         "signature": "public abstract int hashCode()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a hash code value for this ProcessHandle. The hashcode value follows the general contract for Object#hashCode(). The value is a function of the pid() value and may be a function of additional information to uniquely identify the process. If two ProcessHandles are equal according to the equals method, then calling the hashCode method on each of the two objects must produce the same integer result.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a hash code value for this object",
         "throws": [],
         "abstract": true
       },
@@ -1194,11 +1228,11 @@
         "signature": "public abstract ProcessHandle.Info info()",
         "returns_type": "ProcessHandle.Info",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a snapshot of information about the process. <p> A ProcessHandle.Info instance has accessor methods that return information about the process if it is available.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a snapshot of information about the process, always non-null",
         "throws": [],
         "abstract": true
       },
@@ -1210,11 +1244,11 @@
         "signature": "public abstract boolean isAlive()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Tests whether the process represented by this ProcessHandle is alive. Process termination is implementation and operating system specific. The process is considered alive as long as the PID is valid.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if the process represented by this ProcessHandle object has not yet terminated",
         "throws": [],
         "abstract": true
       },
@@ -1251,12 +1285,17 @@
         "signature": "public abstract CompletableFuture<ProcessHandle> onExit()",
         "returns_type": "CompletableFuture<ProcessHandle>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a CompletableFuture<ProcessHandle> for the termination of the process. The java.util.concurrent.CompletableFuture provides the ability to trigger dependent functions or actions that may be run synchronously or asynchronously upon process termination. When the process has terminated the CompletableFuture is completed regardless of the exit status of the process. The onExit method can be called multiple times to invoke independent actions when the process exits. <p> Calling onExit().get() waits for the process to terminate and returns the ProcessHandle. The future can be used to check if the process is done or to wait for it to terminate. Cancelling the CompleteableFuture does not affect the Process.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "a new CompletableFuture<ProcessHandle> for the ProcessHandle",
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if the process is the current process"
+          }
+        ],
         "abstract": true
       },
       "parent": {
@@ -1267,11 +1306,11 @@
         "signature": "public abstract Optional<ProcessHandle> parent()",
         "returns_type": "Optional<ProcessHandle>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an Optional<ProcessHandle> for the parent process. Note that Processes in a zombie state usually don't have a parent.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an Optional<ProcessHandle> of the parent process; the Optional is empty if the child process does not have a parent or if the parent is not available, possibly due to operating system limitations",
         "throws": [],
         "abstract": true
       },
@@ -1283,12 +1322,17 @@
         "signature": "public abstract long pid()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the native process ID of the process. The native process ID is an identification number that the operating system assigns to the process. The operating system may reuse the process ID after a process terminates. Use equals or compareTo to compare ProcessHandles.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "the native process ID of the process",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if the implementation does not support this operation"
+          }
+        ],
         "abstract": true
       },
       "supportsNormalTermination": {
@@ -1299,11 +1343,11 @@
         "signature": "public abstract boolean supportsNormalTermination()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns true if the implementation of #destroy normally terminates the process. Returns false if the implementation of destroy forcibly and immediately terminates the process.",
         "since": "9",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if the implementation of #destroy normally terminates the process; otherwise, #destroy forcibly terminates the process",
         "throws": [],
         "abstract": true
       },
@@ -1358,13 +1402,19 @@
         "signature": "public abstract boolean equals(Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Indicates whether some other object is \"equal to\" this one. In addition to the general contract of Object.equals, record classes must further obey the invariant that when a record instance is \"copied\" by passing the result of the record component accessor methods to the canonical constructor, as follows: <pre> R copy = new R(r.c1(), r.c2(), ..., r.cn()); </pre> then it must be the case that r.equals(copy).",
         "since": "16",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "the reference object with which to compare."
+          }
+        ],
+        "returns": "true if this record is equal to the argument; false otherwise.",
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.lang.Object"
       },
       "hashCode": {
         "kind": "method",
@@ -1374,13 +1424,14 @@
         "signature": "public abstract int hashCode()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a hash code value for the record. Obeys the general contract of Object.hashCode. For records, hashing behavior is constrained by the refined contract of Record.equals, so that any two records created from the same components must have the same hash code.",
         "since": "16",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a hash code value for this record.",
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.lang.Object"
       },
       "toString": {
         "kind": "method",
@@ -1390,13 +1441,14 @@
         "signature": "public abstract String toString()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a string representation of the record. In accordance with the general contract of Object#toString(), the toString method returns a string that \"textually represents\" this record. The result should be a concise but informative representation that is easy for a person to read. <p> In addition to this general contract, record classes must further participate in the invariant that any two records which are equal must produce equal strings. This invariant is necessarily relaxed in the rare case where corresponding equal component values might fail to produce equal strings for themselves.",
         "since": "16",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a string representation of the object.",
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.lang.Object"
       }
     }
   },
@@ -1446,7 +1498,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "isBound": {
         "kind": "method",
@@ -1739,11 +1792,20 @@
         "signature": "public T walk(java.util.function.Function<? super java.util.stream.Stream<java.lang.StackWalker.StackFrame>, ? extends T>)",
         "returns_type": "T",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies the given function to the stream of StackFrames for the current thread, traversing from the top frame of the stack, which is the method calling this walk method. <p>The StackFrame stream will be closed when this method returns. When a closed Stream<StackFrame> object is reused, IllegalStateException will be thrown.",
         "since": "9",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "function",
+            "doc": "a function that takes a stream of frames and returns a result."
+          },
+          {
+            "name": "<T>",
+            "doc": "The type of the result of applying the function to the stream of frame."
+          }
+        ],
+        "returns": "the result of applying the function to the stream of frame.",
         "throws": []
       },
       "Option": {

@@ -6,7 +6,7 @@ compat: java.lang.ProcessHandle#compareTo
 # compareTo()
 
 ```java
-public abstract int compareTo(ProcessHandle value)
+public abstract int compareTo(ProcessHandle other)
 ```
 
 ## 描述
@@ -18,7 +18,7 @@ public abstract int compareTo(ProcessHandle value)
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>other</code></dt>
 <dd>要比较的另一个 <code>ProcessHandle</code>。</dd>
 </dl>
 

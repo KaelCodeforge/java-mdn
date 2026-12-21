@@ -91,9 +91,19 @@ def param_brief(sig_params):
     return out
 
 
+def _erase_generics(t):
+    """去掉所有泛型参数，包括嵌套的（Function<? super T, Optional<U>> -> Function）。"""
+    while '<' in t:
+        nxt = re.sub(r'<[^<>]*>', '', t)
+        if nxt == t:
+            break
+        t = nxt
+    return t
+
+
 def type_key(t):
     """类型比对用的键：去包名、去泛型、保数组维度，类型变量统一成 T"""
-    t = re.sub(r'<[^<>]*>', '', t).replace(' ', '')
+    t = _erase_generics(t).replace(' ', '')
     dims = ''
     while t.endswith('[]'):
         dims += '[]'
@@ -463,14 +473,40 @@ def build_members(info, text, class_since, home=JDK8_HOME):
         members[slug] = entry
     return members
 
-def _resolve_type(name, cls, home=JDK8_HOME):
+def _parse_imports(text):
+    """源码里的 import：返回 (简单名 -> 全限定名, 通配包列表)。"""
+    explicit, wildcards = {}, []
+    for m in re.finditer(r'^\s*import\s+(static\s+)?([\w.]+(?:\.\*)?)\s*;', text, re.M):
+        if m.group(1):
+            continue
+        name = m.group(2)
+        if name.endswith('.*'):
+            wildcards.append(name[:-2])
+        else:
+            explicit[name.rsplit('.', 1)[-1]] = name
+    return explicit, wildcards
+
+
+def _resolve_type(name, cls, home=JDK8_HOME, imports=None):
     name = re.sub(r'<.*', '', name).strip()
     if not name:
         return None
+    explicit, wildcards = imports or ({}, [])
     if '.' in name:
+        # 可能是全限定名，也可能是 `Outer.Inner`：先按 import 解析外层类
+        if source_of(name, home):
+            return name
+        head, _, rest = name.partition('.')
+        if head in explicit:
+            candidate = f'{explicit[head]}.{rest}'
+            if source_of(candidate, home):
+                return candidate
         return name
+    if name in explicit:
+        return explicit[name]
     pkg = cls.rsplit('.', 1)[0] if '.' in cls else ''
-    for candidate in (f'{pkg}.{name}' if pkg else name, f'java.lang.{name}'):
+    for candidate in ([f'{pkg}.{name}'] if pkg else []) + [f'java.lang.{name}'] + [
+            f'{prefix}.{name}' for prefix in wildcards]:
         if source_of(candidate, home):
             return candidate
     return None
@@ -481,6 +517,7 @@ def direct_parents(cls, home=JDK8_HOME):
     text = source_of(cls, home)
     if not text:
         return []
+    imports = _parse_imports(text)
     cleaned = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
     m = re.search(r'\b(?:class|interface)\s+\w+(?:\s*<[^>{}]*>)?\s+([^{]*)\{', cleaned, re.S)
     if not m:
@@ -488,7 +525,7 @@ def direct_parents(cls, home=JDK8_HOME):
     out = []
     for part in re.split(r'\bextends\b|\bimplements\b', m.group(1)):
         for item in part.split(','):
-            resolved = _resolve_type(item, cls, home)
+            resolved = _resolve_type(item, cls, home, imports)
             if resolved and resolved != cls and resolved not in out:
                 out.append(resolved)
     return out
@@ -530,17 +567,25 @@ def inherit_member_docs(fqcn, members, home=JDK8_HOME):
             continue
         main, tags = split_tags(body)
         entry['summary_en'] = plain(main)
+        have_params = {p['name'] for p in entry['param_docs']}
+        have_throws = {(t['type'], t['doc']) for t in entry['throws']}
         for tag in tags:
             mm = re.match(r'@param\s+(\S+)\s*(.*)', tag)
             if mm:
-                entry['param_docs'].append({'name': mm.group(1), 'doc': plain(mm.group(2))})
+                if mm.group(1) not in have_params:
+                    entry['param_docs'].append({'name': mm.group(1), 'doc': plain(mm.group(2))})
+                    have_params.add(mm.group(1))
                 continue
             mm = re.match(r'@return\s+(.*)', tag)
             if mm:
-                entry['returns'] = plain(mm.group(1))
+                if not entry.get('returns'):
+                    entry['returns'] = plain(mm.group(1))
                 continue
             mm = re.match(r'@throws?\s+(\S+)\s*(.*)', tag)
             if mm:
-                entry['throws'].append({'type': mm.group(1), 'doc': plain(mm.group(2))})
+                item = {'type': mm.group(1), 'doc': plain(mm.group(2))}
+                if (item['type'], item['doc']) not in have_throws:
+                    entry['throws'].append(item)
+                    have_throws.add((item['type'], item['doc']))
     return members
 

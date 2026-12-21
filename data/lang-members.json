@@ -4818,11 +4818,20 @@
         "signature": "public A getAnnotation(Class<A>)",
         "returns_type": "A",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation for the specified type if such an annotation is <em>present</em>, else null.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "this element's annotation for the specified annotation type if present on this element, else null",
         "throws": [
           {
             "type": "NullPointerException",
@@ -4830,7 +4839,7 @@
           },
           {
             "type": "NullPointerException",
-            "doc": ""
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -4843,11 +4852,11 @@
         "signature": "public Annotation[] getAnnotations()",
         "returns_type": "Annotation[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>present</em> on this element. If there are no annotations <em>present</em> on this element, the return value is an array of length 0. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "annotations present on this element",
         "throws": [],
         "declared_in": "java.lang.reflect.AnnotatedElement"
       },
@@ -4859,11 +4868,20 @@
         "signature": "public A[] getAnnotationsByType(Class<A>)",
         "returns_type": "A[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>associated</em> with this element. If there are no annotations <em>associated</em> with this element, the return value is an array of length 0. The difference between this method and #getAnnotation(Class) is that this method detects if its argument is a <em>repeatable annotation type</em> (JLS 9.6), and if so, attempts to find one or more annotations of that type by \"looking through\" a container annotation. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "all this element's annotations for the specified annotation type if associated with this element, else an array of length zero",
         "throws": [
           {
             "type": "NullPointerException",
@@ -4871,7 +4889,7 @@
           },
           {
             "type": "NullPointerException",
-            "doc": ""
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -5004,11 +5022,20 @@
         "signature": "public A getDeclaredAnnotation(Class<A>)",
         "returns_type": "A",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation for the specified type if such an annotation is <em>directly present</em>, else null. This method ignores inherited annotations. (Returns null if no annotations are directly present on this element.)",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if directly present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "this element's annotation for the specified annotation type if directly present on this element, else null",
         "throws": [
           {
             "type": "NullPointerException",
@@ -5016,7 +5043,7 @@
           },
           {
             "type": "NullPointerException",
-            "doc": ""
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -5029,11 +5056,11 @@
         "signature": "public Annotation[] getDeclaredAnnotations()",
         "returns_type": "Annotation[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns annotations that are <em>directly present</em> on this element. This method ignores inherited annotations. If there are no annotations <em>directly present</em> on this element, the return value is an array of length 0. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.5",
         "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "annotations directly present on this element",
         "throws": [],
         "declared_in": "java.lang.reflect.AnnotatedElement"
       },
@@ -5045,11 +5072,20 @@
         "signature": "public A[] getDeclaredAnnotationsByType(Class<A>)",
         "returns_type": "A[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns this element's annotation(s) for the specified type if such annotations are either <em>directly present</em> or <em>indirectly present</em>. This method ignores inherited annotations. If there are no specified annotations directly or indirectly present on this element, the return value is an array of length 0. The difference between this method and #getDeclaredAnnotation(Class) is that this method detects if its argument is a <em>repeatable annotation type</em> (JLS 9.6), and if so, attempts to find one or more annotations of that type by \"looking through\" a container annotation if one is present. The caller of this method is free to modify the returned array; it will have no effect on the arrays returned to other callers.",
         "since": "1.8",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of the annotation to query for and return if directly or indirectly present"
+          },
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "all this element's annotations for the specified annotation type if directly or indirectly present on this element, else an array of length zero",
         "throws": [
           {
             "type": "NullPointerException",
@@ -5057,7 +5093,7 @@
           },
           {
             "type": "NullPointerException",
-            "doc": ""
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"
@@ -5730,11 +5766,16 @@
         "signature": "public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotation.Annotation>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns true if an annotation for the specified type is <em>present</em> on this element, else false. This method is designed primarily for convenient access to marker annotations. <p>The truth value returned by this method is equivalent to: getAnnotation(annotationClass) != null <p>The body of the default method is specified to be the code above.",
         "since": "1.5",
         "since_inherited": false,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "annotationClass",
+            "doc": "the Class object corresponding to the annotation type"
+          }
+        ],
+        "returns": "true if an annotation for the specified annotation type is present on this element, else false",
         "throws": [
           {
             "type": "NullPointerException",
@@ -5742,7 +5783,7 @@
           },
           {
             "type": "NullPointerException",
-            "doc": ""
+            "doc": "if the given annotation class is null"
           }
         ],
         "declared_in": "java.lang.reflect.AnnotatedElement"

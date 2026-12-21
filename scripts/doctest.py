@@ -68,7 +68,8 @@ def homes() -> list:
     """本机上所有带 javac 的 JDK（去重）。环境变量优先，其次 Homebrew / 系统目录。"""
     cands = [os.environ.get(k, '') for k in (
         'JAVA8_HOME', 'JAVA_HOME_8_X64', 'JAVA_LATEST_HOME',
-        'JAVA_HOME_17_X64', 'JAVA_HOME_21_X64', 'JAVA_HOME')]
+        'JAVA_HOME_17_X64', 'JAVA_HOME_21_X64', 'JAVA_HOME_24_X64',
+        'JAVA_HOME_25_X64', 'JAVA_HOME')]
     cands += MAC_CANDIDATES
     cands += sorted(glob.glob('/opt/homebrew/opt/openjdk@*'))
     cands += ['/opt/homebrew/opt/openjdk']

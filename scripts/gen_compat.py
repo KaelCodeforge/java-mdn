@@ -140,6 +140,13 @@ CONSTRUCTORS = [
 PAGE = {s: ('constructors', 'String 构造器') for s in CONSTRUCTORS}
 CONSTRUCTORS_SUMMARY = '从字节数组、字符数组或已有字符串 / 缓冲区构造字符串，共 15 个重载'
 
+# 合并页的 pageSummary 默认取参数最少、标题最短的重载，个别实际含义是整组重载的
+# 页面需要显式给出组级摘要，避免只剩某一个重载的说法。
+PAGE_SUMMARY = {
+    ('java.lang.String', 'valueOf'):
+        '返回基本类型、任意对象或字符数组的字符串表示形式（共 9 个重载）',
+}
+
 
 # 已核实为 @Deprecated 的成员（hibyte 构造器、旧版 getBytes）
 DEPRECATED = {'String-byte-int', 'String-byte-int-int-int', 'getBytes-int-int-byte-int'}
@@ -428,6 +435,12 @@ def main():
             added.append(target)
         if added:
             merge_overloads(table, t['simple'])
+
+    for fqcn, table in tables.items():
+        for v in table.values():
+            override = PAGE_SUMMARY.get((fqcn, v.get('page')))
+            if override:
+                v['pageSummary'] = override
 
     for fqcn, t in detail.items():
         if fqcn in out:

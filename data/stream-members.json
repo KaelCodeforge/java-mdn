@@ -4348,11 +4348,20 @@
         "signature": "public abstract Stream<R> flatMap(java.util.function.Function<? super T, ? extends java.util.stream.Stream<? extends R>>)",
         "returns_type": "Stream<R>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "The element type of the new stream"
+          },
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a stream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -5187,11 +5196,28 @@
         "signature": "public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>>, int, boolean)",
         "returns_type": "Stream<T>",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Creates a new sequential or parallel Stream from a Supplier of Spliterator. <p>The Supplier#get() method will be invoked on the supplier no more than once, and only after the terminal operation of the stream pipeline commences. <p>For spliterators that report a characteristic of IMMUTABLE or CONCURRENT, or that are <a href=\"../Spliterator.html#binding\">late-binding</a>, it is likely more efficient to use boolean) instead. <p>The use of a Supplier in this form provides a level of indirection that reduces the scope of potential interference with the source. Since the supplier is only invoked after the terminal operation commences, any modifications to the source up to the start of the terminal operation are reflected in the stream result. See <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for more details.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of stream elements"
+          },
+          {
+            "name": "supplier",
+            "doc": "a Supplier of a Spliterator"
+          },
+          {
+            "name": "characteristics",
+            "doc": "Spliterator characteristics of the supplied Spliterator. The characteristics must be equal to supplier.get().characteristics(), otherwise undefined behavior may occur when terminal operation commences."
+          },
+          {
+            "name": "parallel",
+            "doc": "if true then the returned stream is a parallel stream; if false the returned stream is a sequential stream."
+          }
+        ],
+        "returns": "a new sequential or parallel Stream",
         "throws": []
       }
     }

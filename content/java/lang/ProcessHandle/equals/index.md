@@ -6,7 +6,7 @@ compat: java.lang.ProcessHandle#equals
 # equals()
 
 ```java
-public abstract boolean equals(Object object)
+public abstract boolean equals(Object other)
 ```
 
 ## 描述
@@ -18,7 +18,7 @@ public abstract boolean equals(Object object)
 ## 参数
 
 <dl class="api-list">
-<dt><code>object</code></dt>
+<dt><code>other</code></dt>
 <dd>要比较的另一个对象；可以是 <code>null</code> 或其他任意类型。</dd>
 </dl>
 
