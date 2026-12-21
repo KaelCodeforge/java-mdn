@@ -11,7 +11,7 @@ public int size()
 
 ## 描述
 
-`PriorityQueue` 的 **`size`** 返回优先队列中当前的元素个数。
+`PriorityQueue` 的 **`size`** 返回优先队列中当前的元素个数。官方 javadoc 的原文写作「返回此双端队列中的元素个数」（`the number of elements in this deque`），对 `PriorityQueue` 而言指的就是优先队列中的元素个数。
 
 大小由一个计数字段维护，读取是常数时间。队列为空时返回 `0`。
 

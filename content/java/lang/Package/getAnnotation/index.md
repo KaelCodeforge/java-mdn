@@ -11,7 +11,7 @@ public A getAnnotation(Class<A> annotationClass)
 
 ## 描述
 
-返回这个包上**指定类型的注解**，没有则返回 `null`。`Package` 实现了 `AnnotatedElement`，包上的注解实际写在同包的 `package-info` 类里；本方法内部找到该包的 `package-info` 类并把查询委托给它。
+返回这个包上**指定类型的注解**，没有则返回 `null`。类型参数 `T`（方法签名中的 `A`）是要查询并在存在时返回的注解类型。`Package` 实现了 `AnnotatedElement`，包上的注解实际写在同包的 `package-info` 类里；本方法内部找到该包的 `package-info` 类并把查询委托给它。
 
 这里的“存在”指注解**直接出现**在 `package-info` 上。对于可重复注解，如果同一注解写了多次、编译后被包进容器注解，`getAnnotation` 只认容器而不“穿透”它，因此对单个注解类型会返回 `null`；需要展开重复注解时改用 `getAnnotationsByType`。
 

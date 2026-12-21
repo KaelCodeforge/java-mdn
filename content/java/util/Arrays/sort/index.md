@@ -35,10 +35,26 @@ public static void sort(T[] array, int fromIndex, int toIndex, Comparator<? supe
 
 | 数组类型 | 顺序 | 稳定性 |
 |---|---|---|
-| 基本类型（`int[]`、`double[]`…） | 数值升序；`char` 按码点；`boolean` 先 `false` 后 `true` | **不稳定**：相等元素之间不保证顺序 |
+| 基本类型（`int[]`、`double[]`…） | 数值升序；`char` 按码点 | **不稳定**：相等元素之间不保证顺序 |
 | `Object[]` / `T[]` | 自然顺序，或由 `comparator` 指定 | **稳定**：相等元素保持原来的相对顺序 |
 
 「稳定」只在多关键字排序里才看得出价值：先按次要关键字排一遍，再按主要关键字排，稳定排序能保住次要关键字的次序。
+
+### 官方行为说明
+
+- **对象数组自然顺序版**：按元素的自然顺序（`Comparable`）把指定对象数组排成升序。数组中的所有元素都必须实现 `Comparable` 接口，并且所有元素必须**互相可比较**（即对数组中任意元素 `e1`、`e2`，`e1.compareTo(e2)` 都不能抛出 `ClassCastException`）。该排序保证是**稳定的**：相等元素不会因排序而重新排列。
+- **带比较器的对象数组版**：按指定比较器诱导的顺序排序。数组中的所有元素必须在该比较器下**互相可比较**（即 `c.compare(e1, e2)` 不能抛出 `ClassCastException`）。`comparator` 为 `null` 时表示应使用元素的自然顺序。该排序保证是**稳定的**。
+- **区间版**：待排序范围从下标 `fromIndex`（含）到 `toIndex`（不含）；若 `fromIndex == toIndex`，待排序范围为空。对象数组区间版要求该范围内的所有元素满足与全数组版相同的条件。
+- **基本类型版**：把指定数组（或从 `fromIndex` 含到 `toIndex` 不含的区间）按数值升序排序。
+
+### 浮点排序的总顺序
+
+`<` 关系不能为所有 `float`、`double` 值提供全序：`-0.0d == 0.0d` 为 `true`，而 `Double.NaN` 与任何值（包括它自己）比较都不小于、大于或等于。`sort(double[])` 使用 `Double.compareTo` 方法施加的全序：`-0.0d` 被视为小于 `0.0d`，`Double.NaN` 被视为大于任何其他值，且所有 `Double.NaN` 视为相等。`float` 版同理使用 `Float.compareTo`：`-0.0f` 被视为小于 `0.0f`，`Float.NaN` 被视为大于任何其他值，且所有 `Float.NaN` 视为相等。
+
+### 实现说明
+
+- 基本类型排序算法是 Vladimir Yaroslavskiy、Jon Bentley 与 Joshua Bloch 的**双轴快速排序（Dual-Pivot Quicksort）**。该算法在许多会让其他快速排序退化为二次性能的数据集上仍提供 O(n log n) 的性能，并且通常比传统的（单轴）快速排序实现更快。
+- 对象数组排序（自然顺序版、比较器版及其区间版）的实现是一种稳定、自适应、迭代的归并排序：输入数组部分有序时，所需比较次数远少于 n lg(n)；输入随机有序时提供传统归并排序的性能；输入接近有序时大约需要 n 次比较。临时存储需求从接近有序输入的小常数到随机有序输入的 n/2 个对象引用不等。该实现对输入数组的升序和降序同样利用，也能利用同一数组不同部分的升序和降序；它很适合合并两个或多个已排序数组：只需拼接后对结果数组排序。该实现改编自 Tim Peters 为 Python 实现的列表排序（TimSort），并使用了 Peter McIlroy 的「Optimistic Sorting and Information Theoretic Complexity」（Proceedings of the Fourth Annual ACM-SIAM Symposium on Discrete Algorithms, pp 467-474, January 1993）中的技术。
 
 以下情况都抛异常，不会静默返回：
 

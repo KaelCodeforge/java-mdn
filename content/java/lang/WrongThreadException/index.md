@@ -13,7 +13,7 @@ public final class WrongThreadException extends RuntimeException
 
 ## 描述
 
-`WrongThreadException` 用来表示**线程归属不对**：对象或资源绑定在某个线程上，却在另一个线程里被访问或调用。典型场景是那些要求「只能由持有者线程使用」的 API，例如受限的作用域值（`ScopedValue`）的绑定值只能从绑定它的线程读取，其他线程访问时就会抛出它。
+当某个方法在错误的线程上被调用时，抛出 `WrongThreadException` 以表明这一点。它用来表示**线程归属不对**：对象或资源绑定在某个线程上，却在另一个线程里被访问或调用。典型场景是那些要求「只能由持有者线程使用」的 API，例如受限的作用域值（`ScopedValue`）的绑定值只能从绑定它的线程读取，其他线程访问时就会抛出它。
 
 **它是非受检异常。** `WrongThreadException` 是 `final` 类并继承自 `RuntimeException`，不需要在方法签名里声明 `throws`。它表示的是调用发生在错误的线程上，而不是参数不合法或业务状态不对。
 

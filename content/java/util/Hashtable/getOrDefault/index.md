@@ -32,6 +32,7 @@ public V getOrDefault(Object key, V defaultValue)
 
 | 情况 | 抛出的异常 |
 |---|---|
+| `key` 的类型对此映射不合适（可选行为） | `ClassCastException` |
 | `key` 为 `null` | `NullPointerException` |
 
 ## 示例

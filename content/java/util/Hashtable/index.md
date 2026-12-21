@@ -36,7 +36,7 @@ if (n != null) {
 
 fail-fast 行为无法被绝对保证：在存在未同步并发修改时，不可能做出硬性承诺。迭代器只是在“尽力而为”的基础上抛 `ConcurrentModificationException`，因此不能依赖这个异常来保证程序正确性，它只适合用来检测 bug。
 
-**线程安全与选型**：与其它集合实现不同，`Hashtable` 的方法是同步的（`synchronized`）。如果不需要线程安全，建议使用 [`HashMap`](../HashMap/index.md) 代替；如果需要线程安全且并发度高的实现，建议使用 `java.util.concurrent.ConcurrentHashMap`。`Hashtable` 还保留了一些遗留方法：`contains(Object)` 与 `containsValue(Object)` 功能相同，`keys()` / `elements()` 分别对应 `keySet()` / `values()` 的枚举器版本。
+**线程安全与选型**：`Hashtable` 实现了 `Map` 接口，是 Java Collections Framework 的一员。与其它集合实现不同，`Hashtable` 的方法是同步的（`synchronized`）。如果不需要线程安全，建议使用 [`HashMap`](../HashMap/index.md) 代替；如果需要线程安全且并发度高的实现，建议使用 `java.util.concurrent.ConcurrentHashMap`。`Hashtable` 还保留了一些遗留方法：`contains(Object)` 与 `containsValue(Object)` 功能相同，`keys()` / `elements()` 分别对应 `keySet()` / `values()` 的枚举器版本。
 
 常用成员一览：
 

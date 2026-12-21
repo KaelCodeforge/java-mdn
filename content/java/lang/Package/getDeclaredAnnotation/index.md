@@ -15,9 +15,13 @@ public A getDeclaredAnnotation(Class<A> annotationClass)
 
 它只认“直接出现”的注解：可重复注解如果写了多次、被编译器包进容器注解，对被重复的那个注解类型来说它只是“间接出现”，本方法返回 `null`。对包而言不存在继承过来的注解，所以结果通常与 `getAnnotation` 一致。
 
+`Package` 实现 `AnnotatedElement` 接口，本方法采用接口给出的默认实现：先做一次空值检查，然后遍历 `getDeclaredAnnotations()` 的结果，返回第一个注解类型与参数类型匹配的注解。
+
 ## 参数
 
 <dl class="api-list">
+<dt><code>&lt;T&gt;</code></dt>
+<dd>要查询并在直接存在时返回的注解类型。</dd>
 <dt><code>annotationClass</code></dt>
 <dd>要查询的注解类型的 <code>Class</code> 对象。不能为 <code>null</code>。</dd>
 </dl>

@@ -11,7 +11,9 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 ## 描述
 
-`TreeMap` 的 **`forEach`** 对映射中的每个条目执行给定操作，直到所有条目都处理完或操作抛出异常为止；`TreeMap` 按条目集的迭代顺序执行，也就是**按键升序**。操作抛出的异常会传给调用方。
+`TreeMap` 的 **`forEach`** 对映射中的每个条目执行给定操作，直到所有条目都处理完或操作抛出异常为止；除非实现另有说明，操作按条目集的迭代顺序执行，`TreeMap` 的条目集迭代顺序也就是**按键升序**。操作抛出的异常会传给调用方。
+
+`Map.forEach` 的默认实现等价于对 `entrySet()` 做增强 `for` 循环并依次调用 `action.accept(entry.getKey(), entry.getValue())`；默认实现不保证此方法的同步或原子性，任何提供原子性保证的实现都必须重写本方法并说明其并发属性。
 
 ## 参数
 

@@ -13,11 +13,13 @@ public class LayerInstantiationException extends RuntimeException
 
 ## 描述
 
-当创建模块层失败时抛出 `LayerInstantiationException`。模块层由 `ModuleLayer` 表示，可以通过 `ModuleLayer.boot()` 获取启动层，或由配置创建自定义层；创建过程中如果模块定义冲突、找不到模块或层配置无法满足要求，就会以这个异常报告失败。
+当创建层（layer）失败时，抛出 `LayerInstantiationException`。模块层由 `ModuleLayer` 表示，可以通过 `ModuleLayer.boot()` 获取启动层，或由配置创建自定义层；创建过程中如果模块定义冲突、找不到模块或层配置无法满足要求，就会以这个异常报告失败。
 
 **它属于非受检异常。** `LayerInstantiationException` 继承自 `RuntimeException`，再往上继承 `Exception`、`Throwable`，不是 `Error`。调用创建模块层的方法时不需要在签名里声明它，但一旦失败通常意味着整个层无法建立，很难就地恢复；在需要容错的场合（例如加载可选插件或独立配置的层）可以在边界处捕获它并记录失败原因。
 
 **常见失败原因。** javadoc 没有逐项列举创建模块层失败的所有条件；从 `ModuleLayer` 的定义来看，可能的失败包括多个模块导出同名包导致的冲突、模块依赖不满足或模块无法找到、配置与父层之间的不一致等。具体条件以 `ModuleLayer` 创建方法的文档为准。
+
+**异常载荷。** 按官方 javadoc，这个异常只表示「创建层失败」这一信号，本身不定义额外的方法或诊断状态；失败的具体原因通过详细消息和 cause 携带。
 
 **包装根因。** 失败往往由下层异常引起，创建方法会把原始异常作为 cause 附在 `LayerInstantiationException` 上；用 `Throwable.getCause()` 可以取回它。构造实例时也可以自己传入详细消息与 cause。
 

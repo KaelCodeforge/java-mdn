@@ -19,6 +19,31 @@ public boolean replace(K key, V oldValue, V newValue)
 
 三参重载比较 `oldValue` 时使用 `Objects.equals`，因此 `oldValue` 为 `null` 也能匹配到值为 `null` 的映射。两参重载在键不存在时返回 `null`，同样可能是旧值本身为 `null`，需要区分时先看 {{Jref java.util.TreeMap#containsKey}}。
 
+官方默认实现（`Map` 接口）对 `replace(K key, V value)` 等价于：
+
+```java
+// TreeMap.replace(K key, V value) 的默认实现等价于：
+if (map.containsKey(key)) {
+    return map.put(key, value);
+} else {
+    return null;
+}
+```
+
+对 `replace(K key, V oldValue, V newValue)` 等价于：
+
+```java
+// TreeMap.replace(K key, V oldValue, V newValue) 的默认实现等价于：
+if (map.containsKey(key) && Objects.equals(map.get(key), oldValue)) {
+    map.put(key, newValue);
+    return true;
+} else {
+    return false;
+}
+```
+
+对于不支持 `null` 值的 map，如果 `oldValue` 为 `null` 而 `newValue` 不为 `null`，默认实现不会抛出 `NullPointerException`。默认实现不保证此方法的同步性或原子性；任何提供原子性保证的实现都必须重写此方法并说明其并发性质。
+
 ## 参数
 
 <dl class="api-list">
@@ -45,8 +70,11 @@ public boolean replace(K key, V oldValue, V newValue)
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `key` 无法与当前 map 中的键比较，或值类型不可存入 | `ClassCastException` |
-| `key` 为 `null`，且 map 使用自然排序或其 `Comparator` 不允许 `null` 键 | `NullPointerException` |
+| 此 map 不支持 `put` 操作（可选） | `UnsupportedOperationException` |
+| `key` 无法与当前 map 中的键比较，或某个键/值的类型不允许存入此 map | `ClassCastException` |
+| `key` 为 `null`，且 map 使用自然排序或其 `Comparator` 不允许 `null` 键；或指定的 `value`/`newValue` 为 `null` 而此 map 不允许 `null` 值 | `NullPointerException` |
+| 三参重载中 `oldValue` 为 `null` 且此 map 不允许 `null` 值（可选） | `NullPointerException` |
+| 指定的键或值的某个属性不允许存入此 map | `IllegalArgumentException` |
 
 ## 示例
 

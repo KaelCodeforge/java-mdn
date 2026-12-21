@@ -11,7 +11,7 @@ public String getMessage()
 
 ## 描述
 
-返回这个异常的详细消息：把构造时传入的标志集合格式化为 `Flags = '<flags>'`。
+返回这个异常的详细消息字符串（`Throwable.getMessage()` 的一般约定：返回该 `Throwable` 实例的详细消息字符串，按约定可能为 `null`）。对本类而言，它把构造时传入的标志集合格式化为 `Flags = '<flags>'`。
 
 该方法重写了 `Throwable.getMessage()`，返回 `String.format("Flags = '%s'", flags)` 的结果，其中 `flags` 是创建异常时保存的标志集合。由于构造器拒绝 `null`，返回的消息不会是 `null`；即使标志集合是空字符串，也会得到 `Flags = ''`。
 

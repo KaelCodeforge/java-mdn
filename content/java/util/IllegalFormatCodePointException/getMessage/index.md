@@ -11,7 +11,7 @@ public String getMessage()
 
 ## 描述
 
-返回这个异常的详细消息：把保存的非法码点格式化为 `Code point = 0x...` 的说明文本。
+返回这个 throwable 的详细消息字符串（按 `Throwable.getMessage()` 的一般约定，它可能为 `null`；但 `IllegalFormatCodePointException` 重写了该方法，对本类实例总是返回非 `null` 的消息）：把保存的非法码点格式化为 `Code point = 0x...` 的说明文本。
 
 该方法重写了 `Throwable.getMessage()`，返回 `String.format("Code point = %#x", c)` 的结果，其中 `c` 是创建异常时保存的非法码点。`%#x` 表示带 `0x` 前缀的小写十六进制：例如码点 `0x110000` 对应 `Code point = 0x110000`；负数按 32 位补码的十六进制输出，例如 `-1` 对应 `Code point = 0xffffffff`。
 

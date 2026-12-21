@@ -13,7 +13,20 @@ public V putIfAbsent(K key, V value)
 
 `HashMap` 的 **`putIfAbsent`** 在指定键还没有关联值（不存在映射，或者映射为 `null`）时，把它与给定值关联并返回 `null`；否则不修改 map，返回该键当前的值。
 
-它相当于「先 `get`，为 `null` 再 `put`」的原子化写法。注意判断是否缺失的标准是值是否为 `null`，而不是键是否存在：如果键存在但映射为 `null`，会被替换成给定值，并返回旧的 `null`。`HashMap` 允许 `null` 键和 `null` 值，因此两个参数都可以传 `null`。
+它相当于「先 `get`，为 `null` 再 `put`」。注意判断是否缺失的标准是值是否为 `null`，而不是键是否存在：如果键存在但映射为 `null`，会被替换成给定值，并返回旧的 `null`。`HashMap` 允许 `null` 键和 `null` 值，因此两个参数都可以传 `null`。
+
+`Map` 接口给出的默认实现（`@implSpec`）对此 map 等价于：
+
+```java
+// putIfAbsent 的默认实现
+V v = map.get(key);
+if (v == null) {
+    v = map.put(key, value);
+}
+return v;
+```
+
+默认实现不保证该方法的同步或原子性属性；任何要提供原子性保证的实现都必须重写此方法并说明其并发属性。`HashMap` 重写了 `putIfAbsent` 来直接完成查找和写入，但 `HashMap` 本身不是线程安全的，不提供跨线程的原子性。
 
 ## 参数
 
@@ -26,7 +39,20 @@ public V putIfAbsent(K key, V value)
 
 ## 返回值
 
-如果指定键之前没有映射，或者映射为 `null`，则把 `value` 存入并返回 `null`；如果指定键已有非 `null` 的当前值，则不做修改并返回那个当前值。
+返回与指定键关联的先前值；如果该键没有映射则返回 `null`。如果指定键之前没有映射，或者映射为 `null`，则把 `value` 存入并返回 `null`；如果指定键已有非 `null` 的当前值，则不做修改并返回那个当前值。返回 `null` 也可能表示 map 之前把该键映射到了 `null`（`HashMap` 支持 `null` 值）。
+
+## 异常
+
+以下是 `Map` 接口为 `putIfAbsent` 声明的异常，均为**可选**，由具体实现决定是否抛出：
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 此 map 不支持 `put` 操作 | `UnsupportedOperationException` |
+| 键或值的类型不适用于此 map | `ClassCastException` |
+| 指定的键或值为 `null`，而此 map 不允许 `null` 键或值 | `NullPointerException` |
+| 指定的键或值的某个属性阻止其被存储到此 map 中 | `IllegalArgumentException` |
+
+`HashMap` 允许 `null` 键和 `null` 值，正常使用时不会因 `null` 参数抛出 `NullPointerException`。
 
 ## 示例
 

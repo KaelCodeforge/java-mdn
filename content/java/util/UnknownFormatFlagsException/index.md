@@ -9,7 +9,7 @@ compat: java.util.UnknownFormatFlagsException
 
 ## 描述
 
-当格式说明符给出了格式化器不认识的标志字符时，抛出这个非受检（unchecked）异常。格式说明符只允许使用明确定义的标志 `-`、`#`、`+`、空格、`0`、`,`、`(`、`<`；按格式化规范的约定，任何既未定义为转换符、日期时间后缀、也未被定义为标志的字符都是非法的，保留给未来的扩展，用在格式串里会导致 `UnknownFormatConversionException` 或 `UnknownFormatFlagsException`。
+官方定义：当给出未知的标志时，抛出的非受检（unchecked）异常。也就是说，当格式说明符给出了格式化器不认识的标志字符时，抛出这个异常。格式说明符只允许使用明确定义的标志 `-`、`#`、`+`、空格、`0`、`,`、`(`、`<`；按格式化规范的约定，任何既未定义为转换符、日期时间后缀、也未被定义为标志的字符都是非法的，保留给未来的扩展，用在格式串里会导致 `UnknownFormatConversionException` 或 `UnknownFormatFlagsException`。
 
 异常对象保存包含未知标志的标志集合，可以从 `getFlags()` 读取；`getMessage()` 返回 `Flags = <标志>` 形式的诊断消息。规范特别说明：除非另有说明，向本类的任何方法或构造器传入 `null` 参数，都会导致 `NullPointerException`。实现中，传给构造器的标志字符串为 `null` 时会立刻抛出 `NullPointerException`。
 

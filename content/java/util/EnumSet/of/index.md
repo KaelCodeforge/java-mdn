@@ -23,6 +23,8 @@ public static EnumSet<E> of(E element, E otherElement, E element3, E element4, E
 ## 参数
 
 <dl class="api-list">
+<dt><code>&lt;E&gt;</code></dt>
+<dd>指定元素所属的枚举类型，也是返回集合的元素类型。</dd>
 <dt><code>element</code></dt>
 <dd>集合初始要包含的元素（单元素重载、3 到 5 元素重载的第一个元素）。</dd>
 <dt><code>otherElement</code></dt>

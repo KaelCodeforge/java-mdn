@@ -9,7 +9,7 @@ compat: java.util.function.ToDoubleFunction
 
 ## 描述
 
-`ToDoubleFunction<T>` 表示产生 `double` 结果的函数，是 [`Function`](../Function/index.md) 的 `double` 产出特化：`Function<T, Double>` 也能用，但每次返回都要把结果装箱成 `Double`，而这里直接返回原始类型 `double`。
+官方定义：`ToDoubleFunction<T>` 表示产生 `double` 值结果的函数，是 [`Function`](../Function/index.md) 针对 `double` 产出的原始类型特化：`Function<T, Double>` 也能用，但每次返回都要把结果装箱成 `Double`，而这里直接返回原始类型 `double`。
 
 ```java
 public interface ToDoubleFunction<T>

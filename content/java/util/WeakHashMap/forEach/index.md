@@ -13,7 +13,7 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 对 map 中的每个条目执行给定的操作，直到所有条目都处理完或者操作抛出异常。除非实现另有说明，操作按条目集迭代的顺序执行；操作抛出的异常会原样传给调用方。
 
-`Map.forEach` 的默认实现等价于用增强 `for` 遍历 `entrySet()` 并对每个条目调用 `action.accept(entry.getKey(), entry.getValue())`；`WeakHashMap` 重写为直接扫描内部表，并跳过键已被回收的失效条目。实现会在每个条目处理之后检查表的结构计数，如果在遍历期间 map 被结构性修改（例如在 action 里调用 `remove`、`put` 新增键等），会抛 `ConcurrentModificationException`。`WeakHashMap` 允许 `null` 键和 `null` 值，它们都会正常传给 action。
+`Map.forEach` 的默认实现等价于用增强 `for` 遍历 `entrySet()` 并对每个条目调用 `action.accept(entry.getKey(), entry.getValue())`，默认实现不保证此方法的同步或原子性，任何提供原子性保证的实现都必须重写本方法并说明其并发属性；`WeakHashMap` 重写为直接扫描内部表，并跳过键已被回收的失效条目。实现会在每个条目处理之后检查表的结构计数，如果在遍历期间 map 被结构性修改（例如在 action 里调用 `remove`、`put` 新增键等），会抛 `ConcurrentModificationException`。`WeakHashMap` 允许 `null` 键和 `null` 值，它们都会正常传给 action。
 
 ## 参数
 

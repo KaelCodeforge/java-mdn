@@ -13,7 +13,7 @@ public abstract Set<Map.Entry<K, V>> entrySet()
 
 `AbstractMap` 里**唯一声明为 `abstract` 的方法**：返回 map 所含映射的 `Set` 视图。`AbstractMap` 的其他所有方法都建立在它之上，所以子类必须实现它，否则无法编译。
 
-返回的集合应当是一个**视图**而不是副本：地图的修改会反映到集合中，集合上的删除（以及条目的 `setValue`）也会写回 map。`AbstractMap` 的默认实现假定这个集合的迭代器支持 `remove()`。集合只支持删除元素，不支持直接 `add`；迭代顺序取决于具体实现（`AbstractMap` 不规定顺序）。
+返回的集合应当是一个**视图**而不是副本：地图的修改会反映到集合中，集合上的删除（以及条目的 `setValue`）也会写回 map。如果在对该集合进行迭代期间修改了 map（通过迭代器自身的 `remove` 操作，或通过迭代器返回的 map 条目的 `setValue` 操作除外），迭代的结果是未定义的。`AbstractMap` 的默认实现假定这个集合的迭代器支持 `remove()`。该集合支持元素移除，会通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 操作把对应的映射从 map 中删除；它不支持 `add` 或 `addAll` 操作。迭代顺序取决于具体实现（`AbstractMap` 不规定顺序）。
 
 ## 返回值
 

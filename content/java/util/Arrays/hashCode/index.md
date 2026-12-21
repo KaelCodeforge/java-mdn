@@ -32,18 +32,20 @@ result = 31 * 994 + 3 = 30817
 - `null` 返回 `0`；空数组返回 `1`（一次循环都没进）。
 - **对象数组只算一层**：元素是数组时用的是它的身份哈希（只看是不是同一个对象），两个内容相同的内层数组会算出不同的值。要按「里面装了什么」算，用 {{Jref java.util.Arrays#deepHashCode}}。
 
+对基本类型数组，返回值与在一个按相同顺序包含对应包装类实例（`Boolean`、`Byte`、`Character`、`Double`、`Float`、`Integer`、`Long`、`Short`）的 `List` 上调用 `hashCode()` 得到的值相同。对 `Object[]`，返回值等于 `Arrays.asList(array).hashCode()`（`array` 为 `null` 时返回 `0`）。因为内层数组按身份而非内容参与哈希，`Object[]` 中直接或间接地包含自身作为元素时，调用本方法也是可接受的。
+
 典型用途是把数组当作 `HashMap` / `HashSet` 的键的一部分。直接 `map.put(arr, v)` 是拿身份哈希定位：两个内容相同的数组是不同对象，会落在不同的桶里，取不出来。换成 `Arrays.hashCode` 算出的值当键（或者干脆别用数组当键）才符合预期。
 
 ## 参数
 
 <dl class="api-list">
 <dt><code>array</code></dt>
-<dd>要算哈希的数组。<code>null</code> 返回 <code>0</code>（不是抛异常）。</dd>
+<dd>要计算其基于内容的哈希码的数组。<code>null</code> 返回 <code>0</code>（不是抛异常）。</dd>
 </dl>
 
 ## 返回值
 
-返回一个 `int`，由数组内容决定；`array` 为 `null` 时返回 `0`，空数组返回 `1`。9 个重载（8 个基本类型 + `Object[]`）的返回值规则一致。
+返回 `array` 的基于内容的哈希码，类型为 `int`，由数组内容决定；`array` 为 `null` 时返回 `0`，空数组返回 `1`。9 个重载（8 个基本类型 + `Object[]`）的返回值规则一致。
 
 ## 示例
 

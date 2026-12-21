@@ -11,7 +11,9 @@ public V put(K key, V value)
 
 ## 描述
 
-把指定的值与指定的键关联起来。`AbstractMap` 的**默认实现永远抛出 `UnsupportedOperationException`**，以此表示“这个 map 不支持修改”。想得到可修改的 map，子类必须重写 `put`，并让 `entrySet().iterator()` 支持 `remove()`。
+把指定的值与指定的键关联起来（可选操作）。如果 map 之前已包含该键的映射，则用指定的值替换旧值。（按照官方定义，当且仅当 `m.containsKey(k)` 会返回 `true` 时，称 map `m` 包含键 `k` 的映射。）
+
+`AbstractMap` 的**实现说明（@implSpec）：默认实现总是抛出 `UnsupportedOperationException`**，以此表示“这个 map 不支持修改”。想得到可修改的 map，子类必须重写 `put`，并让 `entrySet().iterator()` 支持 `remove()`。
 
 重写后应遵循 `Map.put` 的约定：如果键已存在，用新值替换旧值并返回旧值；如果键不存在，新增一条映射并返回 `null`。
 

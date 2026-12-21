@@ -18,13 +18,15 @@ public static <T> void parallelSetAll(T[] array, IntFunction<? extends T> genera
 
 共 4 个重载，与 `setAll` 一一对应。
 
+如果 `generator` 函数抛出异常，`parallelSetAll` 会抛出未受检异常，数组处于不确定状态。
+
 ## 参数
 
 <dl class="api-list">
 <dt><code>array</code></dt>
 <dd>要填充的数组，就地修改。数据被切成多块，由 <code>ForkJoinPool.commonPool()</code> 的线程各自填。</dd>
 <dt><code>generator</code></dt>
-<dd>下标 → 新值的函数。因为是多线程调用，<strong>必须是纯函数</strong>：只依赖下标、无副作用、线程安全。</dd>
+<dd>接受下标并为该位置产生所需值的函数（下标 → 新值）。因为是多线程调用，<strong>必须是纯函数</strong>：只依赖下标、无副作用、线程安全。</dd>
 </dl>
 
 **并行不改结果，只改速度**——generator 只要满足上面的纯函数要求，`parallelSetAll` 和 `setAll` 产出的数组逐位相同。
@@ -43,6 +45,13 @@ public static <T> void parallelSetAll(T[] array, IntFunction<? extends T> genera
 ## 返回值
 
 没有返回值。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `generator` 为 `null` | `NullPointerException` |
+| `generator` 函数抛出异常 | 从 `parallelSetAll` 抛出未受检异常；数组处于不确定状态 |
 
 ## 示例
 

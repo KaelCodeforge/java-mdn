@@ -9,7 +9,7 @@ compat: java.util.function.DoublePredicate
 
 ## 描述
 
-`Predicate<Double>` 也能判断浮点数，但每次调用都要把 `double` 装箱成 `Double`、再把结果拆箱成 `boolean`。`DoublePredicate` 的入参是原始类型 `double`、返回原始类型 `boolean`，省掉了这层装箱开销，适合在循环、流式处理和数值过滤里反复调用。
+官方定义：`DoublePredicate` 表示一个接收单个 `double` 值参数的谓词（返回布尔值的函数），是 `Predicate` 针对 `double` 消费原始类型的特化。`Predicate<Double>` 也能判断浮点数，但每次调用都要把 `double` 装箱成 `Double`、再把结果拆箱成 `boolean`。`DoublePredicate` 的入参是原始类型 `double`、返回原始类型 `boolean`，省掉了这层装箱开销，适合在循环、流式处理和数值过滤里反复调用。
 
 ```java
 public interface DoublePredicate

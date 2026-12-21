@@ -181,7 +181,10 @@ scripts/
   gen_lang.py          跑 DumpLang + 从 src.zip 读 javadoc @since -> lang-types.json
   gen_pkg.py           按包导出成员结构 + javadoc：python3 scripts/gen_pkg.py java.util -> data/util-members.json
   lib/javadoc.py       gen_pkg.py 的底座：读 src.zip 抽 @param/@return/@throws/@since，签名归一；
-                       重写方法没有 @since 时按 declaredIn 去父类型找（forEach 在 Iterable 上）
+                       重写方法没有 @since 时按 declaredIn 去父类型找（forEach 在 Iterable 上）；
+                       含抽象/接口方法（以 `;` 结尾的声明）的 javadoc 抽取
+  official_doc.py      按 compat 键打印对应页面的官方 javadoc 原文（含通过 declared_in 继承的文档），
+                       写页/校对时用：python3 scripts/official_doc.py java.util.HashMap#compute
   java/ListTypes.java  扫 rt.jar 列出包内 public 顶层类型（gen_pkg.py 的入口）
   gen_compat.py        生成 compat.json（String / Object / Integer / Comparable 用人工词条，
                        data/*-members.json 直接从反射+javadoc 生成，其余从 lang-types.json 合并）

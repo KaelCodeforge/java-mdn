@@ -13,7 +13,7 @@ public class EmptyStackException extends RuntimeException
 
 ## 描述
 
-`EmptyStackException` 是在对空栈执行需要元素的栈操作时抛出的异常。`Stack` 类中的 `pop()` 和 `peek()` 在栈为空时都会抛出它：前者要取出并移除栈顶元素，后者要查看栈顶元素，两者在栈里没有任何元素时都无元素可返回。
+官方定义：`EmptyStackException` 由 `Stack` 类中的方法抛出，用来表示栈为空。`Stack` 类中的 `pop()` 和 `peek()` 在栈为空时都会抛出它：前者要取出并移除栈顶元素，后者要查看栈顶元素，两者在栈里没有任何元素时都无元素可返回。
 
 **它是非受检异常。** `EmptyStackException` 继承自 `RuntimeException`，不需要在方法签名里声明 `throws`。如果业务上可能遇到空栈，可以在调用 `pop()` / `peek()` 前用 `isEmpty()` 判断，或者捕获这个异常做兜底处理。
 

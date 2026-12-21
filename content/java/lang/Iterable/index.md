@@ -29,6 +29,8 @@ for (String word : bag) {
 
 编译器会把 `for (T t : iterable)` 展开为调用 `iterable.iterator()`，再用 `hasNext()` 和 `next()` 逐个取出元素。因此实现 `Iterable` 的最小工作量就是提供一个 `iterator()` 实现。
 
+官方的语言规范依据是 JLS 14.14.2「增强 `for` 语句（The enhanced for statement）」，其中规定了 `for-each` 循环对数组和 `Iterable` 的确切展开方式。
+
 ### 必须实现的成员
 
 {{Jref java.lang.Iterable#iterator}} 是接口中唯一的抽象方法：返回遍历本对象元素的 `Iterator<T>`。接口的另外两个方法都有默认实现：

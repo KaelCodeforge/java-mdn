@@ -9,7 +9,7 @@ compat: java.util.LinkedHashMap
 
 ## 描述
 
-`LinkedHashMap` 与 `HashMap` 的区别在于内部维护着一条贯穿所有条目的双向链表。这条链表定义了迭代顺序，通常就是键被插入 map 的顺序（**插入顺序**）。注意，如果某个键被重新插入 map，插入顺序**不受影响**（所谓重新插入，是指在调用 `m.put(k, v)` 之前 `m.containsKey(k)` 立即返回 `true` 的情况）。
+`LinkedHashMap` 是 `Map` 接口的哈希表加链表实现，具有可预测的迭代顺序。它与 `HashMap` 的区别在于内部维护着一条贯穿所有条目的双向链表。这条链表定义了迭代顺序，通常就是键被插入 map 的顺序（**插入顺序**）。注意，如果某个键被重新插入 map，插入顺序**不受影响**（所谓重新插入，是指在调用 `m.put(k, v)` 之前 `m.containsKey(k)` 立即返回 `true` 的情况）。
 
 ```java
 public class LinkedHashMap<K, V> extends java.util.HashMap<K, V> implements java.util.Map<K, V>

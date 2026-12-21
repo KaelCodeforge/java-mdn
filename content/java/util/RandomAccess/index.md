@@ -43,6 +43,8 @@ for (Iterator i = list.iterator(); i.hasNext(); )
 | `Collections.singletonList`、`Collections.emptyList` | 是 | 元素极少或没有，访问代价可忽略 |
 | `Collections.unmodifiableList` 等包装 | 视被包装列表而定 | 被包装列表实现则包装也实现 |
 
+本接口是 Java Collections Framework 的成员。
+
 **怎么写。** 自己实现基于数组或其它支持 `O(1)` 下标访问结构的 `List` 时，在 `implements` 列表里加上 `RandomAccess`；在写接收 `List` 的通用工具方法时，对 `list instanceof RandomAccess` 分支使用下标循环，否则使用增强 for 或迭代器。需要说明的是，标记本身不做任何校验：如果一个顺序访问列表误实现了它，算法仍然能运行，只是可能退化成很慢的平方级行为。
 
 ## 示例

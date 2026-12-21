@@ -14,6 +14,13 @@ public static boolean isLowerCase(int codePoint)
 
 判断指定字符是否是小写字符。一个字符是小写字符，当且仅当 `Character.getType` 返回的一般类别是 `LOWERCASE_LETTER`，或者它具有 Unicode 标准定义的 `Other_Lowercase` 附加属性。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符（例如增补平面的 Deseret 小写字母），用 `int` 重载。本方法只判断大小写属性，不做大小写转换。
 
+官方 javadoc 给出的典型小写字符示例包括：
+
+- 拉丁小写字母 `a` 到 `z`；
+- `'\u00DF'`、`'\u00E0'` 到 `'\u00F6'`、`'\u00F8'` 到 `'\u00FF'` 这些 Latin-1 字符。
+
+此外还有许多其他 Unicode 字符也是小写字符。
+
 ## 参数
 
 <dl class="api-list">

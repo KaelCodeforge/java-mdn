@@ -11,9 +11,13 @@ public boolean removeIf(java.util.function.Predicate<? super E> filter)
 
 ## 描述
 
-删除这个 `Vector` 中所有满足给定谓词的元素。
+删除这个集合中所有满足给定谓词的元素。迭代期间或谓词抛出的错误或运行时异常会转发给调用者。
 
 `Vector` 重写了 `Collection` 的默认实现，在同步下执行删除：先对全部元素执行 `filter.test` 记录命中位置，再统一前移存活元素并置空尾部。这样即使条件判断过程中抛异常，向量也保持调用前的状态不被部分修改；遍历期间若向量被外部并发修改，则抛 `ConcurrentModificationException`。
+
+### 实现说明
+
+`Collection` 的默认实现使用 `iterator()` 遍历集合的所有元素，每个匹配的元素通过 `Iterator.remove()` 删除。如果集合的迭代器不支持删除，则在遇到第一个匹配元素时抛出 `UnsupportedOperationException`。
 
 ## 参数
 
@@ -31,6 +35,7 @@ public boolean removeIf(java.util.function.Predicate<? super E> filter)
 | 情况 | 抛出的异常 |
 |---|---|
 | `filter` 为 `null` | `NullPointerException` |
+| 无法从此集合移除元素（实现可能在无法移除匹配元素或根本不支持移除时抛出） | `UnsupportedOperationException` |
 | 判断或遍历期间向量被其他线程结构修改 | `ConcurrentModificationException` |
 
 ## 示例

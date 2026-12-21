@@ -17,6 +17,22 @@ public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super 
 
 这个方法在把多个值累加到同一个键时很方便，例如 `map.merge(key, msg, String::concat)`。与 {{Jref java.util.HashMap#compute}} 相比，它把「缺失时直接采用给定值」这一步内置了，不需要在函数里判断旧值是否为 `null`。`HashMap` 允许 `null` 键，但 `value` 和 `remappingFunction` 都不能为 `null`。
 
+**默认实现（`Map` 接口约定）**
+
+官方 javadoc 的 `@implSpec` 说明：默认实现等价于对该 `map` 执行以下步骤，然后返回当前值（不存在时返回 `null`）：
+
+```java
+// HashMap.merge 继承自 Map 的默认实现步骤
+V oldValue = map.get(key);
+V newValue = (oldValue == null) ? value : remappingFunction.apply(oldValue, value);
+if (newValue == null)
+    map.remove(key);
+else
+    map.put(key, newValue);
+```
+
+默认实现不保证该方法的同步或原子性属性。任何提供原子性保证的实现都必须重写此方法并说明其并发属性。特别是，`ConcurrentMap` 子接口的所有实现都必须说明：函数是否仅在值不存在时才被原子地应用一次。
+
 ## 参数
 
 <dl class="api-list">
@@ -38,6 +54,9 @@ public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super 
 |---|---|
 | `value` 为 `null` | `NullPointerException` |
 | `remappingFunction` 为 `null` | `NullPointerException` |
+| 指定的键为 `null` 且该 map 不允许 `null` 键（`HashMap` 允许 `null` 键） | `NullPointerException` |
+| 该 map 不支持 `put` 操作（可选） | `UnsupportedOperationException` |
+| 指定的键或值的类不允许其存入该 map（可选） | `ClassCastException` |
 | 重映射函数抛出未受检异常 | 原样重抛该异常，当前映射保持不变 |
 
 ## 示例

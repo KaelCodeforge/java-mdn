@@ -19,7 +19,7 @@ JDK8_HOME = Path('/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Ho
 WORK = ROOT / 'build' / 'dumplang'
 
 DOC_RE = re.compile(r'/\*\*(?:[^*]|\*(?!/))*\*/')
-SIG_RE = re.compile(r'(\w+)\s*\(([^)]*)\)\s*(?:throws [\w,\s.]+)?\s*\{', re.S)
+SIG_RE = re.compile(r'(\w+)\s*\(([^)]*)\)\s*(?:throws [\w,\s.$]+)?\s*(?:\{|;)', re.S)
 
 
 def src_zip(home=JDK8_HOME):
@@ -421,6 +421,8 @@ def build_members(info, text, class_since, home=JDK8_HOME):
             entry['varargs'] = True
         if raw.get('declaration'):
             entry['declaration'] = raw['declaration']
+        if raw.get('declaredIn'):
+            entry['declared_in'] = raw['declaredIn']
         if not body:
             # 连 javadoc 都没有（JDK 的源码里重写方法常常只写 @Override），
             # 那就只能靠父类型：类版本与父类型版本取更晚的那个

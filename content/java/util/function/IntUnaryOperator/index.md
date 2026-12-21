@@ -9,7 +9,7 @@ compat: java.util.function.IntUnaryOperator
 
 ## 描述
 
-`UnaryOperator<Integer>` 也能表示 `int` 到 `int` 的变换，但每次调用都要装箱、拆箱。`IntUnaryOperator` 入参和返回值都是原始类型 `int`，没有这层开销，适合在数值变换、循环和流式处理里反复使用。
+`IntUnaryOperator` 表示作用于单个 `int` 值操作数、产生 `int` 值结果的操作，是 `UnaryOperator` 针对 `int` 的原始类型特化。`UnaryOperator<Integer>` 也能表示 `int` 到 `int` 的变换，但每次调用都要装箱、拆箱。`IntUnaryOperator` 入参和返回值都是原始类型 `int`，没有这层开销，适合在数值变换、循环和流式处理里反复使用。
 
 ```java
 public interface IntUnaryOperator

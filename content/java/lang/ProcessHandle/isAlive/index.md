@@ -17,7 +17,7 @@ public abstract boolean isAlive()
 
 ## 返回值
 
-返回 `boolean`：进程尚未终止时返回 `true`，否则返回 `false`。
+返回 `boolean`：如果此 `ProcessHandle` 所代表的子进程尚未终止，返回 `true`，否则返回 `false`。
 
 ## 示例
 

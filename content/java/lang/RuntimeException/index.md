@@ -17,7 +17,7 @@ javadoc 对它的定义分两层：
 
 **第一层：什么时候会出现。** `RuntimeException` 是那些可以在 Java 虚拟机正常运行期间（during the normal operation of the Java Virtual Machine）抛出的异常的父类。最典型的例子是整数除零抛出的 `ArithmeticException`、访问 `null` 引用抛出的 `NullPointerException`、非法类型转换抛出的 `ClassCastException`，这类问题不是 I/O 中断之类的环境故障，而是程序运行时出现的条件。
 
-**第二层：非受检异常。** `RuntimeException` 及其子类是**非受检异常**（unchecked exceptions）。如果方法或构造器的执行可能抛出这类异常并传播到方法或构造器的边界之外，它们**不需要**在方法或构造器的 `throws` 子句中声明。编译器不会强制调用方处理它们。
+**第二层：非受检异常。** `RuntimeException` 及其子类是**非受检异常**（unchecked exceptions）。如果方法或构造器的执行可能抛出这类异常并传播到方法或构造器的边界之外，它们**不需要**在方法或构造器的 `throws` 子句中声明。编译器不会强制调用方处理它们。对应的语言规范依据是《Java 语言规范》第 11.2 节「异常的编译期检查」（Compile-Time Checking of Exceptions）。
 
 `Throwable` 之下的分类关系如下：
 

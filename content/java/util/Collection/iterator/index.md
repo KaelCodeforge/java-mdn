@@ -11,7 +11,7 @@ public abstract Iterator<E> iterator()
 
 ## 描述
 
-返回一个遍历该集合元素的迭代器。除非该集合所属的类另有保证，否则不保证元素返回的顺序。
+返回一个遍历该集合元素的迭代器。对元素返回的顺序不作任何保证（unless this collection is an instance of some class that provides a guarantee，除非该集合所属的类另有保证）。
 
 ## 返回值
 

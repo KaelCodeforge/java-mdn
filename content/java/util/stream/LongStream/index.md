@@ -20,7 +20,7 @@ long sum = widgets.stream()
                   .sum();
 ```
 
-`filter` 筛选出红色部件，`mapToLong` 把对象流映射到 `LongStream`，`sum` 求和。关于流管道、流操作的完整规范以及并行性，参见 [`Stream`](../Stream/index.md) 的类文档。
+`filter` 筛选出红色部件，`mapToLong` 把对象流映射到 `LongStream`，`sum` 求和。关于流管道、流操作的完整规范以及并行性，参见 [`Stream`](../Stream/index.md) 的类文档以及 [`java.util.stream`](../index.md) 的包文档。
 
 ### 流管道与操作分类
 

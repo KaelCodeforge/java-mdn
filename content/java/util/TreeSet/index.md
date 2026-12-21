@@ -15,11 +15,13 @@ compat: java.util.TreeSet
 public class TreeSet<E> extends java.util.AbstractSet<E> implements java.util.NavigableSet<E>, Cloneable, java.io.Serializable
 ```
 
+类型参数 `E` 是该集合维护的元素类型。
+
 这个实现保证基本操作（`add`、`remove`、`contains`）的时间复杂度为 `O(log n)`。由于元素有序，它额外提供了 `first`、`last`、`lower`、`floor`、`ceiling`、`higher`、`pollFirst`、`pollLast`，以及 `headSet`、`tailSet`、`subSet` 等范围视图。
 
 ### 排序必须与 equals 一致
 
-集合维护的顺序（无论是否提供了显式比较器）必须**与 `equals` 一致**，才能正确实现 `Set` 接口。`Set` 接口的约定建立在 `equals` 之上，而 `TreeSet` 实例在做所有元素比较时用的是 `compareTo`（或 `compare`）方法，因此被比较方法判定为相等的两个元素，从这个集合的角度看就是相等的。即使排序与 `equals` 不一致，集合的行为仍然是明确的，只是它不再遵守 `Set` 接口的一般约定。
+集合维护的顺序（无论是否提供了显式比较器）必须**与 `equals` 一致**，才能正确实现 `Set` 接口（「与 equals 一致」的精确定义见 `Comparable` 或 `Comparator`）。`Set` 接口的约定建立在 `equals` 之上，而 `TreeSet` 实例在做所有元素比较时用的是 `compareTo`（或 `compare`）方法，因此被比较方法判定为相等的两个元素，从这个集合的角度看就是相等的。即使排序与 `equals` 不一致，集合的行为仍然是明确的，只是它不再遵守 `Set` 接口的一般约定。
 
 换一句话说：往 `TreeSet` 里放两个 `compareTo` 返回 0 但 `equals` 返回 `false` 的对象，后放的那个会被当作重复元素，不会被存进去。把自定义类型放进 `TreeSet` 时，应当让 `compareTo` 的判定与 `equals` 保持一致。
 

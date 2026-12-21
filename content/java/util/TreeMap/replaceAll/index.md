@@ -13,6 +13,17 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 
 `TreeMap` 的 **`replaceAll(BiFunction<? super K, ? super V, ? extends V> function)`** 对每个条目调用给定函数，并用函数的返回值替换该条目的值，直到全部条目处理完或函数抛出异常；函数抛出的异常会原样传给调用者。
 
+### 实现说明
+
+`Map` 接口给出的默认实现等价于对当前 `map` 执行：
+
+```java
+for (Map.Entry<K, V> entry : map.entrySet())
+    entry.setValue(function.apply(entry.getKey(), entry.getValue()));
+```
+
+默认实现不保证此方法的同步或原子性。任何提供原子性保证的实现都必须重写本方法并说明其并发性质。
+
 ## 参数
 
 <dl class="api-list">
@@ -28,10 +39,14 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `function` 为 `null` | `NullPointerException` |
-| 函数返回的值类型不能存入 map | `ClassCastException` |
+| `function` 为 `null`，或替换值为 `null` 且此 map 不允许 null 值 | `NullPointerException` |
+| 此 map 的 entry set 迭代器不支持 `set` 操作 | `UnsupportedOperationException` |
+| 替换值的类不允许存入此 map | `ClassCastException` |
+| （可选）替换值的类型不适合此 map | `ClassCastException` |
+| （可选）`function` 或替换值为 `null`，且此 map 不允许 null 键或值 | `NullPointerException` |
+| （可选）替换值的某些属性不允许存入此 map | `IllegalArgumentException` |
+| 迭代期间发现某个条目被移除 | `ConcurrentModificationException` |
 | 函数内部抛出的异常 | 原样转发给调用者 |
-| 迭代过程中有条目被移除（结构性修改） | `ConcurrentModificationException` |
 
 处理是就地逐条进行的：如果在中间的某个键上函数抛出异常，前面已经处理过的条目**保持已更新的值**，后面的条目尚未处理。
 

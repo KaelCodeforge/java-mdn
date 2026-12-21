@@ -19,7 +19,7 @@ public abstract PrimitiveIterator.OfLong iterator()
 
 ## 返回值
 
-返回类型为 `PrimitiveIterator.OfLong` 的迭代器。
+返回该流的元素迭代器，类型为 `PrimitiveIterator.OfLong`。
 
 ## 示例
 

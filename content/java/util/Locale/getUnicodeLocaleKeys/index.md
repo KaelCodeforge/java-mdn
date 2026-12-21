@@ -11,7 +11,7 @@ public Set<String> getUnicodeLocaleKeys()
 
 ## 描述
 
-返回该 `Locale` 定义的 Unicode 区域关键字（Unicode locale keys）集合，没有关键字时返回空集合。
+返回该 `Locale` 定义的 Unicode 区域关键字（Unicode locale keys）集合，没有关键字时返回空集合。返回的集合不可变，且所有键都是小写。
 
 ## 返回值
 

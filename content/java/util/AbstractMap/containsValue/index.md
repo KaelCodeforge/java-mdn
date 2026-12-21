@@ -15,6 +15,8 @@ public boolean containsValue(Object value)
 
 默认实现对 `value == null` 单独处理：检查是否存在 `getValue() == null` 的条目。
 
+更形式化地说，当且仅当此 map 中至少存在一个映射到值 `v` 且满足 `(value == null ? v == null : value.equals(v))` 的条目时返回 `true`。对大多数 `Map` 接口实现来说，该操作可能需要与 map 大小成线性关系的时间。
+
 ## 参数
 
 <dl class="api-list">

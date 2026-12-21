@@ -11,7 +11,15 @@ public static double exp(double exponent)
 
 ## 描述
 
-返回自然对数的底数 e 的 `value` 次幂（即 e^value），是 {{Jref java.lang.Math#log}} 的反函数。
+返回自然对数的底数 e 的 `double` 值次幂。官方定义：返回欧拉数 <i>e</i> 的 `exponent` 次幂，是 {{Jref java.lang.Math#log}} 的反函数。
+
+特殊情况：
+
+- 参数为 NaN 时，结果为 NaN；
+- 参数为正无穷大时，结果为正无穷大；
+- 参数为负无穷大时，结果为正零。
+
+计算结果必须在精确结果的 1 ulp 以内，结果必须半单调（semi-monotonic）。
 
 ## 参数
 

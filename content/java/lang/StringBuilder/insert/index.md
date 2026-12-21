@@ -37,6 +37,14 @@ public StringBuilder insert(int offset, long value)
 
 同 `append` 一样，传入 `null` 的 `String`、`CharSequence`、`Object` 会插入四个字符 `"null"`；而 `char[]` 参数为 `null` 会抛出 `NullPointerException`。
 
+各重载的官方行为说明：
+
+- `insert(int, CharSequence)`：把 `charSequence` 的字符按顺序插入到 `destinationOffset` 处，原来位于该位置及其后的字符整体后移，序列长度增加 `charSequence` 的长度；其结果与调用 `insert(destinationOffset, charSequence, 0, charSequence.length())` 完全相同。`charSequence` 为 `null` 时插入四个字符 `"null"`。
+- `insert(int, CharSequence, int, int)`：插入由 `start`、`end` 指定的子序列，原来位于目标位置及其后的字符整体后移，序列长度增加 `end - start`。插入后本序列下标 `k` 处的字符为：若 `k < dstOffset`，是原序列下标 `k` 处的字符；若 `dstOffset <= k < dstOffset + end - start`，是 `charSequence` 下标 `k + start - dstOffset` 处的字符；若 `k >= dstOffset + end - start`，是原序列下标 `k - (end - start)` 处的字符。`charSequence` 为 `null` 时，按它包含四个字符 `"null"` 来插入。
+- `insert(int, String)`：若 `str` 为 `null`，插入四个字符 `"null"`。插入后新序列下标 `k` 处的字符为：若 `k < offset`，是旧序列下标 `k` 处的字符；若 `offset <= k < offset + str.length()`，是 `str` 下标 `k - offset` 处的字符；若 `k >= offset + str.length()`，是旧序列下标 `k - str.length()` 处的字符。
+- `insert(int, Object)`、`insert(int, boolean)`、`insert(int, char)`、`insert(int, char[])`、`insert(int, double)`、`insert(int, float)`、`insert(int, int)`、`insert(int, long)`：整体效果等同于先用对应的 `String.valueOf(...)`（`char[]` 用 `String.valueOf(char[])`）把第二个参数转换为字符串，再把该字符串的字符插入到指定偏移处。
+- `insert(int, char[], int, int)`：把 `string` 从 `offset` 开始、长度为 `length` 的子数组插入到本序列的 `index` 位置，本序列长度增加 `length` 个 `char`。
+
 ## 参数
 
 <dl class="api-list">

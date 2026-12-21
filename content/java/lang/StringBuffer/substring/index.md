@@ -34,9 +34,9 @@ public String substring(int start, int end)
 | 情况 | 抛出的异常 |
 |---|---|
 | `start < 0` | `StringIndexOutOfBoundsException` |
-| `end < 0` | `StringIndexOutOfBoundsException` |
-| `end > length()` | `StringIndexOutOfBoundsException` |
-| `start > end`（单参数时即 `start > length()`） | `StringIndexOutOfBoundsException` |
+| 单参数版 `start > length()` | `StringIndexOutOfBoundsException` |
+| 双参数版 `end < 0` 或 `end > length()` | `StringIndexOutOfBoundsException` |
+| 双参数版 `start > end` | `StringIndexOutOfBoundsException` |
 
 ## 示例
 

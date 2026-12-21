@@ -9,6 +9,8 @@ compat: java.util.function.LongToIntFunction
 
 ## 描述
 
+`LongToIntFunction` 表示接受一个 `long` 值参数并产生 `int` 值结果的函数，是 `Function` 的 `long` 到 `int` 的原始类型特化。
+
 `Function<Long, Integer>` 也能把 64 位整数映射成 32 位整数，但入参要装箱成 `Long`、结果要装箱成 `Integer`。`LongToIntFunction` 两端都是原始类型，没有装箱开销，适合在数值处理、索引计算、分桶这类需要把 `long` 收窄成 `int` 的场合使用。
 
 ```java

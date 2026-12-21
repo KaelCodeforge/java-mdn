@@ -9,6 +9,8 @@ compat: java.util.function.LongSupplier
 
 ## 描述
 
+`LongSupplier` 表示 `long` 值结果的供应者，是 `Supplier` 的产生 `long` 的原始类型特化。
+
 `Supplier<Long>` 也能产出 64 位整数，但每次调用都要把结果装箱成 `Long`。`LongSupplier` 的返回值是原始类型 `long`，没有这层装箱开销，适合在 `LongStream.generate` 这类需要反复取数的场合使用。
 
 ```java

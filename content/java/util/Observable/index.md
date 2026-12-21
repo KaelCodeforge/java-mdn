@@ -13,7 +13,7 @@ compat: java.util.Observable
 public class Observable
 ```
 
-一个可观察对象可以有零个或多个观察者。观察者可以是任何实现了 `Observer` 接口的对象。当可观察实例发生变化后，应用调用该 `Observable` 的 `notifyObservers` 方法，就会通过调用每个观察者的 `update` 方法把变化通知给它们。
+一个可观察对象可以有一个或多个观察者。观察者可以是任何实现了 `Observer` 接口的对象。当可观察实例发生变化后，应用调用该 `Observable` 的 `notifyObservers` 方法，就会通过调用每个观察者的 `update` 方法把变化通知给它们。
 
 **通知顺序不作规定**：`Observable` 中提供的默认实现按观察者注册时的顺序发送通知，但子类可以改变这个顺序、不保证任何顺序、在单独的线程上投递通知，也可以按自己的选择保证子类遵循某种顺序。
 

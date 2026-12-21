@@ -11,7 +11,7 @@ public Annotation[] getDeclaredAnnotations()
 
 ## 描述
 
-返回**直接出现在**这个包上的全部注解。包上的注解来自同包的 `package-info` 类，本方法委托给 `package-info` 类的 `getDeclaredAnnotations`。
+返回**直接出现在**这个包上的全部注解，忽略继承的注解。包上的注解来自同包的 `package-info` 类，本方法委托给 `package-info` 类的 `getDeclaredAnnotations`。
 
 可重复注解写了多次时，`package-info` 上直接出现的是编译器生成的**容器注解**，所以本方法返回容器注解本身，不展开；要展开请用 `getDeclaredAnnotationsByType`。
 

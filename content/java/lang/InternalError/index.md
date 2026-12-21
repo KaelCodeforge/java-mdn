@@ -13,7 +13,7 @@ public class InternalError extends VirtualMachineError
 
 ## 描述
 
-当 Java 虚拟机内部发生了意料之外的错误时抛出 `InternalError`。javadoc 把它归为「虚拟机内部错误」：它不是在正常的程序逻辑中由业务代码触发的，而是虚拟机实现遇到了不应出现的内部状态，例如内部断言失败、虚拟机内部数据结构损坏或实现缺陷。因此它一般只会在虚拟机实现有 bug 或运行环境异常时出现。
+官方 javadoc 的定义是：抛出 `InternalError` 表示 Java 虚拟机中发生了一些意料之外的内部错误。当 Java 虚拟机内部发生了意料之外的错误时抛出 `InternalError`。javadoc 把它归为「虚拟机内部错误」：它不是在正常的程序逻辑中由业务代码触发的，而是虚拟机实现遇到了不应出现的内部状态，例如内部断言失败、虚拟机内部数据结构损坏或实现缺陷。因此它一般只会在虚拟机实现有 bug 或运行环境异常时出现。
 
 **它继承自 `VirtualMachineError`。** 继承链是 `InternalError` → `VirtualMachineError` → `Error` → `Throwable`，属于非受检的 `Error`。虚拟机错误族还包括 `OutOfMemoryError`、`StackOverflowError` 和 `UnknownError` 等。应用程序通常不应捕获 `InternalError` 后继续执行；如果需要记录日志、释放资源或清理现场，可以捕获 `VirtualMachineError` 或 `Error`，记录完整堆栈与虚拟机输出后重新抛出。
 

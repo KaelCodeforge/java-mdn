@@ -6,38 +6,41 @@ compat: java.lang.StrictMath#atan2
 # atan2()
 
 ```java
-public static double atan2(double value, double other)
+public static double atan2(double yCoordinate, double xCoordinate)
 ```
 
 ## 描述
 
-`StrictMath.atan2` 把直角坐标 `(x, y)` 转成极坐标 `(r, θ)`，返回相位角 `θ`，即 `y / x` 的反正切，但会结合两个参数的符号把结果落在 `-π` 到 `π` 之间。
+`StrictMath.atan2` 把直角坐标 `(x, y)` 转成极坐标 `(r, θ)`，返回其中的角度分量 `θ`：计算 `y / x` 的反正切，结果范围是 `-π` 到 `π`。
 
-第一个参数是纵坐标 `y`，第二个参数是横坐标 `x`，顺序不要写反。相比单参数的 {{Jref java.lang.StrictMath#atan}}，它能正确区分四个象限。
+第一个参数 `yCoordinate` 是纵坐标 `y`，第二个参数 `xCoordinate` 是横坐标 `x`，顺序不要写反。相比单参数的 {{Jref java.lang.StrictMath#atan}}，它能正确区分四个象限。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
+<dt><code>yCoordinate</code></dt>
 <dd>纵坐标 <code>y</code>（ordinate）。</dd>
-<dt><code>other</code></dt>
+<dt><code>xCoordinate</code></dt>
 <dd>横坐标 <code>x</code>（abscissa）。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`，范围 `-π` 到 `π`，对应直角坐标点 `(x, y)` 的极角。特殊情况：
+返回 `double`，是笛卡尔坐标点 `(xCoordinate, yCoordinate)` 对应的极坐标点 `(r, θ)` 中的 `θ` 分量，范围 `-π` 到 `π`。特殊情况：
 
 | 情况 | 结果 |
 |---|---|
 | 任一参数是 `NaN` | `NaN` |
-| `y` 为正零，`x` 为正 | 正零 |
-| `y` 为负零，`x` 为正 | 负零 |
-| `y` 为零，`x` 为负 | `π` 或 `-π`（由 `y` 的零的符号决定） |
-| `y` 非零，`x` 为零或无穷 | `±π/2`（由 `y` 的符号决定） |
-| 两者同为正无穷 | `π/4` |
-| `y` 正无穷、`x` 负无穷 | `3π/4` |
-| 两者同为负无穷 | `-3π/4` |
+| `yCoordinate` 为正零且 `xCoordinate` 为正，或 `yCoordinate` 为正有限值且 `xCoordinate` 为正无穷 | 正零 |
+| `yCoordinate` 为负零且 `xCoordinate` 为正，或 `yCoordinate` 为负有限值且 `xCoordinate` 为正无穷 | 负零 |
+| `yCoordinate` 为正零且 `xCoordinate` 为负，或 `yCoordinate` 为正有限值且 `xCoordinate` 为负无穷 | 最接近 `π` 的 `double` 值 |
+| `yCoordinate` 为负零且 `xCoordinate` 为负，或 `yCoordinate` 为负有限值且 `xCoordinate` 为负无穷 | 最接近 `-π` 的 `double` 值 |
+| `yCoordinate` 为正且 `xCoordinate` 为正零或负零，或 `yCoordinate` 为正无穷且 `xCoordinate` 为有限值 | 最接近 `π/2` 的 `double` 值 |
+| `yCoordinate` 为负且 `xCoordinate` 为正零或负零，或 `yCoordinate` 为负无穷且 `xCoordinate` 为有限值 | 最接近 `-π/2` 的 `double` 值 |
+| 两个参数都是正无穷 | 最接近 `π/4` 的 `double` 值 |
+| `yCoordinate` 为正无穷、`xCoordinate` 为负无穷 | 最接近 `3π/4` 的 `double` 值 |
+| `yCoordinate` 为负无穷、`xCoordinate` 为正无穷 | 最接近 `-π/4` 的 `double` 值 |
+| 两个参数都是负无穷 | 最接近 `-3π/4` 的 `double` 值 |
 
 ## 示例
 

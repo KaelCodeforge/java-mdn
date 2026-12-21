@@ -11,7 +11,7 @@ public abstract CharSequence subSequence(int start, int end)
 
 ## 描述
 
-返回本序列的一个子序列，范围从 `start` 到 `end`（不含 `end`）。
+返回本序列的一个子序列，范围从 `start` 到 `end`（不含 `end`）。子序列以下标 `start` 处的 `char` 开头，以下标 `end - 1` 处的 `char` 结尾；返回序列的长度（以 `char` 计）为 `end - start`，因此当 `start == end` 时返回一个空序列。
 
 ## 参数
 

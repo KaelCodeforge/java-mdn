@@ -9,7 +9,7 @@ compat: java.util.WeakHashMap
 
 ## 描述
 
-更准确地说，map 中保留了某个键的映射，并不会阻止垃圾回收器丢弃这个键（即让它可以被终结、完成终结、然后被回收）。一旦键被丢弃，它的条目实际上就从 map 中移除了，因此 `WeakHashMap` 的行为和一些其他 `Map` 实现有些不同。
+`WeakHashMap` 是基于哈希表的 `Map` 接口实现，具有**弱键**（weak keys）。更准确地说，map 中保留了某个键的映射，并不会阻止垃圾回收器丢弃这个键（即让它可以被终结、完成终结、然后被回收）。一旦键被丢弃，它的条目实际上就从 map 中移除了，因此 `WeakHashMap` 的行为和一些其他 `Map` 实现有些不同。
 
 ```java
 public class WeakHashMap<K, V> extends java.util.AbstractMap<K, V> implements java.util.Map<K, V>

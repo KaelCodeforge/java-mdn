@@ -9,6 +9,10 @@ compat: java.lang.Integer
 
 ## 描述
 
+官方 javadoc 的定义：`Integer` 类把基本类型 `int` 的值包装在对象中；一个 `Integer` 类型的对象只包含一个类型为 `int` 的字段。此外，该类还提供了把 `int` 转换为 `String`、把 `String` 转换为 `int` 的若干方法，以及处理 `int` 时有用的其他常量和静态方法。
+
+> 实现说明：各个「位操作」方法（例如 {{Jref java.lang.Integer#highestOneBit}} 和 {{Jref java.lang.Integer#numberOfTrailingZeros}}）的实现基于 Henry S. Warren, Jr. 的 *Hacker's Delight*（Addison Wesley, 2002）一书中的内容。
+
 `Integer` 是 8 个包装类里最常打交道的一个。除了 5 个字段和 2 个构造器，40 多个方法分四类角色：
 
 - **装箱与拆箱**：`valueOf` / `intValue` 系列撑起自动装箱，`equals` / `compareTo` / `hashCode` 让 `Integer` 能进集合。**两个构造器已废弃**，装箱永远走 `valueOf`。

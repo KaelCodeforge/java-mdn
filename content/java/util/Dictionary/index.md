@@ -17,7 +17,7 @@ public abstract class Dictionary<K, V>
 
 按惯例，本类的实现应当使用 `equals` 方法来判断两个键是否相同。
 
-**注意：本类已过时。** 新的实现应当实现 [`Map`](../Map/index.md) 接口，而不是继承 `Dictionary`。现有实现（如 `Hashtable`）仍然继承它，所以理解这套抽象契约有助于读写这些遗留代码。
+**注意：本类已废弃。** 新的实现应当实现 [`Map`](../Map/index.md) 接口，而不是继承 `Dictionary`。现有实现（如 `Hashtable`）仍然继承它，所以理解这套抽象契约有助于读写这些遗留代码。
 
 | 操作 | 成员 | 说明 |
 |---|---|---|

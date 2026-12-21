@@ -18,7 +18,7 @@ public class NullPointerException extends RuntimeException
 - 调用 `null` 对象的实例方法；
 - 访问或修改 `null` 对象的字段；
 - 把 `null` 当作数组来取它的长度；
-- 把 `null` 当作数组来访问或修改它的元素；
+- 把 `null` 当作数组来访问或修改它的槽位（数组元素）；
 - 把 `null` 当作 `Throwable` 值抛出（`throw null;`）。
 
 除了 javadoc 列出的这些直接情形，自动拆箱也会触发它：把值为 `null` 的包装类对象（如 `Integer`）赋给基本类型变量、或参与需要基本类型的运算时，拆箱会读取其成员，等价于在 `null` 上调用方法。增强 `for` 循环遍历的数组或 `Iterable` 为 `null`、`switch` 的字符串为 `null` 时同样会抛出它。

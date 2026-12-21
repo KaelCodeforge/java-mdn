@@ -6,32 +6,32 @@ compat: java.lang.StrictMath#IEEEremainder
 # IEEEremainder()
 
 ```java
-public static double IEEEremainder(double value, double other)
+public static double IEEEremainder(double dividend, double divisor)
 ```
 
 ## 描述
 
-`StrictMath.IEEEremainder` 按 IEEE 754 标准计算两个参数相除的余数，结果满足 `f1 - f2 × n`，其中 `n` 是离精确商 `f1 / f2` 最近的整数；两个整数同样近时取偶数。
+`StrictMath.IEEEremainder` 按 IEEE 754 标准计算两个参数相除的余数，结果在数学上等于 `dividend - divisor × n`，其中 `n` 是离 `dividend / divisor` 的精确数学值最近的整数；如果两个整数与 `dividend / divisor` 同样接近，则 `n` 取偶数。
 
-它和取模运算符 `%` 不同：`%` 相当于把商向零截断，而这里把商舍入到**最近的整数**（所以结果可能是负数，即便两个参数都是正数）。余数为零时，零的符号与被除数 `value` 相同。
+它和取模运算符 `%` 不同：`%` 相当于把商向零截断，而这里把商舍入到**最近的整数**（所以结果可能是负数，即便两个参数都是正数）。余数为零时，零的符号与第一个参数 `dividend` 相同。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
-<dd>被除数（除以 <code>other</code> 的数）。</dd>
-<dt><code>other</code></dt>
+<dt><code>dividend</code></dt>
+<dd>被除数。</dd>
+<dt><code>divisor</code></dt>
 <dd>除数。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`，等于 `value - other × n`，其中 `n` 是离 `value / other` 最近的整数（平局取偶数）。特殊情况：
+返回 `double`：`dividend` 除以 `divisor` 的余数，等于 `dividend - divisor × n`，其中 `n` 是离 `dividend / divisor` 最近的整数（平局取偶数）。特殊情况：
 
 | 情况 | 结果 |
 |---|---|
-| 任一参数是 `NaN`，或 `value` 是无穷，或 `other` 是正零 / 负零 | `NaN` |
-| `value` 有限而 `other` 是无穷 | 返回 `value` 本身 |
+| 任一参数是 `NaN`，或 `dividend` 是无穷，或 `divisor` 是正零 / 负零 | `NaN` |
+| `dividend` 有限而 `divisor` 是无穷 | 返回 `dividend` 本身 |
 
 ## 示例
 

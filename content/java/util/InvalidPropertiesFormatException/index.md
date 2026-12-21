@@ -13,7 +13,7 @@ public class InvalidPropertiesFormatException extends java.io.IOException
 
 ## 描述
 
-当输入无法完成操作，因为它不符合 `Properties` 规范对属性集合的 XML 文档类型要求时，抛出本异常。`Properties.loadFromXML` 要求输入是带有 `<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">` 声明的合法属性 XML 文档；输入不是这样的文档时，`loadFromXML` 会抛出 `InvalidPropertiesFormatException`，并附带解析失败的原因。
+当输入无法完成操作，因为它不符合 `Properties` 规范对属性集合的 XML 文档类型要求时，抛出本异常（官方 `@see` 指向 `Properties`）。`Properties.loadFromXML` 要求输入是带有 `<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">` 声明的合法属性 XML 文档；输入不是这样的文档时，`loadFromXML` 会抛出 `InvalidPropertiesFormatException`，并附带解析失败的原因。
 
 **受检异常。** 它继承自 `java.io.IOException`，属于受检异常：调用 `Properties.loadFromXML` 时必须捕获它或在方法签名里声明抛出。相比笼统的 `IOException`，它更精确地表示「读取过程本身没有出问题，但内容不是合法的属性 XML」，便于调用方把格式错误与其他 I/O 错误区分处理。
 

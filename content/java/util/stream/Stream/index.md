@@ -9,7 +9,7 @@ compat: java.util.stream.Stream
 
 ## 描述
 
-`Stream` 是一组元素组成的序列，支持顺序和并行的聚合操作。类文档用 `Stream` 与 `IntStream` 配合给出一个例子：
+`Stream` 是一组元素组成的序列，支持顺序和并行的聚合操作。类型参数 `T` 是流元素的类型。类文档用 `Stream` 与 `IntStream` 配合给出一个例子：
 
 ```java
 int sum = widgets.stream()

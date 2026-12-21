@@ -15,7 +15,7 @@ compat: java.util.function.ObjIntConsumer
 public interface ObjIntConsumer<T>
 ```
 
-类型参数 `T` 是操作所作用的对象参数的类型，由使用方在赋值或传参时确定。和其他大多只做转换的函数式接口不同，`ObjIntConsumer` 的约定是**通过副作用工作**：它不返回值，调用它的目的就是把对象和整数“送进去”，由实现去修改对象、打印、累加或记录。函数式方法是 {{Jref java.util.function.ObjIntConsumer#accept}}：
+类型参数 `T` 是操作所作用的对象参数的类型，由使用方在赋值或传参时确定。官方 javadoc 把它定义为 `BiConsumer` 的 `(引用类型, int)` 特化版本。这是一个函数式接口，和其他大多只做转换的函数式接口不同，`ObjIntConsumer` 的约定是**通过副作用工作**：它不返回值，调用它的目的就是把对象和整数“送进去”，由实现去修改对象、打印、累加或记录。它的函数式方法是 `accept(Object, int)`，即 {{Jref java.util.function.ObjIntConsumer#accept}}：
 
 ```java
 StringBuilder stars = new StringBuilder();

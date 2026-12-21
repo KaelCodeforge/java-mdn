@@ -9,6 +9,8 @@ compat: java.util.LongSummaryStatistics
 
 ## 描述
 
+用于收集计数、最小值、最大值、总和与平均值等统计信息的状态对象。
+
 ```java
 public class LongSummaryStatistics implements java.util.function.LongConsumer, java.util.function.IntConsumer
 ```

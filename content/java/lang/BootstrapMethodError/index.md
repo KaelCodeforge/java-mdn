@@ -13,7 +13,7 @@ public class BootstrapMethodError extends LinkageError
 
 ## 描述
 
-当 `invokedynamic` 指令找不到它的 bootstrap 方法，或者 bootstrap 方法未能提供一个 `CallSite`，且该调用点的目标（target）的方法类型（method type）不正确时，抛出 `BootstrapMethodError`。
+当 `invokedynamic` 指令未能找到它的 bootstrap 方法，或者 bootstrap 方法未能提供一个 `CallSite`——其目标（target）的方法类型（method type）正确——时，抛出 `BootstrapMethodError`。也就是说，失败有两种情形：找不到 bootstrap 方法；或者找到了，但返回的调用点目标的方法类型与调用点期望的不一致。
 
 **`invokedynamic` 与 bootstrap 方法。** `invokedynamic` 是字节码里用于动态调用点的指令。第一次执行到某个动态调用点时，运行时会链接这个调用点：查找指令中引用的 bootstrap 方法，并调用它。bootstrap 方法返回一个 `CallSite`，其中包含真正要调用的目标 `MethodHandle`；运行时检查目标的类型是否与调用点期望的类型一致。查找失败、bootstrap 方法抛出异常、返回的调用点目标类型不匹配，都会导致链接失败并抛出 `BootstrapMethodError`。
 
