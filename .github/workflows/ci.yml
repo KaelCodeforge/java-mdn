@@ -72,5 +72,5 @@ jobs:
 
       - name: 构建静态站点
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=8192
         run: npm run build
