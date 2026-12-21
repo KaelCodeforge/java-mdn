@@ -12,7 +12,18 @@ public static boolean isTitleCase(int codePoint)
 
 ## 描述
 
-判断指定字符是否是标题格式字符（titlecase character）。一个字符是标题格式字符，当且仅当 `Character.getType` 返回的一般类别是 `TITLECASE_LETTER`。有些字符看起来像一对拉丁字母，例如有大写形式“LJ”和小写形式“lj”，还有第三种形如“Lj”的书写形式，适合用于书名这类“首字母大写”的排版；`isTitleCase` 判断的正是这第三种形式。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
+判断指定字符是否是标题格式字符（titlecase character）。一个字符是标题格式字符，当且仅当 `Character.getType` 返回的一般类别是 `TITLECASE_LETTER`。有些字符看起来像一对拉丁字母，例如有大写形式“LJ”和小写形式“lj”，还有第三种形如“Lj”的书写形式，适合用于书名这类“首字母大写”的排版；`isTitleCase` 判断的正是这第三种形式。
+
+官方列出的部分会返回 `true` 的 Unicode 字符：
+
+- `LATIN CAPITAL LETTER D WITH SMALL LETTER Z WITH CARON`
+- `LATIN CAPITAL LETTER L WITH SMALL LETTER J`
+- `LATIN CAPITAL LETTER N WITH SMALL LETTER J`
+- `LATIN CAPITAL LETTER D WITH SMALL LETTER Z`
+
+还有许多其他 Unicode 字符同样是标题格式字符。
+
+**注意：** `char` 重载无法处理增补字符（supplementary characters）。要覆盖全部 Unicode 字符（包括增补字符），请使用 `int` 重载。
 
 ## 参数
 

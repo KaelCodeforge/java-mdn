@@ -9,7 +9,7 @@ compat: java.util.ArrayDeque
 
 ## 描述
 
-`ArrayDeque` 是 `Deque` 接口的**可调整大小数组实现**。数组双端队列没有容量限制，需要时会自动扩容以容纳更多元素。它不是线程安全的：在没有外部同步的情况下，不支持多个线程并发访问。队列中**不允许 `null` 元素**，任何插入 `null` 的操作都会抛出 `NullPointerException`。
+`ArrayDeque<E>` 是 `Deque` 接口的**可调整大小数组实现**，类型参数 `E` 表示此集合中元素的类型。数组双端队列没有容量限制，需要时会自动扩容以容纳更多元素。它不是线程安全的：在没有外部同步的情况下，不支持多个线程并发访问。队列中**不允许 `null` 元素**，任何插入 `null` 的操作都会抛出 `NullPointerException`。
 
 ```java
 public class ArrayDeque<E> extends java.util.AbstractCollection<E> implements java.util.Deque<E>, Cloneable, java.io.Serializable

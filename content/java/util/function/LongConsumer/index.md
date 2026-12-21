@@ -9,7 +9,7 @@ compat: java.util.function.LongConsumer
 
 ## 描述
 
-`Consumer<Long>` 也能消费长整数，但每次调用都要把 `long` 装箱成 `Long`。`LongConsumer` 的入参直接是原始类型 `long`，省掉了这层装箱开销，适合在循环、流式处理和数值统计里反复调用。
+`LongConsumer` 表示接受单个 `long` 值参数、不返回任何结果的操作，是 `Consumer` 针对 `long` 的原始类型特化。`Consumer<Long>` 也能消费长整数，但每次调用都要把 `long` 装箱成 `Long`。`LongConsumer` 的入参直接是原始类型 `long`，省掉了这层装箱开销，适合在循环、流式处理和数值统计里反复调用。
 
 ```java
 public interface LongConsumer

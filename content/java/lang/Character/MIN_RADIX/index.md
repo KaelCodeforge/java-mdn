@@ -11,7 +11,7 @@ public static final int MIN_RADIX
 
 ## 描述
 
-`Character` 的 **`MIN_RADIX`** 常量是字符串与数字互转时允许使用的最小进制，固定为 `2`。
+`Character` 的 **`MIN_RADIX`** 常量是字符串与数字互转时允许使用的最小进制，固定为 `2`。该常量的值是进制转换方法（例如 `Character.digit`、`Character.forDigit` 以及 `Integer` 类的 `toString` 方法）中 `radix` 参数所允许的最小值。
 
 ## 字段值
 

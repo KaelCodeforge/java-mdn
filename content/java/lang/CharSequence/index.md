@@ -9,7 +9,7 @@ compat: java.lang.CharSequence
 
 ## 描述
 
-一个 `char` 值代表**基本多文种平面（BMP）**中的一个字符，或者一个代理项（surrogate）。Unicode 字符表示的细节见 `Character` 的 Unicode 说明。
+`CharSequence` 是一个可读的 `char` 值序列，本接口为许多不同种类的字符序列提供统一、只读的访问方式。一个 `char` 值代表**基本多文种平面（BMP）**中的一个字符，或者一个代理项（surrogate）。Unicode 字符表示的细节见 `Character` 的 Unicode 说明。
 
 ```java
 public interface CharSequence

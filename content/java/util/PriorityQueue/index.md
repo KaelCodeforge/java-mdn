@@ -31,6 +31,10 @@ public class PriorityQueue<E> extends java.util.AbstractQueue<E> implements java
 
 这个类是 Java Collections Framework 的一员。
 
+**类型参数**
+
+- `E`：此集合中持有的元素类型。
+
 ### 常用操作速览
 
 | 想做的事 | 方法 |

@@ -11,7 +11,16 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 ## 描述
 
-对 map 中的每个条目执行给定的操作，直到所有条目都被处理或操作抛出异常为止。异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；如果在遍历期间 map 被结构修改，会抛出 `ConcurrentModificationException`。条目的处理顺序没有保证。
+对 map 中的每个条目执行给定的操作，直到所有条目都被处理或操作抛出异常为止。除非实现类另有规定，操作按条目集（`entrySet()`）的迭代顺序执行（如果指定了迭代顺序）。操作抛出的异常会原样传给调用方。
+
+默认实现等价于对 map 执行：
+
+```java
+for (Map.Entry<K, V> entry : map.entrySet())
+    action.accept(entry.getKey(), entry.getValue());
+```
+
+默认实现不保证本方法的同步或原子性属性；任何提供原子性保证的实现都必须重写此方法并说明其并发属性。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；如果在遍历期间 map 被结构修改或发现条目被移除，会抛出 `ConcurrentModificationException`。条目的处理顺序没有保证。
 
 ## 参数
 

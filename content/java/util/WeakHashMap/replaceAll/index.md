@@ -31,6 +31,13 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 | 情况 | 抛出的异常 |
 |---|---|
 | `function` 为 `null` | `NullPointerException` |
+| 此 map 的条目集迭代器不支持 `set` 操作 | `UnsupportedOperationException` |
+| 替换值的类使它无法被存储在此 map 中 | `ClassCastException` |
+| 指定的函数为 `null`，或替换值为 `null` 且此 map 不允许 `null` 值 | `NullPointerException` |
+| 替换值的类型不适用于此 map | `ClassCastException`（可选） |
+| 函数或替换值为 `null`，且此 map 不允许 `null` 键或值 | `NullPointerException`（可选） |
+| 替换值的某些属性使它无法被存储在此 map 中 | `IllegalArgumentException`（可选） |
+| 迭代期间发现某个条目已被移除 | `ConcurrentModificationException` |
 | 函数执行期间 map 被结构性修改（发现条目被移除等） | `ConcurrentModificationException` |
 | `function` 自身抛出的异常 | 原样传给调用方 |
 

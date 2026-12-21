@@ -19,7 +19,7 @@ compat: java.util.AbstractQueue
 | `remove` | `poll` | `poll` 返回 `null`（队列为空）时抛 `NoSuchElementException` |
 | `element` | `peek` | `peek` 返回 `null`（队列为空）时抛 `NoSuchElementException` |
 
-继承这个类的 `Queue` 实现，至少要定义不允许插入 `null` 元素的 `offer`，以及 `peek`、`poll`、`size` 和 `iterator`。通常还会重写更多方法。如果这些要求无法满足，应该改为继承 {{Jref java.util.AbstractCollection#AbstractCollection}}。
+继承这个类的 `Queue` 实现，至少要定义不允许插入 `null` 元素的 `offer`，以及 `peek`、`poll`、`size` 和 `iterator`。通常还会重写更多方法。如果这些要求无法满足，应该改为继承 {{Jref java.util.AbstractCollection#AbstractCollection}}。类型参数 `E` 表示本集合持有的元素类型。本类是 Java Collections Framework 的一员。
 
 ```java
 public abstract class AbstractQueue<E> extends java.util.AbstractCollection<E> implements java.util.Queue<E>

@@ -37,6 +37,8 @@ public interface Collection<E> extends Iterable<E>
 
 关于默认实现：继承或自定义的默认方法实现不应用任何同步协议；如果某个 `Collection` 实现有特定的同步协议，它必须覆写这些默认实现来应用该协议。类型参数 `E` 表示集合中元素的类型。
 
+本接口是 Java Collections Framework 的成员。
+
 {{Members java.util.Collection}}
 
 ## 示例

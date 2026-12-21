@@ -13,7 +13,7 @@ compat: java.util.Spliterators
 public final class Spliterators
 ```
 
-它是 `final` 类、构造器私有，全部成员都是静态的，不能 `new`。成员按用途分为五组：
+`Spliterators` 提供用于操作或创建 `Spliterator` 实例及其基本类型特化 `Spliterator.OfInt`、`Spliterator.OfLong`、`Spliterator.OfDouble` 实例的静态类与方法。它是 `final` 类、构造器私有，全部成员都是静态的，不能 `new`。成员按用途分为五组：
 
 | 用途 | 成员 | 一句话 |
 |---|---|---|

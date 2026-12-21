@@ -15,6 +15,19 @@ public V putIfAbsent(K key, V value)
 
 它对应 `Map` 接口的 `putIfAbsent` 默认方法，`Hashtable` 把它重写成了 `synchronized` 方法，因此在并发场景下「检查不存在」和「写入」是一步完成的。由于 `Hashtable` 不允许 `null` 值，键一旦存在就一定有非 `null` 值，不会出现「已映射到 `null`」需要区分的情况。
 
+**默认实现（`Map` 接口约定）**
+
+官方 javadoc 的 `@implSpec` 说明：默认实现对该 `map` 等价于：
+
+```java
+V v = map.get(key);
+if (v == null)
+    v = map.put(key, value);
+return v;
+```
+
+默认实现不保证该方法的同步或原子性属性。任何提供原子性保证的实现都必须重写此方法并说明其并发属性；`Hashtable` 就是这样重写并同步化的。
+
 ## 参数
 
 <dl class="api-list">
@@ -30,12 +43,18 @@ public V putIfAbsent(K key, V value)
 - 键原本存在：**不覆盖**，返回原来关联的值。
 - 返回值不是原对象本身，而是键原先映射的值（或 `null`）。
 
+按 `Map.putIfAbsent` 的一般约定，返回 `null` 也可能表示 map 之前已把该键映射到 `null`（前提是实现允许 `null` 值）；`Hashtable` 不允许 `null` 值，因此这里返回 `null` 只表示此前没有映射。
+
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | `value` 为 `null` | `NullPointerException` |
 | `key` 为 `null` | `NullPointerException` |
+| 指定的键或值为 `null`，且该 map 不允许 `null` 键或值（可选；`Hashtable` 不允许） | `NullPointerException` |
+| 该 map 不支持 `put` 操作（可选） | `UnsupportedOperationException` |
+| 键或值的类型不适用于该 map（可选） | `ClassCastException` |
+| 键或值的某个属性阻止其存入该 map（可选） | `IllegalArgumentException` |
 
 ## 示例
 

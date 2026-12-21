@@ -15,7 +15,7 @@ compat: java.lang.ThreadGroup
 public class ThreadGroup implements Thread.UncaughtExceptionHandler
 ```
 
-一个线程可以访问自己所在线程组的信息，但不能随意访问其父组或其他线程组。这个访问控制由安全管理器的 `checkAccess` 承担：启用安全管理器时，{{Jref java.lang.ThreadGroup#checkAccess}} 以及会调用它的方法（如构造子组、`getParent`、`setDaemon`、`destroy`、`interrupt`、`enumerate`）都可能抛 `SecurityException`；未安装安全管理器时这些检查直接放行。
+一个线程可以访问自己所在线程组的信息，但不能访问其父线程组或其他任何线程组的信息。这个访问控制由安全管理器的 `checkAccess` 承担：启用安全管理器时，{{Jref java.lang.ThreadGroup#checkAccess}} 以及会调用它的方法（如构造子组、`getParent`、`setDaemon`、`destroy`、`interrupt`、`enumerate`）都可能抛 `SecurityException`；未安装安全管理器时这些检查直接放行。
 
 ### 线程组的作用
 

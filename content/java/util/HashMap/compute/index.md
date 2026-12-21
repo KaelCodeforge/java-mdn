@@ -17,6 +17,29 @@ public V compute(K key, java.util.function.BiFunction<? super K, ? super V, ? ex
 
 一个常见用法是「不存在就创建，存在就追加」，例如 `map.compute(key, (k, v) -> (v == null) ? msg : v.concat(msg))`；这种合并场景用 `merge` 往往更简洁。
 
+### 实现说明
+
+`Map` 接口给出的默认实现等价于对此 `map` 执行以下步骤，然后返回当前值（不存在则返回 `null`）：
+
+```java
+// HashMap.compute 的默认实现（Map 接口约定）
+V oldValue = map.get(key);
+V newValue = remappingFunction.apply(key, oldValue);
+if (oldValue != null) {
+    if (newValue != null)
+        map.put(key, newValue);
+    else
+        map.remove(key);
+} else {
+    if (newValue != null)
+        map.put(key, newValue);
+    else
+        return null;
+}
+```
+
+默认实现不保证此方法的同步或原子性。任何提供原子性保证的实现都必须重写本方法并说明其并发性质。特别是 `java.util.concurrent.ConcurrentMap` 的子接口实现必须说明：是否仅在值不存在时才原子地应用函数一次。
+
 ## 参数
 
 <dl class="api-list">
@@ -34,8 +57,10 @@ public V compute(K key, java.util.function.BiFunction<? super K, ? super V, ? ex
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `remappingFunction` 为 `null` | `NullPointerException` |
+| 指定的键为 `null` 且此 map 不支持 null 键，或 `remappingFunction` 为 `null` | `NullPointerException` |
 | 重映射函数抛出未受检异常 | 原样重抛该异常，当前映射保持不变 |
+| 此 map 不支持 `put` 操作 | `UnsupportedOperationException`（可选） |
+| 指定的键或值的类不允许存入此 map | `ClassCastException`（可选） |
 
 ## 示例
 

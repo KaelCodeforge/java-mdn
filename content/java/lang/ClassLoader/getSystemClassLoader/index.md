@@ -17,7 +17,7 @@ public static ClassLoader getSystemClassLoader()
 
 如果首次调用时系统属性 `java.system.class.loader` 有定义，该属性的值会被当作用作系统类加载器的类名：先由默认系统类加载器加载这个类，它必须提供一个接收单个 `ClassLoader` 参数的 `public` 构造器作为委派父级；然后用默认系统类加载器作为参数创建实例，这个实例就成为新的系统类加载器。
 
-存在安全管理器且调用方的类加载器非 `null`、又不是系统类加载器本身或其祖先时，会用 `RuntimePermission("getClassLoader")` 权限检查访问。
+存在安全管理器时，如果调用方的类加载器非 `null`，并且调用方的类加载器不是系统类加载器本身、也不是系统类加载器的祖先，那么本方法会调用安全管理器的 `checkPermission` 方法，传入 `RuntimePermission("getClassLoader")` 权限，以校验对系统类加载器的访问；如果不允许访问，则抛出 `SecurityException`。
 
 ## 返回值
 

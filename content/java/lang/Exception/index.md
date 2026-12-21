@@ -27,7 +27,7 @@ javadoc 对它的定义分两层：
 | `Exception` 的普通子类 | 受检 | `IOException`、`InterruptedException`、`SQLException` | 调用方必须处理或声明的可恢复条件 |
 | `Exception` 下的 `RuntimeException` 分支 | 非受检 | `NullPointerException`、`IllegalArgumentException`、`ClassCastException` | 编程错误或调用方可以预先避免的条件 |
 
-**受检与非受检的区别在编译期。** 方法里 `throw new IOException()` 而不在签名里写 `throws IOException` 会编译失败；调用一个声明了受检异常的方法，必须 `try/catch` 或继续向上声明 `throws`。相反，`RuntimeException` 子类以及 `Error` 子类都不受这个限制，编译器不会强制声明或捕获。`Exception` 本身是受检异常的根，直接构造 `throw new Exception("...")` 同样需要 `catch (Exception e)` 或 `throws Exception`。
+**受检与非受检的区别在编译期。** 方法里 `throw new IOException()` 而不在签名里写 `throws IOException` 会编译失败；调用一个声明了受检异常的方法，必须 `try/catch` 或继续向上声明 `throws`。相反，`RuntimeException` 子类以及 `Error` 子类都不受这个限制，编译器不会强制声明或捕获。`Exception` 本身是受检异常的根，直接构造 `throw new Exception("...")` 同样需要 `catch (Exception e)` 或 `throws Exception`。这一编译期规则见《Java 语言规范》11.2 节「编译期异常检查」（Compile-Time Checking of Exceptions）。
 
 **`Exception` 也常作为顶层捕获类型。** 在 `main` 方法、线程入口或服务边界统一写 `catch (Exception e)` 可以捕获所有受检与非受检异常，但 `Error` 不在其中；如果连 `Error` 也要记录，需要捕获 `Throwable`。
 

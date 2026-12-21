@@ -17,7 +17,7 @@ public Annotation[] getDeclaredAnnotations()
 
 ## 返回值
 
-返回 `Annotation[]`，包含直接存在于当前元素上的注解；没有时返回长度为 0 的数组。
+返回 `Annotation[]`，包含直接存在于当前元素上的注解；没有时返回长度为 0 的数组。调用方可以自由修改返回的数组，这不会影响返回给其他调用方的数组。
 
 ## 示例
 

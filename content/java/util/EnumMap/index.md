@@ -19,11 +19,15 @@ public class EnumMap<K, V> extends java.util.AbstractMap<K, V> implements java.i
 
 **不允许 `null` 键。** 尝试插入 `null` 键会抛 `NullPointerException`；但用 `null` 键测试是否存在或删除映射则可以正常工作，只是返回 `false` / `null`。**`null` 值允许**，键显式映射到 `null` 与键不存在是两种不同状态，可用 `containsKey` 区分。
 
-和大多数集合实现一样，`EnumMap` 不是同步的。如果多个线程并发访问，且至少一个线程修改了映射，就必须在外部同步；通常做法是在创建时用 `Collections.synchronizedMap` 包装：
+和大多数集合实现一样，`EnumMap` 不是同步的。如果多个线程并发访问，且至少一个线程修改了映射，就必须在外部同步；通常做法是对自然封装了该枚举映射的某个对象加锁。如果不存在这样的对象，就应该用 `Collections.synchronizedMap` 方法把映射“包装”起来。包装最好在创建时完成，以防止意外的非同步访问：
 
 ```java
 Map<Day, String> m = Collections.synchronizedMap(new EnumMap<Day, String>(Day.class));
 ```
+
+**实现说明：** 所有基本操作都在常数时间内执行。它们很可能（但不保证）比对应的 `HashMap` 操作更快。
+
+本类是 Java Collections Framework 的成员。
 
 常用成员可以按用途分组来看：
 

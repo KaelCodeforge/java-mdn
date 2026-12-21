@@ -13,7 +13,9 @@ compat: java.util.AbstractSet
 
 通过继承 `AbstractSet` 来实现一个集合，过程与继承 `AbstractCollection` 实现 `Collection` 完全相同，唯一的区别是：子类里的所有方法和构造器都必须遵守 `Set` 接口额外施加的约束。例如，`add` 方法不允许把同一个对象的多个实例（按 `equals` 判断相等）加入集合。
 
-官方类文档特别指出：这个类没有重写 `AbstractCollection` 里的任何实现，只是在文档口径上补充了 `equals` 和 `hashCode` 的实现。此外，本类源码里还提供了带大小比较优化的 {{Jref java.util.AbstractSet#removeAll}} 实现，详见该成员页。
+类型参数 `E` 是该集合维护的元素类型。
+
+官方类文档特别指出：这个类没有重写 `AbstractCollection` 里的任何实现，只是新增了 `equals` 与 `hashCode` 的实现。此外，本类源码里还提供了带大小比较优化的 {{Jref java.util.AbstractSet#removeAll}} 实现，详见该成员页。
 
 `AbstractSet` 的 `equals` 与 `hashCode` 定义与 `Set` 接口规范一致，与具体实现无关：两个集合元素相同、大小相同就相等，不管它们分别是 `HashSet`、`TreeSet` 还是继承本类的自定义集合；哈希值定义为集合中所有元素哈希值之和（`null` 元素记作 0）。子类只要正确定义元素相等性，就能自动满足 `equals` / `hashCode` 约定。
 

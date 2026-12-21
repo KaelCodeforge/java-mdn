@@ -16,6 +16,8 @@ public class LinkedList<E> extends java.util.AbstractSequentialList<E>
         implements java.util.List<E>, java.util.Deque<E>, Cloneable, java.io.Serializable
 ```
 
+类型参数 `E` 是此集合所保存的元素的类型。
+
 所有操作的行为都与双向链表的预期一致。需要按索引访问链表的操作（如 {{Jref java.util.LinkedList#get}}、{{Jref java.util.LinkedList#add-int-T}}）会从链表头或链表尾开始遍历，选择离指定下标较近的一端，所以下标越靠近两端访问越快；顺序遍历整条链表则应当使用迭代器或 for-each。
 
 **这个实现不是同步的。** 如果多个线程并发访问一条链表，并且至少有一个线程在结构上修改了它（结构修改指任何增加或删除一个或多个元素的操作；仅仅设置元素的值不算结构修改），就必须在外部做同步。通常的做法是对某个自然封装了这条链表的对象加锁。如果没有这样的对象，应当用 `Collections.synchronizedList` 把链表包装起来，并且最好在创建时就完成包装，以免不小心对未同步的链表做了并发访问：

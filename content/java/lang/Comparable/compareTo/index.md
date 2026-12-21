@@ -6,20 +6,25 @@ compat: java.lang.Comparable#compareTo
 # compareTo()
 
 ```java
-int compareTo(T other)
+int compareTo(T value)
 ```
 
 ## 描述
 
 比较本对象与指定对象的顺序。当本对象小于、等于、大于指定对象时，分别返回负整数、零、正整数。
 
+上述叙述中，`sgn(expression)` 表示数学上的**符号函数**（signum），按 `expression` 的值分别为负、零、正时返回 `-1`、`0` 或 `1`。
+
 ## 参数
 
-- `other` —— 要比较的对象。
+<dl class="api-list">
+<dt><code>value</code></dt>
+<dd>要比较的对象。</dd>
+</dl>
 
 ## 返回值
 
-`int` 类型的负整数、零或正整数，分别表示本对象小于、等于、大于 `other`。只有符号有约定，数值大小不作约定。
+`int` 类型的负整数、零或正整数，分别表示本对象小于、等于、大于 `value`。只有符号有约定，数值大小不作约定。
 
 ## 异常
 
@@ -32,7 +37,7 @@ int compareTo(T other)
 2. 可传递：`x.compareTo(y) > 0` 且 `y.compareTo(z) > 0` 蕴含 `x.compareTo(z) > 0`。
 3. 对任意 `z`，`x.compareTo(y) == 0` 蕴含 `sgn(x.compareTo(z)) == sgn(y.compareTo(z))`。
 
-另外强烈建议 `(x.compareTo(y) == 0) == (x.equals(y))`。
+另外强烈建议（但**不**是严格要求）`(x.compareTo(y) == 0) == (x.equals(y))`。一般来说，任何实现了 `Comparable` 接口却违反此条件的类都应明确说明这一事实，推荐的说法是：`Note: this class has a natural ordering that is inconsistent with equals.`（注意：此类的自然顺序与 equals 不一致。）
 
 ## 示例
 

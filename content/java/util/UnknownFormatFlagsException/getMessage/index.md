@@ -11,13 +11,13 @@ public String getMessage()
 
 ## 描述
 
-返回此异常的详细消息：`Flags = ` 后接标志字符串。
+返回此 throwable 的详细消息字符串（本方法的 javadoc 继承自 `Throwable.getMessage`）。本类覆写为 `"Flags = " + flags`，即 `Flags = ` 后接标志字符串。
 
 实现为 `"Flags = " + flags`，其中 `flags` 是构造时传入的标志字符串。例如标志 `!` 得到 `Flags = !`，标志 `!?` 得到 `Flags = !?`；标志是单个空格时，消息末尾会保留空白（`Flags =  `）。每次调用都会重新拼接一个字符串。
 
 ## 返回值
 
-返回类型为 `String`，非 `null`，格式固定为 `Flags = <标志>`，标志字符串原样拼接，不加引号也不做转义。
+返回类型为 `String`。按 `Throwable.getMessage` 的一般约定，详细消息可能为 `null`；但本类总是返回非 `null` 的字符串，格式固定为 `Flags = <标志>`，标志字符串原样拼接，不加引号也不做转义。
 
 ## 示例
 

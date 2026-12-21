@@ -17,6 +17,8 @@ public V getOrDefault(Object key, V defaultValue)
 
 `HashMap` 允许 `null` 键和 `null` 值，因此 `key` 与 `defaultValue` 都可以是 `null`。
 
+**实现说明（`@implSpec`）**：默认实现不保证此方法的同步或原子性属性。任何提供原子性保证的实现都必须覆写此方法并记录其并发属性。
+
 ## 参数
 
 <dl class="api-list">
@@ -29,6 +31,13 @@ public V getOrDefault(Object key, V defaultValue)
 ## 返回值
 
 如果 map 中存在指定键的映射，返回与之关联的当前值（即使这个值是 `null`）；如果不存在该键的映射，返回 `defaultValue`。不会修改 map 的内容。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 键的类型不适用于此 map | `ClassCastException`（可选） |
+| 指定的键为 `null` 且此 map 不允许 `null` 键 | `NullPointerException`（可选） |
 
 ## 示例
 

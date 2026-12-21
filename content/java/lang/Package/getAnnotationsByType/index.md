@@ -15,9 +15,24 @@ public A[] getAnnotationsByType(Class<A> annotationClass)
 
 与 `getAnnotation` 的区别正在于此：`getAnnotation` 对写了多次的可重复注解只能看到容器（对单个注解类型返回 `null`），而本方法会逐个取出。注解的返回顺序与它们在容器注解 `value` 中出现的顺序一致。
 
+调用方可以自由修改返回的数组，这不会影响返回给其他调用方的数组。
+
+### 实现说明
+
+`AnnotatedElement` 的默认实现按以下步骤工作：
+
+1. 首先以 `annotationClass` 为参数调用 `getDeclaredAnnotationsByType(Class)`。
+2. 如果返回的数组长度大于 0，就直接返回该数组。
+3. 如果返回的数组长度为零，且这个 `AnnotatedElement` 是一个类、参数类型是可继承的注解类型、并且该元素的父类非 `null`，则返回在父类上以 `annotationClass` 为参数调用 `getAnnotationsByType(Class)` 的结果。
+4. 否则返回长度为 0 的数组。
+
+对 `Package` 而言，包上的注解来自同包的 `package-info` 类，`Package` 把该调用委托给对应的 `package-info` 类。
+
 ## 参数
 
 <dl class="api-list">
+<dt><code>T</code></dt>
+<dd>要查询并在存在时返回的注解类型（类型参数）。</dd>
 <dt><code>annotationClass</code></dt>
 <dd>要查询的注解类型的 <code>Class</code> 对象。它可以是普通注解，也可以是可重复注解；不能为 <code>null</code>。</dd>
 </dl>

@@ -13,6 +13,8 @@ public void getChars(int sourceBegin, int sourceEnd, char[] destination, int des
 
 `String` 的 **`getChars()`** 方法把字符串中的一段字符复制到调用方提供的 `char` 数组里，不用为整串分配数组。
 
+官方定义：把本字符串中的字符复制到目标字符数组中。第一个被复制的字符位于下标 `sourceBegin`，最后一个被复制的字符位于下标 `sourceEnd - 1`（因此共复制 `sourceEnd - sourceBegin` 个字符）。这些字符被复制到 `destination` 的子数组中，从下标 `destinationBegin` 开始，到下标 `destinationBegin + (sourceEnd - sourceBegin) - 1` 结束。
+
 ## 参数
 
 <dl class="api-list">
@@ -29,6 +31,14 @@ public void getChars(int sourceBegin, int sourceEnd, char[] destination, int des
 结果写在 `destination` 里，复制的元素个数恒为 `sourceEnd - sourceBegin`。`getChars` 按 UTF-16 代码单元逐个搬，不做任何编码转换，也不修改字符串本身（`String` 不可变）。下标和 `length()` 是同一套单位：代理对（emoji、生僻字）占两个元素，从中间切开会得到半个代理对。
 
 异常分两类：源端越界（`sourceBegin < 0`、`sourceEnd > length()`、`sourceBegin > sourceEnd`）抛 `StringIndexOutOfBoundsException`；目标端放不下（空间不够或 `destinationBegin < 0`）抛 `ArrayIndexOutOfBoundsException`。
+
+官方 javadoc 将异常统一记为抛出 `IndexOutOfBoundsException`，满足以下任一条件即会抛出：
+
+- `sourceBegin` 为负；
+- `sourceBegin` 大于 `sourceEnd`；
+- `sourceEnd` 大于本字符串的长度；
+- `destinationBegin` 为负；
+- `destinationBegin + (sourceEnd - sourceBegin)` 大于 `destination.length`。
 
 与相近方法的区别：
 

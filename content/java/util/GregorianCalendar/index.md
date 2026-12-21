@@ -65,6 +65,10 @@ cal.set(2024, Calendar.FEBRUARY, 29, 12, 30, 0);
 
 `clear()` 先把字段清空为未定义，再用 `set` 填入指定日期时间；读取字段或调用 `add` 时会按需完成时间值与字段值之间的同步。`Calendar.getInstance()` 返回的通常也是 `GregorianCalendar`，如果不需要特定子类，可以直接用 `Calendar` 类型来操作。
 
+### 官方示例
+
+官方类文档附带了一个完整示例程序：先用 `TimeZone.getAvailableIDs(-8 * 60 * 60 * 1000)` 取得 GMT-08:00（太平洋标准时间）的可用时区 ID，若没有任何 ID 则退出；接着用第一个 ID 和同样的偏移量创建 `SimpleTimeZone`，并通过 `setStartRule(Calendar.APRIL, 1, Calendar.SUNDAY, 2 * 60 * 60 * 1000)` 与 `setEndRule(Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * 60 * 60 * 1000)` 设置夏令时的起止规则。然后用该时区构造 `GregorianCalendar` 并设为当前时间，逐一打印 `ERA`、`YEAR`、`MONTH`、`WEEK_OF_YEAR`、`WEEK_OF_MONTH`、`DATE`、`DAY_OF_MONTH`、`DAY_OF_YEAR`、`DAY_OF_WEEK`、`DAY_OF_WEEK_IN_MONTH`、`AM_PM`、`HOUR`、`HOUR_OF_DAY`、`MINUTE`、`SECOND`、`MILLISECOND`、`ZONE_OFFSET`、`DST_OFFSET` 等字段。示例最后把小时重置为 3：先 `clear(Calendar.HOUR_OF_DAY)` 以免覆盖，再 `set(Calendar.HOUR, 3)`，然后再次打印上述字段。
+
 <!-- doctest java/util/GregorianCalendar/GregorianCalendarJob039.java#class-overview -->
 ```java
 GregorianCalendar overview = utc();

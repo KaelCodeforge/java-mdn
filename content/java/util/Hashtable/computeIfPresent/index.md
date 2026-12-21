@@ -20,6 +20,22 @@ public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? supe
 
 方法整体是同步的。
 
+`Map` 接口给出的默认实现等价于对当前 map 执行以下步骤，然后返回当前值（如果现在不存在则返回 `null`）：
+
+```java
+// Map.computeIfPresent 的默认实现步骤
+if (map.get(key) != null) {
+    V oldValue = map.get(key);
+    V newValue = remappingFunction.apply(key, oldValue);
+    if (newValue != null)
+        map.put(key, newValue);
+    else
+        map.remove(key);
+}
+```
+
+默认实现不保证此方法的同步或原子性属性。任何提供原子性保证的实现都必须重写此方法并说明其并发属性；特别是 `java.util.concurrent.ConcurrentMap` 的所有实现，都必须说明仅在值不存在时函数是否以原子方式只应用一次。
+
 ## 参数
 
 <dl class="api-list">
@@ -37,8 +53,9 @@ public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? supe
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `key` 为 `null` | `NullPointerException` |
-| `remappingFunction` 为 `null` | `NullPointerException` |
+| `key` 为 `null` 且此 map 不支持 `null` 键，或 `remappingFunction` 为 `null` | `NullPointerException` |
+| `put` 操作不受此 map 支持（可选） | `UnsupportedOperationException` |
+| 键或值的类型不允许存入此 map（可选） | `ClassCastException` |
 
 ## 示例
 

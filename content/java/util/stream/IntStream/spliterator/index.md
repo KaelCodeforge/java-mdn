@@ -11,7 +11,7 @@ public abstract Spliterator.OfInt spliterator()
 
 ## 描述
 
-`IntStream` 的 **`spliterator()`** 返回遍历该流元素的 `Spliterator.OfInt`。它是**终端操作**：拿到并开始使用这个分割迭代器后，不应该再对这个流做其他操作，流也不能被重复消费。
+`IntStream` 的 **`spliterator()`** 返回遍历该流元素的 `Spliterator.OfInt`（官方定义：返回此流元素的分割迭代器，the element spliterator for this stream）。它是一个**终端操作**（terminal operation）：拿到并开始使用这个分割迭代器后，不应该再对这个流做其他操作，流也不能被重复消费。
 
 大多数情况下不需要直接操作 `spliterator`；它是给自定义流源或需要绕过 Stream API 的并行算法用的底层接口。普通遍历用 `iterator()` 或终端操作即可。
 

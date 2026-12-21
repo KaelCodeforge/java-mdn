@@ -16,15 +16,17 @@ public static <T> void setAll(T[] array, IntFunction<? extends T> generator)
 
 `Arrays` 的 **`setAll`** 按下标批量生成数组的每个元素：你给一个「下标 → 值」的函数，它把函数结果依次填进数组。{{Jref java.util.Arrays#fill}} 只能填同一个值，`setAll` 每个位置都可以不同。
 
+如果生成函数抛出了异常，异常会原样传递给调用方，并且数组会处于不确定（indeterminate）的状态——可能只有一部分元素已被更新。
+
 共 4 个重载：`int` / `long` / `double` 各一个专用函数接口，对象数组一个泛型版。
 
 ## 参数
 
 <dl class="api-list">
 <dt><code>array</code></dt>
-<dd>要填充的数组，就地覆盖全部元素。函数抛出的异常会原样传给调用方（不会半途吞掉）。</dd>
+<dd>要初始化的数组，就地覆盖全部元素。函数抛出的异常会原样传给调用方（不会半途吞掉），此时数组处于不确定状态。</dd>
 <dt><code>generator</code></dt>
-<dd>接受下标、返回该位置新值的函数。为 <code>null</code> 时抛 <code>NullPointerException</code>。</dd>
+<dd>接受一个下标、并为该位置生成期望值的函数。为 <code>null</code> 时抛 <code>NullPointerException</code>。</dd>
 </dl>
 
 填的顺序按 `IntStream.range` 语义是 0、1、2 递增（但不保证实际执行顺序，所以 generator 必须只依赖下标、不能依赖「上一个元素」）。

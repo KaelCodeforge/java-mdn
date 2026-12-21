@@ -11,22 +11,28 @@ public static double exp(double value)
 
 ## 描述
 
-`StrictMath.exp` 返回欧拉数 *e* 的 `double` 次幂。
+`StrictMath.exp` 返回欧拉数 *e* 的 `double` 值次幂，即把 *e* 提升到 `exponent` 次方。
+
+特殊情况：
+
+- 如果参数为 `NaN`，结果为 `NaN`；
+- 如果参数为正无穷，结果为正无穷；
+- 如果参数为负无穷，结果为正零。
 
 它是 {{Jref java.lang.StrictMath#log}} 的逆运算：对正数 `x`，`exp(log(x))` 约等于 `x`。计算 eˣ − 1 且 `x` 接近 0 时，用 {{Jref java.lang.StrictMath#expm1}} 精度更好。
 
 ## 参数
 
 <dl class="api-list">
-<dt><code>value</code></dt>
-<dd>要作为 <i>e</i> 的指数的值。</dd>
+<dt><code>exponent</code></dt>
+<dd>要把 <i>e</i> 提升到的指数。</dd>
 </dl>
 
 ## 返回值
 
-返回 `double`，即 e 的 `value` 次幂。特殊情况：
+返回 `double`，即 *e*<sup>`exponent`</sup>，其中 *e* 是自然对数的底。特殊情况：
 
-| `value` | 结果 |
+| `exponent` | 结果 |
 |---|---|
 | `NaN` | `NaN` |
 | 正无穷 | 正无穷 |

@@ -13,7 +13,18 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 
 用给定运算符逐个转换元素，并用结果替换原元素。
 
-等价于按顺序对每个元素调用 `element = operator.apply(element)`。`operator` 抛出的运行时异常会原样传给调用方；因为 `Vector` 是逐个位置就地写回的，异常发生前已处理过的元素已经被替换，而 `operator` 为 `null` 会在开始前就抛 `NullPointerException`，不会改动任何元素。
+等价于按顺序对每个元素调用 `element = operator.apply(element)`。`operator` 抛出的错误或运行时异常会原样转交给调用方；因为 `Vector` 是逐个位置就地写回的，异常发生前已处理过的元素已经被替换，而 `operator` 为 `null` 会在开始前就抛 `NullPointerException`，不会改动任何元素。
+
+`List` 接口给出的默认实现等价于对当前 list 执行：
+
+```java
+final ListIterator<E> li = list.listIterator();
+while (li.hasNext()) {
+    li.set(operator.apply(li.next()));
+}
+```
+
+如果 list 的 list-iterator 不支持 `set` 操作，那么在替换第一个元素时会抛出 `UnsupportedOperationException`。
 
 ## 参数
 
@@ -31,7 +42,9 @@ public void replaceAll(java.util.function.UnaryOperator<E> operator)
 | 情况 | 抛出的异常 |
 |---|---|
 | `operator` 为 `null` | `NullPointerException` |
-| `operator` 返回 `null` 且不允许 `null` 元素，或 `operator` 自身抛异常 | 对应异常原样传播 |
+| `operator` 的结果为 `null` 且此 list 不允许 `null` 元素（可选） | `NullPointerException` |
+| 此 list 不可修改；实现也可能在元素无法替换或通常不支持修改时抛出 | `UnsupportedOperationException` |
+| `operator` 自身抛出的错误或运行时异常 | 原样转交给调用方 |
 
 ## 示例
 

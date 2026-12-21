@@ -15,6 +15,8 @@ public String getMessage()
 
 实现为 `"Conversion = " + c + ", Flags = " + f`，其中 `c` 是转换符，`f` 是标志字符串。例如标志 `+` 配转换符 `s` 时消息为 `Conversion = s, Flags = +`。
 
+官方 javadoc 中该方法沿用了 `Throwable.getMessage()` 的说明：返回此 throwable 的详细消息字符串；其 `@return` 写作「此 `Throwable` 实例的详细消息字符串（可能为 `null`）」。`FormatFlagsConversionMismatchException` 重写了该方法并总是返回上面格式的字符串，所以对本类实例而言返回值不会为 `null`。
+
 ## 返回值
 
 返回非 `null` 的 `String`，格式固定为 `Conversion = <转换符>, Flags = <标志>`；每次调用都会重新拼接一个字符串。由于标志可以是一个空格 `" "`，消息末尾可能带有空白字符。与 `Throwable.getMessage()` 一致，它只做展示，不包含堆栈信息。

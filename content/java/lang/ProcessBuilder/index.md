@@ -19,7 +19,7 @@ public final class ProcessBuilder
 
 | 属性 | 相关成员 | 说明 |
 |---|---|---|
-| 命令 command | {{Jref java.lang.ProcessBuilder#command}} / [`ProcessBuilder(...)`](constructors/index.md) | 一个字符串列表，表示要调用的外部程序文件及其参数。哪些字符串列表构成合法的操作系统命令取决于系统：常见情况是每个概念上的参数占列表中的一个元素，但也有系统要求程序自己切分命令行字符串 |
+| 命令 command | {{Jref java.lang.ProcessBuilder#command}} / [`ProcessBuilder(...)`](constructors/index.md) | 一个字符串列表，表示要调用的外部程序文件及其参数。哪些字符串列表构成合法的操作系统命令取决于系统：常见情况是每个概念上的参数占列表中的一个元素，但也有系统要求程序自己切分命令行字符串——在这样的系统上，Java 实现可能要求命令恰好包含两个元素 |
 | 环境 environment | {{Jref java.lang.ProcessBuilder#environment}} | 变量名到变量值的系统相关映射。初始值是当前进程环境的一份副本（见 `System.getenv()`） |
 | 工作目录 working directory | {{Jref java.lang.ProcessBuilder#directory}} | 默认是当前进程的工作目录，通常就是系统属性 `user.dir` 指定的目录 |
 | 标准输入来源 | {{Jref java.lang.ProcessBuilder#redirectInput}} | 默认子进程从管道读取输入，Java 代码通过 `Process.getOutputStream()` 拿到的输出流访问这个管道。用 `redirectInput` 改向其他来源后，`Process.getOutputStream()` 返回一个**空输出流**：写方法总是抛出 `IOException`，`close` 什么也不做 |

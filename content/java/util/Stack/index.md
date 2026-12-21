@@ -23,7 +23,7 @@ public class Stack<E> extends java.util.Vector<E>
 | {{Jref java.util.Stack#empty}} | 判断栈是否为空 |
 | {{Jref java.util.Stack#search}} | 查找元素距栈顶的距离 |
 
-栈刚创建时不包含任何元素。
+栈刚创建时不包含任何元素。类型参数 `E` 表示栈中元素的类型。
 
 ### 与 Vector 的关系
 

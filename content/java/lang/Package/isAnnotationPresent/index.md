@@ -11,7 +11,9 @@ public boolean isAnnotationPresent(java.lang.Class<? extends java.lang.annotatio
 
 ## 描述
 
-判断这个包上是否存在**指定类型的注解**。它是 `AnnotatedElement` 的默认方法，等价于 `getAnnotation(annotationClass) != null`，主要方便读取标记注解（没有成员的注解）。
+判断这个包上是否存在**指定类型的注解**。如果此元素上存在指定类型的注解则返回 `true`，否则返回 `false`。它是 `AnnotatedElement` 的默认方法，设计上主要为了方便访问标记注解（没有成员的注解）。
+
+此方法返回的真值等价于 `getAnnotation(annotationClass) != null`；默认方法的方法体就规定为上述代码。
 
 和 `getAnnotation` 一样，包上的注解来自同包的 `package-info` 类；如果包里没有 `package-info`，结果就是 `false`。
 

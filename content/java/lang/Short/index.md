@@ -9,7 +9,7 @@ compat: java.lang.Short
 
 ## 描述
 
-`Short` 用一个私有的 `short` 字段保存值，是不可变类。除了封装一个 `short`，它还提供了 `short` 与 `String` 的相互转换、若干常量，以及处理 `short` 值时常用的其他方法。
+`Short` 类把基本类型 `short` 的值包装在对象中：一个 `Short` 类型的对象包含一个类型为 `short` 的单一字段（实现中是私有的 `short` 字段），是不可变类。除了封装一个 `short`，它还提供了把 `short` 转成 `String`、把 `String` 转成 `short` 的若干方法，以及若干常量和其他处理 `short` 值时常用的方法。
 
 ```java
 public final class Short extends Number implements java.lang.Comparable<java.lang.Short>

@@ -11,13 +11,13 @@ public abstract int hashCode()
 
 ## 描述
 
-`ProcessHandle` 的 **`hashCode`** 返回该句柄的哈希码，遵循 `Object.hashCode()` 的一般约定。
+`ProcessHandle` 的 **`hashCode`** 返回该句柄的哈希码，遵循 `Object.hashCode()` 的一般约定。官方 javadoc 表述为：返回此对象的哈希码值（the hash code value for this object）。
 
 哈希码一般是 {{Jref java.lang.ProcessHandle#pid}} 的函数，也可能结合额外信息来唯一标识进程。哈希值取决于运行时 pid 等实现信息，是不确定的，不要把它当作持久化标识。
 
 ## 返回值
 
-返回 `int` 哈希码。若两个 `ProcessHandle` 按 {{Jref java.lang.ProcessHandle#equals}} 判断相等，它们调用 `hashCode()` 必须得到相同的整数结果。
+返回 `int` 哈希码（此对象的哈希码值）。若两个 `ProcessHandle` 按 {{Jref java.lang.ProcessHandle#equals}} 判断相等，它们调用 `hashCode()` 必须得到相同的整数结果。
 
 ## 示例
 

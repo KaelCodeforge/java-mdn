@@ -11,7 +11,7 @@ public static long toUnsignedLong(byte value)
 
 ## 描述
 
-`Byte` 的静态方法 **`toUnsignedLong(byte)`** 把参数按无符号数解释并转换成 `long`。
+`Byte` 的静态方法 **`toUnsignedLong(byte)`** 把参数按无符号数解释并转换成 `long`。也就是对参数进行到 `long` 的无符号转换：`long` 的高 56 位为零，低 8 位等于 `byte` 参数的二进制位。
 
 ## 参数
 

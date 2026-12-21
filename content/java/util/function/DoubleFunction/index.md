@@ -9,6 +9,8 @@ compat: java.util.function.DoubleFunction
 
 ## 描述
 
+`DoubleFunction<R>` 表示接受一个 `double` 值参数并产生结果的函数，是 `Function` 的消费 `double` 的原始类型特化。
+
 `Function<Double, R>` 每次调用都要把 `double` 入参装箱成 `Double`。`DoubleFunction<R>` 的入参是原始类型 `double`，省掉了这一侧的开销；返回值 `R` 仍是引用类型，可以是任意对象类型，也可以是 `Double` 或 `null`。
 
 ```java

@@ -7,9 +7,15 @@ compat: java.lang.Float
 
 **`Float`** 是基本类型 `float` 的包装类：把 32 位单精度浮点数装箱成对象，并提供 `float` 与字符串互转、IEEE 754 位模式转换、比较、哈希与各类浮点常量。
 
+```java
+public final class Float extends Number implements Comparable<Float>
+```
+
 ## 描述
 
-`Float` 对象内部只保存一个 `float` 类型的字段。除了把 `float` 当对象使用（泛型、集合、反射），这个类还提供了这些方法：
+`Float` 类把基本类型 `float` 的值包装在对象中：一个 `Float` 类型的对象只包含一个类型为 `float` 的字段。
+
+此外，这个类还提供了若干方法，用于把 `float` 转换成 `String`、把 `String` 转换成 `float`，以及处理 `float` 时有用的其他常量和方法。除了把 `float` 当对象使用（泛型、集合、反射），这个类还提供了这些方法：
 
 - **`float` 与字符串互转**：`toString` / `toHexString` 把 `float` 变成文本，`parseFloat` / `valueOf(String)` 把文本解析回 `float` 或 `Float`。
 - **位模式转换**：`floatToIntBits`、`floatToRawIntBits`、`intBitsToFloat` 在 `float` 与 IEEE 754 的 32 位表示之间往返。

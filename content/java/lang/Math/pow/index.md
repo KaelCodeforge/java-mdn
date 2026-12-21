@@ -15,7 +15,7 @@ public static double pow(double value, double exponent)
 
 两个参数都是 `double`，返回值也是 `double`。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，下表列出了完整的规则。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
 
-下表中的“整数”指有限且为 `ceil` 方法不动点的值；`-0.0` 与无穷作为底数时的符号规则同样遵循 IEEE 754，细节与返回值表一致。
+下表中的“整数”指有限且为 `ceil` 方法不动点的值（等价地，是 `floor` 方法的不动点）；一个值是单参数方法的不动点，当且仅当把该方法作用于它所得的结果等于它本身。`-0.0` 与无穷作为底数时的符号规则同样遵循 IEEE 754，细节与返回值表一致。
 
 ## 参数
 
@@ -41,6 +41,10 @@ public static double pow(double value, double exponent)
 | `value` 的绝对值为 1 且 `exponent` 为无穷 | `NaN` |
 | `value` 为正零且 `exponent` 大于 0，或 `value` 为正无穷且 `exponent` 小于 0 | `+0.0` |
 | `value` 为正零且 `exponent` 小于 0，或 `value` 为正无穷且 `exponent` 大于 0 | `+Infinity` |
+| `value` 为负零且 `exponent` 大于 0 但不是有限奇数整数，或 `value` 为负无穷且 `exponent` 小于 0 但不是有限奇数整数 | `+0.0` |
+| `value` 为负零且 `exponent` 是正有限奇数整数，或 `value` 为负无穷且 `exponent` 是负有限奇数整数 | `-0.0` |
+| `value` 为负零且 `exponent` 小于 0 但不是有限奇数整数，或 `value` 为负无穷且 `exponent` 大于 0 但不是有限奇数整数 | `+Infinity` |
+| `value` 为负零且 `exponent` 是负有限奇数整数，或 `value` 为负无穷且 `exponent` 是正有限奇数整数 | `-Infinity` |
 | 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `Math.pow(-value, exponent)`，即绝对值的该次幂 |
 | 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `Math.pow(-value, exponent)` |
 | 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |

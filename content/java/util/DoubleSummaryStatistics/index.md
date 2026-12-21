@@ -46,6 +46,8 @@ DoubleSummaryStatistics stats = people.stream()
     .collect(Collectors.summarizingDouble(Person::getWeight));
 ```
 
+这个例子在一次遍历中算出人数，以及他们体重的计数、最小值、最大值、总和与平均值。
+
 `DoubleStream` 本身也提供了 `summaryStatistics()`，对基本类型流直接返回同样的对象。
 
 ### 线程安全

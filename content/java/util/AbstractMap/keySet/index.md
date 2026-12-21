@@ -11,7 +11,7 @@ public Set<K> keySet()
 
 ## 描述
 
-返回 map 包含的所有**键的 `Set` 视图**。这个集合由 map 支撑（backed by）：map 的修改会反映到集合中，从集合里删除键也会把对应的映射从 map 中删掉。
+返回 map 包含的所有**键的 `Set` 视图**。这个集合由 map 支撑（backed by）：map 的修改会反映到集合中，从集合里删除键也会把对应的映射从 map 中删掉，反之亦然。如果在迭代该集合的过程中修改了 map（通过迭代器自身的 `remove` 操作除外），迭代结果是未定义的。该集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，这些操作会把对应的映射从 map 中移除；它**不支持** `add` 和 `addAll` 操作。
 
 `AbstractMap` 的默认实现返回一个继承 `AbstractSet` 的匿名子类：它的迭代器包装了 `entrySet()` 的迭代器并逐个取 `getKey()`；`size` 委托给本 map 的 `size()`，`contains` 委托给 `containsKey()`，`clear` 委托给本 map 的 `clear()`。集合在**第一次调用时创建**并保存在字段里，之后重复调用返回同一个实例；因为没有做同步，多线程下不能保证总是同一个实例。该视图不支持 `add`（底层 `AbstractSet` 的 `add` 默认就抛 `UnsupportedOperationException`）。
 

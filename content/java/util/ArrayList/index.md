@@ -11,6 +11,8 @@ compat: java.util.ArrayList
 
 日常写 Java 时用得最多的集合就是它。`new ArrayList<String>()` 造出来的东西能一直 `add`，长度自己会长，还允许存 `null`、允许重复元素、允许按下标随机访问。
 
+官方说明：`ArrayList` 是 `List` 接口的**可变长数组实现**（resizable-array implementation）。它实现了所有可选的列表操作，并允许包括 `null` 在内的所有元素。除实现 `List` 接口之外，本类还提供了用于调整内部存储列表所用数组大小的方法。（本类大体上等价于 `Vector`，区别在于它是不同步的。）
+
 ```java
 public class ArrayList<E> extends AbstractList<E>
         implements List<E>, RandomAccess, Cloneable, Serializable
@@ -26,6 +28,12 @@ public class ArrayList<E> extends AbstractList<E>
 | 容量（capacity） | 底层数组有多长，**不对外暴露** | 由 {{Jref java.util.ArrayList#ensureCapacity}} / {{Jref java.util.ArrayList#trimToSize}} 间接影响 |
 
 `size()` 是 3、底层数组长 10 是常态。搞混这两个是新手最常踩的坑：`new ArrayList<>(100)` 造出来的列表 `size()` 依然是 `0`。
+
+### 时间复杂度与容量
+
+- **时间复杂度**：`size`、`isEmpty`、`get`、`set`、`iterator` 和 `listIterator` 操作以常数时间运行。`add` 操作以**均摊常数时间**运行，也就是说，添加 n 个元素需要 O(n) 时间。所有其他操作都以线性时间运行（粗略地说）。与 `LinkedList` 实现相比，其常数因子较低。
+- **容量**：每个 `ArrayList` 实例都有一个**容量**（capacity），即用于存储列表中元素的数组的大小。容量总是至少与列表大小一样大。随着元素被添加到 `ArrayList`，其容量会自动增长。除了添加一个元素具有常数均摊时间代价之外，增长策略的细节未做规定。
+- **预先扩容**：应用程序可以在添加大量元素之前，通过 `ensureCapacity` 操作增加 `ArrayList` 实例的容量。这可以减少增量重新分配的次数。
 
 按用途把成员分成几组：
 
@@ -46,6 +54,24 @@ public class ArrayList<E> extends AbstractList<E>
 | 把 `ArrayList<Integer>` 转成 `int[]` | 没有现成方法 | `list.stream().mapToInt(Integer::intValue).toArray()` |
 
 还有一条容易被忽略：`ArrayList` **不是线程安全的**。多个线程同时改它，结果不确定，还可能抛 `ConcurrentModificationException`。要共享就先 `Collections.synchronizedList(...)` 包起来，或者干脆换 `CopyOnWriteArrayList`。
+
+### 同步
+
+**请注意，本实现不是同步的。** 如果多个线程并发访问一个 `ArrayList` 实例，并且至少有一个线程在结构上修改了列表，就**必须**在外部进行同步。（结构修改是指任何添加或删除一个或多个元素的操作，或者显式调整底层数组的大小；仅仅设置某个元素的值不属于结构修改。）这通常通过在某个自然封装该列表的对象上进行同步来实现。
+
+如果不存在这样的对象，则应当用 `Collections.synchronizedList` 方法把列表「包装」起来。最好在创建时就完成包装，以防止意外的非同步访问：
+
+```java
+List list = Collections.synchronizedList(new ArrayList(...));
+```
+
+### 快速失败（fail-fast）
+
+本类的 `iterator` 和 `listIterator` 方法返回的迭代器是 **fail-fast** 的：在迭代器创建之后的任何时刻，如果列表以任何方式被结构修改（通过迭代器自身的 `remove` 或 `add` 方法除外），迭代器都会抛出 `ConcurrentModificationException`。因此，面对并发修改，迭代器会迅速、干净地失败，而不是在未来某个不确定的时刻冒着任意、非确定性行为的风险。
+
+请注意，迭代器的 fail-fast 行为无法得到保证：一般来说，在存在未同步并发修改的情况下，不可能做出任何硬性保证。fail-fast 迭代器只是尽力而为地抛出 `ConcurrentModificationException`。因此，编写依赖此异常来保证正确性的程序是错误的：**迭代器的 fail-fast 行为只应用于检测缺陷。**
+
+本类是 Java Collections Framework 的成员。
 
 {{Members java.util.ArrayList}}
 

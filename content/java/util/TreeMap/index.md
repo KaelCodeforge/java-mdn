@@ -17,7 +17,7 @@ public class TreeMap<K, V> extends java.util.AbstractMap<K, V> implements java.u
 
 本实现保证 `containsKey`、`get`、`put` 和 `remove` 操作具有 **log(n)** 的时间开销。算法改编自 Cormen、Leiserson 和 Rivest 的《Introduction to Algorithms》。
 
-正如任何有序映射一样，树映射维护的顺序（无论是否提供了显式的比较器）为了正确实现 `Map` 接口，必须与 `equals` **保持一致**。之所以如此，是因为 `Map` 接口是按 `equals` 操作定义的，而有序映射所有键的比较都使用 `compareTo`（或 `compare`）方法，所以在这个方法看来相等的两个键，对有序映射而言就是相等的。即使排序与 `equals` 不一致，有序映射的行为仍然是良定义的，只是它不再遵守 `Map` 接口的一般约定。
+正如任何有序映射一样，树映射维护的顺序（无论是否提供了显式的比较器）为了正确实现 `Map` 接口，必须与 `equals` **保持一致**（「与 equals 一致」的精确定义见 `Comparable` 或 `Comparator`）。之所以如此，是因为 `Map` 接口是按 `equals` 操作定义的，而有序映射所有键的比较都使用 `compareTo`（或 `compare`）方法，所以在这个方法看来相等的两个键，对有序映射而言就是相等的。即使排序与 `equals` 不一致，有序映射的行为仍然是良定义的，只是它不再遵守 `Map` 接口的一般约定。
 
 **注意本实现不是同步的。** 多个线程并发访问映射，且至少一个线程在结构上修改了映射时，必须外部同步。结构修改指任何添加或删除一个或多个映射的操作；仅修改已有键关联的值不属于结构修改。通常通过同步在某个自然封装该映射的对象上来实现。如果不存在这样的对象，应该在创建时用 `Collections.synchronizedSortedMap` 包装映射，以避免意外的非同步访问：
 

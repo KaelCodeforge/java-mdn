@@ -11,13 +11,15 @@ public T orElseThrow(java.util.function.Supplier<? extends X> exceptionSupplier)
 
 ## 描述
 
-当前线程已绑定该作用域值时返回绑定的值，否则抛出由异常供给函数生成的异常。
+当前线程已绑定该作用域值时返回绑定的值，否则抛出由异常供给函数生成的异常。也就是说：如果存在值就返回所包含的值，否则抛出由提供的供给函数创建的异常。
+
+API 说明：可以用无参异常构造器的方法引用作为供给函数，例如 `IllegalStateException::new`。
 
 ## 参数
 
 <dl class="api-list">
 <dt><code>exceptionSupplier</code></dt>
-<dd>生成要抛出的异常的供给函数；只在未绑定时才被调用。</dd>
+<dd>返回要抛出的异常的供给函数；只在未绑定时才被调用。类型参数 <code>X</code> 是要抛出的异常类型。</dd>
 </dl>
 
 ## 返回值

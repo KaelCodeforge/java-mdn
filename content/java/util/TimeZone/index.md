@@ -9,10 +9,17 @@ compat: java.util.TimeZone
 
 ## 描述
 
-拿到一个 `TimeZone` 最常用的方式有两种：
+`TimeZone` 表示一个时区偏移量，同时也会计算夏令时。
 
-1. 用 {{Jref java.util.TimeZone#getDefault}} 取 JVM 的默认时区（通常跟随运行机器的系统时区）；
-2. 用 {{Jref java.util.TimeZone#getTimeZone}} 按 ID 取指定时区，例如 `TimeZone.getTimeZone("America/Los_Angeles")`。
+通常用 `getDefault` 获取一个 `TimeZone`，它根据程序运行所在的时区创建 `TimeZone` 对象。例如，对运行在日本的项目，`getDefault` 会基于日本标准时间创建 `TimeZone` 对象。
+
+也可以结合时区 ID 使用 `getTimeZone` 获取 `TimeZone`。例如，美国太平洋时区的时区 ID 是 `"America/Los_Angeles"`，因此可以这样取得该时区的对象：
+
+```java
+TimeZone tz = TimeZone.getTimeZone("America/Los_Angeles");
+```
+
+可以用 `getAvailableIDs` 方法遍历所有受支持的时区 ID，再从中选择一个受支持的 ID 来获取 `TimeZone`。如果想要的时区不属于任何受支持的 ID，也可以指定自定义时区 ID 来创建 `TimeZone`。
 
 ```java
 public abstract class TimeZone implements java.io.Serializable, Cloneable
@@ -26,9 +33,31 @@ public abstract class TimeZone implements java.io.Serializable, Cloneable
 |---|---|---|
 | 全名 | `America/Los_Angeles`、`Asia/Shanghai` | 最推荐，含义明确，可用 {{Jref java.util.TimeZone#getAvailableIDs}} 枚举 |
 | 自定义 GMT 偏移 | `GMT+10`、`GMT+0010`、`GMT-8:00` | 只有固定偏移、没有夏令时；小时 0 到 23，分钟 00 到 59 |
-| 三个字母缩写 | `PST`、`CTT`、`CST` | 为兼容旧代码保留，**已弃用**：同一缩写常对应多个时区 |
+| 三个字母缩写 | `PST`、`CTT`、`CST` | 为兼容早期版本保留，**已弃用**：同一缩写常对应多个时区（例如 `CST` 既可能是美国中部标准时间，也可能是中国标准时间），平台只能识别其中一个 |
 
-自定义 ID 在创建时会被归一化：`getTimeZone("GMT-8").getID()` 得到 `GMT-08:00`。格式不合法或 ID 无法识别时，`getTimeZone` 不会抛异常，而是退回为 `GMT`。
+**自定义时区 ID 的语法与归一化**
+
+自定义时区 ID 的语法（`CustomID`）如下：
+
+- `GMT` `Sign` `Hours` `:` `Minutes`
+- `GMT` `Sign` `Hours` `Minutes`
+- `GMT` `Sign` `Hours`
+
+其中 `Sign` 是 `+` 或 `-`；`Hours` 是一位或两位数字；`Minutes` 是两位数字；每一位数字都取自 `0` 到 `9`。
+
+- `Hours` 必须在 0 到 23 之间，`Minutes` 必须在 00 到 59 之间。
+- 例如，`"GMT+10"` 和 `"GMT+0010"` 分别表示比 GMT 快 10 小时和快 10 分钟。
+- 该格式与区域设置（locale）无关，数字必须取自 Unicode 标准的 Basic Latin 区段。
+- 自定义时区 ID 不能指定夏令时切换时间表。
+- 如果指定的字符串不符合上述语法，则使用 `"GMT"`。
+
+创建 `TimeZone` 时，指定的自定义时区 ID 会被归一化为：
+
+- `GMT` `Sign` `TwoDigitHours` `:` `Minutes`
+
+其中 `Sign` 是 `+` 或 `-`，`TwoDigitHours` 是两位数字，`Minutes` 是两位数字，每一位数字都取自 `0` 到 `9`。例如，`TimeZone.getTimeZone("GMT-8").getID()` 返回 `"GMT-08:00"`。
+
+格式不合法或 ID 无法识别时，`getTimeZone` 不会抛异常，而是退回为 `GMT`。
 
 **容易踩的坑**
 

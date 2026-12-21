@@ -6,12 +6,12 @@ compat: java.lang.StrictMath#pow
 # pow()
 
 ```java
-public static double pow(double value, double other)
+public static double pow(double value, double exponent)
 ```
 
 ## 描述
 
-`StrictMath` 的 **`pow`** 返回第一个参数的第二个参数次幂，即 `value` 的 `other` 次方（a^b）。
+`StrictMath` 的 **`pow`** 返回第一个参数的第二个参数次幂，即 `value` 的 `exponent` 次方（a^b）。
 
 两个参数都是 `double`，返回值也是 `double`。它按 `fdlibm` 算法计算，结果跨平台逐位一致。`pow` 的边界情况很多，尤其是负数底数与 `NaN`、无穷、零的组合，返回值一节列出了完整的规则。这里所说的“整数”指有限且为 `ceil` 方法不动点的值（等价于 `floor` 的不动点）。另一个容易忽略的点：两个参数都是整数且结果能精确表示为 `double` 时，结果与数学上的精确幂完全相等。
 
@@ -20,35 +20,35 @@ public static double pow(double value, double other)
 <dl class="api-list">
 <dt><code>value</code></dt>
 <dd>底数 a。</dd>
-<dt><code>other</code></dt>
+<dt><code>exponent</code></dt>
 <dd>指数 b。</dd>
 </dl>
 
 ## 返回值
 
-返回 `value` 的 `other` 次幂 a^b，类型为 `double`。特殊情况：
+返回 `value` 的 `exponent` 次幂 a^b，类型为 `double`。特殊情况：
 
 | 情况 | 结果 |
 |---|---|
-| `other` 为 `+0.0` 或 `-0.0` | 恒为 `1.0`（包括 `pow(0.0, 0.0)`） |
-| `other` 为 `1.0` | 等于 `value` |
-| `other` 为 `NaN` | `NaN` |
-| `value` 为 `NaN` 且 `other` 非零 | `NaN` |
-| `value` 的绝对值大于 1 且 `other` 为正无穷，或绝对值小于 1 且 `other` 为负无穷 | `+Infinity` |
-| `value` 的绝对值大于 1 且 `other` 为负无穷，或绝对值小于 1 且 `other` 为正无穷 | `+0.0` |
-| `value` 的绝对值为 1 且 `other` 为无穷 | `NaN` |
-| `value` 为正零且 `other` 大于 0，或 `value` 为正无穷且 `other` 小于 0 | `+0.0` |
-| `value` 为正零且 `other` 小于 0，或 `value` 为正无穷且 `other` 大于 0 | `+Infinity` |
-| `value` 为负零，`other` 大于 0 但不是有限奇整数 | `+0.0` |
-| `value` 为负零，`other` 是正有限奇整数 | `-0.0` |
-| `value` 为负零，`other` 小于 0 但不是有限奇整数 | `+Infinity` |
-| `value` 为负零，`other` 是负有限奇整数 | `-Infinity` |
-| `value` 为负无穷，`other` 小于 0 但不是有限奇整数 | `+0.0` |
-| `value` 为负无穷，`other` 是负有限奇整数 | `-0.0` |
-| `value` 为负无穷，`other` 大于 0 但不是有限奇整数 | `+Infinity` |
-| `value` 为负无穷，`other` 是正有限奇整数 | `-Infinity` |
-| 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `pow(-value, other)`，即绝对值的该次幂 |
-| 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `pow(-value, other)` |
+| `exponent` 为 `+0.0` 或 `-0.0` | 恒为 `1.0`（包括 `pow(0.0, 0.0)`） |
+| `exponent` 为 `1.0` | 等于 `value` |
+| `exponent` 为 `NaN` | `NaN` |
+| `value` 为 `NaN` 且 `exponent` 非零 | `NaN` |
+| `value` 的绝对值大于 1 且 `exponent` 为正无穷，或绝对值小于 1 且 `exponent` 为负无穷 | `+Infinity` |
+| `value` 的绝对值大于 1 且 `exponent` 为负无穷，或绝对值小于 1 且 `exponent` 为正无穷 | `+0.0` |
+| `value` 的绝对值为 1 且 `exponent` 为无穷 | `NaN` |
+| `value` 为正零且 `exponent` 大于 0，或 `value` 为正无穷且 `exponent` 小于 0 | `+0.0` |
+| `value` 为正零且 `exponent` 小于 0，或 `value` 为正无穷且 `exponent` 大于 0 | `+Infinity` |
+| `value` 为负零，`exponent` 大于 0 但不是有限奇整数 | `+0.0` |
+| `value` 为负零，`exponent` 是正有限奇整数 | `-0.0` |
+| `value` 为负零，`exponent` 小于 0 但不是有限奇整数 | `+Infinity` |
+| `value` 为负零，`exponent` 是负有限奇整数 | `-Infinity` |
+| `value` 为负无穷，`exponent` 小于 0 但不是有限奇整数 | `+0.0` |
+| `value` 为负无穷，`exponent` 是负有限奇整数 | `-0.0` |
+| `value` 为负无穷，`exponent` 大于 0 但不是有限奇整数 | `+Infinity` |
+| `value` 为负无穷，`exponent` 是正有限奇整数 | `-Infinity` |
+| 负数底数 `value` 有限且小于 0，指数为有限偶数整数 | 等于 `pow(-value, exponent)`，即绝对值的该次幂 |
+| 负数底数 `value` 有限且小于 0，指数为有限奇数整数 | 等于负的 `pow(-value, exponent)` |
 | 负数底数 `value` 有限且小于 0，指数为有限非整数 | `NaN` |
 
 ## 示例

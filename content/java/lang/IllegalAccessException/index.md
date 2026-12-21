@@ -18,9 +18,9 @@ public class IllegalAccessException extends ReflectiveOperationException
 javadoc 列出的典型抛出位置都是反射入口：
 
 - `Class.newInstance()`；
-- `Field` 的 `set` / `get` 系列方法，例如 `Field.set(Object, Object)`、`Field.getInt(Object)`；
-- `Method.invoke(Object, Object...)`；
-- `Constructor.newInstance(Object...)`。
+- `Field` 的读写方法：`Field.set(Object, Object)`、`Field.get(Object)`，以及基本类型专用的 `setBoolean`、`setByte`、`setShort`、`setChar`、`setInt`、`setLong`、`setFloat`、`setDouble` 和对应的 `getBoolean`、`getByte`、`getShort`、`getChar`、`getInt`、`getLong`、`getFloat`、`getDouble`；
+- `Method.invoke(Object, Object[])`；
+- `Constructor.newInstance(Object[])`。
 
 当目标成员是 `private`，或者调用方不满足目标成员的包访问 / 继承访问条件，并且没有先对反射对象调用 `setAccessible(true)` 时，这些 API 就会抛出它。
 

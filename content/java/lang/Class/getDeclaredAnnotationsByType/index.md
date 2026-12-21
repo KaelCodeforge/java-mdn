@@ -17,6 +17,8 @@ public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 
 调用方可以自由修改返回的数组，这不会影响其他调用方拿到的数组。
 
+默认实现可以多次调用 `getDeclaredAnnotation(Class)`，以找到一个直接出现的注解，并在注解类型可重复时找到一个容器注解；如果注解类型 `annotationClass` 的注解被发现有既有直接出现、又有间接出现的情况，则会调用 `getDeclaredAnnotations()` 来决定返回数组中元素的顺序。另一种方式是，默认实现只调用一次 `getDeclaredAnnotations()`，再检查返回的数组以同时找出直接出现和间接出现的注解；此时假定调用 `getDeclaredAnnotations()` 的结果与调用 `getDeclaredAnnotation(Class)` 的结果一致。
+
 ## 参数
 
 <dl class="api-list">

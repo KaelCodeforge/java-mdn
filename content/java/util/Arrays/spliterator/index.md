@@ -14,7 +14,7 @@ public static <T> Spliterator<T> spliterator(T[] array, int startInclusive, int 
 
 ## 描述
 
-`Arrays` 的 **`spliterator`** 把数组包成可分割迭代器：既能像 `Iterator` 那样逐个拿元素，还能 `trySplit()` 把自己劈成两半给两个线程。它是并行遍历（`parallelStream` 等）的底层机制，日常手写的场合不多。
+`Arrays` 的 **`spliterator`** 把数组包成可分割迭代器：返回覆盖整个指定数组（或指定数组的指定范围）的 `Spliterator`。既能像 `Iterator` 那样逐个拿元素，还能 `trySplit()` 把自己劈成两半给两个线程。它是并行遍历（`parallelStream` 等）的底层机制，日常手写的场合不多。
 
 共 8 个重载：`int` / `long` / `double` / 对象数组 4 种 × 全数组版 + 区间版。
 
@@ -26,20 +26,33 @@ public static <T> Spliterator<T> spliterator(T[] array, int startInclusive, int 
 
 <dl class="api-list">
 <dt><code>array</code></dt>
-<dd>要遍历的数组。遍历期间不要修改（同 {{Jref java.util.Arrays#stream}} 的守则）。</dd>
-<dt><code>startInclusive</code> / <code>endExclusive</code></dt>
-<dd>范围，半开区间 <code>[startInclusive, endExclusive)</code>。</dd>
+<dd>要遍历的数组，假定在使用期间不被修改。遍历期间不要修改（同 {{Jref java.util.Arrays#stream}} 的守则）。</dd>
+<dt><code>startInclusive</code></dt>
+<dd>要覆盖的第一个下标（含）。</dd>
+<dt><code>endExclusive</code></dt>
+<dd>要覆盖的最后一个下标之后紧邻的下标（不含）。范围是半开区间 <code>[startInclusive, endExclusive)</code>。</dd>
 </dl>
+
+类型参数 `<T>` 是数组的元素类型，只出现在对象数组的两个重载中。
 
 ## 返回值
 
-返回一个 `Spliterator`：对象数组的全数组版和区间版（`spliterator(T[])`、`spliterator(T[], int, int)`）返回 `Spliterator<T>`；`int` / `long` / `double` 数组的全数组版和区间版分别返回 `Spliterator.OfInt` / `Spliterator.OfLong` / `Spliterator.OfDouble`。数组版带三个「白送的」特征，可以靠 `hasCharacteristics` 查到：
+返回一个 `Spliterator`：对象数组的全数组版和区间版（`spliterator(T[])`、`spliterator(T[], int, int)`）返回 `Spliterator<T>`；`int` / `long` / `double` 数组的全数组版和区间版分别返回 `Spliterator.OfInt` / `Spliterator.OfLong` / `Spliterator.OfDouble`。返回的 spliterator 报告以下四个特征，可以靠 `hasCharacteristics` 查到：
 
 | 特征 | 含义 |
 |---|---|
+| `SIZED` | 知道自己的元素总数，`estimateSize()` 精确 |
+| `SUBSIZED` | 切分后得到的子块也知道自己的精确大小 |
 | `ORDERED` | 遇到元素有确定的次序（数组下标顺序） |
-| `SIZED` / `SUBSIZED` | 知道自己的元素总数（`estimateSize()` 精确），切分后子块也知道 |
-| `IMMUTABLE` / `NONNULL`（部分版本） | 源数组不会经由它修改 / 数组里保证没有 `null`（按各自重载而定） |
+| `IMMUTABLE` | 元素源在结构上不可修改，遍历期间不能通过它增删或替换元素 |
+
+## 异常
+
+仅带范围的区间版重载在范围非法时抛出异常：
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `startInclusive` 为负、`endExclusive` 小于 `startInclusive`，或 `endExclusive` 大于数组长度 | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 

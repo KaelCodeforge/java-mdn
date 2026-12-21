@@ -9,7 +9,7 @@ compat: java.util.stream.IntStream
 
 ## 描述
 
-`IntStream` 表示一串原始 `int` 值的序列，支持顺序与并行的聚合操作。它是 `Stream` 的 `int` 原始类型特化；`Stream` 上的 `filter`、`map`、`reduce`、`collect` 等操作在这里都有对应版本，只是元素类型固定为 `int`，函数式接口换成了 `IntPredicate`、`IntUnaryOperator`、`IntConsumer`、`IntFunction` 等原始类型特化。
+官方定义：`IntStream` 是原始 `int` 值元素的序列，支持顺序和并行的聚合操作，是 `Stream` 的 `int` 原始类型特化。`Stream` 上的 `filter`、`map`、`reduce`、`collect` 等操作在这里都有对应版本，只是元素类型固定为 `int`，函数式接口换成了 `IntPredicate`、`IntUnaryOperator`、`IntConsumer`、`IntFunction` 等原始类型特化。
 
 ```java
 public interface IntStream extends java.util.stream.BaseStream<java.lang.Integer, java.util.stream.IntStream>

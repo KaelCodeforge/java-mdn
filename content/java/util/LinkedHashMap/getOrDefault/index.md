@@ -17,18 +17,27 @@ public V getOrDefault(Object key, V defaultValue)
 
 在**访问顺序**的 `LinkedHashMap` 中，命中已有键同样算一次访问：对应条目会被移动到最近访问的位置。`LinkedHashMap` 允许 `null` 键和 `null` 值，因此 `key` 与 `defaultValue` 都可以是 `null`。
 
+官方对 `Map` 默认实现的说明（@implSpec）：默认实现不保证此方法的同步或原子性，任何提供原子性保证的实现都必须重写此方法并说明其并发特性。
+
 ## 参数
 
 <dl class="api-list">
 <dt><code>key</code></dt>
-<dd>要查找其关联值的键；可以为 <code>null</code>，按 <code>equals</code> 比较。</dd>
+<dd>要返回其关联值的键；可以为 <code>null</code>，按 <code>equals</code> 比较。</dd>
 <dt><code>defaultValue</code></dt>
-<dd>map 中不存在该键的映射时返回的默认值；可以为 <code>null</code>。</dd>
+<dd>键的默认映射：map 中不存在该键的映射时返回这个值；可以为 <code>null</code>。</dd>
 </dl>
 
 ## 返回值
 
 返回 `V`：如果存在该键的映射，返回与之关联的当前值（即使这个值是 `null`）；否则返回 `defaultValue`。不会修改 map 的映射内容；在访问顺序 map 上命中会调整迭代顺序。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 键的类型对此 map 不合适（官方 map 接口约定的可选行为） | `ClassCastException` |
+| 指定的键为 `null` 且此 map 不允许 `null` 键（官方 map 接口约定的可选行为）；`LinkedHashMap` 允许 `null` 键，不会因此抛出 | `NullPointerException` |
 
 ## 示例
 

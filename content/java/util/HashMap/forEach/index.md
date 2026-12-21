@@ -13,7 +13,7 @@ public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 
 `HashMap` 的 **`forEach`** 对 map 中的每个条目执行给定的操作，直到所有条目都被处理或者操作抛出异常。
 
-传给 `action` 的两个参数依次是条目的键和值。`action` 抛出的异常会原样传给调用者；如果 `action` 在执行过程中结构性地修改了 map（增删映射），本轮遍历结束后会抛出 `ConcurrentModificationException`。`HashMap` 不保证遍历顺序。它等价于对 `entrySet()` 做增强 `for` 循环并依次调用 `action.accept(entry.getKey(), entry.getValue())`，但写法更紧凑。
+传给 `action` 的两个参数依次是条目的键和值。除非实现另有说明，操作按条目集迭代的顺序执行（若指定了迭代顺序）。`action` 抛出的异常会原样传给调用者；如果 `action` 在执行过程中结构性地修改了 map（增删映射），本轮遍历结束后会抛出 `ConcurrentModificationException`。`HashMap` 不保证遍历顺序。`Map.forEach` 的默认实现等价于对 `entrySet()` 做增强 `for` 循环并依次调用 `action.accept(entry.getKey(), entry.getValue())`，但写法更紧凑；默认实现不保证此方法的同步或原子性，任何提供原子性保证的实现都必须重写本方法并说明其并发属性。
 
 ## 参数
 

@@ -19,7 +19,77 @@ public interface Formattable
 
 **标志、宽度与精度都由实现类解释。** `FormattableFlags` 定义了三个可以组合的标志：`LEFT_JUSTIFY`（左对齐，对应 `-`）、`UPPERCASE`（转大写，对应 `S`）、`ALTERNATE`（替代形式，对应 `#`）。`width` 是最小输出字符数，`precision` 是最大输出字符数，`-1` 表示不限制；`precision` 在 `width` 之前生效。`Formatter` 只负责把说明符翻译成这些参数，具体怎么应用由 `formatTo` 的实现负责，所以同一个格式说明符在不同实现上可能得到不同的结果。
 
-**一个典型的实现。** 官方文档给的例子是一个 `StockName` 类，保存股票代码、公司全名和法文公司名。它的 `formatTo` 根据以下规则输出：如果 `formatter.locale()` 是法国，就选法文公司名；设置了 `ALTERNATE` 标志或 `precision` 小于 10 时改用股票代码；按 `precision` 截断（超出时保留前 `precision - 1` 个字符并以 `*` 结尾），再按 `width` 补齐空格（默认在左侧补，设置 `LEFT_JUSTIFY` 时在右侧补）。配合 `Formatter` 得到的结果是：
+**一个典型的实现。** 官方文档给的例子是一个 `StockName` 类，保存股票代码、公司全名和法文公司名。它的 `formatTo` 根据以下规则输出：如果 `formatter.locale()` 是法国，就选法文公司名；设置了 `ALTERNATE` 标志或 `precision` 小于 10 时改用股票代码；按 `precision` 截断（超出时保留前 `precision - 1` 个字符并以 `*` 结尾），再按 `width` 补齐空格（默认在左侧补，设置 `LEFT_JUSTIFY` 时在右侧补）。官方示例中的 `StockName` 类如下：
+
+```java
+import java.nio.CharBuffer;
+import java.util.Formatter;
+import java.util.Formattable;
+import java.util.Locale;
+import static java.util.FormattableFlags.*;
+
+public class StockName implements Formattable {
+    private String symbol, companyName, frenchCompanyName;
+
+    public StockName(String symbol, String companyName,
+                     String frenchCompanyName) {
+        this.symbol = symbol;
+        this.companyName = companyName;
+        this.frenchCompanyName = frenchCompanyName;
+    }
+
+    public void formatTo(Formatter fmt, int f, int width, int precision) {
+        StringBuilder sb = new StringBuilder();
+
+        // 决定使用哪种形式的名字
+        String name = companyName;
+        if (fmt.locale().equals(Locale.FRANCE))
+            name = frenchCompanyName;
+        boolean alternate = (f & ALTERNATE) == ALTERNATE;
+        boolean usesymbol = alternate || (precision != -1 && precision < 10);
+        String out = (usesymbol ? symbol : name);
+
+        // 应用精度
+        if (precision == -1 || out.length() < precision) {
+            // 全部写出
+            sb.append(out);
+        } else {
+            sb.append(out.substring(0, precision - 1)).append('*');
+        }
+
+        // 应用宽度和对齐方式
+        int len = sb.length();
+        if (len < width)
+            for (int i = 0; i < width - len; i++)
+                if ((f & LEFT_JUSTIFY) == LEFT_JUSTIFY)
+                    sb.append(' ');
+                else
+                    sb.insert(0, ' ');
+
+        fmt.format(sb.toString());
+    }
+
+    public String toString() {
+        return String.format("%s - %s", symbol, companyName);
+    }
+}
+```
+
+配合 `Formatter` 使用上面这个类，各种格式串会得到如下输出：
+
+```java
+Formatter fmt = new Formatter();
+StockName sn = new StockName("HUGE", "Huge Fruit, Inc.",
+                             "Fruit Titanesque, Inc.");
+fmt.format("%s", sn);                   //   -> "Huge Fruit, Inc."
+fmt.format("%s", sn.toString());        //   -> "HUGE - Huge Fruit, Inc."
+fmt.format("%#s", sn);                  //   -> "HUGE"
+fmt.format("%-10.8s", sn);              //   -> "HUGE      "
+fmt.format("%.12s", sn);                //   -> "Huge Fruit,*"
+fmt.format(Locale.FRANCE, "%25s", sn);  //   -> "   Fruit Titanesque, Inc."
+```
+
+即：
 
 | 格式 | 输出 |
 |---|---|

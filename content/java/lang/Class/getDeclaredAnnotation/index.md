@@ -13,11 +13,15 @@ public A getDeclaredAnnotation(Class<A> annotationClass)
 
 `Class` 的 **`getDeclaredAnnotation(Class<A>)`** 方法返回直接存在于当前元素上的指定类型注解；如果没有直接存在，返回 `null`。
 
-这个方法忽略继承的注解：只有在当前元素上直接声明（directly present）的注解才会返回。与 {{Jref java.lang.Class#getAnnotation}} 的差别正在这里，后者对可继承注解会去父类查找。
+这个方法忽略继承的注解：只有在当前元素上直接声明（directly present）的注解才会返回；如果当前元素上没有直接存在的注解，返回 `null`。与 {{Jref java.lang.Class#getAnnotation}} 的差别正在这里，后者对可继承注解会去父类查找。
+
+`Class` 实现 `AnnotatedElement` 接口，本方法采用接口给出的默认实现：先做一次空值检查，然后遍历 {{Jref java.lang.Class#getDeclaredAnnotations}} 的结果，返回第一个注解类型与参数类型匹配的注解。
 
 ## 参数
 
 <dl class="api-list">
+<dt><code>&lt;T&gt;</code></dt>
+<dd>要查询并在直接存在时返回的注解类型。</dd>
 <dt><code>annotationClass</code></dt>
 <dd>要查询的注解类型对应的 <code>Class</code> 对象。</dd>
 </dl>

@@ -21,6 +21,20 @@ public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super 
 
 方法整体是同步的。
 
+**实现说明（`@implSpec`）**：默认实现等价于对此 map 执行以下步骤，然后返回当前值（如果不存在则返回 `null`）：
+
+```java
+// Hashtable 的默认实现等价于：
+V oldValue = map.get(key);
+V newValue = (oldValue == null) ? value : remappingFunction.apply(oldValue, value);
+if (newValue == null)
+    map.remove(key);
+else
+    map.put(key, newValue);
+```
+
+默认实现不保证此方法的同步或原子性属性。任何提供原子性保证的实现都必须覆写此方法并记录其并发属性。特别是，`ConcurrentMap` 子接口的所有实现都必须说明：是否仅在值不存在时才原子地应用一次函数。
+
 ## 参数
 
 <dl class="api-list">
@@ -43,6 +57,8 @@ public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super 
 | `key` 为 `null` | `NullPointerException` |
 | `value` 为 `null` | `NullPointerException` |
 | `remappingFunction` 为 `null` | `NullPointerException` |
+| 此 map 不支持 `put` 操作 | `UnsupportedOperationException`（可选） |
+| 指定的键或值的类使它无法被存储在此 map 中 | `ClassCastException`（可选） |
 
 ## 示例
 

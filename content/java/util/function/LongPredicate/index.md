@@ -9,6 +9,8 @@ compat: java.util.function.LongPredicate
 
 ## 描述
 
+`LongPredicate` 表示一个接受单个 `long` 值参数的谓词（返回 boolean 值的函数），是 `Predicate` 的消费 `long` 的原始类型特化。
+
 `Predicate<Long>` 也能判断 64 位整数，但每次调用都要把 `long` 装箱成 `Long`、再把结果拆箱成 `boolean`。`LongPredicate` 的入参和返回类型都是原始类型，省掉了这层装箱开销，而且可以直接接收超过 `int` 范围的 `long` 数值做判断。
 
 ```java

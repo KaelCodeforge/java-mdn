@@ -13,6 +13,8 @@ public static void fill(java.util.List<? super T> list, T object)
 
 `Collections.fill` 把指定列表中的**所有元素**替换为同一个指定元素。运行时间为线性时间。
 
+官方定义：用指定的元素替换指定列表中的所有元素。类型参数 `<T>` 表示列表中被操作对象的类型。
+
 ## 参数
 
 <dl class="api-list">

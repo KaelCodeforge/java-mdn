@@ -9,6 +9,8 @@ compat: java.lang.StackWalker
 
 ## 描述
 
+官方 javadoc 的定义：`StackWalker` 是一个栈遍历器。`options` 用于配置 `StackWalker` 获取哪些栈帧信息：默认收集类名和方法信息，但不收集 `Class` 引用；可以通过 `Option.DROP_METHOD_INFO` 选项丢弃方法信息，通过 `RETAIN_CLASS_REFERENCE` 选项保留 `Class` 对象，反射 API 和实现类的栈帧默认被隐藏。
+
 `walk` 方法为当前线程打开一个顺序的 `StackFrame` 流，并把给定的函数应用到这条流上。流里的栈帧按顺序排列：从最顶层的帧（生成栈时的执行点）到最底层的帧。`walk` 返回时这条流会被关闭；如果试图复用已关闭的流，会抛出 `IllegalStateException`。
 
 之所以传入一个 `Function<Stream<StackFrame>, T>` 而不是直接返回 `Stream<StackFrame>`，是因为虚拟机可以重组线程的控制栈（例如反优化），函数式入参让访问发生在一个稳定的栈视图里。流的并行执行是关闭的，流水线只在当前线程上执行。

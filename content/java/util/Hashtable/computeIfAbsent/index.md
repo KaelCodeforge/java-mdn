@@ -20,6 +20,20 @@ public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends
 
 最常见的用法是构造一个对象作为初始映射值，例如 `map.computeIfAbsent(key, k -> new Value(f(k)))`；或者实现一个键对应多个值的映射：`map.computeIfAbsent(key, k -> new HashSet<V>()).add(v)`。方法整体是同步的。
 
+### 实现说明
+
+`Map` 接口给出的默认实现等价于对此 `map` 执行以下步骤，然后返回当前值（现在不存在则返回 `null`）：
+
+```java
+if (map.get(key) == null) {
+    V newValue = mappingFunction.apply(key);
+    if (newValue != null)
+        map.put(key, newValue);
+}
+```
+
+默认实现不保证此方法的同步或原子性。任何提供原子性保证的实现都必须重写本方法并说明其并发性质。特别是 `java.util.concurrent.ConcurrentMap` 的子接口实现必须说明：是否仅在值不存在时才原子地应用函数一次。
+
 ## 参数
 
 <dl class="api-list">
@@ -37,8 +51,10 @@ public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `key` 为 `null` | `NullPointerException` |
+| `key` 为 `null`（此 map 不支持 null 键） | `NullPointerException` |
 | `mappingFunction` 为 `null` | `NullPointerException` |
+| 此 map 不支持 `put` 操作 | `UnsupportedOperationException`（可选） |
+| 指定的键或值的类不允许存入此 map | `ClassCastException`（可选） |
 
 ## 示例
 

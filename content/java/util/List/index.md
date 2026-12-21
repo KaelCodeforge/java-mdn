@@ -13,10 +13,13 @@ compat: java.util.List
 
 - 列表通常**允许重复元素**：两个元素 `e1`、`e2` 只要 `e1.equals(e2)` 就可以同时存在。
 - 如果列表允许 `null`，通常允许**多个** `null` 元素。
+- 也并非不可想象有人会实现一个禁止重复元素的列表（在调用方试图插入重复元素时抛运行时异常），但官方预期这种用法很少见。
 - 下标从 `0` 开始，和数组一样；合法下标是 `0` 到 `size() - 1`。
 - 与集合（`Set`）不同，同一个元素可以出现在多个位置；元素顺序本身就是列表语义的一部分。
 
-`List` 在 `Collection` 的契约之上，对 `iterator`、`add`、`remove`、`equals`、`hashCode` 这几个方法的语义做了额外的规定与加强。
+`List` 在 `Collection` 的契约之上，对 `iterator`、`add`、`remove`、`equals`、`hashCode` 这几个方法的语义做了额外的规定与加强；为了方便查阅，其他继承而来的方法的声明也一并列在这个接口里。
+
+`List` 是 Java 集合框架（Java Collections Framework）的成员；类型参数 `E` 是列表中元素的类型。
 
 ### 按位置访问
 
