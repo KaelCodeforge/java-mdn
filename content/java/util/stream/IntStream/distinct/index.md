@@ -5,17 +5,19 @@ compat: java.util.stream.IntStream#distinct
 
 # distinct()
 
-`IntStream` 的 **`distinct`** 返回一个由当前流中**不重复**的元素组成的流。这是有状态的中间操作。
-
 ```java
 public abstract IntStream distinct()
 ```
 
+## 描述
+
+`IntStream` 的 **`distinct`** 返回一个由当前流中**不重复**的元素组成的流。这是有状态的中间操作。
+
+判断重复依据的是 `int` 的相等性（数值相同即为同一个元素）。去重之后再加 `sorted()` 可以得到升序的不重复元素。
+
 ## 返回值
 
 返回一个**新的** `IntStream`，其中每个不同的值只保留一次。对有遇到顺序的流，保留下来的元素按**首次出现**的顺序排列；原流不会被修改，延迟执行；空流返回空流。
-
-判断重复依据的是 `int` 的相等性（数值相同即为同一个元素）。去重之后再加 `sorted()` 可以得到升序的不重复元素。
 
 ## 示例
 

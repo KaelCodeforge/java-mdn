@@ -5,13 +5,17 @@ compat: java.lang.Long#toString
 
 # toString()
 
-把 `Long` 对象或 `long` 数值转成字符串，共 3 个重载：实例版按十进制输出当前值；静态单参版按十进制输出给定值；静态双参版按指定进制输出给定值。
-
 ```java
 public String toString()
 public static String toString(long value)
 public static String toString(long value, int radix)
 ```
+
+## 描述
+
+把 `Long` 对象或 `long` 数值转成字符串，共 3 个重载：实例版按十进制输出当前值；静态单参版按十进制输出给定值；静态双参版按指定进制输出给定值。数字字符依次取小写的 `0-9a-z`（大写需求可对结果调用 `toUpperCase()`）。
+
+注意：双参版输出的是**带符号**表示，例如 `toString(-1L, 2)` 是 `"-1"`，而不是 64 个 `1`。要按 64 位无符号位模式输出，请用 `toUnsignedString`。
 
 ## 参数
 
@@ -28,9 +32,7 @@ public static String toString(long value, int radix)
 
 - `toString()`：当前对象值的有符号十进制字符串，效果等同于 `toString(this.longValue())`。
 - `toString(long value)`：参数的有符号十进制字符串，等同于 `toString(value, 10)`；`Long.MIN_VALUE` 也能正确输出 `-9223372036854775808`。
-- `toString(long value, int radix)`：按指定进制的有符号表示。如果 `radix` 小于 `Character.MIN_RADIX` 或大于 `Character.MAX_RADIX`，按十进制处理（不会抛异常）。参数为负时首字符是 ASCII 的 `-`，非负时不带符号；数值绝对值为 0 时用单个 `'0'` 表示，否则首位不为 `'0'`。数字字符依次取 `0-9a-z`（大写需求可对结果调用 `toUpperCase()`）。
-
-注意：双参版输出的是**带符号**表示，例如 `toString(-1L, 2)` 是 `"-1"`，而不是 64 个 `1`。要按 64 位无符号位模式输出，请用 `toUnsignedString`。
+- `toString(long value, int radix)`：按指定进制的有符号表示。如果 `radix` 小于 `Character.MIN_RADIX` 或大于 `Character.MAX_RADIX`，按十进制处理（不会抛异常）。参数为负时首字符是 ASCII 的 `-`，非负时不带符号；数值绝对值为 0 时用单个 `'0'` 表示，否则首位不为 `'0'`。数字字符依次取 `0-9a-z`。
 
 ## 示例
 

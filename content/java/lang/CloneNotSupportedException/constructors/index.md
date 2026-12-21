@@ -5,12 +5,19 @@ compat: java.lang.CloneNotSupportedException#constructors
 
 # CloneNotSupportedException(...)
 
-`CloneNotSupportedException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public CloneNotSupportedException()
 public CloneNotSupportedException(String string)
 ```
+
+## 描述
+
+`CloneNotSupportedException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 这个类继承自 `Exception`，属于**受检异常**：抛出它的方法必须在签名里声明 `throws CloneNotSupportedException`，调用方必须捕获或继续声明。
+- `Object.clone()` 在类未实现 `Cloneable` 时抛出的实例以类名作为详细消息；自定义 `clone()` 时也可以自己 `new CloneNotSupportedException("说明")` 表示该对象不应被克隆。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public CloneNotSupportedException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 这个类继承自 `Exception`，属于**受检异常**：抛出它的方法必须在签名里声明 `throws CloneNotSupportedException`，调用方必须捕获或继续声明。
-- `Object.clone()` 在类未实现 `Cloneable` 时抛出的实例以类名作为详细消息；自定义 `clone()` 时也可以自己 `new CloneNotSupportedException("说明")` 表示该对象不应被克隆。
 
 ## 示例
 

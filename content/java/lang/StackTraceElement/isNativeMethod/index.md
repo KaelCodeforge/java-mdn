@@ -5,15 +5,19 @@ compat: java.lang.StackTraceElement#isNativeMethod
 
 # isNativeMethod()
 
-判断该栈帧元素所表示执行点所在的方法是否为 native 方法。
-
 ```java
 public boolean isNativeMethod()
 ```
 
+## 描述
+
+判断该栈帧元素所表示执行点所在的方法是否为 native 方法。
+
+实现上等价于判断 {{Jref java.lang.StackTraceElement#getLineNumber}} 是否等于 `-2`：构造元素时把行号传成 `-2` 就表示它是 native 方法；其它负数（如 `-1`）只表示行号不可用，并不表示 native 方法。
+
 ## 返回值
 
-当该执行点所在的方法是 native 方法时返回 `true`，否则返回 `false`。实现上等价于判断 {{Jref java.lang.StackTraceElement#getLineNumber}} 是否等于 `-2`：构造元素时把行号传成 `-2` 就表示它是 native 方法；其它负数（如 `-1`）只表示行号不可用，并不表示 native 方法。
+当该执行点所在的方法是 native 方法时返回 `true`，否则返回 `false`。
 
 ## 示例
 

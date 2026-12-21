@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#summarizingLong
 
 # summarizingLong()
 
-`Collectors` 的 **`summarizingLong`** 返回一个对每个输入元素应用 `long` 映射函数、并返回 `LongSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值。
-
 ```java
 public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.function.ToLongFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`summarizingLong`** 返回一个对每个输入元素应用 `long` 映射函数、并返回 `LongSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 
 ## 参数
 
@@ -20,9 +22,8 @@ public static Collector<T, ?, LongSummaryStatistics> summarizingLong(java.util.f
 
 ## 返回值
 
-返回 `Collector<T, ?, LongSummaryStatistics>`。
+返回 `Collector<T, ?, LongSummaryStatistics>`，收集结果是一次性算好的 `LongSummaryStatistics`。
 
-- 收集结果是一次性算好的 `LongSummaryStatistics`，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 - 输入为空时返回初始统计：`count = 0`、`sum = 0`、`average = 0.0`，`min` 为 `Long.MAX_VALUE`，`max` 为 `Long.MIN_VALUE`。
 
 ## 示例

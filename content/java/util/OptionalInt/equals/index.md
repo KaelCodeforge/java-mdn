@@ -5,11 +5,15 @@ compat: java.util.OptionalInt#equals
 
 # equals()
 
-`OptionalInt` 的 **`equals`** 判断另一个对象是否与本实例「相等」。比较的是有没有值以及值本身，而不是引用身份。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`OptionalInt` 的 **`equals`** 判断另一个对象是否与本实例「相等」。比较的是有没有值以及值本身，而不是引用身份。
+
+持有 `0` 的实例与空实例不相等：前者有值，后者没有值。该实现与 {{Jref java.util.OptionalInt#hashCode}} 保持一致：`equals` 为 `true` 的两个实例哈希码相同。
 
 ## 参数
 
@@ -26,8 +30,6 @@ public boolean equals(Object object)
 - 两个实例都有值，且两个 `int` 值用 `==` 比较相等。
 
 其余情况（包括 `object` 为 `null` 或不是 `OptionalInt`）返回 `false`。
-
-持有 `0` 的实例与空实例不相等：前者有值，后者没有值。该实现与 {{Jref java.util.OptionalInt#hashCode}} 保持一致：`equals` 为 `true` 的两个实例哈希码相同。
 
 ## 示例
 

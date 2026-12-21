@@ -5,15 +5,22 @@ compat: java.util.Arrays#equals
 
 # equals()
 
-`Arrays` 的 **`equals`** 按**内容**比较两个数组：元素类型、长度、逐位比较都一致才返回 `true`。数组自己的 `equals` 是从 `Object` 继承来的，比的是引用，所以永远别用。
-
 ```java
 public static boolean equals(int[] array, int[] otherArray)
 public static boolean equals(Object[] array, Object[] otherArray)
 public static boolean equals(boolean[] array, boolean[] otherArray)
 ```
 
-共 9 个重载：8 个基本类型 + `Object[]`，一个类型一个方法——因为 `int[]` 不是 `Object[]`，套不进泛型。
+## 描述
+
+`Arrays` 的 **`equals`** 按**内容**比较两个数组：元素类型、长度、逐位比较都一致才返回 `true`。数组自己的 `equals` 是从 `Object` 继承来的，比的是引用，所以永远别用。
+
+共 9 个重载：8 个基本类型 + `Object[]`，一个类型一个方法——因为 `int[]` 不是 `Object[]`，套不进泛型。所有重载的语义一致，可以统一看待。
+
+两条容易踩的边界：
+
+- **对象数组只比一层**。`Object[] a = {new int[]{1}}`、`Object[] b = {new int[]{1}}`，`Arrays.equals(a, b)` 是 `false`——内层数组用的是 `equals`，也就是比引用。要递归比到底，用 {{Jref java.util.Arrays#deepEquals}}。
+- **`double[]` / `float[]` 的相等规则跟着包装类的 `equals` 走**：`NaN` 与 `NaN` 视为相等，`0.0` 与 `-0.0` 视为**不**相等。这和 `==` 运算符的规则正好相反（`0.0 == -0.0` 是 `true`，`NaN == NaN` 是 `false`）。
 
 ## 参数
 
@@ -24,7 +31,7 @@ public static boolean equals(boolean[] array, boolean[] otherArray)
 
 ## 返回值
 
-`true` 表示两个数组**内容和顺序完全一致**；否则 `false`。判定顺序是：先看是否同一个引用，再看是否有一个为 `null`，再比长度，最后逐个元素比。
+返回 `true` 或 `false`：`true` 表示两个数组**内容和顺序完全一致**，否则 `false`。8 个基本类型重载与 `equals(Object[], Object[])` 的返回值规则相同；判定顺序是：先看是否同一个引用，再看是否有一个为 `null`，再比长度，最后逐个元素比。
 
 | 情况 | 结果 |
 |---|---|
@@ -34,11 +41,6 @@ public static boolean equals(boolean[] array, boolean[] otherArray)
 | 长度不同 | `false`（不需要比较元素） |
 | 元素顺序不同 | `false` |
 | 内容与顺序都相同 | `true` |
-
-两条容易踩的边界：
-
-- **对象数组只比一层**。`Object[] a = {new int[]{1}}`、`Object[] b = {new int[]{1}}`，`Arrays.equals(a, b)` 是 `false`——内层数组用的是 `equals`，也就是比引用。要递归比到底，用 {{Jref java.util.Arrays#deepEquals}}。
-- **`double[]` / `float[]` 的相等规则跟着包装类的 `equals` 走**：`NaN` 与 `NaN` 视为相等，`0.0` 与 `-0.0` 视为**不**相等。这和 `==` 运算符的规则正好相反（`0.0 == -0.0` 是 `true`，`NaN == NaN` 是 `false`）。
 
 ## 示例
 

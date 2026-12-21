@@ -5,11 +5,13 @@ compat: java.util.EventObject#getSource
 
 # getSource()
 
-返回事件最初发生的对象（事件源），也就是构造 `EventObject` 时传入的那个 `source`。
-
 ```java
 public Object getSource()
 ```
+
+## 描述
+
+返回事件最初发生的对象（事件源），也就是构造 `EventObject` 时传入的那个 `source`。
 
 事件源的类型声明为 `Object`，因为内置类库和自定义事件可能由任何对象触发；调用方通常按自己所知的事件类型把它强转回具体的源对象。
 

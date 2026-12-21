@@ -5,11 +5,13 @@ compat: java.util.Set#containsAll
 
 # containsAll()
 
-如果这个 set 包含指定集合中的所有元素，返回 `true`。如果指定集合本身也是一个 set，那么这个方法在判断前者是不是后者的**子集**。
-
 ```java
 public abstract boolean containsAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+如果这个 set 包含指定集合中的所有元素，返回 `true`。如果指定集合本身也是一个 set，那么这个方法在判断前者是不是后者的**子集**。
 
 ## 参数
 

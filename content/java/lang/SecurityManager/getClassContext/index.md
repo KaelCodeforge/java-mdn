@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#getClassContext
 
 # getClassContext()
 
-`SecurityManager.getClassContext` 把当前执行栈返回为一个由各个栈帧所属类组成的数组。它是 `protected` 方法，安全检查管理器子类可以据此直接遍历调用链，自己决定要看哪些栈帧。
-
 ```java
 protected Class[] getClassContext()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.getClassContext` 把当前执行栈返回为一个由各个栈帧所属类组成的数组。它是 `protected` 方法，安全检查管理器子类可以据此直接遍历调用链，自己决定要看哪些栈帧。
 
 数组长度等于执行栈上的方法数：下标 `0` 是**当前正在执行的方法**所属的类，下标 `1` 是它的调用者所属的类，依此类推直到栈底。它只做栈快照，不检查权限；子类通常在重写某个 `check` 方法时调用它来查看调用方。
 

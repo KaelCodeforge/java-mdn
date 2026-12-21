@@ -5,13 +5,15 @@ compat: java.util.function.DoublePredicate#test
 
 # test()
 
-判断给定的 `double` 值是否满足本判断条件。
-
-`test` 是 `DoublePredicate` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> value > 0.0` 就是在实现这个方法。
-
 ```java
 public abstract boolean test(double value)
 ```
+
+## 描述
+
+判断给定的 `double` 值是否满足本判断条件。
+
+`test` 是 `DoublePredicate` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> value > 0.0` 就是在实现这个方法。
 
 ## 参数
 

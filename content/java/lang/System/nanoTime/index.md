@@ -5,11 +5,13 @@ compat: java.lang.System#nanoTime
 
 # nanoTime()
 
-`System` 的 **`nanoTime()`** 返回当前正在运行的 Java 虚拟机高分辨率时间源的当前值，单位为纳秒。
-
 ```java
 public static long nanoTime()
 ```
+
+## 描述
+
+`System` 的 **`nanoTime()`** 返回当前正在运行的 Java 虚拟机高分辨率时间源的当前值，单位为纳秒。
 
 这个方法**只能用于测量流逝的时间**，与任何其他系统时间或墙上时间（wall-clock time）概念无关。返回值表示从某个固定但任意的起点（origin）起经过的纳秒数；这个起点甚至可能在将来，因此返回值可能为负数。在同一个 Java 虚拟机实例内，这个方法的所有调用都使用同一个起点；其他虚拟机实例很可能使用不同的起点。
 

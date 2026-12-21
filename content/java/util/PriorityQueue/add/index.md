@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#add
 
 # add()
 
-`PriorityQueue` 的 **`add`** 把指定元素插入优先队列，插入后队列仍保持堆序；它等价于 `offer`，成功时返回 `true`。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`add`** 把指定元素插入优先队列，插入后队列仍保持堆序；它等价于 `offer`，成功时返回 `true`。
 
 优先队列不限制容量，所以只要插入合法元素就一定能成功；`add` 的实现就是直接调用 `offer`。元素会按队列当前的顺序（自然顺序或构造时传入的 `Comparator`）放到合适的位置，使队首始终是最小元素。
 

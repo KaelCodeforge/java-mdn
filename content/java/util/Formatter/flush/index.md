@@ -5,11 +5,13 @@ compat: java.util.Formatter#flush
 
 # flush()
 
-刷新这个 `Formatter`。如果输出目标实现了 `java.io.Flushable` 接口，会调用它的 `flush` 方法，把目标里缓冲的输出写到下层流。
-
 ```java
 public void flush()
 ```
+
+## 描述
+
+刷新这个 `Formatter`。如果输出目标实现了 `java.io.Flushable` 接口，会调用它的 `flush` 方法，把目标里缓冲的输出写到下层流。
 
 `Formatter` 本身不保存待输出的缓冲区，它只负责转调目标的 `flush`：目标不是 `Flushable` 时（例如 `StringBuilder`）这个方法什么也不做，也不会报错；目标抛出 `IOException` 时异常被记录下来，之后可以通过 {{Jref java.util.Formatter#ioException}} 读取。`flush` 不会关闭 `Formatter`。
 

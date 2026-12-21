@@ -5,11 +5,13 @@ compat: java.lang.Short#BYTES
 
 # BYTES
 
-`Short` 的 **`BYTES`** 常量表示一个 `short` 值在二进制补码形式下占用的字节数，值为 `2`（等于 `Short.SIZE / Byte.SIZE`）。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`Short` 的 **`BYTES`** 常量表示一个 `short` 值在二进制补码形式下占用的字节数，值为 `2`（等于 `Short.SIZE / Byte.SIZE`）。
 
 ## 字段值
 

@@ -5,12 +5,14 @@ compat: java.lang.Double#constructors
 
 # Double(...)
 
-`Double` 的两个构造器都用于**新建**一个包装对象：`Double(double)` 直接包装一个原始 `double` 值；`Double(String)` 先按 `Double.valueOf(String)` 的规则把字符串解析成 `double`，再包装结果。日常装箱更推荐静态工厂 `Double.valueOf`，本类不需要每次新建实例。
-
 ```java
 public Double(String string)
 public Double(double value)
 ```
+
+## 描述
+
+`Double` 的两个构造器都用于**新建**一个包装对象：`Double(double)` 直接包装一个原始 `double` 值；`Double(String)` 先按 `Double.valueOf(String)` 的规则把字符串解析成 `double`，再包装结果。日常装箱更推荐静态工厂 `Double.valueOf`，本类不需要每次新建实例。
 
 `Double(String)` 解析字符串的规则与 `Double.parseDouble` / `Double.valueOf(String)` 一致：忽略首尾空白，接受可选正负号、`NaN`、`Infinity`、十进制或十六进制浮点字面量，以及整数形式的字符串；末尾的 `f` / `d` 类型后缀不影响结果。字符串为 `null` 时抛 `NullPointerException`。
 

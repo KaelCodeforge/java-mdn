@@ -5,15 +5,19 @@ compat: java.util.TimeZone#clone
 
 # clone()
 
-`TimeZone` 的 **`clone`** 返回当前时区对象的一份副本：ID、原始偏移和夏令时规则都与原对象相同，但两者是相互独立的对象，修改副本不会影响原对象。
-
 ```java
 public Object clone()
 ```
 
+## 描述
+
+`TimeZone` 的 **`clone`** 返回当前时区对象的一份副本：ID、原始偏移和夏令时规则都与原对象相同，但两者是相互独立的对象，修改副本不会影响原对象。
+
+由于 `TimeZone` 可变（{{Jref java.util.TimeZone#setID}}、{{Jref java.util.TimeZone#setRawOffset}}），想安全地改一个共享的时区对象时应先调用它。
+
 ## 返回值
 
-返回类型声明为 `Object`，实际是 `TimeZone` 的浅拷贝（使用时通常强转为 `TimeZone`）。副本与原对象内容一致，但引用不同。由于 `TimeZone` 可变（{{Jref java.util.TimeZone#setID}}、{{Jref java.util.TimeZone#setRawOffset}}），想安全地改一个共享的时区对象时应先调用它。
+返回类型声明为 `Object`，实际是 `TimeZone` 的浅拷贝（使用时通常强转为 `TimeZone`）。副本与原对象内容一致，但引用不同。
 
 ## 示例
 

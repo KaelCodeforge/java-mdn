@@ -5,11 +5,13 @@ compat: java.util.Date#parse
 
 # parse()
 
-`Date.parse(String)` 尝试把字符串 `s` 解释为日期和时间。如果成功，返回的时刻用距离 epoch（1970 年 1 月 1 日 00:00:00 GMT）的毫秒数表示；如果失败，抛出 `IllegalArgumentException`。
-
 ```java
 public static long parse(String string)
 ```
+
+## 描述
+
+`Date.parse(String)` 尝试把字符串 `s` 解释为日期和时间。如果成功，返回的时刻用距离 epoch（1970 年 1 月 1 日 00:00:00 GMT）的毫秒数表示；如果失败，抛出 `IllegalArgumentException`。
 
 它接受多种语法，特别是能识别 IETF 标准日期格式 `"Sat, 12 Aug 1995 13:30:00 GMT"`。它也能识别美国本土的时区缩写（`EST`、`PST` 等），但一般使用建议写时区偏移，例如 `"Sat, 12 Aug 1995 13:30:00 GMT+0430"`。如果字符串没有指定时区，则按**本地时区**解释。`GMT` 与 `UTC` 视为等价。
 

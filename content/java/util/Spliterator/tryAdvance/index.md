@@ -5,11 +5,13 @@ compat: java.util.Spliterator#tryAdvance
 
 # tryAdvance()
 
-`Spliterator` 的 **`tryAdvance`** 尝试处理下一个剩余元素：如果还有剩余元素，就对它执行给定的 `action` 并返回 `true`；否则什么也不做并返回 `false`。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，处理的是相遇顺序中的下一个元素。
-
 ```java
 public abstract boolean tryAdvance(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Spliterator` 的 **`tryAdvance`** 尝试处理下一个剩余元素：如果还有剩余元素，就对它执行给定的 `action` 并返回 `true`；否则什么也不做并返回 `false`。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，处理的是相遇顺序中的下一个元素。
 
 它是逐个遍历元素的基本原语：把 `hasNext()` 与 `next()` 合并成一次调用，既减少每个元素的调用开销，也避免了两个方法分开时固有的竞态。`action` 抛出的异常会原样传给调用方。
 

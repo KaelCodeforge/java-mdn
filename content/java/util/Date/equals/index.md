@@ -5,11 +5,13 @@ compat: java.util.Date#equals
 
 # equals()
 
-`Date` 的 **`equals(Object)`** 比较两个日期是否相等。当且仅当参数不为 `null`、是一个 `Date` 对象，并且表示的瞬间与本对象相同（精确到毫秒）时返回 `true`。也就是说，两个 `Date` 相等当且仅当二者的 `getTime()` 返回相同的 `long` 值。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Date` 的 **`equals(Object)`** 比较两个日期是否相等。当且仅当参数不为 `null`、是一个 `Date` 对象，并且表示的瞬间与本对象相同（精确到毫秒）时返回 `true`。也就是说，两个 `Date` 相等当且仅当二者的 `getTime()` 返回相同的 `long` 值。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Byte#MAX_VALUE
 
 # MAX_VALUE
 
-`Byte` 的静态常量 **`MAX_VALUE`** 表示 `byte` 类型能表示的最大值，即 2<sup>7</sup> - 1，值为 `127`。
-
 ```java
 public static final byte MAX_VALUE
 ```
+
+## 描述
+
+`Byte` 的静态常量 **`MAX_VALUE`** 表示 `byte` 类型能表示的最大值，即 2<sup>7</sup> - 1，值为 `127`。
 
 ## 字段值
 

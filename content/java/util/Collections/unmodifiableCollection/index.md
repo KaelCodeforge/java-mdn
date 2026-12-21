@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableCollection
 
 # unmodifiableCollection()
 
-`Collections.unmodifiableCollection` 返回指定集合的**不可修改视图**。它让模块可以把内部集合以“只读”的方式交给调用方：视图上的查询操作会直接读到底层集合，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static Collection<T> unmodifiableCollection(java.util.Collection<? extends T> collection)
 ```
+
+## 描述
+
+`Collections.unmodifiableCollection` 返回指定集合的**不可修改视图**。它让模块可以把内部集合以“只读”的方式交给调用方：视图上的查询操作会直接读到底层集合，而任何修改视图的尝试，无论直接调用还是通过迭代器，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层集合做的修改，会反映在返回的集合上；反之，视图禁止一切写入。要真正冻结一份数据，调用后就不要保留原集合的可变引用。
 

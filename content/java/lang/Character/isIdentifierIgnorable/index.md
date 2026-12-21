@@ -5,12 +5,14 @@ compat: java.lang.Character#isIdentifierIgnorable
 
 # isIdentifierIgnorable()
 
-判断指定字符在 Java 标识符或 Unicode 标识符中是否应被视为可忽略字符。以下 Unicode 字符在两类标识符中可忽略：非空白的 ISO 控制字符（`\u0000` 到 `\u0008`、`\u000E` 到 `\u001B`、`\u007F` 到 `\u009F`），以及所有一般类别为 `FORMAT` 的字符。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isIdentifierIgnorable(char character)
 public static boolean isIdentifierIgnorable(int codePoint)
 ```
+
+## 描述
+
+判断指定字符在 Java 标识符或 Unicode 标识符中是否应被视为可忽略字符。以下 Unicode 字符在两类标识符中可忽略：非空白的 ISO 控制字符（`\u0000` 到 `\u0008`、`\u000E` 到 `\u001B`、`\u007F` 到 `\u009F`），以及所有一般类别为 `FORMAT` 的字符。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

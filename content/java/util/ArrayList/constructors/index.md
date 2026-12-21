@@ -5,22 +5,15 @@ compat: java.util.ArrayList#constructors
 
 # ArrayList(...)
 
-`ArrayList` 的 **三个构造器** 决定「起步时的容量从哪来」。它们都只准备一个空壳，一个元素都不放。
-
 ```java
 public ArrayList()
 public ArrayList(java.util.Collection<? extends E> collection)
 public ArrayList(int initialCapacity)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>collection</code></dt>
-<dd>照抄的来源集合。元素按对方迭代器给出的顺序放进新列表，两个列表此后各管各的，改一个不影响另一个。</dd>
-<dt><code>initialCapacity</code></dt>
-<dd>初始容量，不是初始长度。它决定底层数组一开始多长，跟 <code>size()</code> 无关。</dd>
-</dl>
+`ArrayList` 的 **三个构造器** 决定「起步时的容量从哪来」。它们都只准备一个空壳，一个元素都不放。
 
 三个重载怎么选：
 
@@ -31,6 +24,15 @@ public ArrayList(int initialCapacity)
 | `new ArrayList<>(other)` | 长度 `other.size()` 的数组，元素直接拷进来 | 把长度固定的列表变成可变的 |
 
 `new ArrayList<>(16)` 之后 `size()` 是 **0** 而不是 16——容量只是「预留了这么多格子」。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>collection</code></dt>
+<dd>照抄的来源集合。元素按对方迭代器给出的顺序放进新列表，两个列表此后各管各的，改一个不影响另一个。</dd>
+<dt><code>initialCapacity</code></dt>
+<dd>初始容量，不是初始长度。它决定底层数组一开始多长，跟 <code>size()</code> 无关。</dd>
+</dl>
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.TypeNotPresentException#typeName
 
 # typeName()
 
-返回找不到定义的那个类型的全限定名，也就是构造异常时传入的 `typeName`。
-
 ```java
 public String typeName()
 ```
+
+## 描述
+
+返回找不到定义的那个类型的全限定名，也就是构造异常时传入的 `typeName`。
 
 ## 返回值
 

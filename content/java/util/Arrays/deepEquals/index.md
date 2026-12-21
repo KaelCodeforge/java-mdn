@@ -5,11 +5,17 @@ compat: java.util.Arrays#deepEquals
 
 # deepEquals()
 
-`Arrays` 的 **`deepEquals`** 递归比较两个 `Object[]`：元素本身又是数组时，继续往里比，直到每层都是「真值」为止。{{Jref java.util.Arrays#equals}} 只比一层，遇到二维数组就会给出「错误」的 `false`。
-
 ```java
 public static boolean deepEquals(Object[] array, Object[] otherArray)
 ```
+
+## 描述
+
+`Arrays` 的 **`deepEquals`** 递归比较两个 `Object[]`：元素本身又是数组时，继续往里比，直到每层都是「真值」为止。{{Jref java.util.Arrays#equals}} 只比一层，遇到二维数组就会给出「错误」的 `false`。
+
+「运行时类型相同」是递归的前提：`Object[] a = {new int[]{1}}` 和 `Object[] b = {new long[]{1}}`，内层内容看似一样，类型不同，直接按对象 `equals` 比，结果是 `false`。
+
+对象数组里混着非数组元素时，比较退化为 `equals`，所以给自定义类型配好 `equals` / `hashCode` 之后，`deepEquals` 才能给出正确结果——它自己不发明比较规则。
 
 ## 参数
 
@@ -29,10 +35,6 @@ public static boolean deepEquals(Object[] array, Object[] otherArray)
 | 二维内容相同的 `int[][]` | `true`（`Arrays.equals` 会给 `false`） |
 | 内层长度不同 | `false` |
 | 元素用 `equals` 不相等 | `false` |
-
-「运行时类型相同」是递归的前提：`Object[] a = {new int[]{1}}` 和 `Object[] b = {new long[]{1}}`，内层内容看似一样，类型不同，直接按对象 `equals` 比，结果是 `false`。
-
-对象数组里混着非数组元素时，比较退化为 `equals`，所以给自定义类型配好 `equals` / `hashCode` 之后，`deepEquals` 才能给出正确结果——它自己不发明比较规则。
 
 ## 示例
 

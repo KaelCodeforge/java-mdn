@@ -5,15 +5,13 @@ compat: java.lang.String#isEmpty
 
 # isEmpty()
 
-`String` 的 **`isEmpty()`** 方法判断字符串是不是空串：当且仅当长度为 0 时返回 `true`。
-
 ```java
 public boolean isEmpty()
 ```
 
-## 返回值
+## 描述
 
-长度为 0 返回 `true`，否则返回 `false`。语义严格等于 `length() == 0`；无参数，不抛异常。
+`String` 的 **`isEmpty()`** 方法判断字符串是不是空串：当且仅当长度为 0 时返回 `true`。
 
 这是最省事的「有没有内容」判空方式，比 `s.length() == 0` 更表意，性能一样（都是一次长度比较）。
 
@@ -23,6 +21,10 @@ public boolean isEmpty()
 - **不能对 `null` 调用**。「没传值」和「传了空串」是两件事，`s == null` 要先判，否则 `isEmpty()` 会抛 `NullPointerException`。常见写法是 `s == null || s.isEmpty()`。
 - **返回值是布尔，不是长度**。想知道具体长度用 {{Jref java.lang.String#length}}。
 - **`String.isEmpty()` 与集合的 `isEmpty()` 同名同义**，但二者没有继承关系，只是约定一致。
+
+## 返回值
+
+长度为 0 返回 `true`，否则返回 `false`。语义严格等于 `length() == 0`；无参数，不抛异常。
 
 ## 示例
 

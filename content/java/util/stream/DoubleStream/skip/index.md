@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#skip
 
 # skip()
 
-`DoubleStream` 的 **`skip`** 返回丢弃原流前 `count` 个元素之后剩余元素组成的新流；如果原流元素不足 `count` 个，则返回空流。
-
 ```java
 public abstract DoubleStream skip(long count)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`skip`** 返回丢弃原流前 `count` 个元素之后剩余元素组成的新流；如果原流元素不足 `count` 个，则返回空流。
 
 这是一个**有状态的中间操作**（stateful intermediate operation）：为了知道该从哪里开始，它需要记住已经跳过了多少个元素。在顺序流水线上通常很廉价；在有序并行流水线上，尤其是 `count` 很大时可能相当昂贵，因为必须跳过的是遇到顺序中的**前 n 个**元素。如果不要求保持顺序，可以先去掉顺序约束。
 

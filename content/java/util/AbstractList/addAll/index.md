@@ -5,11 +5,13 @@ compat: java.util.AbstractList#addAll
 
 # addAll()
 
-`addAll(int, Collection)` 把指定集合中的所有元素插入到本列表的指定位置（从 `index` 开始，保持集合的迭代顺序）。`AbstractList` 的默认实现先检查索引范围，然后遍历集合，逐个调用 `add(index++, e)` 插入；很多实现会重写它以提升效率。注意：除非重写了 `add(int, E)`，默认实现会抛 `UnsupportedOperationException`。
-
 ```java
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`addAll(int, Collection)` 把指定集合中的所有元素插入到本列表的指定位置（从 `index` 开始，保持集合的迭代顺序）。`AbstractList` 的默认实现先检查索引范围，然后遍历集合，逐个调用 `add(index++, e)` 插入；很多实现会重写它以提升效率。注意：除非重写了 `add(int, E)`，默认实现会抛 `UnsupportedOperationException`。
 
 ## 参数
 

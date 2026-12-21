@@ -5,12 +5,22 @@ compat: java.lang.Float#valueOf
 
 # valueOf()
 
-`Float` 的静态方法 **`valueOf`** 把字符串解析或把原始 `float` 装箱成 `Float` 对象：一个重载接收 `String`，另一个重载接收 `float`。
-
 ```java
 public static Float valueOf(String string)
 public static Float valueOf(float value)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`valueOf`** 把字符串解析或把原始 `float` 装箱成 `Float` 对象：一个重载接收 `String`，另一个重载接收 `float`。
+
+### valueOf(String)
+
+返回持有字符串所表示数值的 `Float` 对象，解析规则与 `parseFloat` 相同：去掉首尾空白；接受 `NaN`、`Infinity`、十进制浮点字面量、十六进制浮点字面量、带符号整数；`f`/`d` 类型后缀不影响结果；数字间不接受下划线；按就近舍入转换并保留零的符号；过大舍入为无穷大，过小舍入为零。
+
+### valueOf(float)
+
+返回表示 `value` 的 `Float` 实例，与 `new Float(value)` 的值相等。不需要新实例时优先用它而不是构造器，实现可能缓存常用值，从而有更好的空间和时间性能；不要依赖两次调用返回同一对象引用。
 
 ## 参数
 
@@ -23,8 +33,8 @@ public static Float valueOf(float value)
 
 ## 返回值
 
-- `valueOf(String)` 返回持有字符串所表示数值的 `Float` 对象，解析规则与 `parseFloat` 相同：去掉首尾空白；接受 `NaN`、`Infinity`、十进制浮点字面量、十六进制浮点字面量、带符号整数；`f`/`d` 类型后缀不影响结果；数字间不接受下划线；按就近舍入转换并保留零的符号；过大舍入为无穷大，过小舍入为零。
-- `valueOf(float)` 返回表示 `value` 的 `Float` 实例，与 `new Float(value)` 的值相等。不需要新实例时优先用它而不是构造器，实现可能缓存常用值，从而有更好的空间和时间性能；不要依赖两次调用返回同一对象引用。
+- `valueOf(String)`：返回持有字符串所表示数值的 `Float` 对象。
+- `valueOf(float)`：返回表示 `value` 的 `Float` 实例，与 `new Float(value)` 的值相等。
 
 ## 异常
 

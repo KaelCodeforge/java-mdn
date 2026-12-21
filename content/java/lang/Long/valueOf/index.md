@@ -5,13 +5,15 @@ compat: java.lang.Long#valueOf
 
 # valueOf()
 
-返回表示给定值的 `Long` 对象，共 3 个重载：两个把字符串解析后装箱，一个把 `long` 装箱。
-
 ```java
 public static Long valueOf(String string)
 public static Long valueOf(String string, int radix)
 public static Long valueOf(long value)
 ```
+
+## 描述
+
+返回表示给定值的 `Long` 对象，共 3 个重载：两个把字符串解析后装箱，一个把 `long` 装箱。
 
 两个字符串重载都是按**有符号** `long` 解析：单参版等价于 `new Long(Long.parseLong(string))`，双参版等价于 `new Long(Long.parseLong(string, radix))`，解析规则和异常与 `parseLong` 完全一致。`valueOf(long)` 是装箱的推荐入口：不需要新实例时应当优先于构造器 `new Long(long)`，因为它会缓存常用值，空间和时间性能都更好。
 

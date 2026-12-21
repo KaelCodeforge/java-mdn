@@ -5,11 +5,15 @@ compat: java.util.function.Consumer#andThen
 
 # andThen()
 
-返回一个组合的 `Consumer`：先执行当前操作，再把同一个参数交给传入的 `Consumer` 执行。
-
 ```java
 public Consumer<T> andThen(java.util.function.Consumer<? super T> consumer)
 ```
+
+## 描述
+
+返回一个组合的 `Consumer`：先执行当前操作，再把同一个参数交给传入的 `Consumer` 执行。对参数 `value` 调用组合对象的 `accept` 时，先执行 `this.accept(value)`，再执行 `consumer.accept(value)`，两次拿到的是同一个参数。
+
+求值时任一操作抛出的异常都会原样传给组合对象的调用方；如果当前操作抛了异常，传入的 `consumer` 不会被执行。可以连续调用 `andThen` 把多个操作串成一条链，例如 `first.andThen(second).andThen(third)`，执行顺序与书写顺序一致。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public Consumer<T> andThen(java.util.function.Consumer<? super T> consumer)
 
 ## 返回值
 
-返回一个**新的** `Consumer<T>`，当前对象和传入的 `consumer` 本身都不受影响。对参数 `value` 调用组合对象的 `accept` 时，先执行 `this.accept(value)`，再执行 `consumer.accept(value)`，两次拿到的是同一个参数。
-
-求值时任一操作抛出的异常都会原样传给组合对象的调用方；如果当前操作抛了异常，传入的 `consumer` 不会被执行。可以连续调用 `andThen` 把多个操作串成一条链，例如 `first.andThen(second).andThen(third)`，执行顺序与书写顺序一致。
+返回一个**新的** `Consumer<T>`，当前对象和传入的 `consumer` 本身都不受影响。
 
 ## 异常
 

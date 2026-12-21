@@ -5,11 +5,13 @@ compat: java.util.HashMap#containsValue
 
 # containsValue()
 
-`HashMap` 的 **`containsValue`** 判断这个 map 是否把一个或多个键映射到了指定值；是则返回 `true`，否则返回 `false`。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+`HashMap` 的 **`containsValue`** 判断这个 map 是否把一个或多个键映射到了指定值；是则返回 `true`，否则返回 `false`。
 
 比较使用 `equals`：只要 map 中存在某个条目的值与 `value` 相等（`null` 值与 `null` 视为相等），就返回 `true`。`HashMap` 允许 `null` 值，所以 `containsValue(null)` 是合法的，用来检查是否有某个键映射到了 `null`。
 

@@ -5,11 +5,13 @@ compat: java.util.Spliterator#hasCharacteristics
 
 # hasCharacteristics()
 
-`Spliterator` 的 **`hasCharacteristics`** 检查这个 Spliterator 的 `characteristics()` 是否**包含全部**给定特征：全部存在返回 `true`，否则返回 `false`。
-
 ```java
 public boolean hasCharacteristics(int characteristics)
 ```
+
+## 描述
+
+`Spliterator` 的 **`hasCharacteristics`** 检查这个 Spliterator 的 `characteristics()` 是否**包含全部**给定特征：全部存在返回 `true`，否则返回 `false`。
 
 默认实现按位与判断：`(characteristics() & characteristics) == characteristics`。参数是特征常量的按位或组合，比如同时要求有序且大小已知就传 `Spliterator.ORDERED | Spliterator.SIZED`；只要其中有一个不存在就返回 `false`。
 

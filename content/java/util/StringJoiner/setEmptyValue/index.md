@@ -5,11 +5,13 @@ compat: java.util.StringJoiner#setEmptyValue
 
 # setEmptyValue()
 
-`StringJoiner.setEmptyValue(CharSequence)` 设定在没有添加任何元素（即为空）时，字符串表示所使用的文本。
-
 ```java
 public StringJoiner setEmptyValue(CharSequence emptyValue)
 ```
+
+## 描述
+
+`StringJoiner.setEmptyValue(CharSequence)` 设定在没有添加任何元素（即为空）时，字符串表示所使用的文本。
 
 内部会保存 `emptyValue` 的副本。需要注意：只要调用过一次 `add`，`StringJoiner` 就不再被视为空，即使添加的元素是空字符串 `""`，此时也不会再返回 `emptyValue`。
 

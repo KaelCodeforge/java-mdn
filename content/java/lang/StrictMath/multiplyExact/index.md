@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#multiplyExact
 
 # multiplyExact()
 
-`StrictMath` 的 **`multiplyExact`** 返回两个参数的乘积，如果结果超出 `int` 或 `long` 的表示范围就抛出 `ArithmeticException`，而不是静默回绕。
-
 ```java
 public static int multiplyExact(int value, int other)
 public static long multiplyExact(long value, long other)
 ```
+
+## 描述
+
+`StrictMath` 的 **`multiplyExact`** 返回两个参数的乘积，如果结果超出 `int` 或 `long` 的表示范围就抛出 `ArithmeticException`，而不是静默回绕。
 
 普通的 `value * other` 溢出后会按二进制补码回绕成一个错误但“看似正常”的数，事后很难发现；需要保证算术结果正确时用 `multiplyExact`，让溢出立刻以异常暴露。
 

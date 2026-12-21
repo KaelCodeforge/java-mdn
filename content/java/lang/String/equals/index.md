@@ -5,11 +5,22 @@ compat: java.lang.String#equals
 
 # equals()
 
-`String` 的 **`equals()`** 方法比较本字符串与指定对象的**内容**是否完全相同：大小写敏感，逐字符一致才返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`String` 的 **`equals()`** 方法比较本字符串与指定对象的**内容**是否完全相同：大小写敏感，逐字符一致才返回 `true`。
+
+`equals` 与 `==` 是两件事：`==` 比较引用地址，两个内容一样的字符串只要不是同一个对象就是 `false`；`equals` 比较字符序列。**字符串比较永远用 `equals`**，唯一例外是你确实想问「是不是同一个对象」（比如判断有没有走字符串池）。
+
+几个容易踩的点：
+
+- **大小写敏感**。`"abc".equals("ABC")` 是 `false`，忽略大小写用 {{Jref java.lang.String#equalsIgnoreCase}}。
+- **参数类型是 `Object`**。可以拿任意对象来比，非字符串不会抛 `ClassCastException`，直接 `false`。
+- **不要用 `equals` 排序**。需要比大小（放进 `TreeMap`、排序）用 {{Jref java.lang.String#compareTo}}，它返回差值而不是布尔。
+- **和 `hashCode` 的约定**。重写 `equals` 就必须重写 `hashCode`，`String` 是标准示范：内容相同的两个实例哈希值一定相同，所以能安全地当 `HashMap` 的键。
 
 ## 参数
 
@@ -21,15 +32,6 @@ public boolean equals(Object object)
 ## 返回值
 
 内容完全相同返回 `true`，否则返回 `false`。方法不抛任何异常，任何参数都能安全传入。
-
-`equals` 与 `==` 是两件事：`==` 比较引用地址，两个内容一样的字符串只要不是同一个对象就是 `false`；`equals` 比较字符序列。**字符串比较永远用 `equals`**，唯一例外是你确实想问「是不是同一个对象」（比如判断有没有走字符串池）。
-
-几个容易踩的点：
-
-- **大小写敏感**。`"abc".equals("ABC")` 是 `false`，忽略大小写用 {{Jref java.lang.String#equalsIgnoreCase}}。
-- **参数类型是 `Object`**。可以拿任意对象来比，非字符串不会抛 `ClassCastException`，直接 `false`。
-- **不要用 `equals` 排序**。需要比大小（放进 `TreeMap`、排序）用 {{Jref java.lang.String#compareTo}}，它返回差值而不是布尔。
-- **和 `hashCode` 的约定**。重写 `equals` 就必须重写 `hashCode`，`String` 是标准示范：内容相同的两个实例哈希值一定相同，所以能安全地当 `HashMap` 的键。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.TreeMap#putAll
 
 # putAll()
 
-`TreeMap` 的 **`putAll(Map<? extends K, ? extends V> map)`** 把指定 map 里的全部映射复制到当前 map，效果等价于对来源中的每个映射调用一次 {{Jref java.util.TreeMap#put}}；当前 map 中与来源键重复的映射会被来源的值替换。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`TreeMap` 的 **`putAll(Map<? extends K, ? extends V> map)`** 把指定 map 里的全部映射复制到当前 map，效果等价于对来源中的每个映射调用一次 {{Jref java.util.TreeMap#put}}；当前 map 中与来源键重复的映射会被来源的值替换。
 
 ## 参数
 

@@ -5,13 +5,15 @@ compat: java.util.function.IntToDoubleFunction#applyAsDouble
 
 # applyAsDouble()
 
-对给定的 `int` 参数应用这个函数，返回 `double` 结果。
-
-`applyAsDouble` 是 `IntToDoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> v / 2.0` 就是在实现这个方法。
-
 ```java
 public abstract double applyAsDouble(int value)
 ```
+
+## 描述
+
+对给定的 `int` 参数应用这个函数，返回 `double` 结果。
+
+`applyAsDouble` 是 `IntToDoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> v / 2.0` 就是在实现这个方法。
 
 ## 参数
 

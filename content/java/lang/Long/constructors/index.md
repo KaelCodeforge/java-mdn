@@ -5,12 +5,16 @@ compat: java.lang.Long#constructors
 
 # Long(...)
 
-`Long` 的构造器重载组，两个重载都分配一个新的 `Long` 对象：`Long(long)` 直接包装给定的 `long` 值；`Long(String)` 把十进制字符串按 `parseLong(s, 10)` 的规则解析成 `long` 后包装。
-
 ```java
 public Long(String string)
 public Long(long value)
 ```
+
+## 描述
+
+`Long` 的构造器重载组，两个重载都分配一个新的 `Long` 对象：`Long(long)` 直接包装给定的 `long` 值；`Long(String)` 把十进制字符串按 `parseLong(s, 10)` 的规则解析成 `long` 后包装。
+
+构造器每次 `new` 都产生新对象，不走装箱缓存；只是想把基本类型装箱时优先用 `valueOf(long)` 或自动装箱，解析文本时也常直接用 `parseLong` 或 `valueOf(String)`。
 
 ## 参数
 
@@ -30,10 +34,6 @@ public Long(long value)
 | 情况 | 抛出的异常 |
 |---|---|
 | `string` 不包含可解析的 `long`（为空、含非数字字符、超出 `long` 范围等） | `NumberFormatException` |
-
-## 说明
-
-构造器每次 `new` 都产生新对象，不走装箱缓存；只是想把基本类型装箱时优先用 `valueOf(long)` 或自动装箱，解析文本时也常直接用 `parseLong` 或 `valueOf(String)`。
 
 ## 示例
 

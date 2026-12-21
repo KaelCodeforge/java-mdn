@@ -5,17 +5,19 @@ compat: java.util.stream.LongStream#summaryStatistics
 
 # summaryStatistics()
 
-`summaryStatistics` 返回一个 `LongSummaryStatistics`，汇总本流的个数、总和、最小值、最大值和平均值。它是终结操作，也是归约的特例，一次遍历即可得到多项统计值。
-
 ```java
 public abstract LongSummaryStatistics summaryStatistics()
 ```
 
+## 描述
+
+`summaryStatistics` 返回一个 `LongSummaryStatistics`，汇总本流的个数、总和、最小值、最大值和平均值。它是终结操作，也是归约的特例，一次遍历即可得到多项统计值。
+
+统计对象只在读取之前有效；它本身可以被当作 `LongConsumer` 使用，把其它元素合并进来（如 `accept`、`combine`）。
+
 ## 返回值
 
 返回 `LongSummaryStatistics`，可分别通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取。对空流，`count` 与 `sum` 为 0，`min` 为 `Long.MAX_VALUE`，`max` 为 `Long.MIN_VALUE`，`average` 为 0.0。
-
-统计对象只在读取之前有效；它本身可以被当作 `LongConsumer` 使用，把其它元素合并进来（如 `accept`、`combine`）。
 
 ## 示例
 

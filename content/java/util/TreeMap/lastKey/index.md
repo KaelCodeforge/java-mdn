@@ -5,11 +5,13 @@ compat: java.util.TreeMap#lastKey
 
 # lastKey()
 
-`TreeMap` 的 **`lastKey()`** 返回当前映射中**最大**的键，也就是按键的排序顺序排在最后的那一个。它只读不删，适合在已排序的键里取右端点。
-
 ```java
 public K lastKey()
 ```
+
+## 描述
+
+`TreeMap` 的 **`lastKey()`** 返回当前映射中**最大**的键，也就是按键的排序顺序排在最后的那一个。它只读不删，适合在已排序的键里取右端点。
 
 ## 返回值
 

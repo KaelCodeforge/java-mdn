@@ -5,17 +5,19 @@ compat: java.util.Vector#spliterator
 
 # spliterator()
 
-创建一个 **late-binding** 且 **fail-fast** 的 `Spliterator`，用于遍历此列表中的元素。
-
 ```java
 public Spliterator<E> spliterator()
 ```
 
-late-binding 指分割迭代器在首次开始遍历时才绑定到向量的当前内容，而不是在创建那一刻。它报告 `Spliterator.SIZED`、`Spliterator.SUBSIZED` 和 `Spliterator.ORDERED` 三个特征值：估计大小准确、可分割且分割后的子迭代器同样报告大小、遍历顺序就是向量下标顺序。继承实现类时应在文档里说明额外报告的特征值。
+## 描述
+
+创建一个 **late-binding** 且 **fail-fast** 的 `Spliterator`，用于遍历此列表中的元素。
+
+late-binding 指分割迭代器在首次开始遍历时才绑定到向量的当前内容，而不是在创建那一刻。它报告 `Spliterator.SIZED`、`Spliterator.SUBSIZED` 和 `Spliterator.ORDERED` 三个特征值：估计大小准确、可分割且分割后的子迭代器同样报告大小、遍历顺序就是向量下标顺序。继承实现类时应在文档里说明额外报告的特征值。`estimateSize()` 返回剩余元素数，`trySplit()` 尝试拆出一半交给并行任务（元素太少或无法拆分时返回 `null`），`tryAdvance` / `forEachRemaining` 消费元素。如果遍历期间向量被结构修改，会抛 `ConcurrentModificationException`。
 
 ## 返回值
 
-返回 `Spliterator<E>`，每次调用都会新建一个覆盖整个向量的分割迭代器。`estimateSize()` 返回剩余元素数，`trySplit()` 尝试拆出一半交给并行任务（元素太少或无法拆分时返回 `null`），`tryAdvance` / `forEachRemaining` 消费元素。如果遍历期间向量被结构修改，会抛 `ConcurrentModificationException`。
+返回 `Spliterator<E>`，每次调用都会新建一个覆盖整个向量的分割迭代器。
 
 ## 示例
 

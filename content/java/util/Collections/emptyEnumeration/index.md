@@ -5,11 +5,13 @@ compat: java.util.Collections#emptyEnumeration
 
 # emptyEnumeration()
 
-`Collections.emptyEnumeration` 返回一个**没有任何元素的枚举**（`Enumeration<T>`）。更准确地说：它的 `hasMoreElements()` 始终返回 `false`，`nextElement()` 始终抛 `NoSuchElementException`。实现允许（但不要求）多次调用返回同一个对象。
-
 ```java
 public static Enumeration<T> emptyEnumeration()
 ```
+
+## 描述
+
+`Collections.emptyEnumeration` 返回一个**没有任何元素的枚举**（`Enumeration<T>`）。更准确地说：它的 `hasMoreElements()` 始终返回 `false`，`nextElement()` 始终抛 `NoSuchElementException`。实现允许（但不要求）多次调用返回同一个对象。
 
 ## 返回值
 

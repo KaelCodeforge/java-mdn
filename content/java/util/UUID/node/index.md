@@ -5,11 +5,13 @@ compat: java.util.UUID#node
 
 # node()
 
-返回与此 UUID 关联的节点值。这个 48 位的节点值由 UUID 的 `node` 字段构造而来，该字段用于保存生成这个 UUID 的机器的 IEEE 802 地址，以保证空间上的唯一性。
-
 ```java
 public long node()
 ```
+
+## 描述
+
+返回与此 UUID 关联的节点值。这个 48 位的节点值由 UUID 的 `node` 字段构造而来，该字段用于保存生成这个 UUID 的机器的 IEEE 802 地址，以保证空间上的唯一性。
 
 节点值只在基于时间的 UUID（版本类型 1）中有意义。如果这个 UUID 不是基于时间的 UUID，这个方法会抛出 `UnsupportedOperationException`。
 

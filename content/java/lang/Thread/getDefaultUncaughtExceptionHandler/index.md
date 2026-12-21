@@ -5,11 +5,13 @@ compat: java.lang.Thread#getDefaultUncaughtExceptionHandler
 
 # getDefaultUncaughtExceptionHandler()
 
-`Thread` 的静态方法 **`getDefaultUncaughtExceptionHandler()`** 返回在线程因未捕获异常而突然终止时使用的**默认**未捕获异常处理器。
-
 ```java
 public static Thread.UncaughtExceptionHandler getDefaultUncaughtExceptionHandler()
 ```
+
+## 描述
+
+`Thread` 的静态方法 **`getDefaultUncaughtExceptionHandler()`** 返回在线程因未捕获异常而突然终止时使用的**默认**未捕获异常处理器。
 
 ## 返回值
 

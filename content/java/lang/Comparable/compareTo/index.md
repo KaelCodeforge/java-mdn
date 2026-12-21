@@ -5,11 +5,13 @@ compat: java.lang.Comparable#compareTo
 
 # compareTo()
 
-比较本对象与指定对象的顺序。当本对象小于、等于、大于指定对象时，分别返回负整数、零、正整数。
-
 ```java
 int compareTo(T other)
 ```
+
+## 描述
+
+比较本对象与指定对象的顺序。当本对象小于、等于、大于指定对象时，分别返回负整数、零、正整数。
 
 ## 参数
 

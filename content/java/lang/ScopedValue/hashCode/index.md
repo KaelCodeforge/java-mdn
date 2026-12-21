@@ -5,11 +5,13 @@ compat: java.lang.ScopedValue#hashCode
 
 # hashCode()
 
-返回该 `ScopedValue` 对象的哈希码。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回该 `ScopedValue` 对象的哈希码。
 
 ## 返回值
 
@@ -27,7 +29,6 @@ System.out.println("重复调用结果稳定 -> " + (h.hashCode() == h.hashCode(
 // => 重复调用结果稳定 -> true
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

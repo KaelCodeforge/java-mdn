@@ -5,11 +5,13 @@ compat: java.util.Hashtable#isEmpty
 
 # isEmpty()
 
-`Hashtable` 的 **`isEmpty()`** 方法测试此哈希表是否没有任何键映射到值，即条目数为零。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+`Hashtable` 的 **`isEmpty()`** 方法测试此哈希表是否没有任何键映射到值，即条目数为零。
 
 等价于判断 {{Jref java.util.Hashtable#size}} 是否返回 `0`；方法是同步的。
 

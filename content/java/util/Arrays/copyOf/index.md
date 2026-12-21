@@ -5,15 +5,23 @@ compat: java.util.Arrays#copyOf
 
 # copyOf()
 
-`Arrays` 的 **`copyOf`** 按指定的新长度复制数组：新长度比原来大就**补默认值**，比原来小就**截断**。它永远返回一个新数组，原数组不动。
-
 ```java
 public static int[] copyOf(int[] original, int newLength)
 public static <T> T[] copyOf(T[] original, int newLength)
 public static <T, U> T[] copyOf(U[] original, int newLength, Class<? extends T[]> newType)
 ```
 
+## 描述
+
+`Arrays` 的 **`copyOf`** 按指定的新长度复制数组：新长度比原来大就**补默认值**，比原来小就**截断**。它永远返回一个新数组，原数组不动。
+
 共 10 个重载：8 个基本类型（`int` / `long` / `short` / `char` / `byte` / `float` / `double` / `boolean`）各一个，加 `Object[]` 版和带目标类型的泛型版。
+
+- 基本类型重载（如 `copyOf(int[], int)`）：按新长度复制并补默认值或截断。
+- `copyOf(T[], int)`：复制 `T[]`，同样按新长度补默认值或截断。
+- `copyOf(U[], int, Class<? extends T[]>)`：用来改变数组的运行时类型。`String[]` 和 `Object[]` 是协变关系，但 `Object[]` 里装的仍是 `String` 时，只有用这个方法才能得到真正声明为 `Object[]` 的数组（`String[]` 直接赋给 `Object[]` 变量只是引用转换，运行时类型还是 `String[]`）。
+
+对象数组只复制**引用**，不复制元素本身：`String[]` 复制完两个数组指向同一批 `String` 对象。因为 `String` 不可变，这没问题；如果元素是可变对象，改一个数组里的元素会同时影响另一个。
 
 ## 参数
 
@@ -28,7 +36,11 @@ public static <T, U> T[] copyOf(U[] original, int newLength, Class<? extends T[]
 
 ## 返回值
 
-一个**新数组**，长度正好是 `newLength`：
+返回一个**新数组**，长度正好是 `newLength`：
+
+- `copyOf(int[], int)` 及各个基本类型重载：返回对应的基本类型数组。
+- `copyOf(T[], int)`：返回 `T[]`。
+- `copyOf(U[], int, Class<? extends T[]>)`：返回运行时类型为 `newType` 的 `T[]`。
 
 | 情况 | 新数组内容 |
 |---|---|
@@ -36,10 +48,6 @@ public static <T, U> T[] copyOf(U[] original, int newLength, Class<? extends T[]
 | `newLength == original.length` | 完整副本，内容一样但对象不同 |
 | `newLength < original.length` | 只留前 `newLength` 个，后面的丢掉 |
 | `newLength == 0` | 空数组，不是 `null` |
-
-对象数组只复制**引用**，不复制元素本身：`String[]` 复制完两个数组指向同一批 `String` 对象。因为 `String` 不可变，这没问题；如果元素是可变对象，改一个数组里的元素会同时影响另一个。
-
-第三个重载 `copyOf(U[], int, Class<? extends T[]>)` 用来改变数组的运行时类型。`String[]` 和 `Object[]` 是协变关系，但 `Object[]` 里装的仍是 `String` 时，只有用这个方法才能得到真正声明为 `Object[]` 的数组（`String[]` 直接赋给 `Object[]` 变量只是引用转换，运行时类型还是 `String[]`）。
 
 ## 示例
 

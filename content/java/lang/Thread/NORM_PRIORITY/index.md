@@ -5,11 +5,13 @@ compat: java.lang.Thread#NORM_PRIORITY
 
 # NORM_PRIORITY
 
-`Thread` 的 **`NORM_PRIORITY`** 常量表示分配给线程的默认优先级，值为 `5`。
-
 ```java
 public static final int NORM_PRIORITY
 ```
+
+## 描述
+
+`Thread` 的 **`NORM_PRIORITY`** 常量表示分配给线程的默认优先级，值为 `5`。
 
 ## 字段值
 

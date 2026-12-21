@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#clear
 
 # clear()
 
-删除 map 中的**全部映射**，调用返回后 map 为空。`AbstractMap` 的默认实现只有一句：调用 `entrySet().clear()`。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+删除 map 中的**全部映射**，调用返回后 map 为空。`AbstractMap` 的默认实现只有一句：调用 `entrySet().clear()`。
 
 因此它能否成功、会不会抛异常，完全取决于 `entrySet()` 返回的集合是否支持 `clear`。而 `entrySet()` 返回的往往是一个 `AbstractSet` 子类，其 `clear()` 又会通过迭代器的 `remove()` 逐个删除条目，所以也要求迭代器支持 `remove()`。
 

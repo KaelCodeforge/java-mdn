@@ -5,11 +5,13 @@ compat: java.util.Collection#addAll
 
 # addAll()
 
-把指定集合中的所有元素都添加进当前集合（可选操作）。如果在操作进行期间修改了参数集合，这次调用的行为是未定义的（因此把非空的当前集合自己作为参数传入时，行为同样未定义）。
-
 ```java
 public abstract boolean addAll(java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+把指定集合中的所有元素都添加进当前集合（可选操作）。如果在操作进行期间修改了参数集合，这次调用的行为是未定义的（因此把非空的当前集合自己作为参数传入时，行为同样未定义）。
 
 ## 参数
 

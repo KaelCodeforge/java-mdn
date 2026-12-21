@@ -5,13 +5,17 @@ compat: java.util.function.LongToIntFunction#applyAsInt
 
 # applyAsInt()
 
+```java
+public abstract int applyAsInt(long value)
+```
+
+## 描述
+
 对给定的 `long` 参数应用这个函数，返回 `int` 结果。
 
 `applyAsInt` 是 `LongToIntFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> (int) v` 就是在实现这个方法。
 
-```java
-public abstract int applyAsInt(long value)
-```
+若实现用 `(int) v` 直接窄化，只保留低 32 位：超出 `int` 范围的值静默截断而不抛异常（`4294967297L` 得到 `1`，`Long.MAX_VALUE` 得到 `-1`）；若需要范围检查，可在实现里用 `Math.toIntExact`，溢出时抛 `ArithmeticException`。接口不限制输入范围，实现里抛出的异常会原样传给调用方。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract int applyAsInt(long value)
 
 ## 返回值
 
-返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`），具体由实现决定。若实现用 `(int) v` 直接窄化，只保留低 32 位：超出 `int` 范围的值静默截断而不抛异常（`4294967297L` 得到 `1`，`Long.MAX_VALUE` 得到 `-1`）；若需要范围检查，可在实现里用 `Math.toIntExact`，溢出时抛 `ArithmeticException`。接口不限制输入范围，实现里抛出的异常会原样传给调用方。
+返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`），具体由实现决定。
 
 ## 示例
 

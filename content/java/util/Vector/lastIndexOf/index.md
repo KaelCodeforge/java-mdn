@@ -5,12 +5,14 @@ compat: java.util.Vector#lastIndexOf
 
 # lastIndexOf()
 
-从后往前查找指定元素，返回它最后一次出现的下标。
-
 ```java
 public int lastIndexOf(Object object)
 public int lastIndexOf(Object object, int index)
 ```
+
+## 描述
+
+从后往前查找指定元素，返回它最后一次出现的下标。
 
 两个重载都按“从高到低”的顺序检查下标，判断元素是否相等时用 `o == null ? get(i) == null : o.equals(get(i))`：参数为 `null` 时只匹配 `null` 元素，否则用 `equals` 比较。两参数重载从 `index` 开始向前搜索，只在 `i <= index` 的范围内找。
 

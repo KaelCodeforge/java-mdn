@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#peek
 
 # peek()
 
-`ArrayDeque` 的 **`peek`** 取出（但不移除）队列所代表的队头元素，也就是双端队列的第一个元素；队列为空时返回 `null`。它等价于 `peekFirst`。
-
 ```java
 public E peek()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`peek`** 取出（但不移除）队列所代表的队头元素，也就是双端队列的第一个元素；队列为空时返回 `null`。它等价于 `peekFirst`。
 
 与 `element`、`getFirst` 不同，`peek` 在空队列上不抛异常，而是用 `null` 表示「没有元素」。因为 `ArrayDeque` 禁止 `null` 元素，所以返回 `null` 可以无歧义地表示队列为空。
 

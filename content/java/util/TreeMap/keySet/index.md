@@ -5,11 +5,13 @@ compat: java.util.TreeMap#keySet
 
 # keySet()
 
-`TreeMap` 的 **`keySet`** 返回映射中所含键的 `Set` 视图：集合的迭代器按键的升序返回键。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+`TreeMap` 的 **`keySet`** 返回映射中所含键的 `Set` 视图：集合的迭代器按键的升序返回键。
 
 集合的 spliterator 是延迟绑定（late-binding）、快速失败（fail-fast）的，并且额外报告 `Spliterator.SORTED` 与 `Spliterator.ORDERED`，其遇到顺序为键的升序。如果树映射的比较器为 `null`，spliterator 的比较器也为 `null`；否则 spliterator 的比较器与树映射的比较器相同或施加相同的全序。
 

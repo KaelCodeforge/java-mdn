@@ -5,11 +5,13 @@ compat: java.util.ArrayList#clone
 
 # clone()
 
-`ArrayList` 的 **`clone`** 复制一份列表；**元素是浅拷贝**——新列表是另一个对象，但里面的元素引用和原来一样。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`ArrayList` 的 **`clone`** 复制一份列表；**元素是浅拷贝**——新列表是另一个对象，但里面的元素引用和原来一样。如果元素是可变对象且需要互不影响，得自己逐个复制元素（深拷贝）。
 
 因为返回类型是 `Object`，用它必须强转：
 
@@ -27,8 +29,6 @@ ArrayList<String> copy = (ArrayList<String>) original.clone();
 |---|---|
 | 往副本里 `add` / `remove` | 原列表**不受影响**（各自有独立的底层数组） |
 | 修改某个元素对象自身的字段 | 两个列表**都受影响**（同一个对象） |
-
-如果元素是可变对象且需要互不影响，得自己逐个复制元素（深拷贝）。
 
 ## 示例
 

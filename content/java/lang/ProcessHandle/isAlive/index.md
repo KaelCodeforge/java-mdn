@@ -5,17 +5,19 @@ compat: java.lang.ProcessHandle#isAlive
 
 # isAlive()
 
-`ProcessHandle` 的 **`isAlive`** 判断该 `ProcessHandle` 所代表的进程是否仍然存活。
-
 ```java
 public abstract boolean isAlive()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`isAlive`** 判断该 `ProcessHandle` 所代表的进程是否仍然存活。
+
+进程终止的判定与实现及操作系统相关；只要进程 ID 仍然有效，进程就被视为存活。进程可能在检查之后立刻终止，因此不要把返回值当作长期保证。
+
 ## 返回值
 
 返回 `boolean`：进程尚未终止时返回 `true`，否则返回 `false`。
-
-进程终止的判定与实现及操作系统相关；只要进程 ID 仍然有效，进程就被视为存活。进程可能在检查之后立刻终止，因此不要把返回值当作长期保证。
 
 ## 示例
 

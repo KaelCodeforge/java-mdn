@@ -5,11 +5,13 @@ compat: java.lang.System#setOut
 
 # setOut()
 
-`System` 的 **`setOut`** 把虚拟机的“标准”输出流 `System.out` 替换成指定的 `PrintStream`。之后所有 `System.out.println` 之类的输出都会进入新流，常用于捕获输出或把标准输出写进日志。
-
 ```java
 public static void setOut(java.io.PrintStream outputStream)
 ```
+
+## 描述
+
+`System` 的 **`setOut`** 把虚拟机的“标准”输出流 `System.out` 替换成指定的 `PrintStream`。之后所有 `System.out.println` 之类的输出都会进入新流，常用于捕获输出或把标准输出写进日志。
 
 重定向是**全局状态**：它改的是 `System.out` 指向的流，进程里任何使用 `System.out` 的代码都会受影响。替换前后最好保存原流，用完及时恢复。如果安装了安全管理器，调用前会先以 `RuntimePermission("setIO")` 检查权限。
 

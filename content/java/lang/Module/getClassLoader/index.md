@@ -5,11 +5,13 @@ compat: java.lang.Module#getClassLoader
 
 # getClassLoader()
 
-`Module` 的 **`getClassLoader()`** 返回这个模块的类加载器。
-
 ```java
 public ClassLoader getClassLoader()
 ```
+
+## 描述
+
+`Module` 的 **`getClassLoader()`** 返回这个模块的类加载器。
 
 命名模块在定义时绑定到某个类加载器；由引导类加载器加载的模块（例如 `java.base`）用 `null` 表示。未命名模块的类加载器就是它所属的那个 `ClassLoader`，即调用 `ClassLoader.getUnnamedModule()` 的那个加载器。
 

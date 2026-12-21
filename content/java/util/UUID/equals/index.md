@@ -5,11 +5,13 @@ compat: java.util.UUID#equals
 
 # equals()
 
-把此对象与指定对象比较是否相等。当且仅当参数不为 `null`、是一个 `UUID` 对象、具有相同的变体，并且与本 UUID 逐位包含相同的值时，结果才为 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+把此对象与指定对象比较是否相等。当且仅当参数不为 `null`、是一个 `UUID` 对象、具有相同的变体，并且与本 UUID 逐位包含相同的值时，结果才为 `true`。
 
 比较的是两个 64 位字段的原始位，与字符串形式的大小写无关，也不做任何宽松匹配（例如 `UUID` 对象与它的字符串表示永远不相等）。
 

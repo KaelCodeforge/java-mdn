@@ -5,13 +5,21 @@ compat: java.util.Objects#requireNonNull
 
 # requireNonNull()
 
-`Objects` 的 **`requireNonNull`** 是参数校验的一行写法：不是 `null` 就原样返回，是 `null` 就抛 `NullPointerException`（可以带上自定义消息）。
-
 ```java
 public static T requireNonNull(T object)
 public static T requireNonNull(T object, String message)
 public static T requireNonNull(T object, java.util.function.Supplier<java.lang.String> messageSupplier)
 ```
+
+## 描述
+
+`Objects` 的 **`requireNonNull`** 是参数校验的一行写法：不是 `null` 就原样返回，是 `null` 就抛 `NullPointerException`（可以带上自定义消息）。
+
+三个重载只在 `null` 时的报错信息上不同：
+
+- `requireNonNull(T object)`：抛出的 `NullPointerException` 不带自定义消息。
+- `requireNonNull(T object, String message)`：把 `message` 作为异常消息。
+- `requireNonNull(T object, Supplier<String> messageSupplier)`：只在真的要抛异常时才调用 `messageSupplier` 生成异常消息。
 
 它**返回参数本身**这一点是关键，所以能直接嵌进赋值和构造器：
 

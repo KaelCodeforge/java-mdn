@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#close
 
 # close()
 
-`BaseStream` 的 **`close()`** 关闭这条流，并触发该流管道上所有通过 [`onClose`](../onClose/index.md) 注册过的关闭处理器。
-
 ```java
 public abstract void close()
 ```
+
+## 描述
+
+`BaseStream` 的 **`close()`** 关闭这条流，并触发该流管道上所有通过 [`onClose`](../onClose/index.md) 注册过的关闭处理器。
 
 `close()` 重写了 `AutoCloseable.close()`，并且不声明任何受检异常，所以流可以直接用在 try-with-resources 中，离开代码块时自动关闭。关闭会把流标记为已消费，之后不应再对它执行流操作。
 

@@ -5,11 +5,13 @@ compat: java.util.Spliterators#emptyIntSpliterator
 
 # emptyIntSpliterator()
 
-`Spliterators` 的 **`emptyIntSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfInt`。
-
 ```java
 public static Spliterator.OfInt emptyIntSpliterator()
 ```
+
+## 描述
+
+`Spliterators` 的 **`emptyIntSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfInt`。
 
 它返回的是 `int` 基本类型特化的空 spliterator，可以直接与 `IntConsumer` 或 `PrimitiveIterator.OfInt` 配合使用，不需要装箱。
 

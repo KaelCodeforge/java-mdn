@@ -5,11 +5,13 @@ compat: java.util.Collection#contains
 
 # contains()
 
-判断这个集合是否包含指定元素。更正式地说，当且仅当集合中存在至少一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。
-
 ```java
 public abstract boolean contains(Object object)
 ```
+
+## 描述
+
+判断这个集合是否包含指定元素。更正式地说，当且仅当集合中存在至少一个元素 `e` 满足 `(o == null ? e == null : o.equals(e))` 时返回 `true`。
 
 ## 参数
 

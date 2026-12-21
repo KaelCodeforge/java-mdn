@@ -5,13 +5,19 @@ compat: java.lang.Appendable#append
 
 # append()
 
-向本 `Appendable` 追加字符序列、字符序列的子序列或单个字符，共 3 个重载。
-
 ```java
 public abstract Appendable append(CharSequence charSequence)
 public abstract Appendable append(CharSequence charSequence, int start, int end)
 public abstract Appendable append(char character)
 ```
+
+## 描述
+
+向本 `Appendable` 追加字符序列、字符序列的子序列或单个字符，共 3 个重载：
+
+- `append(CharSequence)`：追加整个字符序列。
+- `append(CharSequence, int, int)`：追加该字符序列从 `start` 到 `end`（不含）的子序列。
+- `append(char)`：追加单个字符。
 
 三个重载都返回 `Appendable`，实现类通常返回 `this`，所以可以链式调用，例如 `out.append("a").append('b').append("c")`。追加 `null` 的字符序列不会报错，而是追加四个字符 `null`（与 `String.valueOf(null)` 一致）。接口声明了受检异常 `IOException`；`StringBuilder`、`StringBuffer` 等内存实现覆盖时不再声明它，只有 `Writer` 这类可能发生 I/O 错误的实现才需要调用方处理。
 
@@ -30,7 +36,9 @@ public abstract Appendable append(char character)
 
 ## 返回值
 
-返回这个 `Appendable` 的引用。规范原文是 “A reference to this Appendable”，实现类通常直接返回 `this`，因此链式调用得到的仍是同一个对象。执行中发生 I/O 错误或下标越界时不返回，直接抛出异常。
+返回 `Appendable`，即这个 `Appendable` 的引用（规范原文是 “A reference to this Appendable”）；实现类通常直接返回 `this`，因此链式调用得到的仍是同一个对象。
+
+执行中发生 I/O 错误或下标越界时不返回，直接抛出异常。
 
 ## 异常
 

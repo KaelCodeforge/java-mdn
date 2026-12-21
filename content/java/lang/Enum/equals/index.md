@@ -5,11 +5,13 @@ compat: java.lang.Enum#equals
 
 # equals()
 
-`Enum` 的 `equals` 仅在指定对象就是当前这个枚举常量本身时返回 `true`，效果等同于 `==`。
-
 ```java
 public final boolean equals(Object other)
 ```
+
+## 描述
+
+`Enum` 的 `equals` 仅在指定对象就是当前这个枚举常量本身时返回 `true`，效果等同于 `==`。
 
 每个枚举常量都是单例，没有值相同但对象不同的情况，所以等价的判定就是引用比较。方法被声明为 `final`，枚举类不能重写它。与 `==` 相比，`equals` 唯一多出的作用是：参数可以是任意对象，不必在编译期就是同一个枚举类型，传 `null` 或别的类型会得到 `false` 而不是空指针异常。
 

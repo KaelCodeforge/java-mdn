@@ -5,15 +5,19 @@ compat: java.util.stream.Collector#characteristics
 
 # characteristics()
 
-`Collector` 的 **`characteristics()`** 返回该收集器声明的特性集合，用来告诉 `Stream.collect`：归约能否并行合并、是否与顺序无关、是否可以直接用容器充当最终结果。
-
 ```java
 public abstract Set<Collector.Characteristics> characteristics()
 ```
 
+## 描述
+
+`Collector` 的 **`characteristics()`** 返回该收集器声明的特性集合，用来告诉 `Stream.collect`：归约能否并行合并、是否与顺序无关、是否可以直接用容器充当最终结果。
+
+常见取值来自 `Collector.Characteristics` 枚举：`CONCURRENT`（结果容器可被多个线程对同一个容器并发累加）、`UNORDERED`（不承诺保留输入元素的遇到顺序）、`IDENTITY_FINISH`（收尾函数是恒等变换，可省略，此时累加类型 `A` 必须能无检查地转换成结果类型 `R`）。
+
 ## 返回值
 
-返回一个 `Set<Collector.Characteristics>`，表示该收集器声明的特性，可能为空；接口约定这个集合应当是**不可变**的，调用方不应尝试修改它（修改会抛 `UnsupportedOperationException`）。常见取值来自 `Collector.Characteristics` 枚举：`CONCURRENT`（结果容器可被多个线程对同一个容器并发累加）、`UNORDERED`（不承诺保留输入元素的遇到顺序）、`IDENTITY_FINISH`（收尾函数是恒等变换，可省略，此时累加类型 `A` 必须能无检查地转换成结果类型 `R`）。
+返回一个 `Set<Collector.Characteristics>`，表示该收集器声明的特性，可能为空。接口约定这个集合应当是**不可变**的，调用方不应尝试修改它（修改会抛 `UnsupportedOperationException`）。
 
 ## 示例
 

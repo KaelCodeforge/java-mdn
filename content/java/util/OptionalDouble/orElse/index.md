@@ -5,11 +5,13 @@ compat: java.util.OptionalDouble#orElse
 
 # orElse()
 
-`OptionalDouble` 的 **`orElse`** 在有值时返回保存的值，空实例则返回调用方传来的 `other`。它把「取值 + 兜底」合成一行，不需要先调 `isPresent()`。
-
 ```java
 public double orElse(double other)
 ```
+
+## 描述
+
+`OptionalDouble` 的 **`orElse`** 在有值时返回保存的值，空实例则返回调用方传来的 `other`。它把「取值 + 兜底」合成一行，不需要先调 `isPresent()`。
 
 ## 参数
 

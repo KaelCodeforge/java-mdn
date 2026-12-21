@@ -5,13 +5,15 @@ compat: java.util.AbstractMap#keySet
 
 # keySet()
 
-返回 map 包含的所有**键的 `Set` 视图**。这个集合由 map 支撑（backed by）：map 的修改会反映到集合中，从集合里删除键也会把对应的映射从 map 中删掉。
-
 ```java
 public Set<K> keySet()
 ```
 
-`AbstractMap` 的默认实现返回一个继承 `AbstractSet` 的匿名子类：它的迭代器包装了 `entrySet()` 的迭代器并逐个取 `getKey()`；`size` 委托给本 map 的 `size()`，`contains` 委托给 `containsKey()`，`clear` 委托给本 map 的 `clear()`。集合在**第一次调用时创建**并保存在字段里，之后重复调用返回同一个实例；因为没有做同步，多线程下不能保证总是同一个实例。
+## 描述
+
+返回 map 包含的所有**键的 `Set` 视图**。这个集合由 map 支撑（backed by）：map 的修改会反映到集合中，从集合里删除键也会把对应的映射从 map 中删掉。
+
+`AbstractMap` 的默认实现返回一个继承 `AbstractSet` 的匿名子类：它的迭代器包装了 `entrySet()` 的迭代器并逐个取 `getKey()`；`size` 委托给本 map 的 `size()`，`contains` 委托给 `containsKey()`，`clear` 委托给本 map 的 `clear()`。集合在**第一次调用时创建**并保存在字段里，之后重复调用返回同一个实例；因为没有做同步，多线程下不能保证总是同一个实例。该视图不支持 `add`（底层 `AbstractSet` 的 `add` 默认就抛 `UnsupportedOperationException`）。
 
 ## 返回值
 
@@ -19,7 +21,7 @@ public Set<K> keySet()
 
 - 同一个键不会出现两次；
 - 对 map 的修改会反映在集合里，反之亦然（通过迭代器的 `remove()` 可以删除映射）；
-- 不支持 `add`（即使底层 `AbstractSet` 的 `add` 默认就是抛 `UnsupportedOperationException`）；
+- 不支持 `add`；
 - 连续多次调用通常返回同一个缓存的集合实例。
 
 ## 示例

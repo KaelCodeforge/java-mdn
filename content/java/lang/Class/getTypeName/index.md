@@ -5,11 +5,13 @@ compat: java.lang.Class#getTypeName
 
 # getTypeName()
 
-`Class` 的 `getTypeName` 返回一个便于阅读的类型名字符串。对普通类型就是 `getName()` 的结果；对数组类型会展开成 `组件类型名[]` 的形式（如 `java.lang.String[]`、`int[][]`），比 `getName` 里的 `[Ljava.lang.String;` 易读得多。
-
 ```java
 public String getTypeName()
 ```
+
+## 描述
+
+`Class` 的 `getTypeName` 返回一个便于阅读的类型名字符串。对普通类型就是 `getName()` 的结果；对数组类型会展开成 `组件类型名[]` 的形式（如 `java.lang.String[]`、`int[][]`），比 `getName` 里的 `[Ljava.lang.String;` 易读得多。
 
 ## 返回值
 

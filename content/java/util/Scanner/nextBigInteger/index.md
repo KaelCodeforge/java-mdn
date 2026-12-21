@@ -5,12 +5,14 @@ compat: java.util.Scanner#nextBigInteger
 
 # nextBigInteger()
 
-`Scanner` 的 **`nextBigInteger`** 把输入的下一个 token 扫描为 `BigInteger`，可以按默认进制或指定进制解释。
-
 ```java
 public BigInteger nextBigInteger()
 public BigInteger nextBigInteger(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`nextBigInteger`** 把输入的下一个 token 扫描为 `BigInteger`，可以按默认进制或指定进制解释。
 
 无参版本等价于用扫描器的默认进制调用带进制版本。如果下一个 token 匹配 `Integer` 正则表达式，会把 token 去掉所有分组分隔符、通过 `Character.digit` 把非 ASCII 数字映射成 ASCII 数字，再传给 `BigInteger(String, int)` 构造器并指定进制，得到值后让扫描器越过匹配到的输入。token 无法解释为整数时扫描器不会越过该 token。
 
@@ -23,7 +25,7 @@ public BigInteger nextBigInteger(int radix)
 
 ## 返回值
 
-返回从输入扫描得到的 `BigInteger`。token 不匹配整数格式时抛 `InputMismatchException`，输入耗尽时抛 `NoSuchElementException`，扫描器已关闭时抛 `IllegalStateException`。
+返回从输入扫描得到的 `BigInteger`。
 
 ## 异常
 

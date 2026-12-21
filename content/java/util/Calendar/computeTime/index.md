@@ -5,11 +5,13 @@ compat: java.util.Calendar#computeTime
 
 # computeTime()
 
-把当前 `fields[]` 中的日历字段值转换为毫秒时间值。本方法是受保护的抽象方法，具体的换算规则由日历子类实现，例如 `GregorianCalendar` 会按公历规则把年月日时分秒换算成距纪元的毫秒数。
-
 ```java
 protected abstract void computeTime()
 ```
+
+## 描述
+
+把当前 `fields[]` 中的日历字段值转换为毫秒时间值。本方法是受保护的抽象方法，具体的换算规则由日历子类实现，例如 `GregorianCalendar` 会按公历规则把年月日时分秒换算成距纪元的毫秒数。
 
 ## 返回值
 

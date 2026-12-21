@@ -5,11 +5,13 @@ compat: java.util.Calendar#ALL_STYLES
 
 # ALL_STYLES
 
-`getDisplayNames` 的样式说明符，表示返回所有样式的名称，例如同时给出 `"January"` 和 `"Jan"`。它只用作取显示名称时的 `style` 参数，不是 `get` / `set` 使用的字段编号。
-
 ```java
 public static final int ALL_STYLES
 ```
+
+## 描述
+
+`getDisplayNames` 的样式说明符，表示返回所有样式的名称，例如同时给出 `"January"` 和 `"Jan"`。它只用作取显示名称时的 `style` 参数，不是 `get` / `set` 使用的字段编号。
 
 ## 字段值
 

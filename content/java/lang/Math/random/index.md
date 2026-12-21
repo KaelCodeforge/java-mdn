@@ -5,19 +5,21 @@ compat: java.lang.Math#random
 
 # random()
 
-`Math` 的 **`random`** 返回一个带正号、大于等于 `0.0` 且小于 `1.0` 的伪随机 `double`，返回值在该区间内近似均匀分布。
-
 ```java
 public static double random()
 ```
 
+## 描述
+
+`Math` 的 **`random`** 返回一个带正号、大于等于 `0.0` 且小于 `1.0` 的伪随机 `double`，返回值在该区间内近似均匀分布。
+
 第一次调用时会创建一个单一的伪随机数生成器，效果等同于 `new java.util.Random()`；此后所有对 `Math.random()` 的调用都共用它，不会用在别处。这个方法已正确同步，可以在多个线程里使用；但如果很多线程需要高速大量地生成随机数，让每个线程持有自己的生成器可以减少竞争（例如使用 `ThreadLocalRandom` 或各自持有 `Random` 实例）。
+
+要得到 `[0, n)` 的整数，常用写法是 `(int) (Math.random() * n)`；要得到 `[1, n]` 则再加 1，例如掷六面骰子 `(int) (Math.random() * 6) + 1`。需要可复现的序列或对分布质量有要求时，直接用 `java.util.Random` 或 `java.util.concurrent.ThreadLocalRandom`，可以自己控制种子和算法。
 
 ## 返回值
 
 返回大于等于 `0.0` 且小于 `1.0` 的伪随机 `double`。区间是左闭右开：结果可能是 `0.0`，但一定不会等于 `1.0`，也不会是 `NaN`，符号位恒为 0。
-
-要得到 `[0, n)` 的整数，常用写法是 `(int) (Math.random() * n)`；要得到 `[1, n]` 则再加 1，例如掷六面骰子 `(int) (Math.random() * 6) + 1`。需要可复现的序列或对分布质量有要求时，直接用 `java.util.Random` 或 `java.util.concurrent.ThreadLocalRandom`，可以自己控制种子和算法。
 
 ## 示例
 

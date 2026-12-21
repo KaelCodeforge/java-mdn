@@ -5,17 +5,21 @@ compat: java.util.stream.Collectors#reducing
 
 # reducing()
 
+```java
+public static Collector<T, ?, Optional<T>> reducing(java.util.function.BinaryOperator<T> operation)
+public static Collector<T, ?, T> reducing(T identity, java.util.function.BinaryOperator<T> operation)
+public static Collector<T, ?, U> reducing(U identity, java.util.function.Function<? super T, ? extends U> mapper, java.util.function.BinaryOperator<U> operation)
+```
+
+## 描述
+
 `Collectors` 的 **`reducing`** 返回一个用指定 `BinaryOperator` 对输入元素做归约的收集器，共 3 个重载：
 
 - `reducing(op)`：反复用 `op` 合并元素，结果是 `Optional<T>`。
 - `reducing(identity, op)`：以 `identity` 为初始值归约，结果是 `T`。
 - `reducing(identity, mapper, op)`：每个元素先经过 `mapper` 映射为 `U`，再以 `identity` 为初始值用 `op` 归约，结果是 `U`。
 
-```java
-public static Collector<T, ?, Optional<T>> reducing(java.util.function.BinaryOperator<T> operation)
-public static Collector<T, ?, T> reducing(T identity, java.util.function.BinaryOperator<T> operation)
-public static Collector<T, ?, U> reducing(U identity, java.util.function.Function<? super T, ? extends U> mapper, java.util.function.BinaryOperator<U> operation)
-```
+`reducing` 最适合作为多级归约的下游收集器，例如放进 `groupingBy` 或 `partitioningBy` 里对每一组单独归约。如果只是对一条普通流做归约，直接用 `Stream.reduce` 即可，不需要先建收集器。
 
 ## 参数
 
@@ -35,10 +39,6 @@ public static Collector<T, ?, U> reducing(U identity, java.util.function.Functio
 - `reducing(op)` 返回 `Collector<T, ?, Optional<T>>`：非空流返回包含归约结果的 `Optional`，空流返回 `Optional.empty()`。
 - `reducing(identity, op)` 返回 `Collector<T, ?, T>`：没有元素时返回 `identity`。
 - `reducing(identity, mapper, op)` 返回 `Collector<T, ?, U>`：没有元素时返回 `identity`，此时 `mapper` 不会被调用。
-
-## 说明
-
-`reducing` 最适合作为多级归约的下游收集器，例如放进 `groupingBy` 或 `partitioningBy` 里对每一组单独归约。如果只是对一条普通流做归约，直接用 `Stream.reduce` 即可，不需要先建收集器。
 
 ## 示例
 

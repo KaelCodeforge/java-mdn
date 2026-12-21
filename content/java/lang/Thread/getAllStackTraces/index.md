@@ -5,17 +5,21 @@ compat: java.lang.Thread#getAllStackTraces
 
 # getAllStackTraces()
 
-`Thread` 的静态方法 **`getAllStackTraces()`** 返回所有存活线程的调用栈快照映射：键是线程对象，值是对应线程的栈帧数组。
-
 ```java
 public static Map<Thread, StackTraceElement[]> getAllStackTraces()
 ```
 
+## 描述
+
+`Thread` 的静态方法 **`getAllStackTraces()`** 返回所有存活线程的调用栈快照映射：键是线程对象，值是对应线程的栈帧数组。
+
+数组的格式与 `getStackTrace()` 规定的格式一致（第一个元素是栈顶、最近的方法调用）。
+
+调用期间线程可能仍在执行，因此每个栈只是一份快照，而且各个线程的栈可能在略有不同的时刻取得。如果安装了安全管理器，取得所有线程栈之前会检查 `RuntimePermission("getStackTrace")` 与 `RuntimePermission("modifyThreadGroup")` 权限。
+
 ## 返回值
 
-返回 `Map<Thread, StackTraceElement[]>`，从每个存活线程映射到表示其调用栈的 `StackTraceElement` 数组。数组的格式与 `getStackTrace()` 规定的格式一致（第一个元素是栈顶、最近的方法调用）。如果没有存活线程，映射为空，方法不会返回 `null`。
-
-调用期间线程可能仍在执行，因此每个栈只是一份快照，而且各个线程的栈可能在略有不同的时刻取得。如果虚拟机没有某个线程的栈信息，映射里该线程对应的值会是长度为 0 的数组。如果安装了安全管理器，取得所有线程栈之前会检查 `RuntimePermission("getStackTrace")` 与 `RuntimePermission("modifyThreadGroup")` 权限。
+返回 `Map<Thread, StackTraceElement[]>`，从每个存活线程映射到表示其调用栈的 `StackTraceElement` 数组。如果没有存活线程，映射为空，方法不会返回 `null`。如果虚拟机没有某个线程的栈信息，映射里该线程对应的值会是长度为 0 的数组。
 
 ## 异常
 

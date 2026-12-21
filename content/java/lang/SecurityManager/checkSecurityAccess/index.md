@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkSecurityAccess
 
 # checkSecurityAccess()
 
-`SecurityManager` 的 **`checkSecurityAccess(String target)`** 判断指定目标名的安全权限（`SecurityPermission`）应被授予还是拒绝：允许时静默返回，拒绝时抛出 `SecurityException`。实现会为给定目标名创建一个 `SecurityPermission` 对象，并把它交给 `checkPermission`。可用的目标名见 `java.security.SecurityPermission` 的文档。
-
 ```java
 public void checkSecurityAccess(String target)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkSecurityAccess(String target)`** 判断指定目标名的安全权限（`SecurityPermission`）应被授予还是拒绝：允许时静默返回，拒绝时抛出 `SecurityException`。实现会为给定目标名创建一个 `SecurityPermission` 对象，并把它交给 `checkPermission`。可用的目标名见 `java.security.SecurityPermission` 的文档。
 
 ## 参数
 

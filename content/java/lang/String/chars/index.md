@@ -5,15 +5,13 @@ compat: java.lang.String#chars
 
 # chars()
 
-`String` 的 **`chars()`** 方法把字符串的 UTF-16 **码元**（code unit，即一个 `char`）转成 `IntStream`，每个元素是该码元的无符号值（`char` 零扩展后的 `int`，范围 `0`–`0xFFFF`）。
-
 ```java
 public IntStream chars()
 ```
 
-## 返回值
+## 描述
 
-返回 `java.util.stream.IntStream`，每个元素是一个 UTF-16 码元值（`char` 零扩展后的 `int`，`0`–`0xFFFF`），元素个数等于 `length()`。无参数，不抛异常；流是延迟计算的，只有在终端操作（`count`、`toArray`、`forEach`、`collect`……）时才真正遍历。
+`String` 的 **`chars()`** 方法把字符串的 UTF-16 **码元**（code unit，即一个 `char`）转成 `IntStream`，每个元素是该码元的无符号值（`char` 零扩展后的 `int`，范围 `0`–`0xFFFF`）。
 
 `chars()` 是流式版的 {{Jref java.lang.String#charAt}}：把逐个下标取值改成一次拿到整串。因为元素是 `char`，所以它给的仍是 **UTF-16 码元值**，BMP 之外的字符会被拆成两半：
 
@@ -32,6 +30,10 @@ public IntStream chars()
 - **打印要看清楚**。`System.out.println(s.chars())` 打印的是流对象的 `toString`（如 `java.util.stream.IntStream@...`），想看到内容得先收集：`.boxed().collect(Collectors.toList())` 或 `Arrays.toString(s.chars().toArray())`。
 
 不需要流的场景下，普通 `for` 循环加 `charAt` 更快也更省内存。
+
+## 返回值
+
+返回 `java.util.stream.IntStream`，每个元素是一个 UTF-16 码元值（`char` 零扩展后的 `int`，`0`–`0xFFFF`），元素个数等于 `length()`。无参数，不抛异常；流是延迟计算的，只有在终端操作（`count`、`toArray`、`forEach`、`collect`……）时才真正遍历。
 
 ## 示例
 

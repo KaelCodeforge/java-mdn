@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#getSum
 
 # getSum()
 
-`LongSummaryStatistics` 的 `getSum` 返回已收录值的总和；一个值都还没有收录时返回 `0`。
-
 ```java
 public final long getSum()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `getSum` 返回已收录值的总和；一个值都还没有收录时返回 `0`。
 
 每次 `accept` 把值累加到总和，`combine` 时把另一方的总和加进来。总和按 `long` 相加，实现**不检查溢出**：结果超出 `long` 范围时会按二补数规则回绕，得到错误的总和，同时也影响 `getAverage` 的结果。
 

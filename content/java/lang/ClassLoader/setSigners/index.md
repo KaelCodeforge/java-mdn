@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#setSigners
 
 # setSigners()
 
-`ClassLoader` 的 **`setSigners(Class<?> type, Object[] signers)`** 设置指定类的签名者（signers）。通常应在定义了一个类之后调用它。设置后的签名者可以通过 `Class.getSigners()` 读取。
-
 ```java
 protected final void setSigners(Class<?> type, Object[] signers)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`setSigners(Class<?> type, Object[] signers)`** 设置指定类的签名者（signers）。通常应在定义了一个类之后调用它。设置后的签名者可以通过 `Class.getSigners()` 读取。
 
 ## 参数
 

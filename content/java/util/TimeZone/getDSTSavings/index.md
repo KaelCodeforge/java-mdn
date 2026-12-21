@@ -5,11 +5,13 @@ compat: java.util.TimeZone#getDSTSavings
 
 # getDSTSavings()
 
-`TimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟相对于标准时间拨快的毫秒数。默认实现很简单：{{Jref java.util.TimeZone#useDaylightTime}} 返回 `true` 时给出一小时（`3600000` 毫秒），否则返回 `0`。
-
 ```java
 public int getDSTSavings()
 ```
+
+## 描述
+
+`TimeZone` 的 **`getDSTSavings`** 返回夏令时期间时钟相对于标准时间拨快的毫秒数。默认实现很简单：{{Jref java.util.TimeZone#useDaylightTime}} 返回 `true` 时给出一小时（`3600000` 毫秒），否则返回 `0`。
 
 它给出的是该时区最后已知的夏令时规则的增量，并不是某个具体时刻是否处于夏令时。要判断某一时刻是否在夏令时，用 {{Jref java.util.TimeZone#inDaylightTime}}；要知道某一时刻实际生效的偏移（含夏令时），用 {{Jref java.util.TimeZone#getOffset-long}} 或 `Calendar.get(Calendar.DST_OFFSET)`。
 

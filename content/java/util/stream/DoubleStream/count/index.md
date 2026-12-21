@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#count
 
 # count()
 
-`count` 返回本流元素的个数。它是终结操作，也是归约的特例，等价于 `mapToLong(e -> 1L).sum()`。
-
 ```java
 public abstract long count()
 ```
+
+## 描述
+
+`count` 返回本流元素的个数。它是终结操作，也是归约的特例，等价于 `mapToLong(e -> 1L).sum()`。
 
 ## 返回值
 

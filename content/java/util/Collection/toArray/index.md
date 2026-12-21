@@ -5,12 +5,14 @@ compat: java.util.Collection#toArray
 
 # toArray()
 
-把集合里的全部元素转成一个数组，是集合 API 与数组 API 之间的桥梁。无参版本返回 `Object[]`；带数组参数的版本把元素填进传入的数组（装得下就直接复用，装不下就按传入数组的运行时类型新建一个）。
-
 ```java
 public abstract Object[] toArray()
 public abstract T[] toArray(T[] array)
 ```
+
+## 描述
+
+把集合里的全部元素转成一个数组，是集合 API 与数组 API 之间的桥梁。无参版本返回 `Object[]`；带数组参数的版本把元素填进传入的数组（装得下就直接复用，装不下就按传入数组的运行时类型新建一个）。
 
 两个版本都保证：如果集合的迭代器有确定的顺序，返回的数组也按同样的顺序排列。返回的数组不与集合共享引用，调用方可以随意修改。带参数版本在传入数组比集合多出空位时，会把紧跟在集合末尾后面的那个元素置为 `null`；`toArray(new Object[0])` 与无参 `toArray()` 功能相同。
 

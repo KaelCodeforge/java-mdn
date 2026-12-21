@@ -5,11 +5,13 @@ compat: java.util.TreeMap#replaceAll
 
 # replaceAll()
 
-`TreeMap` 的 **`replaceAll(BiFunction<? super K, ? super V, ? extends V> function)`** 对每个条目调用给定函数，并用函数的返回值替换该条目的值，直到全部条目处理完或函数抛出异常；函数抛出的异常会原样传给调用者。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+`TreeMap` 的 **`replaceAll(BiFunction<? super K, ? super V, ? extends V> function)`** 对每个条目调用给定函数，并用函数的返回值替换该条目的值，直到全部条目处理完或函数抛出异常；函数抛出的异常会原样传给调用者。
 
 ## 参数
 

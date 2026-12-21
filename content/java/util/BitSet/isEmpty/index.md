@@ -5,11 +5,13 @@ compat: java.util.BitSet#isEmpty
 
 # isEmpty()
 
-`BitSet` 的 **`isEmpty`** 判断位集中是否**没有任何**被置为 `true` 的位。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+`BitSet` 的 **`isEmpty`** 判断位集中是否**没有任何**被置为 `true` 的位。
 
 没有任何位为 `true` 时返回 `true`；只要至少有一位是 `true` 就返回 `false`。一个刚创建、尚未置位的位集是空的；把最后一位清除后又会变为空。
 

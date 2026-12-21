@@ -5,15 +5,13 @@ compat: java.lang.String#codePoints
 
 # codePoints()
 
-`String` 的 **`codePoints()`** 方法把字符串的 Unicode 码点变成一个 `IntStream`，每个元素是一个完整的字符（可能是 `0x10000` 以上的值）。
-
 ```java
 public IntStream codePoints()
 ```
 
-## 返回值
+## 描述
 
-`java.util.stream.IntStream`，元素个数等于 `codePointCount(0, length())`。无参数，不抛异常；流延迟计算，只能消费一次。
+`String` 的 **`codePoints()`** 方法把字符串的 Unicode 码点变成一个 `IntStream`，每个元素是一个完整的字符（可能是 `0x10000` 以上的值）。
 
 `codePoints()` 是处理「字符」而不是「代码单元」的流式入口：代理对在流里只出现一次，值就是完整码点。同一个 emoji 在三个 API 上的表现：
 
@@ -31,6 +29,10 @@ public IntStream codePoints()
 - 转成集合：`s.codePoints().boxed().collect(Collectors.toList())`，`collect` 需要 `import java.util.stream.Collectors`。
 
 注意它同样是**延迟、单次**的流；`System.out.println(s.codePoints())` 只会打印流的对象标识，看不到内容。纯遍历场景下普通的 `for` + `codePointAt` 循环更轻量。
+
+## 返回值
+
+`java.util.stream.IntStream`，元素个数等于 `codePointCount(0, length())`。无参数，不抛异常；流延迟计算，只能消费一次。
 
 ## 示例
 

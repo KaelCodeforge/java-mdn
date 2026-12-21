@@ -5,11 +5,13 @@ compat: java.util.LinkedList#push
 
 # push()
 
-把元素压入列表所表示的**栈**：也就是插入到列表的最前面。它等价于调用 `addFirst(element)`。
-
 ```java
 public void push(E element)
 ```
+
+## 描述
+
+把元素压入列表所表示的**栈**：也就是插入到列表的最前面。它等价于调用 `addFirst(element)`。
 
 `push` 每次都在头部插入，所以最后 `push` 进去的元素位于列表开头，也是下一次 `pop()` 最先取出的元素。列表里没有容量上限，`push` 本身不会失败。
 

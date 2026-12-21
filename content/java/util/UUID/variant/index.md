@@ -5,11 +5,13 @@ compat: java.util.UUID#variant
 
 # variant()
 
-返回与此 UUID 关联的变体号。变体号描述 UUID 的布局方式。
-
 ```java
 public int variant()
 ```
+
+## 描述
+
+返回与此 UUID 关联的变体号。变体号描述 UUID 的布局方式。
 
 变体号的含义如下：
 

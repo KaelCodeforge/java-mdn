@@ -5,11 +5,13 @@ compat: java.util.Date#getTimezoneOffset
 
 # getTimezoneOffset()
 
-`Date` 的 **`getTimezoneOffset()`** 返回本地时区相对于 UTC 的偏移，单位是分钟，取的是与当前 `Date` 对象所表示时刻相适应的偏移（也就是说会考虑该时刻是否处于夏令时）。
-
 ```java
 public int getTimezoneOffset()
 ```
+
+## 描述
+
+`Date` 的 **`getTimezoneOffset()`** 返回本地时区相对于 UTC 的偏移，单位是分钟，取的是与当前 `Date` 对象所表示时刻相适应的偏移（也就是说会考虑该时刻是否处于夏令时）。
 
 以格林尼治以西五个时区的马萨诸塞州为例：`new Date(96, 1, 14).getTimezoneOffset()` 返回 `300`，因为 1996 年 2 月 14 日使用的是标准时间（东部标准时间），比 UTC 晚五小时；而 `new Date(96, 5, 1).getTimezoneOffset()` 返回 `240`，因为 1996 年 6 月 1 日使用夏令时（东部夏令时间），只比 UTC 晚四小时。
 

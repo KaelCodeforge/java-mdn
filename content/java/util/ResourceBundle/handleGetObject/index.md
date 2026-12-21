@@ -5,11 +5,18 @@ compat: java.util.ResourceBundle#handleGetObject
 
 # handleGetObject()
 
-`ResourceBundle` 的 **`handleGetObject`** 抽象方法从**本资源包**中按键取出对象，找不到时返回 `null`。它是子类必须实现的两个方法之一（另一个是 {{Jref java.util.ResourceBundle#getKeys}}），由公开的 {{Jref java.util.ResourceBundle#getObject}} 在内部调用。
-
 ```java
 protected abstract Object handleGetObject(String key)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`handleGetObject`** 抽象方法从**本资源包**中按键取出对象，找不到时返回 `null`。它是子类必须实现的两个方法之一（另一个是 {{Jref java.util.ResourceBundle#getKeys}}），由公开的 {{Jref java.util.ResourceBundle#getObject}} 在内部调用。
+
+- 这是 `protected` 方法，只有子类以及同包代码能直接调用；外部调用方走 `getObject` / `getString` / `getStringArray`。
+- **不要**在 `handleGetObject` 里自己去查父包：`getObject` 已经实现了「先本包，再父包」的查找链。
+- 因为 `getObject` 会把 `null` 当作「找不到」并最终抛出 `MissingResourceException`，资源包里不要靠存 `null` 来表示一个存在的值。
+- 现成的 `ListResourceBundle` 已经把它实现为 `final` 方法，从 `getContents()` 返回的内容表里按键取值；`PropertyResourceBundle` 也有自己的实现。只有直接继承 `ResourceBundle` 时才需要自己写。
 
 ## 参数
 
@@ -27,13 +34,6 @@ protected abstract Object handleGetObject(String key)
 | 情况 | 抛出的异常 |
 |---|---|
 | `key` 为 `null` | `NullPointerException` |
-
-## 说明
-
-- 这是 `protected` 方法，只有子类以及同包代码能直接调用；外部调用方走 `getObject` / `getString` / `getStringArray`。
-- **不要**在 `handleGetObject` 里自己去查父包：`getObject` 已经实现了「先本包，再父包」的查找链。
-- 因为 `getObject` 会把 `null` 当作「找不到」并最终抛出 `MissingResourceException`，资源包里不要靠存 `null` 来表示一个存在的值。
-- 现成的 `ListResourceBundle` 已经把它实现为 `final` 方法，从 `getContents()` 返回的内容表里按键取值；`PropertyResourceBundle` 也有自己的实现。只有直接继承 `ResourceBundle` 时才需要自己写。
 
 ## 示例
 

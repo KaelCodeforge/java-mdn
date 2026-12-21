@@ -5,11 +5,13 @@ compat: java.util.Map#isEmpty
 
 # isEmpty()
 
-`Map` 的 **`isEmpty`** 判断这个 map 是否不包含任何键值对映射。
-
 ```java
 public abstract boolean isEmpty()
 ```
+
+## 描述
+
+`Map` 的 **`isEmpty`** 判断这个 map 是否不包含任何键值对映射。
 
 它等价于 `size() == 0`，但语义更直接。
 

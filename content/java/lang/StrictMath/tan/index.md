@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#tan
 
 # tan()
 
-`StrictMath` 的 **`tan(double)`** 返回一个角的正切值，角度以弧度为单位。
-
 ```java
 public static double tan(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`tan(double)`** 返回一个角的正切值，角度以弧度为单位。
 
 它按 `fdlibm` 算法计算，结果跨平台逐位一致。正切在 π/2 的奇数倍附近没有定义，浮点数无法精确表示这些奇异点，所以实际传入任何能表示的 `double` 都不会返回无穷，而是得到一个很大的有限值或邻域内的值。
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#noneMatch
 
 # noneMatch()
 
-`Stream` 的 **`noneMatch`** 判断流中是否**没有任何元素**匹配给定谓词：一个都不匹配返回 `true`，只要有一个匹配就返回 `false`。
-
 ```java
 public abstract boolean noneMatch(java.util.function.Predicate<? super T> predicate)
 ```
+
+## 描述
+
+`Stream` 的 **`noneMatch`** 判断流中是否**没有任何元素**匹配给定谓词：一个都不匹配返回 `true`，只要有一个匹配就返回 `false`。
 
 它是**短路终结操作**：一旦找到匹配的元素就能确定结果为 `false`，剩下的元素不必再检查，谓词也不会再被调用。流为空时没有任何元素可匹配，直接返回 `true`，谓词一次都不执行（空集上的全称命题真空成立）。
 

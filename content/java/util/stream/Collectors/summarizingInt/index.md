@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#summarizingInt
 
 # summarizingInt()
 
-`Collectors` 的 **`summarizingInt`** 返回一个对每个输入元素应用 `int` 映射函数、并返回 `IntSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值。
-
 ```java
 public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`summarizingInt`** 返回一个对每个输入元素应用 `int` 映射函数、并返回 `IntSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 
 ## 参数
 
@@ -20,9 +22,8 @@ public static Collector<T, ?, IntSummaryStatistics> summarizingInt(java.util.fun
 
 ## 返回值
 
-返回 `Collector<T, ?, IntSummaryStatistics>`。
+返回 `Collector<T, ?, IntSummaryStatistics>`，收集结果是一次性算好的 `IntSummaryStatistics`。
 
-- 收集结果是一次性算好的 `IntSummaryStatistics`，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 - 输入为空时返回初始统计：`count = 0`、`sum = 0`、`average = 0.0`，`min` 为 `Integer.MAX_VALUE`，`max` 为 `Integer.MIN_VALUE`。
 
 ## 示例

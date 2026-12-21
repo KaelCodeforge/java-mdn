@@ -5,11 +5,13 @@ compat: java.lang.Boolean#TYPE
 
 # TYPE
 
-`Boolean.TYPE` 是表示基本类型 `boolean` 的 `Class` 对象，等价于 `boolean.class`。它的泛型参数写成 `Class<Boolean>`，是为了让使用包装类做反射或泛型编程的代码能统一处理。
-
 ```java
 public static final Class<Boolean> TYPE
 ```
+
+## 描述
+
+`Boolean.TYPE` 是表示基本类型 `boolean` 的 `Class` 对象，等价于 `boolean.class`。它的泛型参数写成 `Class<Boolean>`，是为了让使用包装类做反射或泛型编程的代码能统一处理。
 
 ## 字段值
 

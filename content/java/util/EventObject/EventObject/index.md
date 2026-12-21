@@ -5,11 +5,13 @@ compat: java.util.EventObject#EventObject
 
 # EventObject(...)
 
-`EventObject` 的构造器：创建一个原型事件对象，并记录事件最初发生的对象（事件源）。子类构造器通常第一时间调用 `super(source)`，把事件源交给父类保存。
-
 ```java
 public EventObject(Object source)
 ```
+
+## 描述
+
+`EventObject` 的构造器：创建一个原型事件对象，并记录事件最初发生的对象（事件源）。子类构造器通常第一时间调用 `super(source)`，把事件源交给父类保存。
 
 构造器先检查 `source`，为 `null` 时抛出 `IllegalArgumentException`（消息为 `"null source"`）；否则把 `source` 引用赋给 `protected transient` 字段 `source`。
 

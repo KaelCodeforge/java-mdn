@@ -5,11 +5,13 @@ compat: java.lang.Class#getGenericSuperclass
 
 # getGenericSuperclass()
 
-返回表示当前 `Class` 所代表实体（类、接口、基本类型或 `void`）的**直接父类**的 `Type`，保留源码里写的泛型类型参数。
-
 ```java
 public Type getGenericSuperclass()
 ```
+
+## 描述
+
+返回表示当前 `Class` 所代表实体（类、接口、基本类型或 `void`）的**直接父类**的 `Type`，保留源码里写的泛型类型参数。
 
 如果父类是参数化类型，返回的 `Type` 是 `ParameterizedType`，准确反映源码中使用的实际类型参数；该对象在需要时创建，创建语义见 `ParameterizedType` 的文档。普通（非泛型）继承则直接返回父类的 `Class` 对象。
 

@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#hashCode
 
 # hashCode()
 
-`GregorianCalendar` 的 **`hashCode`** 生成当前日历对象的哈希码，供 `HashMap` 等哈希容器使用。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`hashCode`** 生成当前日历对象的哈希码，供 `HashMap` 等哈希容器使用。
 
 它的计算同时考虑了父类 `Calendar` 的状态和改历日期，并与 `equals` 的约定保持一致：两个 `equals` 为 `true` 的 `GregorianCalendar` 对象，`hashCode` 一定相同。
 

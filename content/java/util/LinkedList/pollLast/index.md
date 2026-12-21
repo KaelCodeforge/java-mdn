@@ -5,19 +5,21 @@ compat: java.util.LinkedList#pollLast
 
 # pollLast()
 
-检索并移除列表的最后一个元素；列表为空时返回 `null`。它对应双端队列从队尾取元素的出队操作。
-
 ```java
 public E pollLast()
 ```
 
+## 描述
+
+检索并移除列表的最后一个元素；列表为空时返回 `null`。它对应双端队列从队尾取元素的出队操作。
+
 与 `removeLast()` 的区别只在空列表：`pollLast()` 返回 `null`，`removeLast()` 抛 `NoSuchElementException`。想从队头取，用 `pollFirst()` 或 `poll()`。
+
+由于列表里允许出现 `null` 元素，返回值为 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 返回值
 
 返回被移除的最后一个元素；列表为空时返回 `null`。
-
-列表里允许出现 `null` 元素，因此返回值是 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getActualMinimum
 
 # getActualMinimum()
 
-`GregorianCalendar` 的 **`getActualMinimum`** 返回指定日历字段在当前日历时间值下**可能的最小值**。它会结合当前时间值以及 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange`、`getTimeZone` 的设置来计算。
-
 ```java
 public int getActualMinimum(int field)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getActualMinimum`** 返回指定日历字段在当前日历时间值下**可能的最小值**。它会结合当前时间值以及 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange`、`getTimeZone` 的设置来计算。
 
 大多数情况下结果与 `getMinimum(field)` 相同；特殊之处出现在**改历当月**：改历日期会把一段日历日期“跳过”，使当月实际存在的最早一天不再是 1 号。例如改历日期是 1970 年 1 月 10 日、当前日期是 1970 年 1 月 20 日时，`DAY_OF_MONTH` 的实际最小值是 10，因为改历后 1 月 10 日的前一天跳到了儒略历的 1969 年 12 月，中间那段日期不存在。
 

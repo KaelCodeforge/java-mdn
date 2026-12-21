@@ -5,11 +5,13 @@ compat: java.util.Vector#trimToSize
 
 # trimToSize()
 
-`Vector.trimToSize` 把本 `Vector` 的容量调整为当前大小。若当前容量大于大小，就用一个更小的数组替换内部数据数组（字段 `elementData`），从而释放多余存储。
-
 ```java
 public void trimToSize()
 ```
+
+## 描述
+
+`Vector.trimToSize` 把本 `Vector` 的容量调整为当前大小。若当前容量大于大小，就用一个更小的数组替换内部数据数组（字段 `elementData`），从而释放多余存储。
 
 应用程序可以用它把 `Vector` 的存储空间压缩到最小。调整的只是**容量**，元素和大小 `size()` 都不变；之后继续 `add` 元素时仍会按正常规则自动扩容。
 

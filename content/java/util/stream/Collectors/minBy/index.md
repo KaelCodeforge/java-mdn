@@ -5,11 +5,15 @@ compat: java.util.stream.Collectors#minBy
 
 # minBy()
 
-`Collectors` 的 **`minBy`** 返回一个按给定 `Comparator` 选出最小元素的收集器，结果用 `Optional<T>` 表示。没有元素时得到 `Optional.empty()`。
-
 ```java
 public static Collector<T, ?, Optional<T>> minBy(java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Collectors` 的 **`minBy`** 返回一个按给定 `Comparator` 选出最小元素的收集器，结果用 `Optional<T>` 表示。没有元素时得到 `Optional.empty()`。
+
+顺序流中遇到比较结果相等的元素时，保留先遇到的那个。这只是 `reducing(BinaryOperator.minBy(comparator))` 的简写，适合作为分组下游收集器；普通流求最小值也可以直接用流的 `min`。
 
 ## 参数
 
@@ -20,11 +24,7 @@ public static Collector<T, ?, Optional<T>> minBy(java.util.Comparator<? super T>
 
 ## 返回值
 
-返回 `Collector<T, ?, Optional<T>>`。
-
-- 非空流返回包含最小元素的 `Optional`；空流返回 `Optional.empty()`。
-- 顺序流中遇到比较结果相等的元素时，保留先遇到的那个。
-- 这只是 `reducing(BinaryOperator.minBy(comparator))` 的简写，适合作为分组下游收集器；普通流求最小值也可以直接用流的 `min`。
+返回 `Collector<T, ?, Optional<T>>`：非空流返回包含最小元素的 `Optional`；空流返回 `Optional.empty()`。
 
 ## 异常
 

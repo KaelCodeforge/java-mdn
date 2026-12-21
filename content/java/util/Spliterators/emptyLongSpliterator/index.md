@@ -5,11 +5,13 @@ compat: java.util.Spliterators#emptyLongSpliterator
 
 # emptyLongSpliterator()
 
-`Spliterators` 的 **`emptyLongSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfLong`。
-
 ```java
 public static Spliterator.OfLong emptyLongSpliterator()
 ```
+
+## 描述
+
+`Spliterators` 的 **`emptyLongSpliterator`** 创建一个不含任何元素的空 `Spliterator.OfLong`。
 
 它返回的是 `long` 基本类型特化的空 spliterator，可以直接与 `LongConsumer` 或 `PrimitiveIterator.OfLong` 配合使用，不需要装箱。
 

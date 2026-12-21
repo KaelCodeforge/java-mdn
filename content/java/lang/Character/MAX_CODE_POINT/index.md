@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_CODE_POINT
 
 # MAX_CODE_POINT
 
-Unicode 码点的最大值，常量的值是 `0x10FFFF`（十进制 `1114111`）。`Character.isValidCodePoint` 只接受 `MIN_CODE_POINT` 到 `MAX_CODE_POINT` 之间的值，超出这个范围的整数不是合法码点。
-
 ```java
 public static final int MAX_CODE_POINT
 ```
+
+## 描述
+
+Unicode 码点的最大值，常量的值是 `0x10FFFF`（十进制 `1114111`）。`Character.isValidCodePoint` 只接受 `MIN_CODE_POINT` 到 `MAX_CODE_POINT` 之间的值，超出这个范围的整数不是合法码点。
 
 ## 字段值
 

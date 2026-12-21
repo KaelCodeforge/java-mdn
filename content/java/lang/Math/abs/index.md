@@ -5,14 +5,16 @@ compat: java.lang.Math#abs
 
 # abs()
 
-返回参数的绝对值：参数非负时原样返回，参数为负时返回其相反数。有 `double`、`float`、`int`、`long` 四个重载。
-
 ```java
 public static double abs(double value)
 public static float abs(float value)
 public static int abs(int value)
 public static long abs(long value)
 ```
+
+## 描述
+
+返回参数的绝对值：参数非负时原样返回，参数为负时返回其相反数。有 `double`、`float`、`int`、`long` 四个重载。浮点重载等价于把符号位清零。整数重载在参数等于 `Integer.MIN_VALUE` 或 `Long.MIN_VALUE` 时取负会溢出；需要在这时抛异常的话用 {{Jref java.lang.Math#negateExact-int}} / `negateExact(long)`。
 
 ## 参数
 
@@ -25,8 +27,8 @@ public static long abs(long value)
 
 返回同类型的绝对值，重载分别返回 `double`、`float`、`int`、`long`。
 
-- 浮点重载：参数是正零或负零时结果为正零；参数是无穷大时结果为正无穷大；参数是 NaN 时结果为 NaN（等价于把符号位清零）。
-- 整数重载的边界：如果参数等于 `Integer.MIN_VALUE` 或 `Long.MIN_VALUE`，取负会发生溢出，结果仍是同一个负数（`Math.abs(Integer.MIN_VALUE) == Integer.MIN_VALUE`）。需要在这时抛异常的话用 {{Jref java.lang.Math#negateExact-int}} / `negateExact(long)`。
+- 浮点重载：参数是正零或负零时结果为正零；参数是无穷大时结果为正无穷大；参数是 NaN 时结果为 NaN。
+- 整数重载的边界：如果参数等于 `Integer.MIN_VALUE` 或 `Long.MIN_VALUE`，取负会发生溢出，结果仍是同一个负数（`Math.abs(Integer.MIN_VALUE) == Integer.MIN_VALUE`）。
 
 ## 示例
 

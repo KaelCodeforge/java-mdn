@@ -5,11 +5,13 @@ compat: java.lang.Short#SIZE
 
 # SIZE
 
-`Short` 的 **`SIZE`** 常量表示一个 `short` 值在二进制补码形式下占用的位数，值为 `16`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Short` 的 **`SIZE`** 常量表示一个 `short` 值在二进制补码形式下占用的位数，值为 `16`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#pop
 
 # pop()
 
-`ArrayDeque` 的 **`pop()`** 从本 deque 所表示的栈中弹出元素：移除并返回 deque 的第一个元素（队头），也就是栈顶。它等价于 `removeFirst()`，与 `push(E)` 互为对偶操作。
-
 ```java
 public E pop()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`pop()`** 从本 deque 所表示的栈中弹出元素：移除并返回 deque 的第一个元素（队头），也就是栈顶。它等价于 `removeFirst()`，与 `push(E)` 互为对偶操作。
 
 ## 返回值
 

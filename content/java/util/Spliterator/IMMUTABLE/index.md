@@ -5,11 +5,13 @@ compat: java.util.Spliterator#IMMUTABLE
 
 # IMMUTABLE
 
-`Spliterator` 的 **`IMMUTABLE`** 特征常量表示元素源**不能被结构性修改**：元素不能被添加、替换或删除，因此遍历期间不可能发生这类变化。
-
 ```java
 public static final int IMMUTABLE
 ```
+
+## 描述
+
+`Spliterator` 的 **`IMMUTABLE`** 特征常量表示元素源**不能被结构性修改**：元素不能被添加、替换或删除，因此遍历期间不可能发生这类变化。
 
 既没有报告 `IMMUTABLE` 也没有报告 {{Jref java.util.Spliterator#CONCURRENT}} 的 Spliterator，应当有一份成文的策略来说明如何处理遍历期间检测到的结构性干扰，例如抛出 `ConcurrentModificationException`。`CopyOnWriteArrayList` 这类并发写时复制的集合就是不可变源的典型例子。
 

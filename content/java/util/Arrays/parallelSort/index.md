@@ -5,14 +5,16 @@ compat: java.util.Arrays#parallelSort
 
 # parallelSort()
 
-`Arrays` 的 **`parallelSort`** 是 {{Jref java.util.Arrays#sort}} 的并行版本：把数组切成若干子数组，各自排好再归并，任务交给 `ForkJoinPool.commonPool()` 执行。签名、参数、排序结果都和 `sort` 一样，区别只在**用几个核**。
-
 ```java
 public static void parallelSort(int[] array)
 public static void parallelSort(int[] array, int fromIndex, int toIndex)
 public static void parallelSort(T[] array, Comparator<? super T> comparator)
 public static void parallelSort(T[] array, int fromIndex, int toIndex, Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Arrays` 的 **`parallelSort`** 是 {{Jref java.util.Arrays#sort}} 的并行版本：把数组切成若干子数组，各自排好再归并，任务交给 `ForkJoinPool.commonPool()` 执行。签名、参数、排序结果都和 `sort` 一样，区别只在**用几个核**。
 
 共 18 个重载，和 `sort` 一一对应：7 个基本类型 + `Object[]` 的全数组版与区间版，加泛型 `Comparator` 版的 2 个。
 

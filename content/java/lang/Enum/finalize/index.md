@@ -5,11 +5,13 @@ compat: java.lang.Enum#finalize
 
 # finalize()
 
-`Enum` 的 `finalize` 是空实现，并被声明为 `protected final`：枚举类不能定义自己的 `finalize` 方法。
-
 ```java
 protected final void finalize()
 ```
+
+## 描述
+
+`Enum` 的 `finalize` 是空实现，并被声明为 `protected final`：枚举类不能定义自己的 `finalize` 方法。
 
 javadoc 的说明很直接：「枚举类不能有 finalize 方法」。`Enum` 把这个方法定成 `final` 的空方法，枚举类型就无法重写它；在枚举声明里写 `finalize()` 会编译失败。调用它本身什么也不做。
 

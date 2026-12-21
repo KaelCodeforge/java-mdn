@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#getLocale
 
 # getLocale()
 
-`ResourceBundle` 的 **`getLocale`** 方法返回这个资源包对应的区域（`Locale`）。调用 {{Jref java.util.ResourceBundle#getBundle-String-Locale}} 之后可以用它确认返回的资源包究竟对应请求的区域，还是回退到了别的区域或基础包。
-
 ```java
 public Locale getLocale()
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`getLocale`** 方法返回这个资源包对应的区域（`Locale`）。调用 {{Jref java.util.ResourceBundle#getBundle-String-Locale}} 之后可以用它确认返回的资源包究竟对应请求的区域，还是回退到了别的区域或基础包。
 
 ## 返回值
 

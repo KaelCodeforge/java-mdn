@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#getCount
 
 # getCount()
 
-`IntSummaryStatistics` 的 **`getCount`** 返回已经记录进统计的数值个数：每次调用 {{Jref java.util.IntSummaryStatistics#accept}} 加一，合并另一份统计时把对方的计数加进来。
-
 ```java
 public final long getCount()
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`getCount`** 返回已经记录进统计的数值个数：每次调用 {{Jref java.util.IntSummaryStatistics#accept}} 加一，合并另一份统计时把对方的计数加进来。
 
 计数用 `long` 保存，不会因为记录数量多而像 `int` 那样提前溢出。刚创建或还没有接收任何值的实例返回 `0`，因此它也是判断这份统计是否「有数据」的依据之一。
 

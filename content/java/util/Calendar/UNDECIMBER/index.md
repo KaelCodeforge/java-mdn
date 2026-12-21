@@ -5,11 +5,13 @@ compat: java.util.Calendar#UNDECIMBER
 
 # UNDECIMBER
 
-`Calendar.MONTH` 字段的取值常量，表示一年的第十三个月，值为 `12`。`GregorianCalendar` 不使用这个值（公历一年只有 12 个月，`DECEMBER` 为 `11`），它主要供阴历等存在闰月的日历系统使用。
-
 ```java
 public static final int UNDECIMBER
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值常量，表示一年的第十三个月，值为 `12`。`GregorianCalendar` 不使用这个值（公历一年只有 12 个月，`DECEMBER` 为 `11`），它主要供阴历等存在闰月的日历系统使用。
 
 ## 字段值
 

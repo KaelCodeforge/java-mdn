@@ -5,11 +5,13 @@ compat: java.util.Locale#lookupTag
 
 # lookupTag()
 
-静态方法，按 RFC 4647 的 **lookup** 机制，从候选语言标签集合里选出与用户语言优先级列表最匹配的一个。
-
 ```java
 public static String lookupTag(java.util.List<java.util.Locale.LanguageRange> priorityList, java.util.Collection<java.lang.String> tags)
 ```
+
+## 描述
+
+静态方法，按 RFC 4647 的 **lookup** 机制，从候选语言标签集合里选出与用户语言优先级列表最匹配的一个。
 
 ## 参数
 

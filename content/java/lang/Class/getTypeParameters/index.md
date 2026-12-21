@@ -5,11 +5,13 @@ compat: java.lang.Class#getTypeParameters
 
 # getTypeParameters()
 
-`Class` 的 `getTypeParameters` 返回该泛型声明（类、接口等）声明的**类型参数**列表，顺序与源码中的声明顺序一致。声明不是泛型时返回长度为 0 的数组。
-
 ```java
 public TypeVariable<Class<T>>[] getTypeParameters()
 ```
+
+## 描述
+
+`Class` 的 `getTypeParameters` 返回该泛型声明（类、接口等）声明的**类型参数**列表，顺序与源码中的声明顺序一致。声明不是泛型时返回长度为 0 的数组。
 
 这个方法来自 `java.lang.reflect.GenericDeclaration` 接口，`Class` 是该接口的实现之一。
 

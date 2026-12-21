@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#getChars
 
 # getChars()
 
-`StringBuffer` 的 **`getChars`** 把序列中一段字符复制到目标字符数组里：从下标 `sourceBegin` 开始，到 `sourceEnd - 1` 结束，共复制 `sourceEnd - sourceBegin` 个字符。
-
 ```java
 public void getChars(int sourceBegin, int sourceEnd, char[] destination, int destinationBegin)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`getChars`** 把序列中一段字符复制到目标字符数组里：从下标 `sourceBegin` 开始，到 `sourceEnd - 1` 结束，共复制 `sourceEnd - sourceBegin` 个字符。
 
 被复制的字符写入 `destination` 中从 `destinationBegin` 开始的位置，最后一个字符落在 `destinationBegin + (sourceEnd - sourceBegin) - 1`。复制不会改变 `StringBuffer` 本身的内容；它是把缓冲内容批量搬进 `char[]` 的底层方式。
 

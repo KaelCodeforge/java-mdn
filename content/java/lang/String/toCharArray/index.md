@@ -5,15 +5,13 @@ compat: java.lang.String#toCharArray
 
 # toCharArray()
 
-`String` 的 **`toCharArray()`** 方法把整个字符串复制成一个新的 `char` 数组，复制出来的数组可以随意修改，不影响原字符串。
-
 ```java
 public char[] toCharArray()
 ```
 
-## 返回值
+## 描述
 
-新的字符数组，长度等于 `length()`，内容是整串的 UTF-16 代码单元。空串返回长度 0 的数组，方法无参数、不抛异常。
+`String` 的 **`toCharArray()`** 方法把整个字符串复制成一个新的 `char` 数组，复制出来的数组可以随意修改，不影响原字符串。
 
 `toCharArray()` 每次调用都**新建并拷贝**一个数组：
 
@@ -29,6 +27,10 @@ public char[] toCharArray()
 - **总是整串**。只要一段的话用 {{Jref java.lang.String#getChars}}（可以复用缓冲区），或者 `substring` 后再转。
 - **总是一次分配 + 一次拷贝**。在很热的循环里对同一大字符串反复 `toCharArray()` 会产生大量短命数组；能复用一块 `char[]` 就用 `getChars`。
 - 与 `new String(char[])` 互为逆操作，各自都是一次拷贝。
+
+## 返回值
+
+新的字符数组，长度等于 `length()`，内容是整串的 UTF-16 代码单元。空串返回长度 0 的数组。方法无参数、不抛异常。
 
 ## 示例
 

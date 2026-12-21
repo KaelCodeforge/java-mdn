@@ -5,11 +5,13 @@ compat: java.util.Calendar#HOUR_OF_DAY
 
 # HOUR_OF_DAY
 
-用于 `get` 和 `set` 的字段编号，表示一天中的小时。`HOUR_OF_DAY` 用在 24 小时制中，例如下午 10:04:15.250 的 `HOUR_OF_DAY` 是 `22`。
-
 ```java
 public static final int HOUR_OF_DAY
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示一天中的小时。`HOUR_OF_DAY` 用在 24 小时制中，例如下午 10:04:15.250 的 `HOUR_OF_DAY` 是 `22`。
 
 ## 字段值
 

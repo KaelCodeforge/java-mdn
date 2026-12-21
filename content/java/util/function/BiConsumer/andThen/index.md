@@ -5,11 +5,13 @@ compat: java.util.function.BiConsumer#andThen
 
 # andThen()
 
-返回一个组合的 `BiConsumer`：先执行当前操作，再把同一对参数交给传入的 `after` 操作。
-
 ```java
 public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super U> after)
 ```
+
+## 描述
+
+返回一个组合的 `BiConsumer`：先执行当前操作，再把同一对参数交给传入的 `after` 操作。对参数 `(value, other)` 调用组合对象的 `accept` 时，先执行 `this.accept(value, other)`，再执行 `after.accept(value, other)`，两次拿到的是同一对参数。求值时任一操作抛出的异常都会原样传给组合对象的调用方；如果当前操作抛了异常，`after` 不会被执行。
 
 ## 参数
 
@@ -20,9 +22,7 @@ public BiConsumer<T, U> andThen(java.util.function.BiConsumer<? super T, ? super
 
 ## 返回值
 
-返回一个**新的** `BiConsumer<T, U>`，当前对象和 `after` 本身都不受影响。对参数 `(value, other)` 调用组合对象的 `accept` 时，先执行 `this.accept(value, other)`，再执行 `after.accept(value, other)`，两次拿到的是同一对参数。
-
-求值时任一操作抛出的异常都会原样传给组合对象的调用方；如果当前操作抛了异常，`after` 不会被执行。
+返回一个**新的** `BiConsumer<T, U>`，当前对象和 `after` 本身都不受影响。
 
 ## 异常
 

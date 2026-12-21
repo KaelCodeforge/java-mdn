@@ -5,14 +5,16 @@ compat: java.util.Arrays#parallelSetAll
 
 # parallelSetAll()
 
-`Arrays` 的 **`parallelSetAll`** 是 {{Jref java.util.Arrays#setAll}} 的并行版本：同样的「下标 → 值」函数，多个线程分块同时填。数组小看不出差别，大数组（百万级）能快几倍。
-
 ```java
 public static void parallelSetAll(int[] array, IntUnaryOperator generator)
 public static void parallelSetAll(double[] array, IntToDoubleFunction generator)
 public static void parallelSetAll(long[] array, IntToLongFunction generator)
 public static <T> void parallelSetAll(T[] array, IntFunction<? extends T> generator)
 ```
+
+## 描述
+
+`Arrays` 的 **`parallelSetAll`** 是 {{Jref java.util.Arrays#setAll}} 的并行版本：同样的「下标 → 值」函数，多个线程分块同时填。数组小看不出差别，大数组（百万级）能快几倍。
 
 共 4 个重载，与 `setAll` 一一对应。
 

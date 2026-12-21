@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#resolveClass
 
 # resolveClass()
 
-`ClassLoader` 的 **`resolveClass(Class<?> type)`** 用于链接（link）指定的类。这个名字容易引起误解：它做的是“链接”而不是“解析符号”。类加载器在定义类之后可以调用它；如果指定的类已经链接过，方法直接返回，否则按 Java 语言规范“执行”一章的描述完成链接。实际加载类时，`loadClass` 等方法也会在需要时自动完成链接。
-
 ```java
 protected final void resolveClass(Class<?> type)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`resolveClass(Class<?> type)`** 用于链接（link）指定的类。这个名字容易引起误解：它做的是“链接”而不是“解析符号”。类加载器在定义类之后可以调用它；如果指定的类已经链接过，方法直接返回，否则按 Java 语言规范“执行”一章的描述完成链接。实际加载类时，`loadClass` 等方法也会在需要时自动完成链接。
 
 ## 参数
 

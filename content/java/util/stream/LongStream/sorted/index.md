@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#sorted
 
 # sorted()
 
-`sorted` 返回元素按自然顺序（`long` 数值从小到大）排列后的流。它是一个有状态中间操作：必须看到全部元素才能确定排序结果，因此不能在无限流上单独使用。
-
 ```java
 public abstract LongStream sorted()
 ```
+
+## 描述
+
+`sorted` 返回元素按自然顺序（`long` 数值从小到大）排列后的流。它是一个有状态中间操作：必须看到全部元素才能确定排序结果，因此不能在无限流上单独使用。
 
 ## 返回值
 

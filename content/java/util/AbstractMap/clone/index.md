@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#clone
 
 # clone()
 
-返回当前 `AbstractMap` 实例的一份**浅拷贝**：键和值对象本身**不会被克隆**，拷贝里放的是同一批引用。方法修饰符是 `protected`，只有子类能调用；子类通常把它重写为 `public` 并返回更具体的类型。
-
 ```java
 protected Object clone()
 ```
+
+## 描述
+
+返回当前 `AbstractMap` 实例的一份**浅拷贝**：键和值对象本身**不会被克隆**，拷贝里放的是同一批引用。方法修饰符是 `protected`，只有子类能调用；子类通常把它重写为 `public` 并返回更具体的类型。
 
 `AbstractMap` 的实现先调用 `super.clone()` 得到字段的逐字段复制，再把拷贝对象上的 `keySet` 和 `values` 视图缓存字段清空为 `null`，这样克隆出来的 map 第一次请求视图时会创建属于它自己的视图实例。如果子类没有实现 `Cloneable`，`super.clone()` 会抛出 `CloneNotSupportedException`。
 

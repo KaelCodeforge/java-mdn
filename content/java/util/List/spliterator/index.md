@@ -5,15 +5,13 @@ compat: java.util.List#spliterator
 
 # spliterator()
 
-`List` 的 **`spliterator()`** 创建一个遍历当前列表元素的 `Spliterator`，用于顺序或并行的批量遍历。
-
 ```java
 public Spliterator<E> spliterator()
 ```
 
-## 返回值
+## 描述
 
-返回 `Spliterator<E>`：覆盖当前列表元素的拆分迭代器。
+`List` 的 **`spliterator()`** 创建一个遍历当前列表元素的 `Spliterator`，用于顺序或并行的批量遍历。
 
 规范保证它报告两个特征值：
 
@@ -23,6 +21,10 @@ public Spliterator<E> spliterator()
 具体实现可以报告额外的特征值，并且应当在自己的文档里说明。默认实现通过列表的 `Iterator` 创建一个**延迟绑定**（late-binding）的 `Spliterator`，它继承了列表迭代器的 **fail-fast** 特性：遍历开始后如果列表被结构性修改，通常会抛 `ConcurrentModificationException`。默认创建出来的 `Spliterator` 还会额外报告 `Spliterator.SUBSIZED`。
 
 绝大多数情况下不需要直接操作 `Spliterator`：顺序遍历用 `iterator()` 或 for-each 即可，需要并行流时用 `list.stream()` 或 `list.parallelStream()`，底层会自己获取 spliterator。
+
+## 返回值
+
+返回 `Spliterator<E>`：覆盖当前列表元素的拆分迭代器。
 
 ## 示例
 

@@ -5,6 +5,12 @@ compat: java.util.Date#toString
 
 # toString()
 
+```java
+public String toString()
+```
+
+## 描述
+
 `Date` 的 **`toString()`** 方法把此 `Date` 对象转换为如下形式的字符串：
 
 ```text
@@ -12,10 +18,6 @@ dow mon dd hh:mm:ss zzz yyyy
 ```
 
 其中 `dow` 是星期（`Sun` 到 `Sat`），`mon` 是月份（`Jan` 到 `Dec`），`dd` 是 01 到 31 的两位日期，`hh` 是 00 到 23 的两位小时，`mm` 是 00 到 59 的两位分钟，`ss` 是 00 到 61 的两位秒，`zzz` 是时区缩写（可能反映夏令时；没有时区信息时为空字符串），`yyyy` 是四位年份。所有字段都按本地时区解释。
-
-```java
-public String toString()
-```
 
 格式固定为英文缩写，不随默认 `Locale` 改变，但会随默认 `TimeZone` 改变。
 

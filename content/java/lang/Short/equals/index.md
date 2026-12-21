@@ -5,11 +5,13 @@ compat: java.lang.Short#equals
 
 # equals()
 
-`Short` 的 **`equals(Object)`** 比较当前对象与指定对象：当且仅当参数不为 `null`、且是一个数值相同的 `Short` 对象时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Short` 的 **`equals(Object)`** 比较当前对象与指定对象：当且仅当参数不为 `null`、且是一个数值相同的 `Short` 对象时返回 `true`。
 
 ## 参数
 

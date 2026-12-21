@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#isDestroyed
 
 # isDestroyed()
 
-`isDestroyed()` 测试本线程组是否已经被销毁。线程组通过 {{Jref java.lang.ThreadGroup#destroy}} 显式销毁，守护线程组在最后一个线程停止或最后一个子组销毁时自动销毁。
-
 ```java
 public boolean isDestroyed()
 ```
+
+## 描述
+
+> **已废弃**：该成员已废弃，新代码不应再使用。
+
+`isDestroyed()` 测试本线程组是否已经被销毁。线程组通过 {{Jref java.lang.ThreadGroup#destroy}} 显式销毁，守护线程组在最后一个线程停止或最后一个子组销毁时自动销毁。
 
 ## 返回值
 

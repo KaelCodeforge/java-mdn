@@ -5,11 +5,13 @@ compat: java.lang.System#getProperties
 
 # getProperties()
 
-`System` 的 **`getProperties()`** 获取当前的系统属性。如果存在安全管理器，会先无参调用它的 `checkPropertiesAccess` 方法，这可能抛出 `SecurityException`。
-
 ```java
 public static Properties getProperties()
 ```
+
+## 描述
+
+`System` 的 **`getProperties()`** 获取当前的系统属性。如果存在安全管理器，会先无参调用它的 `checkPropertiesAccess` 方法，这可能抛出 `SecurityException`。
 
 当前供 {{Jref java.lang.System#getProperty-String}} 使用的系统属性集合以 `Properties` 对象返回。如果此前还没有系统属性集合，会先创建并初始化一个。返回的是**当前属性集合对象本身**，不是副本：修改这个 `Properties`（例如调用 `setProperty`）会直接影响后续 `getProperty` 的结果。
 

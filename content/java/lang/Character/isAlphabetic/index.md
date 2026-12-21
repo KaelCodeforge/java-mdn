@@ -5,11 +5,15 @@ compat: java.lang.Character#isAlphabetic
 
 # isAlphabetic()
 
-`Character` 的 **`isAlphabetic`** 方法判断指定码点是否为字母（alphabet）字符。
-
 ```java
 public static boolean isAlphabetic(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`isAlphabetic`** 方法判断指定码点是否为字母（alphabet）字符。
+
+对增补字符同样有效，例如数学粗体大写 `A`（`U+1D400`）返回 `true`。注意它不只看「字母类别」，像罗马数字十二 `'\u216B'`（`LETTER_NUMBER`）以及带 `Other_Alphabetic` 属性的组合符号 `'\u0903'` 也返回 `true`。
 
 ## 参数
 
@@ -29,7 +33,7 @@ public static boolean isAlphabetic(int codePoint)
 - `OTHER_LETTER`
 - `LETTER_NUMBER`
 
-返回值是基本类型，不涉及返回原对象。方法不抛异常；对增补字符同样有效，例如数学粗体大写 `A`（`U+1D400`）返回 `true`。注意它不只看「字母类别」，像罗马数字十二 `'\u216B'`（`LETTER_NUMBER`）以及带 `Other_Alphabetic` 属性的组合符号 `'\u0903'` 也返回 `true`。
+返回值是基本类型，不涉及返回原对象。方法不抛异常；对增补字符同样有效。
 
 ## 示例
 

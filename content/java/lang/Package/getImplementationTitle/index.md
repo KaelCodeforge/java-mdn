@@ -5,11 +5,13 @@ compat: java.lang.Package#getImplementationTitle
 
 # getImplementationTitle()
 
-返回这个包的**实现标题**（implementation title），即提供这份实现的软件或运行环境的名称。实现标题、实现版本和实现供应商一起标识具体的实现，内容由供应商自行决定，通常来自清单里的 `Implementation-Title` 属性。
-
 ```java
 public String getImplementationTitle()
 ```
+
+## 描述
+
+返回这个包的**实现标题**（implementation title），即提供这份实现的软件或运行环境的名称。实现标题、实现版本和实现供应商一起标识具体的实现，内容由供应商自行决定，通常来自清单里的 `Implementation-Title` 属性。
 
 ## 返回值
 

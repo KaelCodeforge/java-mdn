@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedCollection
 
 # synchronizedCollection()
 
-`Collections.synchronizedCollection` 返回一个由指定集合支持的**同步（线程安全）集合**视图。为了保证串行访问，对底层集合的**所有**访问都必须经由返回的集合进行。
-
 ```java
 public static Collection<T> synchronizedCollection(java.util.Collection<T> collection)
 ```
+
+## 描述
+
+`Collections.synchronizedCollection` 返回一个由指定集合支持的**同步（线程安全）集合**视图。为了保证串行访问，对底层集合的**所有**访问都必须经由返回的集合进行。
 
 它不会复制底层集合：返回的集合和原集合共享同一份数据，通过任一方做的修改另一方都能看到，只是返回的集合给每个方法套上了同步锁。正因为如此，必须丢弃对原集合的直接引用，否则绕过视图的访问不受同步保护。
 

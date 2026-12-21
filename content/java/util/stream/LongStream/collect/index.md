@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#collect
 
 # collect()
 
-对流元素执行可变归约（mutable reduction）：用一个可变结果容器收集元素，并返回这个容器。
-
 ```java
 public abstract R collect(java.util.function.Supplier<R> supplier, java.util.function.ObjLongConsumer<R> accumulator, java.util.function.BiConsumer<R, R> combiner)
 ```
+
+## 描述
+
+对流元素执行可变归约（mutable reduction）：用一个可变结果容器收集元素，并返回这个容器。
 
 它等价于：先调用 `supplier.get()` 得到结果容器，再让每个元素执行 `accumulator.accept(result, element)` 把元素并入容器，最后返回该容器。与 `reduce(long, LongBinaryOperator)` 一样，`collect` 的写法可以在并行流中执行而无需额外同步。
 

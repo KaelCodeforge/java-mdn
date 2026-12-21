@@ -5,11 +5,13 @@ compat: java.lang.System#identityHashCode
 
 # identityHashCode()
 
-`System` 的 **`identityHashCode(Object object)`** 返回给定对象的身份哈希码，结果与默认 `Object.hashCode()` 方法返回的相同，**无论该对象的类是否重写了 `hashCode()`**。`null` 引用的哈希码为 `0`。
-
 ```java
 public static int identityHashCode(Object object)
 ```
+
+## 描述
+
+`System` 的 **`identityHashCode(Object object)`** 返回给定对象的身份哈希码，结果与默认 `Object.hashCode()` 方法返回的相同，**无论该对象的类是否重写了 `hashCode()`**。`null` 引用的哈希码为 `0`。
 
 对象的身份哈希码只取决于对象身份，与对象内容无关；同一个对象在同一个虚拟机中多次调用返回相同的值，不同对象通常得到不同的值。
 

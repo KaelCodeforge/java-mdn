@@ -5,11 +5,18 @@ compat: java.util.AbstractSequentialList#listIterator
 
 # listIterator()
 
-返回从指定位置开始的列表迭代器（双向遍历）。这是 `AbstractSequentialList` 中唯一的**抽象**方法：继承它的列表必须实现 `listIterator(int)`（通常还有 `size()`），其余位置访问方法都由这个迭代器驱动。
-
 ```java
 public abstract ListIterator<E> listIterator(int index)
 ```
+
+## 描述
+
+返回从指定位置开始的列表迭代器（双向遍历）。这是 `AbstractSequentialList` 中唯一的**抽象**方法：继承它的列表必须实现 `listIterator(int)`（通常还有 `size()`），其余位置访问方法都由这个迭代器驱动。由于方法声明为 `abstract`，这里没有默认实现，返回何种迭代器完全由子类决定：
+
+- 不要求顺序之外的能力时，迭代器至少要实现 `hasNext`、`next`、`hasPrevious`、`previous`、`nextIndex`、`previousIndex`，此时列表是只读的；
+- 若还要支持修改，需在迭代器上实现 `set`；若要支持增删元素，还要实现 `add` 和 `remove`，否则基类的 [`set`](../set/index.md) / [`add`](../add/index.md) / [`addAll`](../addAll/index.md) / [`remove`](../remove/index.md) 会抛出 `UnsupportedOperationException`。
+
+基类的 `iterator()` 调用的无参 `listIterator()` 最终也落到这个带下标的方法上（即 `listIterator(0)`）。此外，基类会把本方法返回的迭代器抛出的 `NoSuchElementException` 转换为 `IndexOutOfBoundsException`，所以实现时最好让越界调用在 `listIterator(index)` 阶段就抛出 `IndexOutOfBoundsException`。
 
 ## 参数
 
@@ -20,12 +27,7 @@ public abstract ListIterator<E> listIterator(int index)
 
 ## 返回值
 
-返回从 `index` 位置开始的 `ListIterator<E>`，此时 `nextIndex()` 为 `index`、`previousIndex()` 为 `index - 1`。由于方法声明为 `abstract`，这里没有默认实现，返回何种迭代器完全由子类决定：
-
-- 不要求顺序之外的能力时，迭代器至少要实现 `hasNext`、`next`、`hasPrevious`、`previous`、`nextIndex`、`previousIndex`，此时列表是只读的；
-- 若还要支持修改，需在迭代器上实现 `set`；若要支持增删元素，还要实现 `add` 和 `remove`，否则基类的 [`set`](../set/index.md) / [`add`](../add/index.md) / [`addAll`](../addAll/index.md) / [`remove`](../remove/index.md) 会抛出 `UnsupportedOperationException`。
-
-基类的 `iterator()` 调用的无参 `listIterator()` 最终也落到这个带下标的方法上（即 `listIterator(0)`）。此外，基类会把本方法返回的迭代器抛出的 `NoSuchElementException` 转换为 `IndexOutOfBoundsException`，所以实现时最好让越界调用在 `listIterator(index)` 阶段就抛出 `IndexOutOfBoundsException`。
+返回从 `index` 位置开始的 `ListIterator<E>`，此时 `nextIndex()` 为 `index`、`previousIndex()` 为 `index - 1`。返回的迭代器由子类决定。
 
 ## 异常
 

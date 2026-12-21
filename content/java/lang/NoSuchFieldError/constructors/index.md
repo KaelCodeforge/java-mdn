@@ -5,14 +5,20 @@ compat: java.lang.NoSuchFieldError#constructors
 
 # NoSuchFieldError(...)
 
-`NoSuchFieldError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的错误；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
-
 ```java
 public NoSuchFieldError()
 public NoSuchFieldError(String string)
 ```
 
+## 描述
+
+`NoSuchFieldError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的错误；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
+
 两个构造器都只是把参数（或无消息）交给父类 `IncompatibleClassChangeError` 的构造器。这个错误通常由虚拟机在运行期解析字段引用时抛出，业务代码里手工构造它多见于测试和模拟。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的实例都属于 `Error`（经 `IncompatibleClassChangeError`、`LinkageError`），是非受检的，在代码里抛出不需要声明 `throws`。
 
 ## 参数
 
@@ -24,12 +30,6 @@ public NoSuchFieldError(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 两个构造器创建的实例都属于 `Error`（经 `IncompatibleClassChangeError`、`LinkageError`），是非受检的，在代码里抛出不需要声明 `throws`。
 
 ## 示例
 

@@ -5,11 +5,15 @@ compat: java.lang.Thread#clone
 
 # clone()
 
-`Thread` 的 **`clone()`** 方法总是抛出 `CloneNotSupportedException`：线程无法被有意义地克隆，需要新线程时应直接构造一个新的 `Thread` 对象。
-
 ```java
 protected Object clone()
 ```
+
+## 描述
+
+`Thread` 的 **`clone()`** 方法总是抛出 `CloneNotSupportedException`：线程无法被有意义地克隆，需要新线程时应直接构造一个新的 `Thread` 对象。
+
+`Thread` 代表一条真实的执行流，复制它的字段无法复制正在运行的系统线程，因此 `clone` 被实现为直接拒绝。替代做法是 `new Thread(runnable, original.getName())`，新建一个线程；如果要复用原线程的执行目标，可以把原任务的 `Runnable` 传给新线程。
 
 ## 返回值
 
@@ -20,10 +24,6 @@ protected Object clone()
 | 情况 | 抛出的异常 |
 |---|---|
 | 总是抛出 | `CloneNotSupportedException` |
-
-## 说明
-
-`Thread` 代表一条真实的执行流，复制它的字段无法复制正在运行的系统线程，因此 `clone` 被实现为直接拒绝。替代做法是 `new Thread(runnable, original.getName())`，新建一个线程；如果要复用原线程的执行目标，可以把原任务的 `Runnable` 传给新线程。
 
 ## 示例
 

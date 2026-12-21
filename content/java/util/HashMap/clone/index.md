@@ -5,11 +5,13 @@ compat: java.util.HashMap#clone
 
 # clone()
 
-`HashMap` 的 **`clone`** 返回这个 `HashMap` 实例的浅拷贝：键和值对象本身不会被克隆。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`HashMap` 的 **`clone`** 返回这个 `HashMap` 实例的浅拷贝：键和值对象本身不会被克隆。
 
 新 map 与原 map 是两个独立对象，键值对集合相等（`equals` 为 `true`），对新 map 做增删改不会影响原 map，反之亦然。但「浅」体现在键和值上：如果值是可变对象（如 `StringBuilder`、数组、集合），新 map 里存的仍是同一个引用，通过任一 map 修改该对象，两边看到的变化是一样的。需要互不影响时应自行深拷贝值对象。
 

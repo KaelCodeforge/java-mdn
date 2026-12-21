@@ -5,11 +5,13 @@ compat: java.lang.Double#MIN_VALUE
 
 # MIN_VALUE
 
-`Double.MIN_VALUE` 是 `double` 类型能表示的**最小正非零值**，等于 `2^-1074`，十进制约为 `4.9E-324`。
-
 ```java
 public static final double MIN_VALUE
 ```
+
+## 描述
+
+`Double.MIN_VALUE` 是 `double` 类型能表示的**最小正非零值**，等于 `2^-1074`，十进制约为 `4.9E-324`。
 
 它等于十六进制浮点字面量 `0x0.0000000000001P-1022`，也等于 `Double.longBitsToDouble(0x1L)`。名字里虽然带 `MIN`，它的值却是**正数**，而且是一个次正规数（小于 `MIN_NORMAL`）：`double` 没有「最小的负数」常量，负数一侧的边界是 `-MAX_VALUE`。`MIN_VALUE / 2` 会舍入为 `0.0`。
 

@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#codePointAt
 
 # codePointAt()
 
-`StringBuffer` 的 **`codePointAt`** 返回指定下标处的 Unicode 码点。下标指的是 `char` 值（Unicode 代码单元），范围是 `0` 到 `length() - 1`。
-
 ```java
 public int codePointAt(int index)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`codePointAt`** 返回指定下标处的 Unicode 码点。下标指的是 `char` 值（Unicode 代码单元），范围是 `0` 到 `length() - 1`。
 
 如果给定下标处的 `char` 是高代理（high-surrogate），并且下一个下标小于序列长度、其 `char` 是低代理（low-surrogate），则返回这一对代理对应的增补码点（补充字符的完整码点）；否则直接返回下标处的 `char` 值。也就是说，当 `index` 指向代理对的高代理时，返回的是完整码点；指向低代理时，返回的是低代理本身的数值。
 

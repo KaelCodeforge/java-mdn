@@ -5,11 +5,13 @@ compat: java.util.PropertyResourceBundle#getKeys
 
 # getKeys()
 
-返回这个 `ResourceBundle` 及其**父资源包**中所有键的枚举。子包和父包恰好有同名键时，枚举里只出现一次，值为子包中的那个。
-
 ```java
 public Enumeration<String> getKeys()
 ```
+
+## 描述
+
+返回这个 `ResourceBundle` 及其**父资源包**中所有键的枚举。子包和父包恰好有同名键时，枚举里只出现一次，值为子包中的那个。
 
 这个方法覆盖了抽象基类 `ResourceBundle` 的 `getKeys()`。返回的 `Enumeration` 依次给出本资源包自己的键，再继续给出父资源包链上的键；如果这个资源包没有父包，就只有自己的键。
 

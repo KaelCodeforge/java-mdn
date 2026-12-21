@@ -5,11 +5,13 @@ compat: java.util.Calendar#getActualMinimum
 
 # getActualMinimum()
 
-返回在日历当前时间值下，指定日历字段可能的最小值。它按具体日期和日历系统计算，而不是只返回理论下界 {{Jref java.util.Calendar#getMinimum}}；对公历来说多数字段的实际上限与理论下限相同，但某些非公历系统的字段（例如不同年份的月份编号或闰月）会随当前时间值变化。默认实现使用迭代算法求出结果，子类如果有更高效的实现应当覆写，很多情况下直接返回 `getMinimum(field)` 即可。
-
 ```java
 public int getActualMinimum(int field)
 ```
+
+## 描述
+
+返回在日历当前时间值下，指定日历字段可能的最小值。它按具体日期和日历系统计算，而不是只返回理论下界 {{Jref java.util.Calendar#getMinimum}}；对公历来说多数字段的实际上限与理论下限相同，但某些非公历系统的字段（例如不同年份的月份编号或闰月）会随当前时间值变化。默认实现使用迭代算法求出结果，子类如果有更高效的实现应当覆写，很多情况下直接返回 `getMinimum(field)` 即可。
 
 ## 参数
 

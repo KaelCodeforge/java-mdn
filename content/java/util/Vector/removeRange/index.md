@@ -5,11 +5,13 @@ compat: java.util.Vector#removeRange
 
 # removeRange()
 
-删除列表中下标位于 `fromIndex`（含）到 `toIndex`（不含）之间的所有元素。后续元素整体左移（下标减小），列表长度缩短 `toIndex - fromIndex`。当 `toIndex == fromIndex` 时不做任何修改。
-
 ```java
 protected void removeRange(int value, int other)
 ```
+
+## 描述
+
+删除列表中下标位于 `fromIndex`（含）到 `toIndex`（不含）之间的所有元素。后续元素整体左移（下标减小），列表长度缩短 `toIndex - fromIndex`。当 `toIndex == fromIndex` 时不做任何修改。
 
 这是一个 **protected** 方法，只能由 `Vector` 的子类或同包代码调用，常见用途是让子类对外暴露按区间删除的能力。若两个下标之外的参数不合法，底层数组复制会抛下标相关异常，调用方应先自行校验区间。
 

@@ -5,22 +5,24 @@ compat: java.util.HashMap#values
 
 # values()
 
-`HashMap` 的 **`values()`** 返回一个包含此映射中所有值的 `Collection` **视图**；这个集合由映射支撑，与映射双向联动。
-
 ```java
 public Collection<V> values()
 ```
 
-## 返回值
+## 描述
 
-返回 `Collection<V>`：此映射中所有值的视图，不是拷贝。
+`HashMap` 的 **`values()`** 返回一个包含此映射中所有值的 `Collection` **视图**；这个集合由映射支撑，与映射双向联动。
 
 - 对映射的修改会反映到集合上，通过集合做的删除也会反映到映射上；
 - 集合支持删除元素：通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll`、`clear` 删除值，都会把对应的键值映射从映射里一并删掉；
 - 集合**不支持** `add` 和 `addAll`（向值视图里添加元素没有对应的键，因此会抛 `UnsupportedOperationException`）；
 - 如果遍历集合的过程中修改了映射（除了通过迭代器自己的 `remove`），遍历结果是未定义的；常见实现会抛 `ConcurrentModificationException`。
 
-`values()` 中的值按映射的遍历顺序出现，但 `HashMap` 不保证任何特定顺序，需要有序结果时需要自行排序或改用 `LinkedHashMap`、`TreeMap` 等实现。返回值可能包含重复值（不同的键可以映射到相同的值）。
+`HashMap` 不保证任何特定顺序，需要有序结果时需要自行排序或改用 `LinkedHashMap`、`TreeMap` 等实现。
+
+## 返回值
+
+返回 `Collection<V>`：此映射中所有值的视图，不是拷贝。值按映射的遍历顺序出现，但 `HashMap` 不保证任何特定顺序。返回值可能包含重复值（不同的键可以映射到相同的值）。
 
 ## 异常
 

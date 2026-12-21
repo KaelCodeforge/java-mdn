@@ -5,11 +5,13 @@ compat: java.util.Vector#ensureCapacity
 
 # ensureCapacity()
 
-`Vector.ensureCapacity(int)` 在必要的时候增加这个 `Vector` 的容量，保证它至少能容纳参数指定的元素个数。
-
 ```java
 public void ensureCapacity(int minimumCapacity)
 ```
+
+## 描述
+
+`Vector.ensureCapacity(int)` 在必要的时候增加这个 `Vector` 的容量，保证它至少能容纳参数指定的元素个数。
 
 当当前容量小于 `minimumCapacity` 时，容量通过替换内部数据数组 `elementData` 来增大。新数组的大小是旧大小加上 `capacityIncrement`；如果 `capacityIncrement` 小于或等于 0，新容量是旧容量的两倍；如果这样算出来的大小仍小于 `minimumCapacity`，则新容量取 `minimumCapacity`。容量已经足够时什么也不做，也不会缩小容量。元素个数和已有元素都不受影响。
 

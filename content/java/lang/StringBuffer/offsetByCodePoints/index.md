@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#offsetByCodePoints
 
 # offsetByCodePoints()
 
-`StringBuffer` 的 **`offsetByCodePoints`** 返回序列中从给定下标 `index` 移动 `codePointOffset` 个码点之后的新下标。下标按 `char`（代码单元）计，移动量按 Unicode 码点计。
-
 ```java
 public int offsetByCodePoints(int index, int codePointOffset)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`offsetByCodePoints`** 返回序列中从给定下标 `index` 移动 `codePointOffset` 个码点之后的新下标。下标按 `char`（代码单元）计，移动量按 Unicode 码点计。
 
 `index` 与 `codePointOffset` 之间的文本范围里，未配对的代理各自算作一个码点。`codePointOffset` 为正表示向后（向序列末尾）移动，为负表示向前（向序列开头）移动，为 0 时返回 `index`。
 

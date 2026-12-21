@@ -5,11 +5,13 @@ compat: java.util.Hashtable#keys
 
 # keys()
 
-`Hashtable` 的 **`keys()`** 方法返回此哈希表中键的枚举（`Enumeration<K>`）。
-
 ```java
 public Enumeration<K> keys()
 ```
+
+## 描述
+
+`Hashtable` 的 **`keys()`** 方法返回此哈希表中键的枚举（`Enumeration<K>`）。
 
 遍历顺序没有规定。`Enumeration` 不是 fail-fast 的，遍历过程中对表的修改不会抛 `ConcurrentModificationException`。这是旧式接口，新代码通常使用 {{Jref java.util.Hashtable#keySet}} 返回的集合视图。
 

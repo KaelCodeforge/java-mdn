@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#set
 
 # set()
 
-把当前线程在这个线程局部变量里的副本设置为指定值。其他线程的副本保持不变。
-
 ```java
 public void set(T value)
 ```
+
+## 描述
+
+把当前线程在这个线程局部变量里的副本设置为指定值。其他线程的副本保持不变。
 
 大多数子类不需要重写这个方法，只需依靠 {{Jref java.lang.ThreadLocal#initialValue}} 来设置初始值。如果在某线程第一次 `get` 之前先调用了 `set`，该线程就已经有了值，之后 `get` 不会再触发 `initialValue`。
 

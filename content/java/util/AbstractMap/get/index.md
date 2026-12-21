@@ -5,11 +5,15 @@ compat: java.util.AbstractMap#get
 
 # get()
 
-返回指定键所映射到的值，**没有该键的映射时返回 `null`**。`AbstractMap` 的默认实现线性遍历 `entrySet()` 查找键，时间复杂度是 O(n)；内部有哈希表或有序结构的子类应当重写它以获得更快的查找。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+返回指定键所映射到的值，**没有该键的映射时返回 `null`**。由于值本身也可以是 `null`，单看 `get` 的返回值无法区分“键不存在”和“键存在但值为 `null`”，需要区分时配合 {{Jref java.util.AbstractMap#containsKey}} 使用。
+
+`AbstractMap` 的默认实现线性遍历 `entrySet()` 查找键，时间复杂度是 O(n)；内部有哈希表或有序结构的子类应当重写它以获得更快的查找。
 
 默认实现对 `key == null` 做了特殊处理，逐条检查 `getKey() == null`，所以传入 `null` 不会因为调用 `key.equals(...)` 而抛异常。
 
@@ -26,7 +30,7 @@ public V get(Object key)
 
 - 存在该键的映射时，返回对应的值；
 - 不存在该键的映射时，返回 `null`；
-- 如果值本身可以是 `null`，那么返回 `null` **无法区分**“键不存在”和“键存在但值为 `null`”，需要区分时配合 {{Jref java.util.AbstractMap#containsKey}} 使用。
+- 如果值本身可以是 `null`，那么返回 `null` **无法区分**“键不存在”和“键存在但值为 `null`”。
 
 ## 异常
 

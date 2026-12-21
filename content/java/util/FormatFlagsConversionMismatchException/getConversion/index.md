@@ -5,11 +5,13 @@ compat: java.util.FormatFlagsConversionMismatchException#getConversion
 
 # getConversion()
 
-返回与标志不兼容的转换符。
-
 ```java
 public char getConversion()
 ```
+
+## 描述
+
+返回与标志不兼容的转换符。
 
 返回值是构造异常时传入的转换符字符，对应格式说明符末尾表示转换类型的那个字符，例如 `'s'`、`'d'`、`'x'`。
 

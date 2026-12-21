@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_RADIX
 
 # MIN_RADIX
 
-`Character` 的 **`MIN_RADIX`** 常量是字符串与数字互转时允许使用的最小进制，固定为 `2`。
-
 ```java
 public static final int MIN_RADIX
 ```
+
+## 描述
+
+`Character` 的 **`MIN_RADIX`** 常量是字符串与数字互转时允许使用的最小进制，固定为 `2`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#flatMapToInt
 
 # flatMapToInt()
 
-`Stream` 的 **`flatMapToInt`** 对每个元素应用映射函数得到一条 `IntStream`，再把所有映射出的流的内容摊平成一条 `IntStream`。它是中间操作，惰性执行。
-
 ```java
 public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`flatMapToInt`** 对每个元素应用映射函数得到一条 `IntStream`，再把所有映射出的流的内容摊平成一条 `IntStream`。它是中间操作，惰性执行。
 
 ## 参数
 

@@ -5,11 +5,22 @@ compat: java.lang.Character#getName
 
 # getName()
 
-`Character` 的 **`getName`** 方法返回指定码点的 Unicode 名称；码点未分配字符时返回 `null`。
-
 ```java
 public static String getName(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`getName`** 方法返回指定码点的 Unicode 名称；码点未分配字符时返回 `null`。
+
+如果某个已分配的字符没有在《UnicodeData》文件里单独给出名称，返回的名字按下面的规则拼出：先取它所在 Unicode 块的标识名，把下划线换成空格，再加一个空格和该码点的大写十六进制表示。等价于：
+
+```java
+Character.UnicodeBlock.of(codePoint).toString().replace('_', ' ') + " "
+        + Integer.toHexString(codePoint).toUpperCase(Locale.ENGLISH)
+```
+
+例如汉字 `U+4E2D` 得到 `CJK UNIFIED IDEOGRAPHS 4E2D`，私用区字符 `U+E000` 得到 `PRIVATE USE AREA E000`。
 
 ## 参数
 
@@ -20,16 +31,7 @@ public static String getName(int codePoint)
 
 ## 返回值
 
-返回 `String`：该码点的 Unicode 名称；如果码点未分配字符则返回 `null`。
-
-如果某个已分配的字符没有在《UnicodeData》文件里单独给出名称，返回的名字按下面的规则拼出：先取它所在 Unicode 块的标识名，把下划线换成空格，再加一个空格和该码点的大写十六进制表示。等价于：
-
-```java
-Character.UnicodeBlock.of(codePoint).toString().replace('_', ' ') + " "
-        + Integer.toHexString(codePoint).toUpperCase(Locale.ENGLISH)
-```
-
-例如汉字 `U+4E2D` 得到 `CJK UNIFIED IDEOGRAPHS 4E2D`，私用区字符 `U+E000` 得到 `PRIVATE USE AREA E000`。返回值是新字符串，不涉及返回原对象。
+返回 `String`：该码点的 Unicode 名称；如果码点未分配字符则返回 `null`。返回值是新字符串，不涉及返回原对象。
 
 ## 异常
 

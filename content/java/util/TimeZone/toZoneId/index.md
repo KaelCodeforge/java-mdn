@@ -5,11 +5,13 @@ compat: java.util.TimeZone#toZoneId
 
 # toZoneId()
 
-`TimeZone` 的 **`toZoneId`** 把当前 `TimeZone` 对象转换成 `java.time.ZoneId`，用于在新旧时间 API 之间桥接。
-
 ```java
 public ZoneId toZoneId()
 ```
+
+## 描述
+
+`TimeZone` 的 **`toZoneId`** 把当前 `TimeZone` 对象转换成 `java.time.ZoneId`，用于在新旧时间 API 之间桥接。
 
 转换时取 `getID()` 的 ID，并用 `ZoneId.of(id, ZoneId.SHORT_IDS)` 解析：完整 ID（如 `Asia/Shanghai`）直接对应；归一化自定义 ID（如 `GMT+08:00`）对应一个固定偏移的 `ZoneId`；`UTC` 对应 `ZoneId.of("UTC")`。反向转换用 {{Jref java.util.TimeZone#getTimeZone-ZoneId}}。
 

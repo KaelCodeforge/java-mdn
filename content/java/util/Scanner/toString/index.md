@@ -5,11 +5,13 @@ compat: java.util.Scanner#toString
 
 # toString()
 
-`Scanner` 的 **`toString`** 返回这个扫描器的字符串表示，内容包含对调试有用的状态信息，但具体格式没有规定。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Scanner` 的 **`toString`** 返回这个扫描器的字符串表示，内容包含对调试有用的状态信息，但具体格式没有规定。
 
 ## 返回值
 

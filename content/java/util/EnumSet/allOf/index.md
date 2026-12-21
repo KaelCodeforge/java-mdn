@@ -5,11 +5,13 @@ compat: java.util.EnumSet#allOf
 
 # allOf()
 
-`EnumSet` 的 **`allOf`** 创建一个包含指定枚举类型全部元素的枚举集合。
-
 ```java
 public static EnumSet<E> allOf(Class<E> elementType)
 ```
+
+## 描述
+
+`EnumSet` 的 **`allOf`** 创建一个包含指定枚举类型全部元素的枚举集合。
 
 元素按枚举常量的声明顺序排列，集合大小等于该枚举的常量个数；它等价于先 [`noneOf`](../noneOf/index.md) 再添加全部常量。想要一个「全集」来配合 [`complementOf`](../complementOf/index.md) 求补集时，本方法最方便。
 

@@ -5,11 +5,13 @@ compat: java.util.Comparator#comparingLong
 
 # comparingLong()
 
-`Comparator` 的 **`comparingLong`** 方法接收一个从元素里提取 `long` 排序键的函数，返回一个按键比较的比较器，省掉了把 `long` 装箱成 `Long` 的开销。
-
 ```java
 public static Comparator<T> comparingLong(java.util.function.ToLongFunction<? super T> keyExtractor)
 ```
+
+## 描述
+
+`Comparator` 的 **`comparingLong`** 方法接收一个从元素里提取 `long` 排序键的函数，返回一个按键比较的比较器，省掉了把 `long` 装箱成 `Long` 的开销。
 
 ## 参数
 

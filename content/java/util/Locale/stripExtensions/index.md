@@ -5,11 +5,13 @@ compat: java.util.Locale#stripExtensions
 
 # stripExtensions()
 
-返回该 `Locale` 去掉全部扩展之后的副本。如果当前 Locale 本来就没有扩展，直接返回它自己（同一个对象）。
-
 ```java
 public Locale stripExtensions()
 ```
+
+## 描述
+
+返回该 `Locale` 去掉全部扩展之后的副本。如果当前 Locale 本来就没有扩展，直接返回它自己（同一个对象）。
 
 ## 返回值
 

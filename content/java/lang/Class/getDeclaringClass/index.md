@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaringClass
 
 # getDeclaringClass()
 
-如果这个 `Class` 代表的类或接口是另一个类的**成员**（写在另一个类的类体里，即成员类型），返回声明它的那个外围类的 `Class` 对象；否则返回 `null`。
-
 ```java
 public Class<?> getDeclaringClass()
 ```
+
+## 描述
+
+如果这个 `Class` 代表的类或接口是另一个类的**成员**（写在另一个类的类体里，即成员类型），返回声明它的那个外围类的 `Class` 对象；否则返回 `null`。
 
 注意「成员」这个词的范围很窄：只有直接写在另一个类体里的嵌套类/接口才叫成员类型。方法里的局部类、匿名类都不是成员，顶层类、数组类、基本类型和 `void` 也不是，对它们调用一律得到 `null`。
 

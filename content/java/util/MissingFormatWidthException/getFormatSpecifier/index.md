@@ -5,11 +5,13 @@ compat: java.util.MissingFormatWidthException#getFormatSpecifier
 
 # getFormatSpecifier()
 
-返回引发本次异常的、缺少宽度的格式说明符字符串。
-
 ```java
 public String getFormatSpecifier()
 ```
+
+## 描述
+
+返回引发本次异常的、缺少宽度的格式说明符字符串。
 
 返回值就是构造异常时传入的那个格式说明符（如 `%-d`、`%0d`、`%-s`），包含 `%` 和标志在内，不包含宽度。
 

@@ -5,13 +5,15 @@ compat: java.lang.ProcessBuilder#redirectInput
 
 # redirectInput()
 
-读取或设置该 `ProcessBuilder` 的标准输入来源。之后通过这个对象的 `start()` 启动的子进程会从这个来源获取标准输入。初始值是 `Redirect.PIPE`。
-
 ```java
 public ProcessBuilder.Redirect redirectInput()
 public ProcessBuilder redirectInput(java.io.File file)
 public ProcessBuilder redirectInput(ProcessBuilder.Redirect source)
 ```
+
+## 描述
+
+读取或设置该 `ProcessBuilder` 的标准输入来源。之后通过这个对象的 `start()` 启动的子进程会从这个来源获取标准输入。初始值是 `Redirect.PIPE`。
 
 三种用法的区别：
 

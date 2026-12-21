@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#iterate
 
 # iterate()
 
-`Stream` 的静态方法 **`iterate`** 从一个初始种子开始，反复把同一个函数作用到前一个元素上，生成一条无限的顺序有序流：`seed`、`f(seed)`、`f(f(seed))`、……
-
 ```java
 public static Stream<T> iterate(T seed, java.util.function.UnaryOperator<T> function)
 ```
+
+## 描述
+
+`Stream` 的静态方法 **`iterate`** 从一个初始种子开始，反复把同一个函数作用到前一个元素上，生成一条无限的顺序有序流：`seed`、`f(seed)`、`f(f(seed))`、……
 
 ## 参数
 

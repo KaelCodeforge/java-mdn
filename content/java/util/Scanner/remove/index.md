@@ -5,11 +5,13 @@ compat: java.util.Scanner#remove
 
 # remove()
 
-`Scanner` 的 **`remove`** 在它实现的 `Iterator` 中不支持移除操作，调用它一定抛出 `UnsupportedOperationException`。
-
 ```java
 public void remove()
 ```
+
+## 描述
+
+`Scanner` 的 **`remove`** 在它实现的 `Iterator` 中不支持移除操作，调用它一定抛出 `UnsupportedOperationException`。
 
 `Scanner` 实现了 `Iterator<String>`，但它的 `remove` 没有对应的移除语义，所以这是 `Iterator` 的可选操作中「不支持」的那一种。
 

@@ -5,11 +5,13 @@ compat: java.lang.Float#SIZE
 
 # SIZE
 
-`Float.SIZE` 是表示一个 `float` 值所用的**位数**，值为 `32`。它等于 `Float.BYTES * 8`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Float.SIZE` 是表示一个 `float` 值所用的**位数**，值为 `32`。它等于 `Float.BYTES * 8`。
 
 它对应 IEEE 754 单精度格式的 32 位布局：1 位符号、8 位指数、23 位尾数。做位运算、查看位模式或计算二进制布局时用 `SIZE`；要以字节计数则用 `BYTES`（值为 `4`）。
 

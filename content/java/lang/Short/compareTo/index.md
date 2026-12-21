@@ -5,11 +5,13 @@ compat: java.lang.Short#compareTo
 
 # compareTo()
 
-`Short` 的实例方法 **`compareTo(Short)`** 按有符号数值比较当前对象与另一个 `Short`，是 `Comparable<Short>` 的实现。
-
 ```java
 public int compareTo(Short anotherShort)
 ```
+
+## 描述
+
+`Short` 的实例方法 **`compareTo(Short)`** 按有符号数值比较当前对象与另一个 `Short`，是 `Comparable<Short>` 的实现。
 
 ## 参数
 

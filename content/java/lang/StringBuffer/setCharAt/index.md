@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#setCharAt
 
 # setCharAt()
 
-`StringBuffer` 的 **`setCharAt`** 把指定下标处的字符改成给定的 `ch`：序列其余部分保持不变，只替换 `index` 位置上的那一个 `char`。
-
 ```java
 public void setCharAt(int index, char character)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`setCharAt`** 把指定下标处的字符改成给定的 `ch`：序列其余部分保持不变，只替换 `index` 位置上的那一个 `char`。
 
 `index` 必须大于等于 `0` 且小于 `length()`。方法是原地修改：传入的 `ch` 覆盖原来的字符，序列长度不变。
 

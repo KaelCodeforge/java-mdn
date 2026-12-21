@@ -5,11 +5,13 @@ compat: java.util.StringTokenizer#hasMoreTokens
 
 # hasMoreTokens()
 
-`StringTokenizer.hasMoreTokens()` 判断分词器中是否还有可用的 token。
-
 ```java
 public boolean hasMoreTokens()
 ```
+
+## 描述
+
+`StringTokenizer.hasMoreTokens()` 判断分词器中是否还有可用的 token。
 
 如果它返回 `true`，那么紧接着不带参数调用 `nextToken()` 一定能成功返回一个 token。
 

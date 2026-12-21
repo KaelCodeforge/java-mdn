@@ -5,13 +5,17 @@ compat: java.util.function.Predicate#test
 
 # test()
 
-`Predicate` 的抽象方法 `test` 在给定参数上评估这个谓词：参数满足条件返回 `true`，否则返回 `false`。它是接口唯一的抽象方法，也就是函数式接口的函数式方法。
-
 ```java
 public abstract boolean test(T value)
 ```
 
+## 描述
+
+`Predicate` 的抽象方法 `test` 在给定参数上评估这个谓词：参数满足条件返回 `true`，否则返回 `false`。它是接口唯一的抽象方法，也就是函数式接口的函数式方法。
+
 实现时通常用 lambda 表达式直接写出判断条件，例如 `Predicate<Integer> positive = n -> n > 0;`，也可以写成匿名子类或方法引用。
+
+具体行为取决于实现，例如 `n -> n > 0` 对正数返回 `true`、对 0 和负数返回 `false`；`Predicate.isEqual(target)` 返回的谓词在参数与目标相等时返回 `true`。实现内部若对参数解引用而参数为 `null`，会由该实现抛出 `NullPointerException`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract boolean test(T value)
 
 ## 返回值
 
-返回 `boolean`：输入参数符合谓词定义的条件时返回 `true`，否则返回 `false`。具体行为取决于实现，例如 `n -> n > 0` 对正数返回 `true`、对 0 和负数返回 `false`；`Predicate.isEqual(target)` 返回的谓词在参数与目标相等时返回 `true`。实现内部若对参数解引用而参数为 `null`，会由该实现抛出 `NullPointerException`。
+返回 `boolean`：输入参数符合谓词定义的条件时返回 `true`，否则返回 `false`。
 
 ## 示例
 

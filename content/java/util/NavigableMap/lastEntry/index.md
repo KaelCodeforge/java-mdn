@@ -5,17 +5,19 @@ compat: java.util.NavigableMap#lastEntry
 
 # lastEntry()
 
-`NavigableMap` 的 **`lastEntry`** 返回与 map 中最大键关联的键值对条目；map 为空时返回 `null`。
-
 ```java
 public abstract Map.Entry<K, V> lastEntry()
 ```
 
+## 描述
+
+`NavigableMap` 的 **`lastEntry`** 返回与 map 中最大键关联的键值对条目；map 为空时返回 `null`。
+
+条目是映射在产生那一刻的快照，通常不支持 `Entry.setValue`；它不会从 map 中移除任何映射，移除并返回用 {{Jref java.util.NavigableMap#pollLastEntry}}。
+
 ## 返回值
 
 返回键最大的 `Map.Entry<K, V>`；map 为空时返回 `null`。
-
-条目是映射在产生那一刻的快照，通常不支持 `Entry.setValue`；它不会从 map 中移除任何映射，移除并返回用 {{Jref java.util.NavigableMap#pollLastEntry}}。
 
 ## 示例
 

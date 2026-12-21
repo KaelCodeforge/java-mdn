@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#element
 
 # element()
 
-检索但不移除此队列的队头。与 {{Jref java.util.Queue#peek}} 的差别只在于：队列为空时本方法抛出异常，而 `peek` 返回 `null`。
-
 ```java
 public E element()
 ```
+
+## 描述
+
+检索但不移除此队列的队头。与 {{Jref java.util.Queue#peek}} 的差别只在于：队列为空时本方法抛出异常，而 `peek` 返回 `null`。
 
 `AbstractQueue` 的实现调用 {{Jref java.util.Queue#peek}}：`peek` 返回非 `null` 就返回它，返回 `null`（说明队列为空）则抛出 `NoSuchElementException`。它不会改变队列的内容，连续调用返回的始终是同一个队头，直到有元素被移除。
 

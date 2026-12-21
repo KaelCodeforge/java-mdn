@@ -5,11 +5,13 @@ compat: java.lang.Process#getInputStream
 
 # getInputStream()
 
-返回连接到子进程标准输出（stdout）的输入流，从流中读取子进程写到标准输出的数据。
-
 ```java
 public abstract InputStream getInputStream()
 ```
+
+## 描述
+
+返回连接到子进程标准输出（stdout）的输入流，从流中读取子进程写到标准输出的数据。
 
 如果子进程的标准输出已经被 `ProcessBuilder.redirectOutput(Redirect)` 重定向，本方法返回一个空输入流（读取时直接到达末尾）。否则，如果子进程的标准错误已经通过 `ProcessBuilder.redirectErrorStream(true)` 重定向，那么本方法返回的输入流会同时收到合并在一起的标准输出与标准错误。实现说明：返回的输入流最好做缓冲包装。父进程应当及时读取，避免子进程因管道缓冲区写满而阻塞。
 

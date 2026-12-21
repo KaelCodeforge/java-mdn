@@ -5,12 +5,14 @@ compat: java.lang.Double#hashCode
 
 # hashCode()
 
-`hashCode` 有两个重载：实例方法 `hashCode()` 返回这个 `Double` 对象的哈希码；静态方法 `hashCode(double value)` 直接为一个 `double` 值计算哈希码，结果与 `Double.valueOf(value).hashCode()` 兼容。
-
 ```java
 public int hashCode()
 public static int hashCode(double value)
 ```
+
+## 描述
+
+`hashCode` 有两个重载：实例方法 `hashCode()` 返回这个 `Double` 对象的哈希码；静态方法 `hashCode(double value)` 直接为一个 `double` 值计算哈希码，结果与 `Double.valueOf(value).hashCode()` 兼容。
 
 实例方法的算法是：取该对象 `doubleValue()` 经 `doubleToLongBits(double)` 得到的 `long` 位表示 `v`，把它的高 32 位与低 32 位做异或：
 

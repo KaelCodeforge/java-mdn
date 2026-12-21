@@ -5,13 +5,17 @@ compat: java.util.AbstractSequentialList#get
 
 # get()
 
-返回列表中指定位置的元素。
-
 ```java
 public E get(int index)
 ```
 
+## 描述
+
+返回列表中指定位置的元素。
+
 本实现先用 `listIterator(index)` 取得指向该位置元素的列表迭代器，再用 `ListIterator.next` 取出该元素并返回。因为底层是顺序访问存储，取第 `index` 个元素需要让迭代器从头走到该位置，耗时随 `index` 线性增长。
+
+实现内部写的是 `listIterator(index).next()`：如果迭代器在这时抛出 `NoSuchElementException`（例如 `index == size()`，取不到元素），本实现捕获它并改抛 `IndexOutOfBoundsException`，消息为 `Index: ` 加下标。若 `listIterator(index)` 自己发现下标越界，它抛出的 `IndexOutOfBoundsException` 会原样传出。
 
 ## 参数
 
@@ -23,8 +27,6 @@ public E get(int index)
 ## 返回值
 
 返回下标 `index` 处的元素，类型为泛型参数 `E`。返回的是列表里存放的那个元素引用本身，不会复制或包装。
-
-实现内部写的是 `listIterator(index).next()`：如果迭代器在这时抛出 `NoSuchElementException`（例如 `index == size()`，取不到元素），本实现捕获它并改抛 `IndexOutOfBoundsException`，消息为 `Index: ` 加下标。若 `listIterator(index)` 自己发现下标越界，它抛出的 `IndexOutOfBoundsException` 会原样传出。
 
 ## 异常
 

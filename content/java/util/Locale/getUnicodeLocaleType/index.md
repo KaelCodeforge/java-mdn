@@ -5,11 +5,13 @@ compat: java.util.Locale#getUnicodeLocaleType
 
 # getUnicodeLocaleType()
 
-按指定的 Unicode 区域关键字，返回该 `Locale` 中对应的类型值。关键字以没有类型的形式声明时返回空字符串，根本没有定义这个关键字时返回 `null`。
-
 ```java
 public String getUnicodeLocaleType(String key)
 ```
+
+## 描述
+
+按指定的 Unicode 区域关键字，返回该 `Locale` 中对应的类型值。关键字以没有类型的形式声明时返回空字符串，根本没有定义这个关键字时返回 `null`。
 
 ## 参数
 

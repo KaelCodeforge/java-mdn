@@ -5,11 +5,13 @@ compat: java.util.Collections#asLifoQueue
 
 # asLifoQueue()
 
-`Collections.asLifoQueue` 把一个 `Deque`（双端队列）包装成**后进先出（LIFO）的 `Queue` 视图**：队列的 `add` 映射到双端队列的 `push`，`remove` 映射到 `pop`，其余方法也一一对应。当某个 API 只接受 `Queue`，而你需要的是栈式后进先出顺序时用它。
-
 ```java
 public static Queue<T> asLifoQueue(java.util.Deque<T> deque)
 ```
+
+## 描述
+
+`Collections.asLifoQueue` 把一个 `Deque`（双端队列）包装成**后进先出（LIFO）的 `Queue` 视图**：队列的 `add` 映射到双端队列的 `push`，`remove` 映射到 `pop`，其余方法也一一对应。当某个 API 只接受 `Queue`，而你需要的是栈式后进先出顺序时用它。
 
 ## 参数
 

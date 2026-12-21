@@ -5,12 +5,14 @@ compat: java.lang.Class#forName
 
 # forName()
 
-`Class` 的静态方法 **`forName`** 返回与给定字符串名称对应的类或接口的 `Class` 对象。它有两个重载：单参数版本按调用方类的定义类加载器加载，并会初始化目标类；三参数版本可以指定是否初始化以及使用哪个类加载器。
-
 ```java
 public static Class<?> forName(String className)
 public static Class<?> forName(String name, boolean initialize, ClassLoader loader)
 ```
+
+## 描述
+
+`Class` 的静态方法 **`forName`** 返回与给定字符串名称对应的类或接口的 `Class` 对象。它有两个重载：单参数版本按调用方类的定义类加载器加载，并会初始化目标类；三参数版本可以指定是否初始化以及使用哪个类加载器。
 
 单参数重载等价于 `Class.forName(className, true, currentLoader)`，其中 `currentLoader` 是当前类的定义类加载器。调用 `Class.forName("X")` 会导致名为 `X` 的类被初始化。
 

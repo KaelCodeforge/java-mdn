@@ -5,11 +5,13 @@ compat: java.lang.ScopedValue#orElse
 
 # orElse()
 
-当前线程已绑定该作用域值时返回绑定的值，否则返回给定的默认值 `other`。
-
 ```java
 public T orElse(T other)
 ```
+
+## 描述
+
+当前线程已绑定该作用域值时返回绑定的值，否则返回给定的默认值 `other`。
 
 ## 参数
 
@@ -34,7 +36,6 @@ ScopedValue.where(NAME, null).run(() -> System.out.println("绑定到 null -> " 
 // => 绑定到 null -> null
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

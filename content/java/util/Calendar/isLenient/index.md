@@ -5,11 +5,13 @@ compat: java.util.Calendar#isLenient
 
 # isLenient()
 
-查询本 `Calendar` 对日期和时间的解释是否采用宽松模式。宽松模式下，超出字段范围的值会被归一化，例如把 2024 年 2 月 31 日解释为 3 月 2 日；非宽松模式下，字段值非法时在计算过程中抛出 `IllegalArgumentException`。默认情况下新建的日历是宽松的，可以用 {{Jref java.util.Calendar#setLenient}} 切换模式。
-
 ```java
 public boolean isLenient()
 ```
+
+## 描述
+
+查询本 `Calendar` 对日期和时间的解释是否采用宽松模式。宽松模式下，超出字段范围的值会被归一化，例如把 2024 年 2 月 31 日解释为 3 月 2 日；非宽松模式下，字段值非法时在计算过程中抛出 `IllegalArgumentException`。默认情况下新建的日历是宽松的，可以用 {{Jref java.util.Calendar#setLenient}} 切换模式。
 
 ## 返回值
 

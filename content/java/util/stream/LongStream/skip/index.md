@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#skip
 
 # skip()
 
-`skip` 返回丢弃本流前 `count` 个元素后剩余元素组成的流；如果流中元素少于 `count` 个，则返回空流。它是一个有状态中间操作，需要维护已经跳过的元素计数。
-
 ```java
 public abstract LongStream skip(long count)
 ```
+
+## 描述
+
+`skip` 返回丢弃本流前 `count` 个元素后剩余元素组成的流；如果流中元素少于 `count` 个，则返回空流。它是一个有状态中间操作，需要维护已经跳过的元素计数。
 
 ## 参数
 

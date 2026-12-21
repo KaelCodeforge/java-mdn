@@ -5,11 +5,15 @@ compat: java.util.Observable#clearChanged
 
 # clearChanged()
 
-`Observable` 的 `clearChanged` 表示本对象已不再是「已变更」状态，或者说它已经就最近一次变更通知了所有观察者；调用之后 `hasChanged` 将返回 `false`。
-
 ```java
 protected void clearChanged()
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `clearChanged` 表示本对象已不再是「已变更」状态，或者说它已经就最近一次变更通知了所有观察者；调用之后 `hasChanged` 将返回 `false`。
 
 该方法由 `notifyObservers` 在发出通知时自动调用，通常不需要子类手动调用。它是 `protected` 的，只有子类或同包代码可以访问，常用来在放弃通知时撤销此前 `setChanged()` 置的标记。
 

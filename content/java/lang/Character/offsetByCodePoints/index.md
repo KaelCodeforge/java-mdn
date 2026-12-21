@@ -5,12 +5,14 @@ compat: java.lang.Character#offsetByCodePoints
 
 # offsetByCodePoints()
 
-`Character` 的 **`offsetByCodePoints`** 从给定下标出发，按**码点**（而不是 `char`）偏移 `codePointOffset` 个位置，返回偏移后的下标。范围中不成对的代理项各计作一个码点。
-
 ```java
 public static int offsetByCodePoints(CharSequence sequence, int index, int codePointOffset)
 public static int offsetByCodePoints(char[] array, int start, int count, int index, int codePointOffset)
 ```
+
+## 描述
+
+`Character` 的 **`offsetByCodePoints`** 从给定下标出发，按**码点**（而不是 `char`）偏移 `codePointOffset` 个位置，返回偏移后的下标。范围中不成对的代理项各计作一个码点。
 
 有两个重载：一个处理任意 `CharSequence`（如 `String`），另一个处理 `char[]` 的一段子数组（由 `start` 和 `count` 指定）。
 
@@ -48,8 +50,6 @@ public static int offsetByCodePoints(char[] array, int start, int count, int ind
 
 ## 示例
 
-## 示例
-
 <!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#offsetByCodePoints-basic -->
 ```java
 String text = "A\uD83D\uDE00B";
@@ -77,8 +77,6 @@ System.out.println("array: start=1,count=4,index=4,-1 -> "
 // => array: start=1,count=4,index=4,-1 -> 2
 ```
 <!-- /doctest -->
-
-## 示例
 
 <!-- doctest java/lang/Character/CharacterJob005CodeUnits.java#offsetByCodePoints-out-of-bounds -->
 ```java

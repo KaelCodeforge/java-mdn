@@ -5,11 +5,13 @@ compat: java.util.HashMap#containsKey
 
 # containsKey()
 
-`HashMap` 的 **`containsKey`** 判断这个 map 中是否存在指定键的映射；存在返回 `true`，否则返回 `false`。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+`HashMap` 的 **`containsKey`** 判断这个 map 中是否存在指定键的映射；存在返回 `true`，否则返回 `false`。
 
 判断按 `equals` 进行：只要有一个已存入的键与 `key` 相等（`null` 键与 `null` 视为相等），就认为存在映射。因此用新建的、内容相同的字符串对象去查，也能命中已有的键。
 

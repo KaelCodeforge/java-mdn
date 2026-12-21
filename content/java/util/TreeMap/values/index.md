@@ -5,19 +5,17 @@ compat: java.util.TreeMap#values
 
 # values()
 
-`TreeMap` 的 **`values()`** 返回 map 中所含值的 `Collection` 视图。迭代器按**对应键的升序**返回值；视图由 map 支撑，双方的修改互相反映。
-
 ```java
 public Collection<V> values()
 ```
 
+## 描述
+
+`TreeMap` 的 **`values()`** 返回 map 中所含值的 `Collection` 视图。迭代器按**对应键的升序**返回值；视图由 map 支撑，双方的修改互相反映。`spliterator` 是 late-binding、fail-fast，并报告 `ORDERED`。视图支持通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素（会同步删除 map 中对应的映射）；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。如果迭代进行中修改了 map（迭代器自己的 `remove` 除外），迭代结果是未定义的。
+
 ## 返回值
 
 返回类型是 `Collection<V>`：值的视图，不是独立副本。
-
-- 迭代顺序是对应键的升序；`spliterator` 是 late-binding、fail-fast，并报告 `ORDERED`。
-- 视图支持通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素（会同步删除 map 中对应的映射）；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。
-- 如果迭代进行中修改了 map（迭代器自己的 `remove` 除外），迭代结果是未定义的。
 
 ## 示例
 

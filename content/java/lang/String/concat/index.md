@@ -5,22 +5,13 @@ compat: java.lang.String#concat
 
 # concat()
 
-`String` 的 **`concat(String string)`** 方法把参数字符串接到本字符串末尾，返回结果。原字符串不变，返回值是拼接后的新串（少数情况返回原对象，见下）。
-
 ```java
 public String concat(String string)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>string</code></dt>
-<dd>要接到末尾的字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>；类型必须是 <code>String</code>，<code>StringBuilder</code> 之类得先 <code>toString()</code>。</dd>
-</dl>
-
-## 返回值
-
-`this + string` 的内容。参数是空串时**返回原对象本身**（`s.concat("") == s` 为 `true`），不新建对象；否则一定是一个新对象。
+`String` 的 **`concat(String string)`** 方法把参数字符串接到本字符串末尾，返回结果。原字符串不变，返回值是拼接后的新串（少数情况返回原对象，见下）。
 
 `concat` 只做一件事：把两段字符拼起来。新串长度是 `length() + string.length()`，内部新开一个字符数组装两份内容。
 
@@ -39,6 +30,17 @@ public String concat(String string)
 - **`null` 的处理不一样**。`s.concat(null)` 抛 `NullPointerException`，而 `s + null` 得到 `"snull"`（`+` 会把 `null` 转成字符串 `"null"`）。参数可能为空时，`+` 更省事。
 - **循环里不要用**。每次调用都要分配「当前长度 + 新长度」的数组并复制，n 次拼接累计是 O(n²) 的复制量。拼多段用 `StringBuilder`，或者一次性的 {{Jref java.lang.String#join-CharSequence-CharSequence}}。
 - **只接受 `String`**。想要「拼任意对象」的效果，先 `String.valueOf(obj)`，注意 `null` 会变成 `"null"`。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>string</code></dt>
+<dd>要接到末尾的字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>；类型必须是 <code>String</code>，<code>StringBuilder</code> 之类得先 <code>toString()</code>。</dd>
+</dl>
+
+## 返回值
+
+`this + string` 的内容。参数是空串时**返回原对象本身**（`s.concat("") == s` 为 `true`），不新建对象；否则一定是一个新对象。
 
 ## 示例
 

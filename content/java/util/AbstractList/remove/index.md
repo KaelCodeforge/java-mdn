@@ -5,11 +5,13 @@ compat: java.util.AbstractList#remove
 
 # remove()
 
-`remove(int)` 移除列表中指定位置的元素并返回被移除的元素，后续元素整体前移（索引减 1）。`AbstractList` 的默认实现**总是抛出 `UnsupportedOperationException`**；想支持删除的子类必须重写它。
-
 ```java
 public E remove(int index)
 ```
+
+## 描述
+
+`remove(int)` 移除列表中指定位置的元素并返回被移除的元素，后续元素整体前移（索引减 1）。`AbstractList` 的默认实现**总是抛出 `UnsupportedOperationException`**；想支持删除的子类必须重写它。
 
 ## 参数
 

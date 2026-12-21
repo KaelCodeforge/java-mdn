@@ -5,6 +5,15 @@ compat: java.util.Calendar#getInstance
 
 # getInstance()
 
+```java
+public static Calendar getInstance()
+public static Calendar getInstance(java.util.Locale locale)
+public static Calendar getInstance(java.util.TimeZone zone)
+public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale locale)
+```
+
+## 描述
+
 获取一个 `Calendar` 实例。四个重载分别对应「时区」和「地区」两个维度：
 
 - 无参：使用默认时区和默认 `FORMAT` 地区；
@@ -13,13 +22,6 @@ compat: java.util.Calendar#getInstance
 - `(TimeZone, Locale)`：使用指定时区和指定地区。
 
 返回的日历以**当前时间**初始化，日历的周数据（一周首日、首周最少天数）和默认日历类型来自所选地区。需要以指定字段构造固定日期的日历时，可以使用 `Calendar.Builder`，或取得实例后调用 `clear()` 与 `set(...)`。
-
-```java
-public static Calendar getInstance()
-public static Calendar getInstance(java.util.Locale locale)
-public static Calendar getInstance(java.util.TimeZone zone)
-public static Calendar getInstance(java.util.TimeZone zone, java.util.Locale locale)
-```
 
 ## 参数
 

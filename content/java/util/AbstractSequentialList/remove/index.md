@@ -5,13 +5,17 @@ compat: java.util.AbstractSequentialList#remove
 
 # remove()
 
-删除列表中指定位置的元素（可选操作）：其后的所有元素向左移一位（下标各减 1），并返回被删除的元素。
-
 ```java
 public E remove(int index)
 ```
 
+## 描述
+
+删除列表中指定位置的元素（可选操作）：其后的所有元素向左移一位（下标各减 1），并返回被删除的元素。
+
 本实现先用 `listIterator(index)` 取得指向该位置元素的列表迭代器，再用 `ListIterator.next` 取出该元素，随后调用 `ListIterator.remove` 删除它并返回。如果列表迭代器没有实现 `remove` 操作，本实现会抛出 `UnsupportedOperationException`。
+
+若迭代器在取元素时抛出 `NoSuchElementException`（例如 `index == size()`），本实现捕获它并改抛 `IndexOutOfBoundsException`，消息为 `Index: ` 加下标；若 `listIterator(index)` 自己发现越界，则直接抛出它的 `IndexOutOfBoundsException`。
 
 ## 参数
 
@@ -23,8 +27,6 @@ public E remove(int index)
 ## 返回值
 
 返回原先位于下标 `index` 处的元素（类型 `E`），即被删除的那个元素引用本身。删除后列表长度减 1，后续元素下标各减 1。
-
-若迭代器在取元素时抛出 `NoSuchElementException`（例如 `index == size()`），本实现捕获它并改抛 `IndexOutOfBoundsException`，消息为 `Index: ` 加下标；若 `listIterator(index)` 自己发现越界，则直接抛出它的 `IndexOutOfBoundsException`。
 
 ## 异常
 

@@ -5,11 +5,17 @@ compat: java.util.stream.Stream#limit
 
 # limit()
 
-`Stream` 的 **`limit`** 把流截断到最多 `maximumSize` 个元素，返回一个新流。它是**有状态的中间操作**，还带短路性质：截断够数后不再向上游要元素，所以可以安全地配无限流（如 `iterate`、`generate`）使用。
-
 ```java
 public abstract Stream<T> limit(long maximumSize)
 ```
+
+## 描述
+
+`Stream` 的 **`limit`** 把流截断到最多 `maximumSize` 个元素，返回一个新流。它是**有状态的中间操作**，还带短路性质：截断够数后不再向上游要元素，所以可以安全地配无限流（如 `iterate`、`generate`）使用。
+
+顺序管道里 `limit` 很便宜；但在**有序的并行管道**里它可能很贵，尤其是 `maximumSize` 较大时：`limit(n)` 要的不是任意 n 个元素，而是遇到顺序里的前 n 个。如果业务上不在乎顺序，可以用无序源（例如 `generate`）或去掉顺序约束来换取并行加速；如果必须保持顺序又在并行下性能不佳，改用 `sequential()` 切回顺序执行往往更好。
+
+这是惰性中间操作，调用时不消费原流。
 
 ## 参数
 
@@ -20,7 +26,7 @@ public abstract Stream<T> limit(long maximumSize)
 
 ## 返回值
 
-返回截断后的新流（惰性中间操作，调用时不消费原流）。
+返回截断后的新流。
 
 - 原流元素不足 `maximumSize` 个时，返回全部元素；
 - `maximumSize` 为 `0` 时，结果为空流；
@@ -31,10 +37,6 @@ public abstract Stream<T> limit(long maximumSize)
 | 情况 | 抛出的异常 |
 |---|---|
 | `maximumSize` 为负数 | `IllegalArgumentException` |
-
-## 说明
-
-顺序管道里 `limit` 很便宜；但在**有序的并行管道**里它可能很贵，尤其是 `maximumSize` 较大时：`limit(n)` 要的不是任意 n 个元素，而是遇到顺序里的前 n 个。如果业务上不在乎顺序，可以用无序源（例如 `generate`）或去掉顺序约束来换取并行加速；如果必须保持顺序又在并行下性能不佳，改用 `sequential()` 切回顺序执行往往更好。
 
 ## 示例
 

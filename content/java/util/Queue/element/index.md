@@ -5,11 +5,13 @@ compat: java.util.Queue#element
 
 # element()
 
-`element()` 查看队列的队头但**不移除**它。它与 {{Jref java.util.Queue#peek}} 的唯一区别在于队列为空时的行为：队列为空时 `element()` 抛出 `NoSuchElementException`。
-
 ```java
 public abstract E element()
 ```
+
+## 描述
+
+`element()` 查看队列的队头但**不移除**它。它与 {{Jref java.util.Queue#peek}} 的唯一区别在于队列为空时的行为：队列为空时 `element()` 抛出 `NoSuchElementException`。
 
 ## 返回值
 

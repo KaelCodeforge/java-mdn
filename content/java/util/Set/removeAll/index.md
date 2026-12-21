@@ -5,11 +5,13 @@ compat: java.util.Set#removeAll
 
 # removeAll()
 
-从这个 set 中删除所有也包含在指定集合里的元素（可选操作）。如果指定集合本身也是一个 set，那么本次操作实际上把这个 set 修改为两个 set 的**不对称差集**：只留下属于当前 set 而不属于指定集合的元素。
-
 ```java
 public abstract boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+从这个 set 中删除所有也包含在指定集合里的元素（可选操作）。如果指定集合本身也是一个 set，那么本次操作实际上把这个 set 修改为两个 set 的**不对称差集**：只留下属于当前 set 而不属于指定集合的元素。
 
 和 `addAll`、`retainAll` 一样，操作过程中若指定集合被修改，行为未定义。
 

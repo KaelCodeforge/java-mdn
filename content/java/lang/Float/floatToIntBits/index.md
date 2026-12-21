@@ -5,11 +5,13 @@ compat: java.lang.Float#floatToIntBits
 
 # floatToIntBits()
 
-`Float.floatToIntBits(float)` 按 IEEE 754「single format」位布局返回 `float` 参数的位表示，结果是一个 `int`。它是 `intBitsToFloat(int)` 的反向操作，也是 `Float.equals` 和 `Float.hashCode` 的判定依据。
-
 ```java
 public static int floatToIntBits(float value)
 ```
+
+## 描述
+
+`Float.floatToIntBits(float)` 按 IEEE 754「single format」位布局返回 `float` 参数的位表示，结果是一个 `int`。它是 `intBitsToFloat(int)` 的反向操作，也是 `Float.equals` 和 `Float.hashCode` 的判定依据。
 
 32 位的划分：
 

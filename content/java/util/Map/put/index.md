@@ -5,11 +5,13 @@ compat: java.util.Map#put
 
 # put()
 
-`Map` 的 **`put`** 把指定的值与指定的键关联（可选操作）；如果 map 之前已包含该键的映射，旧值会被新值替换。
-
 ```java
 public abstract V put(K key, V value)
 ```
+
+## 描述
+
+`Map` 的 **`put`** 把指定的值与指定的键关联（可选操作）；如果 map 之前已包含该键的映射，旧值会被新值替换。
 
 说一个 map `m` 包含键 `k` 的映射，当且仅当 `m.containsKey(k)` 返回 `true`。
 

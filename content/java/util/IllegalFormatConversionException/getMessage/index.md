@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatConversionException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：把不兼容的转换符和参数类型名按 `<转换符> != <参数类型名>` 的格式拼在一起。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：把不兼容的转换符和参数类型名按 `<转换符> != <参数类型名>` 的格式拼在一起。
 
 实现等价于 `String.format("%c != %s", c, arg.getName())`，其中 `c` 是转换符，`arg.getName()` 是参数类的名称（`Class.getName()` 的结果）。例如 `'d'` 配上 `String.class` 时，消息为 `d != java.lang.String`。
 

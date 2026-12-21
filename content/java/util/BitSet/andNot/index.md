@@ -5,11 +5,13 @@ compat: java.util.BitSet#andNot
 
 # andNot()
 
-`BitSet` 的 **`andNot`** 清除当前位集中所有在参数位集里对应位置为 `true` 的位，相当于"当前位集 AND NOT 参数位集"。
-
 ```java
 public void andNot(java.util.BitSet set)
 ```
+
+## 描述
+
+`BitSet` 的 **`andNot`** 清除当前位集中所有在参数位集里对应位置为 `true` 的位，相当于"当前位集 AND NOT 参数位集"。
 
 结果原地写入当前位集。参数 `set` 不会被修改。当前位集里那些在 `set` 中未置位的位保持原样。用自己作为参数调用 `andNot` 会把所有位清零。
 

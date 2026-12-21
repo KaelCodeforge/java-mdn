@@ -5,11 +5,13 @@ compat: java.util.StringJoiner#add
 
 # add()
 
-`StringJoiner.add(CharSequence)` 把给定值的副本作为下一个元素追加到拼接器中；传入 `null` 时会添加字符串 `"null"`。
-
 ```java
 public StringJoiner add(CharSequence newElement)
 ```
+
+## 描述
+
+`StringJoiner.add(CharSequence)` 把给定值的副本作为下一个元素追加到拼接器中；传入 `null` 时会添加字符串 `"null"`。
 
 新元素与前一个元素之间会自动插入分隔符。由于方法返回自身，多个元素可以链式添加：`sj.add("a").add("b")`。
 

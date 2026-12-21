@@ -5,13 +5,17 @@ compat: java.lang.Integer#valueOf
 
 # valueOf()
 
-三个重载：`valueOf(int)`（自动装箱走的就是它）、`valueOf(String)` 与 `valueOf(String, int)`（解析规则同 `parseInt`）。**装箱永远走它，不走构造器**。
-
 ```java
 public static Integer valueOf(int value)
 public static Integer valueOf(String string) throws NumberFormatException
 public static Integer valueOf(String string, int radix) throws NumberFormatException
 ```
+
+## 描述
+
+三个重载：`valueOf(int)`（自动装箱走的就是它）、`valueOf(String)` 与 `valueOf(String, int)`（解析规则同 `parseInt`）。**装箱永远走它，不走构造器**。
+
+`valueOf(int)` 的核心价值是**装箱缓存**：`-128 ~ 127` 落在启动时建好的缓存数组里，同值同对象；范围外每次新建。这就是 `==` 比较时真时假的根源——**比较永远用 `equals`**。
 
 ## 参数
 
@@ -19,9 +23,8 @@ public static Integer valueOf(String string, int radix) throws NumberFormatExcep
 
 ## 返回值
 
-装箱后的 `Integer`：`-128 ~ 127` 从缓存取（同值同对象），范围外每次新建；字符串重载等价于 `parseInt` 再装箱。
-
-`valueOf(int)` 的核心价值是**装箱缓存**：`-128 ~ 127` 落在启动时建好的缓存数组里，同值同对象；范围外每次新建。这就是 `==` 比较时真时假的根源——**比较永远用 `equals`**：
+- `valueOf(int value)`：返回装箱后的 `Integer`；`-128 ~ 127` 从缓存取（同值同对象），范围外每次新建。
+- `valueOf(String string)` 与 `valueOf(String string, int radix)`：返回解析并装箱后的 `Integer`，等价于先调用对应 `parseInt` 再装箱。
 
 ## 示例
 

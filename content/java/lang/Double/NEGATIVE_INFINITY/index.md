@@ -5,11 +5,13 @@ compat: java.lang.Double#NEGATIVE_INFINITY
 
 # NEGATIVE_INFINITY
 
-`Double.NEGATIVE_INFINITY` 是 `double` 类型的**负无穷大**常量，等于 `-1.0 / 0.0`，也等于 `Double.longBitsToDouble(0xfff0000000000000L)`。
-
 ```java
 public static final double NEGATIVE_INFINITY
 ```
+
+## 描述
+
+`Double.NEGATIVE_INFINITY` 是 `double` 类型的**负无穷大**常量，等于 `-1.0 / 0.0`，也等于 `Double.longBitsToDouble(0xfff0000000000000L)`。
 
 当运算结果的绝对值大到超出 `MAX_VALUE` 能表示的范围时（例如一个很大负数继续翻倍），IEEE 754 规定结果是负无穷。负无穷参与运算时：加上有限数仍是负无穷，`Double.isInfinite(x)` 为 `true`，`Double.isNaN(x)` 为 `false`，与任何有限数比较都小于它们。判断一个值是否为无穷用 `Double.isInfinite`，不要用 `==` 写一串特判。
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#mapToInt
 
 # mapToInt()
 
-`Stream` 的 **`mapToInt`** 把每个元素经给定函数映射成一个 `int`，得到一条 `IntStream`。后面可以直接调用 `IntStream` 的 `sum`、`average`、`max` 等聚合方法，全程不产生装箱开销。
-
 ```java
 public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`mapToInt`** 把每个元素经给定函数映射成一个 `int`，得到一条 `IntStream`。后面可以直接调用 `IntStream` 的 `sum`、`average`、`max` 等聚合方法，全程不产生装箱开销。
 
 这是**中间操作**：调用时并不会执行 `mapper`，等终结操作触发时元素才逐个转换；它返回新的流，原流保持不变。
 

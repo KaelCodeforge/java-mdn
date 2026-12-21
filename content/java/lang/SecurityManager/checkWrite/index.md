@@ -5,12 +5,16 @@ compat: java.lang.SecurityManager#checkWrite
 
 # checkWrite()
 
-`SecurityManager.checkWrite` 有两个重载，分别检查调用线程是否有权向文件描述符或指定路径的文件写入。允许时安静返回，无权时抛出 `SecurityException`。文件相关的 I/O 方法在真正执行写入前会调用它。
-
 ```java
 public void checkWrite(java.io.FileDescriptor fileDescriptor)
 public void checkWrite(String file)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.checkWrite` 有两个重载，分别检查调用线程是否有权向文件描述符或指定路径的文件写入。允许时安静返回，无权时抛出 `SecurityException`。文件相关的 I/O 方法在真正执行写入前会调用它。
 
 - `checkWrite(FileDescriptor)` 调用 `checkPermission(new RuntimePermission("writeFileDescriptor"))`。
 - `checkWrite(String)` 调用 `checkPermission(new FilePermission(file, "write"))`。

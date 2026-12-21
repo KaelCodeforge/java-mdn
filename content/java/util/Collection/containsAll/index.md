@@ -5,11 +5,13 @@ compat: java.util.Collection#containsAll
 
 # containsAll()
 
-判断这个集合是否包含指定集合中的全部元素。对参数集合里的每个元素，都相当于调用一次 `contains`。
-
 ```java
 public abstract boolean containsAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+判断这个集合是否包含指定集合中的全部元素。对参数集合里的每个元素，都相当于调用一次 `contains`。
 
 ## 参数
 

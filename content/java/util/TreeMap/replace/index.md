@@ -5,15 +5,19 @@ compat: java.util.TreeMap#replace
 
 # replace()
 
+```java
+public V replace(K key, V value)
+public boolean replace(K key, V oldValue, V newValue)
+```
+
+## 描述
+
 `TreeMap` 的 **`replace`** 有两个重载，都是「只在条件满足时替换已有键的值」，不会插入新键：
 
 - `replace(K key, V value)`：键当前有映射才把值替换为 `value`，返回旧值。
 - `replace(K key, V oldValue, V newValue)`：键当前映射的值等于 `oldValue`（按 `equals` 比较）才替换为 `newValue`，返回是否替换成功。
 
-```java
-public V replace(K key, V value)
-public boolean replace(K key, V oldValue, V newValue)
-```
+三参重载比较 `oldValue` 时使用 `Objects.equals`，因此 `oldValue` 为 `null` 也能匹配到值为 `null` 的映射。两参重载在键不存在时返回 `null`，同样可能是旧值本身为 `null`，需要区分时先看 {{Jref java.util.TreeMap#containsKey}}。
 
 ## 参数
 
@@ -36,8 +40,6 @@ public boolean replace(K key, V oldValue, V newValue)
 |---|---|---|
 | `replace(K key, V value)` | `V` | 替换成功时返回替换前的旧值；键不存在时返回 `null` 且不插入 |
 | `replace(K key, V oldValue, V newValue)` | `boolean` | 当前值等于 `oldValue` 并成功替换时返回 `true`；键不存在或当前值不等时返回 `false`，map 不变 |
-
-三参重载比较 `oldValue` 时使用 `Objects.equals`，因此 `oldValue` 为 `null` 也能匹配到值为 `null` 的映射。两参重载在键不存在时返回 `null`，同样可能是旧值本身为 `null`，需要区分时先看 {{Jref java.util.TreeMap#containsKey}}。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#parent
 
 # parent
 
-`ResourceBundle` 的 **`parent`** 字段保存这个资源包的父包：当本包找不到某个键时，{{Jref java.util.ResourceBundle#getObject}} 会沿着 `parent` 继续查找。父包与子包构成一条链，本地化资源包只覆盖与默认包不同的键，其余键由父包提供。
-
 ```java
 protected ResourceBundle parent
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`parent`** 字段保存这个资源包的父包：当本包找不到某个键时，{{Jref java.util.ResourceBundle#getObject}} 会沿着 `parent` 继续查找。父包与子包构成一条链，本地化资源包只覆盖与默认包不同的键，其余键由父包提供。
 
 ## 字段值
 

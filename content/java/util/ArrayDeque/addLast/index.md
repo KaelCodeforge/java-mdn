@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#addLast
 
 # addLast()
 
-`ArrayDeque` 的 **`addLast`** 把指定元素插入双端队列的**末尾（队尾）**，等价于 `add`。队列不允许 `null` 元素。
-
 ```java
 public void addLast(E element)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`addLast`** 把指定元素插入双端队列的**末尾（队尾）**，等价于 `add`。队列不允许 `null` 元素。
 
 它没有返回值，与 `add` 的区别仅在于签名：`add` 返回 `boolean` 以符合 `Collection.add` 的约定，`addLast` 是 `Deque` 接口定义的 void 方法。队列没有容量上限，插入总会成功。
 

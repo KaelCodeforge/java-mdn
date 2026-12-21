@@ -5,12 +5,14 @@ compat: java.lang.Character#isUnicodeIdentifierPart
 
 # isUnicodeIdentifierPart()
 
-判断指定字符能否作为 Unicode 标识符中除第一个字符以外的部分。当且仅当满足下列任一条件时可以：是字母；是连接标点（如 `'_'`）；是数字；是数字字母（如罗马数字字符）；是组合标记；是非间距标记；或 `isIdentifierIgnorable` 对它返回 `true`。与 Java 标识符规则不同，货币符号（如 `'$'`）不允许出现在 Unicode 标识符中。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isUnicodeIdentifierPart(char character)
 public static boolean isUnicodeIdentifierPart(int codePoint)
 ```
+
+## 描述
+
+判断指定字符能否作为 Unicode 标识符中除第一个字符以外的部分。当且仅当满足下列任一条件时可以：是字母；是连接标点（如 `'_'`）；是数字；是数字字母（如罗马数字字符）；是组合标记；是非间距标记；或 `isIdentifierIgnorable` 对它返回 `true`。与 Java 标识符规则不同，货币符号（如 `'$'`）不允许出现在 Unicode 标识符中。`char` 重载无法处理增补字符，要覆盖全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

@@ -5,11 +5,15 @@ compat: java.util.Locale#toString
 
 # toString()
 
-返回 `Locale` 对象的字符串表示，由语言、国家/地区、变体、书写系统和扩展组成，主要用于调试。
-
 ```java
 public final String toString()
 ```
+
+## 描述
+
+返回 `Locale` 对象的字符串表示，由语言、国家/地区、变体、书写系统和扩展组成，主要用于调试。
+
+这个方法面向调试和兼容旧用法；需要可交换的字符串表示请用 {{Jref java.util.Locale#toLanguageTag}}。
 
 ## 返回值
 
@@ -25,8 +29,6 @@ language + "_" + country + "_" + (variant + "_#" | "#") + script + "-" + extensi
 - 语言和国家/地区都缺失时返回空字符串，即使有变体、书写系统或扩展（Locale 不能只有变体）。
 - 有书写系统或扩展而变体缺失时，`#` 前面不加下划线（如 `zh_CN_#Hans`）。
 - 语言缺失但有国家/地区时以 `_` 开头（如 `_GB`）；国家/地区为空但有变体时会出现两个连续下划线（如 `de__POSIX`）。
-
-这个方法面向调试和兼容旧用法；需要可交换的字符串表示请用 {{Jref java.util.Locale#toLanguageTag}}。
 
 ## 示例
 

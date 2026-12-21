@@ -5,11 +5,13 @@ compat: java.lang.Byte#TYPE
 
 # TYPE
 
-`Byte` 的静态常量 **`TYPE`** 是表示基本类型 `byte` 的 `Class` 实例，与 `byte.class` 是同一个对象。
-
 ```java
 public static final Class<Byte> TYPE
 ```
+
+## 描述
+
+`Byte` 的静态常量 **`TYPE`** 是表示基本类型 `byte` 的 `Class` 实例，与 `byte.class` 是同一个对象。
 
 ## 字段值
 

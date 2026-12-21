@@ -5,11 +5,13 @@ compat: java.lang.Integer#compare
 
 # compare()
 
-静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。直接做减法会溢出，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。
-
 ```java
 public static int compare(int value, int other)
 ```
+
+## 描述
+
+静态工具：数值比较两个 `int`，返回 `-1` / `0` / `1`。直接做减法会溢出，它**不溢出**——`MAX_VALUE` 和 `-1` 相减会回绕成正数，`compare` 不会。
 
 ## 参数
 

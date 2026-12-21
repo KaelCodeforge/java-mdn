@@ -5,17 +5,17 @@ compat: java.lang.Thread#getThreadGroup
 
 # getThreadGroup()
 
-返回该线程所属的线程组。线程尚未启动时也能读到它创建时归属的线程组；线程死亡（被停止）后返回 `null`。
-
 ```java
 public final ThreadGroup getThreadGroup()
 ```
 
+## 描述
+
+返回该线程所属的线程组。线程尚未启动时也能读到它创建时归属的线程组。`new Thread(...)` 创建出来的线程默认归属于创建者所在的线程组，因此通常与 `Thread.currentThread().getThreadGroup()` 是同一个对象。线程已经结束（死亡）后返回 `null`；此时不要再对返回值调用 `getName()` 等方法，否则会抛 `NullPointerException`。
+
 ## 返回值
 
-该线程所属的 `ThreadGroup` 对象。`new Thread(...)` 创建出来的线程默认归属于创建者所在的线程组，因此通常与 `Thread.currentThread().getThreadGroup()` 是同一个对象。
-
-线程已经结束（死亡）后，返回 `null`；此时不要再对返回值调用 `getName()` 等方法，否则会抛 `NullPointerException`。
+该线程所属的 `ThreadGroup` 对象；线程已经结束（死亡）后返回 `null`。
 
 ## 示例
 

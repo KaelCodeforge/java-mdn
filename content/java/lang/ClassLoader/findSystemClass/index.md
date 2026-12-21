@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findSystemClass
 
 # findSystemClass()
 
-`ClassLoader` 的 **`findSystemClass`** 通过**系统类加载器**查找并加载指定二进制名的类，必要时完成加载。它和 `loadClass` 的区别是它绕过了当前加载器的委派链，固定走 `getSystemClassLoader()`。
-
 ```java
 protected final Class<?> findSystemClass(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findSystemClass`** 通过**系统类加载器**查找并加载指定二进制名的类，必要时完成加载。它和 `loadClass` 的区别是它绕过了当前加载器的委派链，固定走 `getSystemClassLoader()`。
 
 方法为 `final`，不能重写。返回的 `Class` 对象可能关联多个类加载器（发起加载的和定义它的）。多数自定义类加载器只需要重写 `findClass`，不需要调用这个方法。
 

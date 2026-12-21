@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT
 
 # DIRECTIONALITY_RIGHT_TO_LEFT
 
-Unicode 双向类别 `R`（Right-to-Left，从右到左）的常量，属于强类型（Strong）。希伯来字母（如 U+05D0）等从右到左书写的字符双向类别是 `R`，`Character.getDirectionality(char)` 对它们返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_RIGHT_TO_LEFT
 ```
+
+## 描述
+
+Unicode 双向类别 `R`（Right-to-Left，从右到左）的常量，属于强类型（Strong）。希伯来字母（如 U+05D0）等从右到左书写的字符双向类别是 `R`，`Character.getDirectionality(char)` 对它们返回这个值。
 
 ## 字段值
 

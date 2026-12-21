@@ -5,11 +5,13 @@ compat: java.lang.Class#getAnnotatedSuperclass
 
 # getAnnotatedSuperclass()
 
-`Class` 的 **`getAnnotatedSuperclass()`** 方法返回一个 `AnnotatedType` 对象，表示当前 `Class` 所代表实体在 `extends` 子句中指定父类时的类型使用处信息。类型使用处的注解与类型声明处的注解是两回事。
-
 ```java
 public AnnotatedType getAnnotatedSuperclass()
 ```
+
+## 描述
+
+`Class` 的 **`getAnnotatedSuperclass()`** 方法返回一个 `AnnotatedType` 对象，表示当前 `Class` 所代表实体在 `extends` 子句中指定父类时的类型使用处信息。类型使用处的注解与类型声明处的注解是两回事。
 
 如果当前 `Class` 表示的类型声明中没有显式标注带注解的父类，返回的 `AnnotatedType` 对象仍然表示父类，只是其中没有注解。
 

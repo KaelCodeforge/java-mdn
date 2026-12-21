@@ -5,14 +5,21 @@ compat: java.lang.NullPointerException#constructors
 
 # NullPointerException(...)
 
-`NullPointerException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
-
 ```java
 public NullPointerException()
 public NullPointerException(String string)
 ```
 
+## 描述
+
+`NullPointerException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
+
 两个构造器都调用父类 `RuntimeException` 的对应构造器。由虚拟机在运行期抛出的空指针异常消息可能为空；需要给出清晰提示时，应像下面示例那样显式构造并抛出带消息的实例。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
+- 建议在消息里说明是哪个参数或哪个变量不能为 `null`，便于在日志里直接定位问题。
 
 ## 参数
 
@@ -24,13 +31,6 @@ public NullPointerException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 两个构造器创建的异常都继承自 `RuntimeException`，属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
-- 建议在消息里说明是哪个参数或哪个变量不能为 `null`，便于在日志里直接定位问题。
 
 ## 示例
 

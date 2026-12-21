@@ -5,13 +5,15 @@ compat: java.util.BitSet#clear
 
 # clear()
 
-`BitSet` 的 **`clear`** 把一个或多个位设为 `false`，共有三个重载：清空全部、清单个位、清一个区间。
-
 ```java
 public void clear()
 public void clear(int bitIndex)
 public void clear(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`clear`** 把一个或多个位设为 `false`，共有三个重载：清空全部、清单个位、清一个区间。
 
 - **`clear()`**：把当前位集中的所有位设为 `false`。调用后 `isEmpty()` 为 `true`，`length()` 为 0；已经分配的存储空间不一定会缩小，所以 `size()` 可能保持不变。
 - **`clear(int bitIndex)`**：把下标为 `bitIndex` 的位设为 `false`。这个位本来没有置位，或者下标超出了当前已分配的存储范围时，调用不会产生任何变化。

@@ -5,13 +5,17 @@ compat: java.lang.Integer#toString
 
 # toString()
 
-三个重载：实例版转十进制、静态版（`toString(int)`）同样十进制、带进制版（`toString(int, radix)`）转 2 ~ 36 进制。合并成一个小节：**进制版带负号，`toXxxString` 一族不带**——这是两族方法最实质的区别。
-
 ```java
 public String toString()
 public static String toString(int value)
 public static String toString(int value, int radix)
 ```
+
+## 描述
+
+三个重载：实例版 `toString()` 转十进制、静态版 `toString(int)` 同样转十进制、带进制版 `toString(int, radix)` 转 2 ~ 36 进制。
+
+**进制版带负号，`toXxxString` 一族不带**——这是两族方法最实质的区别。此外，`radix` 越界时不会抛异常，而是静默退回十进制。
 
 ## 参数
 
@@ -19,9 +23,10 @@ public static String toString(int value, int radix)
 
 ## 返回值
 
-三个重载都返回 `String`：前两个是十进制、负数带负号；进制版按 `radix` 输出，同样带负号。
+三个重载都返回 `String`：
 
-**实例版与静态版**：
+- `toString()` 与 `toString(int value)`：返回该 `int` 值的十进制字符串表示，负数带负号。
+- `toString(int value, int radix)`：返回该 `int` 值在指定进制下的字符串表示，同样带负号。
 
 ## 示例
 

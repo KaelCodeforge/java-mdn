@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#delete
 
 # delete()
 
-`StringBuffer` 的 **`delete`** 删除当前序列中从 `start` 到 `end - 1` 的字符（左闭右开区间），把剩下的字符拼在一起。
-
 ```java
 public StringBuffer delete(int start, int end)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`delete`** 删除当前序列中从 `start` 到 `end - 1` 的字符（左闭右开区间），把剩下的字符拼在一起。
 
 删除的子串从 `start` 开始，延伸到下标 `end - 1` 的字符；如果 `end` 超出序列末尾（没有这样的字符），就删到序列末尾。`start` 等于 `end` 时不做任何改动。它返回**当前这个 `StringBuffer` 对象本身**，可以链式调用；只删一个字符也可以用 {{Jref java.lang.StringBuffer#deleteCharAt}}。
 

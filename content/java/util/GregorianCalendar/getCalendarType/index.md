@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getCalendarType
 
 # getCalendarType()
 
-`GregorianCalendar` 的 **`getCalendarType`** 返回该日历系统的类型标识，始终是字符串 `"gregory"`。
-
 ```java
 public String getCalendarType()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getCalendarType`** 返回该日历系统的类型标识，始终是字符串 `"gregory"`。
 
 它覆写 `Calendar.getCalendarType`，用于在 `Calendar.getAvailableCalendarTypes` 等按 CLDR 日历类型标识区分日历系统的场景中识别公历。
 

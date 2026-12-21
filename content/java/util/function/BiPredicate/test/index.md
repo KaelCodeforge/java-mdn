@@ -5,13 +5,15 @@ compat: java.util.function.BiPredicate#test
 
 # test()
 
-对给定的两个参数求值，返回判断结果。
-
-`test` 是 `BiPredicate` 唯一的抽象方法（函数式方法），写 lambda 如 `(first, second) -> first.length() == second.length()` 就是在实现这个方法。
-
 ```java
 public abstract boolean test(T value, U other)
 ```
+
+## 描述
+
+对给定的两个参数求值，返回判断结果。
+
+`test` 是 `BiPredicate` 唯一的抽象方法（函数式方法），写 lambda 如 `(first, second) -> first.length() == second.length()` 就是在实现这个方法。
 
 ## 参数
 

@@ -5,21 +5,26 @@ compat: java.lang.ProcessHandle#pid
 
 # pid()
 
-`ProcessHandle` 的 **`pid`** 返回该进程的本机进程 ID，也就是操作系统分配给这个进程的标识号。
-
 ```java
 public abstract long pid()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`pid`** 返回该进程的本机进程 ID，也就是操作系统分配给这个进程的标识号。
+
+操作系统可能在进程终止后复用同一个进程 ID，因此不要仅凭 `pid` 判断两个 `ProcessHandle` 是否代表同一个进程；比较句柄请使用 {{Jref java.lang.ProcessHandle#equals}} 或 {{Jref java.lang.ProcessHandle#compareTo}}。
+
 ## 返回值
 
-返回类型为 `long` 的本机进程 ID。操作系统可能在进程终止后复用同一个进程 ID，因此不要仅凭 `pid` 判断两个 `ProcessHandle` 是否代表同一个进程；比较句柄请使用 {{Jref java.lang.ProcessHandle#equals}} 或 {{Jref java.lang.ProcessHandle#compareTo}}。
+返回类型为 `long` 的本机进程 ID。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | 实现不支持此操作 | `UnsupportedOperationException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#pid -->

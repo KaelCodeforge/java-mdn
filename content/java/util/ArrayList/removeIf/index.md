@@ -5,11 +5,13 @@ compat: java.util.ArrayList#removeIf
 
 # removeIf()
 
-`ArrayList` 的 **`removeIf`** 按条件批量删元素：传一个判定函数进去，凡是返回 `true` 的全部删掉。
-
 ```java
 public boolean removeIf(java.util.function.Predicate<? super E> filter)
 ```
+
+## 描述
+
+`ArrayList` 的 **`removeIf`** 按条件批量删元素：传一个判定函数进去，凡是返回 `true` 的全部删掉。
 
 它的价值在于**替你处理了迭代器**。以前要写「边遍历边删」得手动拿迭代器调 `remove()`，稍不留神就 `ConcurrentModificationException`；`removeIf` 把这段安全地封装好了，而且能一次性删干净全部匹配（{{Jref java.util.ArrayList#remove}} 只删第一个）。
 

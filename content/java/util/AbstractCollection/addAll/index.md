@@ -5,13 +5,17 @@ compat: java.util.AbstractCollection#addAll
 
 # addAll()
 
-把指定集合里的元素逐个加入本集合。`AbstractCollection` 的默认实现遍历参数集合，把迭代器返回的每个对象依次交给本集合的 `add`。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 ```
 
+## 描述
+
+把指定集合里的元素逐个加入本集合。`AbstractCollection` 的默认实现遍历参数集合，把迭代器返回的每个对象依次交给本集合的 `add`。
+
 默认实现能否成功，完全取决于 `add` 有没有被重写：如果沿用 `AbstractCollection` 的默认 `add`，那么只要参数集合非空，就会在加入第一个元素时抛 `UnsupportedOperationException`。
+
+默认实现逐元素调用 `add(e)`，只要有一次 `add` 返回 `true` 就把结果记为 `true`。
 
 ## 参数
 
@@ -24,9 +28,7 @@ public boolean addAll(java.util.Collection<? extends E> collection)
 
 返回 `boolean`：本集合因为这次调用发生了变化就返回 `true`，否则返回 `false`。
 
-默认实现逐元素调用 `add(e)`，只要有一次 `add` 返回 `true` 就把结果记为 `true`。因此：
-
-- 参数集合为空时一定返回 `false`，而且不会调用 `add`，只读集合也不会因此抛异常；
+- 参数集合为空时一定返回 `false`（默认实现此时一次 `add` 都不会调用，只读集合也不会因此抛异常）；
 - 子类的 `add` 可能拒绝元素（例如去重集合对已存在的元素返回 `false`），这种情况下即使参数非空也可能返回 `false`。
 
 ## 异常

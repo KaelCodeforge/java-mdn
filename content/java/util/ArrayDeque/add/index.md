@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#add
 
 # add()
 
-`ArrayDeque` 的 **`add`** 把指定元素插入双端队列的末尾（队尾），等价于 `addLast`。它实现了 `Queue` 与 `Collection` 的插入约定：成功返回 `true`，队列不允许 `null` 元素。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`add`** 把指定元素插入双端队列的末尾（队尾），等价于 `addLast`。它实现了 `Queue` 与 `Collection` 的插入约定：成功返回 `true`，队列不允许 `null` 元素。
 
 `ArrayDeque` 没有容量限制，`add` 不会因为「队列满了」而失败；要从队头插入用 `addFirst`，想用队列风格的「尝试插入」语义可用 `offer`。
 

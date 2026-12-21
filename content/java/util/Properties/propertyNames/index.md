@@ -5,11 +5,13 @@ compat: java.util.Properties#propertyNames
 
 # propertyNames()
 
-`Properties` 的 **`propertyNames`** 返回本属性表中所有键的枚举，包括默认值表里名字尚未在主属性表中出现的那些键。
-
 ```java
 public Enumeration<?> propertyNames()
 ```
+
+## 描述
+
+`Properties` 的 **`propertyNames`** 返回本属性表中所有键的枚举，包括默认值表里名字尚未在主属性表中出现的那些键。
 
 如果默认值表和当前属性表里有同名的键，只算一次。枚举的遍历顺序不做保证。
 

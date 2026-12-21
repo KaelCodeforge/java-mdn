@@ -5,12 +5,14 @@ compat: java.lang.Math#ulp
 
 # ulp()
 
-`Math.ulp` 返回参数的 ulp 大小。ulp（unit in the last place，末位单位）是浮点值与该浮点值在数量级上相邻的下一个更大浮点值之间的正距离。
-
 ```java
 public static double ulp(double value)
 public static float ulp(float value)
 ```
+
+## 描述
+
+`Math.ulp` 返回参数的 ulp 大小。ulp（unit in the last place，末位单位）是浮点值与该浮点值在数量级上相邻的下一个更大浮点值之间的正距离。
 
 两个重载分别用于 `double` 和 `float`。对非 `NaN` 的 `x`，有 `ulp(-x) == ulp(x)`；也就是说 ulp 只看数值的绝对值大小，与符号无关。ulp 常用来表示浮点运算的固有误差量级，或用 `a - b <= k * Math.ulp(a)` 这类写法做近似比较。
 

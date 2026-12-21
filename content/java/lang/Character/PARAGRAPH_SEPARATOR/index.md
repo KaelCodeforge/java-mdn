@@ -5,11 +5,13 @@ compat: java.lang.Character#PARAGRAPH_SEPARATOR
 
 # PARAGRAPH_SEPARATOR
 
-`Character` 的 **`PARAGRAPH_SEPARATOR`** 常量是 Unicode 通用类别「段落分隔符」（Paragraph Separator）的类别值，固定为 `14`。
-
 ```java
 public static final byte PARAGRAPH_SEPARATOR
 ```
+
+## 描述
+
+`Character` 的 **`PARAGRAPH_SEPARATOR`** 常量是 Unicode 通用类别「段落分隔符」（Paragraph Separator）的类别值，固定为 `14`。
 
 ## 字段值
 

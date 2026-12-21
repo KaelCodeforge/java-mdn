@@ -5,12 +5,26 @@ compat: java.util.stream.StreamSupport#stream
 
 # stream()
 
-`StreamSupport.stream` 把一个描述对象元素的 `Spliterator<T>` 包装成 `Stream<T>`，可选顺序或并行。共有两个重载：一个直接接收已有的 `Spliterator`，另一个接收提供 `Spliterator` 的 `Supplier` 并显式声明它的特征。
-
 ```java
 public static Stream<T> stream(java.util.Spliterator<T> spliterator, boolean parallel)
 public static Stream<T> stream(java.util.function.Supplier<? extends java.util.Spliterator<T>> supplier, int characteristics, boolean parallel)
 ```
+
+## 描述
+
+`StreamSupport.stream` 把一个描述对象元素的 `Spliterator<T>` 包装成 `Stream<T>`，可选顺序或并行。共有两个重载：一个直接接收已有的 `Spliterator`，另一个接收提供 `Spliterator` 的 `Supplier` 并显式声明它的特征。
+
+**直接传入 `Spliterator`。** 创建流时不会立刻读取元素：`Spliterator` 只有在流的终端操作开始之后才会被遍历、拆分或查询预估大小。
+
+官方强烈建议这个 `Spliterator` 报告 `IMMUTABLE` 或 `CONCURRENT` 特征，或者是延迟绑定（late-binding）的。否则应该改用带 `Supplier` 的重载，以缩小可能与数据源发生干扰的范围。
+
+**传入 `Supplier`。** `Supplier.get()` 最多被调用一次，而且只在终端操作开始之后调用。由于 `Supplier` 推迟了 `Spliterator` 的创建，在终端操作开始之前对数据源做的任何修改都会反映在流的结果里。对于已经报告 `IMMUTABLE`、`CONCURRENT` 或延迟绑定的 `Spliterator`，直接用另一个重载通常更高效；`Supplier` 版本的价值在于那层间接带来的隔离。
+
+**空参数。** `spliterator` 为 `null`，或 `supplier` 为 `null`，都会立即抛出 `NullPointerException`。
+
+**并行。** `parallel` 为 `true` 时返回并行流，可以用 `isParallel()` 确认。并行流适合无状态、彼此独立的元素处理；在共享的可变状态上做归并时要注意线程安全。
+
+每次调用都创建一个新的流对象，`Spliterator` 在终端操作开始前不会被遍历。返回的流只能消费一次。
 
 ## 参数
 
@@ -27,19 +41,7 @@ public static Stream<T> stream(java.util.function.Supplier<? extends java.util.S
 
 ## 返回值
 
-返回一个新的 `Stream<T>`：`parallel` 为 `false` 时是顺序流，为 `true` 时是并行流。每次调用都创建一个新的流对象，元素来自传入的 `Spliterator`；`Spliterator` 在终端操作开始前不会被遍历。返回的流只能消费一次。
-
-## 说明
-
-**直接传入 `Spliterator`。** 创建流时不会立刻读取元素：`Spliterator` 只有在流的终端操作开始之后才会被遍历、拆分或查询预估大小。
-
-官方强烈建议这个 `Spliterator` 报告 `IMMUTABLE` 或 `CONCURRENT` 特征，或者是延迟绑定（late-binding）的。否则应该改用带 `Supplier` 的重载，以缩小可能与数据源发生干扰的范围。
-
-**传入 `Supplier`。** `Supplier.get()` 最多被调用一次，而且只在终端操作开始之后调用。由于 `Supplier` 推迟了 `Spliterator` 的创建，在终端操作开始之前对数据源做的任何修改都会反映在流的结果里。对于已经报告 `IMMUTABLE`、`CONCURRENT` 或延迟绑定的 `Spliterator`，直接用另一个重载通常更高效；`Supplier` 版本的价值在于那层间接带来的隔离。
-
-**空参数。** `spliterator` 为 `null`，或 `supplier` 为 `null`，都会立即抛出 `NullPointerException`。
-
-**并行。** `parallel` 为 `true` 时返回并行流，可以用 `isParallel()` 确认。并行流适合无状态、彼此独立的元素处理；在共享的可变状态上做归并时要注意线程安全。
+返回一个新的 `Stream<T>`：`parallel` 为 `false` 时是顺序流，为 `true` 时是并行流。元素来自传入的 `Spliterator`。
 
 ## 示例
 

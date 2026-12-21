@@ -5,11 +5,13 @@ compat: java.lang.CharSequence#subSequence
 
 # subSequence()
 
-返回本序列的一个子序列，范围从 `start` 到 `end`（不含 `end`）。
-
 ```java
 public abstract CharSequence subSequence(int start, int end)
 ```
+
+## 描述
+
+返回本序列的一个子序列，范围从 `start` 到 `end`（不含 `end`）。
 
 ## 参数
 
@@ -24,7 +26,7 @@ public abstract CharSequence subSequence(int start, int end)
 
 返回 `CharSequence`，即本序列的子序列：第一个 `char` 来自下标 `start`，最后一个 `char` 来自下标 `end - 1`。返回序列的 `char` 长度恰好是 `end - start`，所以 `start == end` 时返回空序列。
 
-返回对象的实际类型由实现决定：`String` 的 `subSequence` 返回 `String`，其他实现可能返回自己的视图或新对象。如果 `start` 或 `end` 为负数、`end` 大于 `length()`，或者 `start` 大于 `end`，抛出 `IndexOutOfBoundsException`。
+返回对象的实际类型由实现决定：`String` 的 `subSequence` 返回 `String`，其他实现可能返回自己的视图或新对象。
 
 ## 异常
 

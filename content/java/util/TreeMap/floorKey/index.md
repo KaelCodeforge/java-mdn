@@ -5,11 +5,13 @@ compat: java.util.TreeMap#floorKey
 
 # floorKey()
 
-`TreeMap` 的 **`floorKey`** 返回映射中「小于或等于给定 key 的最大 key」；不存在这样的 key 时返回 `null`。
-
 ```java
 public K floorKey(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`floorKey`** 返回映射中「小于或等于给定 key 的最大 key」；不存在这样的 key 时返回 `null`。
 
 ## 参数
 

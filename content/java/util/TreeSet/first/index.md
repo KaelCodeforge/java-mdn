@@ -5,11 +5,13 @@ compat: java.util.TreeSet#first
 
 # first()
 
-`TreeSet` 的 **`first`** 返回集合中当前最小的元素（按自然顺序或构造时传入的比较器）。它只读取，不移除元素。
-
 ```java
 public E first()
 ```
+
+## 描述
+
+`TreeSet` 的 **`first`** 返回集合中当前最小的元素（按自然顺序或构造时传入的比较器）。它只读取，不移除元素。
 
 ## 返回值
 

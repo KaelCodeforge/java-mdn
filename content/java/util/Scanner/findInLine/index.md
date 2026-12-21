@@ -5,12 +5,14 @@ compat: java.util.Scanner#findInLine
 
 # findInLine()
 
-`Scanner` 的 **`findInLine`** 忽略分隔符，在当前行内（到下一个行分隔符之前）查找指定模式的第一次出现。
-
 ```java
 public String findInLine(java.util.regex.Pattern pattern)
 public String findInLine(String pattern)
 ```
+
+## 描述
+
+`Scanner` 的 **`findInLine`** 忽略分隔符，在当前行内（到下一个行分隔符之前）查找指定模式的第一次出现。
 
 如果在下一次行分隔符之前找到该模式，扫描器会越过匹配到的输入，并返回匹配到的文本；如果在当前行内没有找到，则返回 `null`，扫描器的位置保持不变。这个方法可能会阻塞等待匹配的输入；由于它会持续搜索输入，如果输入中没有行分隔符，可能会把全部输入缓冲起来。传入字符串的重载等价于 `findInLine(Pattern.compile(pattern))`。
 

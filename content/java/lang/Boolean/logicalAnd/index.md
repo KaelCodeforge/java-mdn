@@ -5,11 +5,13 @@ compat: java.lang.Boolean#logicalAnd
 
 # logicalAnd()
 
-`logicalAnd(boolean, boolean)` 对两个 `boolean` 操作数应用逻辑与运算并返回结果，等价于 `value && other`。它把运算符封装成静态方法，可以当作方法引用传给 `BinaryOperator<Boolean>` 这类函数式接口。
-
 ```java
 public static boolean logicalAnd(boolean value, boolean other)
 ```
+
+## 描述
+
+`logicalAnd(boolean, boolean)` 对两个 `boolean` 操作数应用逻辑与运算并返回结果，等价于 `value && other`。它把运算符封装成静态方法，可以当作方法引用传给 `BinaryOperator<Boolean>` 这类函数式接口。
 
 ## 参数
 

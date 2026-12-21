@@ -5,12 +5,14 @@ compat: java.lang.ClassLoader#loadClass
 
 # loadClass()
 
-`ClassLoader` 的 **`loadClass`** 按二进制名加载类，是类加载器对外的主要入口，也是虚拟机解析类引用时调用的方法。它体现了**双亲委派**模型：先查自己是否已经加载过，再把请求交给父加载器，父加载器也找不到时才调用当前加载器的 `findClass`。
-
 ```java
 public Class<?> loadClass(String name)
 protected Class<?> loadClass(String name, boolean resolve)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`loadClass`** 按二进制名加载类，是类加载器对外的主要入口，也是虚拟机解析类引用时调用的方法。它体现了**双亲委派**模型：先查自己是否已经加载过，再把请求交给父加载器，父加载器也找不到时才调用当前加载器的 `findClass`。
 
 两个重载的关系：单参数版本等价于 `loadClass(name, false)`，不会解析类；`protected` 的 `(String, boolean)` 版本可以控制是否在返回前调用 `resolveClass` 解析类。
 

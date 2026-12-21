@@ -5,11 +5,13 @@ compat: java.util.BitSet#toString
 
 # toString()
 
-`BitSet` 的 **`toString`** 返回这个位集的字符串形式：把所有置为 `true` 的下标按从小到大的顺序列出来，用英文逗号和空格 `", "` 分隔，首尾各加一个花括号，形如集合的数学写法 `{2, 4, 10}`。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`BitSet` 的 **`toString`** 返回这个位集的字符串形式：把所有置为 `true` 的下标按从小到大的顺序列出来，用英文逗号和空格 `", "` 分隔，首尾各加一个花括号，形如集合的数学写法 `{2, 4, 10}`。
 
 没有置位的位集得到 `"{}"`。`BitSet` 并没有把位本身画成 0/1 串，要看某一位的值用 {{Jref java.util.BitSet#get}}。
 

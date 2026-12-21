@@ -5,11 +5,13 @@ compat: java.lang.Module#isNativeAccessEnabled
 
 # isNativeAccessEnabled()
 
-`Module` 的 **`isNativeAccessEnabled()`** 判断这个模块是否可以访问**受限方法**（restricted methods）。
-
 ```java
 public boolean isNativeAccessEnabled()
 ```
+
+## 描述
+
+`Module` 的 **`isNativeAccessEnabled()`** 判断这个模块是否可以访问**受限方法**（restricted methods）。
 
 受限方法是指需要访问本机资源（例如本机内存、链接库）的方法，默认不允许普通模块调用。模块获得本机访问权限的途径包括：启动时通过 `--enable-native-access` 选项指定，或者在创建模块层时通过控制器授予。本方法返回该模块当前是否已具备这个权限。
 

@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#WALL_TIME
 
 # WALL_TIME
 
-`SimpleTimeZone` 的 `WALL_TIME` 常量指定夏令时起始或结束时刻按**墙上时钟时间**解释：起始规则里的时刻按标准时间理解，结束规则里的时刻按夏令时时间理解。
-
 ```java
 public static final int WALL_TIME
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 `WALL_TIME` 常量指定夏令时起始或结束时刻按**墙上时钟时间**解释：起始规则里的时刻按标准时间理解，结束规则里的时刻按夏令时时间理解。
 
 ## 字段值
 

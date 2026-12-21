@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getLeastMaximum
 
 # getLeastMaximum()
 
-`GregorianCalendar` 的 **`getLeastMaximum`** 返回指定日历字段**最低可能的最大值**：即在所有可能的时间值上调用 `getActualMaximum(field)` 能得到的结果里的最小值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
-
 ```java
 public int getLeastMaximum(int field)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getLeastMaximum`** 返回指定日历字段**最低可能的最大值**：即在所有可能的时间值上调用 `getActualMaximum(field)` 能得到的结果里的最小值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
 
 它对应的另一边是 `getGreatestMinimum`。由于改历日期的影响，部分字段的返回值可能比通常的理论值更小，例如 `WEEK_OF_YEAR` 的结果是按全部可能的改历情况取的最小值。
 

@@ -5,11 +5,13 @@ compat: java.lang.Iterable#spliterator
 
 # spliterator()
 
-`Iterable` 的 **`spliterator`** 默认方法创建一个覆盖本 `Iterable` 所述元素的 `Spliterator`，用于顺序或并行遍历。
-
 ```java
 public Spliterator<T> spliterator()
 ```
+
+## 描述
+
+`Iterable` 的 **`spliterator`** 默认方法创建一个覆盖本 `Iterable` 所述元素的 `Spliterator`，用于顺序或并行遍历。
 
 默认实现从本对象的 `iterator()` 创建一个**提前绑定**（early-binding）的 Spliterator，并继承该迭代器的 fail-fast 特性。提前绑定指 Spliterator 在创建时就绑定了要遍历的来源，而不是等到第一次遍历开始才绑定。
 
@@ -17,7 +19,7 @@ public Spliterator<T> spliterator()
 
 ## 返回值
 
-返回 `Spliterator<T>`，覆盖本 `Iterable` 描述的元素。默认实现返回的是提前绑定到 `iterator()` 的 Spliterator：`estimateSize()` 为 `Long.MAX_VALUE`，`characteristics()` 为 `0`（不包含 `ORDERED`、`SIZED` 等特征），并继承迭代器的 fail-fast 特性；重写了本方法的实现类可以返回报告精确大小和特征的 Spliterator。
+返回 `Spliterator<T>`，覆盖本 `Iterable` 描述的元素。默认实现返回的是提前绑定到 `iterator()` 的 Spliterator，`estimateSize()` 为 `Long.MAX_VALUE`，`characteristics()` 为 `0`；重写了本方法的实现类可以返回报告精确大小和特征的 Spliterator。
 
 ## 示例
 

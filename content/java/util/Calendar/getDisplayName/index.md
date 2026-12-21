@@ -5,13 +5,15 @@ compat: java.util.Calendar#getDisplayName
 
 # getDisplayName()
 
-返回给定 `style` 与 `locale` 下日历字段 `field` 的当前值的字符串表示；如果该字段没有适用的字符串表示，返回 `null`。本方法只在字符串表示适用于该字段时才调用 {{Jref java.util.Calendar#get}} 读取字段值。
-
-例如，如果本 `Calendar` 是 `GregorianCalendar` 且日期为 2005-01-01，那么 `MONTH` 字段在英文长样式下是 `"January"`，短样式下是 `"Jan"`；而 `DAY_OF_MONTH` 字段没有字符串表示，本方法返回 `null`。默认实现支持 `DateFormatSymbols` 在给定 `locale` 中具有名称的日历字段。
-
 ```java
 public String getDisplayName(int field, int style, java.util.Locale locale)
 ```
+
+## 描述
+
+返回给定 `style` 与 `locale` 下日历字段 `field` 的当前值的字符串表示；如果该字段没有适用的字符串表示，返回 `null`。本方法只在字符串表示适用于该字段时才调用 {{Jref java.util.Calendar#get}} 读取字段值。
+
+例如，如果本 `Calendar` 是 `GregorianCalendar` 且日期为 2005-01-01，那么 `MONTH` 字段在英文长样式下是 `"January"`，短样式下是 `"Jan"`；而 `DAY_OF_MONTH` 字段没有字符串表示，本方法返回 `null`。默认实现支持 `DateFormatSymbols` 在给定 `locale` 中具有名称的日历字段。
 
 ## 参数
 

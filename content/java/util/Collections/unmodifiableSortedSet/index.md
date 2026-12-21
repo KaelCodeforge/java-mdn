@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableSortedSet
 
 # unmodifiableSortedSet()
 
-`Collections.unmodifiableSortedSet` 返回指定有序集合的**不可修改视图**。它让模块可以把内部有序集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用、通过迭代器，还是通过 `subSet`、`headSet`、`tailSet` 视图，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static SortedSet<T> unmodifiableSortedSet(java.util.SortedSet<T> set)
 ```
+
+## 描述
+
+`Collections.unmodifiableSortedSet` 返回指定有序集合的**不可修改视图**。它让模块可以把内部有序集合以“只读”的方式交给调用方：查询操作直接读到底层集合，而任何修改视图的尝试，无论直接调用、通过迭代器，还是通过 `subSet`、`headSet`、`tailSet` 视图，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层集合做的修改，会反映在返回的集合上。有序方法（`first`、`last`、`comparator`、范围视图）仍然可用，只是范围视图上的写操作同样被禁止。
 

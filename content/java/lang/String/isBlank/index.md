@@ -5,15 +5,13 @@ compat: java.lang.String#isBlank
 
 # isBlank()
 
-`String` 的 **`isBlank()`** 方法判断字符串是否为空，或**只包含空白字符**。空白按 `Character.isWhitespace()` 判定。
-
 ```java
 public boolean isBlank()
 ```
 
-## 返回值
+## 描述
 
-字符串为空（`""`）或每个字符都是 `Character.isWhitespace()` 认可的空白时返回 `true`；只要有一个非空白字符就返回 `false`。
+`String` 的 **`isBlank()`** 方法判断字符串是否为空，或**只包含空白字符**。空白按 `Character.isWhitespace()` 判定。
 
 `isBlank()` 回答的问题是「**有没有实际内容**」，比 {{Jref java.lang.String#isEmpty}} 更贴近校验场景：
 
@@ -30,6 +28,10 @@ public boolean isBlank()
 ```java
 if (id == null || id.isBlank()) { /* 没填 */ }
 ```
+
+## 返回值
+
+字符串为空（`""`）或每个字符都是 `Character.isWhitespace()` 认可的空白时返回 `true`；只要有一个非空白字符就返回 `false`。
 
 ## 示例
 

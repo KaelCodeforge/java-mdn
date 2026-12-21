@@ -5,12 +5,18 @@ compat: java.util.InputMismatchException#constructors
 
 # InputMismatchException(...)
 
-`InputMismatchException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把错误消息字符串保存下来供 `getMessage()` 读取。
-
 ```java
 public InputMismatchException()
 public InputMismatchException(String string)
 ```
+
+## 描述
+
+`InputMismatchException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把错误消息字符串保存下来供 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`；`Scanner` 抛出的本异常通常就是这种没有消息的形式。
+- `(String string)`：把错误消息字符串保存下来供 `getMessage()` 读取，消息允许为 `null`。
+- 两个构造器创建的异常都继承自 `NoSuchElementException`，属于非受检异常。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public InputMismatchException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`；`Scanner` 抛出的本异常通常就是这种没有消息的形式。
-- `(String string)`：把错误消息字符串保存下来供 `getMessage()` 读取，消息允许为 `null`。
-- 两个构造器创建的异常都继承自 `NoSuchElementException`，属于非受检异常。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Set#hashCode
 
 # hashCode()
 
-返回这个 set 的哈希码。set 的哈希码定义为 set 中所有元素哈希码的**和**，其中 `null` 元素的哈希码定义为 0。
-
 ```java
 public abstract int hashCode()
 ```
+
+## 描述
+
+返回这个 set 的哈希码。set 的哈希码定义为 set 中所有元素哈希码的**和**，其中 `null` 元素的哈希码定义为 0。
 
 这样的定义保证了：对任意两个 set `s1` 和 `s2`，只要 `s1.equals(s2)` 成立，就一定有 `s1.hashCode() == s2.hashCode()`，满足 `Object.hashCode` 的一般约定。因此哈希码与元素的遍历顺序、set 的实现类都无关。
 

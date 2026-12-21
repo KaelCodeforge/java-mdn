@@ -5,11 +5,15 @@ compat: java.lang.Runtime#traceInstructions
 
 # traceInstructions()
 
-`Runtime` 的 **`traceInstructions(boolean)`** 请求启用或禁用虚拟机指令级的调试追踪。
-
 ```java
 public void traceInstructions(boolean enabled)
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Runtime` 的 **`traceInstructions(boolean)`** 请求启用或禁用虚拟机指令级的调试追踪。
 
 参数为 `true` 时，建议 Java 虚拟机在每条指令执行时输出调试信息；追踪信息的格式以及输出到文件还是其他流取决于宿主环境。如果虚拟机不支持该特性，可能会忽略这个请求。参数为 `false` 时，请求停止之前正在进行的详细指令追踪。
 

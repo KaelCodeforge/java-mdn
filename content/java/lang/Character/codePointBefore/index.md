@@ -5,13 +5,15 @@ compat: java.lang.Character#codePointBefore
 
 # codePointBefore()
 
-`Character` 的 **`codePointBefore`** 方法返回字符序列或 `char` 数组中紧挨在指定下标之前的 Unicode 码点：如果 `index - 1` 处是低代理、`index - 2` 处（未越过下界）是高代理，就把代理对合并成增补码点返回；否则返回 `index - 1` 处的 `char` 值。
-
 ```java
 public static int codePointBefore(CharSequence sequence, int index)
 public static int codePointBefore(char[] array, int index)
 public static int codePointBefore(char[] array, int index, int start)
 ```
+
+## 描述
+
+`Character` 的 **`codePointBefore`** 方法返回字符序列或 `char` 数组中紧挨在指定下标之前的 Unicode 码点：如果 `index - 1` 处是低代理、`index - 2` 处（未越过下界）是高代理，就把代理对合并成增补码点返回；否则返回 `index - 1` 处的 `char` 值。
 
 ## 参数
 

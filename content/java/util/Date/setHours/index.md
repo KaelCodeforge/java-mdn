@@ -5,11 +5,13 @@ compat: java.util.Date#setHours
 
 # setHours()
 
-`Date` 的 **`setHours(int)`** 把本 `Date` 对象的小时设为指定值。对象会被修改为这一天中指定小时之内的时间点，年、月、日、分、秒保持原样，按**本地时区**解释。
-
 ```java
 public void setHours(int hours)
 ```
+
+## 描述
+
+`Date` 的 **`setHours(int)`** 把本 `Date` 对象的小时设为指定值。对象会被修改为这一天中指定小时之内的时间点，年、月、日、分、秒保持原样，按**本地时区**解释。
 
 该方法已废弃，官方建议改用 `Calendar.set(Calendar.HOUR_OF_DAY, hours)`。
 

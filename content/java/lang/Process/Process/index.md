@@ -5,11 +5,13 @@ compat: java.lang.Process#Process
 
 # Process(...)
 
-`Process` 是抽象类，`public Process()` 是它唯一的构造器（无参默认构造器），只能在子类构造时隐式调用 `super()`，不能直接 `new Process()` 实例化。
-
 ```java
 public Process()
 ```
+
+## 描述
+
+`Process` 是抽象类，`public Process()` 是它唯一的构造器（无参默认构造器），只能在子类构造时隐式调用 `super()`，不能直接 `new Process()` 实例化。
 
 实际的 `Process` 实例由 `ProcessBuilder.start()` 或 `Runtime.exec` 创建，它们返回 `java.lang.UNIXProcess`、`ProcessImpl` 这类平台相关的子类。自己实现子类需要重写 `getOutputStream`、`getInputStream`、`getErrorStream`、`waitFor`、`exitValue`、`destroy` 等抽象方法，一般不需要这么做。
 

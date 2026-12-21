@@ -5,8 +5,6 @@ compat: java.util.LinkedHashMap#constructors
 
 # LinkedHashMap(...)
 
-`LinkedHashMap` 的构造器重载组，共 5 个重载，用来创建指定初始容量、负载因子、排序模式或初始内容的链式哈希映射。
-
 ```java
 public LinkedHashMap()
 public LinkedHashMap(java.util.Map<? extends K, ? extends V> map)
@@ -14,6 +12,10 @@ public LinkedHashMap(int initialCapacity)
 public LinkedHashMap(int initialCapacity, float loadFactor)
 public LinkedHashMap(int initialCapacity, float loadFactor, boolean accessOrder)
 ```
+
+## 描述
+
+`LinkedHashMap` 的构造器重载组，共 5 个重载，用来创建指定初始容量、负载因子、排序模式或初始内容的链式哈希映射。
 
 无参构造器创建空 map，初始容量 16、负载因子 0.75、按插入顺序迭代。指定容量的构造器同样按插入顺序，负载因子为默认的 0.75。带三个参数的构造器可以指定排序模式：`accessOrder` 为 `true` 时按访问顺序迭代，为 `false` 时按插入顺序迭代。复制构造器创建一个插入顺序的 map，包含指定 map 的全部映射，使用默认负载因子 0.75，初始容量足以容纳指定 map 中的映射，迭代顺序与指定 map 的迭代顺序一致。
 

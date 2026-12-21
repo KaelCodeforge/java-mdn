@@ -5,11 +5,13 @@ compat: java.lang.Byte#compareTo
 
 # compareTo()
 
-`Byte` 的实例方法 **`compareTo(Byte)`** 按有符号数值比较两个 `Byte` 对象，是 `Comparable<Byte>` 的实现。
-
 ```java
 public int compareTo(Byte anotherByte)
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`compareTo(Byte)`** 按有符号数值比较两个 `Byte` 对象，是 `Comparable<Byte>` 的实现。
 
 ## 参数
 

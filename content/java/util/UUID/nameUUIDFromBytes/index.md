@@ -5,11 +5,13 @@ compat: java.util.UUID#nameUUIDFromBytes
 
 # nameUUIDFromBytes()
 
-静态工厂方法，根据指定的字节数组获取一个类型 3（基于名字）的 UUID。
-
 ```java
 public static UUID nameUUIDFromBytes(byte[] name)
 ```
+
+## 描述
+
+静态工厂方法，根据指定的字节数组获取一个类型 3（基于名字）的 UUID。
 
 实现上对字节数组计算 MD5 摘要，再把摘要的第 6 个字节高 4 位设为版本 3、第 8 个字节高 2 位设为 IETF 变体。因此这是一个**确定性**的映射：同一个字节数组在任何时候、任何机器上都得到相同的 UUID；数组内容有任何变化，结果就不同。需要随机 UUID 时用 `randomUUID()`；要按“名字空间 + 名字”生成时，调用方自行把这两部分拼进字节数组。
 

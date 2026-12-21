@@ -5,19 +5,23 @@ compat: java.util.stream.Collectors#toMap
 
 # toMap()
 
-`Collectors` 的静态方法 **`toMap`** 返回一个收集器：对每个输入元素分别应用键映射函数和值映射函数，把结果累积进一个 `Map`。
-
 ```java
 public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper)
 public static Collector<T, ?, Map<K, U>> toMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction)
 public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction, java.util.function.Supplier<M> mapSupplier)
 ```
 
+## 描述
+
+`Collectors` 的静态方法 **`toMap`** 返回一个收集器：对每个输入元素分别应用键映射函数和值映射函数，把结果累积进一个 `Map`。
+
 三个重载逐层补充能力：
 
 - **两参数版本**：按键映射和值映射生成 `HashMap`。如果映射后的键出现重复（按 `Object.equals` 判断），收集操作执行时抛 `IllegalStateException`。
 - **三参数版本**：键重复时，对每个相同键的元素都应用值映射函数，再用 `mergeFunction` 合并两个值。`mergeFunction` 被当作 `Map.merge` 的合并函数使用，例如 `(first, second) -> first + ", " + second` 可以把重复值拼起来。
 - **四参数版本**：在前者基础上由 `mapSupplier` 提供要放入结果的新空 `Map`，从而自己决定结果 `Map` 的实现类（如 `TreeMap::new`）。
+
+结果 `Map` 的实现由重载决定：两参数和三参数版本使用 `HashMap`，四参数版本使用 `mapSupplier` 提供的 `Map`。
 
 键或值本身常常就是输入元素，这时可以用 `Function.identity()`。返回的收集器不是并发的：并行流上合并阶段会把一个 `Map` 的键逐个并入另一个，代价可能较高；如果不要求保持结果顺序，可以考虑 `toConcurrentMap`。
 
@@ -36,7 +40,7 @@ public static Collector<T, ?, M> toMap(java.util.function.Function<? super T, ? 
 
 ## 返回值
 
-返回 `Collector<T, ?, Map<K, U>>`（四参数重载返回 `Collector<T, ?, M>`）。收集结果为这样的 `Map`：键是对输入元素应用 `keyMapper` 的结果，值是对所有键相同的输入元素应用 `valueMapper` 并用 `mergeFunction` 合并后的结果。结果 `Map` 的实现由重载决定：两参数和三参数版本使用 `HashMap`，四参数版本使用 `mapSupplier` 提供的 `Map`。收集器本身不会返回原对象（每次 `collect` 都会新建一个 `Map`）。
+返回 `Collector<T, ?, Map<K, U>>`（四参数重载返回 `Collector<T, ?, M>`）。收集结果为这样的 `Map`：键是对输入元素应用 `keyMapper` 的结果，值是对所有键相同的输入元素应用 `valueMapper` 并用 `mergeFunction` 合并后的结果。收集器本身不会返回原对象（每次 `collect` 都会新建一个 `Map`）。
 
 ## 异常
 

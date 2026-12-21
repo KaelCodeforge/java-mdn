@@ -5,11 +5,13 @@ compat: java.lang.Character#LOWERCASE_LETTER
 
 # LOWERCASE_LETTER
 
-Unicode 通用类别 `Ll`（Lowercase Letter，小写字母）的类别常量。英文字母 `a` 到 `z` 以及各文字系统的小写字母属于这一类，`Character.getType('a')` 返回这个值，`Character.isLowerCase('a')` 也为 `true`。
-
 ```java
 public static final byte LOWERCASE_LETTER
 ```
+
+## 描述
+
+Unicode 通用类别 `Ll`（Lowercase Letter，小写字母）的类别常量。英文字母 `a` 到 `z` 以及各文字系统的小写字母属于这一类，`Character.getType('a')` 返回这个值，`Character.isLowerCase('a')` 也为 `true`。
 
 ## 字段值
 

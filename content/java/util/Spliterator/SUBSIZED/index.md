@@ -5,11 +5,13 @@ compat: java.util.Spliterator#SUBSIZED
 
 # SUBSIZED
 
-`Spliterator` 的 **`SUBSIZED`** 特征常量表示：所有由 `trySplit()` 产生的 Spliterator **都同时是** {{Jref java.util.Spliterator#SIZED}} 和 `SUBSIZED` 的。也就是说，不论直接还是间接分出来的子 Spliterator 都是 `SIZED`。
-
 ```java
 public static final int SUBSIZED
 ```
+
+## 描述
+
+`Spliterator` 的 **`SUBSIZED`** 特征常量表示：所有由 `trySplit()` 产生的 Spliterator **都同时是** {{Jref java.util.Spliterator#SIZED}} 和 `SUBSIZED` 的。也就是说，不论直接还是间接分出来的子 Spliterator 都是 `SIZED`。
 
 报告 `SUBSIZED` 却不报告 `SIZED` 的 Spliterator 是自相矛盾的，基于它的任何计算都没有保证。有些 Spliterator 只报告 `SIZED` 而不报告 `SUBSIZED`，例如近似平衡二叉树顶层的 Spliterator：整棵树的大小通常已知，但各个子树的确切大小未必知道。
 

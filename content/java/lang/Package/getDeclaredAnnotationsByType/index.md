@@ -5,11 +5,13 @@ compat: java.lang.Package#getDeclaredAnnotationsByType
 
 # getDeclaredAnnotationsByType()
 
-返回**直接或间接出现在**这个包上的指定类型注解，并支持**可重复注解**：查询带 `@Repeatable` 的注解类型时，会“看穿”容器注解，把容器里的每个注解按顺序展开返回。包上的注解来自同包的 `package-info` 类。
-
 ```java
 public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 ```
+
+## 描述
+
+返回**直接或间接出现在**这个包上的指定类型注解，并支持**可重复注解**：查询带 `@Repeatable` 的注解类型时，会“看穿”容器注解，把容器里的每个注解按顺序展开返回。包上的注解来自同包的 `package-info` 类。
 
 “直接出现”指注解本身标在 `package-info` 上；“间接出现”指它被包在容器注解里。两种情况下本方法都能取到，这正是它与 `getDeclaredAnnotation` 的区别。
 

@@ -5,11 +5,13 @@ compat: java.util.Locale#TAIWAN
 
 # TAIWAN
 
-`Locale.TAIWAN` 是**繁体中文（台湾）**区域的常量，等价于 `new Locale("zh", "TW")`，toString 为 `zh_TW`。
-
 ```java
 public static final Locale TAIWAN
 ```
+
+## 描述
+
+`Locale.TAIWAN` 是**繁体中文（台湾）**区域的常量，等价于 `new Locale("zh", "TW")`，toString 为 `zh_TW`。
 
 ## 字段值
 

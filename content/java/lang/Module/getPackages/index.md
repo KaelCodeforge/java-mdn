@@ -5,11 +5,13 @@ compat: java.lang.Module#getPackages
 
 # getPackages()
 
-`Module` 的 **`getPackages()`** 返回这个模块所含包的包名集合。
-
 ```java
 public Set<String> getPackages()
 ```
+
+## 描述
+
+`Module` 的 **`getPackages()`** 返回这个模块所含包的包名集合。
 
 包名是《Java 语言规范》定义的完全限定名，例如 `"java.lang"`。对命名模块，返回集合包含模块里的每一个包；对未命名模块，返回集合包含已经在该未命名模块中定义的每一个包。默认包对应的包名是空字符串 `""`：空字符串打印出来看不见，所以集合打印成 `[]` 时不一定真的为空，用 `contains("")` 判断更可靠。
 

@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#copySign
 
 # copySign()
 
-`StrictMath.copySign` 取第一个参数的绝对值（数量级），配上第二个参数的符号返回。
-
 ```java
 public static double copySign(double magnitude, double sign)
 public static float copySign(float magnitude, float sign)
 ```
+
+## 描述
+
+`StrictMath.copySign` 取第一个参数的绝对值（数量级），配上第二个参数的符号返回。
 
 它对符号参数为 `NaN` 有特别约定：`NaN` 的符号一律按正号处理，所以 `copySign(2.5, NaN)` 得到正数 `2.5`。负零也算负号，`copySign(2.5, -0.0)` 得到 `-2.5`。
 

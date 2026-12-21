@@ -5,11 +5,13 @@ compat: java.util.ArrayList#removeAll
 
 # removeAll()
 
-`ArrayList` 的 **`removeAll`** 删掉**所有**出现在另一个集合里的元素，一个不留。
-
 ```java
 public boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+`ArrayList` 的 **`removeAll`** 删掉**所有**出现在另一个集合里的元素，一个不留。
 
 它的方向常被搞反：`a.removeAll(b)` 的意思是"把 `a` 里那些 **`b` 也有的**元素删掉"。想只保留交集，用 {{Jref java.util.ArrayList#retainAll}}。
 

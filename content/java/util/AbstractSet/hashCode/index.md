@@ -5,11 +5,13 @@ compat: java.util.AbstractSet#hashCode
 
 # hashCode()
 
-返回当前集合的哈希码。集合的哈希码定义为**集合中所有元素哈希码之和**，其中 `null` 元素的哈希码规定为 0。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回当前集合的哈希码。集合的哈希码定义为**集合中所有元素哈希码之和**，其中 `null` 元素的哈希码规定为 0。
 
 这个定义保证：只要 `s1.equals(s2)` 为 `true`，就有 `s1.hashCode() == s2.hashCode()`，满足 `Object.hashCode` 的通用约定。因为求和与元素遍历顺序无关，所以由不同实现表示（比如 `HashSet` 和继承 `AbstractSet` 的自定义集合）、但内容相同的两个集合，哈希码也相同。
 

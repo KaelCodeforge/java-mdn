@@ -5,17 +5,19 @@ compat: java.util.stream.Collector#supplier
 
 # supplier()
 
-返回一个函数：调用它时创建并返回一个新的可变结果容器。
-
 ```java
 public abstract Supplier<A> supplier()
 ```
 
+## 描述
+
+返回一个函数：调用它时创建并返回一个新的可变结果容器。
+
+串行归约只会调用一次 `supplier().get()` 取得容器，随后反复用 `accumulator()` 往里放元素；并行归约会为每个分片各调用一次，因此每次 `get()` 返回新容器（互不共享）是 `Collector` 契约的一部分。
+
 ## 返回值
 
 返回 `Supplier<A>`，其 `get()` 每次调用都应当产出一个**新的、可变的**结果容器，用来装累加的元素。类型 `A` 是收集器的中间累加类型，对调用方常常是隐藏的实现细节。
-
-串行归约只会调用一次 `supplier().get()` 取得容器，随后反复用 `accumulator()` 往里放元素；并行归约会为每个分片各调用一次，因此每次 `get()` 返回新容器（互不共享）是 `Collector` 契约的一部分。
 
 ## 示例
 

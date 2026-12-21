@@ -5,11 +5,13 @@ compat: java.util.Set#isEmpty
 
 # isEmpty()
 
-如果这个 set 不包含任何元素，返回 `true`。
-
 ```java
 public abstract boolean isEmpty()
 ```
+
+## 描述
+
+如果这个 set 不包含任何元素，返回 `true`。
 
 它等价于 `size() == 0`，但语义更直接，读起来也更清楚。
 

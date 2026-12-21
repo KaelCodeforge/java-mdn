@@ -5,11 +5,13 @@ compat: java.lang.Integer#intValue
 
 # intValue()
 
-继承自 `Number` 的核心方法：**拆箱**，原样返回被包装的 `int`。自动拆箱（`Integer n; int x = n;`）编译后就调用它，`null` 引用拆箱抛 `NullPointerException`。
-
 ```java
 public int intValue()
 ```
+
+## 描述
+
+继承自 `Number` 的核心方法：**拆箱**，原样返回被包装的 `int`。自动拆箱（`Integer n; int x = n;`）编译后就调用它，`null` 引用拆箱抛 `NullPointerException`。
 
 ## 返回值
 

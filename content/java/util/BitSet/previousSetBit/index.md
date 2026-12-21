@@ -5,11 +5,13 @@ compat: java.util.BitSet#previousSetBit
 
 # previousSetBit()
 
-`BitSet` 的 **`previousSetBit`** 返回从指定下标开始**向前**（包含该下标）遇到的最近的为 `true` 的位的下标。如果不存在这样的位，或者传入的起始下标是 `-1`，返回 `-1`。
-
 ```java
 public int previousSetBit(int fromIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`previousSetBit`** 返回从指定下标开始**向前**（包含该下标）遇到的最近的为 `true` 的位的下标。如果不存在这样的位，或者传入的起始下标是 `-1`，返回 `-1`。
 
 要从高位到低位遍历位集中所有为 `true` 的位，可以按下面的循环写：
 

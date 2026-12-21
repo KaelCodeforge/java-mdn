@@ -5,12 +5,16 @@ compat: java.lang.Short#constructors
 
 # Short(...)
 
-`Short` 的构造器重载组：一个把 `String` 解析成 `short` 后包装，另一个直接包装给定的 `short` 值。
-
 ```java
 public Short(String string)
 public Short(short value)
 ```
+
+## 描述
+
+`Short` 的构造器重载组：一个把 `String` 解析成 `short` 后包装，另一个直接包装给定的 `short` 值。
+
+`new Short(short)` 每次调用都会分配新对象；需要装箱时优先用 `Short.valueOf(short)` 或自动装箱，后者会对 `-128 ~ 127` 复用缓存对象。`new Short(String)` 等价于 `Short.valueOf(Short.parseShort(string))`，但不会复用缓存。
 
 ## 参数
 
@@ -30,10 +34,6 @@ public Short(short value)
 | 情况 | 抛出的异常 |
 |---|---|
 | `string` 不是合法的十进制 `short`（空串、非法字符或超出 `-32768` 到 `32767`） | `NumberFormatException` |
-
-## 说明
-
-`new Short(short)` 每次调用都会分配新对象；需要装箱时优先用 `Short.valueOf(short)` 或自动装箱，后者会对 `-128 ~ 127` 复用缓存对象。`new Short(String)` 等价于 `Short.valueOf(Short.parseShort(string))`，但不会复用缓存。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#copyInto
 
 # copyInto()
 
-`Vector.copyInto(Object[])` 把 `Vector` 中的元素复制到指定的数组里：`Vector` 中下标为 `k` 的元素复制到数组下标为 `k` 的位置。
-
 ```java
 public void copyInto(Object[] array)
 ```
+
+## 描述
+
+`Vector.copyInto(Object[])` 把 `Vector` 中的元素复制到指定的数组里：`Vector` 中下标为 `k` 的元素复制到数组下标为 `k` 的位置。
 
 它按位置逐个覆盖数组的前 `size()` 个槽位，不做任何类型转换，数组必须已经分配好且长度至少为 `size()`。数组比 `Vector` 长时，多出来的位置保持原样不动。新代码更常用 `toArray()`。
 

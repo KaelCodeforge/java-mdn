@@ -5,11 +5,13 @@ compat: java.util.Queue#poll
 
 # poll()
 
-`poll()` 取出并移除队列的队头；如果队列为空，则返回 `null`。
-
 ```java
 public abstract E poll()
 ```
+
+## 描述
+
+`poll()` 取出并移除队列的队头；如果队列为空，则返回 `null`。
 
 它与 {{Jref java.util.Queue#remove}} 的唯一区别在于队列为空时的行为：`poll()` 不抛异常，而是返回 `null`。
 

@@ -5,11 +5,13 @@ compat: java.util.MissingFormatWidthException#MissingFormatWidthException
 
 # MissingFormatWidthException(...)
 
-用缺少宽度的格式说明符构造异常实例。通常由格式化器在格式说明符校验失败时自动创建，也可以自行构造。
-
 ```java
 public MissingFormatWidthException(String string)
 ```
+
+## 描述
+
+用缺少宽度的格式说明符构造异常实例。通常由格式化器在格式说明符校验失败时自动创建，也可以自行构造。
 
 构造器保存传入的格式说明符字符串（例如 `%-d`），之后由 `getFormatSpecifier()` 与 `getMessage()` 原样返回；传入 `null` 时构造器直接抛出 `NullPointerException`。
 

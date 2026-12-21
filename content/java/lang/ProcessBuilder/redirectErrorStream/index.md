@@ -5,12 +5,14 @@ compat: java.lang.ProcessBuilder#redirectErrorStream
 
 # redirectErrorStream()
 
-查询或设置该 `ProcessBuilder` 是否把标准错误合并到标准输出。初始值是 `false`。
-
 ```java
 public boolean redirectErrorStream()
 public ProcessBuilder redirectErrorStream(boolean redirectErrorStream)
 ```
+
+## 描述
+
+查询或设置该 `ProcessBuilder` 是否把标准错误合并到标准输出。初始值是 `false`。
 
 如果这个属性为 `true`，之后通过 `start()` 启动的子进程产生的任何错误输出都会与标准输出合并，两者都可以通过 `Process.getInputStream()` 读取，这样更容易把错误消息与对应的输出关联起来。
 

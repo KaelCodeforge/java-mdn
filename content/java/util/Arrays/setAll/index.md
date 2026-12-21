@@ -5,14 +5,16 @@ compat: java.util.Arrays#setAll
 
 # setAll()
 
-`Arrays` 的 **`setAll`** 按下标批量生成数组的每个元素：你给一个「下标 → 值」的函数，它把函数结果依次填进数组。{{Jref java.util.Arrays#fill}} 只能填同一个值，`setAll` 每个位置都可以不同。
-
 ```java
 public static void setAll(int[] array, IntUnaryOperator generator)
 public static void setAll(double[] array, IntToDoubleFunction generator)
 public static void setAll(long[] array, IntToLongFunction generator)
 public static <T> void setAll(T[] array, IntFunction<? extends T> generator)
 ```
+
+## 描述
+
+`Arrays` 的 **`setAll`** 按下标批量生成数组的每个元素：你给一个「下标 → 值」的函数，它把函数结果依次填进数组。{{Jref java.util.Arrays#fill}} 只能填同一个值，`setAll` 每个位置都可以不同。
 
 共 4 个重载：`int` / `long` / `double` 各一个专用函数接口，对象数组一个泛型版。
 

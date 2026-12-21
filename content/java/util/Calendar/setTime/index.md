@@ -5,11 +5,13 @@ compat: java.util.Calendar#setTime
 
 # setTime()
 
-`Calendar` 的 **`setTime(Date)`** 方法用给定的 `Date` 设置当前时间，等价于调用 {{Jref java.util.Calendar#setTimeInMillis}} 传入 `date.getTime()`，随后日历字段会按当前时区重新计算。
-
 ```java
 public final void setTime(java.util.Date date)
 ```
+
+## 描述
+
+`Calendar` 的 **`setTime(Date)`** 方法用给定的 `Date` 设置当前时间，等价于调用 {{Jref java.util.Calendar#setTimeInMillis}} 传入 `date.getTime()`，随后日历字段会按当前时区重新计算。
 
 注意：用 `Date(Long.MAX_VALUE)` 或 `Date(Long.MIN_VALUE)` 调用 `setTime()`，`get()` 得到的字段值可能不正确。
 

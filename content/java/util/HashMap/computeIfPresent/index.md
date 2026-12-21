@@ -5,11 +5,13 @@ compat: java.util.HashMap#computeIfPresent
 
 # computeIfPresent()
 
-`HashMap` 的 **`computeIfPresent`** 只在指定键当前已有非 `null` 映射时，根据键和当前值计算新映射；如果键不存在或映射为 `null`，则不调用函数并返回 `null`。
-
 ```java
 public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`HashMap` 的 **`computeIfPresent`** 只在指定键当前已有非 `null` 映射时，根据键和当前值计算新映射；如果键不存在或映射为 `null`，则不调用函数并返回 `null`。
 
 如果重映射函数返回非 `null`，该值会替换旧值并作为返回值；如果函数返回 `null`，该键的映射会被删除。如果函数本身抛出未受检异常，异常会原样重抛，当前映射保持不变。
 

@@ -5,11 +5,13 @@ compat: java.lang.Thread#setContextClassLoader
 
 # setContextClassLoader()
 
-设置该线程的上下文类加载器（context ClassLoader）。上下文类加载器可以在线程创建时设置，使线程的创建者能够通过 `getContextClassLoader` 为该线程中运行的代码提供合适的类加载器，用来加载类和资源。
-
 ```java
 public void setContextClassLoader(ClassLoader classLoader)
 ```
+
+## 描述
+
+设置该线程的上下文类加载器（context ClassLoader）。上下文类加载器可以在线程创建时设置，使线程的创建者能够通过 `getContextClassLoader` 为该线程中运行的代码提供合适的类加载器，用来加载类和资源。
 
 ## 参数
 

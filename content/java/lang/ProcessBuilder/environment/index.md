@@ -5,11 +5,13 @@ compat: java.lang.ProcessBuilder#environment
 
 # environment()
 
-返回该 `ProcessBuilder` 的进程环境（环境变量）的字符串映射视图。之后通过这个对象的 `start()` 启动的子进程会把这个映射当作自己的环境。
-
 ```java
 public Map<String, String> environment()
 ```
+
+## 描述
+
+返回该 `ProcessBuilder` 的进程环境（环境变量）的字符串映射视图。之后通过这个对象的 `start()` 启动的子进程会把这个映射当作自己的环境。
 
 每当创建一个 `ProcessBuilder`，它的环境会被初始化为**当前进程环境的一份副本**（见 `System.getenv()`）。返回的对象可以用普通的 `Map` 操作修改，这些修改对之后通过 `start()` 启动的子进程可见。两个 `ProcessBuilder` 实例永远持有彼此独立的进程环境：修改返回的映射永远不会反映到其他 `ProcessBuilder` 实例，也不会影响 `System.getenv` 返回的值。
 

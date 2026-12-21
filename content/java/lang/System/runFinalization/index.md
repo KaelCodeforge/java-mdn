@@ -5,11 +5,13 @@ compat: java.lang.System#runFinalization
 
 # runFinalization()
 
-`System` 的 **`runFinalization()`** 运行那些等待终结（finalization）的对象的 `finalize` 方法。调用这个方法只是**建议** Java 虚拟机投入精力，运行那些已经被发现丢弃、但 `finalize` 方法尚未执行过的对象的终结方法；方法返回时，虚拟机已经尽最大努力完成所有未决的终结，但不保证具体执行了多少。
-
 ```java
 public static void runFinalization()
 ```
+
+## 描述
+
+`System` 的 **`runFinalization()`** 运行那些等待终结（finalization）的对象的 `finalize` 方法。调用这个方法只是**建议** Java 虚拟机投入精力，运行那些已经被发现丢弃、但 `finalize` 方法尚未执行过的对象的终结方法；方法返回时，虚拟机已经尽最大努力完成所有未决的终结，但不保证具体执行了多少。
 
 `System.runFinalization()` 等价于 `Runtime.getRuntime().runFinalization()`。
 

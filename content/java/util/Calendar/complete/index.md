@@ -5,11 +5,13 @@ compat: java.util.Calendar#complete
 
 # complete()
 
-补全日历字段中尚未设置的值。首先，如果时间值（距纪元的毫秒偏移）还没有由日历字段计算出来，就调用 `computeTime()`；然后调用 `computeFields()` 计算所有日历字段值。`get()` 等读取字段的操作内部会调用它。
-
 ```java
 protected void complete()
 ```
+
+## 描述
+
+补全日历字段中尚未设置的值。首先，如果时间值（距纪元的毫秒偏移）还没有由日历字段计算出来，就调用 `computeTime()`；然后调用 `computeFields()` 计算所有日历字段值。`get()` 等读取字段的操作内部会调用它。
 
 ## 返回值
 

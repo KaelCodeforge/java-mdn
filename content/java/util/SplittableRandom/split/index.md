@@ -5,15 +5,19 @@ compat: java.util.SplittableRandom#split
 
 # split()
 
-`SplittableRandom` 的 **`split()`** 构造并返回一个新的 `SplittableRandom` 实例，它与当前实例**不共享任何可变状态**；两个实例合计生成的值，以极高概率具有与单线程用单个实例生成同样数量值相同的统计性质。
-
 ```java
 public SplittableRandom split()
 ```
 
+## 描述
+
+`SplittableRandom` 的 **`split()`** 构造并返回一个新的 `SplittableRandom` 实例，它与当前实例**不共享任何可变状态**；两个实例合计生成的值，以极高概率具有与单线程用单个实例生成同样数量值相同的统计性质。
+
+两个对象中的任意一个或两个还可以继续调用 `split()` 再拆分，递归拆分构造出的整组生成器同样满足预期的统计性质。
+
 ## 返回值
 
-返回一个新的 `SplittableRandom` 实例，它与本实例不共享可变状态。两个对象中的任意一个或两个还可以继续调用 `split()` 再拆分，递归拆分构造出的整组生成器同样满足预期的统计性质。
+返回一个新的 `SplittableRandom` 实例，它与本实例不共享可变状态。
 
 返回的是**新对象**（不是 `this`）；原实例的后续取值序列不会被这次拆分改变。
 

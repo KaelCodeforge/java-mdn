@@ -5,22 +5,13 @@ compat: java.lang.String#indent
 
 # indent()
 
-`String` 的 **`indent(int)`** 方法按给定数量调整每一行的缩进，并把行尾统一成 `\n`。
-
 ```java
 public String indent(int count)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>count</code></dt>
-<dd>缩进调整量。正数在行首补 <code>count</code> 个空格；负数删掉每行行首最多 <code>-count</code> 个空白字符；<code>0</code> 只统一行尾。</dd>
-</dl>
-
-## 返回值
-
-调整后的新字符串。非空输入的结果**一定**以 `\n` 结尾；输入是空串时返回 `""`。
+`String` 的 **`indent(int)`** 方法按给定数量调整每一行的缩进，并把行尾统一成 `\n`。
 
 实现上先把字符串按 `lines()` 拆行（`\n`、`\r\n`、`\r` 都算），逐行处理后再用 `\n` 拼接、补一个结尾换行：
 
@@ -37,6 +28,17 @@ public String indent(int count)
 - **空串进、空串出**。`"".indent(2)` 是 `""`，不会变成 `"\n"`；`Integer.MIN_VALUE` 是特例（`-count` 溢出），实现改成对每行 `stripLeading()`。
 
 想抹平一段文本已有的缩进（而不是加固定数量）见 {{Jref java.lang.String#stripIndent}}。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>count</code></dt>
+<dd>缩进调整量。正数在行首补 <code>count</code> 个空格；负数删掉每行行首最多 <code>-count</code> 个空白字符；<code>0</code> 只统一行尾。</dd>
+</dl>
+
+## 返回值
+
+调整后的新字符串。非空输入的结果**一定**以 `\n` 结尾；输入是空串时返回 `""`。
 
 ## 示例
 

@@ -5,13 +5,24 @@ compat: java.util.ArrayList#subList
 
 # subList()
 
-`ArrayList` 的 **`subList`** 返回 `[fromIndex, toIndex)` 这一段，返回的**不是拷贝，而是视图**——它背后还是同一个列表。
-
 ```java
 public List<E> subList(int fromIndex, int toIndex)
 ```
 
+## 描述
+
+`ArrayList` 的 **`subList`** 返回 `[fromIndex, toIndex)` 这一段，返回的**不是拷贝，而是视图**——它背后还是同一个列表。
+
 这是最容易出事的地方：「视图」意味着改子列表就是改原列表，原列表变化子列表也跟着变。要一份独立快照，得自己复制：`new ArrayList<>(list.subList(a, b))`。
+
+视图对原列表的影响是双向的：
+
+| 对视图的操作 | 对原列表的影响 |
+|---|---|
+| `get` / `set` | 直接读写原列表对应位置 |
+| `add` | 插到原列表对应位置，长度 +1 |
+| `remove` / `clear` | 删掉原列表对应区间的元素 |
+| 原列表被结构性修改后再用视图 | `ConcurrentModificationException` |
 
 ## 参数
 
@@ -24,14 +35,7 @@ public List<E> subList(int fromIndex, int toIndex)
 
 ## 返回值
 
-返回一个 `List<E>` 视图，长度恒为 `toIndex - fromIndex`。它对原列表的影响是双向的：
-
-| 对视图的操作 | 对原列表的影响 |
-|---|---|
-| `get` / `set` | 直接读写原列表对应位置 |
-| `add` | 插到原列表对应位置，长度 +1 |
-| `remove` / `clear` | 删掉原列表对应区间的元素 |
-| 原列表被结构性修改后再用视图 | `ConcurrentModificationException` |
+返回一个 `List<E>` 视图（不是拷贝），长度恒为 `toIndex - fromIndex`，背后还是原列表；对视图或原列表的修改会互相反映。
 
 ## 异常
 

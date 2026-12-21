@@ -5,12 +5,14 @@ compat: java.util.TreeSet#subSet
 
 # subSet()
 
-`TreeSet` 的 **`subSet`** 返回这个集合中一段范围元素的视图；两参数重载固定包含下界、不包含上界，四参数重载可分别控制上下界是否包含。
-
 ```java
 public SortedSet<E> subSet(E fromElement, E toElement)
 public NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive)
 ```
+
+## 描述
+
+`TreeSet` 的 **`subSet`** 返回这个集合中一段范围元素的视图；两参数重载固定包含下界、不包含上界，四参数重载可分别控制上下界是否包含。视图由原集合支撑：修改视图会反映到原集合，修改原集合也会反映到视图，且视图支持原集合支持的全部可选集合操作。视图带有范围限制：试图向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -27,11 +29,7 @@ public NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E toElement,
 
 ## 返回值
 
-返回这个集合中位于 `[fromElement, toElement)` 范围内元素的**视图**，不是拷贝。视图由原集合支撑：修改视图会反映到原集合，修改原集合也会反映到视图，且视图支持原集合支持的全部可选集合操作。
-
-两参数重载等价于 `subSet(fromElement, true, toElement, false)`，返回 `SortedSet<E>`；四参数重载返回 `NavigableSet<E>`。如果 `fromElement` 与 `toElement` 相等，除两端都包含外，返回的集合为空。
-
-视图带有范围限制：试图向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
+返回这个集合中位于 `[fromElement, toElement)` 范围内元素的**视图**，不是拷贝。两参数重载等价于 `subSet(fromElement, true, toElement, false)`，返回 `SortedSet<E>`；四参数重载返回 `NavigableSet<E>`。如果 `fromElement` 与 `toElement` 相等，除两端都包含外，返回的集合为空。
 
 ## 异常
 

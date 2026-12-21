@@ -5,11 +5,13 @@ compat: java.util.Locale#JAPANESE
 
 # JAPANESE
 
-`Locale.JAPANESE` 是表示日语的 `Locale` 常量，相当于 `new Locale("ja")`：语言为 `ja`，国家（地区）为空字符串，`toString()` 得到 `ja`。
-
 ```java
 public static final Locale JAPANESE
 ```
+
+## 描述
+
+`Locale.JAPANESE` 是表示日语的 `Locale` 常量，相当于 `new Locale("ja")`：语言为 `ja`，国家（地区）为空字符串，`toString()` 得到 `ja`。
 
 它只指定语言、不指定地区。要表示日本日语，用 {{Jref java.util.Locale#JAPAN}}。
 

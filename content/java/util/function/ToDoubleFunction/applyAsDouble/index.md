@@ -5,13 +5,17 @@ compat: java.util.function.ToDoubleFunction#applyAsDouble
 
 # applyAsDouble()
 
+```java
+public abstract double applyAsDouble(T value)
+```
+
+## 描述
+
 对给定的参数应用这个函数，返回 `double` 结果。
 
 `applyAsDouble` 是 `ToDoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> value / 2.0` 就是在实现这个方法。
 
-```java
-public abstract double applyAsDouble(T value)
-```
+接口不限制输入的取值范围，也不约定是否接受 `null`；实现里抛出的异常会原样传给调用方。lambda 里从 `int` 计算 `double` 时注意运算类型：`value / 2` 先做整数除法再拓宽成 `double`，要保留小数部分就写 `value / 2.0`；除以零时浮点运算得到 `Infinity` 或 `NaN`，整数除法则抛出 `ArithmeticException`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract double applyAsDouble(T value)
 
 ## 返回值
 
-返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。接口不限制输入的取值范围，也不约定是否接受 `null`；实现里抛出的异常会原样传给调用方。lambda 里从 `int` 计算 `double` 时注意运算类型：`value / 2` 先做整数除法再拓宽成 `double`，要保留小数部分就写 `value / 2.0`；除以零时浮点运算得到 `Infinity` 或 `NaN`，整数除法则抛出 `ArithmeticException`。
+返回函数计算出的 `double` 结果，可以是有限数、`NaN`、正负无穷或 `-0.0`，具体由实现决定。
 
 ## 示例
 

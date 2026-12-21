@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#boxed
 
 # boxed()
 
-返回一个由当前流元素逐个装箱为 `Long` 后组成的 `Stream<Long>`。
-
 ```java
 public abstract Stream<Long> boxed()
 ```
+
+## 描述
+
+返回一个由当前流元素逐个装箱为 `Long` 后组成的 `Stream<Long>`。
 
 ## 返回值
 

@@ -5,14 +5,16 @@ compat: java.util.HashSet#constructors
 
 # HashSet(...)
 
-`HashSet` 的四个构造器，用来创建一个空的哈希集合，或者用已有集合的元素初始化它；也可以指定底层哈希表的初始容量和负载因子。
-
 ```java
 public HashSet()
 public HashSet(java.util.Collection<? extends E> collection)
 public HashSet(int initialCapacity)
 public HashSet(int initialCapacity, float loadFactor)
 ```
+
+## 描述
+
+`HashSet` 的四个构造器，用来创建一个空的哈希集合，或者用已有集合的元素初始化它；也可以指定底层哈希表的初始容量和负载因子。
 
 - `HashSet()`：创建一个空集合，底层 `HashMap` 使用默认初始容量 16 和默认负载因子 0.75。
 - `HashSet(Collection)`：创建一个包含指定集合全部元素的集合，重复元素只保留一份；底层 `HashMap` 使用默认负载因子 0.75，初始容量足以容纳给定集合的元素。

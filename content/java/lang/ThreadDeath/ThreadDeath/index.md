@@ -5,21 +5,21 @@ compat: java.lang.ThreadDeath#ThreadDeath
 
 # ThreadDeath(...)
 
-`ThreadDeath` 唯一的构造器：`ThreadDeath` 源码中没有显式声明构造器，由编译器生成一个公开的无参构造器，用来创建不带详细消息的 `ThreadDeath` 对象。
-
 ```java
 public ThreadDeath()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+`ThreadDeath` 唯一的构造器：`ThreadDeath` 源码中没有显式声明构造器，由编译器生成一个公开的无参构造器，用来创建不带详细消息的 `ThreadDeath` 对象。
 
 - 构造出的对象详细消息为 `null`，`getCause()` 返回 `null`，`toString()` 返回 `java.lang.ThreadDeath`。
 - 构造器会记录当前线程的调用栈。
 - 正常运行时这个实例由虚拟机在调用已废弃的 {{Jref java.lang.Thread#stop}} 时于被终止的线程中抛出；一般代码不应主动构造和抛出它。
+
+## 返回值
+
+没有返回值。
 
 ## 示例
 

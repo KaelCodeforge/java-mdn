@@ -5,11 +5,13 @@ compat: java.util.Calendar#SHORT
 
 # SHORT
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示短名称，等价于 `SHORT_FORMAT`，值为 `1`。适合在日历格子、表格这类空间有限的地方显示月份或星期。
-
 ```java
 public static final int SHORT
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示短名称，等价于 `SHORT_FORMAT`，值为 `1`。适合在日历格子、表格这类空间有限的地方显示月份或星期。
 
 ## 字段值
 

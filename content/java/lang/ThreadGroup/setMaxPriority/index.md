@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#setMaxPriority
 
 # setMaxPriority()
 
-`setMaxPriority(int)` 设置本线程组的最大优先级。组内已经拥有更高优先级的线程不受影响；方法先调用本组的 `checkAccess()`，启用安全管理器且没有权限时抛 `SecurityException`。
-
 ```java
 public final void setMaxPriority(int priority)
 ```
+
+## 描述
+
+`setMaxPriority(int)` 设置本线程组的最大优先级。组内已经拥有更高优先级的线程不受影响；方法先调用本组的 `checkAccess()`，启用安全管理器且没有权限时抛 `SecurityException`。
 
 具体规则分三步：
 

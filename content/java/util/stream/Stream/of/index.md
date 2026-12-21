@@ -5,12 +5,14 @@ compat: java.util.stream.Stream#of
 
 # of()
 
-`Stream` 的静态工厂方法 **`of`** 用现成的元素直接创建一条顺序流：单参数重载创建只含一个元素的流，可变参数重载按给定顺序创建包含多个元素的流。
-
 ```java
 public static Stream<T> of(T value)
 public static Stream<T> of(T[] values)
 ```
+
+## 描述
+
+`Stream` 的静态工厂方法 **`of`** 用现成的元素直接创建一条顺序流：单参数重载创建只含一个元素的流，可变参数重载按给定顺序创建包含多个元素的流。
 
 两条重载都是静态方法，不需要先有流；它们创建的是**顺序**（sequential）流，元素顺序就是参数给出的顺序。
 

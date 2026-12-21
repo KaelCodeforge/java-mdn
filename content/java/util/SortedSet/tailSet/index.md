@@ -5,11 +5,15 @@ compat: java.util.SortedSet#tailSet
 
 # tailSet()
 
-返回本集合中**大于或等于** `fromElement` 的那一部分元素构成的视图。
-
 ```java
 public abstract SortedSet<E> tailSet(E fromElement)
 ```
+
+## 描述
+
+返回本集合中**大于或等于** `fromElement` 的那一部分元素构成的视图。
+
+视图支持原集合支持的全部可选集合操作。尝试向视图插入范围之外（小于 `fromElement`）的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -22,9 +26,7 @@ public abstract SortedSet<E> tailSet(E fromElement)
 
 返回一个 `SortedSet<E>` 视图，包含本集合中所有大于或等于 `fromElement` 的元素（按本集合的排序规则理解"大于或等于"）。
 
-这个视图**由本集合支撑**，不是拷贝：视图与原集合共享底层数据，任一边的修改对另一边可见。视图支持原集合支持的全部可选集合操作。
-
-尝试向视图插入范围之外（小于 `fromElement`）的元素会抛出 `IllegalArgumentException`。
+这个视图**由本集合支撑**，不是拷贝：视图与原集合共享底层数据，任一边的修改对另一边可见。
 
 ## 异常
 

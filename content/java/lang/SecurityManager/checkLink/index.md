@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkLink
 
 # checkLink()
 
-`SecurityManager` 的 **`checkLink(String libraryName)`** 检查调用线程是否有权动态链接由字符串参数指明的库代码；没有权限时抛出 `SecurityException`。参数既可以是库的简名，也可以是完整文件名。`Runtime.load` 与 `Runtime.loadLibrary` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `RuntimePermission("loadLibrary." + libraryName)`。
-
 ```java
 public void checkLink(String libraryName)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkLink(String libraryName)`** 检查调用线程是否有权动态链接由字符串参数指明的库代码；没有权限时抛出 `SecurityException`。参数既可以是库的简名，也可以是完整文件名。`Runtime.load` 与 `Runtime.loadLibrary` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `RuntimePermission("loadLibrary." + libraryName)`。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Integer#floatValue
 
 # floatValue()
 
-继承自 `Number`：把数值转 `float`。**`float` 尾数只有 24 位，16777217（2²⁴+1）就存不准了**，会舍入到 16777216——钱数、ID 转成 `float` 必然踩坑。
-
 ```java
 public float floatValue()
 ```
+
+## 描述
+
+继承自 `Number`：把数值转 `float`。**`float` 尾数只有 24 位，16777217（2²⁴+1）就存不准了**，会舍入到 16777216——钱数、ID 转成 `float` 必然踩坑。
 
 ## 返回值
 

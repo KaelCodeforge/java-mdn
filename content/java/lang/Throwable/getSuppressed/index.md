@@ -5,11 +5,13 @@ compat: java.lang.Throwable#getSuppressed
 
 # getSuppressed()
 
-`Throwable` 的 **`getSuppressed`** 方法返回一个数组，包含为了抛出本异常而被抑制的所有异常，通常由 try-with-resources 语句通过 {{Jref java.lang.Throwable#addSuppressed}} 自动添加。
-
 ```java
 public final Throwable[] getSuppressed()
 ```
+
+## 描述
+
+`Throwable` 的 **`getSuppressed`** 方法返回一个数组，包含为了抛出本异常而被抑制的所有异常，通常由 try-with-resources 语句通过 {{Jref java.lang.Throwable#addSuppressed}} 自动添加。
 
 被抑制的异常与原因（cause）不同：try-with-resources 中如果 try 块抛出异常、关闭资源时又抛出异常，前者被传播，后者被加入前者的抑制列表。异常沿调用栈展开时可以累积多个被抑制的异常。一个异常可以同时拥有 cause 和一个或多个被抑制的异常。
 

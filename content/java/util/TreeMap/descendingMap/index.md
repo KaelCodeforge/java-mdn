@@ -5,11 +5,13 @@ compat: java.util.TreeMap#descendingMap
 
 # descendingMap()
 
-`TreeMap` 的 **`descendingMap`** 返回这个映射所含映射关系的逆序视图。逆序视图由原映射支撑：修改原映射会反映到逆序视图，修改逆序视图也会反映到原映射。
-
 ```java
 public NavigableMap<K, V> descendingMap()
 ```
+
+## 描述
+
+`TreeMap` 的 **`descendingMap`** 返回这个映射所含映射关系的逆序视图。逆序视图由原映射支撑：修改原映射会反映到逆序视图，修改逆序视图也会反映到原映射。
 
 返回映射的排序等价于 `Collections.reverseOrder(comparator())`。表达式 `m.descendingMap().descendingMap()` 返回一个与原映射 `m` 基本等价的视图。如果在迭代任一映射的集合视图期间修改了其中任一个映射（迭代器自身的 `remove` 操作除外），迭代结果是未定义的。
 

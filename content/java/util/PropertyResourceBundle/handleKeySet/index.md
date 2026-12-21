@@ -5,11 +5,13 @@ compat: java.util.PropertyResourceBundle#handleKeySet
 
 # handleKeySet()
 
-返回**只属于本资源包**的键集合，不包含父资源包里的键。它覆盖了 `ResourceBundle.handleKeySet()`，供 `ResourceBundle.keySet()` 合并父链键时使用。
-
 ```java
 protected Set<String> handleKeySet()
 ```
+
+## 描述
+
+返回**只属于本资源包**的键集合，不包含父资源包里的键。它覆盖了 `ResourceBundle.handleKeySet()`，供 `ResourceBundle.keySet()` 合并父链键时使用。
 
 方法受保护，通常由子类或包内代码调用；正常取值时直接用 `ResourceBundle` 公开的 `keySet()` 即可。典型情况下，返回值直接对应属性文件里出现的那些键。
 

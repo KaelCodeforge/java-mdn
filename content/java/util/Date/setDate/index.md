@@ -5,11 +5,13 @@ compat: java.util.Date#setDate
 
 # setDate()
 
-`Date` 的 **`setDate(int)`** 把本 `Date` 对象的"该月第几天"设为指定值。对象会被修改为指定日期之内的时间点，年、月、时、分、秒保持原样，按**本地时区**解释。如果原日期是 4 月 30 日而把日期设为 31，因为 4 月只有 30 天，它会被当作 5 月 1 日。
-
 ```java
 public void setDate(int date)
 ```
+
+## 描述
+
+`Date` 的 **`setDate(int)`** 把本 `Date` 对象的"该月第几天"设为指定值。对象会被修改为指定日期之内的时间点，年、月、时、分、秒保持原样，按**本地时区**解释。如果原日期是 4 月 30 日而把日期设为 31，因为 4 月只有 30 天，它会被当作 5 月 1 日。
 
 该方法已废弃，官方建议改用 `Calendar.set(Calendar.DAY_OF_MONTH, date)`。
 

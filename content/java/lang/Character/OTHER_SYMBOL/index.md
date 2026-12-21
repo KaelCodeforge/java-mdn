@@ -5,11 +5,13 @@ compat: java.lang.Character#OTHER_SYMBOL
 
 # OTHER_SYMBOL
 
-`Character` 的 **`OTHER_SYMBOL`** 常量是 Unicode 通用类别「其他符号」（Other Symbol）的类别值，固定为 `28`。
-
 ```java
 public static final byte OTHER_SYMBOL
 ```
+
+## 描述
+
+`Character` 的 **`OTHER_SYMBOL`** 常量是 Unicode 通用类别「其他符号」（Other Symbol）的类别值，固定为 `28`。
 
 ## 字段值
 

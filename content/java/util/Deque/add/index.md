@@ -5,11 +5,13 @@ compat: java.util.Deque#add
 
 # add()
 
-`Deque` 的 **`add`** 把一个元素插入队列表示的尾部（也就是双端队列的末尾），等价于 {{Jref java.util.Deque#addLast}}。它继承自 `Queue` / `Collection` 的约定：容量受限的双端队列在放不下时**抛异常**，而不是返回 `false`。
-
 ```java
 public abstract boolean add(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`add`** 把一个元素插入队列表示的尾部（也就是双端队列的末尾），等价于 {{Jref java.util.Deque#addLast}}。它继承自 `Queue` / `Collection` 的约定：容量受限的双端队列在放不下时**抛异常**，而不是返回 `false`。
 
 绝大多数双端队列实现没有固定容量，所以 `add` 实际上不会失败；如果是容量受限的实现，优先用带返回值的 {{Jref java.util.Deque#offer}}。
 

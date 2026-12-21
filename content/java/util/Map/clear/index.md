@@ -5,11 +5,13 @@ compat: java.util.Map#clear
 
 # clear()
 
-`Map` 的 **`clear`** 移除这个 map 中的所有映射（可选操作）；调用返回后 map 为空。
-
 ```java
 public abstract void clear()
 ```
+
+## 描述
+
+`Map` 的 **`clear`** 移除这个 map 中的所有映射（可选操作）；调用返回后 map 为空。
 
 ## 返回值
 

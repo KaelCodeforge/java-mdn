@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#isWeekDateSupported
 
 # isWeekDateSupported()
 
-`GregorianCalendar` 的 **`isWeekDateSupported`** 恒返回 `true`，表示这个日历支持**周日期**（week dates，即用 week year、week of year、day of week 来描述日期），因此可以配合 `getWeekYear()`、`getWeeksInWeekYear()` 和 `setWeekDate()` 使用。
-
 ```java
 public final boolean isWeekDateSupported()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`isWeekDateSupported`** 恒返回 `true`，表示这个日历支持**周日期**（week dates，即用 week year、week of year、day of week 来描述日期），因此可以配合 `getWeekYear()`、`getWeeksInWeekYear()` 和 `setWeekDate()` 使用。
 
 这是对 `Calendar.isWeekDateSupported()` 的覆写：`Calendar` 的默认实现返回 `false`，只有支持周日期计算的日历子类才返回 `true`。`GregorianCalendar` 总是支持周日期，所以方法体没有分支，结果永远是 `true`。
 

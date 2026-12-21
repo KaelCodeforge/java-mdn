@@ -5,13 +5,15 @@ compat: java.lang.StrictMath#log1p
 
 # log1p()
 
-`StrictMath` 的 **`log1p(double)`** 返回 `1 + value` 的自然对数，即 ln(1 + x)。
-
 ```java
 public static double log1p(double value)
 ```
 
-它按 `fdlibm` 算法计算，结果跨平台逐位一致。当 `value` 很小（接近 0）时，直接写 `log(1.0 + x)` 会因为 `1.0 + x` 的舍入而丢失精度，甚至把 `x` 整个吃掉变成 `log(1.0) == 0.0`；`log1p` 专门避免了这一步，结果更接近真实的 ln(1 + x)。
+## 描述
+
+`StrictMath` 的 **`log1p(double)`** 返回 `1 + value` 的自然对数，即 ln(1 + x)。
+
+它按 `fdlibm` 算法计算，结果跨平台逐位一致，计算结果在精确结果的 1 ulp 以内，并且半单调。当 `value` 很小（接近 0）时，直接写 `log(1.0 + x)` 会因为 `1.0 + x` 的舍入而丢失精度，甚至把 `x` 整个吃掉变成 `log(1.0) == 0.0`；`log1p` 专门避免了这一步，结果更接近真实的 ln(1 + x)。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public static double log1p(double value)
 
 ## 返回值
 
-返回 `value + 1` 的自然对数，类型是 `double`，计算结果在精确结果的 1 ulp 以内，并且半单调。特殊情况：
+返回 `value + 1` 的自然对数，类型是 `double`。特殊情况：
 
 | `value` | 结果 |
 |---|---|

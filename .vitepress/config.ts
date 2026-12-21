@@ -27,9 +27,7 @@ function escapeHtml(s: string): string {
 /** 左栏里状态徽标直接拼进 SidebarItem.text（VPSidebarItem 对 text 用 v-html） */
 const STATUS_BADGE = {
   removed: '<span class="badge badge--removed">已删除</span>',
-  someRemoved: '<span class="badge badge--removed">含已删除</span>',
   deprecated: '<span class="badge badge--deprecated">已废弃</span>',
-  someDeprecated: '<span class="badge badge--deprecated">含已废弃</span>',
 }
 
 function classStatusBadges(cls: string): string {
@@ -74,14 +72,8 @@ function memberStatusBadges(
   const removed = group.map((m) => !!m.removed || classRemoved)
   const deprecated = group.map((m) => !!m.deprecated || classDeprecated)
   const allRemoved = removed.every(Boolean)
-  let out = ''
-  if (allRemoved) out += STATUS_BADGE.removed
-  else if (removed.some(Boolean)) out += STATUS_BADGE.someRemoved
-  if (!allRemoved) {
-    if (deprecated.every(Boolean)) out += STATUS_BADGE.deprecated
-    else if (deprecated.some(Boolean)) out += STATUS_BADGE.someDeprecated
-  }
-  return out
+  if (allRemoved) return STATUS_BADGE.removed
+  return deprecated.every(Boolean) ? STATUS_BADGE.deprecated : ''
 }
 
 /** GitHub Pages 部署时用 BASE_PATH / SITE_URL 环境变量注入，本地默认根路径 */

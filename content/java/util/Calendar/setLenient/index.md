@@ -5,11 +5,13 @@ compat: java.util.Calendar#setLenient
 
 # setLenient()
 
-`Calendar` 的 **`setLenient(boolean)`** 方法指定日期时间解释是否采用宽松模式。宽松模式下，像“1996 年 2 月 942 日”这样的日期会被解释为 1996 年 2 月 1 日之后的第 941 天；严格（非宽松）模式下，这种越界日期会在计算时抛出异常。默认是宽松模式。
-
 ```java
 public void setLenient(boolean lenient)
 ```
+
+## 描述
+
+`Calendar` 的 **`setLenient(boolean)`** 方法指定日期时间解释是否采用宽松模式。宽松模式下，像“1996 年 2 月 942 日”这样的日期会被解释为 1996 年 2 月 1 日之后的第 941 天；严格（非宽松）模式下，这种越界日期会在计算时抛出异常。默认是宽松模式。
 
 宽松与严格的差别主要体现在读取字段或计算时间时：宽松模式会把越界值归一化成合法日期，严格模式则校验字段值并抛出 `IllegalArgumentException`。`set` 写入值本身不受这个标志影响。
 

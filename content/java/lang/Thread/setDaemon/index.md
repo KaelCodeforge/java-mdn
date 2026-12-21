@@ -5,11 +5,13 @@ compat: java.lang.Thread#setDaemon
 
 # setDaemon()
 
-将该线程标记为守护线程（daemon thread）或用户线程。当 Java Virtual Machine 中正在运行的线程只剩下守护线程时，虚拟机就会退出。本方法必须在启动线程之前调用。
-
 ```java
 public final void setDaemon(boolean enabled)
 ```
+
+## 描述
+
+将该线程标记为守护线程（daemon thread）或用户线程。当 Java Virtual Machine 中正在运行的线程只剩下守护线程时，虚拟机就会退出。本方法必须在启动线程之前调用。
 
 ## 参数
 

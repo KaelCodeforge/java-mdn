@@ -5,11 +5,13 @@ compat: java.lang.Short#MIN_VALUE
 
 # MIN_VALUE
 
-`Short` 的 **`MIN_VALUE`** 常量保存 `short` 能表示的最小值，即 -2<sup>15</sup>，等于 `-32768`。
-
 ```java
 public static final short MIN_VALUE
 ```
+
+## 描述
+
+`Short` 的 **`MIN_VALUE`** 常量保存 `short` 能表示的最小值，即 -2<sup>15</sup>，等于 `-32768`。
 
 ## 字段值
 

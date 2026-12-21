@@ -5,11 +5,13 @@ compat: java.lang.Math#E
 
 # E
 
-`E` 是自然对数的底数 e 的 `double` 常量，表示最接近 e 的那个 `double` 值。
-
 ```java
 public static final double E
 ```
+
+## 描述
+
+`E` 是自然对数的底数 e 的 `double` 常量，表示最接近 e 的那个 `double` 值。
 
 ## 字段值
 

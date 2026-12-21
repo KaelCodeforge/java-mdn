@@ -5,11 +5,13 @@ compat: java.util.EnumMap#clone
 
 # clone()
 
-`EnumMap` 的 **`clone`** 返回这张 enum map 的浅拷贝：新的 map 对象有自己独立的数组，增删条目互不影响，但值对象本身不会被克隆。
-
 ```java
 public EnumMap<K, V> clone()
 ```
+
+## 描述
+
+`EnumMap` 的 **`clone`** 返回这张 enum map 的浅拷贝：新的 map 对象有自己独立的数组，增删条目互不影响，但值对象本身不会被克隆。
 
 拷贝与原表使用相同的键类型，并复制调用那一刻的全部映射（包括映射到 `null` 的键）。由于是浅拷贝，若值是可变的引用类型，原表和副本指向的是同一个值对象，修改值对象的内容会同时反映在两边。
 

@@ -5,11 +5,13 @@ compat: java.lang.Math#toIntExact
 
 # toIntExact()
 
-`Math.toIntExact(long)` 把 `long` 值转换成 `int`，值超出 `int` 范围时抛异常，而不是悄悄截断高位。
-
 ```java
 public static int toIntExact(long value)
 ```
+
+## 描述
+
+`Math.toIntExact(long)` 把 `long` 值转换成 `int`，值超出 `int` 范围时抛异常，而不是悄悄截断高位。
 
 直接写 `(int) someLong` 会丢掉高位，得到一个面目全非的数；`toIntExact` 把「装不下」变成一个有明确信号的 `ArithmeticException`，适合在把计数器、下标、文件大小等 `long` 结果收窄为 `int` 时使用。
 

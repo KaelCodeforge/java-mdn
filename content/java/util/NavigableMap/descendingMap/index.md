@@ -5,19 +5,23 @@ compat: java.util.NavigableMap#descendingMap
 
 # descendingMap()
 
-`NavigableMap` 的 **`descendingMap`** 返回一个键按逆序排列的视图，其中所有关系方法（`lower`、`floor`、`ceiling`、`higher`）和方向方法的方向都与原 map 相反。
-
 ```java
 public abstract NavigableMap<K, V> descendingMap()
 ```
 
-## 返回值
+## 描述
 
-返回原 map 的逆序 `NavigableMap<K, V>` 视图。视图**由原 map 支撑**：对原 map 的修改会反映到视图里，对视图的修改也会反映到原 map 里（示例中在视图里 `put(35, "e")`，原 map 立刻可见）。
+`NavigableMap` 的 **`descendingMap`** 返回一个键按逆序排列的视图，其中所有关系方法（`lower`、`floor`、`ceiling`、`higher`）和方向方法的方向都与原 map 相反。
+
+视图**由原 map 支撑**：对原 map 的修改会反映到视图里，对视图的修改也会反映到原 map 里（示例中在视图里 `put(35, "e")`，原 map 立刻可见）。
 
 视图的排序等价于 `Collections.reverseOrder(comparator())`；`m.descendingMap().descendingMap()` 得到一个本质上与原 map 等价的视图。若在遍历任一 map 的集合视图期间修改了 map（迭代器自身的 `remove` 除外），遍历结果未定义。
 
 升序操作和视图的性能通常优于降序操作。
+
+## 返回值
+
+返回原 map 的逆序 `NavigableMap<K, V>` 视图。
 
 ## 示例
 

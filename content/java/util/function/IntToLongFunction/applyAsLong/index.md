@@ -5,13 +5,15 @@ compat: java.util.function.IntToLongFunction#applyAsLong
 
 # applyAsLong()
 
-对给定的 `int` 参数应用这个函数，返回 `long` 结果。
-
-`applyAsLong` 是 `IntToLongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> (long) v * v` 就是在实现这个方法。
-
 ```java
 public abstract long applyAsLong(int value)
 ```
+
+## 描述
+
+对给定的 `int` 参数应用这个函数，返回 `long` 结果。
+
+`applyAsLong` 是 `IntToLongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `v -> (long) v * v` 就是在实现这个方法。
 
 ## 参数
 

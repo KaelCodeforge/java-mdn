@@ -5,14 +5,18 @@ compat: java.util.stream.Stream#toArray
 
 # toArray()
 
-`Stream` 的 **`toArray`** 是终结操作，把流中的元素收集到一个新数组里：无参重载返回 `Object[]`，带 `generator` 的重载按指定类型分配数组（例如 `String[]::new`）并返回 `A[]`。
-
 ```java
 public abstract Object[] toArray()
 public abstract A[] toArray(java.util.function.IntFunction<A[]> generator)
 ```
 
+## 描述
+
+`Stream` 的 **`toArray`** 是终结操作，把流中的元素收集到一个新数组里：无参重载返回 `Object[]`，带 `generator` 的重载按指定类型分配数组（例如 `String[]::new`）并返回 `A[]`。
+
 无参重载不需要知道元素类型，得到的是 `Object[]`，元素本身仍是原来的运行时类型。如果需要具体类型的数组，用带生成器的重载：生成器接收数组长度、返回该长度的新数组，通常直接写数组构造器引用如 `Person[]::new`；除了最终结果，管道内部在并行分区或扩容时也可能会调用它分配额外数组。
+
+数组与流不共享内部存储，调用方可自由修改。两者都消费掉原流，不返回原流。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public abstract A[] toArray(java.util.function.IntFunction<A[]> generator)
 
 ## 返回值
 
-两条重载都返回一个**新分配的数组**，按流中遭遇顺序包含全部元素；数组与流不共享内部存储，调用方可自由修改。流为空时返回长度为 0 的数组：无参重载返回 `Object[0]`，带生成器重载返回由 `generator` 创建的对应类型空数组。两者都消费掉原流，不返回原流。
+两条重载都返回一个**新分配的数组**，按流中遭遇顺序包含全部元素；流为空时返回长度为 0 的数组：无参重载返回 `Object[0]`，带生成器重载返回由 `generator` 创建的对应类型空数组。
 
 ## 异常
 

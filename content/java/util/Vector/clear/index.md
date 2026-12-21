@@ -5,11 +5,13 @@ compat: java.util.Vector#clear
 
 # clear()
 
-`Vector.clear()` 移除表中的所有元素。调用返回后 `Vector` 为空；如果中途抛出了异常则另当别论。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`Vector.clear()` 移除表中的所有元素。调用返回后 `Vector` 为空；如果中途抛出了异常则另当别论。
 
 它等价于老式的 `removeAllElements()`：把所有槽位上的引用清为 `null` 并把元素个数置零，便于垃圾回收；底层数组和容量不会因此缩小。清空后的 `Vector` 可以继续添加元素。
 

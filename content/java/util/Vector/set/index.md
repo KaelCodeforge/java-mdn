@@ -5,11 +5,13 @@ compat: java.util.Vector#set
 
 # set()
 
-用指定元素替换这个 `Vector` 指定位置上的元素。
-
 ```java
 public E set(int index, E element)
 ```
+
+## 描述
+
+用指定元素替换这个 `Vector` 指定位置上的元素。
 
 操作不改变向量大小，只覆盖 `index` 位置上的引用，并返回原先存放的元素。
 

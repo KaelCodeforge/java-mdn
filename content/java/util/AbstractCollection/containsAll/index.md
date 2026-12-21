@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#containsAll
 
 # containsAll()
 
-判断本集合是否包含指定集合里的**全部**元素。`AbstractCollection` 的默认实现遍历参数集合，对迭代器返回的每个元素依次调用本集合的 `contains`。
-
 ```java
 public boolean containsAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+判断本集合是否包含指定集合里的**全部**元素。`AbstractCollection` 的默认实现遍历参数集合，对迭代器返回的每个元素依次调用本集合的 `contains`。
 
 只要遇到一个不在本集合里的元素就立即返回 `false`（短路），不会把参数集合剩余的元素看完。参数集合为空时，循环体一次都不执行，所以恒返回 `true`。
 

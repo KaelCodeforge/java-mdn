@@ -5,11 +5,13 @@ compat: java.util.Collection#iterator
 
 # iterator()
 
-返回一个遍历该集合元素的迭代器。除非该集合所属的类另有保证，否则不保证元素返回的顺序。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
+
+## 描述
+
+返回一个遍历该集合元素的迭代器。除非该集合所属的类另有保证，否则不保证元素返回的顺序。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#WEEK_OF_YEAR
 
 # WEEK_OF_YEAR
 
-用于 `get` 和 `set` 的字段编号，表示当前年份中的周序号。当年第一周由 `getFirstDayOfWeek()` 与 `getMinimalDaysInFirstWeek()` 共同定义，值为 1；第一周之前的那些天取什么值由子类决定。
-
 ```java
 public static final int WEEK_OF_YEAR
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示当前年份中的周序号。当年第一周由 `getFirstDayOfWeek()` 与 `getMinimalDaysInFirstWeek()` 共同定义，值为 1；第一周之前的那些天取什么值由子类决定。
 
 ## 字段值
 

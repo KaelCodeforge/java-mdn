@@ -5,11 +5,13 @@ compat: java.util.Stack#push
 
 # push()
 
-`push()` 把一个元素压入栈顶。它的效果与 `addElement(item)` 完全相同，并把传入的参数作为返回值。
-
 ```java
 public E push(E item)
 ```
+
+## 描述
+
+`push()` 把一个元素压入栈顶。它的效果与 `addElement(item)` 完全相同，并把传入的参数作为返回值。
 
 ## 参数
 

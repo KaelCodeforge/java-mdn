@@ -5,11 +5,13 @@ compat: java.lang.Byte#MIN_VALUE
 
 # MIN_VALUE
 
-`Byte` 的静态常量 **`MIN_VALUE`** 表示 `byte` 类型能表示的最小值，即 -2<sup>7</sup>，值为 `-128`。
-
 ```java
 public static final byte MIN_VALUE
 ```
+
+## 描述
+
+`Byte` 的静态常量 **`MIN_VALUE`** 表示 `byte` 类型能表示的最小值，即 -2<sup>7</sup>，值为 `-128`。
 
 ## 字段值
 

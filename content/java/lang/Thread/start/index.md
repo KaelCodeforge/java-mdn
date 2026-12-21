@@ -5,11 +5,15 @@ compat: java.lang.Thread#start
 
 # start()
 
-使该线程开始执行：Java Virtual Machine 会在新线程中调用该线程的 `run` 方法。结果是两个线程同时运行——当前线程从 `start` 调用返回，另一个线程执行 `run`。
-
 ```java
 public void start()
 ```
+
+## 描述
+
+使该线程开始执行：Java Virtual Machine 会在新线程中调用该线程的 `run` 方法。结果是两个线程同时运行——当前线程从 `start` 调用返回，另一个线程执行 `run`。
+
+同一个线程永远不允许启动多次；尤其是线程执行结束之后，不能再重新启动。需要再次执行同样的任务时，应创建一个新的 `Thread` 实例。
 
 ## 返回值
 
@@ -20,10 +24,6 @@ public void start()
 | 情况 | 抛出的异常 |
 |---|---|
 | 该线程已经被启动过 | `IllegalThreadStateException` |
-
-## 说明
-
-同一个线程永远不允许启动多次；尤其是线程执行结束之后，不能再重新启动。需要再次执行同样的任务时，应创建一个新的 `Thread` 实例。
 
 ## 示例
 

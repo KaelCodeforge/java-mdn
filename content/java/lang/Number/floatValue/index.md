@@ -5,11 +5,13 @@ compat: java.lang.Number#floatValue
 
 # floatValue()
 
-`Number` 的 **`floatValue()`** 返回此数值转换为 `float` 后的值，转换过程可能涉及舍入。
-
 ```java
 public abstract float floatValue()
 ```
+
+## 描述
+
+`Number` 的 **`floatValue()`** 返回此数值转换为 `float` 后的值，转换过程可能涉及舍入。
 
 这是抽象方法，每个具体的 `Number` 子类都要实现它。`float` 只有 24 位有效尾数，把 `double` 或较大的整数转成 `float` 时，超出精度部分会被舍入到最接近的可表示值，因此可能损失精度。需要保真转换时应当改用 [`doubleValue()`](../doubleValue/index.md)。
 

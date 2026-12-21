@@ -5,12 +5,20 @@ compat: java.util.List#add
 
 # add()
 
-`List` 的 **`add`** 有两个重载：`add(E)` 把元素追加到列表末尾，`add(int, E)` 把元素插到指定下标处，原来该位置及之后的元素整体右移一位。
-
 ```java
 public abstract boolean add(E element)
 public abstract void add(int index, E element)
 ```
+
+## 描述
+
+`List` 的 **`add`** 有两个重载：`add(E)` 把元素追加到列表末尾，`add(int, E)` 把元素插到指定下标处，原来该位置及之后的元素整体右移一位。
+
+这两个重载都是可选操作。支持添加的列表也可能对可添加的元素加限制：有的列表拒绝 `null`，有的限制元素类型；具体限制由各实现类在文档里说明。
+
+`add(int, E)` 的时间开销取决于实现：`ArrayList` 需要把插入点之后的元素往后搬，`LinkedList` 则要先走到插入位置。合法的 `index` 上限是 `size()`，允许在末尾追加；`index == size()` 不越界。
+
+按 `Collection.add` 的约定，`add(E)` 固定返回 `true`，表示列表因这次调用发生了改变；如果某个实现拒绝添加（例如限制元素类型或不允许重复），应该抛出异常，而不是返回 `false`。
 
 ## 参数
 
@@ -23,15 +31,9 @@ public abstract void add(int index, E element)
 
 ## 返回值
 
-`add(E)` 返回 `boolean`：按 `Collection.add` 的约定固定返回 `true`，表示列表因这次调用发生了改变。如果某个实现拒绝添加（例如限制元素类型或不允许重复），应该抛出异常，而不是返回 `false`。
+`add(E)` 返回 `boolean`，固定返回 `true`，表示列表因这次调用发生了改变。
 
 `add(int, E)` 没有返回值。
-
-## 说明
-
-这两个重载都是可选操作。支持添加的列表也可能对可添加的元素加限制：有的列表拒绝 `null`，有的限制元素类型；具体限制由各实现类在文档里说明。
-
-`add(int, E)` 的时间开销取决于实现：`ArrayList` 需要把插入点之后的元素往后搬，`LinkedList` 则要先走到插入位置。合法的 `index` 上限是 `size()`，允许在末尾追加；`index == size()` 不越界。
 
 ## 异常
 

@@ -5,12 +5,14 @@ compat: java.util.HashMap#replace
 
 # replace()
 
-`HashMap` 的 **`replace`** 有两个重载：`replace(K key, V value)` 在键当前已有映射时把它的值替换为给定值；`replace(K key, V oldValue, V newValue)` 仅在键当前映射到 `oldValue` 时才替换为 `newValue`。
-
 ```java
 public V replace(K key, V value)
 public boolean replace(K key, V oldValue, V newValue)
 ```
+
+## 描述
+
+`HashMap` 的 **`replace`** 有两个重载：`replace(K key, V value)` 在键当前已有映射时把它的值替换为给定值；`replace(K key, V oldValue, V newValue)` 仅在键当前映射到 `oldValue` 时才替换为 `newValue`。
 
 单参数值重载只要求键存在映射，不关心旧值是什么：键不存在时什么也不做并返回 `null`。如果键存在但旧值恰好是 `null`，它同样会被替换为新值，返回值也是 `null`，因此不能仅凭返回 `null` 判断是否替换成功。
 

@@ -5,11 +5,13 @@ compat: java.util.Collection#clear
 
 # clear()
 
-移除当前集合中的所有元素（可选操作）。方法返回后集合为空。
-
 ```java
 public abstract void clear()
 ```
+
+## 描述
+
+移除当前集合中的所有元素（可选操作）。方法返回后集合为空。
 
 ## 返回值
 

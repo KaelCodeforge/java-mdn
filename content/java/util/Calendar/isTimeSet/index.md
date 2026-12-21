@@ -5,11 +5,13 @@ compat: java.util.Calendar#isTimeSet
 
 # isTimeSet
 
-`isTimeSet` 是 `Calendar` 的受保护字段，用来标记 `time` 字段里保存的毫秒时间值是否有效。
-
 ```java
 protected boolean isTimeSet
 ```
+
+## 描述
+
+`isTimeSet` 是 `Calendar` 的受保护字段，用来标记 `time` 字段里保存的毫秒时间值是否有效。
 
 ## 字段值
 

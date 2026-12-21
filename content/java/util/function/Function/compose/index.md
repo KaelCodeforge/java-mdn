@@ -5,11 +5,15 @@ compat: java.util.function.Function#compose
 
 # compose()
 
-返回一个组合函数：先对输入应用传入的函数 `before`，再把它的结果交给当前函数计算。
-
 ```java
 public Function<V, R> compose(java.util.function.Function<? super V, ? extends T> before)
 ```
+
+## 描述
+
+返回一个组合函数：先对输入应用传入的函数 `before`，再把它的结果交给当前函数计算。对输入 `v`，组合函数的结果等价于 `apply(before.apply(v))`：先算传入的 `before`，再算当前函数。
+
+求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果 `before` 抛了异常，当前函数不会被调用。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public Function<V, R> compose(java.util.function.Function<? super V, ? extends T
 
 ## 返回值
 
-返回一个**新的** `Function<V, R>`，当前函数和 `before` 本身都不受影响。返回的函数类型参数从 `T` 变成了 `V`：输入变成 `before` 的输入类型 `V`，输出仍是当前函数的结果类型 `R`。对输入 `v`，组合函数的结果等价于 `apply(before.apply(v))`：先算传入的 `before`，再算当前函数。
-
-求值时任一函数抛出的异常都会原样传给组合函数的调用方；如果 `before` 抛了异常，当前函数不会被调用。
+返回一个**新的** `Function<V, R>`，当前函数和 `before` 本身都不受影响。返回的函数的输入变成 `before` 的输入类型 `V`，输出仍是当前函数的结果类型 `R`（类型参数从 `T` 变为 `V`）。
 
 ## 异常
 

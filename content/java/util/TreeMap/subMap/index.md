@@ -5,15 +5,17 @@ compat: java.util.TreeMap#subMap
 
 # subMap()
 
-`TreeMap` 的 **`subMap`** 返回键落在某个区间内的**视图**，不是独立副本：
-
-- `subMap(K fromKey, K toKey)`：返回键范围 `[fromKey, toKey)` 的 `SortedMap` 视图，等价于 `subMap(fromKey, true, toKey, false)`。
-- `subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)`：返回 `NavigableMap` 视图，两个端点是否包含分别由布尔参数控制。
-
 ```java
 public SortedMap<K, V> subMap(K fromKey, K toKey)
 public NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)
 ```
+
+## 描述
+
+`TreeMap` 的 **`subMap`** 返回键落在某个区间内的**视图**，不是独立副本：
+
+- `subMap(K fromKey, K toKey)`：返回键范围 `[fromKey, toKey)` 的 `SortedMap` 视图，等价于 `subMap(fromKey, true, toKey, false)`。
+- `subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)`：返回 `NavigableMap` 视图，两个端点是否包含分别由布尔参数控制。视图由原 map 支撑，在任一方的修改都会反映到另一方；视图支持当前 map 支持的所有可选操作。往视图里插入范围之外的键，或在视图上再切出端点落在范围之外的子视图，都会抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -32,10 +34,8 @@ public NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, bool
 
 返回类型是 `SortedMap<K, V>`（两参重载）或 `NavigableMap<K, V>`（四参重载）：键值位于指定范围内的视图。
 
-- 视图由原 map 支撑，在任一方的修改都会反映到另一方；视图支持当前 map 支持的所有可选操作。
 - 两参重载含下界、不含上界；四参重载的包含关系由 `fromInclusive`、`toInclusive` 决定。
 - 若 `fromKey` 与 `toKey` 相等，只有两个端点都包含时视图才包含这一个键，否则为空。
-- 往视图里插入范围之外的键，或在视图上再切出端点落在范围之外的子视图，都会抛 `IllegalArgumentException`。
 
 ## 异常
 

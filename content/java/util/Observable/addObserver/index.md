@@ -5,11 +5,15 @@ compat: java.util.Observable#addObserver
 
 # addObserver()
 
-`Observable` 的 `addObserver` 把一个观察者加入本对象的观察者集合，前提是集合中还没有与它相同的观察者。
-
 ```java
 public void addObserver(java.util.Observer value)
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `addObserver` 把一个观察者加入本对象的观察者集合，前提是集合中还没有与它相同的观察者。
 
 判断是否是「同一个观察者」依据的是观察者的 `equals` 方法：已经存在一个与参数 `equals` 返回 `true` 的观察者时，不会重复添加。多个观察者收到通知的顺序未作规定，详见类说明。
 

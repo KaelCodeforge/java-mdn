@@ -5,11 +5,13 @@ compat: java.lang.Float#compareTo
 
 # compareTo()
 
-`Float.compareTo(Float)` 把当前 `Float` 对象与另一个 `Float` 对象按数值比较大小，返回 -1、0 或正数。实现直接委托给 `Float.compare(this.value, anotherFloat.value)`，也是 `Comparable<Float>` 接口的实现。
-
 ```java
 public int compareTo(Float anotherFloat)
 ```
+
+## 描述
+
+`Float.compareTo(Float)` 把当前 `Float` 对象与另一个 `Float` 对象按数值比较大小，返回 -1、0 或正数。实现直接委托给 `Float.compare(this.value, anotherFloat.value)`，也是 `Comparable<Float>` 接口的实现。
 
 与直接用 `<`、`<=`、`==`、`>=`、`>` 比较原始 `float` 有两点不同：
 

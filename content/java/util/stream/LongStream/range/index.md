@@ -5,11 +5,15 @@ compat: java.util.stream.LongStream#range
 
 # range()
 
-`range` 返回一个从 `startInclusive`（含）到 `endExclusive`（不含）顺序有序的 `LongStream`，步长为 1。它等价于 `for (long i = startInclusive; i < endExclusive; i++) { ... }` 所枚举的序列。
-
 ```java
 public static LongStream range(long startInclusive, long endExclusive)
 ```
+
+## 描述
+
+`range` 返回一个从 `startInclusive`（含）到 `endExclusive`（不含）顺序有序的 `LongStream`，步长为 1。它等价于 `for (long i = startInclusive; i < endExclusive; i++) { ... }` 所枚举的序列。
+
+闭区间版本见 `rangeClosed`；需要任意步长时可以用 `iterate` 或 `generate` 配合 `limit`。
 
 ## 参数
 
@@ -23,8 +27,6 @@ public static LongStream range(long startInclusive, long endExclusive)
 ## 返回值
 
 返回一个顺序有序的 `LongStream`：起点小于终点时依次包含 `startInclusive` 到 `endExclusive - 1` 的每个 `long`；起点等于或大于终点时返回空流。
-
-闭区间版本见 `rangeClosed`；需要任意步长时可以用 `iterate` 或 `generate` 配合 `limit`。
 
 ## 示例
 

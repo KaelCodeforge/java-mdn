@@ -5,11 +5,13 @@ compat: java.util.TreeMap#entrySet
 
 # entrySet()
 
-`TreeMap` 的 **`entrySet`** 返回映射中所含映射关系的 `Set` 视图：集合的迭代器按键的升序返回条目。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`TreeMap` 的 **`entrySet`** 返回映射中所含映射关系的 `Set` 视图：集合的迭代器按键的升序返回条目。
 
 该集合的 spliterator 是延迟绑定（late-binding）、快速失败（fail-fast）的，并且额外报告 `Spliterator.SORTED` 与 `Spliterator.ORDERED`，其遇到顺序为键的升序。
 

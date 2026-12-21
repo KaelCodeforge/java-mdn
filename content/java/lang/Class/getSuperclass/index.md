@@ -5,11 +5,13 @@ compat: java.lang.Class#getSuperclass
 
 # getSuperclass()
 
-`Class` 的 `getSuperclass` 返回当前对象所代表的实体（类、接口、基本类型或 `void`）的**直接父类**。只有引用类型中的类才有父类，其余情况返回 `null`。
-
 ```java
 public Class<? super T> getSuperclass()
 ```
+
+## 描述
+
+`Class` 的 `getSuperclass` 返回当前对象所代表的实体（类、接口、基本类型或 `void`）的**直接父类**。只有引用类型中的类才有父类，其余情况返回 `null`。
 
 ## 返回值
 

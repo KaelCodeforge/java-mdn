@@ -5,11 +5,13 @@ compat: java.util.AbstractSequentialList#add
 
 # add()
 
-在列表的指定位置插入指定元素（可选操作）：原先位于该位置的元素（如果有）以及它之后的所有元素都向右移一位（下标各加 1）。
-
 ```java
 public void add(int index, E element)
 ```
+
+## 描述
+
+在列表的指定位置插入指定元素（可选操作）：原先位于该位置的元素（如果有）以及它之后的所有元素都向右移一位（下标各加 1）。
 
 本实现先通过 `listIterator(index)` 取得指向该位置元素的列表迭代器，再用 `ListIterator.add` 插入指定元素。由于插入动作完全交给迭代器，如果子类返回的列表迭代器不支持 `add`，这个方法就会抛出 `UnsupportedOperationException`。
 

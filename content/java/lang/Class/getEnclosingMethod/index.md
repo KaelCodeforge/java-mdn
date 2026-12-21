@@ -5,11 +5,13 @@ compat: java.lang.Class#getEnclosingMethod
 
 # getEnclosingMethod()
 
-如果这个 `Class` 代表的类或接口是**写在某个方法里的局部类或匿名类**，返回它所在的立即外围方法的 `Method` 对象；否则返回 `null`。
-
 ```java
 public Method getEnclosingMethod()
 ```
+
+## 描述
+
+如果这个 `Class` 代表的类或接口是**写在某个方法里的局部类或匿名类**，返回它所在的立即外围方法的 `Method` 对象；否则返回 `null`。
 
 「在方法里」指词法上直接位于某个方法体中。以下几种情况都返回 `null`：
 

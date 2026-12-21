@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkAwtEventQueueAccess
 
 # checkAwtEventQueueAccess()
 
-`SecurityManager` 的 **`checkAwtEventQueueAccess()`** 检查调用线程是否有权访问 AWT 事件队列；不允许时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `AWTPermission("accessEventQueue")`；在不包含 `java.awt` 的精简环境中改为检查 `java.security.AllPermission`。
-
 ```java
 public void checkAwtEventQueueAccess()
 ```
+
+## 描述
+
+> **已废弃并已删除**：`SecurityManager` 已废弃，本成员随之废弃，且已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`SecurityManager` 的 **`checkAwtEventQueueAccess()`** 检查调用线程是否有权访问 AWT 事件队列；不允许时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `AWTPermission("accessEventQueue")`；在不包含 `java.awt` 的精简环境中改为检查 `java.security.AllPermission`。
 
 ## 返回值
 

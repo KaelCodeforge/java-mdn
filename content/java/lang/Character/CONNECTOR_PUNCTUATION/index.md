@@ -5,11 +5,13 @@ compat: java.lang.Character#CONNECTOR_PUNCTUATION
 
 # CONNECTOR_PUNCTUATION
 
-Unicode 通用类别 `Pc`（Punctuation, connector，连接标点）的类别常量。下划线 `_` 就属于这一类，`Character.getType('_')` 返回这个值。
-
 ```java
 public static final byte CONNECTOR_PUNCTUATION
 ```
+
+## 描述
+
+Unicode 通用类别 `Pc`（Punctuation, connector，连接标点）的类别常量。下划线 `_` 就属于这一类，`Character.getType('_')` 返回这个值。
 
 ## 字段值
 

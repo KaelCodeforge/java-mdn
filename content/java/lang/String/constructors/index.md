@@ -5,10 +5,6 @@ compat: java.lang.String#constructors
 
 # String(...)
 
-`new String(...)` 一共有 15 个重载。它们不是 15 种语法，而是同一个语法按「输入从哪来」分成的四类：字节数组、字符数组、已有字符串或缓冲区，外加一个空串和一组码点。
-
-大部分场景写字面量 `"abc"` 就够了；需要构造器，通常是因为手上拿的是字节或字符数组。
-
 ```java
 // 从字节数组（字节 → 字符，必须面对字符集问题）
 public String(byte[] bytes)
@@ -31,6 +27,12 @@ public String(String original)
 public String(StringBuffer buffer)
 public String(StringBuilder builder)
 ```
+
+## 描述
+
+`new String(...)` 一共有 15 个重载。它们不是 15 种语法，而是同一个语法按「输入从哪来」分成的四类：字节数组、字符数组、已有字符串或缓冲区，外加一个空串和一组码点。
+
+大部分场景写字面量 `"abc"` 就够了；需要构造器，通常是因为手上拿的是字节或字符数组。
 
 **字符集三选一**
 
@@ -59,7 +61,7 @@ public String(StringBuilder builder)
 
 按字节切片时，如果切点落在一个多字节字符中间，解码器**不抛异常**，而是给出替换字符 `U+FFFD`。按字节偏移取数据时，偏移应当来自协议里「整字符」的边界，或者解码后检查有没有 `\uFFFD`。
 
-#### 从字节数组构造
+### 从字节数组构造
 
 **String(byte[])**
 
@@ -73,11 +75,216 @@ public String(byte[] bytes)
 
 它省掉了字符集参数，代价是结果依赖运行环境——同一份字节在开发机和服务器上可能不同。跨机器传输的数据不要用它，改造方法见上一节的表。
 
+**String(byte[], Charset)**
+
+<span id="String-byte-Charset"></span>
+
+```java
+public String(byte[] bytes, Charset charset)
+```
+
+按指定字符集解码整个数组，没有受检异常。
+
+`Charset` 不可变且线程安全，可以放进 `static final` 复用；常用字符集在 `StandardCharsets` 里有常量（`UTF_8`、`ISO_8859_1`、`US_ASCII`、`UTF_16`）。
+
+**String(byte[], String)**
+
+<span id="String-byte-String"></span>
+
+```java
+public String(byte[] bytes, String charsetName) throws UnsupportedEncodingException
+```
+
+和上一个完全一样，只是字符集用名字表达。名字在运行时才查表，所以要么抛受检异常、要么自己处理；名字大小写不敏感、支持别名（`"utf8"`、`"UTF-8"` 都行），写错抛 `UnsupportedEncodingException`。
+
+字符集在循环里固定不变时，优先用上一个重载：`Charset` 对象查一次就够，不必每次重新解析名字。
+
+**String(byte[], int, int)**
+
+<span id="String-byte-int-int"></span>
+
+```java
+public String(byte[] bytes, int offset, int length)
+```
+
+解码数组的一段，字符集仍取默认值。
+
+`length` 是字节个数而不是结束下标，容易和 `substring(begin, end)` 看混：同一组数字两个 API 取到的范围不一样，而 `length` 甚至不要求落在完整字符的边界上。
+
+**String(byte[], int, int, Charset)**
+
+<span id="String-byte-int-int-Charset"></span>
+
+```java
+public String(byte[] bytes, int offset, int length, Charset charset)
+```
+
+从字节流里「抠一段再解码」最可控的写法：范围自己定，字符集也自己定，没有受检异常。协议解析、读二进制文件、处理网络包帧都用它。
+
+**String(byte[], int, int, String)**
+
+<span id="String-byte-int-int-String"></span>
+
+```java
+public String(byte[] bytes, int offset, int length, String charsetName)
+        throws UnsupportedEncodingException
+```
+
+四个字节重载里最「全」也最啰嗦的一个：既要算范围，又要用名字表达字符集，还要处理受检异常。参数顺序与 `Charset` 版本一致，字符集在最后。
+
+**String(byte[], int hibyte)　（已废弃）**
+
+<span id="String-byte-int"></span>
+
+```java
+@Deprecated
+public String(byte[] ascii, int hibyte)
+```
+
+它不是编码转换，而是逐字节的**位拼接**：
+
+```java
+char c = (char) ((hibyte << 8) | (byteValue & 0xFF));
+```
+
+`hibyte` 提供高 8 位，字节无符号铺在低 8 位。这是早期做字符集转换的遗留接口，已废弃，用 `String(byte[], Charset)` 代替。
+
+**String(byte[], int hibyte, int, int)　（已废弃）**
+
+<span id="String-byte-int-int-int"></span>
+
+```java
+@Deprecated
+public String(byte[] ascii, int hibyte, int offset, int count)
+```
+
+逐字节规则与上一个相同，只是多了 `offset` / `count` 选一段。注意 `hibyte` 排在**第二个**，与其它「区间 + 字符集」重载的参数顺序不一致。
+
+### 从字符数组构造
+
+字符已经在 UTF-16 代码单元这一层了，所以这一组**没有字符集参数**——字符集只存在于字节和字符之间。
+
+**String(char[])**
+
+<span id="String-char"></span>
+
+```java
+public String(char[] value)
+```
+
+整个数组拷贝成字符串，长度与数组一致。构造器会复制数组，之后改 `value` 不影响字符串，反过来也一样。
+
+**String(char[], int, int)**
+
+<span id="String-char-int-int"></span>
+
+```java
+public String(char[] value, int offset, int count)
+```
+
+取 `value[offset, offset + count)`。与字节版本一样，第二个参数是长度；既不同于 `substring` 的结束下标，也不同于 `String(char[])` 的整数组。
+
+**String(int[], int, int)**
+
+<span id="String-int-int-int"></span>
+
+```java
+public String(int[] codePoints, int offset, int count)
+```
+
+唯一以**码点**为单位、而不是以 UTF-16 代码单元为单位的构造器，适合处理 `codePointAt`、`codePoints()` 拿到的数据。增补字符（如 emoji）会被自动转成代理对，所以字符串的 `length()` 可能大于 `count`。
+
+非法码点（大于 `0x10FFFF`，或落在 `0xD800`–`0xDFFF` 代理区）抛 `IllegalArgumentException`；孤立的代理码点不报错，但得到的字符串无法正常显示。
+
+### 拷贝已有字符串或缓冲区
+
+**String()**
+
+<span id="String"></span>
+
+```java
+public String()
+```
+
+空串。和字面量 `""` 内容相同、身份不同：`new String() == ""` 为 `false`，`new String().intern() == ""` 为 `true`。实际代码里直接写 `""` 即可。
+
+**String(String)**
+
+<span id="String-String"></span>
+
+```java
+public String(String original)
+```
+
+内容一字不差，身份是新的：`equals` 为 `true`、`==` 为 `false`。唯一的正当理由是要一个不与原文共享身份的对象（做池化对比、演示可变性）；其余场合直接赋值即可。
+
+**String(StringBuffer)**
+
+<span id="String-StringBuffer"></span>
+
+```java
+public String(StringBuffer buffer)
+```
+
+它是**快照**，不是视图：构造结束后再 `append`、`setCharAt`、`delete`，字符串都不受影响。构造期间会对 `buffer` 加锁，所以拿到的一定是一致的内容。
+
+**String(StringBuilder)**
+
+<span id="String-StringBuilder"></span>
+
+```java
+public String(StringBuilder builder)
+```
+
+语义与 `StringBuffer` 版本一致，也是快照；区别是不加锁，单线程下略快。`StringBuilder.toString()` 结果相同，习惯上更常用后者。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>bytes</code></dt>
+<dd>要解码的字节数组，不能为 <code>null</code>。</dd>
+<dt><code>charset</code></dt>
+<dd>解码用的字符集，不能为 <code>null</code>；常用值在 <code>StandardCharsets</code> 里有常量（<code>UTF_8</code>、<code>ISO_8859_1</code>、<code>US_ASCII</code>、<code>UTF_16</code>）。</dd>
+<dt><code>charsetName</code></dt>
+<dd>解码用的字符集名字，大小写不敏感、支持别名；不能为 <code>null</code>。</dd>
+<dt><code>offset</code></dt>
+<dd>起始下标（含）。字节数组版本以字节为单位，字符数组和码点数组版本以对应元素为单位。</dd>
+<dt><code>length</code></dt>
+<dd>要取的长度，不是结束下标；区间为 <code>[offset, offset + length)</code>。</dd>
+<dt><code>ascii</code></dt>
+<dd>已废弃的 <code>hibyte</code> 版本使用的字节数组，每个字节对应一个字符的低 8 位。</dd>
+<dt><code>hibyte</code></dt>
+<dd>已废弃的 <code>hibyte</code> 版本使用的高 8 位；结果字符为 <code>(char) ((hibyte &lt;&lt; 8) | (byteValue &amp; 0xFF))</code>。</dd>
+<dt><code>count</code></dt>
+<dd>要取的长度，不是结束下标；区间为 <code>[offset, offset + count)</code>。</dd>
+<dt><code>value</code></dt>
+<dd>要拷贝的字符数组，不能为 <code>null</code>；构造时会复制数组，之后修改数组不影响字符串。</dd>
+<dt><code>codePoints</code></dt>
+<dd>Unicode 码点数组，不能为 <code>null</code>；元素必须是合法码点。</dd>
+<dt><code>original</code></dt>
+<dd>要复制的字符串，不能为 <code>null</code>。</dd>
+<dt><code>buffer</code></dt>
+<dd>要拷贝内容的 <code>StringBuffer</code>，不能为 <code>null</code>；构造期间会锁住它。</dd>
+<dt><code>builder</code></dt>
+<dd>要拷贝内容的 <code>StringBuilder</code>，不能为 <code>null</code>。</dd>
+</dl>
+
 ## 返回值
 
 没有返回值。
 
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `charsetName` 不是受支持的字符集名字（`String(byte[], String)` / `String(byte[], int, int, String)`） | `UnsupportedEncodingException`（受检异常） |
+| 任一数组、字符集或字符串参数为 `null`（如 `bytes`、`charset`、`charsetName`、`value`、`codePoints`、`original`、`buffer`、`builder`） | `NullPointerException` |
+| `offset < 0`、`length < 0` 或 `offset + length > bytes.length` 等区间越界（字符数组、码点数组版本对应 `count`） | `StringIndexOutOfBoundsException`（`IndexOutOfBoundsException` 的子类） |
+| `String(int[], int, int)` 的码点非法（大于 `0x10FFFF`，或落在 `0xD800`–`0xDFFF` 代理区） | `IllegalArgumentException` |
+
 ## 示例
+
+**String(byte[])**
 
 <!-- doctest java/lang/String/Constructors.java#default-charset -->
 ```java
@@ -94,16 +301,6 @@ System.out.println("默认字符集往返 -> " + new String(chineseBytes) + "，
 
 **String(byte[], Charset)**
 
-<span id="String-byte-Charset"></span>
-
-```java
-public String(byte[] bytes, Charset charset)
-```
-
-按指定字符集解码整个数组，没有受检异常。
-
-`Charset` 不可变且线程安全，可以放进 `static final` 复用；常用字符集在 `StandardCharsets` 里有常量（`UTF_8`、`ISO_8859_1`、`US_ASCII`、`UTF_16`）。
-
 <!-- doctest java/lang/String/Constructors.java#charset-object -->
 ```java
 byte[] utf8Bytes = "中文".getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -119,16 +316,6 @@ System.out.println("按 ISO-8859-1 解码 length() = " + asLatin1.length());
 <!-- /doctest -->
 
 **String(byte[], String)**
-
-<span id="String-byte-String"></span>
-
-```java
-public String(byte[] bytes, String charsetName) throws UnsupportedEncodingException
-```
-
-和上一个完全一样，只是字符集用名字表达。名字在运行时才查表，所以要么抛受检异常、要么自己处理；名字大小写不敏感、支持别名（`"utf8"`、`"UTF-8"` 都行），写错抛 `UnsupportedEncodingException`。
-
-字符集在循环里固定不变时，优先用上一个重载：`Charset` 对象查一次就够，不必每次重新解析名字。
 
 <!-- doctest java/lang/String/Constructors.java#charset-name -->
 ```java
@@ -165,16 +352,6 @@ try {
 
 **String(byte[], int, int)**
 
-<span id="String-byte-int-int"></span>
-
-```java
-public String(byte[] bytes, int offset, int length)
-```
-
-解码数组的一段，字符集仍取默认值。
-
-`length` 是字节个数而不是结束下标，容易和 `substring(begin, end)` 看混：同一组数字两个 API 取到的范围不一样，而 `length` 甚至不要求落在完整字符的边界上。
-
 <!-- doctest java/lang/String/Constructors.java#byte-offset-length -->
 ```java
 byte[] helloBytes = { 'H', 'e', 'l', 'l', 'o' };
@@ -201,14 +378,6 @@ try {
 
 **String(byte[], int, int, Charset)**
 
-<span id="String-byte-int-int-Charset"></span>
-
-```java
-public String(byte[] bytes, int offset, int length, Charset charset)
-```
-
-从字节流里「抠一段再解码」最可控的写法：范围自己定，字符集也自己定，没有受检异常。协议解析、读二进制文件、处理网络包帧都用它。
-
 <!-- doctest java/lang/String/Constructors.java#byte-offset-length-charset -->
 ```java
 byte[] cnBytes = "中文测试".getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -226,15 +395,6 @@ System.out.println(String.format("切在第 4 个字节处，第 2 个字符变�
 
 **String(byte[], int, int, String)**
 
-<span id="String-byte-int-int-String"></span>
-
-```java
-public String(byte[] bytes, int offset, int length, String charsetName)
-        throws UnsupportedEncodingException
-```
-
-四个字节重载里最「全」也最啰嗦的一个：既要算范围，又要用名字表达字符集，还要处理受检异常。参数顺序与 `Charset` 版本一致，字符集在最后。
-
 <!-- doctest java/lang/String/Constructors.java#byte-offset-length-name -->
 ```java
 byte[] gbkBytes = "中文测试".getBytes(java.nio.charset.Charset.forName("GBK"));
@@ -249,22 +409,7 @@ try {
 ```
 <!-- /doctest -->
 
-**String(byte[], int hibyte)　（已废弃）**
-
-<span id="String-byte-int"></span>
-
-```java
-@Deprecated
-public String(byte[] ascii, int hibyte)
-```
-
-它不是编码转换，而是逐字节的**位拼接**：
-
-```java
-char c = (char) ((hibyte << 8) | (byteValue & 0xFF));
-```
-
-`hibyte` 提供高 8 位，字节无符号铺在低 8 位。这是早期做字符集转换的遗留接口，已废弃，用 `String(byte[], Charset)` 代替。
+**String(byte[], int hibyte)（已废弃）**
 
 <!-- doctest java/lang/String/Constructors.java#hibyte-2arg -->
 ```java
@@ -280,16 +425,7 @@ System.out.println(String.format("hibyte = 1 -> U+%04X U+%04X",
 ```
 <!-- /doctest -->
 
-**String(byte[], int hibyte, int, int)　（已废弃）**
-
-<span id="String-byte-int-int-int"></span>
-
-```java
-@Deprecated
-public String(byte[] ascii, int hibyte, int offset, int count)
-```
-
-逐字节规则与上一个相同，只是多了 `offset` / `count` 选一段。注意 `hibyte` 排在**第二个**，与其它「区间 + 字符集」重载的参数顺序不一致。
+**String(byte[], int hibyte, int, int)（已废弃）**
 
 <!-- doctest java/lang/String/Constructors.java#hibyte-4arg -->
 ```java
@@ -309,19 +445,7 @@ try {
 ```
 <!-- /doctest -->
 
-#### 从字符数组构造
-
-字符已经在 UTF-16 代码单元这一层了，所以这一组**没有字符集参数**——字符集只存在于字节和字符之间。
-
 **String(char[])**
-
-<span id="String-char"></span>
-
-```java
-public String(char[] value)
-```
-
-整个数组拷贝成字符串，长度与数组一致。构造器会复制数组，之后改 `value` 不影响字符串，反过来也一样。
 
 <!-- doctest java/lang/String/Constructors.java#char-array -->
 ```java
@@ -338,14 +462,6 @@ System.out.println("字符串没被影响 = " + "Java".equals(fromChars));
 <!-- /doctest -->
 
 **String(char[], int, int)**
-
-<span id="String-char-int-int"></span>
-
-```java
-public String(char[] value, int offset, int count)
-```
-
-取 `value[offset, offset + count)`。与字节版本一样，第二个参数是长度；既不同于 `substring` 的结束下标，也不同于 `String(char[])` 的整数组。
 
 <!-- doctest java/lang/String/Constructors.java#char-offset-count -->
 ```java
@@ -370,16 +486,6 @@ try {
 <!-- /doctest -->
 
 **String(int[], int, int)**
-
-<span id="String-int-int-int"></span>
-
-```java
-public String(int[] codePoints, int offset, int count)
-```
-
-唯一以**码点**为单位、而不是以 UTF-16 代码单元为单位的构造器，适合处理 `codePointAt`、`codePoints()` 拿到的数据。增补字符（如 emoji）会被自动转成代理对，所以字符串的 `length()` 可能大于 `count`。
-
-非法码点（大于 `0x10FFFF`，或落在 `0xD800`–`0xDFFF` 代理区）抛 `IllegalArgumentException`；孤立的代理码点不报错，但得到的字符串无法正常显示。
 
 <!-- doctest java/lang/String/Constructors.java#code-points -->
 ```java
@@ -412,17 +518,7 @@ try {
 ```
 <!-- /doctest -->
 
-#### 拷贝已有字符串或缓冲区
-
 **String()**
-
-<span id="String"></span>
-
-```java
-public String()
-```
-
-空串。和字面量 `""` 内容相同、身份不同：`new String() == ""` 为 `false`，`new String().intern() == ""` 为 `true`。实际代码里直接写 `""` 即可。
 
 <!-- doctest java/lang/String/Constructors.java#no-arg -->
 ```java
@@ -440,14 +536,6 @@ System.out.println("hashCode() = " + empty.hashCode());
 
 **String(String)**
 
-<span id="String-String"></span>
-
-```java
-public String(String original)
-```
-
-内容一字不差，身份是新的：`equals` 为 `true`、`==` 为 `false`。唯一的正当理由是要一个不与原文共享身份的对象（做池化对比、演示可变性）；其余场合直接赋值即可。
-
 <!-- doctest java/lang/String/Constructors.java#copy-from-string -->
 ```java
 String literal = "hello";
@@ -462,14 +550,6 @@ System.out.println("copy.intern() == literal -> " + (copy.intern() == literal));
 <!-- /doctest -->
 
 **String(StringBuffer)**
-
-<span id="String-StringBuffer"></span>
-
-```java
-public String(StringBuffer buffer)
-```
-
-它是**快照**，不是视图：构造结束后再 `append`、`setCharAt`、`delete`，字符串都不受影响。构造期间会对 `buffer` 加锁，所以拿到的一定是一致的内容。
 
 <!-- doctest java/lang/String/Constructors.java#from-stringbuffer -->
 ```java
@@ -486,14 +566,6 @@ System.out.println("字符串没跟着变 = " + "abc".equals(fromBuffer));
 <!-- /doctest -->
 
 **String(StringBuilder)**
-
-<span id="String-StringBuilder"></span>
-
-```java
-public String(StringBuilder builder)
-```
-
-语义与 `StringBuffer` 版本一致，也是快照；区别是不加锁，单线程下略快。`StringBuilder.toString()` 结果相同，习惯上更常用后者。
 
 <!-- doctest java/lang/String/Constructors.java#from-stringbuilder -->
 ```java

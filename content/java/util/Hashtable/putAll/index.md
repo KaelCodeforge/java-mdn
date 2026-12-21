@@ -5,11 +5,13 @@ compat: java.util.Hashtable#putAll
 
 # putAll()
 
-`Hashtable` 的 **`putAll(Map map)`** 方法把指定映射中的全部映射复制到此哈希表中。如果此哈希表原来已经有这些键的映射，原映射会被指定映射中的值替换。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`Hashtable` 的 **`putAll(Map map)`** 方法把指定映射中的全部映射复制到此哈希表中。如果此哈希表原来已经有这些键的映射，原映射会被指定映射中的值替换。
 
 效果相当于对指定映射中的每个键值对调用一次 `put(k, v)`。由于 `Hashtable` 不接受 `null`，若指定映射包含 `null` 键或 `null` 值，复制时会抛 `NullPointerException`。方法整体是同步的。
 

@@ -5,11 +5,13 @@ compat: java.util.Collections#EMPTY_LIST
 
 # EMPTY_LIST
 
-`Collections.EMPTY_LIST` 是一个**不可变、可序列化的空列表**常量。它和 `emptyList()` 拿到的是同一个空列表，但字段是原始类型 `List`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptyList()`。
-
 ```java
 public static final List EMPTY_LIST
 ```
+
+## 描述
+
+`Collections.EMPTY_LIST` 是一个**不可变、可序列化的空列表**常量。它和 `emptyList()` 拿到的是同一个空列表，但字段是原始类型 `List`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptyList()`。
 
 ## 字段值
 

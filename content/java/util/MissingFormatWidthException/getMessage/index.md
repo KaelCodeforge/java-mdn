@@ -5,11 +5,13 @@ compat: java.util.MissingFormatWidthException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：缺少宽度的格式说明符本身。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：缺少宽度的格式说明符本身。
 
 实现直接返回构造时传入的格式说明符字符串，所以 `getMessage()` 与 `getFormatSpecifier()` 结果完全一致，例如 `%-d`，不会额外拼接 `Format specifier '...'` 之类的文本。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#elements
 
 # elements()
 
-`Vector.elements()` 返回这个 `Vector` 各元素的枚举（`Enumeration`）。返回的枚举对象会依次生成表中的全部元素：先生成下标 0 的元素，然后下标 1，以此类推。
-
 ```java
 public Enumeration<E> elements()
 ```
+
+## 描述
+
+`Vector.elements()` 返回这个 `Vector` 各元素的枚举（`Enumeration`）。返回的枚举对象会依次生成表中的全部元素：先生成下标 0 的元素，然后下标 1，以此类推。
 
 `Enumeration` 是集合框架之前的老式遍历接口，只有 `hasMoreElements()` 和 `nextElement()` 两个方法。它与 `Vector` 的迭代器有一个重要区别：`elements()` 返回的 `Enumeration` **不是 fail-fast** 的。新代码遍历通常用 `iterator()` 或增强 `for` 循环。
 

@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#appendCodePoint
 
 # appendCodePoint()
 
-`StringBuffer` 的 **`appendCodePoint`** 把一个 Unicode 码点（`int`）追加到序列末尾。码点在基本多文种平面（BMP）内时追加一个 `char`，增补码点时追加对应的代理对，因此序列长度增加 `Character.charCount(codePoint)`（1 或 2）。
-
 ```java
 public StringBuffer appendCodePoint(int codePoint)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`appendCodePoint`** 把一个 Unicode 码点（`int`）追加到序列末尾。码点在基本多文种平面（BMP）内时追加一个 `char`，增补码点时追加对应的代理对，因此序列长度增加 `Character.charCount(codePoint)`（1 或 2）。
 
 整体效果等同于先用 `Character.toChars(codePoint)` 把码点转成 `char[]`，再调用 `append(char[])`。例如 `appendCodePoint(0x1F600)` 会追加一个由高、低代理两个 `char` 组成的表情符号，`length()` 增加 2。
 

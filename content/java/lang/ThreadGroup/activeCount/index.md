@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#activeCount
 
 # activeCount()
 
-`activeCount()` 返回本线程组及其所有子组中**活动线程数量的估计值**：它会递归遍历本组的所有子组，把各组的活动线程数加起来。
-
 ```java
 public int activeCount()
 ```
+
+## 描述
+
+`activeCount()` 返回本线程组及其所有子组中**活动线程数量的估计值**：它会递归遍历本组的所有子组，把各组的活动线程数加起来。
 
 结果只是估计，不是精确快照：遍历内部数据结构期间可能有线程启动或结束，数量随时会变，系统线程的存在也可能影响计数。这个方法主要用于调试和监控，不适合用来做同步或容量判断；要拿到线程本身，见 {{Jref java.lang.ThreadGroup#enumerate}}。
 

@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#inClass
 
 # inClass()
 
-`SecurityManager.inClass` 测试执行栈上是否存在来自指定类的方法，也就是判断某个类的代码是否正处在当前调用链中。它把 `classDepth` 的结果包装成布尔值，语义上等价于 `classDepth(name) >= 0`。
-
 ```java
 protected boolean inClass(String name)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.inClass` 测试执行栈上是否存在来自指定类的方法，也就是判断某个类的代码是否正处在当前调用链中。它把 `classDepth` 的结果包装成布尔值，语义上等价于 `classDepth(name) >= 0`。
 
 ## 参数
 

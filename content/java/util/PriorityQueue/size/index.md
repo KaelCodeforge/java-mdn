@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#size
 
 # size()
 
-`PriorityQueue` 的 **`size`** 返回优先队列中当前的元素个数。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`size`** 返回优先队列中当前的元素个数。
 
 大小由一个计数字段维护，读取是常数时间。队列为空时返回 `0`。
 

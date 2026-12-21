@@ -5,12 +5,18 @@ compat: java.lang.StrictMath#ulp
 
 # ulp()
 
-`StrictMath` 的 **`ulp`** 静态方法返回参数的 **ulp**（unit in the last place，最低有效位单位）大小：一个浮点值与「比它绝对值更大的下一个相邻可表示值」之间的正距离。它用来衡量某个浮点数附近的表示精度，也可以算出某个数加多少才会跳到下一个可表示的值。
-
 ```java
 public static double ulp(double value)
 public static float ulp(float value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`ulp`** 静态方法返回参数的 **ulp**（unit in the last place，最低有效位单位）大小：一个浮点值与「比它绝对值更大的下一个相邻可表示值」之间的正距离。它用来衡量某个浮点数附近的表示精度，也可以算出某个数加多少才会跳到下一个可表示的值。
+
+对任何非 `NaN` 的 `x`，都有 `ulp(-x) == ulp(x)`，因为 ulp 取的是到「绝对值更大的下一个值」的距离，与符号无关。
+
+对普通规格化数值，ulp 随数值的二进制指数增大而增大，例如 `ulp(1.0)` 是 `2^-52`，`ulp(2.0)` 是它的两倍；因此 `1.0 + ulp(1.0)` 恰好是 `1.0` 之后的下一个可表示值。
 
 ## 参数
 
@@ -21,7 +27,7 @@ public static float ulp(float value)
 
 ## 返回值
 
-参数所在区间的两个相邻可表示浮点数之间的距离，返回类型与参数类型一致（`double` 重载返回 `double`，`float` 重载返回 `float`）。对任何非 `NaN` 的 `x`，都有 `ulp(-x) == ulp(x)`，因为 ulp 取的是到「绝对值更大的下一个值」的距离，与符号无关。
+参数所在区间的两个相邻可表示浮点数之间的距离，返回类型与参数类型一致（`double` 重载返回 `double`，`float` 重载返回 `float`）。
 
 两个重载的特殊情况一一对应：
 
@@ -32,8 +38,6 @@ public static float ulp(float value)
 | 正零或负零 | `Double.MIN_VALUE` | `Float.MIN_VALUE` |
 | `±Double.MAX_VALUE` | `2^971`（约 `1.9958403095347198E292`） | 不适用 |
 | `±Float.MAX_VALUE` | 不适用 | `2^104`（约 `2.028241E31`） |
-
-对普通规格化数值，ulp 随数值的二进制指数增大而增大，例如 `ulp(1.0)` 是 `2^-52`，`ulp(2.0)` 是它的两倍；因此 `1.0 + ulp(1.0)` 恰好是 `1.0` 之后的下一个可表示值。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Formatter#locale
 
 # locale()
 
-返回构造这个 `Formatter` 时设置的区域设置（`Locale`）。
-
 ```java
 public Locale locale()
 ```
+
+## 描述
+
+返回构造这个 `Formatter` 时设置的区域设置（`Locale`）。
 
 这个值是构造时确定的：无参构造和未指定区域的构造器使用当前虚拟机默认的 `FORMAT` 区域；构造时显式传入 `null` 则返回 `null`，表示不应用本地化。带 `Locale` 参数的 {{Jref java.util.Formatter#format}} 重载只在本次格式化时临时使用指定区域，**不会改变**这里的值。
 

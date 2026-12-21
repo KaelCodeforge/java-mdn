@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatFlagsException#UnknownFormatFlagsException
 
 # UnknownFormatFlagsException(...)
 
-用含有未知标志的标志字符串构造异常实例。
-
 ```java
 public UnknownFormatFlagsException(String string)
 ```
+
+## 描述
+
+用含有未知标志的标志字符串构造异常实例。
 
 构造器保存传入的标志字符串，之后由 `getFlags()` 原样返回；`getMessage()` 返回 `Flags = <标志>`。传入 `null` 时构造器直接抛出 `NullPointerException`。
 

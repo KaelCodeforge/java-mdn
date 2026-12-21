@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#mapToLong
 
 # mapToLong()
 
-`IntStream` 的 **`mapToLong(IntToLongFunction)`** 把每个 `int` 元素映射成一个 `long`，得到 `LongStream`。它是**无状态的中间操作**，个数保持不变。
-
 ```java
 public abstract LongStream mapToLong(java.util.function.IntToLongFunction mapper)
 ```
+
+## 描述
+
+`IntStream` 的 **`mapToLong(IntToLongFunction)`** 把每个 `int` 元素映射成一个 `long`，得到 `LongStream`。它是**无状态的中间操作**，个数保持不变。
 
 ## 参数
 

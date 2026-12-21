@@ -5,12 +5,14 @@ compat: java.util.Scanner#hasNextShort
 
 # hasNextShort()
 
-`Scanner` 的 **`hasNextShort`** 判断下一个 token 能否按 `nextShort` 的方式解释为 `short`，可以按默认进制或指定进制判断。
-
 ```java
 public boolean hasNextShort()
 public boolean hasNextShort(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextShort`** 判断下一个 token 能否按 `nextShort` 的方式解释为 `short`，可以按默认进制或指定进制判断。
 
 无参版本使用扫描器的默认进制；带 `radix` 的版本用指定进制解释下一个 token。超出 `short` 范围的值也会被判为不合法。扫描器**不会前进**越过任何输入。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#equals
 
 # equals()
 
-`Vector.equals(Object)` 把这个 `Vector` 与指定对象按相等性比较。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Vector.equals(Object)` 把这个 `Vector` 与指定对象按相等性比较。
 
 当且仅当指定对象也是一个 `List`、两个列表大小相同、且所有对应位置的元素都相等时返回 `true`。两个元素 `e1` 和 `e2` 相等是指 `(e1 == null ? e2 == null : e1.equals(e2))`。换句话说，两个列表包含相同顺序的相同元素就相等：顺序不同不相等。比较只要求对方是 `List`，所以 `Vector` 与含相同元素、相同顺序的 `ArrayList` 也相等。
 

@@ -5,17 +5,19 @@ compat: java.util.SortedMap#entrySet
 
 # entrySet()
 
-`SortedMap` 的 **`entrySet()`** 返回包含本映射中所有映射条目的 `Set` 视图，其迭代器按键的**升序**返回条目。
-
 ```java
 public abstract Set<Map.Entry<K, V>> entrySet()
 ```
 
+## 描述
+
+`SortedMap` 的 **`entrySet()`** 返回包含本映射中所有映射条目的 `Set` 视图，其迭代器按键的**升序**返回条目。
+
+如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作，或对迭代器返回的条目执行 `setValue` 除外），迭代的结果是未定义的。
+
 ## 返回值
 
 返回本映射所含映射条目的 `Set` 视图，按**键的升序**排列。集合由映射**支撑**，不是副本：对映射的修改会反映到集合中，反之亦然；它在迭代返回的条目上支持 `setValue`，也能通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除条目（同时删除映射中对应的映射关系）。它**不支持** `add` 或 `addAll`。
-
-如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作，或对迭代器返回的条目执行 `setValue` 除外），迭代的结果是未定义的。
 
 ## 示例
 

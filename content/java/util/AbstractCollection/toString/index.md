@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#toString
 
 # toString()
 
-返回集合的字符串表示：按迭代器返回元素的顺序，把元素列在方括号 `[]` 里；相邻元素之间用 `", "`（逗号加一个空格）分隔；每个元素按 `String.valueOf(Object)` 转成字符串。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回集合的字符串表示：按迭代器返回元素的顺序，把元素列在方括号 `[]` 里；相邻元素之间用 `", "`（逗号加一个空格）分隔；每个元素按 `String.valueOf(Object)` 转成字符串。
 
 几个边界行为：
 

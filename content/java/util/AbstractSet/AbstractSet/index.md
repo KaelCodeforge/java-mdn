@@ -5,11 +5,13 @@ compat: java.util.AbstractSet#AbstractSet
 
 # AbstractSet(...)
 
-`AbstractSet` 的唯一构造器，声明为 `protected`，仅用于子类构造器调用（通常是隐式调用，也可以显式写 `super()`）。它本身不做任何初始化。
-
 ```java
 protected AbstractSet()
 ```
+
+## 描述
+
+`AbstractSet` 的唯一构造器，声明为 `protected`，仅用于子类构造器调用（通常是隐式调用，也可以显式写 `super()`）。它本身不做任何初始化。
 
 构造器是 `protected` 的，无法在类外直接 `new AbstractSet<E>()`；而且 `AbstractSet` 是抽象类，子类必须至少实现 `iterator()` 和 `size()` 才能真正实例化。子类构造器里不需要为父类准备任何状态：父类没有自己的字段，所有行为都建立在子类提供的 `iterator()`、`size()` 等方法之上。
 

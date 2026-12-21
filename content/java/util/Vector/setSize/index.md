@@ -5,11 +5,13 @@ compat: java.util.Vector#setSize
 
 # setSize()
 
-直接把向量的元素个数设置为 `newSize`。
-
 ```java
 public void setSize(int newSize)
 ```
+
+## 描述
+
+直接把向量的元素个数设置为 `newSize`。
 
 - 若 `newSize` 大于当前大小，在向量末尾补入若干个 `null` 元素。
 - 若 `newSize` 小于当前大小，丢弃下标 `newSize` 及之后的所有元素（对应槽位置空）。

@@ -5,11 +5,13 @@ compat: java.util.Date#after
 
 # after()
 
-`Date` 的 **`after(Date)`** 判断本日期是否在指定日期之后：当且仅当本 `Date` 对象所表示的瞬间**严格晚于** `when` 所表示的瞬间时返回 `true`，其余情况返回 `false`。
-
 ```java
 public boolean after(java.util.Date when)
 ```
+
+## 描述
+
+`Date` 的 **`after(Date)`** 判断本日期是否在指定日期之后：当且仅当本 `Date` 对象所表示的瞬间**严格晚于** `when` 所表示的瞬间时返回 `true`，其余情况返回 `false`。
 
 比较的是毫秒时间点，与两个对象各自的时区字段无关；两者相等时返回 `false`。
 

@@ -5,12 +5,14 @@ compat: java.util.TimeZone#getOffset
 
 # getOffset()
 
-`TimeZone` 的 **`getOffset`** 返回某一时刻该时区相对于 UTC 的偏移量（单位毫秒，加到 UTC 上得到本地时间）。如果该时刻处于夏令时，偏移量会加上夏令时的增量；否则与 {{Jref java.util.TimeZone#getRawOffset}} 相同。
-
 ```java
 public abstract int getOffset(int era, int year, int month, int day, int dayOfWeek, int milliseconds)
 public int getOffset(long date)
 ```
+
+## 描述
+
+`TimeZone` 的 **`getOffset`** 返回某一时刻该时区相对于 UTC 的偏移量（单位毫秒，加到 UTC 上得到本地时间）。如果该时刻处于夏令时，偏移量会加上夏令时的增量；否则与 {{Jref java.util.TimeZone#getRawOffset}} 相同。
 
 `getOffset(long)` 是默认实现：它用 `inDaylightTime(new Date(date))` 判断夏令时，在夏令时期间返回 `getRawOffset() + getDSTSavings()`，否则返回 `getRawOffset()`。
 

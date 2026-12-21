@@ -5,11 +5,13 @@ compat: java.util.Set#equals
 
 # equals()
 
-把指定对象与这个 set 比较是否相等。当且仅当指定对象也是一个 set、两个 set 大小相同、并且指定 set 的每个成员都包含在这个 set 中（等价地说，这个 set 的每个成员都包含在指定 set 中）时返回 `true`。这个定义保证了 `equals` 在 `Set` 接口的不同实现之间也能正确工作。
-
 ```java
 public abstract boolean equals(Object object)
 ```
+
+## 描述
+
+把指定对象与这个 set 比较是否相等。当且仅当指定对象也是一个 set、两个 set 大小相同、并且指定 set 的每个成员都包含在这个 set 中（等价地说，这个 set 的每个成员都包含在指定 set 中）时返回 `true`。这个定义保证了 `equals` 在 `Set` 接口的不同实现之间也能正确工作。
 
 两个 set 是否相等只看「有哪些元素」，不看实现类，也不看迭代顺序：`HashSet`、`LinkedHashSet`、`TreeSet` 装同样的元素时彼此相等。
 

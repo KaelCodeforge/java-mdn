@@ -5,11 +5,13 @@ compat: java.util.PropertyPermission#PropertyPermission
 
 # PropertyPermission(...)
 
-`PropertyPermission(...)` 构造器创建一个系统属性权限：`name` 指定系统属性的名字（可以带 `*` 通配符），`actions` 指定授予的 `read`、`write` 动作。
-
 ```java
 public PropertyPermission(String name, String actions)
 ```
+
+## 描述
+
+`PropertyPermission(...)` 构造器创建一个系统属性权限：`name` 指定系统属性的名字（可以带 `*` 通配符），`actions` 指定授予的 `read`、`write` 动作。
 
 ## 参数
 

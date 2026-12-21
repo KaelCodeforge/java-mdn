@@ -5,11 +5,13 @@ compat: java.lang.TypeNotPresentException#TypeNotPresentException
 
 # TypeNotPresentException(...)
 
-为指定名字的缺失类型构造异常对象，并附带系统尝试加载该类型时抛出的原因。异常消息固定拼成 `Type <typeName> not present`。
-
 ```java
 public TypeNotPresentException(String typeName, Throwable cause)
 ```
+
+## 描述
+
+为指定名字的缺失类型构造异常对象，并附带系统尝试加载该类型时抛出的原因。异常消息固定拼成 `Type <typeName> not present`。
 
 ## 参数
 

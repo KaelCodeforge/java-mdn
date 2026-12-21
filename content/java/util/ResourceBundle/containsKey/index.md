@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#containsKey
 
 # containsKey()
 
-`ResourceBundle` 的 **`containsKey`** 方法判断给定的键是否存在于**本资源包或它的父包**中。它只看键是否存在，不会像 {{Jref java.util.ResourceBundle#getObject}} 那样把值取出来，也不会因为值找不到而抛 `MissingResourceException`。
-
 ```java
 public boolean containsKey(String key)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`containsKey`** 方法判断给定的键是否存在于**本资源包或它的父包**中。它只看键是否存在，不会像 {{Jref java.util.ResourceBundle#getObject}} 那样把值取出来，也不会因为值找不到而抛 `MissingResourceException`。
 
 ## 参数
 

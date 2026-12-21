@@ -5,11 +5,13 @@ compat: java.util.Calendar#add
 
 # add()
 
-按当前日历的规则，给指定日历字段增加或减去一段时间的数量。`amount` 可以为负数，表示减去；方法会按字段间的约束联动调整更大或更小的字段，使结果仍是一个合法日期。例如从当前时间减去 5 天可以调用 `add(Calendar.DAY_OF_MONTH, -5)`。本方法是抽象方法，由具体日历子类（如 `GregorianCalendar`）实现。
-
 ```java
 public abstract void add(int field, int amount)
 ```
+
+## 描述
+
+按当前日历的规则，给指定日历字段增加或减去一段时间的数量。`amount` 可以为负数，表示减去；方法会按字段间的约束联动调整更大或更小的字段，使结果仍是一个合法日期。例如从当前时间减去 5 天可以调用 `add(Calendar.DAY_OF_MONTH, -5)`。本方法是抽象方法，由具体日历子类（如 `GregorianCalendar`）实现。
 
 ## 参数
 

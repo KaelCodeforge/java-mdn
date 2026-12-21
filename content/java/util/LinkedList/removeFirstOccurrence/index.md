@@ -5,11 +5,13 @@ compat: java.util.LinkedList#removeFirstOccurrence
 
 # removeFirstOccurrence()
 
-删除指定元素在列表中的**第一次**出现（按从头到尾的顺序查找）。如果列表不包含该元素，列表保持不变。
-
 ```java
 public boolean removeFirstOccurrence(Object object)
 ```
+
+## 描述
+
+删除指定元素在列表中的**第一次**出现（按从头到尾的顺序查找）。如果列表不包含该元素，列表保持不变。
 
 它是 `Deque` 接口定义的按值删除方法，在 `LinkedList` 中等价于 `remove(object)`：按 `equals` 比较，参数为 `null` 时匹配列表里的 `null` 元素。它与 `removeLastOccurrence` 相对，后者删的是最后一次出现。
 

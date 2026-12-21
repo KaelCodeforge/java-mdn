@@ -5,11 +5,13 @@ compat: java.util.ServiceLoader#toString
 
 # toString()
 
-`toString` 返回一个描述这个服务加载器所对应服务的字符串。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`toString` 返回一个描述这个服务加载器所对应服务的字符串。
 
 ## 返回值
 

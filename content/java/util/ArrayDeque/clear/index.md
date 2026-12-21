@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#clear
 
 # clear()
 
-`ArrayDeque` 的 **`clear`** 移除双端队列中的所有元素，调用返回后队列为空（`isEmpty()` 为 `true`、`size()` 为 0）。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`clear`** 移除双端队列中的所有元素，调用返回后队列为空（`isEmpty()` 为 `true`、`size()` 为 0）。
 
 实现上会把内部数组的槽位逐个置空，便于垃圾回收，并把头尾下标复位；清空后的队列可以继续正常使用。
 

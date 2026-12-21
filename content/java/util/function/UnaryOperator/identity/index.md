@@ -5,19 +5,21 @@ compat: java.util.function.UnaryOperator#identity
 
 # identity()
 
-返回一个恒等的一元操作符：对任何输入都原样返回该输入。
-
 ```java
 public static UnaryOperator<T> identity()
 ```
 
-## 返回值
+## 描述
 
-返回一个 `UnaryOperator<T>`，对任意输入 `t` 都有 `identity().apply(t) == t`：不转换、不复制，返回的是**同一个对象引用**；`null` 同样原样返回，不抛异常。
+返回一个恒等的一元操作符：对任何输入都原样返回该输入，不转换、不复制，返回的是**同一个对象引用**；`null` 同样原样返回，不抛异常。
 
 它等价于 lambda `t -> t`，但语义更明确，在 `replaceAll`、`computeIfPresent` 等接收 `UnaryOperator` 的 API 里可以作为“不做任何改变”的默认值或占位操作符。每次调用都会返回一个恒等操作符，不要依赖两次调用得到同一个对象实例。
 
 方法上的类型参数 `T` 是输入与输出的类型，调用时由目标类型推断，也可以在需要时显式写出，例如 `UnaryOperator.<String>identity()`。
+
+## 返回值
+
+返回一个 `UnaryOperator<T>`，对任意输入 `t` 都有 `identity().apply(t) == t`（返回同一个对象引用，`null` 同样原样返回）。
 
 ## 示例
 

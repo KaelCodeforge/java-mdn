@@ -5,11 +5,13 @@ compat: java.lang.Character#SIZE
 
 # SIZE
 
-`Character` 的 **`SIZE`** 常量是 `char` 值按无符号二进制表示时所使用的位数，固定为 `16`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Character` 的 **`SIZE`** 常量是 `char` 值按无符号二进制表示时所使用的位数，固定为 `16`。
 
 ## 字段值
 

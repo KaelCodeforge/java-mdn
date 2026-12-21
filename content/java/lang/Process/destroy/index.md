@@ -5,11 +5,13 @@ compat: java.lang.Process#destroy
 
 # destroy()
 
-杀死子进程。由这个 `Process` 对象代表的子进程是否被强制终止，取决于具体实现。
-
 ```java
 public abstract void destroy()
 ```
+
+## 描述
+
+杀死子进程。由这个 `Process` 对象代表的子进程是否被强制终止，取决于具体实现。
 
 这是一个抽象方法，由平台相关的子类实现。通常它向子进程发送终止请求（Unix 上是终止信号），子进程是否响应、是否立即结束都没有保证；如果需要确保进程被迫退出，用 `destroyForcibly()`；需要确认进程已经结束，用 `waitFor()` 或 `isAlive()`。
 

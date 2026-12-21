@@ -5,11 +5,13 @@ compat: java.util.Date#hashCode
 
 # hashCode()
 
-`Date` 的 **`hashCode()`** 返回本对象的哈希码。结果是 `getTime()` 返回的 `long` 值两半的按位异或：`(int)(this.getTime() ^ (this.getTime() >>> 32))`。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`Date` 的 **`hashCode()`** 返回本对象的哈希码。结果是 `getTime()` 返回的 `long` 值两半的按位异或：`(int)(this.getTime() ^ (this.getTime() >>> 32))`。
 
 ## 返回值
 

@@ -5,12 +5,14 @@ compat: java.util.BitSet#flip
 
 # flip()
 
-`BitSet` 的 **`flip`** 把指定位置的位取反：原来是 `true` 变 `false`，原来是 `false`（包括尚未分配、视为 `false` 的位）变 `true`。共有两个重载：单个位与一个区间。
-
 ```java
 public void flip(int bitIndex)
 public void flip(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`flip`** 把指定位置的位取反：原来是 `true` 变 `false`，原来是 `false`（包括尚未分配、视为 `false` 的位）变 `true`。共有两个重载：单个位与一个区间。
 
 - **`flip(int bitIndex)`**：把下标为 `bitIndex` 的位设为它当前值的补。
 - **`flip(int fromIndex, int toIndex)`**：把 `fromIndex`（含）到 `toIndex`（不含）之间的每一位都取反。区间为空（`fromIndex == toIndex`）时什么也不做。

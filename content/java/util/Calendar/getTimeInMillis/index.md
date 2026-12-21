@@ -5,11 +5,13 @@ compat: java.util.Calendar#getTimeInMillis
 
 # getTimeInMillis()
 
-以毫秒为单位返回本 `Calendar` 的时间值，即自 Epoch（1970-01-01T00:00:00Z）起的 UTC 毫秒偏移量。如果字段值尚未转换为时间值，调用本方法会先完成计算。它是获取时间值的原始形式，不创建 `Date` 对象；需要 `Date` 时见 {{Jref java.util.Calendar#getTime}}。
-
 ```java
 public long getTimeInMillis()
 ```
+
+## 描述
+
+以毫秒为单位返回本 `Calendar` 的时间值，即自 Epoch（1970-01-01T00:00:00Z）起的 UTC 毫秒偏移量。如果字段值尚未转换为时间值，调用本方法会先完成计算。它是获取时间值的原始形式，不创建 `Date` 对象；需要 `Date` 时见 {{Jref java.util.Calendar#getTime}}。
 
 ## 返回值
 

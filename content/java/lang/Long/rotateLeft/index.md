@@ -5,11 +5,20 @@ compat: java.lang.Long#rotateLeft
 
 # rotateLeft()
 
-返回把指定 `long` 的二进制补码表示循环左移指定位数后得到的值。从左边（高位）移出去的位会从右边（低位）重新进来，不丢位，与普通 `<<` 不同。
-
 ```java
 public static long rotateLeft(long value, int distance)
 ```
+
+## 描述
+
+返回把指定 `long` 的二进制补码表示循环左移指定位数后得到的值。从左边（高位）移出去的位会从右边（低位）重新进来，不丢位，与普通 `<<` 不同。
+
+几条等价关系：
+
+- 负距离的左移等价于右移：`rotateLeft(value, -distance) == rotateRight(value, distance)`。
+- 旋转 64 的任何整数倍都是原地不动，因此只用到 `distance` 的低 6 位，即使 `distance` 是负数也成立：`rotateLeft(value, distance) == rotateLeft(value, distance & 0x3F)`。
+
+没有异常，距离超出 0 到 63 也不会报错，而是按上述取模规则处理。
 
 ## 参数
 
@@ -22,12 +31,7 @@ public static long rotateLeft(long value, int distance)
 
 ## 返回值
 
-返回循环左移后的 `long`。几条等价关系：
-
-- 负距离的左移等价于右移：`rotateLeft(value, -distance) == rotateRight(value, distance)`。
-- 旋转 64 的任何整数倍都是原地不动，因此只用到 `distance` 的低 6 位，即使 `distance` 是负数也成立：`rotateLeft(value, distance) == rotateLeft(value, distance & 0x3F)`。
-
-没有异常，距离超出 0 到 63 也不会报错，而是按上述取模规则处理。
+返回循环左移后的 `long`；只用到 `distance` 的低 6 位，负距离等价于反向旋转。
 
 ## 示例
 

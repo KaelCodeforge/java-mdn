@@ -5,11 +5,13 @@ compat: java.util.Optional#ofNullable
 
 # ofNullable()
 
-`Optional` 的静态方法 **`ofNullable`** 在值为非 `null` 时返回描述该值的 `Optional`，为 `null` 时返回空的 `Optional`。
-
 ```java
 public static Optional<T> ofNullable(T value)
 ```
+
+## 描述
+
+`Optional` 的静态方法 **`ofNullable`** 在值为非 `null` 时返回描述该值的 `Optional`，为 `null` 时返回空的 `Optional`。
 
 它是 {{Jref java.util.Optional#of}} 的安全版本：接受可能为 `null` 的输入，把 `null` 统一转成「没有值」，不会抛异常。适合包装外部传入、可能缺失的参数或返回值。
 

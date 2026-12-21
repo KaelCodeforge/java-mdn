@@ -5,11 +5,13 @@ compat: java.util.Spliterator#getExactSizeIfKnown
 
 # getExactSizeIfKnown()
 
-`Spliterator` 的 **`getExactSizeIfKnown`** 是一个便捷方法：如果这个 Spliterator 报告了 {{Jref java.util.Spliterator#SIZED}}，就返回 `estimateSize()` 的结果；否则返回 `-1`。
-
 ```java
 public long getExactSizeIfKnown()
 ```
+
+## 描述
+
+`Spliterator` 的 **`getExactSizeIfKnown`** 是一个便捷方法：如果这个 Spliterator 报告了 {{Jref java.util.Spliterator#SIZED}}，就返回 `estimateSize()` 的结果；否则返回 `-1`。
 
 默认实现就是 `(characteristics() & SIZED) == 0 ? -1L : estimateSize()`。它让调用方用一个方法就能判断“大小是否已知”，而不必先查特征位再决定要不要调用 `estimateSize()`。注意返回值 `-1` 只表示**大小未知**，并不代表元素个数为负；未知大小也不等于无限，实际可能仍有有限个元素，例如 `Spliterators.spliteratorUnknownSize` 创建出来的 Spliterator。
 

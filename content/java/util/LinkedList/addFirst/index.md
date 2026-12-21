@@ -5,11 +5,13 @@ compat: java.util.LinkedList#addFirst
 
 # addFirst()
 
-`LinkedList.addFirst` 把指定元素插入链表开头，成为新的第一个元素。它是 `Deque` 接口的尾部插入方法之一，与 `offerFirst` 不同，它没有失败返回值，而是在无法添加时抛异常；对 `LinkedList` 来说元素总能加入，因此总是正常返回。
-
 ```java
 public void addFirst(E element)
 ```
+
+## 描述
+
+`LinkedList.addFirst` 把指定元素插入链表开头，成为新的第一个元素。它是 `Deque` 接口的尾部插入方法之一，与 `offerFirst` 不同，它没有失败返回值，而是在无法添加时抛异常；对 `LinkedList` 来说元素总能加入，因此总是正常返回。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#summingInt
 
 # summingInt()
 
-`Collectors` 的 **`summingInt`** 返回一个对每个输入元素应用 `int` 映射函数并求总和的收集器，结果为 `Integer`。没有元素时结果为 `0`。
-
 ```java
 public static Collector<T, ?, Integer> summingInt(java.util.function.ToIntFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`summingInt`** 返回一个对每个输入元素应用 `int` 映射函数并求总和的收集器，结果为 `Integer`。没有元素时结果为 `0`。
 
 ## 参数
 

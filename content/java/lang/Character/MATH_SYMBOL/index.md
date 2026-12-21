@@ -5,11 +5,13 @@ compat: java.lang.Character#MATH_SYMBOL
 
 # MATH_SYMBOL
 
-Unicode 通用类别 `Sm`（Math Symbol，数学符号）的类别常量。加号 `+`、等号 `=`、小于号 `<` 等用于数学表达的符号属于这一类，`Character.getType('+')` 返回这个值。
-
 ```java
 public static final byte MATH_SYMBOL
 ```
+
+## 描述
+
+Unicode 通用类别 `Sm`（Math Symbol，数学符号）的类别常量。加号 `+`、等号 `=`、小于号 `<` 等用于数学表达的符号属于这一类，`Character.getType('+')` 返回这个值。
 
 ## 字段值
 

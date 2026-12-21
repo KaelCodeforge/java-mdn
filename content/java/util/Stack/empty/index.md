@@ -5,11 +5,13 @@ compat: java.util.Stack#empty
 
 # empty()
 
-`empty()` 测试这个栈是否为空。
-
 ```java
 public boolean empty()
 ```
+
+## 描述
+
+`empty()` 测试这个栈是否为空。
 
 ## 返回值
 

@@ -5,19 +5,21 @@ compat: java.util.LinkedList#pollFirst
 
 # pollFirst()
 
-检索并移除列表的第一个元素；列表为空时返回 `null`。这是 `Deque` 接口为双端队列定义的出队方法之一，对应从队头取元素。
-
 ```java
 public E pollFirst()
 ```
 
+## 描述
+
+检索并移除列表的第一个元素；列表为空时返回 `null`。这是 `Deque` 接口为双端队列定义的出队方法之一，对应从队头取元素。
+
 `pollFirst()` 与 `poll()` 在 `LinkedList` 上的行为完全一致，都是移除并返回第一个节点；空列表时都不抛异常。想从队尾取，用 `pollLast()`。
+
+由于列表里允许出现 `null` 元素，返回值为 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 返回值
 
 返回被移除的第一个元素；列表为空时返回 `null`。
-
-列表里允许出现 `null` 元素，因此返回值是 `null` 时，需要先用 `isEmpty()` 判断究竟是空列表还是取出的元素本身是 `null`。
 
 ## 示例
 

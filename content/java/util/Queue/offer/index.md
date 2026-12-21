@@ -5,11 +5,13 @@ compat: java.util.Queue#offer
 
 # offer()
 
-`offer()` 在**不违反容量限制**的前提下立即把元素插入队列：插入成功返回 `true`，插入失败（例如有界队列已满）返回 `false`。
-
 ```java
 public abstract boolean offer(E element)
 ```
+
+## 描述
+
+`offer()` 在**不违反容量限制**的前提下立即把元素插入队列：插入成功返回 `true`，插入失败（例如有界队列已满）返回 `false`。
 
 使用容量受限的队列时，这个方法通常比 {{Jref java.util.Queue#add}} 更可取，因为 `add` 只能通过抛出异常来表示插入失败。在大多数没有容量限制的实现中，`offer` 不会失败。
 

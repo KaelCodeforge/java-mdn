@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkSetFactory
 
 # checkSetFactory()
 
-`SecurityManager` 的 **`checkSetFactory()`** 检查调用线程是否有权设置 `ServerSocket` / `Socket` 使用的套接字工厂，或 `URL` 使用的流处理器工厂；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("setFactory")`。
-
 ```java
 public void checkSetFactory()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkSetFactory()`** 检查调用线程是否有权设置 `ServerSocket` / `Socket` 使用的套接字工厂，或 `URL` 使用的流处理器工厂；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("setFactory")`。
 
 ## 返回值
 

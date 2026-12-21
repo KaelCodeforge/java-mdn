@@ -5,11 +5,13 @@ compat: java.util.Map#merge
 
 # merge()
 
-`Map` 的 **`merge`** 把一个非 `null` 的新值并入指定键已有的值：键没有映射（或映射到 `null`）时直接放入新值；已有映射时用重映射函数把旧值和新值合并，结果为 `null` 则删除该键的映射。
-
 ```java
 public V merge(K key, V value, java.util.function.BiFunction<? super V, ? super V, ? extends V> remappingFunction)
 ```
+
+## 描述
+
+`Map` 的 **`merge`** 把一个非 `null` 的新值并入指定键已有的值：键没有映射（或映射到 `null`）时直接放入新值；已有映射时用重映射函数把旧值和新值合并，结果为 `null` 则删除该键的映射。
 
 它在需要把多个映射值合并到同一个键时很有用。例如把字符串 `msg` 追加到已有值后面：
 

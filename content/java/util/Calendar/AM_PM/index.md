@@ -5,11 +5,13 @@ compat: java.util.Calendar#AM_PM
 
 # AM_PM
 
-用于 `get` 和 `set` 的字段编号，表示 `HOUR` 是在正午之前还是之后。例如下午 10:04:15.250 的 `AM_PM` 是 `PM`。
-
 ```java
 public static final int AM_PM
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示 `HOUR` 是在正午之前还是之后。例如下午 10:04:15.250 的 `AM_PM` 是 `PM`。
 
 ## 字段值
 

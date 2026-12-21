@@ -5,11 +5,13 @@ compat: java.util.MissingFormatArgumentException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：把缺失参数的格式说明符按 `Format specifier '<说明符>'` 的格式拼成一个字符串。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：把缺失参数的格式说明符按 `Format specifier '<说明符>'` 的格式拼成一个字符串。
 
 实现等价于 `"Format specifier '" + s + "'"`，其中 `s` 是构造时传入并由 `getFormatSpecifier()` 返回的说明符。
 

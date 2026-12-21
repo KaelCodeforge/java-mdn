@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#remove
 
 # remove()
 
-如果存在指定键的映射，就**删除这条映射**并返回它原来的值。`AbstractMap` 的默认实现先遍历 `entrySet()` 找到对应条目，记下它的值，再调用迭代器的 `remove()` 把它从 map 中删掉；时间复杂度是 O(n)。
-
 ```java
 public V remove(Object key)
 ```
+
+## 描述
+
+如果存在指定键的映射，就**删除这条映射**并返回它原来的值。`AbstractMap` 的默认实现先遍历 `entrySet()` 找到对应条目，记下它的值，再调用迭代器的 `remove()` 把它从 map 中删掉；时间复杂度是 O(n)。
 
 默认实现要求 `entrySet()` 返回的迭代器支持 `remove()`：如果迭代器不支持删除，且 map 中确实存在该键的映射，就会抛出 `UnsupportedOperationException`；如果键本来就不存在，不会调用 `remove()`，也就不会抛异常。
 

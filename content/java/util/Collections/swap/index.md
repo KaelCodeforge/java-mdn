@@ -5,11 +5,13 @@ compat: java.util.Collections#swap
 
 # swap()
 
-`Collections.swap` 交换指定列表中两个下标位置的元素。如果两个下标相等，调用后列表保持不变。
-
 ```java
 public static void swap(java.util.List<?> list, int index, int otherIndex)
 ```
+
+## 描述
+
+`Collections.swap` 交换指定列表中两个下标位置的元素。如果两个下标相等，调用后列表保持不变。
 
 它直接修改传入的列表，用法等价于手写一次“用临时变量交换两次 `set`”，但不需要关心元素类型（参数是 `List<?>`，不需要强转）。
 

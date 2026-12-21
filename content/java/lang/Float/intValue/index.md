@@ -5,11 +5,13 @@ compat: java.lang.Float#intValue
 
 # intValue()
 
-`Float` 的 **`intValue()`** 把包装的 `float` 值按收窄基本类型转换（narrowing primitive conversion）转成 `int` 返回。
-
 ```java
 public int intValue()
 ```
+
+## 描述
+
+`Float` 的 **`intValue()`** 把包装的 `float` 值按收窄基本类型转换（narrowing primitive conversion）转成 `int`。转换过程不会抛出异常，结果始终是一个普通的 `int`。
 
 ## 返回值
 
@@ -17,9 +19,7 @@ public int intValue()
 
 - `NaN` 转成 `0`；
 - 数值超出 `int` 范围（包括正、负无穷大）时饱和到 `Integer.MAX_VALUE` 或 `Integer.MIN_VALUE`；
-- 其余情况向零截断小数部分，只保留整数部分。
-
-结果始终是一个普通的 `int`，不会抛异常；负零也转成 `0`。
+- 其余情况向零截断小数部分，只保留整数部分；负零也转成 `0`。
 
 ## 示例
 

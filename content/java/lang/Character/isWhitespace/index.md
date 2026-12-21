@@ -5,18 +5,22 @@ compat: java.lang.Character#isWhitespace
 
 # isWhitespace()
 
+```java
+public static boolean isWhitespace(char character)
+public static boolean isWhitespace(int codePoint)
+```
+
+## 描述
+
 `Character` 的 **`isWhitespace`** 按 Java 的定义判断一个字符是否为空白字符。满足以下任一条件即为 `true`：
 
 - 是 Unicode 空格字符（`SPACE_SEPARATOR`、`LINE_SEPARATOR` 或 `PARAGRAPH_SEPARATOR`），但不是不换行空格 `\u00A0`、`\u2007`、`\u202F`；
 - 是 `\t`（U+0009）、`\n`（U+000A）、U+000B、`\f`（U+000C）、`\r`（U+000D）；
 - 是 U+001C、U+001D、U+001E、U+001F 这四个控制字符。
 
-```java
-public static boolean isWhitespace(char character)
-public static boolean isWhitespace(int codePoint)
-```
+`char` 重载无法处理增补字符，要判断全部 Unicode 字符请用 `int` 重载。两个重载都不抛异常。
 
-`char` 重载无法处理增补字符，要判断全部 Unicode 字符请用 `int` 重载。
+注意它和 {{Jref java.lang.Character#isSpaceChar}} 的口径不同：`isSpaceChar` 只认 Unicode 空格类字符，不把 `\t`、`\n` 算进去；而本方法又把不换行空格排除在外。
 
 ## 参数
 
@@ -29,11 +33,7 @@ public static boolean isWhitespace(int codePoint)
 
 ## 返回值
 
-是 Java 空白字符时返回 `true`，否则返回 `false`。两个重载都不抛异常。
-
-注意它和 {{Jref java.lang.Character#isSpaceChar}} 的口径不同：`isSpaceChar` 只认 Unicode 空格类字符，不把 `\t`、`\n` 算进去；而本方法又把不换行空格排除在外。
-
-## 示例
+是 Java 空白字符时返回 `true`，否则返回 `false`。
 
 ## 示例
 

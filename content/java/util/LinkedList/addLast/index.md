@@ -5,11 +5,13 @@ compat: java.util.LinkedList#addLast
 
 # addLast()
 
-`LinkedList.addLast` 把指定元素追加到链表末尾，成为新的最后一个元素。它等价于 `add(E)`，同样是 `Deque` 接口的尾部添加方法：没有布尔返回值，无法添加时本应抛异常，而 `LinkedList` 允许重复元素和 `null`，所以总能加入。
-
 ```java
 public void addLast(E element)
 ```
+
+## 描述
+
+`LinkedList.addLast` 把指定元素追加到链表末尾，成为新的最后一个元素。它等价于 `add(E)`，同样是 `Deque` 接口的尾部添加方法：没有布尔返回值，无法添加时本应抛异常，而 `LinkedList` 允许重复元素和 `null`，所以总能加入。
 
 ## 参数
 

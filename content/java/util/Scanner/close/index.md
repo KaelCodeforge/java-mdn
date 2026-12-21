@@ -5,11 +5,13 @@ compat: java.util.Scanner#close
 
 # close()
 
-`Scanner` 的 **`close`** 关闭这个扫描器；如果它底层的可读来源同时实现了 `Closeable`，会一并调用该来源的 `close`。
-
 ```java
 public void close()
 ```
+
+## 描述
+
+`Scanner` 的 **`close`** 关闭这个扫描器；如果它底层的可读来源同时实现了 `Closeable`，会一并调用该来源的 `close`。
 
 如果扫描器已经关闭，再次调用没有任何效果。关闭之后不能再执行查找或扫描操作，否则会抛出 `IllegalStateException`。关闭时底层来源关闭失败产生的 `IOException` 会被记录下来，可通过 `ioException()` 查询。
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#contains
 
 # contains()
 
-判断集合是否包含指定元素。`AbstractCollection` 的默认实现遍历本集合，把每个元素依次与指定元素比较是否相等。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+判断集合是否包含指定元素。`AbstractCollection` 的默认实现遍历本集合，把每个元素依次与指定元素比较是否相等。
 
 默认实现按集合的约定判断：存在元素 `e` 使得 `object == null ? e == null : object.equals(e)` 即算包含。实现上对 `null` 做了特判：`object` 为 `null` 时用 `==` 比较元素，其余情况调用 `object.equals(it.next())`。所以元素里允许有 `null` 的集合，`contains(null)` 也能正确判断。
 

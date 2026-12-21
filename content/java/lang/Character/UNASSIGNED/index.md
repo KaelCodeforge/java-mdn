@@ -5,11 +5,13 @@ compat: java.lang.Character#UNASSIGNED
 
 # UNASSIGNED
 
-`Character` 的 **`UNASSIGNED`** 是 `byte` 常量，对应 Unicode 通用类别 `Cn`，表示当前 Unicode 版本里尚未分配字符的码点。`getType` 遇到未分配的码点就返回这个值。
-
 ```java
 public static final byte UNASSIGNED
 ```
+
+## 描述
+
+`Character` 的 **`UNASSIGNED`** 是 `byte` 常量，对应 Unicode 通用类别 `Cn`，表示当前 Unicode 版本里尚未分配字符的码点。`getType` 遇到未分配的码点就返回这个值。
 
 ## 字段值
 

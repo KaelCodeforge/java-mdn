@@ -5,11 +5,13 @@ compat: java.util.Spliterator#forEachRemaining
 
 # forEachRemaining()
 
-`Spliterator` 的 **`forEachRemaining`** 在当前线程里按顺序对每个剩余元素执行给定的 `action`，直到全部元素处理完，或者 `action` 抛出异常为止。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，动作按相遇顺序执行；`action` 抛出的异常会原样传给调用方。
-
 ```java
 public void forEachRemaining(java.util.function.Consumer<? super T> action)
 ```
+
+## 描述
+
+`Spliterator` 的 **`forEachRemaining`** 在当前线程里按顺序对每个剩余元素执行给定的 `action`，直到全部元素处理完，或者 `action` 抛出异常为止。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，动作按相遇顺序执行；`action` 抛出的异常会原样传给调用方。
 
 它在语义上等价于循环调用 `tryAdvance`，但批量实现通常能省去逐元素的调用与检查，所以默认实现之外的具体实现大多会重写它。调用完成后这个 Spliterator 已被耗尽，再次调用不会重复产生元素。
 

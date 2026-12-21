@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedNavigableMap
 
 # synchronizedNavigableMap()
 
-`Collections.synchronizedNavigableMap` 返回一个由指定可导航映射支持的**同步（线程安全）可导航映射**视图。为了保证金访问是串行的，对底层可导航映射的**所有**访问都必须通过返回的映射（或它的视图）进行。
-
 ```java
 public static NavigableMap<K, V> synchronizedNavigableMap(java.util.NavigableMap<K, V> map)
 ```
+
+## 描述
+
+`Collections.synchronizedNavigableMap` 返回一个由指定可导航映射支持的**同步（线程安全）可导航映射**视图。为了保证金访问是串行的，对底层可导航映射的**所有**访问都必须通过返回的映射（或它的视图）进行。
 
 它保留 `NavigableMap` 的导航方法（`lowerEntry`、`floorEntry`、`ceilingEntry`、`higherEntry`、`descendingMap` 等）以及 `firstEntry`、`lastEntry` 等有序映射方法，并给每次访问加上同一把锁。
 

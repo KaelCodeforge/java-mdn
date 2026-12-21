@@ -5,11 +5,13 @@ compat: java.util.OptionalDouble#orElseThrow
 
 # orElseThrow()
 
-`OptionalDouble` 的 **`orElseThrow`** 在有值时返回保存的值，空实例则抛出由 `exceptionSupplier` 创建的异常。异常的类型由调用方决定，而不是像 `getAsDouble()` 那样固定抛 `NoSuchElementException`。
-
 ```java
 public double orElseThrow(java.util.function.Supplier<X> exceptionSupplier)
 ```
+
+## 描述
+
+`OptionalDouble` 的 **`orElseThrow`** 在有值时返回保存的值，空实例则抛出由 `exceptionSupplier` 创建的异常。异常的类型由调用方决定，而不是像 `getAsDouble()` 那样固定抛 `NoSuchElementException`。
 
 类型参数 `X` 指定要抛出的异常类型，它是 `Throwable` 的任意子类（受检、非受检都可以），签名里的 `throws X` 会把该异常透传给调用方。
 

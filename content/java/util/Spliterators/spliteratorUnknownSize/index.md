@@ -5,14 +5,16 @@ compat: java.util.Spliterators#spliteratorUnknownSize
 
 # spliteratorUnknownSize()
 
-`Spliterators` 的 **`spliteratorUnknownSize`** 以给定的 `Iterator`、`PrimitiveIterator.OfInt`、`OfLong` 或 `OfDouble` 为元素源创建 spliterator，但不提供初始大小估计：`estimateSize()` 返回 `Long.MAX_VALUE`。
-
 ```java
 public static Spliterator<T> spliteratorUnknownSize(java.util.Iterator<? extends T> iterator, int characteristics)
 public static Spliterator.OfDouble spliteratorUnknownSize(java.util.PrimitiveIterator.OfDouble iterator, int characteristics)
 public static Spliterator.OfInt spliteratorUnknownSize(java.util.PrimitiveIterator.OfInt iterator, int characteristics)
 public static Spliterator.OfLong spliteratorUnknownSize(java.util.PrimitiveIterator.OfLong iterator, int characteristics)
 ```
+
+## 描述
+
+`Spliterators` 的 **`spliteratorUnknownSize`** 以给定的 `Iterator`、`PrimitiveIterator.OfInt`、`OfLong` 或 `OfDouble` 为元素源创建 spliterator，但不提供初始大小估计：`estimateSize()` 返回 `Long.MAX_VALUE`。
 
 它和 `spliterator(Iterator, long, int)` 的区别只在「知不知道元素个数」：数据源大小未知或不便事先数出来时用这个。返回的 spliterator 不是延迟绑定的，继承迭代器的 fail-fast 特性，并实现 `trySplit` 以支持有限并行；传入的 `SIZED` 与 `SUBSIZED` 特征会被忽略，不会报告。
 

@@ -5,13 +5,15 @@ compat: java.util.function.DoubleFunction#apply
 
 # apply()
 
-对给定的 `double` 参数应用这个函数，返回一个类型为 `R` 的结果。
-
-`apply` 是 `DoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> "value=" + value` 就是在实现这个方法。它的形状和 `Function<Double, R>` 的 `apply` 一样，只是入参是原始类型 `double`，不需要装箱。
-
 ```java
 public abstract R apply(double value)
 ```
+
+## 描述
+
+对给定的 `double` 参数应用这个函数，返回一个类型为 `R` 的结果。
+
+`apply` 是 `DoubleFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> "value=" + value` 就是在实现这个方法。它的形状和 `Function<Double, R>` 的 `apply` 一样，只是入参是原始类型 `double`，不需要装箱。
 
 ## 参数
 

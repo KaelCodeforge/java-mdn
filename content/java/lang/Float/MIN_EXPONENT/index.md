@@ -5,11 +5,13 @@ compat: java.lang.Float#MIN_EXPONENT
 
 # MIN_EXPONENT
 
-`Float.MIN_EXPONENT` 是**规格化** `float` 值能具有的最小二进制指数，值为 `-126`，等于 `Math.getExponent(Float.MIN_NORMAL)`。
-
 ```java
 public static final int MIN_EXPONENT
 ```
+
+## 描述
+
+`Float.MIN_EXPONENT` 是**规格化** `float` 值能具有的最小二进制指数，值为 `-126`，等于 `Math.getExponent(Float.MIN_NORMAL)`。
 
 按 IEEE 754 的定义，指数位全为 0 的 `float` 是非规格化数，不被视为规格化表示；最小的规格化正数是 `2^-126`（即 `Float.MIN_NORMAL`），对应的无偏置指数就是 `-126`。更小的正数只能以非规格化形式存在，直到 `Float.MIN_VALUE`。
 

@@ -5,11 +5,13 @@ compat: java.lang.Math#PI
 
 # PI
 
-`PI` 是圆周率 π 的 `double` 常量，表示最接近 π 的那个 `double` 值，即圆周长与直径之比。
-
 ```java
 public static final double PI
 ```
+
+## 描述
+
+`PI` 是圆周率 π 的 `double` 常量，表示最接近 π 的那个 `double` 值，即圆周长与直径之比。
 
 ## 字段值
 

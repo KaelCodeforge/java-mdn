@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#iterate
 
 # iterate()
 
-`IntStream` 的静态方法 **`iterate`** 返回一个无限的顺序有序 `IntStream`：对初始元素 `seed` 反复应用函数 `function`，得到 `seed`、`function(seed)`、`function(function(seed))` 等元素。
-
 ```java
 public static IntStream iterate(int seed, java.util.function.IntUnaryOperator function)
 ```
+
+## 描述
+
+`IntStream` 的静态方法 **`iterate`** 返回一个无限的顺序有序 `IntStream`：对初始元素 `seed` 反复应用函数 `function`，得到 `seed`、`function(seed)`、`function(function(seed))` 等元素。
 
 流中位置 `0` 的元素就是传入的 `seed`；对于 `n > 0`，位置 `n` 的元素是 `function` 应用到位置 `n - 1` 的元素上的结果。
 

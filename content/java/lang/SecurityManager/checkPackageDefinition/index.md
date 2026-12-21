@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkPackageDefinition
 
 # checkPackageDefinition()
 
-`SecurityManager` 的 **`checkPackageDefinition(String packageName)`** 检查调用线程是否有权在指定包中定义类；没有权限时抛出 `SecurityException`。某些类加载器的 `loadClass` 方法会调用它。
-
 ```java
 public void checkPackageDefinition(String packageName)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkPackageDefinition(String packageName)`** 检查调用线程是否有权在指定包中定义类；没有权限时抛出 `SecurityException`。某些类加载器的 `loadClass` 方法会调用它。
 
 ## 参数
 

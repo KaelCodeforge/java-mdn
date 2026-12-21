@@ -5,14 +5,27 @@ compat: java.util.TreeSet#constructors
 
 # TreeSet(...)
 
-`TreeSet` 有四个构造器，决定集合里元素的**排序依据**和**初始内容**：可以按元素的自然顺序（`Comparable`）排序，也可以传入自己的 `Comparator`；可以用空集合起步，也可以从 `Collection` 或已有的 `SortedSet` 复制元素。
-
 ```java
 public TreeSet()
 public TreeSet(java.util.Collection<? extends E> collection)
 public TreeSet(java.util.Comparator<? super E> comparator)
 public TreeSet(java.util.SortedSet<E> set)
 ```
+
+## 描述
+
+`TreeSet` 有四个构造器，决定集合里元素的**排序依据**和**初始内容**：可以按元素的自然顺序（`Comparable`）排序，也可以传入自己的 `Comparator`；可以用空集合起步，也可以从 `Collection` 或已有的 `SortedSet` 复制元素。
+
+### 四个重载的区别
+
+| 构造器 | 初始内容 | 排序方式 |
+|---|---|---|
+| `TreeSet()` | 空 | 元素自然顺序（`Comparable`） |
+| `TreeSet(Collection)` | 传入集合的全部元素（重复的只保留一个） | 元素自然顺序 |
+| `TreeSet(Comparator)` | 空 | 传入的比较器；为 `null` 时用自然顺序 |
+| `TreeSet(SortedSet)` | 传入有序集合的全部元素 | 沿用传入集合的比较器 |
+
+使用自然顺序时，所有插入的元素都必须实现 `Comparable` 且彼此可比较；使用比较器时，所有元素都必须能被该比较器比较。违反约束时，插入操作（构造时则是从集合复制元素的过程）会抛 `ClassCastException`。
 
 ## 参数
 
@@ -24,17 +37,6 @@ public TreeSet(java.util.SortedSet<E> set)
 <dt><code>set</code></dt>
 <dd>其元素将组成新集合的有序集合；新集合沿用它的比较器和顺序。</dd>
 </dl>
-
-## 四个重载的区别
-
-| 构造器 | 初始内容 | 排序方式 |
-|---|---|---|
-| `TreeSet()` | 空 | 元素自然顺序（`Comparable`） |
-| `TreeSet(Collection)` | 传入集合的全部元素（重复的只保留一个） | 元素自然顺序 |
-| `TreeSet(Comparator)` | 空 | 传入的比较器；为 `null` 时用自然顺序 |
-| `TreeSet(SortedSet)` | 传入有序集合的全部元素 | 沿用传入集合的比较器 |
-
-使用自然顺序时，所有插入的元素都必须实现 `Comparable` 且彼此可比较；使用比较器时，所有元素都必须能被该比较器比较。违反约束时，插入操作（构造时则是从集合复制元素的过程）会抛 `ClassCastException`。
 
 ## 返回值
 

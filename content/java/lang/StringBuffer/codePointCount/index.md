@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#codePointCount
 
 # codePointCount()
 
-`StringBuffer` 的 **`codePointCount`** 返回指定文本范围内 Unicode 码点的个数。文本范围从 `beginIndex` 开始，到下标 `endIndex - 1` 的 `char` 结束，即以 `char` 计的长度是 `endIndex - beginIndex`。
-
 ```java
 public int codePointCount(int beginIndex, int endIndex)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`codePointCount`** 返回指定文本范围内 Unicode 码点的个数。文本范围从 `beginIndex` 开始，到下标 `endIndex - 1` 的 `char` 结束，即以 `char` 计的长度是 `endIndex - beginIndex`。
 
 范围里的未配对代理（unpaired surrogate）各自算作一个码点；配成对的代理对（增补字符）算作一个码点。因此对含 emoji 等增补字符的序列，`codePointCount` 的结果可能小于 `endIndex - beginIndex`。
 

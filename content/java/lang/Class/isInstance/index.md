@@ -5,11 +5,13 @@ compat: java.lang.Class#isInstance
 
 # isInstance()
 
-`Class` 的 `isInstance` 是 `instanceof` 运算符的动态版本：判断传入的对象是否可以安全地转型为当前 `Class` 所代表的引用类型。传入 `null` 一律返回 `false`；当前 `Class` 代表基本类型时也一律返回 `false`。
-
 ```java
 public boolean isInstance(Object object)
 ```
+
+## 描述
+
+`Class` 的 `isInstance` 是 `instanceof` 运算符的动态版本：判断传入的对象是否可以安全地转型为当前 `Class` 所代表的引用类型。传入 `null` 一律返回 `false`；当前 `Class` 代表基本类型时也一律返回 `false`。
 
 ## 参数
 

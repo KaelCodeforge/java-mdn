@@ -5,12 +5,14 @@ compat: java.util.Calendar#constructors
 
 # Calendar(...)
 
-`Calendar` 的两个受保护构造器，供子类初始化日历状态：一个使用默认时区和默认的 `FORMAT` 语言区域，另一个接受指定的时区和语言区域。普通调用方用静态工厂 `getInstance` 获取实例，不能直接 `new Calendar(...)`。
-
 ```java
 protected Calendar()
 protected Calendar(java.util.TimeZone zone, java.util.Locale locale)
 ```
+
+## 描述
+
+`Calendar` 的两个受保护构造器，供子类初始化日历状态：一个使用默认时区和默认的 `FORMAT` 语言区域，另一个接受指定的时区和语言区域。普通调用方用静态工厂 `getInstance` 获取实例，不能直接 `new Calendar(...)`。
 
 构造器只分配字段数组、记录时区并根据 `locale` 读入周定义数据；具体的日期计算规则由子类实现。两个构造器都是 `protected`，只能由子类的构造器通过 `super(...)` 调用。`locale` 为 `null` 时构造过程会抛 `NullPointerException`。
 

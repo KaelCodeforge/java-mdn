@@ -5,12 +5,14 @@ compat: java.util.stream.DoubleStream#reduce
 
 # reduce()
 
-`DoubleStream` 的 **`reduce`** 对流的元素执行规约，用结合性的累加函数把元素合并成一个结果；提供了带初始值和无初始值两种形式。
-
 ```java
 public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator operation)
 public abstract double reduce(double identity, java.util.function.DoubleBinaryOperator operation)
 ```
+
+## 描述
+
+`DoubleStream` 的 **`reduce`** 对流的元素执行规约，用结合性的累加函数把元素合并成一个结果；提供了带初始值和无初始值两种形式。
 
 这是**终止操作**（terminal operation），不要求顺序执行。两种形式各有用途：
 

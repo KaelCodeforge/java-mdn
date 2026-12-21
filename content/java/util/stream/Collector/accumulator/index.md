@@ -5,11 +5,13 @@ compat: java.util.stream.Collector#accumulator
 
 # accumulator()
 
-返回一个函数：它把一个输入元素折叠（并入）到一个可变结果容器中。
-
 ```java
 public abstract BiConsumer<A, T> accumulator()
 ```
+
+## 描述
+
+返回一个函数：它把一个输入元素折叠（并入）到一个可变结果容器中。
 
 ## 返回值
 

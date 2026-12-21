@@ -5,11 +5,13 @@ compat: java.util.AbstractList#modCount
 
 # modCount
 
-`modCount` 记录此列表被**结构性修改**的次数。结构性修改是指改变列表大小，或者以其他方式扰动列表、使正在进行的迭代可能产生错误结果的操作。`iterator()` 和 `listIterator()` 返回的迭代器用它实现 fail-fast：迭代器创建时记下当时的 `modCount` 作为期望值，此后在 `next`、`remove`、`previous`、`set`、`add` 操作中若发现实际值与期望值不同，就抛 `ConcurrentModificationException`。
-
 ```java
 protected int modCount
 ```
+
+## 描述
+
+`modCount` 记录此列表被**结构性修改**的次数。结构性修改是指改变列表大小，或者以其他方式扰动列表、使正在进行的迭代可能产生错误结果的操作。`iterator()` 和 `listIterator()` 返回的迭代器用它实现 fail-fast：迭代器创建时记下当时的 `modCount` 作为期望值，此后在 `next`、`remove`、`previous`、`set`、`add` 操作中若发现实际值与期望值不同，就抛 `ConcurrentModificationException`。
 
 ## 字段值
 

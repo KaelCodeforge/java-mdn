@@ -5,11 +5,13 @@ compat: java.util.Calendar#JANUARY
 
 # JANUARY
 
-`MONTH` 字段的取值，表示公历和儒略历的一年中的第一个月，即一月，值为 `0`。
-
 ```java
 public static final int JANUARY
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的一年中的第一个月，即一月，值为 `0`。
 
 ## 字段值
 

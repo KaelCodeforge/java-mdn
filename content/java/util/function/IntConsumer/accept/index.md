@@ -5,13 +5,15 @@ compat: java.util.function.IntConsumer#accept
 
 # accept()
 
-对给定的 `int` 执行本消费操作，不返回结果。
-
-`accept` 是 `IntConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> System.out.println(value)` 就是在实现这个方法。调用方通过它触发副作用（打印、累加、记录等），结果体现在外部状态上而不是返回值里。
-
 ```java
 public abstract void accept(int value)
 ```
+
+## 描述
+
+对给定的 `int` 执行本消费操作，不返回结果。
+
+`accept` 是 `IntConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> System.out.println(value)` 就是在实现这个方法。调用方通过它触发副作用（打印、累加、记录等），结果体现在外部状态上而不是返回值里。
 
 ## 参数
 

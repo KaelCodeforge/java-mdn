@@ -5,11 +5,13 @@ compat: java.lang.Byte#equals
 
 # equals()
 
-`Byte` 的实例方法 **`equals(Object)`** 比较当前对象与指定对象是否相等：当且仅当参数不为 `null`、是 `Byte` 对象且包装的 `byte` 值相同时返回 `true`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`equals(Object)`** 比较当前对象与指定对象是否相等：当且仅当参数不为 `null`、是 `Byte` 对象且包装的 `byte` 值相同时返回 `true`。
 
 ## 参数
 

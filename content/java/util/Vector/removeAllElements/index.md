@@ -5,11 +5,13 @@ compat: java.util.Vector#removeAllElements
 
 # removeAllElements()
 
-删除这个 `Vector` 中的所有元素，并把 `size` 置为 `0`。
-
 ```java
 public void removeAllElements()
 ```
+
+## 描述
+
+删除这个 `Vector` 中的所有元素，并把 `size` 置为 `0`。
 
 它与 `List` 的 `clear()` 方法功能相同。清空的是元素引用，底层数组容量通常保留，后续再添加元素时不必立刻扩容。
 

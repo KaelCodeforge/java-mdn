@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#add
 
 # add()
 
-`GregorianCalendar` 的 **`add`** 按照日历规则，把指定的（可正可负的）时间量加到某个日历字段上。
-
 ```java
 public void add(int field, int amount)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`add`** 按照日历规则，把指定的（可正可负的）时间量加到某个日历字段上。
 
 它遵循两条加法规则：
 

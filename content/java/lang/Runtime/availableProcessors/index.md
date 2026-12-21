@@ -5,11 +5,13 @@ compat: java.lang.Runtime#availableProcessors
 
 # availableProcessors()
 
-`Runtime` 的 **`availableProcessors()`** 返回 Java 虚拟机可用的处理器数量，常用于按硬件并行度决定线程池大小或并行任务拆分。
-
 ```java
 public int availableProcessors()
 ```
+
+## 描述
+
+`Runtime` 的 **`availableProcessors()`** 返回 Java 虚拟机可用的处理器数量，常用于按硬件并行度决定线程池大小或并行任务拆分。
 
 返回的是 JVM 认为可供使用的处理器数目（例如受容器配额或处理器亲和性影响时不一定等于机器的物理核数），**永远不会小于 1**。在一次虚拟机运行期间这个值可能变化，对处理器数量敏感的应用应该偶尔重新查询它，并相应调整资源使用。
 

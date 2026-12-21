@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#sin
 
 # sin()
 
-`StrictMath` 的 **`sin(double)`** 返回一个角的正弦值，角度以弧度为单位。
-
 ```java
 public static double sin(double value)
 ```
+
+## 描述
+
+`StrictMath` 的 **`sin(double)`** 返回一个角的正弦值，角度以弧度为单位。
 
 它按 `fdlibm` 算法计算，结果跨平台逐位一致。常见的 `90°`、`30°` 这样的角度在 `Double` 里无法精确表示，所以非平凡角度的结果通常会有末位误差；只有 `sin(0.0)`、`sin(±π/2)` 这类特殊点才有精确值。
 

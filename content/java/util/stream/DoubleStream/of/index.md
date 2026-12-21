@@ -5,14 +5,17 @@ compat: java.util.stream.DoubleStream#of
 
 # of()
 
-`DoubleStream` 的 **`of`** 是静态工厂方法，用给定的元素创建一个顺序的 `DoubleStream`：既可以传单个值，也可以传一组值（数组或可变参数）。
-
 ```java
 public static DoubleStream of(double value)
 public static DoubleStream of(double[] values)
 ```
 
-单元素重载返回只含一个元素的顺序流；数组重载返回元素依次为 `values` 的顺序有序流。
+## 描述
+
+`DoubleStream` 的 **`of`** 是静态工厂方法，用给定的元素创建一个顺序的 `DoubleStream`，共 2 个重载：
+
+- `of(double value)`：传单个值创建流。
+- `of(double[] values)`：传一组值（数组或可变参数）创建流。
 
 ## 参数
 

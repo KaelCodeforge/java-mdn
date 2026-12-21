@@ -5,11 +5,13 @@ compat: java.lang.Float#compare
 
 # compare()
 
-静态方法，比较两个 `float` 值的大小。返回整数的**符号**与 `Float.valueOf(value).compareTo(Float.valueOf(other))` 相同。
-
 ```java
 public static int compare(float value, float other)
 ```
+
+## 描述
+
+静态方法，比较两个 `float` 值的大小。返回整数的**符号**与 `Float.valueOf(value).compareTo(Float.valueOf(other))` 相同。
 
 它与直接用 `<`、`>`、`==` 比较原始 `float` 有两点不同，恰好覆盖运算符无法处理的情况：
 

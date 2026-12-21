@@ -5,13 +5,15 @@ compat: java.util.function.IntSupplier#getAsInt
 
 # getAsInt()
 
-调用供应函数，取得一个 `int` 结果。
-
-`getAsInt` 是 `IntSupplier` 唯一的抽象方法（函数式方法），写 lambda 如 `() -> 42` 就是在实现这个方法。
-
 ```java
 public abstract int getAsInt()
 ```
+
+## 描述
+
+调用供应函数，取得一个 `int` 结果。
+
+`getAsInt` 是 `IntSupplier` 唯一的抽象方法（函数式方法），写 lambda 如 `() -> 42` 就是在实现这个方法。
 
 它不接收参数。接口**不要求**多次调用返回不同的结果：每次都返回同一个常量是合法的，实现对象也可以带状态、让每次调用返回不同的值（例如递增的序列发生器）。实现里抛出的异常会原样传给调用方。
 

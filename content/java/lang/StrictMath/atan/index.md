@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#atan
 
 # atan()
 
-`StrictMath.atan` 返回一个值的反正切（arctan），结果位于 `-π/2` 到 `π/2` 之间。
-
 ```java
 public static double atan(double value)
 ```
+
+## 描述
+
+`StrictMath.atan` 返回一个值的反正切（arctan），结果位于 `-π/2` 到 `π/2` 之间。
 
 它是 {{Jref java.lang.StrictMath#tan}} 在区间 `(-π/2, π/2)` 上的反函数。只有一个参数，无法区分象限；要根据纵、横坐标的符号还原完整角度（范围 `-π` 到 `π`），用 {{Jref java.lang.StrictMath#atan2}}。
 

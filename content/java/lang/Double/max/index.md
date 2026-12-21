@@ -5,11 +5,13 @@ compat: java.lang.Double#max
 
 # max()
 
-`Double.max(double, double)` 返回两个 `double` 参数中较大的那个，行为与调用 `Math.max` 完全一致。它常用于把 `double` 上的取最大值写成方法引用（如 `Double::max`），配合 `Stream.reduce` 或 `BinaryOperator`。
-
 ```java
 public static double max(double value, double other)
 ```
+
+## 描述
+
+`Double.max(double, double)` 返回两个 `double` 参数中较大的那个，行为与调用 `Math.max` 完全一致。它常用于把 `double` 上的取最大值写成方法引用（如 `Double::max`），配合 `Stream.reduce` 或 `BinaryOperator`。
 
 它的比较规则继承了 `Math.max` 的几个边界约定：
 

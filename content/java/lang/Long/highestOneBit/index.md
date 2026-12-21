@@ -5,11 +5,13 @@ compat: java.lang.Long#highestOneBit
 
 # highestOneBit()
 
-静态工具：返回一个最多只有一个 1 的 `long`，这个 1 位于参数二进制补码表示中**最高位（最左）的那个 1** 的位置，也就是不大于参数绝对值的最大 2 的幂。参数为 0 时返回 0。
-
 ```java
 public static long highestOneBit(long value)
 ```
+
+## 描述
+
+静态工具：返回一个最多只有一个 1 的 `long`，这个 1 位于参数二进制补码表示中**最高位（最左）的那个 1** 的位置，也就是不大于参数绝对值的最大 2 的幂。参数为 0 时返回 0。
 
 ## 参数
 

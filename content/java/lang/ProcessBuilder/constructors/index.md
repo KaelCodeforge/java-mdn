@@ -5,12 +5,14 @@ compat: java.lang.ProcessBuilder#constructors
 
 # ProcessBuilder(...)
 
-用指定的操作系统程序及其参数构造一个 `ProcessBuilder`。两个重载分别接收 `List<String>` 和可变参数 `String...`（签名块里写作 `String[]`），构造时都不会检查 `command` 是否是合法的操作系统命令。
-
 ```java
 public ProcessBuilder(java.util.List<java.lang.String> command)
 public ProcessBuilder(String[] command)
 ```
+
+## 描述
+
+用指定的操作系统程序及其参数构造一个 `ProcessBuilder`。两个重载分别接收 `List<String>` 和可变参数 `String...`（签名块里写作 `String[]`），构造时都不会检查 `command` 是否是合法的操作系统命令。
 
 两个重载的差异在于列表的持有方式：`List` 构造器**不复制**传入的列表，构造之后对该列表的修改会直接反映到 builder 的状态里；`String...` 构造器是便利形式，把数组里的字符串按原顺序逐个放进 builder 自己的列表中，因此后续修改原数组不会影响 builder。
 

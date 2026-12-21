@@ -5,11 +5,13 @@ compat: java.lang.Math#acos
 
 # acos()
 
-返回参数的反余弦值（arccos），即余弦值等于该参数的角度，结果在 `0.0` 到 π 之间。
-
 ```java
 public static double acos(double value)
 ```
+
+## 描述
+
+返回参数的反余弦值（arccos），即余弦值等于该参数的角度，结果在 `0.0` 到 π 之间。
 
 ## 参数
 

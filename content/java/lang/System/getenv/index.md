@@ -5,12 +5,14 @@ compat: java.lang.System#getenv
 
 # getenv()
 
-`System` 的 **`getenv`** 读取系统环境变量，有两个重载：无参版本返回全部环境变量的不可修改映射视图，单参数版本按名字读取一个变量的值。环境变量是系统相关的外部命名值，由父进程传递给子进程。
-
 ```java
 public static Map<String, String> getenv()
 public static String getenv(String name)
 ```
+
+## 描述
+
+`System` 的 **`getenv`** 读取系统环境变量，有两个重载：无参版本返回全部环境变量的不可修改映射视图，单参数版本按名字读取一个变量的值。环境变量是系统相关的外部命名值，由父进程传递给子进程。
 
 **无参重载**返回当前系统环境的不可修改字符串映射视图。如果系统不支持环境变量，返回空映射。返回的映射永远不会包含 `null` 键或值；查询 `null` 键或值会抛 `NullPointerException`，查询非 `String` 类型的键或值会抛 `ClassCastException`。返回的映射及其集合视图可能不遵守 `Object.equals` 与 `Object.hashCode` 的一般约定；该映射在所有平台上通常都是大小写敏感的。如果存在安全管理器，会以 `RuntimePermission("getenv.*")` 调用它的 `checkPermission` 方法，可能抛出 `SecurityException`。
 

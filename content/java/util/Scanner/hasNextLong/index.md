@@ -5,12 +5,14 @@ compat: java.util.Scanner#hasNextLong
 
 # hasNextLong()
 
-`Scanner` 的 **`hasNextLong`** 判断下一个 token 能否按 `nextLong` 的方式解释为 `long`，可以按默认进制或指定进制判断。
-
 ```java
 public boolean hasNextLong()
 public boolean hasNextLong(int radix)
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextLong`** 判断下一个 token 能否按 `nextLong` 的方式解释为 `long`，可以按默认进制或指定进制判断。
 
 无参版本使用扫描器的默认进制；带 `radix` 的版本用指定进制解释下一个 token。超出 `long` 范围的值也会被判为不合法。扫描器**不会前进**越过任何输入。
 

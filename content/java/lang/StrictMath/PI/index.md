@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#PI
 
 # PI
 
-`StrictMath.PI` 是圆周率 *π*（圆周长与直径之比，约 3.1415926535）最接近的 `double` 常量。
-
 ```java
 public static final double PI
 ```
+
+## 描述
+
+`StrictMath.PI` 是圆周率 *π*（圆周长与直径之比，约 3.1415926535）最接近的 `double` 常量。
 
 ## 字段值
 

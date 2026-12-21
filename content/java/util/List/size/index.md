@@ -5,17 +5,19 @@ compat: java.util.List#size
 
 # size()
 
-`List` 的 **`size()`** 返回列表中当前的元素个数。
-
 ```java
 public abstract int size()
 ```
 
+## 描述
+
+`List` 的 **`size()`** 返回列表中当前的元素个数。
+
+`size()` 是 O(1) 的；要判断列表是否为空，用 {{Jref java.util.List#isEmpty}} 更直接。注意 `size()` 会随 `add`、`remove`、`clear` 等结构修改实时变化。
+
 ## 返回值
 
 返回 `int`，即列表中的元素个数。官方规定：如果列表中的元素超过 `Integer.MAX_VALUE` 个，返回 `Integer.MAX_VALUE`（实际实现几乎不可能达到这个规模，但规范明确写了这个上限）。
-
-`size()` 是 O(1) 的；要判断列表是否为空，用 {{Jref java.util.List#isEmpty}} 更直接。注意 `size()` 会随 `add`、`remove`、`clear` 等结构修改实时变化。
 
 ## 示例
 

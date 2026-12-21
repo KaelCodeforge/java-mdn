@@ -5,17 +5,19 @@ compat: java.lang.CharSequence#length
 
 # length()
 
-返回本字符序列的长度。
-
 ```java
 public abstract int length()
 ```
 
+## 描述
+
+返回本字符序列的长度，即序列中 16 位 `char` 的个数。
+
+`length` 按 **UTF-16 代码单元**计数，而不是按字符数：一个 BMP 之外的字符（如 emoji）需要一对代理项表示，所以会占 2 个长度；下标 `0` 到 `length() - 1` 恰好是 {{Jref java.lang.CharSequence#charAt}} 的合法范围。
+
 ## 返回值
 
 返回序列中 16 位 `char` 的个数，类型为 `int`。空序列返回 `0`。
-
-length 按 **UTF-16 代码单元**计数，而不是按字符数：一个 BMP 之外的字符（如 emoji）需要一对代理项表示，所以会占 2 个长度；下标 `0` 到 `length() - 1` 恰好是 {{Jref java.lang.CharSequence#charAt}} 的合法范围。
 
 ## 示例
 

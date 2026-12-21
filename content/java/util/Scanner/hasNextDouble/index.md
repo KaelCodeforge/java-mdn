@@ -5,11 +5,13 @@ compat: java.util.Scanner#hasNextDouble
 
 # hasNextDouble()
 
-`Scanner` 的 **`hasNextDouble`** 判断下一个 token 能否按 `nextDouble` 的方式解释为 `double`。
-
 ```java
 public boolean hasNextDouble()
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextDouble`** 判断下一个 token 能否按 `nextDouble` 的方式解释为 `double`。
 
 合法的浮点值包括普通小数、科学计数法、十六进制浮点字面量以及 `NaN`、`Infinity` 等。扫描器**不会前进**越过任何输入。
 

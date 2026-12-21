@@ -5,11 +5,13 @@ compat: java.lang.Long#TYPE
 
 # TYPE
 
-`Long.TYPE` 是基本类型 `long` 自己的 `Class` 对象，等同于 `long.class`。反射里判断「参数是不是基本类型 `long`」时用它；`Long.class` 代表的则是包装类 `Long` 本身，两者不是同一个对象。
-
 ```java
 public static final Class<Long> TYPE
 ```
+
+## 描述
+
+`Long.TYPE` 是基本类型 `long` 自己的 `Class` 对象，等同于 `long.class`。反射里判断「参数是不是基本类型 `long`」时用它；`Long.class` 代表的则是包装类 `Long` 本身，两者不是同一个对象。
 
 ## 字段值
 

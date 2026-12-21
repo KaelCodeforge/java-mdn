@@ -5,11 +5,13 @@ compat: java.lang.Runtime#maxMemory
 
 # maxMemory()
 
-`Runtime` 的 **`maxMemory()`** 返回 Java 虚拟机将尝试使用的最大内存量，单位是字节。
-
 ```java
 public long maxMemory()
 ```
+
+## 描述
+
+`Runtime` 的 **`maxMemory()`** 返回 Java 虚拟机将尝试使用的最大内存量，单位是字节。
 
 如果没有固有限制，则返回 `Long.MAX_VALUE`。这个上限通常由启动参数（如最大堆大小）决定，用来判断还能给堆分配多少余量：当前已申请的总量见 {{Jref java.lang.Runtime#totalMemory}}，当前空闲量见 {{Jref java.lang.Runtime#freeMemory}}。
 

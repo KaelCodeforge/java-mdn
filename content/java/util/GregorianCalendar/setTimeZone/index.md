@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#setTimeZone
 
 # setTimeZone()
 
-`GregorianCalendar` 的 **`setTimeZone`** 设置日历使用的时区。
-
 ```java
 public void setTimeZone(java.util.TimeZone zone)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`setTimeZone`** 设置日历使用的时区。
 
 它覆写 `Calendar.setTimeZone`：除了把时区记到日历上，还会把新时区同步给 `GregorianCalendar` 内部用于日期计算的日历日期对象，确保之后 `computeFields` / `computeTime` 用的是同一个时区。
 

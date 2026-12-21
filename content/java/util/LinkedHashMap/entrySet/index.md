@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#entrySet
 
 # entrySet()
 
-`LinkedHashMap` 的 **`entrySet`** 返回这个 map 中所含映射的 `Set` 视图，集合中的每个元素都是一个 `Map.Entry<K, V>`，迭代顺序与 map 一致（插入顺序或访问顺序）。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`entrySet`** 返回这个 map 中所含映射的 `Set` 视图，集合中的每个元素都是一个 `Map.Entry<K, V>`，迭代顺序与 map 一致（插入顺序或访问顺序）。
 
 这个集合由 map 支撑，视图与 map 双向联动：map 的增删改会反映到集合里，通过集合的迭代器、`Set.remove` 或集合中条目的 `setValue` 做的修改也会写回 map。集合支持用 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll`、`clear` 删除元素（会移除 map 中对应的映射），但不支持 `add` 和 `addAll` 操作。
 

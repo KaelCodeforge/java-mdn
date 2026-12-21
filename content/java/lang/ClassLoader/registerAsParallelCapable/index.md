@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#registerAsParallelCapable
 
 # registerAsParallelCapable()
 
-`ClassLoader` 的 **`registerAsParallelCapable()`** 是供 `ClassLoader` 子类在类初始化阶段调用的受保护静态方法：把调用它的那个加载器类注册为**可并行加载（parallel capable）**。注册成功后，加载器可以并发地加载不同的类，而不必在整个加载期间持有加载器级别的锁；对于不严格遵循父委派层次结构的加载器，这一点很重要，否则加载类期间持有加载器锁可能导致死锁。
-
 ```java
 protected static boolean registerAsParallelCapable()
 ```
+
+## 描述
+
+`ClassLoader` 的 **`registerAsParallelCapable()`** 是供 `ClassLoader` 子类在类初始化阶段调用的受保护静态方法：把调用它的那个加载器类注册为**可并行加载（parallel capable）**。注册成功后，加载器可以并发地加载不同的类，而不必在整个加载期间持有加载器级别的锁；对于不严格遵循父委派层次结构的加载器，这一点很重要，否则加载类期间持有加载器锁可能导致死锁。
 
 注册针对的是**调用方类**（由虚拟机识别调用者），不是某个实例。注册成功当且仅当同时满足以下条件：
 

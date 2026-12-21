@@ -5,13 +5,17 @@ compat: java.util.ArrayList#indexOf
 
 # indexOf()
 
-`ArrayList` 的 **`indexOf`** 从头开始找某个元素第一次出现的位置，找不到返回 `-1`。
-
 ```java
 public int indexOf(Object object)
 ```
 
+## 描述
+
+`ArrayList` 的 **`indexOf`** 从头开始找某个元素第一次出现的位置，找不到返回 `-1`。
+
 它是 `contains` 的加强版：`contains(object)` 本质上就是 `indexOf(object) >= 0`。同样是 `equals` 比较、同样 `O(n)`。
+
+因为找不到时返回 `-1` 而不是抛异常，也不返回 `null`，所以判断「在不在」要写 `>= 0` 或 `!= -1`，别写成 `> 0`——元素正好在 0 号位时会出错。
 
 ## 参数
 
@@ -28,7 +32,7 @@ public int indexOf(Object object)
 | 没找到 | `-1` |
 | 找 `null` 且列表里没有 `null` | `-1` |
 
-**返回 `-1` 而不是抛异常，也不返回 `null`。** 所以判断「在不在」要写 `>= 0` 或 `!= -1`，别写成 `> 0`——元素正好在 0 号位时会出错。
+**返回 `-1` 而不是抛异常，也不返回 `null`。**
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.Scanner#nextBoolean
 
 # nextBoolean()
 
-`Scanner` 的 **`nextBoolean`** 读取下一个 token 并解析为 `boolean`：只接受大小写不敏感的 `true` 或 `false`，匹配成功后扫描位置前进到该 token 之后；token 不是合法布尔值就抛 `InputMismatchException`，并且不消耗它。
-
 ```java
 public boolean nextBoolean()
 ```
+
+## 描述
+
+`Scanner` 的 **`nextBoolean`** 读取下一个 token 并解析为 `boolean`：只接受大小写不敏感的 `true` 或 `false`，匹配成功后扫描位置前进到该 token 之后；token 不是合法布尔值就抛 `InputMismatchException`，并且不消耗它。
 
 ## 返回值
 

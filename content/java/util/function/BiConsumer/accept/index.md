@@ -5,13 +5,15 @@ compat: java.util.function.BiConsumer#accept
 
 # accept()
 
-对给定的两个参数执行本操作，没有返回值。
-
-`accept` 是 `BiConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `(key, count) -> log.add(key + ":" + count)` 就是在实现这个方法。
-
 ```java
 public abstract void accept(T value, U other)
 ```
+
+## 描述
+
+对给定的两个参数执行本操作，没有返回值。
+
+`accept` 是 `BiConsumer` 唯一的抽象方法（函数式方法），写 lambda 如 `(key, count) -> log.add(key + ":" + count)` 就是在实现这个方法。
 
 ## 参数
 

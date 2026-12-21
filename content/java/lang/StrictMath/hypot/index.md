@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#hypot
 
 # hypot()
 
-`StrictMath.hypot` 计算 `√(x² + y²)`，即直角边长度为 `x`、`y` 的斜边长度，过程中不会出现中间溢出或下溢。
-
 ```java
 public static double hypot(double value, double other)
 ```
+
+## 描述
+
+`StrictMath.hypot` 计算 `√(x² + y²)`，即直角边长度为 `x`、`y` 的斜边长度，过程中不会出现中间溢出或下溢。
 
 直接算 `sqrt(x * x + y * y)` 在很大的数上会先平方溢出成无穷，或者很小的数平方下溢成零；`hypot` 通过先按比例缩放避免了这个问题。
 

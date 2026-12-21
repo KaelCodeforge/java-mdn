@@ -5,14 +5,16 @@ compat: java.util.Spliterators#iterator
 
 # iterator()
 
-`Spliterators` 的 **`iterator`** 把一个 `Spliterator` 包装成 `Iterator`：对象版 `Spliterator` 对应 `Iterator<T>`，三个基本类型特化分别对应 `PrimitiveIterator.OfInt`、`OfLong`、`OfDouble`。
-
 ```java
 public static Iterator<T> iterator(java.util.Spliterator<? extends T> spliterator)
 public static PrimitiveIterator.OfDouble iterator(java.util.Spliterator.OfDouble spliterator)
 public static PrimitiveIterator.OfInt iterator(java.util.Spliterator.OfInt spliterator)
 public static PrimitiveIterator.OfLong iterator(java.util.Spliterator.OfLong spliterator)
 ```
+
+## 描述
+
+`Spliterators` 的 **`iterator`** 把一个 `Spliterator` 包装成 `Iterator`：对象版 `Spliterator` 对应 `Iterator<T>`，三个基本类型特化分别对应 `PrimitiveIterator.OfInt`、`OfLong`、`OfDouble`。
 
 它让只认 `Iterator` 的旧代码或 API 也能消费 `Spliterator` 背后的数据源。返回的是适配器：调用 `hasNext()` / `next()`（或基本类型版本的 `nextInt()` / `nextLong()` / `nextDouble()`）时才通过 `tryAdvance` 从原 spliterator 取下一个元素。
 

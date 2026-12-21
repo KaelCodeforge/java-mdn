@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_CODE_POINT
 
 # MIN_CODE_POINT
 
-Unicode 码点的最小值，常量 `U+0000`（十进制 `0`）。`Character.isValidCodePoint` 要求码点落在 `MIN_CODE_POINT` 与 `MAX_CODE_POINT` 之间。
-
 ```java
 public static final int MIN_CODE_POINT
 ```
+
+## 描述
+
+Unicode 码点的最小值，常量 `U+0000`（十进制 `0`）。`Character.isValidCodePoint` 要求码点落在 `MIN_CODE_POINT` 与 `MAX_CODE_POINT` 之间。
 
 ## 字段值
 

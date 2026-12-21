@@ -5,11 +5,13 @@ compat: java.lang.Module#getDeclaredAnnotations
 
 # getDeclaredAnnotations()
 
-`Module` 的 **`getDeclaredAnnotations()`** 返回直接出现在这个模块上的注解数组；在未命名模块上调用返回长度为 0 的空数组。
-
 ```java
 public Annotation[] getDeclaredAnnotations()
 ```
+
+## 描述
+
+`Module` 的 **`getDeclaredAnnotations()`** 返回直接出现在这个模块上的注解数组；在未命名模块上调用返回长度为 0 的空数组。
 
 按 `AnnotatedElement` 的约定，它只返回**直接出现**在这个元素上的注解，不做继承查找；没有时返回长度为 0 的数组，不会返回 `null`。模块上的注解来自模块声明（`module-info`），返回的都是**声明注解**（declaration annotation）。调用方可以自由修改返回的数组，不会影响其他调用方拿到的数组。未命名模块没有模块声明，总是返回空数组。
 

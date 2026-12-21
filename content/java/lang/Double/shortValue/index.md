@@ -5,11 +5,13 @@ compat: java.lang.Double#shortValue
 
 # shortValue()
 
-把 `Double` 对象包装的 `double` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `short` 返回，效果等同于对原始值写 `(short) value`。它是继承自 `Number` 的数值转换方法之一，与 `byteValue`、`intValue`、`longValue` 并列。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+把 `Double` 对象包装的 `double` 值经**窄化基本类型转换**（narrowing primitive conversion）转成 `short` 返回，效果等同于对原始值写 `(short) value`。它是继承自 `Number` 的数值转换方法之一，与 `byteValue`、`intValue`、`longValue` 并列。
 
 实际转换按两步进行：先把 `double` 转成 `int`（向零截断；`NaN` 得 `0`；超出 `int` 范围时饱和到 `Integer.MAX_VALUE` 或 `Integer.MIN_VALUE`），再把 `int` 取低 16 位转成 `short`。因此：
 

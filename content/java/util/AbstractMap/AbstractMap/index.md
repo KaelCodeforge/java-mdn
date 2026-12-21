@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#AbstractMap
 
 # AbstractMap(...)
 
-`AbstractMap` 的**唯一构造器**，修饰符是 `protected`：它只供子类构造器调用（通常由编译器隐式插入 `super()`），不能直接 `new AbstractMap()`。构造器本身不做任何初始化，子类的全部职责就是实现 `entrySet()`。
-
 ```java
 protected AbstractMap()
 ```
+
+## 描述
+
+`AbstractMap` 的**唯一构造器**，修饰符是 `protected`：它只供子类构造器调用（通常由编译器隐式插入 `super()`），不能直接 `new AbstractMap()`。构造器本身不做任何初始化，子类的全部职责就是实现 `entrySet()`。
 
 子类要得到一个可用的 map，需要：
 

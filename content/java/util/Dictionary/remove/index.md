@@ -5,11 +5,13 @@ compat: java.util.Dictionary#remove
 
 # remove()
 
-`Dictionary` 的 **`remove(Object key)`** 从字典中删除键 `key` 及其对应的值。如果这个键不在字典里，方法什么也不做。
-
 ```java
 public abstract V remove(Object key)
 ```
+
+## 描述
+
+`Dictionary` 的 **`remove(Object key)`** 从字典中删除键 `key` 及其对应的值。如果这个键不在字典里，方法什么也不做。
 
 ## 参数
 

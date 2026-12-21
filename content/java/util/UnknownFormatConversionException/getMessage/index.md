@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatConversionException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：把未知转换符放进 `Conversion = '<转换符>'` 格式的诊断文本。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：把未知转换符放进 `Conversion = '<转换符>'` 格式的诊断文本。
 
 实现为 `String.format("Conversion = '%s'", s)`，其中 `s` 是构造时传入的转换符。例如转换符 `q` 得到 `Conversion = 'q'`，转换符 `%` 得到 `Conversion = '%'`，日期时间后缀非法的 `tq` 得到 `Conversion = 'tq'`。每次调用都会重新格式化出一个新字符串。
 

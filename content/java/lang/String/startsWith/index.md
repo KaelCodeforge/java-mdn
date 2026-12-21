@@ -5,25 +5,14 @@ compat: java.lang.String#startsWith
 
 # startsWith()
 
-`startsWith` 一共有 2 个重载，判断本字符串（或从某个下标开始的那一段）是否以指定前缀**开头**，返回 `boolean`。
-
 ```java
 public boolean startsWith(String prefix)
 public boolean startsWith(String prefix, int offset)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>prefix</code></dt>
-<dd>要检查的前缀，按字面比对，不认正则。<code>null</code> 抛 <code>NullPointerException</code>；空串 <code>""</code> 永远返回 <code>true</code>（<code>offset</code> 越界时除外）。</dd>
-<dt><code>offset</code></dt>
-<dd>比对在本字符串里的起始下标，从 0 开始。它是<strong>本字符串</strong>的下标，不是 <code>prefix</code> 的下标。越界时返回 <code>false</code>，不抛异常。</dd>
-</dl>
-
-## 返回值
-
-区间 `[offset, offset + prefix.length())` 内的字符与 `prefix` 逐字符相同时返回 `true`，否则返回 `false`。单参数版本就是 `offset = 0`。
+`startsWith` 一共有 2 个重载，判断本字符串（或从某个下标开始的那一段）是否以指定前缀**开头**，返回 `boolean`。
 
 **不匹配是 false，不是异常**
 
@@ -51,9 +40,7 @@ public boolean startsWith(String prefix, int offset)
 
 `endsWith(suffix)` 等于 `startsWith(suffix, length() - suffix.length())`，JDK 里 `endsWith` 的实现正是这一行，后缀比本串长时 `offset` 为负，于是自然返回 `false`。
 
-#### 重载
-
-**String.startsWith(String)**
+### String.startsWith(String)
 
 <span id="startsWith-String"></span>
 
@@ -63,7 +50,39 @@ public boolean startsWith(String prefix)
 
 比对从下标 `0` 开始的那一段，就是 `startsWith(prefix, 0)` 的固定写法。空串 `""` 永远返回 `true`——任何字符串都以空串开头；前缀等于本字符串本身时也返回 `true`。
 
+### String.startsWith(String, int)
+
+<span id="startsWith-String-int"></span>
+
+```java
+public boolean startsWith(String prefix, int offset)
+```
+
+语义上等价于 `s.substring(offset).startsWith(prefix)`，区别是不创建子串，越界也不抛异常。`offset` 指的是**本字符串**的下标，不是 `prefix` 的下标，这是最常读错的地方。
+
+| 情况 | 结果 |
+|---|---|
+| `offset < 0` | `false` |
+| `offset + prefix.length() > length()` | `false` |
+| `prefix` 为空串且 `offset <= length()` | `true` |
+| `prefix` 为空串且 `offset > length()` | `false` |
+
+## 参数
+
+<dl class="api-list">
+<dt><code>prefix</code></dt>
+<dd>要检查的前缀，按字面比对，不认正则。<code>null</code> 抛 <code>NullPointerException</code>；空串 <code>""</code> 永远返回 <code>true</code>（<code>offset</code> 越界时除外）。</dd>
+<dt><code>offset</code></dt>
+<dd>比对在本字符串里的起始下标，从 0 开始。它是<strong>本字符串</strong>的下标，不是 <code>prefix</code> 的下标。越界时返回 <code>false</code>，不抛异常。</dd>
+</dl>
+
+## 返回值
+
+区间 `[offset, offset + prefix.length())` 内的字符与 `prefix` 逐字符相同时返回 `true`，否则返回 `false`。单参数版本就是 `offset = 0`。
+
 ## 示例
+
+**单参数 startsWith(String)**
 
 <!-- doctest java/lang/String/Search.java#startsWith-basic -->
 ```java
@@ -87,22 +106,7 @@ try {
 ```
 <!-- /doctest -->
 
-**String.startsWith(String, int)**
-
-<span id="startsWith-String-int"></span>
-
-```java
-public boolean startsWith(String prefix, int offset)
-```
-
-语义上等价于 `s.substring(offset).startsWith(prefix)`，区别是不创建子串，越界也不抛异常。`offset` 指的是**本字符串**的下标，不是 `prefix` 的下标，这是最常读错的地方。
-
-| 情况 | 结果 |
-|---|---|
-| `offset < 0` | `false` |
-| `offset + prefix.length() > length()` | `false` |
-| `prefix` 为空串且 `offset <= length()` | `true` |
-| `prefix` 为空串且 `offset > length()` | `false` |
+**带 offset 的匹配**
 
 <!-- doctest java/lang/String/Search.java#startsWith-offset -->
 ```java
@@ -121,6 +125,8 @@ System.out.println("s3.startsWith(\"world\", 7)   -> " + s3.startsWith("world", 
 // => s3.startsWith("world", 7)   -> false
 ```
 <!-- /doctest -->
+
+**offset 边界**
 
 <!-- doctest java/lang/String/Search.java#startsWith-offset-edge -->
 ```java

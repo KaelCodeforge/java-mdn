@@ -5,11 +5,13 @@ compat: java.util.LinkedList#listIterator
 
 # listIterator()
 
-`LinkedList.listIterator` 返回一个从指定位置开始的列表迭代器，按正确顺序遍历链表元素，遵守 `List.listIterator(int)` 的通用约定。迭代器是 **fail-fast** 的：创建之后如果链表被结构性修改（任何增删元素的操作，除非是通过该迭代器自身的 `remove` 或 `add`），迭代器就会抛出 `ConcurrentModificationException`。这样在并发修改面前它快速而干净地失败，而不是在将来某个不确定的时刻表现出任意的非确定性行为。
-
 ```java
 public ListIterator<E> listIterator(int index)
 ```
+
+## 描述
+
+`LinkedList.listIterator` 返回一个从指定位置开始的列表迭代器，按正确顺序遍历链表元素，遵守 `List.listIterator(int)` 的通用约定。迭代器是 **fail-fast** 的：创建之后如果链表被结构性修改（任何增删元素的操作，除非是通过该迭代器自身的 `remove` 或 `add`），迭代器就会抛出 `ConcurrentModificationException`。这样在并发修改面前它快速而干净地失败，而不是在将来某个不确定的时刻表现出任意的非确定性行为。
 
 初始时，第一次调用 `next()` 会返回下标为 `index` 的元素，第一次调用 `previous()` 会返回下标为 `index - 1` 的元素。迭代器支持双向移动（`next` / `previous`）、`set` 替换最近返回的元素、`add` 在当前位置前插入元素以及 `remove` 删除最近返回的元素。需要从头开始遍历时可以传入 `0`；只需要 `Iterator` 时也可以用 `listIterator()` 这个无参重载（来自父类）。
 

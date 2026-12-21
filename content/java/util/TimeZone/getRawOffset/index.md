@@ -5,11 +5,13 @@ compat: java.util.TimeZone#getRawOffset
 
 # getRawOffset()
 
-`TimeZone` 的 **`getRawOffset`** 返回该时区相对 UTC 的"原始偏移"（raw offset），单位毫秒。这个值不受夏令时影响，是标准时间的固定偏移。
-
 ```java
 public abstract int getRawOffset()
 ```
+
+## 描述
+
+`TimeZone` 的 **`getRawOffset`** 返回该时区相对 UTC 的"原始偏移"（raw offset），单位毫秒。这个值不受夏令时影响，是标准时间的固定偏移。
 
 它是抽象方法，由子类实现。对支持历史 GMT 偏移变化的实现，它返回当前日期的原始偏移。例如 `Asia/Shanghai` 的原始偏移是 `28800000`（UTC+8），`GMT-05:00` 是 `-18000000`。
 

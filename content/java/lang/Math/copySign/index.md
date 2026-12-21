@@ -5,12 +5,16 @@ compat: java.lang.Math#copySign
 
 # copySign()
 
-返回第一个参数的值，但把符号换成第二个参数的符号。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double copySign(double magnitude, double sign)
 public static float copySign(float magnitude, float sign)
 ```
+
+## 描述
+
+返回第一个参数的值，但把符号换成第二个参数的符号。有 `double` 和 `float` 两个重载。
+
+与 `StrictMath.copySign` 不同，`Math.copySign` 不要求把作为 `sign` 传入的 NaN 当作正数：实现可以把某些 NaN 当作正、某些当作负以换取性能，所以不要依赖 NaN 作符号参数时的结果。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public static float copySign(float magnitude, float sign)
 
 ## 返回值
 
-返回一个大小等于 `magnitude` 的绝对值、符号与 `sign` 相同的值。与 `StrictMath.copySign` 不同，`Math.copySign` 不要求把作为 `sign` 传入的 NaN 当作正数：实现可以把某些 NaN 当作正、某些当作负以换取性能，所以不要依赖 NaN 作符号参数时的结果。
+返回一个大小等于 `magnitude` 的绝对值、符号与 `sign` 相同的值。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_VALUE
 
 # MIN_VALUE
 
-`Character` 的 **`MIN_VALUE`** 常量是 `char` 类型能表示的最小值，固定为 `'\u0000'`。
-
 ```java
 public static final char MIN_VALUE
 ```
+
+## 描述
+
+`Character` 的 **`MIN_VALUE`** 常量是 `char` 类型能表示的最小值，固定为 `'\u0000'`。
 
 ## 字段值
 

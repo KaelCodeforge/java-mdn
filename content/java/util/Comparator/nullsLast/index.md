@@ -5,11 +5,13 @@ compat: java.util.Comparator#nullsLast
 
 # nullsLast()
 
-`Comparator` 的 **`nullsLast`** 方法把一个普通比较器包装成「对 `null` 友好」的比较器：它认为 `null` **大于**任何非 `null` 值，于是排序时所有 `null` 都排到最后面；两个非 `null` 值仍交给给定的比较器决定顺序。
-
 ```java
 public static Comparator<T> nullsLast(java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Comparator` 的 **`nullsLast`** 方法把一个普通比较器包装成「对 `null` 友好」的比较器：它认为 `null` **大于**任何非 `null` 值，于是排序时所有 `null` 都排到最后面；两个非 `null` 值仍交给给定的比较器决定顺序。如果传入的比较器可序列化，返回的比较器也可序列化。
 
 ## 参数
 
@@ -28,8 +30,6 @@ public static Comparator<T> nullsLast(java.util.Comparator<? super T> comparator
 | 一个是 `null`、一个非 `null` | `null` 较大 |
 | 都是非 `null` 且 `comparator` 非 `null` | 委托给 `comparator` |
 | 都是非 `null` 且 `comparator` 为 `null` | 视为相等，返回 `0` |
-
-如果传入的比较器可序列化，返回的比较器也可序列化。
 
 ## 示例
 

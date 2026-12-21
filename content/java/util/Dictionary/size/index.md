@@ -5,11 +5,13 @@ compat: java.util.Dictionary#size
 
 # size()
 
-`Dictionary` 的 **`size()`** 返回这个字典中的条目数，也就是不同键的数量。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+`Dictionary` 的 **`size()`** 返回这个字典中的条目数，也就是不同键的数量。
 
 同一个键被多次 `put` 只会覆盖旧值，不会增加条目数。
 

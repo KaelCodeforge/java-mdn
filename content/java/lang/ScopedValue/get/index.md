@@ -5,15 +5,19 @@ compat: java.lang.ScopedValue#get
 
 # get()
 
-返回当前线程中该作用域值所绑定的值；若当前线程没有绑定该作用域值，则抛出 `NoSuchElementException`。
-
 ```java
 public T get()
 ```
 
+## 描述
+
+返回当前线程中该作用域值所绑定的值；若当前线程没有绑定该作用域值，则抛出 `NoSuchElementException`。
+
+值本身允许为 `null`：把作用域值绑定到 `null` 时，`get()` 返回 `null` 而不会抛异常，判断是否已绑定要用 {{Jref java.lang.ScopedValue#isBound}}。
+
 ## 返回值
 
-返回类型为 `T`，即当前线程中绑定到该 `ScopedValue` 上的值。值本身允许为 `null`：把作用域值绑定到 `null` 时，`get()` 返回 `null` 而不会抛异常，判断是否已绑定要用 {{Jref java.lang.ScopedValue#isBound}}。若当前线程未绑定该作用域值，则抛出 `NoSuchElementException`。
+返回类型为 `T`，即当前线程中绑定到该 `ScopedValue` 上的值；值可以为 `null`。
 
 ## 异常
 
@@ -35,7 +39,6 @@ try {
 }
 ```
 <!-- /doctest -->
-
 
 ## 版本兼容性
 

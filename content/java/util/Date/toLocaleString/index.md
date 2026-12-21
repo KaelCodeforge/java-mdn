@@ -5,11 +5,13 @@ compat: java.util.Date#toLocaleString
 
 # toLocaleString()
 
-`Date` 的 **`toLocaleString()`** 方法按与应用运行环境相符的、依赖具体实现的格式生成此 `Date` 对象的字符串表示；它追求的是对本地用户“眼熟”，语义上类似 ISO C `strftime()` 的 `"%c"` 格式。
-
 ```java
 public String toLocaleString()
 ```
+
+## 描述
+
+`Date` 的 **`toLocaleString()`** 方法按与应用运行环境相符的、依赖具体实现的格式生成此 `Date` 对象的字符串表示；它追求的是对本地用户“眼熟”，语义上类似 ISO C `strftime()` 的 `"%c"` 格式。
 
 输出的具体格式、日期顺序和时区都取决于默认 `Locale`、默认 `TimeZone` 和格式化实现，不适合用来做可移植的解析或断言。此方法已废弃，新代码应使用 `DateFormat.getDateTimeInstance()` 或 `DateTimeFormatter`。
 

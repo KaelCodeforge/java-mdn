@@ -5,11 +5,13 @@ compat: java.util.Comparator#thenComparingLong
 
 # thenComparingLong()
 
-`Comparator` 的 **`thenComparingLong`** 方法在当前比较器认为两个元素相等时，再按提取出的 `long` 键继续比较，省掉了装箱。它是 `thenComparing(comparingLong(keyExtractor))` 的便捷写法。
-
 ```java
 public Comparator<T> thenComparingLong(java.util.function.ToLongFunction<? super T> keyExtractor)
 ```
+
+## 描述
+
+`Comparator` 的 **`thenComparingLong`** 方法在当前比较器认为两个元素相等时，再按提取出的 `long` 键继续比较，省掉了装箱。它是 `thenComparing(comparingLong(keyExtractor))` 的便捷写法。
 
 ## 参数
 

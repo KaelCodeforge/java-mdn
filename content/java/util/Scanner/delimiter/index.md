@@ -5,11 +5,13 @@ compat: java.util.Scanner#delimiter
 
 # delimiter()
 
-`Scanner` 的 **`delimiter`** 返回扫描器当前用于匹配分隔符的 `Pattern`。
-
 ```java
 public Pattern delimiter()
 ```
+
+## 描述
+
+`Scanner` 的 **`delimiter`** 返回扫描器当前用于匹配分隔符的 `Pattern`。
 
 默认的分隔符符合 `Character.isWhitespace` 的空白字符；用 `useDelimiter` 可以换成别的模式，`reset` 会把分隔符恢复为默认的空白分隔符。`next`、`hasNext` 及其原始类型系列方法都会先跳过匹配该分隔符的输入，再取下一个 token。
 

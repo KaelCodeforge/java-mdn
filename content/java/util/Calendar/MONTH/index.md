@@ -5,11 +5,13 @@ compat: java.util.Calendar#MONTH
 
 # MONTH
 
-月份字段的字段编号，值为 `2`。`get(Calendar.MONTH)` 与 `set(Calendar.MONTH, value)` 通过它读写月份；月份取值是日历相关的，公历和儒略历的一月为 `JANUARY`（0），最后一个月取决于一年有几个月。
-
 ```java
 public static final int MONTH
 ```
+
+## 描述
+
+月份字段的字段编号，值为 `2`。`get(Calendar.MONTH)` 与 `set(Calendar.MONTH, value)` 通过它读写月份；月份取值是日历相关的，公历和儒略历的一月为 `JANUARY`（0），最后一个月取决于一年有几个月。
 
 ## 字段值
 

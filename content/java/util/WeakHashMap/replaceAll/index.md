@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#replaceAll
 
 # replaceAll()
 
-用给定函数作用于每个条目得到的结果替换该条目的值，直到所有条目都处理完或者函数抛出异常。函数抛出的异常会原样传给调用方。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+用给定函数作用于每个条目得到的结果替换该条目的值，直到所有条目都处理完或者函数抛出异常。函数抛出的异常会原样传给调用方。
 
 `Map.replaceAll` 的默认实现等价于遍历 `entrySet()`并对每个条目执行 `entry.setValue(function.apply(entry.getKey(), entry.getValue()))`；`WeakHashMap` 重写为直接扫描内部表，跳过键已被回收的失效条目，并在每个条目之后检查结构计数：如果函数在调用期间结构性修改了 map（例如调用 `remove`、`put` 新键），会抛 `ConcurrentModificationException`。`WeakHashMap` 允许 `null` 值，因此函数返回 `null` 是合法的，会把对应条目的值设为 `null`。
 

@@ -5,11 +5,13 @@ compat: java.lang.Long#byteValue
 
 # byteValue()
 
-返回这个 `Long` 的值经过**窄化基本类型转换**后的 `byte`：保留低 8 位，高位直接丢弃，可能改变符号和数值。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+返回这个 `Long` 的值经过**窄化基本类型转换**后的 `byte`：保留低 8 位，高位直接丢弃，可能改变符号和数值。
 
 ## 返回值
 

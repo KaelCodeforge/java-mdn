@@ -5,12 +5,18 @@ compat: java.util.TooManyListenersException#constructors
 
 # TooManyListenersException(...)
 
-`TooManyListenersException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把指定的详细消息保存下来供 `getMessage()` 读取。
-
 ```java
 public TooManyListenersException()
 public TooManyListenersException(String string)
 ```
+
+## 描述
+
+`TooManyListenersException` 的构造器重载组，共 2 个：一个不设置详细消息，另一个把指定的详细消息保存下来供 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 返回 `null`。
+- `(String string)`：把字符串保存为详细消息，`getMessage()` 返回该字符串；传入 `null` 时同样返回 `null`。
+- 两个构造器都不设置原因，`getCause()` 返回 `null`。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public TooManyListenersException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 返回 `null`。
-- `(String string)`：把字符串保存为详细消息，`getMessage()` 返回该字符串；传入 `null` 时同样返回 `null`。
-- 两个构造器都不设置原因，`getCause()` 返回 `null`。
 
 ## 示例
 

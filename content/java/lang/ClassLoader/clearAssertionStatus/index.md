@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#clearAssertionStatus
 
 # clearAssertionStatus()
 
-`ClassLoader` 的 **`clearAssertionStatus`** 把这个类加载器的默认断言状态重置为 `false`，并丢弃所有已设置的包级和类级断言状态，让加载器回到「干净状态」，忽略命令行或持久化保存的断言设置。
-
 ```java
 public void clearAssertionStatus()
 ```
+
+## 描述
+
+`ClassLoader` 的 **`clearAssertionStatus`** 把这个类加载器的默认断言状态重置为 `false`，并丢弃所有已设置的包级和类级断言状态，让加载器回到「干净状态」，忽略命令行或持久化保存的断言设置。
 
 典型用途是在启动或初始化类加载器时只采用自己的断言配置，不受外部 `-ea`、`-da` 参数或之前调用 `setDefaultAssertionStatus`、`setPackageAssertionStatus`、`setClassAssertionStatus` 留下的设置影响。
 

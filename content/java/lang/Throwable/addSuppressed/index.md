@@ -5,11 +5,13 @@ compat: java.lang.Throwable#addSuppressed
 
 # addSuppressed()
 
-`Throwable` 的 **`addSuppressed`** 把指定异常追加到“为了抛出本异常而被抑制的异常”列表里。这个方法线程安全，通常由 try-with-resources 语句自动、隐式地调用：当 try 块和关闭资源时各抛出一个异常，只有 try 块里的异常会被传播，关闭资源时抛出的异常则被添加到前者的抑制列表中。
-
 ```java
 public final void addSuppressed(Throwable exception)
 ```
+
+## 描述
+
+`Throwable` 的 **`addSuppressed`** 把指定异常追加到“为了抛出本异常而被抑制的异常”列表里。这个方法线程安全，通常由 try-with-resources 语句自动、隐式地调用：当 try 块和关闭资源时各抛出一个异常，只有 try 块里的异常会被传播，关闭资源时抛出的异常则被添加到前者的抑制列表中。
 
 “抑制”与“原因（cause）”是两种不同的关系：原因表示两个异常有因果联系（`A` 导致 `B`）；抑制用于两个**相互独立**的异常同时抛出、但只能传播其中一个的场景（例如 try-with-resources 中 try 块与 finally 块各自失败）。一个异常可以既有 cause，又有 suppressed 异常；cause 在创建时语义就已确定，而是否抑制其他异常通常要到抛出时才决定。手写代码在多个同级异常只能传播一个时，也可以直接调用这个方法。
 

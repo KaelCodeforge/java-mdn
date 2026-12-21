@@ -5,11 +5,13 @@ compat: java.util.Locale#CHINESE
 
 # CHINESE
 
-`Locale.CHINESE` 是表示中文的 `Locale` 常量，相当于 `new Locale("zh")`：语言为 `zh`，国家（地区）为空字符串，`toString()` 得到 `zh`。
-
 ```java
 public static final Locale CHINESE
 ```
+
+## 描述
+
+`Locale.CHINESE` 是表示中文的 `Locale` 常量，相当于 `new Locale("zh")`：语言为 `zh`，国家（地区）为空字符串，`toString()` 得到 `zh`。
 
 它只指定语言、不指定地区。需要区分简体和繁体时，用 {{Jref java.util.Locale#SIMPLIFIED_CHINESE}}（`zh_CN`）、{{Jref java.util.Locale#TRADITIONAL_CHINESE}}（`zh_TW`）或 {{Jref java.util.Locale#CHINA}} / {{Jref java.util.Locale#PRC}}。
 

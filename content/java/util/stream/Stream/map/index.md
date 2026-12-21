@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#map
 
 # map()
 
-`Stream` 的 **`map`** 返回一条新流，其元素是把给定函数逐个应用在原流元素上得到的结果。它是中间操作，惰性执行，结果流的元素类型可以与原流不同。
-
 ```java
 public abstract Stream<R> map(java.util.function.Function<? super T, ? extends R> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`map`** 返回一条新流，其元素是把给定函数逐个应用在原流元素上得到的结果。它是中间操作，惰性执行，结果流的元素类型可以与原流不同。
 
 ## 参数
 

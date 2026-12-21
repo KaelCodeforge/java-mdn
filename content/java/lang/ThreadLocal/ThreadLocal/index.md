@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#ThreadLocal
 
 # ThreadLocal(...)
 
-创建线程局部变量。构造出的实例本身不保存值，每个线程在调用 `get` / `set` 时才拥有属于自己的那一份副本。
-
 ```java
 public ThreadLocal()
 ```
+
+## 描述
+
+创建线程局部变量。构造出的实例本身不保存值，每个线程在调用 `get` / `set` 时才拥有属于自己的那一份副本。
 
 只用无参构造器创建时，初始值来自 {{Jref java.lang.ThreadLocal#initialValue}} 的默认实现，也就是 `null`。如果希望每个线程第一次读取时就有非 `null` 的初始值，可以在创建时用 {{Jref java.lang.ThreadLocal#withInitial}} 传入一个 `Supplier`，或者继承 `ThreadLocal` 并重写 `initialValue`。
 

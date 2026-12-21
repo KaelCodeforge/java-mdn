@@ -5,11 +5,13 @@ compat: java.lang.Character#OTHER_NUMBER
 
 # OTHER_NUMBER
 
-`Character` 的 **`OTHER_NUMBER`** 常量是 Unicode 通用类别「其他数字」（Other Number）的类别值，固定为 `11`。
-
 ```java
 public static final byte OTHER_NUMBER
 ```
+
+## 描述
+
+`Character` 的 **`OTHER_NUMBER`** 常量是 Unicode 通用类别「其他数字」（Other Number）的类别值，固定为 `11`。
 
 ## 字段值
 

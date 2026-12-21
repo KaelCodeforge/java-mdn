@@ -5,11 +5,13 @@ compat: java.util.BitSet#toByteArray
 
 # toByteArray()
 
-`BitSet` 的 **`toByteArray`** 返回一个包含位集中所有位的新字节数组，采用**小端（little-endian）**表示。
-
 ```java
 public byte[] toByteArray()
 ```
+
+## 描述
+
+`BitSet` 的 **`toByteArray`** 返回一个包含位集中所有位的新字节数组，采用**小端（little-endian）**表示。
 
 更精确地说，设 `byte[] bytes = s.toByteArray();`，则：
 

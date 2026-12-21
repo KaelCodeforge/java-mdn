@@ -5,12 +5,14 @@ compat: java.lang.Math#incrementExact
 
 # incrementExact()
 
-`Math` 的 **`incrementExact`** 返回参数加 1 的结果；如果结果超出对应整数类型的范围，就抛 `ArithmeticException`，而不是像 `++` 那样静默回绕。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int incrementExact(int value)
 public static long incrementExact(long value)
 ```
+
+## 描述
+
+`Math` 的 **`incrementExact`** 返回参数加 1 的结果；如果结果超出对应整数类型的范围，就抛 `ArithmeticException`，而不是像 `++` 那样静默回绕。有 `int` 和 `long` 两个重载。
 
 `++` 在 `Integer.MAX_VALUE` 上加一会变成 `Integer.MIN_VALUE`，溢出没有任何提示。需要确认运算没溢出时用这个方法，把隐藏的错误变成显眼的异常。
 

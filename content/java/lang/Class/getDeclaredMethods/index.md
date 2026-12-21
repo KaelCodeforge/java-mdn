@@ -5,13 +5,15 @@ compat: java.lang.Class#getDeclaredMethods
 
 # getDeclaredMethods()
 
-返回当前 `Class` 所代表的类或接口**自己声明**的全部方法，包含 `public`、`protected`、包级（默认）访问和 `private` 方法，但**不包含继承来的方法**。
-
 ```java
 public Method[] getDeclaredMethods()
 ```
 
-和 `getMethods` 相比，它不关心访问级别也不沿继承链查找：`private` 辅助方法、包级方法都会列出来，父类里没有被子类覆写的方法则不会出现。
+## 描述
+
+返回当前 `Class` 所代表的类或接口**自己声明**的全部方法，包含 `public`、`protected`、包级（默认）访问和 `private` 方法，但**不包含继承来的方法**。
+
+和 `getMethods` 相比，它不关心访问级别也不沿继承链查找：`private` 辅助方法、包级方法都会列出来，父类里没有被子类覆写的方法则不会出现。返回的数组顺序不保证：元素没有排序，也不保证任何特定次序。
 
 ## 返回值
 
@@ -19,7 +21,6 @@ public Method[] getDeclaredMethods()
 - 若同一个类里有多个同名同参数类型、仅返回类型不同的方法（例如编译器生成的桥接方法与其覆写的目标方法），每一个都各占一个元素。
 - 类初始化方法 `<clinit>` 不会出现在结果中。
 - 本类没有声明任何方法、是数组类型、基本类型或 `void` 时，返回长度为 0 的数组，不会返回 `null`。
-- **顺序不保证**：元素没有排序，也不保证任何特定次序。
 
 ## 异常
 

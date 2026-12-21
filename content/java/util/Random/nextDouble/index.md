@@ -5,11 +5,13 @@ compat: java.util.Random#nextDouble
 
 # nextDouble()
 
-`Random` 的 **`nextDouble`** 返回下一个伪随机、均匀分布的 `double` 值，取值范围从 `0.0`（包含）到 `1.0`（不含）。
-
 ```java
 public double nextDouble()
 ```
+
+## 描述
+
+`Random` 的 **`nextDouble`** 返回下一个伪随机、均匀分布的 `double` 值，取值范围从 `0.0`（包含）到 `1.0`（不含）。
 
 `nextDouble` 的一般约定是：从 `[0.0d, 1.0d)` 中（近似）均匀地选出一个 `double` 值并返回。类 `Random` 的实现等价于：
 

@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkExec
 
 # checkExec()
 
-`SecurityManager` 的 **`checkExec(String command)`** 检查调用线程是否有权创建子进程；没有权限时抛出 `SecurityException`。`Runtime` 的各个 `exec` 方法会在当前安全管理器上调用它。
-
 ```java
 public void checkExec(String command)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkExec(String command)`** 检查调用线程是否有权创建子进程；没有权限时抛出 `SecurityException`。`Runtime` 的各个 `exec` 方法会在当前安全管理器上调用它。
 
 ## 参数
 

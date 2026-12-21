@@ -5,14 +5,16 @@ compat: java.util.BitSet#valueOf
 
 # valueOf()
 
-`BitSet` 的静态方法 **`valueOf`** 从一组按小端顺序排列的字节、`long` 或缓冲区构造一个新位集：输入里第 `n` 位为 1，新位集的下标 `n` 就是 `true`。四个重载分别接收 `byte[]`、`long[]`、`ByteBuffer` 和 `LongBuffer`，常用来把序列化好的位数据还原成 `BitSet`。
-
 ```java
 public static BitSet valueOf(java.nio.ByteBuffer byteBuffer)
 public static BitSet valueOf(java.nio.LongBuffer longBuffer)
 public static BitSet valueOf(byte[] bytes)
 public static BitSet valueOf(long[] longs)
 ```
+
+## 描述
+
+`BitSet` 的静态方法 **`valueOf`** 从一组按小端顺序排列的字节、`long` 或缓冲区构造一个新位集：输入里第 `n` 位为 1，新位集的下标 `n` 就是 `true`。四个重载分别接收 `byte[]`、`long[]`、`ByteBuffer` 和 `LongBuffer`，常用来把序列化好的位数据还原成 `BitSet`。
 
 各重载的位映射规则：
 

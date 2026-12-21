@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#pollLast
 
 # pollLast()
 
-`NavigableSet` 的 **`pollLast`** 取出并**移除**集合中的最后一个（最大）元素；集合为空时返回 `null`。
-
-与直接取末元素不同，它是「取出即删除」：调用成功后集合里不再有这个元素。集合为空时也不抛异常，而是以 `null` 表示。
-
 ```java
 public abstract E pollLast()
 ```
+
+## 描述
+
+`NavigableSet` 的 **`pollLast`** 取出并**移除**集合中的最后一个（最大）元素；集合为空时返回 `null`。
+
+与直接取末元素不同，它是「取出即删除」：调用成功后集合里不再有这个元素。集合为空时也不抛异常，而是以 `null` 表示。
 
 ## 返回值
 

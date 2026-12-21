@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#isEmpty
 
 # isEmpty()
 
-判断这个 identity hash map 是否不包含任何键值映射。没有映射时返回 `true`，否则返回 `false`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+判断这个 identity hash map 是否不包含任何键值映射。没有映射时返回 `true`，否则返回 `false`。
 
 ## 返回值
 

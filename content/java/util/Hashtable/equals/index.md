@@ -5,11 +5,13 @@ compat: java.util.Hashtable#equals
 
 # equals()
 
-`Hashtable` 的 **`equals(Object object)`** 方法按 `Map` 接口的定义比较指定对象与此映射是否相等：两个映射相等，当且仅当它们包含相同的映射关系。换句话说，对于此表中每个键值映射 `(k, v)`，对方映射也包含同样的映射。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`Hashtable` 的 **`equals(Object object)`** 方法按 `Map` 接口的定义比较指定对象与此映射是否相等：两个映射相等，当且仅当它们包含相同的映射关系。换句话说，对于此表中每个键值映射 `(k, v)`，对方映射也包含同样的映射。
 
 具体比较规则：
 

@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#uncaughtException
 
 # uncaughtException()
 
-`uncaughtException(Thread, Throwable)` 在线程组中的线程因未捕获异常而终止、且该线程没有安装自己的 `Thread.UncaughtExceptionHandler` 时由虚拟机调用。
-
 ```java
 public void uncaughtException(Thread thread, Throwable cause)
 ```
+
+## 描述
+
+`uncaughtException(Thread, Throwable)` 在线程组中的线程因未捕获异常而终止、且该线程没有安装自己的 `Thread.UncaughtExceptionHandler` 时由虚拟机调用。
 
 `ThreadGroup` 的默认实现按以下顺序处理：
 

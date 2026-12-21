@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatWidthException#getWidth
 
 # getWidth()
 
-返回导致异常的宽度值。
-
 ```java
 public int getWidth()
 ```
+
+## 描述
+
+返回导致异常的宽度值。
 
 返回值就是构造异常时传入的宽度值，类型为 `int`；由 `String.format` 抛出时，它是格式说明符里表示宽度的那个数字或解析后的结果，例如 `"%10n"` 得到 `10`，溢出宽度得到 `-2147483648`。
 

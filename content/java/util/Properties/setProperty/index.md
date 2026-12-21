@@ -5,13 +5,17 @@ compat: java.util.Properties#setProperty
 
 # setProperty()
 
-`Properties` 的 **`setProperty`** 调用 `Hashtable` 的 `put` 方法把键值对放入本属性表，是为了与 `getProperty` 成对使用而提供的；它强制键和值都使用字符串，返回值是 `Hashtable.put` 的结果，即该键之前的值。
-
 ```java
 public Object setProperty(String key, String value)
 ```
 
+## 描述
+
+`Properties` 的 **`setProperty`** 调用 `Hashtable` 的 `put` 方法把键值对放入本属性表，是为了与 `getProperty` 成对使用而提供的；它强制键和值都使用字符串，返回值是 `Hashtable.put` 的结果，即该键之前的值。
+
 因为 `Properties` 继承自 `Hashtable`，也可以直接调用 `put` / `putAll`，但那样允许插入非字符串的键或值；官方强烈建议改用 `setProperty`。
+
+返回的「之前的值」只指本属性表自身，不会去默认值表里找：即使默认值表里有这个键，只要本表里还没有，返回值仍然是 `null`。
 
 ## 参数
 
@@ -25,8 +29,6 @@ public Object setProperty(String key, String value)
 ## 返回值
 
 返回本属性表中该键**之前的值**；如果之前没有这个键则返回 `null`。返回类型是 `Object`（实际存进去的值是 `String`）。
-
-这里的「之前的值」只指本属性表自身，不会去默认值表里找：即使默认值表里有这个键，只要本表里还没有，返回值仍然是 `null`。
 
 ## 异常
 

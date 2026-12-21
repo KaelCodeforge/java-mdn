@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#accept
 
 # accept()
 
-`IntSummaryStatistics` 的 **`accept`** 把一个 `int` 值记录进当前统计：计数加一、总和累加该值、用该值更新最小值与最大值。它实现了 `IntConsumer` 接口，因此可以直接作为 `IntStream` 的消费动作，或写成方法引用 `IntSummaryStatistics::accept` 交给 `Stream.collect`。
-
 ```java
 public void accept(int value)
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`accept`** 把一个 `int` 值记录进当前统计：计数加一、总和累加该值、用该值更新最小值与最大值。它实现了 `IntConsumer` 接口，因此可以直接作为 `IntStream` 的消费动作，或写成方法引用 `IntSummaryStatistics::accept` 交给 `Stream.collect`。
 
 每调用一次就多记录一个值；同一个值重复记录会重复计数、重复累加，最小值与最大值则按数值比较取小、取大。这个方法不检查总和是否溢出。
 

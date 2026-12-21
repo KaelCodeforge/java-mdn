@@ -5,11 +5,13 @@ compat: java.util.Date#UTC
 
 # UTC()
 
-`Date.UTC(...)` 根据参数确定日期和时间。参数依次解释为年、月、月内第几天、时、分、秒，与接收 6 个参数的 `Date` 构造器完全一样；区别在于这里按 **UTC** 而不是本地时区解释。得到的时刻用自 epoch（1970 年 1 月 1 日 00:00:00 GMT）起的毫秒数返回。
-
 ```java
 public static long UTC(int year, int month, int date, int hours, int minutes, int seconds)
 ```
+
+## 描述
+
+`Date.UTC(...)` 根据参数确定日期和时间。参数依次解释为年、月、月内第几天、时、分、秒，与接收 6 个参数的 `Date` 构造器完全一样；区别在于这里按 **UTC** 而不是本地时区解释。得到的时刻用自 epoch（1970 年 1 月 1 日 00:00:00 GMT）起的毫秒数返回。
 
 与类文档的约定一致，超出常规范围的字段值会被归一化，例如 1 月 32 日会解释为 2 月 1 日。该方法已废弃，官方建议改用带 UTC `TimeZone` 的 `Calendar.set(year + 1900, month, date, hours, minutes, seconds)`，再调用 `Calendar.getTime().getTime()`。
 

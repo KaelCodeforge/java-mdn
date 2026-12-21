@@ -5,11 +5,13 @@ compat: java.lang.Class#getEnclosingClass
 
 # getEnclosingClass()
 
-返回该类的**立即外围类**（immediately enclosing class）。顶层类没有外围类，返回 `null`。
-
 ```java
 public Class<?> getEnclosingClass()
 ```
+
+## 描述
+
+返回该类的**立即外围类**（immediately enclosing class）。顶层类没有外围类，返回 `null`。
 
 它覆盖的范围比 `getDeclaringClass` 宽：成员类、方法或构造器里的局部类、匿名类都有外围类，返回的都是词法上直接包住它的那个类。比如在 `Outer` 的方法里写一个局部类，即使它隔着方法一层，外围类仍然是 `Outer`。如果想知道它嵌在哪个方法或构造器里，分别看 `getEnclosingMethod` 和 `getEnclosingConstructor`。
 

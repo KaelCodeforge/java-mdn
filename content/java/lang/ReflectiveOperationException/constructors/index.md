@@ -5,14 +5,16 @@ compat: java.lang.ReflectiveOperationException#constructors
 
 # ReflectiveOperationException(...)
 
-`ReflectiveOperationException` 的构造器重载组，共 4 个重载：无参构造器，以及可以指定详细消息、原因（cause）或两者同时指定的构造器。所有构造器都会把原因初始化为「未初始化」或传入的 `cause`。
-
 ```java
 public ReflectiveOperationException()
 public ReflectiveOperationException(String message)
 public ReflectiveOperationException(String message, Throwable cause)
 public ReflectiveOperationException(Throwable cause)
 ```
+
+## 描述
+
+`ReflectiveOperationException` 的构造器重载组，共 4 个重载：无参构造器，以及可以指定详细消息、原因（cause）或两者同时指定的构造器。所有构造器都会把原因初始化为「未初始化」或传入的 `cause`。
 
 - `ReflectiveOperationException()`：详细消息为 `null`，原因未初始化，之后可以调用 {{Jref java.lang.Throwable#initCause}} 设置。
 - `ReflectiveOperationException(String message)`：指定详细消息，原因未初始化，之后可以调用 `initCause` 设置。

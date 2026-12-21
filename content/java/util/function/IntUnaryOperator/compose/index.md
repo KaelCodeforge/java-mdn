@@ -5,11 +5,15 @@ compat: java.util.function.IntUnaryOperator#compose
 
 # compose()
 
-返回一个组合运算符：先对输入应用传入的运算符 `operand`，再把它的结果交给当前运算符计算。
-
 ```java
 public IntUnaryOperator compose(java.util.function.IntUnaryOperator operand)
 ```
+
+## 描述
+
+返回一个组合运算符：先对输入应用传入的运算符 `operand`，再把它的结果交给当前运算符计算。对输入 `t`，组合运算符的结果等价于 `applyAsInt(operand.applyAsInt(t))`：先算传入的 `operand`，再算当前运算符。
+
+求值时任一运算符抛出的异常都会原样传给组合运算符的调用方；如果 `operand` 抛了异常，当前运算符不会被调用。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public IntUnaryOperator compose(java.util.function.IntUnaryOperator operand)
 
 ## 返回值
 
-返回一个**新的** `IntUnaryOperator`，当前运算符和 `operand` 本身都不受影响。对输入 `t`，组合运算符的结果等价于 `applyAsInt(operand.applyAsInt(t))`：先算传入的 `operand`，再算当前运算符。
-
-求值时任一运算符抛出的异常都会原样传给组合运算符的调用方；如果 `operand` 抛了异常，当前运算符不会被调用。
+返回一个**新的** `IntUnaryOperator`，当前运算符和 `operand` 本身都不受影响。
 
 ## 异常
 

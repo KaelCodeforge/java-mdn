@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#values
 
 # values()
 
-`LinkedHashMap` 的 **`values`** 返回这个 map 中所含值的 `Collection` 视图，值的迭代顺序与 map 一致（插入顺序或访问顺序），且可能包含重复值。
-
 ```java
 public Collection<V> values()
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`values`** 返回这个 map 中所含值的 `Collection` 视图，值的迭代顺序与 map 一致（插入顺序或访问顺序），且可能包含重复值。
 
 这个集合由 map 支撑，视图与 map 双向联动：map 的增删改会反映到集合里，通过集合删除元素也会删除 map 中对应的映射。集合支持用 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll`、`clear` 删除元素（按值匹配到某个映射后把该映射从 map 中移除），但不支持 `add` 和 `addAll` 操作，因为向值视图里添加元素没有对应的键。前面的元素被删掉时，值视图里重复出现的值也会相应减少。
 

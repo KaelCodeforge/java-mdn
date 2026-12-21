@@ -5,11 +5,13 @@ compat: java.lang.Integer#longValue
 
 # longValue()
 
-继承自 `Number`：**符号扩展**成 `long`。`long` 能装下所有 `int`，方向无损；负数扩展后高 32 位全是 1。
-
 ```java
 public long longValue()
 ```
+
+## 描述
+
+继承自 `Number`：**符号扩展**成 `long`。`long` 能装下所有 `int`，方向无损；负数扩展后高 32 位全是 1。
 
 ## 返回值
 

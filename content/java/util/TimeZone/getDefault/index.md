@@ -5,11 +5,13 @@ compat: java.util.TimeZone#getDefault
 
 # getDefault()
 
-`TimeZone` 的 **`getDefault`** 是静态方法，返回 JVM 的默认时区。它每次返回的是缓存默认时区的**克隆**，因此调用方修改返回值不会影响其他代码看到的默认时区。
-
 ```java
 public static TimeZone getDefault()
 ```
+
+## 描述
+
+`TimeZone` 的 **`getDefault`** 是静态方法，返回 JVM 的默认时区。它每次返回的是缓存默认时区的**克隆**，因此调用方修改返回值不会影响其他代码看到的默认时区。
 
 默认时区的确定顺序是：
 

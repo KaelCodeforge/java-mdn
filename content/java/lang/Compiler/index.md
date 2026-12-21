@@ -13,6 +13,8 @@ public final class Compiler
 
 ## 描述
 
+> **已删除**：`Compiler` 类已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
 `Compiler` 类用于支持面向本地代码的编译器及相关服务。按设计，这个类自身不执行任何实际操作，它只是为 JIT 编译器实现预留的位置。
 
 虚拟机首次启动时，会检查系统属性 `java.compiler` 是否存在（系统属性可通过 `System.getProperty(String)` 和 `System.getProperty(String, String)` 访问）。如果存在，就把它的值当作一个库的名字（库的具体位置和类型取决于平台），并调用 `System.loadLibrary` 加载该库。如果加载成功，再调用这个库中名为 `java_lang_Compiler_start()` 的函数。

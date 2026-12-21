@@ -5,12 +5,14 @@ compat: java.util.Locale#getDisplayLanguage
 
 # getDisplayLanguage()
 
-返回适合展示给用户看的语言名称。无参重载按默认的 `DISPLAY` 区域做本地化；带参重载按传入的 `locale` 做本地化。无法按目标区域本地化时，先回退到英文名称，最后回退到 ISO 代码。如果该 `Locale` 没有指定语言，返回空字符串。
-
 ```java
 public final String getDisplayLanguage()
 public String getDisplayLanguage(java.util.Locale locale)
 ```
+
+## 描述
+
+返回适合展示给用户看的语言名称。无参重载按默认的 `DISPLAY` 区域做本地化，等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域；带参重载按传入的 `locale` 做本地化。无法按目标区域本地化时，先回退到英文名称，最后回退到 ISO 代码。如果该 `Locale` 没有指定语言，返回空字符串。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public String getDisplayLanguage(java.util.Locale locale)
 
 ## 返回值
 
-返回本地化后的语言显示名字符串。例如 `Locale.FRANCE.getDisplayLanguage(Locale.US)` 返回 `French`，`Locale.US.getDisplayLanguage(Locale.FRENCH)` 返回 `anglais`，`Locale.US.getDisplayLanguage(Locale.CHINESE)` 返回 `英文`；没有语言字段的 `Locale.ROOT` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
+返回本地化后的语言显示名字符串。例如 `Locale.FRANCE.getDisplayLanguage(Locale.US)` 返回 `French`，`Locale.US.getDisplayLanguage(Locale.FRENCH)` 返回 `anglais`，`Locale.US.getDisplayLanguage(Locale.CHINESE)` 返回 `英文`；没有语言字段的 `Locale.ROOT` 返回 `""`。
 
 ## 异常
 

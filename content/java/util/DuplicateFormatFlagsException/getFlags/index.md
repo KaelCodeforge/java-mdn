@@ -5,11 +5,13 @@ compat: java.util.DuplicateFormatFlagsException#getFlags
 
 # getFlags()
 
-返回包含重复标志的格式标志集合，即构造本异常时传入的字符串。
-
 ```java
 public String getFlags()
 ```
+
+## 描述
+
+返回包含重复标志的格式标志集合，即构造本异常时传入的字符串。
 
 该字符串来自构造器的参数：当异常由 `Formatter` 抛出时，它是被检测到重复的那个标志字符；直接构造异常时，就是传给构造器的那个标志集合。构造器已经排除了 `null`，所以本方法不会返回 `null`。
 

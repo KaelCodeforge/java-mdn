@@ -5,11 +5,13 @@ compat: java.util.AbstractQueue#remove
 
 # remove()
 
-检索并移除此队列的队头。与 {{Jref java.util.Queue#poll}} 的差别只在于：队列为空时本方法抛出异常，而 `poll` 返回 `null`。
-
 ```java
 public E remove()
 ```
+
+## 描述
+
+检索并移除此队列的队头。与 {{Jref java.util.Queue#poll}} 的差别只在于：队列为空时本方法抛出异常，而 `poll` 返回 `null`。
 
 `AbstractQueue` 的实现调用 {{Jref java.util.Queue#poll}}：`poll` 返回非 `null` 就把该元素作为结果返回，返回 `null`（说明队列为空）则抛出 `NoSuchElementException`。这也是 `AbstractQueue` 要求子类队列不允许 `null` 元素的原因之一：`null` 被保留用来表示「没有元素」。
 

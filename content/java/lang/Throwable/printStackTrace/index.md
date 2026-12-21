@@ -5,13 +5,15 @@ compat: java.lang.Throwable#printStackTrace
 
 # printStackTrace()
 
-`Throwable` 的 **`printStackTrace`** 方法把这个异常及其栈回溯打印成文本：三个重载分别输出到标准错误流 `System.err`、指定的 `PrintStream` 或指定的 `PrintWriter`。
-
 ```java
 public void printStackTrace()
 public void printStackTrace(java.io.PrintStream printStream)
 public void printStackTrace(java.io.PrintWriter value)
 ```
+
+## 描述
+
+`Throwable` 的 **`printStackTrace`** 方法把这个异常及其栈回溯打印成文本：三个重载分别输出到标准错误流 `System.err`、指定的 `PrintStream` 或指定的 `PrintWriter`。
 
 输出的第一行是本对象 {{Jref java.lang.Throwable#toString}} 的结果，后面的行是之前由 {{Jref java.lang.Throwable#fillInStackTrace}} 记录下来的栈帧信息，每行形如 `at MyClass.mash(MyClass.java:9)`；具体格式取决于实现，但通常如此。栈帧包含在创建异常时（或调用 `fillInStackTrace` 时）记录的调用序列。
 

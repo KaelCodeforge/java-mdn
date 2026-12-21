@@ -5,11 +5,13 @@ compat: java.util.Spliterator#estimateSize
 
 # estimateSize()
 
-`Spliterator` 的 **`estimateSize`** 返回一个估计值：一次 `forEachRemaining` 遍历将会遇到的元素个数。如果元素数量无限、未知，或者计算代价太高，则返回 `Long.MAX_VALUE`。
-
 ```java
 public abstract long estimateSize()
 ```
+
+## 描述
+
+`Spliterator` 的 **`estimateSize`** 返回一个估计值：一次 `forEachRemaining` 遍历将会遇到的元素个数。如果元素数量无限、未知，或者计算代价太高，则返回 `Long.MAX_VALUE`。
 
 如果这个 Spliterator 报告了 {{Jref java.util.Spliterator#SIZED}} 且尚未被部分遍历或分片，或者报告了 {{Jref java.util.Spliterator#SUBSIZED}} 且尚未被部分遍历，那么这个估计值必须是完整遍历会遇到的确切元素个数。否则估计值可以任意不精确，但必须随着 `trySplit()` 的调用按约定递减。
 

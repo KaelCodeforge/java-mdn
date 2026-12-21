@@ -5,15 +5,13 @@ compat: java.lang.String#length
 
 # length()
 
-`String` 的 **`length()`** 方法返回字符串的长度，单位是 UTF-16 **代码单元**（`char`）的个数，而不是「肉眼看到的字符数」。
-
 ```java
 public int length()
 ```
 
-## 返回值
+## 描述
 
-代码单元（`char`）的个数，类型 `int`，最小为 `0`。空串返回 `0`；方法不抛异常，返回值不会是负数。
+`String` 的 **`length()`** 方法返回字符串的长度，单位是 UTF-16 **代码单元**（`char`）的个数，而不是「肉眼看到的字符数」。
 
 `String` 内部就是一个 `char` 序列，`length()` 返回序列元素个数，常数时间、无副作用。
 
@@ -33,6 +31,10 @@ public int length()
 - 遍历时下标上限永远是 `length()`，因为 {{Jref java.lang.String#charAt}}、`substring` 都按代码单元索引。
 
 另外注意 `String` 用 `s.length()`（方法，带括号），数组用 `arr.length`（字段，不带括号）。两者写法不同，混用会编译失败。
+
+## 返回值
+
+代码单元（`char`）的个数，类型 `int`，最小为 `0`。空串返回 `0`；方法不抛异常，返回值不会是负数。
 
 ## 示例
 

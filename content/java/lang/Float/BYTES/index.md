@@ -5,11 +5,13 @@ compat: java.lang.Float#BYTES
 
 # BYTES
 
-`Float.BYTES` 是表示一个 `float` 值所用的**字节数**，值为 `4`，等于 `SIZE / Byte.SIZE`。分配字节缓冲区、设计二进制协议布局时，用它表示一个单精度浮点数占多少字节。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`Float.BYTES` 是表示一个 `float` 值所用的**字节数**，值为 `4`，等于 `SIZE / Byte.SIZE`。分配字节缓冲区、设计二进制协议布局时，用它表示一个单精度浮点数占多少字节。
 
 它是编译期常量（`static final` 且由常量表达式初始化），会在使用处内联。对应的位宽常量是 `SIZE`（32 位）。
 

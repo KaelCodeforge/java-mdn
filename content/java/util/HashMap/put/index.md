@@ -5,11 +5,13 @@ compat: java.util.HashMap#put
 
 # put()
 
-`HashMap` 的 **`put`** 把指定的值与指定的键关联起来存入 map；如果 map 中原本就有这个键的映射，则用新值替换旧值。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+`HashMap` 的 **`put`** 把指定的值与指定的键关联起来存入 map；如果 map 中原本就有这个键的映射，则用新值替换旧值。
 
 键是否「相同」按 `equals` 判断（`null` 键与 `null` 视为相等）。`HashMap` 允许 `null` 键和 `null` 值，`put(null, ...)` 或 `put(key, null)` 都是合法的。添加新键时会触发必要的扩容：当条目数超过「容量 × 负载因子」时，哈希表会重新哈希，桶的数量大约翻倍。
 

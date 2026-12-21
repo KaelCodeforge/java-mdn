@@ -5,11 +5,13 @@ compat: java.lang.Double#longBitsToDouble
 
 # longBitsToDouble()
 
-`Double.longBitsToDouble(long)` 把 `long` 参数的 64 位按 IEEE 754「double format」位布局解释成一个 `double` 值。它是 `doubleToLongBits` / `doubleToRawLongBits` 的反向操作，用于从二进制协议、字节缓冲或位运算里还原浮点数。
-
 ```java
 public static double longBitsToDouble(long bits)
 ```
+
+## 描述
+
+`Double.longBitsToDouble(long)` 把 `long` 参数的 64 位按 IEEE 754「double format」位布局解释成一个 `double` 值。它是 `doubleToLongBits` / `doubleToRawLongBits` 的反向操作，用于从二进制协议、字节缓冲或位运算里还原浮点数。
 
 位布局分三段：
 

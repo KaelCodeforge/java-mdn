@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#toString
 
 # toString()
 
-返回 map 的**字符串表示**。格式是：按 `entrySet()` 视图迭代器返回的顺序，把每个键值对写成 `键=值`，相邻映射之间用 `", "`（逗号和空格）分隔，整体用花括号 `"{}"` 包起来；键和值都按 `String.valueOf(Object)` 转成字符串。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回 map 的**字符串表示**。格式是：按 `entrySet()` 视图迭代器返回的顺序，把每个键值对写成 `键=值`，相邻映射之间用 `", "`（逗号和空格）分隔，整体用花括号 `"{}"` 包起来；键和值都按 `String.valueOf(Object)` 转成字符串。
 
 几个细节：
 

@@ -5,11 +5,13 @@ compat: java.util.LongSummaryStatistics#getAverage
 
 # getAverage()
 
-`LongSummaryStatistics` 的 `getAverage` 返回已收录值的算术平均值；一个值都还没有收录时返回 `0.0`。
-
 ```java
 public final double getAverage()
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `getAverage` 返回已收录值的算术平均值；一个值都还没有收录时返回 `0.0`。
 
 平均值由当前的总和除以计数得到，结果类型是 `double`，即使所有收录的值都是整数，除法结果也保留小数部分。因为总和本身不检查溢出，极大值相加溢出时平均值也会随之失真。
 

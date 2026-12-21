@@ -5,11 +5,13 @@ compat: java.util.Vector#removeElement
 
 # removeElement()
 
-删除参数在向量中第一次出现（下标最小）的那一个。若找到，则从该位置起的所有后续元素整体前移一位（下标减 1），向量大小减 1。
-
 ```java
 public boolean removeElement(Object object)
 ```
+
+## 描述
+
+删除参数在向量中第一次出现（下标最小）的那一个。若找到，则从该位置起的所有后续元素整体前移一位（下标减 1），向量大小减 1。
 
 它与 `remove(Object)` 方法功能相同，是 `Vector` 早期接口风格的老式写法。相等判断遵循：参数为 `null` 时匹配 `null` 元素，否则用 `equals` 比较。
 

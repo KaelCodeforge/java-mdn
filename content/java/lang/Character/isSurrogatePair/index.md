@@ -5,11 +5,13 @@ compat: java.lang.Character#isSurrogatePair
 
 # isSurrogatePair()
 
-判断指定的一对 `char` 值是否是有效的 Unicode 代理对。该方法等价于表达式 `isHighSurrogate(high) && isLowSurrogate(low)`：第一个字符必须是高代理项，第二个必须是低代理项，顺序颠倒则返回 `false`。
-
 ```java
 public static boolean isSurrogatePair(char high, char low)
 ```
+
+## 描述
+
+判断指定的一对 `char` 值是否是有效的 Unicode 代理对。该方法等价于表达式 `isHighSurrogate(high) && isLowSurrogate(low)`：第一个字符必须是高代理项，第二个必须是低代理项，顺序颠倒则返回 `false`。
 
 ## 参数
 

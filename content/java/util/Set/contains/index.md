@@ -5,11 +5,13 @@ compat: java.util.Set#contains
 
 # contains()
 
-如果这个 set 包含指定的元素，返回 `true`。更正式地，当且仅当 set 中存在元素 `e` 满足 `(object==null ? e==null : object.equals(e))` 时返回 `true`。
-
 ```java
 public abstract boolean contains(Object object)
 ```
+
+## 描述
+
+如果这个 set 包含指定的元素，返回 `true`。更正式地，当且仅当 set 中存在元素 `e` 满足 `(object==null ? e==null : object.equals(e))` 时返回 `true`。
 
 判断依据是 `equals`，与元素如何存储无关；顺序、哈希值都不影响结果。
 

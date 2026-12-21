@@ -5,11 +5,13 @@ compat: java.lang.Package#getSpecificationVendor
 
 # getSpecificationVendor()
 
-返回**拥有并维护本包所实现规范的组织、供应商或公司名称**。它对应清单里的 `Specification-Vendor` 属性，和规范标题、规范版本号一起构成完整的规范标识。
-
 ```java
 public String getSpecificationVendor()
 ```
+
+## 描述
+
+返回**拥有并维护本包所实现规范的组织、供应商或公司名称**。它对应清单里的 `Specification-Vendor` 属性，和规范标题、规范版本号一起构成完整的规范标识。
 
 ## 返回值
 

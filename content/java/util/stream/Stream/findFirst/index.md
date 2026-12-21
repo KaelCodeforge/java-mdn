@@ -5,17 +5,19 @@ compat: java.util.stream.Stream#findFirst
 
 # findFirst()
 
-`Stream` 的 **`findFirst`** 返回一个描述流中**第一个**元素的 `Optional`；流为空时返回空的 `Optional`。它是短路终端操作，拿到结果就停止处理后续元素。
-
 ```java
 public abstract Optional<T> findFirst()
 ```
 
+## 描述
+
+`Stream` 的 **`findFirst`** 返回一个描述流中**第一个**元素的 `Optional`；流为空时返回空的 `Optional`。它是短路终端操作，拿到结果就停止处理后续元素。
+
+如果流没有定义遇到顺序，则可能返回任意一个元素。在并行管道中保持「第一个」比 `findAny` 代价更高，因此只需要任意一个元素时优先用 `findAny`。
+
 ## 返回值
 
 返回 `Optional<T>`：流非空时包含遇到顺序里的第一个元素，流为空时是 `Optional.empty()`。
-
-如果流没有定义遇到顺序，则可能返回任意一个元素。在并行管道中保持「第一个」比 `findAny` 代价更高，因此只需要任意一个元素时优先用 `findAny`。
 
 ## 异常
 

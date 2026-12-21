@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#inCheck
 
 # inCheck
 
-`SecurityManager.inCheck` 是受保护的 `boolean` 字段，表示当前是否正在执行安全检查：正在检查时为 `true`，否则为 `false`。它是留给 `SecurityManager` 子类（尤其是旧式自行编写 `check` 方法的安全管理器）使用的状态标记，由子类负责维护；基类自身不会自动改写它。
-
 ```java
 protected boolean inCheck
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.inCheck` 是受保护的 `boolean` 字段，表示当前是否正在执行安全检查：正在检查时为 `true`，否则为 `false`。它是留给 `SecurityManager` 子类（尤其是旧式自行编写 `check` 方法的安全管理器）使用的状态标记，由子类负责维护；基类自身不会自动改写它。
 
 ## 字段值
 

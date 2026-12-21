@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatConversionException#getConversion
 
 # getConversion()
 
-返回引发本次异常的未知转换符。
-
 ```java
 public String getConversion()
 ```
+
+## 描述
+
+返回引发本次异常的未知转换符。
 
 返回值就是构造时传入的转换符字符串。由 `String.format` 抛出时，它是格式说明符中不被识别的那个字符；`%5` 这种缺参数的说明符会把 `5` 当作转换符报错，非法日期时间后缀 `%tq` 则报告 `tq`。
 

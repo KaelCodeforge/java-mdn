@@ -5,14 +5,21 @@ compat: java.lang.NumberFormatException#constructors
 
 # NumberFormatException(...)
 
-`NumberFormatException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
-
 ```java
 public NumberFormatException()
 public NumberFormatException(String string)
 ```
 
+## 描述
+
+`NumberFormatException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的异常；带 `String` 参数的构造器把传入的字符串保存为详细消息，之后可通过 `getMessage()` 读取。
+
 两个构造器都调用父类 `IllegalArgumentException` 的对应构造器。标准库的解析方法（如 `Integer.parseInt`）解析失败时会用带消息的构造器抛出它；业务代码也可以用这两个构造器构造实例，表达自己的格式校验失败。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的异常都继承自 `IllegalArgumentException`（以及 `RuntimeException`），属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
+- 消息里最好带上导致失败的输入字符串或字段名，便于定位问题；但不要在程序里解析消息文本做判断。
 
 ## 参数
 
@@ -24,13 +31,6 @@ public NumberFormatException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 两个构造器创建的异常都继承自 `IllegalArgumentException`（以及 `RuntimeException`），属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
-- 消息里最好带上导致失败的输入字符串或字段名，便于定位问题；但不要在程序里解析消息文本做判断。
 
 ## 示例
 

@@ -5,12 +5,14 @@ compat: java.util.HashMap#remove
 
 # remove()
 
-`HashMap` 的 **`remove`** 有两个重载：`remove(Object key)` 删除指定键的映射并返回旧值；`remove(Object key, Object value)` 只在键当前映射到指定值时删除该条目，返回是否删除成功。
-
 ```java
 public V remove(Object key)
 public boolean remove(Object key, Object value)
 ```
+
+## 描述
+
+`HashMap` 的 **`remove`** 有两个重载：`remove(Object key)` 删除指定键的映射并返回旧值；`remove(Object key, Object value)` 只在键当前映射到指定值时删除该条目，返回是否删除成功。
 
 单参数重载若键不存在则什么也不做，返回 `null`；如果键存在但旧值就是 `null`，同样返回 `null`，需要区分时可在删除前用 {{Jref java.util.HashMap#containsKey}} 判断。删除一个键不会影响其他键的映射。
 

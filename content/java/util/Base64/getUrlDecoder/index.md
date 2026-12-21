@@ -5,17 +5,21 @@ compat: java.util.Base64#getUrlDecoder
 
 # getUrlDecoder()
 
-返回一个使用 **URL and Filename safe**（URL 与文件名安全）类型 Base64 编码方案进行解码的 `Decoder`。
-
 ```java
 public static Base64.Decoder getUrlDecoder()
 ```
 
-## 返回值
+## 描述
 
-返回一个使用 URL 与文件名安全方案的 `Base64.Decoder` 实例。它接受该方案的字母表（字母、数字以及 `-`、`_`）和填充字符 `=`；标准字母表中的 `+` 和 `/` 不属于这个字母表，遇到时会被拒绝并抛出 `IllegalArgumentException`。返回的解码器是线程安全的，可以被多个线程并发使用。
+返回一个使用 **URL and Filename safe**（URL 与文件名安全）类型 Base64 编码方案进行解码的 `Decoder`。
+
+它接受该方案的字母表（字母、数字以及 `-`、`_`）和填充字符 `=`；标准字母表中的 `+` 和 `/` 不属于这个字母表，遇到时会被拒绝并抛出 `IllegalArgumentException`。
 
 与基本解码器一样，末尾的填充字符 `=` 可以省略，但只要出现了填充，就必须有正确数量的填充字符。
+
+## 返回值
+
+返回一个使用 URL 与文件名安全方案的 `Base64.Decoder` 实例。返回的解码器是线程安全的，可以被多个线程并发使用。
 
 ## 示例
 

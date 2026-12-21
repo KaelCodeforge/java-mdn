@@ -5,11 +5,15 @@ compat: java.util.SortedMap#tailMap
 
 # tailMap()
 
-`SortedMap` 的 **`tailMap(K fromKey)`** 返回本映射中键**大于或等于** `fromKey` 的部分的视图。
-
 ```java
 public abstract SortedMap<K, V> tailMap(K fromKey)
 ```
+
+## 描述
+
+`SortedMap` 的 **`tailMap(K fromKey)`** 返回本映射中键**大于或等于** `fromKey` 的部分的视图。
+
+视图支持本映射支持的所有可选映射操作；向其中插入范围之外的键时会抛出 `IllegalArgumentException`。与 `headMap` 相反，这里的下界 `fromKey` 是**包含**在视图内的。
 
 ## 参数
 
@@ -20,7 +24,7 @@ public abstract SortedMap<K, V> tailMap(K fromKey)
 
 ## 返回值
 
-返回一个 `SortedMap<K, V>` 视图，包含本映射中键大于或等于 `fromKey` 的部分。视图由本映射**支撑**，不是拷贝：在返回映射中的修改会反映到本映射中，反之亦然。它支持本映射支持的所有可选映射操作；向其中插入范围之外的键时会抛出 `IllegalArgumentException`。与 `headMap` 相反，这里的下界 `fromKey` 是**包含**在视图内的。
+返回一个 `SortedMap<K, V>` 视图，包含本映射中键大于或等于 `fromKey` 的部分。视图由本映射**支撑**，不是拷贝：在返回映射中的修改会反映到本映射中，反之亦然。
 
 ## 异常
 

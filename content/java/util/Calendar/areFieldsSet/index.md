@@ -5,11 +5,13 @@ compat: java.util.Calendar#areFieldsSet
 
 # areFieldsSet
 
-受保护字段，表示 `fields[]` 是否与当前设置的 `time` 保持同步。为 `false` 时，下一次读取日历字段会强制根据 `time` 的当前值重新计算所有字段。
-
 ```java
 protected boolean areFieldsSet
 ```
+
+## 描述
+
+受保护字段，表示 `fields[]` 是否与当前设置的 `time` 保持同步。为 `false` 时，下一次读取日历字段会强制根据 `time` 的当前值重新计算所有字段。
 
 ## 字段值
 

@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#floorMod
 
 # floorMod()
 
-`StrictMath.floorMod` 返回整数参数的取模（floor modulus），定义为 `x - (floorDiv(x, y) * y)`，结果与除数 `y` 同号，并落在 `-abs(y)` 与 `+abs(y)` 之间。
-
 ```java
 public static int floorMod(int dividend, int divisor)
 public static long floorMod(long dividend, long divisor)
 ```
+
+## 描述
+
+`StrictMath.floorMod` 返回整数参数的取模（floor modulus），定义为 `x - (floorDiv(x, y) * y)`，结果与除数 `y` 同号，并落在 `-abs(y)` 与 `+abs(y)` 之间。
 
 它和 `%` 运算符的区别在于负数：`-7 % 3` 得 `-1`（符号跟随被除数），而 `floorMod(-7, 3)` 得 `2`（符号跟随除数）。两者满足 `floorDiv(x, y) * y + floorMod(x, y) == x`。
 

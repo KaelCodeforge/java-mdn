@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#nextAfter
 
 # nextAfter()
 
-`StrictMath` 的 **`nextAfter`** 返回朝 `direction` 方向、与 `start` 相邻的下一个浮点数。
-
 ```java
 public static double nextAfter(double start, double direction)
 public static float nextAfter(float start, double direction)
 ```
+
+## 描述
+
+`StrictMath` 的 **`nextAfter`** 返回朝 `direction` 方向、与 `start` 相邻的下一个浮点数。
 
 浮点数并不连续，任意两个相邻可表示的 `double`（或 `float`）之间都有固定间隔。`nextAfter(start, direction)` 沿 `direction` 所指的方向移动一个 ulp：`direction > start` 时取略大的相邻值，`direction < start` 时取略小的相邻值；两个参数相等时按约定返回 `direction`（`float` 重载返回与 `direction` 等价的 `float`）。`StrictMath.nextAfter` 直接委托给 `Math.nextAfter`。
 

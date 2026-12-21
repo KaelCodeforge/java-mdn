@@ -5,11 +5,13 @@ compat: java.util.EnumMap#clear
 
 # clear()
 
-`EnumMap` 的 **`clear`** 删除这张 map 中的全部映射，调用后大小为 `0`。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`EnumMap` 的 **`clear`** 删除这张 map 中的全部映射，调用后大小为 `0`。
 
 内部把存放值的数组整体清空，并把记录的空间计数归零，因此清空整张表的代价与容量（枚举常量总数）成正比，而不是与已有条目数成正比。清空后仍可继续用同一个键类型放入新映射。
 

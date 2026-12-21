@@ -5,11 +5,13 @@ compat: java.lang.Float#floatToRawIntBits
 
 # floatToRawIntBits()
 
-`Float.floatToRawIntBits(float)` 按 IEEE 754「single format」位布局返回 `float` 参数的位表示，并且**保留 Not-a-Number（NaN）的原始位模式**。位布局与 `Float.floatToIntBits` 相同，区别只在 NaN：它不会把各种 NaN 折叠成规范值。
-
 ```java
 public static int floatToRawIntBits(float value)
 ```
+
+## 描述
+
+`Float.floatToRawIntBits(float)` 按 IEEE 754「single format」位布局返回 `float` 参数的位表示，并且**保留 Not-a-Number（NaN）的原始位模式**。位布局与 `Float.floatToIntBits` 相同，区别只在 NaN：它不会把各种 NaN 折叠成规范值。
 
 32 位划分：
 

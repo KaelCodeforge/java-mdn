@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#empty
 
 # empty()
 
-`empty` 返回一个空的顺序 `DoubleStream`，不含任何元素。
-
 ```java
 public static DoubleStream empty()
 ```
+
+## 描述
+
+`empty` 返回一个空的顺序 `DoubleStream`，不含任何元素。
 
 ## 返回值
 

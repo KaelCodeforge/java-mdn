@@ -5,11 +5,13 @@ compat: java.util.Vector#removeAll
 
 # removeAll()
 
-从 `Vector` 中删除所有包含在指定集合里的元素。
-
 ```java
 public boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+从 `Vector` 中删除所有包含在指定集合里的元素。
 
 逐个检查向量元素，凡是 `collection.contains(element)` 为 `true` 的都删除，剩余元素保持原有相对顺序。传入集合中那些不在向量里的元素会被忽略。
 

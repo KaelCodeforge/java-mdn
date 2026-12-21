@@ -5,19 +5,19 @@ compat: java.util.List#clear
 
 # clear()
 
-`List` 的 **`clear()`** 删除列表中的全部元素；方法返回后列表为空。
-
 ```java
 public abstract void clear()
 ```
 
+## 描述
+
+`List` 的 **`clear()`** 删除列表中的全部元素；方法返回后列表为空。
+
+`clear()` 是可选操作。对数组实现的列表（如 `ArrayList`）来说，清空只是把元素引用置空并调整大小，底层数组的容量通常仍会保留；如果希望释放占用的空间，需要另外处理。清空后的列表 `size()` 为 `0`、{{Jref java.util.List#isEmpty}} 返回 `true`。
+
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-`clear()` 是可选操作。对数组实现的列表（如 `ArrayList`）来说，清空只是把元素引用置空并调整大小，底层数组的容量通常仍会保留；如果希望释放占用的空间，需要另外处理。清空后的列表 `size()` 为 `0`、{{Jref java.util.List#isEmpty}} 返回 `true`。
 
 ## 异常
 

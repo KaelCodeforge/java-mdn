@@ -5,11 +5,13 @@ compat: java.lang.Throwable#getStackTrace
 
 # getStackTrace()
 
-`Throwable` 的 **`getStackTrace`** 方法以编程方式提供 {{Jref java.lang.Throwable#printStackTrace}} 打印的栈回溯信息：返回一个栈帧元素数组，每个元素代表一个栈帧。
-
 ```java
 public StackTraceElement[] getStackTrace()
 ```
+
+## 描述
+
+`Throwable` 的 **`getStackTrace`** 方法以编程方式提供 {{Jref java.lang.Throwable#printStackTrace}} 打印的栈回溯信息：返回一个栈帧元素数组，每个元素代表一个栈帧。
 
 数组的第 0 个元素（假设数组非空）是栈顶，即调用序列里最后一个方法调用，通常是创建并抛出这个异常的位置；最后一个元素是栈底，即调用序列里最早的方法调用。某些虚拟机在特定情况下可能省略一个或多个栈帧；极端情况下，完全拿不到栈信息的虚拟机可以返回长度为 0 的数组。一般来说，这个方法返回的数组包含 `printStackTrace` 会打印的每个栈帧。
 

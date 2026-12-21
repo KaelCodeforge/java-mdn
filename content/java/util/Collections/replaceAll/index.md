@@ -5,11 +5,13 @@ compat: java.util.Collections#replaceAll
 
 # replaceAll()
 
-`Collections.replaceAll` 把列表中所有等于指定旧值的元素替换为新值。更正式地说，对 `list` 中每个满足 `(oldVal == null ? e == null : oldVal.equals(e))` 的元素 `e`，用 `newVal` 替换它。这个方法不改变列表的大小。
-
 ```java
 public static boolean replaceAll(java.util.List<T> list, T oldValue, T newValue)
 ```
+
+## 描述
+
+`Collections.replaceAll` 把列表中所有等于指定旧值的元素替换为新值。更正式地说，对 `list` 中每个满足 `(oldVal == null ? e == null : oldVal.equals(e))` 的元素 `e`，用 `newVal` 替换它。这个方法不改变列表的大小。
 
 ## 参数
 

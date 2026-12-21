@@ -5,11 +5,13 @@ compat: java.util.LinkedList#getFirst
 
 # getFirst()
 
-`LinkedList.getFirst` 返回链表的第一个元素，但不移除它。它等价于 `element()`，也是 `Deque` 接口用来查询队首的方法；链表为空时抛出 `NoSuchElementException`。
-
 ```java
 public E getFirst()
 ```
+
+## 描述
+
+`LinkedList.getFirst` 返回链表的第一个元素，但不移除它。它等价于 `element()`，也是 `Deque` 接口用来查询队首的方法；链表为空时抛出 `NoSuchElementException`。
 
 ## 返回值
 

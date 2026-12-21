@@ -5,11 +5,13 @@ compat: java.lang.Math#exp
 
 # exp()
 
-返回自然对数的底数 e 的 `value` 次幂（即 e^value），是 {{Jref java.lang.Math#log}} 的反函数。
-
 ```java
 public static double exp(double exponent)
 ```
+
+## 描述
+
+返回自然对数的底数 e 的 `value` 次幂（即 e^value），是 {{Jref java.lang.Math#log}} 的反函数。
 
 ## 参数
 

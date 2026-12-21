@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_ARABIC_NUMBER
 
 # DIRECTIONALITY_ARABIC_NUMBER
 
-Unicode 双向类别 `AN`（Arabic Number，阿拉伯数字）的常量，属于弱类型（Weak）。`Character.getDirectionality(char)` 对阿拉伯-印度数字（如 U+0660）等字符返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_ARABIC_NUMBER
 ```
+
+## 描述
+
+Unicode 双向类别 `AN`（Arabic Number，阿拉伯数字）的常量，属于弱类型（Weak）。`Character.getDirectionality(char)` 对阿拉伯-印度数字（如 U+0660）等字符返回这个值。
 
 ## 字段值
 

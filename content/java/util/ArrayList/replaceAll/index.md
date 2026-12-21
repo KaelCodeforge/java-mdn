@@ -5,11 +5,13 @@ compat: java.util.ArrayList#replaceAll
 
 # replaceAll()
 
-`ArrayList` 的 **`replaceAll`** 把每个元素都换成一个新值：传一个「旧值变新值」的函数，它就地改完整个列表。
-
 ```java
 public void replaceAll(java.util.function.UnaryOperator<E> operator)
 ```
+
+## 描述
+
+`ArrayList` 的 **`replaceAll`** 把每个元素都换成一个新值：传一个「旧值变新值」的函数，它就地改完整个列表。
 
 和 `forEach` 的区别是：「我想改每个元素」这件事用 `replaceAll` 表达得更准确——它明确承诺把 `apply` 的返回值写回去。长度不变、顺序不变；函数返回 `null` 是允许的，那些位置就变成 `null`。
 

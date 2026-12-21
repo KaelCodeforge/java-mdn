@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#floorDiv
 
 # floorDiv()
 
-`StrictMath.floorDiv` 返回不大于两个参数代数商的最大 `int` 或 `long` 值，也就是向负无穷方向取整的整数除法。
-
 ```java
 public static int floorDiv(int dividend, int divisor)
 public static long floorDiv(long dividend, long divisor)
 ```
+
+## 描述
+
+`StrictMath.floorDiv` 返回不大于两个参数代数商的最大 `int` 或 `long` 值，也就是向负无穷方向取整的整数除法。
 
 它和 `/` 运算符的区别在于负数的处理：`-7 / 2` 向零取整得 `-3`，而 `floorDiv(-7, 2)` 向负无穷取整得 `-4`，满足 `floorDiv(x, y) × y + floorMod(x, y) == x`。
 

@@ -5,11 +5,13 @@ compat: java.util.MissingFormatArgumentException#getFormatSpecifier
 
 # getFormatSpecifier()
 
-返回没有对应参数的格式说明符。
-
 ```java
 public String getFormatSpecifier()
 ```
+
+## 描述
+
+返回没有对应参数的格式说明符。
 
 返回值就是构造异常时传入的格式说明符字符串。由 `String.format` 抛出时，它包含完整的说明符（从 `%` 到转换字符），例如参数不足时的 `"%s"`，或参数索引越界时的 `"%2$s"`。
 

@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findResources
 
 # findResources()
 
-`ClassLoader` 的 **`findResources`** 返回一个枚举，列出当前类加载器能提供的所有同名资源的 `URL`。类加载器实现应当重写它来指定资源从哪里加载；默认实现返回空枚举。
-
 ```java
 protected Enumeration<URL> findResources(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findResources`** 返回一个枚举，列出当前类加载器能提供的所有同名资源的 `URL`。类加载器实现应当重写它来指定资源从哪里加载；默认实现返回空枚举。
 
 一个资源名可能在多个位置重复出现，`findResources` 负责枚举本加载器范围内的全部结果；`getResources` 会把它和父加载器的结果合并后一起返回。
 

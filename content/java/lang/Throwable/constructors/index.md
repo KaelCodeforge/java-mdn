@@ -5,8 +5,6 @@ compat: java.lang.Throwable#constructors
 
 # Throwable(...)
 
-`Throwable` 的构造器重载组，共 5 个重载：无参构造器，以及可以指定消息、原因（cause）、是否启用抑制、栈回溯是否可写的各种组合。所有公开构造器都会调用 {{Jref java.lang.Throwable#fillInStackTrace}} 记录当前线程的调用栈；只有受保护的完整构造器可以在关闭抑制或关闭栈回溯时跳过记录。
-
 ```java
 public Throwable()
 public Throwable(String message)
@@ -14,6 +12,10 @@ public Throwable(String message, Throwable cause)
 protected Throwable(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)
 public Throwable(Throwable cause)
 ```
+
+## 描述
+
+`Throwable` 的构造器重载组，共 5 个重载：无参构造器，以及可以指定消息、原因（cause）、是否启用抑制、栈回溯是否可写的各种组合。所有公开构造器都会调用 {{Jref java.lang.Throwable#fillInStackTrace}} 记录当前线程的调用栈；只有受保护的完整构造器可以在关闭抑制或关闭栈回溯时跳过记录。
 
 - `Throwable()`：消息为 `null`，原因未初始化（之后可以调用 {{Jref java.lang.Throwable#initCause}} 设置）。
 - `Throwable(String message)`：指定详细消息，原因未初始化，之后可以调用 {{Jref java.lang.Throwable#initCause}} 设置。

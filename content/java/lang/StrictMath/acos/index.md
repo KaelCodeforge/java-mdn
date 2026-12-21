@@ -5,13 +5,17 @@ compat: java.lang.StrictMath#acos
 
 # acos()
 
-`StrictMath.acos` 返回一个值的反余弦（arccos），结果位于 `0.0` 到 `π` 之间。
-
 ```java
 public static double acos(double value)
 ```
 
+## 描述
+
+`StrictMath.acos` 返回一个值的反余弦（arccos），结果位于 `0.0` 到 `π` 之间。
+
 它是 {{Jref java.lang.StrictMath#cos}} 在区间 `[0, π]` 上的反函数：对 `[-1, 1]` 内的 `x`，`acos(cos(x))` 约等于 `x`（当 `x` 在该区间内时）。
+
+它不会抛异常，越界输入只是得到 `NaN`。
 
 ## 参数
 
@@ -29,8 +33,6 @@ public static double acos(double value)
 | `NaN`，或绝对值大于 `1` | `NaN` |
 | `1.0` | `0.0` |
 | `-1.0` | `π` |
-
-它不会抛异常，越界输入只是得到 `NaN`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#LETTER_NUMBER
 
 # LETTER_NUMBER
 
-Unicode 通用类别 `Nl`（Letter Number，字母数字）的类别常量。用字母或类字母符号表示的数字属于这一类，例如罗马数字 U+2160（Ⅰ），`Character.getType('\u2160')` 返回这个值。
-
 ```java
 public static final byte LETTER_NUMBER
 ```
+
+## 描述
+
+Unicode 通用类别 `Nl`（Letter Number，字母数字）的类别常量。用字母或类字母符号表示的数字属于这一类，例如罗马数字 U+2160（Ⅰ），`Character.getType('\u2160')` 返回这个值。
 
 ## 字段值
 

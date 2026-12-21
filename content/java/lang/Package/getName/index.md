@@ -5,17 +5,19 @@ compat: java.lang.Package#getName
 
 # getName()
 
-返回本 `Package` 所代表的包的**全限定名**，例如 `java.lang`。这个名称就是《Java 语言规范》里定义的包名，和 `Class.getPackage()` 拿到的 `Package` 一一对应。
-
 ```java
 public String getName()
 ```
 
+## 描述
+
+返回本 `Package` 所代表的包的**全限定名**，例如 `java.lang`。这个名称就是《Java 语言规范》里定义的包名，和 `Class.getPackage()` 拿到的 `Package` 一一对应。
+
+注意：声明在**默认包**（没有 `package` 语句）里的类根本拿不到 `Package` 对象，`getPackage()` 会返回 `null`，所以 `getName()` 也轮不到调用。
+
 ## 返回值
 
 返回 `String`，即包的全限定名：以点号分隔各级包名，**结尾没有点号**，也永远不会是 `null`（构造 `Package` 时包名就是必填项）。它只是名字本身，不包含类名。
-
-注意：声明在**默认包**（没有 `package` 语句）里的类根本拿不到 `Package` 对象，`getPackage()` 会返回 `null`，所以 `getName()` 也轮不到调用。
 
 ## 示例
 

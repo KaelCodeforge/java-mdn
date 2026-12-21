@@ -5,11 +5,15 @@ compat: java.util.Locale#toLanguageTag
 
 # toLanguageTag()
 
-返回表示该 `Locale` 的良构 IETF BCP 47 语言标签，例如 `en-US`、`zh-Hant-TW`、`th-TH-u-nu-thai`。需要把 Locale 当字符串交换时应该用这个方法，而不是 {{Jref java.util.Locale#toString}}。
-
 ```java
 public String toLanguageTag()
 ```
+
+## 描述
+
+返回表示该 `Locale` 的良构 IETF BCP 47 语言标签，例如 `en-US`、`zh-Hant-TW`、`th-TH-u-nu-thai`。需要把 Locale 当字符串交换时应该用这个方法，而不是 {{Jref java.util.Locale#toString}}。
+
+该方法生成的标签**语法上一定良构**，但不一定是 IANA 子标签注册表里已注册的合法标签，例如 `new Locale("xx", "YY").toLanguageTag()` 返回 `"xx-YY"`。
 
 ## 返回值
 
@@ -22,8 +26,6 @@ public String toLanguageTag()
 | variant | 良构时每个子段作为一个子标签输出；子段都匹配 `[0-9a-zA-Z]{1,8}` 但整体不合规时，从第一个不合规子段起放进私有扩展 `x-lvariant-…`；有子段不匹配时截断，剩余部分同样放进 `x-lvariant-…` |
 
 此外还做两种历史兼容转换：旧的 ISO 语言代码 `iw`、`ji`、`in` 分别转成 `he`、`yi`、`id`；语言 `no`、国家 `NO`、变体 `NY` 组合转成 `nn-NO`。
-
-该方法生成的标签**语法上一定良构**，但不一定是 IANA 子标签注册表里已注册的合法标签，例如 `new Locale("xx", "YY").toLanguageTag()` 返回 `"xx-YY"`。
 
 ## 示例
 

@@ -5,12 +5,14 @@ compat: java.util.Locale#getDisplayVariant
 
 # getDisplayVariant()
 
-返回适合展示给用户看的 variant（变体）代码名称。无参重载按默认的 `DISPLAY` 区域做本地化；带参重载按传入的 `locale` 做本地化。如果该 `Locale` 没有指定 variant 代码，返回空字符串。
-
 ```java
 public final String getDisplayVariant()
 public String getDisplayVariant(java.util.Locale locale)
 ```
+
+## 描述
+
+返回适合展示给用户看的 variant（变体）代码名称。无参重载按默认的 `DISPLAY` 区域做本地化，等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域；带参重载按传入的 `locale` 做本地化。如果该 `Locale` 没有指定 variant 代码，返回空字符串。
 
 ## 参数
 
@@ -21,7 +23,7 @@ public String getDisplayVariant(java.util.Locale locale)
 
 ## 返回值
 
-返回本地化后的 variant 显示名字符串。没有对应译名时会回退到 variant 代码本身，例如 `de-DE-x-lvariant-POSIX` 的 variant 是 `POSIX`，`getDisplayVariant(Locale.US)` 返回 `POSIX`；没有 variant 的 `Locale.US` 返回 `""`。无参重载等价于传 `Locale.getDefault(Locale.Category.DISPLAY)`，结果取决于运行环境的默认显示区域。
+返回本地化后的 variant 显示名字符串。没有对应译名时会回退到 variant 代码本身，例如 `de-DE-x-lvariant-POSIX` 的 variant 是 `POSIX`，`getDisplayVariant(Locale.US)` 返回 `POSIX`；没有 variant 的 `Locale.US` 返回 `""`。
 
 ## 异常
 

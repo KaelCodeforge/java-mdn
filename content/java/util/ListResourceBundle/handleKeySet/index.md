@@ -5,11 +5,13 @@ compat: java.util.ListResourceBundle#handleKeySet
 
 # handleKeySet()
 
-`handleKeySet` 返回一个 `Set`，只包含**本资源包自己**拥有的键，不包含父包的键。
-
 ```java
 protected Set<String> handleKeySet()
 ```
+
+## 描述
+
+`handleKeySet` 返回一个 `Set`，只包含**本资源包自己**拥有的键，不包含父包的键。
 
 ## 返回值
 

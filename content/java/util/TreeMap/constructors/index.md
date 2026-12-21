@@ -5,14 +5,16 @@ compat: java.util.TreeMap#constructors
 
 # TreeMap(...)
 
-`TreeMap` 的四个构造器：前两个创建空映射，分别按 key 的自然顺序或给定比较器排序；后两个从已有映射复制条目，其中 `SortedMap` 版本还会沿用原映射的排序方式。
-
 ```java
 public TreeMap()
 public TreeMap(java.util.Comparator<? super K> comparator)
 public TreeMap(java.util.Map<? extends K, ? extends V> map)
 public TreeMap(java.util.SortedMap<K, ? extends V> map)
 ```
+
+## 描述
+
+`TreeMap` 的四个构造器：前两个创建空映射，分别按 key 的自然顺序或给定比较器排序；后两个从已有映射复制条目，其中 `SortedMap` 版本还会沿用原映射的排序方式。
 
 - **`TreeMap()`**：构造一个空树映射，按 key 的自然顺序排序。插入的所有 key 都必须实现 `Comparable` 且彼此可比较，否则对应的 `put` 调用会抛 `ClassCastException`。
 - **`TreeMap(Comparator)`**：构造一个空树映射，按给定比较器排序。插入的所有 key 在给定比较器下必须彼此可比较；`comparator` 为 `null` 时退回 key 的自然顺序。

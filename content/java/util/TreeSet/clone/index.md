@@ -5,11 +5,13 @@ compat: java.util.TreeSet#clone
 
 # clone()
 
-`TreeSet` 的 **`clone`** 返回这个 `TreeSet` 实例的浅拷贝：集合结构被复制，元素对象本身不会被克隆。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`TreeSet` 的 **`clone`** 返回这个 `TreeSet` 实例的浅拷贝：集合结构被复制，元素对象本身不会被克隆。
 
 ## 返回值
 

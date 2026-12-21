@@ -5,17 +5,13 @@ compat: java.lang.Runnable#run
 
 # run()
 
-`Runnable` 的唯一抽象方法。当实现了 `Runnable` 接口的对象被用来创建线程时，启动该线程会导致对象的 `run` 方法在那个单独执行的线程中被调用。
-
 ```java
 public abstract void run()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+`Runnable` 的唯一抽象方法。当实现了 `Runnable` 接口的对象被用来创建线程时，启动该线程会导致对象的 `run` 方法在那个单独执行的线程中被调用。
 
 `run` 方法的一般约定（general contract）是：它可以执行任何操作（may take any action whatsoever）。
 
@@ -25,6 +21,10 @@ public abstract void run()
 - **`run()` 不声明受检异常**：任务里如果抛出了受检异常，必须自行 `try/catch` 处理；未受检异常会直接向外传播（在线程中执行时，会交给线程的未捕获异常处理器）。
 - **`run()` 可以被多次调用**：同一个 `Runnable` 对象传给多个线程或多次 `run()`，方法体就会执行多次，任务对象中的可变状态需要自行保证线程安全。
 - 通常用 lambda 或匿名类实现本方法，见 [`Runnable`](../index.md) 类页的示例。
+
+## 返回值
+
+没有返回值。
 
 ## 示例
 

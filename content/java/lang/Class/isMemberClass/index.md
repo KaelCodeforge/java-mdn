@@ -5,11 +5,13 @@ compat: java.lang.Class#isMemberClass
 
 # isMemberClass()
 
-`Class` 的 `isMemberClass` 判断底层类是不是**成员类**，也就是直接声明在另一个类或接口内部、有名字的类（包括 `static` 嵌套类和内部类）。局部类和匿名类不是成员类。
-
 ```java
 public boolean isMemberClass()
 ```
+
+## 描述
+
+`Class` 的 `isMemberClass` 判断底层类是不是**成员类**，也就是直接声明在另一个类或接口内部、有名字的类（包括 `static` 嵌套类和内部类）。局部类和匿名类不是成员类。
 
 ## 返回值
 

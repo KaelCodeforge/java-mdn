@@ -5,11 +5,13 @@ compat: java.util.Calendar#setTimeZone
 
 # setTimeZone()
 
-`Calendar` 的 **`setTimeZone(TimeZone)`** 方法设置日历使用的时区。设置的瞬间保持不变，但日历字段会按新时区重新计算：例如同一纪元毫秒值在 UTC 下小时是 0，切到 `GMT+08:00` 后小时变为 8。
-
 ```java
 public void setTimeZone(java.util.TimeZone zone)
 ```
+
+## 描述
+
+`Calendar` 的 **`setTimeZone(TimeZone)`** 方法设置日历使用的时区。设置的瞬间保持不变，但日历字段会按新时区重新计算：例如同一纪元毫秒值在 UTC 下小时是 0，切到 `GMT+08:00` 后小时变为 8。
 
 修改时区后，已缓存的字段被标记为失效，下次读取字段时会用新的时区从当前时间重新计算。
 

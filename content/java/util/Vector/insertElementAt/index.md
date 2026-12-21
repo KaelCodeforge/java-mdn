@@ -5,11 +5,13 @@ compat: java.util.Vector#insertElementAt
 
 # insertElementAt()
 
-在 `Vector` 的指定下标 `index` 处插入一个元素。原下标及之后的所有元素整体后移一位，各加 1。
-
 ```java
 public void insertElementAt(E object, int index)
 ```
+
+## 描述
+
+在 `Vector` 的指定下标 `index` 处插入一个元素。原下标及之后的所有元素整体后移一位，各加 1。
 
 `index` 的取值范围是 `0` 到当前 `size()`（含）。当 `index` 等于 `size()` 时，新元素直接追加到末尾，效果等同 `add(E)`。功能上与 `List` 的 `add(int, E)` 相同，只是参数顺序相反：`insertElementAt(E, int)` 把元素放在前、下标放在后，以贴近数组式写法 `arr[i] = x`。
 

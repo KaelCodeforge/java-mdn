@@ -5,11 +5,13 @@ compat: java.util.Calendar#YEAR
 
 # YEAR
 
-用于 `get` 和 `set` 的字段编号，表示年份。它是一个与日历系统相关的值，具体含义见各子类的文档，例如 `GregorianCalendar` 中表示公历年份，可与 `ERA` 字段（公元/公元前）配合表达纪年。
-
 ```java
 public static final int YEAR
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示年份。它是一个与日历系统相关的值，具体含义见各子类的文档，例如 `GregorianCalendar` 中表示公历年份，可与 `ERA` 字段（公元/公元前）配合表达纪年。
 
 ## 字段值
 

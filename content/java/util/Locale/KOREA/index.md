@@ -5,11 +5,13 @@ compat: java.util.Locale#KOREA
 
 # KOREA
 
-`Locale.KOREA` 是表示韩国的区域常量，相当于 `new Locale("ko", "KR")`：语言为 `ko`，国家为 `KR`，`toString()` 得到 `ko_KR`。
-
 ```java
 public static final Locale KOREA
 ```
+
+## 描述
+
+`Locale.KOREA` 是表示韩国的区域常量，相当于 `new Locale("ko", "KR")`：语言为 `ko`，国家为 `KR`，`toString()` 得到 `ko_KR`。
 
 它是“国家”类常量：同时指定了语言和国家。只指定韩语语言时用 {{Jref java.util.Locale#KOREAN}}。
 

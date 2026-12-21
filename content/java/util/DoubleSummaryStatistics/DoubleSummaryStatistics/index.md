@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#DoubleSummaryStatistics
 
 # DoubleSummaryStatistics(...)
 
-创建一个空的统计对象：计数为 `0`、总和为 `0.0`、最小值为 `Double.POSITIVE_INFINITY`、最大值为 `Double.NEGATIVE_INFINITY`、平均值为 `0.0`，等待通过 `accept` 或 `combine` 填入数值。
-
 ```java
 public DoubleSummaryStatistics()
 ```
+
+## 描述
+
+创建一个空的统计对象：计数为 `0`、总和为 `0.0`、最小值为 `Double.POSITIVE_INFINITY`、最大值为 `Double.NEGATIVE_INFINITY`、平均值为 `0.0`，等待通过 `accept` 或 `combine` 填入数值。
 
 这个构造器只做状态初始化，不做任何 I/O 或参数检查。创建后可以直接读取各项统计值，得到的是空集合的约定结果（见下方示例）。它最常见的使用方式是作为方法引用传给流的 `collect`：`DoubleStream.collect(DoubleSummaryStatistics::new, DoubleSummaryStatistics::accept, DoubleSummaryStatistics::combine)`。
 

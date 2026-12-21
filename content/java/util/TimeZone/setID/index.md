@@ -5,11 +5,13 @@ compat: java.util.TimeZone#setID
 
 # setID()
 
-`TimeZone` 的 **`setID`** 设置当前时区对象的 ID。它只改 ID 字符串，不会改动偏移量、夏令时规则等其他任何数据。
-
 ```java
 public void setID(String zoneId)
 ```
+
+## 描述
+
+`TimeZone` 的 **`setID`** 设置当前时区对象的 ID。它只改 ID 字符串，不会改动偏移量、夏令时规则等其他任何数据。
 
 因为 `TimeZone` 可能是共享或缓存的，修改前通常先用 {{Jref java.util.TimeZone#clone}} 复制一份。另外，实现会在 ID 为 `null` 时抛 `NullPointerException`（javadoc 未声明该异常，但源码行为如此）。
 

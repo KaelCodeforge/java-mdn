@@ -5,12 +5,14 @@ compat: java.util.StringJoiner#constructors
 
 # StringJoiner(...)
 
-`StringJoiner` 的构造器用于创建一个空的拼接器：两参数重载只用分隔符，三参数重载同时指定前缀、分隔符和后缀。
-
 ```java
 public StringJoiner(CharSequence delimiter)
 public StringJoiner(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
 ```
+
+## 描述
+
+`StringJoiner` 的构造器用于创建一个空的拼接器：两参数重载只用分隔符，三参数重载同时指定前缀、分隔符和后缀。
 
 只给 `delimiter` 的构造器没有前缀和后缀；如果之后没有添加任何元素就读取它的值，结果里不会带前缀或后缀（除非先调用过 {{Jref java.util.StringJoiner#setEmptyValue}}）。
 

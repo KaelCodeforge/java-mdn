@@ -5,11 +5,13 @@ compat: java.util.Calendar#DAY_OF_WEEK_IN_MONTH
 
 # DAY_OF_WEEK_IN_MONTH
 
-用于 `get` 和 `set` 的字段编号，表示当月第几个星期几。它与 `DAY_OF_WEEK` 字段一起唯一确定月内的某一天。
-
 ```java
 public static final int DAY_OF_WEEK_IN_MONTH
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示当月第几个星期几。它与 `DAY_OF_WEEK` 字段一起唯一确定月内的某一天。
 
 ## 字段值
 

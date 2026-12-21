@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#getSecurityContext
 
 # getSecurityContext()
 
-`SecurityManager.getSecurityContext` 创建一个封装当前执行环境的对象，也就是当前调用上下文的一份“快照”。它用在“受托方法代替另一个方法执行敏感操作”的场景：例如三参数的 `checkConnect` 和两参数的 `checkRead` 都需要判断另一个（可能不受信任的）方法自己是否有权读文件或打开套接字，于是先用这个方法保存那个方法调用时的上下文，之后再拿它做权限判断。
-
 ```java
 public Object getSecurityContext()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.getSecurityContext` 创建一个封装当前执行环境的对象，也就是当前调用上下文的一份“快照”。它用在“受托方法代替另一个方法执行敏感操作”的场景：例如三参数的 `checkConnect` 和两参数的 `checkRead` 都需要判断另一个（可能不受信任的）方法自己是否有权读文件或打开套接字，于是先用这个方法保存那个方法调用时的上下文，之后再拿它做权限判断。
 
 默认实现返回一个 `java.security.AccessControlContext` 对象（取自 `AccessController.getContext()`）。这个对象可以传给带上下文参数的 `checkPermission(Permission, Object)`、`checkConnect(String, int, Object)`、`checkRead(String, Object)` 等方法；如果传给这些方法的是其他类型（包括 `null`），它们会抛出 `SecurityException`。
 

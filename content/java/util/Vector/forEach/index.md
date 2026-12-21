@@ -5,11 +5,13 @@ compat: java.util.Vector#forEach
 
 # forEach()
 
-`Vector.forEach(Consumer)` 对表中的每个元素依次执行指定动作，直到所有元素都处理完或动作抛出异常为止。
-
 ```java
 public void forEach(java.util.function.Consumer<? super E> action)
 ```
+
+## 描述
+
+`Vector.forEach(Consumer)` 对表中的每个元素依次执行指定动作，直到所有元素都处理完或动作抛出异常为止。
 
 动作按迭代顺序执行，也就是按下标从 0 到 `size() - 1` 的顺序。动作抛出的异常会原样传给调用者。`Vector` 重写了 `Iterable` 的默认实现：遍历期间如果表被结构性修改（增加或删除元素），会在检测到之后抛出 `ConcurrentModificationException`。如果在动作里修改这个表，不要指望遍历继续按预期进行。
 

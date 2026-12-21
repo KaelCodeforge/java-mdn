@@ -5,11 +5,13 @@ compat: java.lang.Iterable#iterator
 
 # iterator()
 
-`Iterable` 的 **`iterator`** 是接口唯一的抽象方法，返回一个遍历本对象元素的迭代器（`Iterator<T>`）。for-each 循环和接口默认的 `forEach` 都依赖它。
-
 ```java
 public abstract Iterator<T> iterator()
 ```
+
+## 描述
+
+`Iterable` 的 **`iterator`** 是接口唯一的抽象方法，返回一个遍历本对象元素的迭代器（`Iterator<T>`）。for-each 循环和接口默认的 `forEach` 都依赖它。
 
 实现 `Iterable` 时必须实现这个方法。返回的迭代器通过 `hasNext()` 判断是否还有元素、用 `next()` 取出下一个元素；如果 `hasNext()` 为 `false` 还继续调用 `next()`，会抛出 `NoSuchElementException`。迭代器按什么顺序返回元素由具体实现决定，接口本身不规定顺序。
 

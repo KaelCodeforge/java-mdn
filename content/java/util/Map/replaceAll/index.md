@@ -5,11 +5,13 @@ compat: java.util.Map#replaceAll
 
 # replaceAll()
 
-`Map` 的 **`replaceAll`** 用给定函数对每个条目的计算结果替换该条目的值，直到所有条目都被处理，或者函数抛出异常为止。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+`Map` 的 **`replaceAll`** 用给定函数对每个条目的计算结果替换该条目的值，直到所有条目都被处理，或者函数抛出异常为止。
 
 函数抛出的异常会转交给调用者。默认实现等价于遍历 `entrySet()`，对每个条目执行 `entry.setValue(function.apply(entry.getKey(), entry.getValue()))`；如果遍历过程中发现条目已被移除，会抛出 `ConcurrentModificationException`。
 

@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedList
 
 # synchronizedList()
 
-`Collections.synchronizedList` 返回一个由指定列表支持的**同步（线程安全）列表**视图。为了保证金访问是串行的，对底层列表的**所有**访问都必须通过返回的列表进行。
-
 ```java
 public static List<T> synchronizedList(java.util.List<T> list)
 ```
+
+## 描述
+
+`Collections.synchronizedList` 返回一个由指定列表支持的**同步（线程安全）列表**视图。为了保证金访问是串行的，对底层列表的**所有**访问都必须通过返回的列表进行。
 
 它和原列表共享数据，单个方法调用（如 `add`、`get`、`set`）由返回的列表加锁同步；但组合操作或遍历仍要自己加锁。
 

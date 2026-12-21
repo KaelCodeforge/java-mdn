@@ -5,11 +5,13 @@ compat: java.lang.Double#MIN_NORMAL
 
 # MIN_NORMAL
 
-`Double.MIN_NORMAL` 是 `double` 类型能表示的**最小正规格化值**，等于 `2^-1022`，十进制约为 `2.2250738585072014E-308`。
-
 ```java
 public static final double MIN_NORMAL
 ```
+
+## 描述
+
+`Double.MIN_NORMAL` 是 `double` 类型能表示的**最小正规格化值**，等于 `2^-1022`，十进制约为 `2.2250738585072014E-308`。
 
 它等于十六进制浮点字面量 `0x1.0p-1022`，也等于 `Double.longBitsToDouble(0x0010000000000000L)`。比它更小的正数只能以次正规形式表示（有效位数逐位减少），直到 `MIN_VALUE`。判断一个数是否为次正规数时，可以用 `Math.abs(x) < Double.MIN_NORMAL`。
 

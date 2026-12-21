@@ -5,11 +5,23 @@ compat: java.util.stream.IntStream#range
 
 # range()
 
-`IntStream` 的 **`range(int, int)`** 是静态工厂，返回一个从 `startInclusive`（含）到 `endExclusive`（不含）的顺序 `IntStream`，步长为 1。它等价于一段递增的 `for` 循环，只是把循环体交给流管道。
-
 ```java
 public static IntStream range(int startInclusive, int endExclusive)
 ```
+
+## 描述
+
+`IntStream` 的 **`range(int, int)`** 是静态工厂，返回一个从 `startInclusive`（含）到 `endExclusive`（不含）的顺序 `IntStream`，步长为 1。它等价于一段递增的 `for` 循环，只是把循环体交给流管道。
+
+等价的普通循环写法：
+
+```java
+for (int i = startInclusive; i < endExclusive; i++) { ... }
+```
+
+流版本的区间是左闭右开，和数组下标习惯一致；如果两端都想包含，用 {{Jref java.util.stream.IntStream#rangeClosed}}。
+
+结果流是有界的，但要注意 `endExclusive - startInclusive` 很大时元素个数也很多，通常应配合中间操作或终端操作按需使用。
 
 ## 参数
 
@@ -25,18 +37,7 @@ public static IntStream range(int startInclusive, int endExclusive)
 返回**顺序且有序**的 `IntStream`，元素依次为 `startInclusive`、`startInclusive + 1`、……直到 `endExclusive - 1`，共 `endExclusive - startInclusive` 个。
 
 - `startInclusive >= endExclusive` 时返回空流（不抛异常）；
-- 支持负数区间；
-- 结果流是有界的，但要注意 `endExclusive - startInclusive` 很大时元素个数也很多，通常应配合中间操作或终端操作按需使用。
-
-## 说明
-
-等价的普通循环写法：
-
-```java
-for (int i = startInclusive; i < endExclusive; i++) { ... }
-```
-
-流版本的区间是左闭右开，和数组下标习惯一致；如果两端都想包含，用 {{Jref java.util.stream.IntStream#rangeClosed}}。
+- 支持负数区间。
 
 ## 示例
 

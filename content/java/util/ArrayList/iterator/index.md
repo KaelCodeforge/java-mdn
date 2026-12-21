@@ -5,17 +5,17 @@ compat: java.util.ArrayList#iterator
 
 # iterator()
 
-`ArrayList` 的 **`iterator`** 返回一个从头开始的正向迭代器。增强 `for` 循环、Stream、`forEach` 这些写法背后用的都是它。
-
 ```java
 public Iterator<E> iterator()
 ```
 
+## 描述
+
+`ArrayList` 的 **`iterator`** 返回一个从头开始的正向迭代器。增强 `for` 循环、Stream、`forEach` 这些写法背后用的都是它。
+
 它值得单独学一个方法的原因只有一个：**边遍历边删**。这是唯一"合法修改列表却不触发 `ConcurrentModificationException`"的入口。
 
-## 返回值
-
-返回一个 `Iterator<E>`，只有三个方法：
+返回的迭代器只有三个方法：
 
 | 方法 | 作用 |
 |---|---|
@@ -24,6 +24,10 @@ public Iterator<E> iterator()
 | `remove()` | 删掉刚才 `next()` 返回的那个元素 |
 
 `ArrayList` 的迭代器是 **fail-fast** 的：创建之后只要列表被外部结构性地改过（增、删、扩容），下一次 `next()` 就抛 `ConcurrentModificationException`。它靠的是一个 `modCount` 计数器，改了就比不过。
+
+## 返回值
+
+返回一个 `Iterator<E>`，从列表开头开始正向遍历。
 
 ## 示例
 

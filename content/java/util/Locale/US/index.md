@@ -5,11 +5,13 @@ compat: java.util.Locale#US
 
 # US
 
-`Locale.US` 是**美国英语**区域的常量，等价于 `new Locale("en", "US")`，toString 为 `en_US`。
-
 ```java
 public static final Locale US
 ```
+
+## 描述
+
+`Locale.US` 是**美国英语**区域的常量，等价于 `new Locale("en", "US")`，toString 为 `en_US`。
 
 ## 字段值
 

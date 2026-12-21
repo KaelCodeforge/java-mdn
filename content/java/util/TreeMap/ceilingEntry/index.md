@@ -5,11 +5,15 @@ compat: java.util.TreeMap#ceilingEntry
 
 # ceilingEntry()
 
-`TreeMap` 的 **`ceilingEntry`** 返回与「大于或等于给定 key 的最小 key」关联的键值对；不存在这样的 key 时返回 `null`。它是 `NavigableMap` 的导航查找方法，用于定位而不是遍历。
-
 ```java
 public Map.Entry<K, V> ceilingEntry(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`ceilingEntry`** 返回与「大于或等于给定 key 的最小 key」关联的键值对；不存在这样的 key 时返回 `null`。它是 `NavigableMap` 的导航查找方法，用于定位而不是遍历。
+
+返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public Map.Entry<K, V> ceilingEntry(K key)
 ## 返回值
 
 返回一个 `Map.Entry<K, V>`：键为映射中大于或等于 `key` 的最小键；如果没有这样的键则返回 `null`。精确命中 `key` 时返回该键对应的条目。
-
-返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
 
 ## 异常
 

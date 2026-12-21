@@ -5,17 +5,19 @@ compat: java.util.SortedMap#values
 
 # values()
 
-`SortedMap` 的 **`values()`** 返回包含本映射中所有值的 `Collection` 视图，其迭代器按对应键的**升序**返回值。
-
 ```java
 public abstract Collection<V> values()
 ```
 
+## 描述
+
+`SortedMap` 的 **`values()`** 返回包含本映射中所有值的 `Collection` 视图，其迭代器按对应键的**升序**返回值。
+
+如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作除外），迭代的结果是未定义的。
+
 ## 返回值
 
 返回本映射所含值的 `Collection` 视图，按**对应键的升序**排列（因此值本身并不一定有序）。集合由映射**支撑**，不是副本：对映射的修改会反映到集合中，反之亦然。它支持通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素（同时删除映射中对应的映射关系），但**不支持** `add` 或 `addAll`。
-
-如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作除外），迭代的结果是未定义的。
 
 ## 示例
 

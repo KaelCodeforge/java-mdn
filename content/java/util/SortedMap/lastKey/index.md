@@ -5,11 +5,13 @@ compat: java.util.SortedMap#lastKey
 
 # lastKey()
 
-`SortedMap` 的 **`lastKey()`** 返回当前映射中最后一个（最高的）键。
-
 ```java
 public abstract K lastKey()
 ```
+
+## 描述
+
+`SortedMap` 的 **`lastKey()`** 返回当前映射中最后一个（最高的）键。
 
 ## 返回值
 

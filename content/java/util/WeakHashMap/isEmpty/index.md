@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#isEmpty
 
 # isEmpty()
 
-判断本 map 是否不包含任何键值映射。返回 `true` 表示没有任何映射。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+判断本 map 是否不包含任何键值映射。返回 `true` 表示没有任何映射。
 
 这个结果是**快照**：键是弱引用，垃圾回收器可能随时回收不再被引用的键，尚未被清理的失效条目会在下一次访问时被移除，因此 `isEmpty` 的结果可能不会反映这些待清理的条目。实现上它等价于 `size() == 0`，而 `size()` 会先清理失效条目。所以即使没有调用任何修改方法，`isEmpty` 也可能随垃圾回收过程从 `false` 变成 `true`。
 

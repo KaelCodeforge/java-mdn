@@ -5,11 +5,13 @@ compat: java.util.TreeSet#size
 
 # size()
 
-`TreeSet` 的 **`size`** 返回集合中元素的个数（基数）。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`TreeSet` 的 **`size`** 返回集合中元素的个数（基数）。
 
 ## 返回值
 

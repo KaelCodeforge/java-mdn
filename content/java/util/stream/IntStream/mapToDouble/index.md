@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#mapToDouble
 
 # mapToDouble()
 
-`IntStream` 的 **`mapToDouble(IntToDoubleFunction)`** 把每个 `int` 元素映射成一个 `double`，得到的是 `DoubleStream`。它是**无状态的中间操作**，个数保持不变。
-
 ```java
 public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction mapper)
 ```
+
+## 描述
+
+`IntStream` 的 **`mapToDouble(IntToDoubleFunction)`** 把每个 `int` 元素映射成一个 `double`，得到的是 `DoubleStream`。它是**无状态的中间操作**，个数保持不变。
+
+从整数流切到小数流用这个方法，不需要先 `boxed()` 再 `map`。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction 
 ## 返回值
 
 返回元素为 `mapper` 结果的新 `DoubleStream`。延迟执行，可在后面继续接 `DoubleStream` 的操作（如 `average`、`sum`、`boxed`）。
-
-## 说明
-
-从整数流切到小数流用这个方法，不需要先 `boxed()` 再 `map`。
 
 ## 示例
 

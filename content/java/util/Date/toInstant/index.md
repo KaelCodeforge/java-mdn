@@ -5,11 +5,13 @@ compat: java.util.Date#toInstant
 
 # toInstant()
 
-`Date` 的 **`toInstant()`** 方法把此 `Date` 对象转换为 `Instant`，得到的 `Instant` 与原对象在时间线上表示同一时刻。
-
 ```java
 public Instant toInstant()
 ```
+
+## 描述
+
+`Date` 的 **`toInstant()`** 方法把此 `Date` 对象转换为 `Instant`，得到的 `Instant` 与原对象在时间线上表示同一时刻。
 
 转换以毫秒为单位，因此结果的小数部分只能是毫秒精度；`getTime()` 返回的值就是 `Instant.toEpochMilli()` 的值。
 

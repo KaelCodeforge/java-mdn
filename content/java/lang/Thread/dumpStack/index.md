@@ -5,19 +5,19 @@ compat: java.lang.Thread#dumpStack
 
 # dumpStack()
 
-`Thread` 的静态方法 **`dumpStack()`** 把当前线程的调用栈打印到标准错误输出流，仅用于调试。
-
 ```java
 public static void dumpStack()
 ```
 
+## 描述
+
+`Thread` 的静态方法 **`dumpStack()`** 把当前线程的调用栈打印到标准错误输出流，仅用于调试。
+
+它的实现就是构造一个消息为 `"Stack trace"` 的 `Exception` 并打印其堆栈，所以输出以 `java.lang.Exception: Stack trace` 开头，后面是调用链。它固定写到标准错误（`System.err`），不会写进 `System.out`；若只是想拿到调用栈数据而不是打印出来，用 `getStackTrace()` 或 `Throwable.printStackTrace()`。
+
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-它的实现就是构造一个消息为 `"Stack trace"` 的 `Exception` 并打印其堆栈，所以输出以 `java.lang.Exception: Stack trace` 开头，后面是调用链。它固定写到标准错误（`System.err`），不会写进 `System.out`；若只是想拿到调用栈数据而不是打印出来，用 `getStackTrace()` 或 `Throwable.printStackTrace()`。
 
 ## 示例
 

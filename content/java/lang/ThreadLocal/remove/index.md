@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#remove
 
 # remove()
 
-移除当前线程在这个线程局部变量里的值。之后如果当前线程再次读取它，会重新调用 {{Jref java.lang.ThreadLocal#initialValue}} 初始化，除非这期间当前线程又调用了 {{Jref java.lang.ThreadLocal#set}}。
-
 ```java
 public void remove()
 ```
+
+## 描述
+
+移除当前线程在这个线程局部变量里的值。之后如果当前线程再次读取它，会重新调用 {{Jref java.lang.ThreadLocal#initialValue}} 初始化，除非这期间当前线程又调用了 {{Jref java.lang.ThreadLocal#set}}。
 
 它只影响调用 `remove` 的那个线程：其他线程各自持有的副本不受影响。由于 `initialValue` 可能在同一个线程里被多次调用，使用它会带来多次初始化的结果。
 

@@ -5,11 +5,13 @@ compat: java.lang.Package#getSpecificationVersion
 
 # getSpecificationVersion()
 
-返回本包所实现的**规范的版本号**。这个字符串必须是由点号分隔的非负十进制整数序列（允许前导零，例如 `2.0`、`1.2.3`），比较版本字符串时从最高位开始逐段按数值比较。信息通常来自清单的 `Specification-Version` 属性。
-
 ```java
 public String getSpecificationVersion()
 ```
+
+## 描述
+
+返回本包所实现的**规范的版本号**。这个字符串必须是由点号分隔的非负十进制整数序列（允许前导零，例如 `2.0`、`1.2.3`），比较版本字符串时从最高位开始逐段按数值比较。信息通常来自清单的 `Specification-Version` 属性。
 
 ## 返回值
 

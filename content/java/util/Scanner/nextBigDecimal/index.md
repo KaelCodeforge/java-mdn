@@ -5,11 +5,13 @@ compat: java.util.Scanner#nextBigDecimal
 
 # nextBigDecimal()
 
-`Scanner` 的 **`nextBigDecimal`** 把输入的下一个 token 扫描为 `BigDecimal`。
-
 ```java
 public BigDecimal nextBigDecimal()
 ```
+
+## 描述
+
+`Scanner` 的 **`nextBigDecimal`** 把输入的下一个 token 扫描为 `BigDecimal`。
 
 如果下一个 token 匹配 `Decimal` 正则表达式，会把 token 去掉所有分组分隔符、通过 `Character.digit` 把非 ASCII 数字映射成 ASCII 数字，再把结果字符串传给 `BigDecimal(String)` 构造器得到值，并让扫描器越过匹配到的输入。如果 token 不匹配十进制数字格式或超出范围，扫描器不会越过导致异常的 token，该 token 仍可用其他方法读取或跳过。
 

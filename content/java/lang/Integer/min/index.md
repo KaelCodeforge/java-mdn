@@ -5,11 +5,13 @@ compat: java.lang.Integer#min
 
 # min()
 
-静态工具：返回两者中较小的。语义与 `Math.min(int, int)` 一致。
-
 ```java
 public static int min(int value, int other)
 ```
+
+## 描述
+
+静态工具：返回两者中较小的。语义与 `Math.min(int, int)` 一致。
 
 ## 返回值
 

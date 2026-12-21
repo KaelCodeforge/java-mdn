@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_COMMON_NUMBER_SEPARATOR
 
 # DIRECTIONALITY_COMMON_NUMBER_SEPARATOR
 
-Unicode 双向类别 `CS`（Common Number Separator，通用数字分隔符）的常量，属于弱类型（Weak）。逗号 `,`、句点 `.` 等用于分隔数字的字符双向类别是 `CS`，`Character.getDirectionality(char)` 对它们返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_COMMON_NUMBER_SEPARATOR
 ```
+
+## 描述
+
+Unicode 双向类别 `CS`（Common Number Separator，通用数字分隔符）的常量，属于弱类型（Weak）。逗号 `,`、句点 `.` 等用于分隔数字的字符双向类别是 `CS`，`Character.getDirectionality(char)` 对它们返回这个值。
 
 ## 字段值
 

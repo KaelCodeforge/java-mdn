@@ -5,6 +5,12 @@ compat: java.util.Collections#disjoint
 
 # disjoint()
 
+```java
+public static boolean disjoint(java.util.Collection<?> collection, java.util.Collection<?> otherCollection)
+```
+
+## 描述
+
 `Collections.disjoint` 判断两个集合**是否有公共元素**：没有任何共同元素时返回 `true`，有至少一个共同元素时返回 `false`。实现上可以遍历其中一个集合并在另一个里做包含判断。
 
 使用时要注意两点：
@@ -13,10 +19,6 @@ compat: java.util.Collections#disjoint
 - 如果集合对可容纳的元素有限制，某些操作可能抛异常；最稳妥的做法是保证两个集合里的元素对彼此都是合法元素。
 
 允许把同一个集合同时传给两个参数，这时当且仅当该集合为空才返回 `true`。
-
-```java
-public static boolean disjoint(java.util.Collection<?> collection, java.util.Collection<?> otherCollection)
-```
 
 ## 参数
 

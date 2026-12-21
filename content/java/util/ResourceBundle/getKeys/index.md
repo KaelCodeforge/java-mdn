@@ -5,19 +5,19 @@ compat: java.util.ResourceBundle#getKeys
 
 # getKeys()
 
-`ResourceBundle` 的 **`getKeys`** 抽象方法返回一个键的枚举，内容是这个资源包**及其父包**包含的全部键。每个具体的资源包子类都必须实现它，供遍历和 `handleKeySet` 等操作使用。
-
 ```java
 public abstract Enumeration<String> getKeys()
 ```
 
+## 描述
+
+`ResourceBundle` 的 **`getKeys`** 抽象方法返回一个键的枚举，内容是这个资源包**及其父包**包含的全部键。每个具体的资源包子类都必须实现它，供遍历和 `handleKeySet` 等操作使用。
+
+`getKeys` 是 `ResourceBundle` 的两个抽象方法之一，另一个是 {{Jref java.util.ResourceBundle#handleGetObject}}。`ListResourceBundle` 已经实现了它：把自身内容表的键与 `parent.getKeys()` 的结果合并成枚举；手写子类时最常见的实现方式就是 `Collections.enumeration(keySet())` 或者像示例里的 `MapBundle` 那样先列出自己的键，再合并父包的键。默认的 {{Jref java.util.ResourceBundle#handleKeySet}} 会用 `getKeys()` 的结果逐个调用 `handleGetObject` 过滤掉返回 `null` 的键。
+
 ## 返回值
 
 返回 `Enumeration<String>`：遍历本资源包和父包中所有键的枚举。按约定，如果本包存在父包，枚举结果应同时覆盖父包的键（不要重复）；重复的键只应出现一次。
-
-## 说明
-
-`getKeys` 是 `ResourceBundle` 的两个抽象方法之一，另一个是 {{Jref java.util.ResourceBundle#handleGetObject}}。`ListResourceBundle` 已经实现了它：把自身内容表的键与 `parent.getKeys()` 的结果合并成枚举；手写子类时最常见的实现方式就是 `Collections.enumeration(keySet())` 或者像示例里的 `MapBundle` 那样先列出自己的键，再合并父包的键。默认的 {{Jref java.util.ResourceBundle#handleKeySet}} 会用 `getKeys()` 的结果逐个调用 `handleGetObject` 过滤掉返回 `null` 的键。
 
 ## 示例
 

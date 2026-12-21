@@ -5,15 +5,17 @@ compat: java.util.ArrayList#ensureCapacity
 
 # ensureCapacity()
 
-`ArrayList` 的 **`ensureCapacity`** 先把底层数组撑到至少这么大，避免后续连续 `add` 时反复扩容。
-
 ```java
 public void ensureCapacity(int minimumCapacity)
 ```
 
+## 描述
+
+`ArrayList` 的 **`ensureCapacity`** 先把底层数组撑到至少这么大，避免后续连续 `add` 时反复扩容。
+
 它的参数是**容量**，不是 `size`，也不会改变 `size()`——撑完还是那么多元素，只是「还有多少空位」变多了。
 
-## 值得知道的原因
+### 值得知道的原因
 
 `add` 追加是均摊常数时间，但「均摊」意味着某一次 `add` 会突然变慢：数组满了要新开 1.5 倍大的数组、把老元素全拷过去。要连续塞一万个元素，就会有十几次这样的拷贝。提前 `ensureCapacity(10000)` 能把这些拷贝一次省掉。
 

@@ -5,11 +5,13 @@ compat: java.util.ListResourceBundle#getKeys
 
 # getKeys()
 
-`getKeys` 返回一个 `Enumeration`，遍历本资源包**及其所有父包**中包含的键。
-
 ```java
 public Enumeration<String> getKeys()
 ```
+
+## 描述
+
+`getKeys` 返回一个 `Enumeration`，遍历本资源包**及其所有父包**中包含的键。
 
 ## 返回值
 

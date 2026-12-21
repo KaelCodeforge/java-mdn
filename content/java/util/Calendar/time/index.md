@@ -5,11 +5,13 @@ compat: java.util.Calendar#time
 
 # time
 
-`time` 是 `Calendar` 的受保护字段，保存当前设置的时间，单位是自 1970 年 1 月 1 日 0 点 0 分 0 秒 GMT 起的毫秒数。
-
 ```java
 protected long time
 ```
+
+## 描述
+
+`time` 是 `Calendar` 的受保护字段，保存当前设置的时间，单位是自 1970 年 1 月 1 日 0 点 0 分 0 秒 GMT 起的毫秒数。
 
 ## 字段值
 

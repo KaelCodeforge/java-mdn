@@ -5,11 +5,13 @@ compat: java.util.LinkedList#pop
 
 # pop()
 
-从列表所表示的**栈**里弹出一个元素：移除并返回列表的第一个元素（也就是栈顶）。它等价于调用 `removeFirst()`。
-
 ```java
 public E pop()
 ```
+
+## 描述
+
+从列表所表示的**栈**里弹出一个元素：移除并返回列表的第一个元素（也就是栈顶）。它等价于调用 `removeFirst()`。
 
 配合 `push(E)` 可以把 `LinkedList` 当栈用：`push` 往头部放，`pop` 从头部取，后进先出。与 `poll()` / `pollFirst()` 不同，**空列表调用 `pop()` 会抛异常**，因为它遵循的是 `Deque` 对栈操作的约定：栈为空就是错误。
 

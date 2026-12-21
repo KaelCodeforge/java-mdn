@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#codePointBefore
 
 # codePointBefore()
 
-`StringBuffer` 的 **`codePointBefore`** 返回指定下标**之前**那个字符的 Unicode 码点。下标指的是 `char` 值（Unicode 代码单元），合法范围是 `1` 到 `length()`。
-
 ```java
 public int codePointBefore(int index)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`codePointBefore`** 返回指定下标**之前**那个字符的 Unicode 码点。下标指的是 `char` 值（Unicode 代码单元），合法范围是 `1` 到 `length()`。
 
 如果 `index - 1` 处的 `char` 是低代理、`index - 2` 不小于 0 且 `index - 2` 处是高代理，则返回这个代理对对应的增补码点；如果 `index - 1` 处是未配对的低代理或高代理，则返回该代理值本身。
 

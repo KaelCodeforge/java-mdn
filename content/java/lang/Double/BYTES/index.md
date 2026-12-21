@@ -5,11 +5,13 @@ compat: java.lang.Double#BYTES
 
 # BYTES
 
-`Double.BYTES` 是表示一个 `double` 值所用的**字节数**，值为 `8`（等于 `SIZE / Byte.SIZE`）。做字节缓冲区分配、二进制协议布局时用它表示一个双精度浮点数占多少字节。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+`Double.BYTES` 是表示一个 `double` 值所用的**字节数**，值为 `8`（等于 `SIZE / Byte.SIZE`）。做字节缓冲区分配、二进制协议布局时用它表示一个双精度浮点数占多少字节。
 
 它是编译期常量（`static final` 且由常量表达式初始化），会在使用处内联。对应的位宽常量是 `SIZE`（64 位）。
 

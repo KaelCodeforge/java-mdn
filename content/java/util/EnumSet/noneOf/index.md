@@ -5,11 +5,13 @@ compat: java.util.EnumSet#noneOf
 
 # noneOf()
 
-`EnumSet` 的 **`noneOf`** 创建一个元素类型为指定枚举类型的空枚举集合。
-
 ```java
 public static EnumSet<E> noneOf(Class<E> elementType)
 ```
+
+## 描述
+
+`EnumSet` 的 **`noneOf`** 创建一个元素类型为指定枚举类型的空枚举集合。
 
 这是创建枚举集合的起点方法：结果集合大小为 0，但已经确定了元素类型（枚举类），之后可以往里 `add` 或 `addAll` 该枚举的常量。集合没有公开构造器，想从一个空集合开始累积元素时就要用本方法。
 

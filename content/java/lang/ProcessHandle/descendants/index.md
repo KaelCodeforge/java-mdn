@@ -5,17 +5,19 @@ compat: java.lang.ProcessHandle#descendants
 
 # descendants()
 
-`ProcessHandle` 的 **`descendants`** 返回该进程全部后代进程快照的串行 `Stream<ProcessHandle>`。
-
 ```java
 public abstract Stream<ProcessHandle> descendants()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`descendants`** 返回该进程全部后代进程快照的串行 `Stream<ProcessHandle>`。
+
+后代是「直接子进程」加上「那些子进程的后代」，递归定义。通常一个已经不再存活的进程没有子进程。注意进程是异步创建和终止的，流里的进程不保证仍然存活。
+
 ## 返回值
 
-返回该进程全部后代进程的串行 `Stream<ProcessHandle>`。后代是「直接子进程」加上「那些子进程的后代」，递归定义。通常一个已经不再存活的进程没有子进程。
-
-注意进程是异步创建和终止的，流里的进程不保证仍然存活。
+返回该进程全部后代进程的串行 `Stream<ProcessHandle>`。
 
 ## 示例
 

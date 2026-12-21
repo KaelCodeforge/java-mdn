@@ -5,11 +5,13 @@ compat: java.util.Spliterators#emptySpliterator
 
 # emptySpliterator()
 
-`Spliterators` 的 **`emptySpliterator`** 创建一个不含任何元素的空 `Spliterator<T>`。
-
 ```java
 public static Spliterator<T> emptySpliterator()
 ```
+
+## 描述
+
+`Spliterators` 的 **`emptySpliterator`** 创建一个不含任何元素的空 `Spliterator<T>`。
 
 它适合在「本该返回一个 spliterator，但当前没有元素」时作为空结果：调用方不必特判 `null`，遍历逻辑会立即结束。
 

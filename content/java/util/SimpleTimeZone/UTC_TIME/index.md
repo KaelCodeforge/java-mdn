@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#UTC_TIME
 
 # UTC_TIME
 
-`SimpleTimeZone` 的 `UTC_TIME` 常量指定夏令时起始或结束时刻按 **UTC 时间**解释，与当地时区偏移和夏令时偏移都无关。
-
 ```java
 public static final int UTC_TIME
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 `UTC_TIME` 常量指定夏令时起始或结束时刻按 **UTC 时间**解释，与当地时区偏移和夏令时偏移都无关。
 
 ## 字段值
 

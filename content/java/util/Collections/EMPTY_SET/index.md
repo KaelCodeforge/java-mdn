@@ -5,11 +5,13 @@ compat: java.util.Collections#EMPTY_SET
 
 # EMPTY_SET
 
-`Collections.EMPTY_SET` 是一个**不可变、可序列化的空集合**常量。它和 `emptySet()` 拿到的是同一个空集合，但字段是原始类型 `Set`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptySet()`。
-
 ```java
 public static final Set EMPTY_SET
 ```
+
+## 描述
+
+`Collections.EMPTY_SET` 是一个**不可变、可序列化的空集合**常量。它和 `emptySet()` 拿到的是同一个空集合，但字段是原始类型 `Set`，取用时需要强转或承受未检查警告；需要类型安全时优先用 `emptySet()`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.Deque#pop
 
 # pop()
 
-`Deque` 的 **`pop`** 从这个双端队列所表示的栈顶弹出一个元素，也就是**移除并返回双端队列的第一个元素**。如果双端队列为空，抛 `NoSuchElementException`。
-
 ```java
 public abstract E pop()
 ```
+
+## 描述
+
+`Deque` 的 **`pop`** 从这个双端队列所表示的栈顶弹出一个元素，也就是**移除并返回双端队列的第一个元素**。如果双端队列为空，抛 `NoSuchElementException`。
 
 它等价于 {{Jref java.util.Deque#removeFirst}}，与 {{Jref java.util.Deque#push}} 配对使用，实现后进先出（LIFO）的栈；官方推荐用 `Deque` 代替旧的 `Stack` 类。
 

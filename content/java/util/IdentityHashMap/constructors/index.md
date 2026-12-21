@@ -5,13 +5,15 @@ compat: java.util.IdentityHashMap#constructors
 
 # IdentityHashMap(...)
 
-创建空的或带初始内容的 `IdentityHashMap`。有三个重载：无参构造器用默认的期望最大容量（21）；带 `int` 的构造器指定期望最大容量；带 `Map` 的构造器把另一个 map 的键值映射复制进来。
-
 ```java
 public IdentityHashMap()
 public IdentityHashMap(java.util.Map<? extends K, ? extends V> map)
 public IdentityHashMap(int expectedMaximumSize)
 ```
+
+## 描述
+
+创建空的或带初始内容的 `IdentityHashMap`。有三个重载：无参构造器用默认的期望最大容量（21）；带 `int` 的构造器指定期望最大容量；带 `Map` 的构造器把另一个 map 的键值映射复制进来。
 
 传入的期望最大容量只是性能调优参数，不影响语义：内部会据此决定哈希表初始的桶数。如果之后放入的键值映射数明显超过期望最大容量，桶数会增加（再哈希）。在已有 map 上构造时，传入 map 中的键引用会被直接使用，不会复制键或值对象。
 

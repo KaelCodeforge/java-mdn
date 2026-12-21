@@ -5,11 +5,13 @@ compat: java.lang.Enum#valueOf
 
 # valueOf()
 
-`Enum` 的静态方法 `valueOf` 返回指定枚举类型中名字匹配的枚举常量：名称必须与声明该常量时使用的标识符完全一致，多余空白也不允许。
-
 ```java
 public static T valueOf(Class<T> enumType, String name)
 ```
+
+## 描述
+
+`Enum` 的静态方法 `valueOf` 返回指定枚举类型中名字匹配的枚举常量：名称必须与声明该常量时使用的标识符完全一致，多余空白也不允许。
 
 对于具体的枚举类型 `T`，编译器还会隐式声明一个 `public static T valueOf(String)` 方法，通常直接写 `Color.valueOf("RED")` 更简洁；`Enum.valueOf(Color.class, "RED")` 则适合在只有 `Class` 对象的泛型代码里按名查常量。某个枚举类型的全部常量还可以通过该类型隐式的 `public static T[] values()` 取得。
 

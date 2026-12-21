@@ -5,11 +5,13 @@ compat: java.util.Map#putAll
 
 # putAll()
 
-`Map` 的 **`putAll`** 把指定 map 中的全部映射复制到当前 map 中（可选操作）。
-
 ```java
 public abstract void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`Map` 的 **`putAll`** 把指定 map 中的全部映射复制到当前 map 中（可选操作）。
 
 这次调用的效果等价于：对指定 map 中每个从键 `k` 到值 `v` 的映射，在当前 map 上调用一次 `put(k, v)`。因此已有的同名键会被覆盖。如果在操作进行期间修改了指定的 map，该操作的行为未定义。
 

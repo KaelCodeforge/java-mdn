@@ -5,15 +5,17 @@ compat: java.util.OptionalLong#equals
 
 # equals()
 
+```java
+public boolean equals(Object object)
+```
+
+## 描述
+
 `OptionalLong` 的 **`equals`** 判断另一个对象是否与当前实例「相等」。满足以下全部条件才算相等：
 
 - 另一个对象也是 `OptionalLong`；
 - 两个实例都没有值；或者
 - 两个实例都有值，且两个 `long` 用 `==` 比较相等。
-
-```java
-public boolean equals(Object object)
-```
 
 因为 `OptionalLong` 是基于值的类，判断两个实例内容是否相同应当用它，而不是引用比较 `==`。
 

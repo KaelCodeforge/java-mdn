@@ -5,14 +5,18 @@ compat: java.lang.Math#nextUp
 
 # nextUp()
 
-`Math` 的 **`nextUp`** 返回朝正无穷方向与参数相邻的浮点数，也就是“往大的方向走最小的一步”。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double nextUp(double value)
 public static float nextUp(float value)
 ```
 
+## 描述
+
+`Math` 的 **`nextUp`** 返回朝正无穷方向与参数相邻的浮点数，也就是“往大的方向走最小的一步”。有 `double` 和 `float` 两个重载。
+
 它语义上等价于 `nextAfter(value, POSITIVE_INFINITY)`，但通常比后者更快。常见用途是构造开区间的下界，例如想找严格大于 `x` 的最小浮点数，就是 `nextUp(x)`。
+
+注意零的两侧都返回**正的**最小非零值：`nextUp(-0.0)` 和 `nextUp(0.0)` 结果相同。
 
 ## 参数
 
@@ -31,8 +35,6 @@ public static float nextUp(float value)
 | 参数是正无穷 | 正无穷（已到尽头） |
 | 参数是零（`+0.0` 或 `-0.0`） | `Double.MIN_VALUE`（`float` 重载为 `Float.MIN_VALUE`） |
 | 其余情况 | 比参数大的紧邻浮点数，如 `1.0` 得到 `1.0000000000000002` |
-
-注意零的两侧都返回**正的**最小非零值：`nextUp(-0.0)` 和 `nextUp(0.0)` 结果相同。
 
 ## 示例
 

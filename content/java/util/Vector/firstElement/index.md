@@ -5,11 +5,13 @@ compat: java.util.Vector#firstElement
 
 # firstElement()
 
-`Vector.firstElement()` 返回这个 `Vector` 的第一个元素，也就是下标 0 处的元素。
-
 ```java
 public E firstElement()
 ```
+
+## 描述
+
+`Vector.firstElement()` 返回这个 `Vector` 的第一个元素，也就是下标 0 处的元素。
 
 老式方法，功能上等价于 `get(0)`，但空表时的异常类型不同。
 

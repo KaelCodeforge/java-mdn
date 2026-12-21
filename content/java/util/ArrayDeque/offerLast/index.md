@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#offerLast
 
 # offerLast()
 
-`ArrayDeque` 的 **`offerLast`** 在容量允许的情况下立即把指定元素插入双端队列的末端（队尾），成功返回 `true`。它是 `Deque` 接口定义的队列风格队尾插入方法。
-
 ```java
 public boolean offerLast(E element)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`offerLast`** 在容量允许的情况下立即把指定元素插入双端队列的末端（队尾），成功返回 `true`。它是 `Deque` 接口定义的队列风格队尾插入方法。
 
 对于容量受限的队列，空间不足时 `offerLast` 返回 `false`，而 `addLast` 会抛 `IllegalStateException`；`ArrayDeque` 没有容量限制，所以只要元素非 `null` 就会插入成功并返回 `true`。
 

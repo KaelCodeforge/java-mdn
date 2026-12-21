@@ -5,11 +5,21 @@ compat: java.util.stream.IntStream#rangeClosed
 
 # rangeClosed()
 
-`IntStream` 的 **`rangeClosed(int, int)`** 是静态工厂，返回从 `startInclusive`（含）到 `endInclusive`（含）的顺序 `IntStream`，步长为 1。和 {{Jref java.util.stream.IntStream#range}} 的区别只在**上界包含**。
-
 ```java
 public static IntStream rangeClosed(int, int)
 ```
+
+## 描述
+
+`IntStream` 的 **`rangeClosed(int, int)`** 是静态工厂，返回从 `startInclusive`（含）到 `endInclusive`（含）的顺序 `IntStream`，步长为 1。和 {{Jref java.util.stream.IntStream#range}} 的区别只在**上界包含**。
+
+等价的普通循环写法：
+
+```java
+for (int i = startInclusive; i <= endInclusive; i++) { ... }
+```
+
+因为两端都包含，`rangeClosed(1, 5)` 是 1 到 5 共 5 个元素；同样的循环条件写成 `<` 就是 `range`。
 
 ## 参数
 
@@ -27,16 +37,6 @@ public static IntStream rangeClosed(int, int)
 - `startInclusive > endInclusive` 时返回空流（不抛异常）；
 - `startInclusive == endInclusive` 时只含一个元素；
 - 支持负数区间。
-
-## 说明
-
-等价的普通循环写法：
-
-```java
-for (int i = startInclusive; i <= endInclusive; i++) { ... }
-```
-
-因为两端都包含，`rangeClosed(1, 5)` 是 1 到 5 共 5 个元素；同样的循环条件写成 `<` 就是 `range`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.System#arraycopy
 
 # arraycopy()
 
-`System` 的 **`arraycopy`** 把源数组中从指定位置开始的一段元素复制到目标数组的指定位置。复制的元素个数等于 `length`：源数组下标 `sourcePosition` 到 `sourcePosition + length - 1` 的元素，依次被复制到目标数组下标 `destinationPosition` 到 `destinationPosition + length - 1`。
-
 ```java
 public static void arraycopy(Object source, int sourcePosition, Object destination, int destinationPosition, int length)
 ```
+
+## 描述
+
+`System` 的 **`arraycopy`** 把源数组中从指定位置开始的一段元素复制到目标数组的指定位置。复制的元素个数等于 `length`：源数组下标 `sourcePosition` 到 `sourcePosition + length - 1` 的元素，依次被复制到目标数组下标 `destinationPosition` 到 `destinationPosition + length - 1`。
 
 如果 `source` 和 `destination` 引用的是**同一个数组对象**，复制会像先把源区间的元素复制到一个长度为 `length` 的临时数组、再把临时数组的内容复制回目标位置那样进行，因此源区间和目标区间重叠时结果仍然正确。
 

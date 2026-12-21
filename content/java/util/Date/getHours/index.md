@@ -5,11 +5,13 @@ compat: java.util.Date#getHours
 
 # getHours()
 
-`Date` 的 **`getHours()`** 返回本 `Date` 对象表示的小时。返回值是 `0` 到 `23` 的数字，表示包含该时刻（或以该时刻开始）的那一天中的小时，按**本地时区**解释。
-
 ```java
 public int getHours()
 ```
+
+## 描述
+
+`Date` 的 **`getHours()`** 返回本 `Date` 对象表示的小时。返回值是 `0` 到 `23` 的数字，表示包含该时刻（或以该时刻开始）的那一天中的小时，按**本地时区**解释。
 
 它是 24 小时制：午夜到凌晨 1 点的小时是 `0`，正午到下午 1 点的小时是 `12`。结果取决于当前默认时区。该方法已废弃，官方建议改用 `Calendar.get(Calendar.HOUR_OF_DAY)`。
 

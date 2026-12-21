@@ -5,11 +5,13 @@ compat: java.util.Collections#synchronizedSortedSet
 
 # synchronizedSortedSet()
 
-`Collections.synchronizedSortedSet` 返回一个由指定有序集合支持的**同步（线程安全）有序集合**视图。为了保证金访问是串行的，对底层有序集合的**所有**访问都必须通过返回的有序集合（或它的视图）进行。
-
 ```java
 public static SortedSet<T> synchronizedSortedSet(java.util.SortedSet<T> set)
 ```
+
+## 描述
+
+`Collections.synchronizedSortedSet` 返回一个由指定有序集合支持的**同步（线程安全）有序集合**视图。为了保证金访问是串行的，对底层有序集合的**所有**访问都必须通过返回的有序集合（或它的视图）进行。
 
 它保留 `SortedSet` 的有序方法（`first`、`last`、`subSet`、`headSet`、`tailSet`、`comparator`），并给每次访问加上同一把锁。
 

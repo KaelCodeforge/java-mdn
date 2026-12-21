@@ -5,20 +5,24 @@ compat: java.util.stream.LongStream#average
 
 # average()
 
-返回描述当前流元素算术平均值的 `OptionalDouble`；流为空时返回空的可选值。
-
 ```java
 public abstract OptionalDouble average()
 ```
+
+## 描述
+
+返回描述当前流元素算术平均值的 `OptionalDouble`；流为空时返回空的可选值。
+
+流为空时直接调用 `getAsDouble()` 会抛 `NoSuchElementException`，需要默认值时用 `orElse(...)`。
+
+这是终结操作，也是归约的一种特例；流被消费后不能再次使用。平均值是 `double` 运算，元素很大或很多时可能存在正常的浮点舍入误差。
 
 ## 返回值
 
 返回 `OptionalDouble`：
 
 - 流非空时，包含所有元素的算术平均值，按 `double` 汇总计算，例如 `[1, 2, 3, 4]` 得到 `2.5`。
-- 流为空时，返回空的可选值：`isPresent()` 为 `false`，此时直接调用 `getAsDouble()` 会抛 `NoSuchElementException`，需要默认值时用 `orElse(...)`。
-
-这是终结操作，也是归约的一种特例；流被消费后不能再次使用。平均值是 `double` 运算，元素很大或很多时可能存在正常的浮点舍入误差。
+- 流为空时，返回空的可选值（`isPresent()` 为 `false`）。
 
 ## 示例
 

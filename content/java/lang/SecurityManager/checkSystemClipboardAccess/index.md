@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkSystemClipboardAccess
 
 # checkSystemClipboardAccess()
 
-`SecurityManager.checkSystemClipboardAccess` 检查调用线程是否有权访问系统剪贴板。允许时安静返回，无权时抛出 `SecurityException`。它只负责权限判断，并不会真的去读写剪贴板。
-
 ```java
 public void checkSystemClipboardAccess()
 ```
+
+## 描述
+
+> **已废弃并已删除**：`SecurityManager` 已废弃，本成员随之废弃，且已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`SecurityManager.checkSystemClipboardAccess` 检查调用线程是否有权访问系统剪贴板。允许时安静返回，无权时抛出 `SecurityException`。它只负责权限判断，并不会真的去读写剪贴板。
 
 默认实现调用 `checkPermission(new AWTPermission("accessClipboard"))`；在不包含 `java.awt` 的精简 Profile 中改为检查 `java.security.AllPermission`。如果子类重写了这个方法，应在原本要抛异常的位置调用 `super.checkSystemClipboardAccess()`，让父类的权限检查仍然生效。
 

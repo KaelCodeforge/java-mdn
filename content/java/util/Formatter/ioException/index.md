@@ -5,11 +5,13 @@ compat: java.util.Formatter#ioException
 
 # ioException()
 
-返回这个 `Formatter` 的 `Appendable` 目标最近一次抛出的 `IOException`；如果目标从来没有抛出过 `IOException`，返回 `null`。
-
 ```java
 public IOException ioException()
 ```
+
+## 描述
+
+返回这个 `Formatter` 的 `Appendable` 目标最近一次抛出的 `IOException`；如果目标从来没有抛出过 `IOException`，返回 `null`。
 
 `Formatter` 在写入目标时不会把 `IOException` 直接抛给调用方，而是把它记录下来，因此 `format`、`flush`、`close` 这些方法不会声明抛出 `IOException`。调用方可以在一次或多次格式化之后调用 `ioException()` 检查是否发生过 I/O 失败。如果目标的 `append()` 方法永远不会抛出 `IOException`（例如 `StringBuilder`），这个方法将永远返回 `null`。
 

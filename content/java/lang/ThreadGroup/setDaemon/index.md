@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#setDaemon
 
 # setDaemon()
 
-`setDaemon(boolean)` 修改本线程组的守护状态。方法先调用本组的 `checkAccess()`，启用安全管理器且没有 `modifyThreadGroup` 权限时会抛 `SecurityException`。
-
 ```java
 public final void setDaemon(boolean daemon)
 ```
+
+## 描述
+
+> **已废弃**：该成员已废弃，新代码不应再使用。
+
+`setDaemon(boolean)` 修改本线程组的守护状态。方法先调用本组的 `checkAccess()`，启用安全管理器且没有 `modifyThreadGroup` 权限时会抛 `SecurityException`。
 
 守护线程组会在它的最后一个线程停止、或最后一个子组销毁时自动销毁，不需要显式调用 `destroy()`。状态修改后只影响本组；已经创建的子组保持各自原来的状态。
 

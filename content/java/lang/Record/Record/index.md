@@ -5,11 +5,13 @@ compat: java.lang.Record#Record
 
 # Record(...)
 
-`Record` 的构造器，供 record 类调用，声明为 `protected`。record 类自己的规范构造器在入口处会隐式调用它，用户代码通常不需要也不能直接创建 `Record` 实例，而是声明具体的 `record` 类型并调用该类型的规范构造器。
-
 ```java
 protected Record()
 ```
+
+## 描述
+
+`Record` 的构造器，供 record 类调用，声明为 `protected`。record 类自己的规范构造器在入口处会隐式调用它，用户代码通常不需要也不能直接创建 `Record` 实例，而是声明具体的 `record` 类型并调用该类型的规范构造器。
 
 ## 返回值
 

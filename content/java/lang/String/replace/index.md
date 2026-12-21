@@ -5,8 +5,6 @@ compat: java.lang.String#replace
 
 # replace()
 
-`String.replace()` 有两个重载，都做**全量、字面**替换：把字符串里所有出现的待替换内容换成新内容，返回替换后的字符串。`char` 版本换单个字符、长度不变，`CharSequence` 版本换任意长度的子串、长度可以变。两个都不是正则。
-
 ```java
 // 单字符：长度不变
 public String replace(char oldChar, char newChar)
@@ -15,9 +13,9 @@ public String replace(char oldChar, char newChar)
 public String replace(CharSequence target, CharSequence replacement)
 ```
 
-## 返回值
+## 描述
 
-替换后的字符串。**没有可替换内容时返回原对象本身**（`==` 为 `true`），否则必是新对象。
+`String.replace()` 有两个重载，都做**全量、字面**替换：把字符串里所有出现的待替换内容换成新内容，返回替换后的字符串。`char` 版本换单个字符、长度不变，`CharSequence` 版本换任意长度的子串、长度可以变。两个都不是正则。
 
 **参数按字面量解释**
 
@@ -38,7 +36,49 @@ public String replace(CharSequence target, CharSequence replacement)
 
 替换文本里的 `$1`、`\` 同样原样写入结果，不会被当成组引用，也不会报 `Illegal group reference`。下面两组对照可以逐条看输出：
 
+**替换不递归、匹配不重叠**
+
+从左到右扫一遍，替换进去的内容不再参与本轮的匹配：`"aaa".replace("aa", "b")` 得到 `"ba"`，而不是 `"bb"` 或 `"baa"`。两个重载和 `replaceAll` 都是这个规则。
+
+**没有匹配时不复制**
+
+一次也没匹配上时，两个重载都返回 `this`，不新建对象。但别用 `==` 判断有没有替换成功：`char` 版本在 `oldChar == newChar` 时同样返回 `this`。
+
+### String.replace(char oldChar, char newChar)
+
+<span id="replace-char-char"></span>
+
+```java
+public String replace(char oldChar, char newChar)
+```
+
+一轮扫描：遇到 `oldChar` 就写 `newChar`，否则原样复制。长度不变，所以它只能表达「改成什么」，不能删、也不能加长（想删用字符串版传空串）。区分大小写。参数是原始类型，没有 `null` 问题。
+
+`char` 是按 UTF-16 码元匹配的：emoji、生僻字占两个码元，只替换其中一半会留下孤立的代理码元。
+
+### String.replace(CharSequence target, CharSequence replacement)
+
+<span id="replace-CharSequence-CharSequence"></span>
+
+```java
+public String replace(CharSequence target, CharSequence replacement)
+```
+
+按子串替换，长度自由：`replacement` 可以更长、更短，传空串就是删除。三条边界要记住：
+
+- `target` 传空串时，每个字符位置都插入 `replacement`，两端也插：`"abc".replace("", "-")` 得到 `-a-b-c-`。
+- `target` 或 `replacement` 为 `null` 抛 `NullPointerException`。
+- `target` 与 `replacement` 内容相同不算「无匹配」，仍会生成新对象（与单字符版不同）。
+
+实现上走 `Pattern.compile(target, Pattern.LITERAL)` 加 `Matcher.quoteReplacement`：语义是字面量，但仍然过了一次正则引擎，比单字符版慢。热路径上反复替换同一个子串时，自己用 `indexOf` 加 `StringBuilder` 扫更划算。
+
+## 返回值
+
+替换后的字符串。**没有可替换内容时返回原对象本身**（`==` 为 `true`），否则必是新对象。
+
 ## 示例
+
+**字面量语义对照**
 
 <!-- doctest java/lang/String/SliceReplace.java#replace-seq-literal -->
 ```java
@@ -54,6 +94,8 @@ System.out.println("\"a+b\".replace(\"+\", \"-\")    -> " + "a+b".replace("+", "
 ```
 <!-- /doctest -->
 
+**`$` 与反斜杠原样写入**
+
 <!-- doctest java/lang/String/SliceReplace.java#replace-seq-dollar -->
 ```java
 System.out.println("\"a.b\".replace(\".\", \"$\")    -> " + "a.b".replace(".", "$"));
@@ -67,27 +109,7 @@ System.out.println("\"a1b\".replaceAll(\"(1)\", \"[$1]\") -> " + "a1b".replaceAl
 ```
 <!-- /doctest -->
 
-**替换不递归、匹配不重叠**
-
-从左到右扫一遍，替换进去的内容不再参与本轮的匹配：`"aaa".replace("aa", "b")` 得到 `"ba"`，而不是 `"bb"` 或 `"baa"`。两个重载和 `replaceAll` 都是这个规则。
-
-**没有匹配时不复制**
-
-一次也没匹配上时，两个重载都返回 `this`，不新建对象。但别用 `==` 判断有没有替换成功：`char` 版本在 `oldChar == newChar` 时同样返回 `this`。
-
-#### 逐重载说明
-
-**String.replace(char oldChar, char newChar)**
-
-<span id="replace-char-char"></span>
-
-```java
-public String replace(char oldChar, char newChar)
-```
-
-一轮扫描：遇到 `oldChar` 就写 `newChar`，否则原样复制。长度不变，所以它只能表达「改成什么」，不能删、也不能加长（想删用字符串版传空串）。区分大小写。参数是原始类型，没有 `null` 问题。
-
-`char` 是按 UTF-16 码元匹配的：emoji、生僻字占两个码元，只替换其中一半会留下孤立的代理码元。
+**单字符替换**
 
 <!-- doctest java/lang/String/SliceReplace.java#replace-char-basic -->
 ```java
@@ -103,6 +125,8 @@ System.out.println("banana                         -> " + banana);
 ```
 <!-- /doctest -->
 
+**区分大小写与无匹配返回原对象**
+
 <!-- doctest java/lang/String/SliceReplace.java#replace-char-same -->
 ```java
 String h = "hello";
@@ -116,6 +140,8 @@ System.out.println("\"a+b\".replace('+', '-')   -> " + "a+b".replace('+', '-'));
 // => "a+b".replace('+', '-')   -> a-b
 ```
 <!-- /doctest -->
+
+**代理码元只替换一半**
 
 <!-- doctest java/lang/String/SliceReplace.java#replace-char-surrogate -->
 ```java
@@ -132,21 +158,7 @@ System.out.println("整段删掉要改用字符串版 -> [" + smile.replace("\uD
 ```
 <!-- /doctest -->
 
-**String.replace(CharSequence target, CharSequence replacement)**
-
-<span id="replace-CharSequence-CharSequence"></span>
-
-```java
-public String replace(CharSequence target, CharSequence replacement)
-```
-
-按子串替换，长度自由：`replacement` 可以更长、更短，传空串就是删除。三条边界要记住：
-
-- `target` 传空串时，每个字符位置都插入 `replacement`，两端也插：`"abc".replace("", "-")` 得到 `-a-b-c-`。
-- `target` 或 `replacement` 为 `null` 抛 `NullPointerException`。
-- `target` 与 `replacement` 内容相同不算「无匹配」，仍会生成新对象（与单字符版不同）。
-
-实现上走 `Pattern.compile(target, Pattern.LITERAL)` 加 `Matcher.quoteReplacement`：语义是字面量，但仍然过了一次正则引擎，比单字符版慢。热路径上反复替换同一个子串时，自己用 `indexOf` 加 `StringBuilder` 扫更划算。
+**子串替换的边界**
 
 <!-- doctest java/lang/String/SliceReplace.java#replace-seq-empty -->
 ```java

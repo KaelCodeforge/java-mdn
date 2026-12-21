@@ -5,22 +5,13 @@ compat: java.lang.String#codePointBefore
 
 # codePointBefore()
 
-`String` 的 **`codePointBefore(int)`** 方法返回指定下标**之前**那个字符的 Unicode 码点。下标指向字符的「后面」，所以最小合法值是 `1` 而不是 `0`。
-
 ```java
 public int codePointBefore(int index)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>index</code></dt>
-<dd>代码单元下标，合法范围 <code>1</code> 到 <code>length()</code>。它表示「光标位置」，返回的是光标左边那个字符。传 <code>0</code> 或大于 <code>length()</code> 抛 <code>StringIndexOutOfBoundsException</code>。</dd>
-</dl>
-
-## 返回值
-
-`index - 1` 处字符的码点。若 `index - 1` 是低代理、`index - 2` 是高代理，返回合并后的完整码点；否则返回该 `char` 的数值。
+`String` 的 **`codePointBefore(int)`** 方法返回指定下标**之前**那个字符的 Unicode 码点。下标指向字符的「后面」，所以最小合法值是 `1` 而不是 `0`。
 
 `codePointBefore` 是 {{Jref java.lang.String#codePointAt}} 的反向版本：`codePointAt` 从下标往后看，`codePointBefore` 从下标往前看。区别不只是方向，**合法范围也不同**：
 
@@ -36,6 +27,17 @@ public int codePointBefore(int index)
 逆序遍历整个字符串就是 `for (int i = s.length(); i > 0; i -= Character.charCount(s.codePointBefore(i)))`。
 
 顺带提醒：`String` 没有 `codePointBefore` 对应的「从末尾数第 n 个」方法，要拿某个码点下标用 {{Jref java.lang.String#offsetByCodePoints}}。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>index</code></dt>
+<dd>代码单元下标，合法范围 <code>1</code> 到 <code>length()</code>。它表示「光标位置」，返回的是光标左边那个字符。传 <code>0</code> 或大于 <code>length()</code> 抛 <code>StringIndexOutOfBoundsException</code>。</dd>
+</dl>
+
+## 返回值
+
+`index - 1` 处字符的码点。若 `index - 1` 是低代理、`index - 2` 是高代理，返回合并后的完整码点；否则返回该 `char` 的数值。
 
 ## 示例
 

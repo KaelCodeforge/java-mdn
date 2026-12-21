@@ -5,11 +5,13 @@ compat: java.util.HashSet#add
 
 # add()
 
-如果集合里还没有这个元素就把它加进去，返回 `true`；如果已经存在，集合保持不变并返回 `false`。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+如果集合里还没有这个元素就把它加进去，返回 `true`；如果已经存在，集合保持不变并返回 `false`。
 
 更正式地说，当且仅当集合中不存在元素 `e2` 满足 `element == null ? e2 == null : element.equals(e2)` 时，才把 `element` 加入集合。`HashSet` 允许 `null` 元素，因此 `add(null)` 在集合尚无 `null` 时同样会成功。
 

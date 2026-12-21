@@ -5,17 +5,15 @@ compat: java.lang.String#substring
 
 # substring()
 
-`String.substring()` 有两个重载，按下标截取一段并返回新字符串。区间**左闭右开** `[beginIndex, endIndex)`；只给起点时，终点默认取 `length()`。下标单位是 UTF-16 码元（`char`），不是码点。
-
 ```java
 public String substring(int beginIndex)
 
 public String substring(int beginIndex, int endIndex)
 ```
 
-## 返回值
+## 描述
 
-截取出的字符串；区间正好覆盖整串（`0` 到 `length()`）时返回原对象本身。`beginIndex < 0`、`endIndex > length()` 或 `beginIndex > endIndex` 抛 `StringIndexOutOfBoundsException`。
+`String.substring()` 有两个重载，按下标截取一段并返回新字符串。区间**左闭右开** `[beginIndex, endIndex)`；只给起点时，终点默认取 `length()`。下标单位是 UTF-16 码元（`char`），不是码点。
 
 **左闭右开**
 
@@ -32,7 +30,47 @@ public String substring(int beginIndex, int endIndex)
 | `s.substring(0)` | `[0, 5)` | 原对象本身 |
 | `s.subSequence(2, 5)` | `[2, 5)` | 内容相同，返回类型是 `CharSequence` |
 
+**下标是 UTF-16 码元**
+
+与 {{Jref java.lang.String#charAt}} 一致：`s.substring(n)` 相当于把 `charAt(n)` 一路拼到 `charAt(length() - 1)`。emoji 占两个码元，`endIndex` 落在代理对中间就会切出孤立码元——长度照算是 1，但它不是合法字符。按码点切得先换算下标（`codePointCount` / `offsetByCodePoints`，或自己判断 `Character.isHighSurrogate`）。
+
+**越界抛 StringIndexOutOfBoundsException**
+
+它是 `IndexOutOfBoundsException` 的子类，三类越界：`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`。`beginIndex == length()` 反而是合法的，返回 `""`；所以空串上只有 `substring(0)` 和 `substring(0, 0)` 能用。
+
+异常消息不可靠：`"hello".substring(6)` 的消息是 `String index out of range: -1`，报的是内部算出来的长度差，排查时别只盯消息。
+
+**什么时候直接返回原对象**
+
+`substring(0)` 和 `substring(0, length())` 直接返回 `this`；其余情况都是新对象，且不共享底层字符数组——从 10 MB 的字符串里切 3 个字符，不会连带留住那 10 MB。
+
+### String.substring(int beginIndex)
+
+<span id="substring-int"></span>
+
+```java
+public String substring(int beginIndex)
+```
+
+从 `beginIndex` 截到末尾，结果长度是 `length() - beginIndex`。边界只需要记一条：`beginIndex == length()` 合法，返回空串；再大就抛异常。
+
+### String.substring(int beginIndex, int endIndex)
+
+<span id="substring-int-int"></span>
+
+```java
+public String substring(int beginIndex, int endIndex)
+```
+
+起止都给。比单参数版多两个约束：`endIndex` 不能超过 `length()`，`beginIndex` 不能大于 `endIndex`，违反都抛 `StringIndexOutOfBoundsException`。
+
+## 返回值
+
+截取出的字符串；区间正好覆盖整串（`0` 到 `length()`）时返回原对象本身。`beginIndex < 0`、`endIndex > length()` 或 `beginIndex > endIndex` 抛 `StringIndexOutOfBoundsException`。
+
 ## 示例
+
+**两个重载的等价关系**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring-equivalent -->
 ```java
@@ -52,31 +90,7 @@ System.out.println("空区间 [2, 2) -> [" + z.substring(2, 2) + "]");
 ```
 <!-- /doctest -->
 
-**下标是 UTF-16 码元**
-
-与 {{Jref java.lang.String#charAt}} 一致：`s.substring(n)` 相当于把 `charAt(n)` 一路拼到 `charAt(length() - 1)`。emoji 占两个码元，`endIndex` 落在代理对中间就会切出孤立码元——长度照算是 1，但它不是合法字符。按码点切得先换算下标（`codePointCount` / `offsetByCodePoints`，或自己判断 `Character.isHighSurrogate`）。
-
-**越界抛 StringIndexOutOfBoundsException**
-
-它是 `IndexOutOfBoundsException` 的子类，三类越界：`beginIndex < 0`、`endIndex > length()`、`beginIndex > endIndex`。`beginIndex == length()` 反而是合法的，返回 `""`；所以空串上只有 `substring(0)` 和 `substring(0, 0)` 能用。
-
-异常消息不可靠：`"hello".substring(6)` 的消息是 `String index out of range: -1`，报的是内部算出来的长度差，排查时别只盯消息。
-
-**什么时候直接返回原对象**
-
-`substring(0)` 和 `substring(0, length())` 直接返回 `this`；其余情况都是新对象，且不共享底层字符数组——从 10 MB 的字符串里切 3 个字符，不会连带留住那 10 MB。
-
-#### 逐重载说明
-
-**String.substring(int beginIndex)**
-
-<span id="substring-int"></span>
-
-```java
-public String substring(int beginIndex)
-```
-
-从 `beginIndex` 截到末尾，结果长度是 `length() - beginIndex`。边界只需要记一条：`beginIndex == length()` 合法，返回空串；再大就抛异常。
+**单参数版**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring-basic -->
 ```java
@@ -91,6 +105,8 @@ System.out.println("s                  -> " + s);
 // => s                  -> hello
 ```
 <!-- /doctest -->
+
+**单参数版越界**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring-bounds -->
 ```java
@@ -112,15 +128,7 @@ System.out.println("\"\".substring(0) -> 长度 " + "".substring(0).length());
 ```
 <!-- /doctest -->
 
-**String.substring(int beginIndex, int endIndex)**
-
-<span id="substring-int-int"></span>
-
-```java
-public String substring(int beginIndex, int endIndex)
-```
-
-起止都给。比单参数版多两个约束：`endIndex` 不能超过 `length()`，`beginIndex` 不能大于 `endIndex`，违反都抛 `StringIndexOutOfBoundsException`。
+**双参数版**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring2-basic -->
 ```java
@@ -135,6 +143,8 @@ System.out.println("u.substring(0, 5) == u -> " + (u.substring(0, 5) == u));
 // => u.substring(0, 5) == u -> true
 ```
 <!-- /doctest -->
+
+**双参数版越界**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring2-bounds -->
 ```java
@@ -153,6 +163,8 @@ try {
 }
 ```
 <!-- /doctest -->
+
+**代理码元被切开**
 
 <!-- doctest java/lang/String/SliceReplace.java#substring2-surrogate -->
 ```java

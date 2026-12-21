@@ -5,11 +5,17 @@ compat: java.util.function.DoublePredicate#and
 
 # and()
 
-返回一个新的 `DoublePredicate`，表示当前判断与 `other` 的**短路逻辑与**：当前判断为 `false` 时，不再求值 `other`。
-
 ```java
 public DoublePredicate and(java.util.function.DoublePredicate other)
 ```
+
+## 描述
+
+返回一个新的 `DoublePredicate`，表示当前判断与 `other` 的**短路逻辑与**：当前判断为 `false` 时，不再求值 `other`。
+
+对某个 `double` 值求值时，组合判断先调用当前判断：结果为 `false` 就直接返回 `false`，`other` 不会被求值；当前判断为 `true` 时才调用 `other` 并返回其结果。
+
+求值过程中任一判断抛出的异常都会原样传给调用方；如果当前判断抛了异常，`other` 同样不会被求值。
 
 ## 参数
 
@@ -20,9 +26,7 @@ public DoublePredicate and(java.util.function.DoublePredicate other)
 
 ## 返回值
 
-返回一个**新的**组合 `DoublePredicate`，当前判断本身不受影响。对某个 `double` 值求值时，组合判断先调用当前判断：结果为 `false` 就直接返回 `false`，`other` 不会被求值；当前判断为 `true` 时才调用 `other` 并返回其结果。
-
-求值过程中任一判断抛出的异常都会原样传给调用方；如果当前判断抛了异常，`other` 同样不会被求值。
+返回一个**新的**组合 `DoublePredicate`，当前判断本身不受影响；其 `test` 返回当前判断与 `other` 的短路逻辑与结果。
 
 ## 异常
 

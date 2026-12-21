@@ -5,11 +5,13 @@ compat: java.lang.Class#getComponentType
 
 # getComponentType()
 
-`Class` 的 **`getComponentType()`** 方法返回表示数组组件类型的 `Class` 对象；如果当前 `Class` 不表示数组类，则返回 `null`。
-
 ```java
 public Class<?> getComponentType()
 ```
+
+## 描述
+
+`Class` 的 **`getComponentType()`** 方法返回表示数组组件类型的 `Class` 对象；如果当前 `Class` 不表示数组类，则返回 `null`。
 
 组件类型是数组去掉一维后的元素类型：`int[]` 的组件类型是 `int`，`String[][]` 的组件类型是 `String[]`。要判断当前 `Class` 是不是数组类型，见 {{Jref java.lang.Class#isArray}}。
 

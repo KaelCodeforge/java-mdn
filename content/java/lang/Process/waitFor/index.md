@@ -5,12 +5,14 @@ compat: java.lang.Process#waitFor
 
 # waitFor()
 
-等待子进程结束：无参重载一直阻塞到进程终止并返回退出值；带超时的重载最多等待指定时间，返回进程是否已退出。
-
 ```java
 public abstract int waitFor()
 public boolean waitFor(long timeout, java.util.concurrent.TimeUnit unit)
 ```
+
+## 描述
+
+等待子进程结束：无参重载一直阻塞到进程终止并返回退出值；带超时的重载最多等待指定时间，返回进程是否已退出。
 
 **`waitFor()`**：如有必要，让当前线程等待，直到这个 `Process` 对象代表的进程已经终止。如果子进程已经终止，本方法立即返回；如果尚未终止，调用线程会被阻塞直到子进程退出。返回值是子进程的退出值，按约定 `0` 表示正常终止。
 

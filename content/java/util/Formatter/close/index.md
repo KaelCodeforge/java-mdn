@@ -5,11 +5,13 @@ compat: java.util.Formatter#close
 
 # close()
 
-关闭这个 `Formatter`。如果输出目标实现了 `java.io.Closeable` 接口，会调用它的 `close` 方法；已经关闭时再次调用没有任何效果。
-
 ```java
 public void close()
 ```
+
+## 描述
+
+关闭这个 `Formatter`。如果输出目标实现了 `java.io.Closeable` 接口，会调用它的 `close` 方法；已经关闭时再次调用没有任何效果。
 
 关闭 `Formatter` 让它释放可能持有的资源（例如打开的文件）。关闭后，`Formatter` 会丢弃对目标的引用；如果目标本身也实现了 `Closeable`，目标会被一并关闭。如果目标的 `close` 抛出 `IOException`，该异常不会从 `close` 抛出，而是被记录下来，可以通过 {{Jref java.util.Formatter#ioException}} 读取。
 

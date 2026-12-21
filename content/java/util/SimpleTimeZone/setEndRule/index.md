@@ -5,13 +5,15 @@ compat: java.util.SimpleTimeZone#setEndRule
 
 # setEndRule()
 
-`SimpleTimeZone` 的 **`setEndRule`** 设置夏令时结束规则的月份、日期和时刻，共 3 个重载。
-
 ```java
 public void setEndRule(int endMonth, int endDay, int endTime)
 public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime)
 public void setEndRule(int endMonth, int endDay, int endDayOfWeek, int endTime, boolean after)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`setEndRule`** 设置夏令时结束规则的月份、日期和时刻，共 3 个重载。
 
 - 三参数重载把结束规则设为某月中的固定日期，等价于 `setEndRule(endMonth, endDay, 0, endTime)`。
 - 四参数重载接受「月份 + 日期 + 星期几 + 时刻」的组合，日期与星期的编码方式与构造器一致。例如夏令时在十月最后一个星期日凌晨 2 点（墙上时钟）结束，可调用 `setEndRule(Calendar.OCTOBER, -1, Calendar.SUNDAY, 2 * 60 * 60 * 1000)`。

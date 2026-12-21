@@ -5,12 +5,14 @@ compat: java.util.EnumSet#copyOf
 
 # copyOf()
 
-`EnumSet` 的 **`copyOf`** 从给定的枚举集合或普通集合创建一个新的枚举集合，元素类型由来源推断。
-
 ```java
 public static EnumSet<E> copyOf(java.util.Collection<E> collection)
 public static EnumSet<E> copyOf(java.util.EnumSet<E> set)
 ```
+
+## 描述
+
+`EnumSet` 的 **`copyOf`** 从给定的枚举集合或普通集合创建一个新的枚举集合，元素类型由来源推断。
 
 两个重载：
 

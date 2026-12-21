@@ -5,11 +5,13 @@ compat: java.lang.Thread#isAlive
 
 # isAlive()
 
-测试该线程是否存活。线程已经启动（调用了 `start`）且尚未死亡时即为存活。
-
 ```java
 public final boolean isAlive()
 ```
+
+## 描述
+
+测试该线程是否存活。线程已经启动（调用了 `start`）且尚未死亡时即为存活。
 
 ## 返回值
 

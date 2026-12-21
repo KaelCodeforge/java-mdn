@@ -5,12 +5,14 @@ compat: java.util.BitSet#get
 
 # get()
 
-`BitSet` 的 **`get`** 读取位的值。两个重载分别返回单个位的布尔值，以及把一段位截取出来组成一个新位集。
-
 ```java
 public boolean get(int bitIndex)
 public BitSet get(int fromIndex, int toIndex)
 ```
+
+## 描述
+
+`BitSet` 的 **`get`** 读取位的值。两个重载分别返回单个位的布尔值，以及把一段位截取出来组成一个新位集。
 
 - **`get(int bitIndex)`**：返回下标为 `bitIndex` 的位的值。该位当前已置位时返回 `true`，否则返回 `false`。下标超出当前已分配的存储范围时也返回 `false`，不会抛越界异常；只有负数下标才会抛异常。
 - **`get(int fromIndex, int toIndex)`**：返回一个新的 `BitSet`，由当前位集从 `fromIndex`（含）到 `toIndex`（不含）之间的位组成。新位集中的下标 `0` 对应当前位集的 `fromIndex`，下标 `k` 对应当前位集的 `fromIndex + k`。当前位集不会被修改；区间内没有置位或区间为空时返回一个空位集。`toIndex` 超过当前长度时，超出部分本来就是 `false`，不影响结果。

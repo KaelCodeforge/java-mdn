@@ -5,12 +5,18 @@ compat: java.util.List#listIterator
 
 # listIterator()
 
-`List` 的 **`listIterator`** 返回列表的双向迭代器：除了普通迭代器的正向遍历，还能往回走，并支持在遍历过程中替换（`set`）、插入（`add`）和删除（`remove`）元素。带 `index` 的重载让迭代器从指定位置开始。
-
 ```java
 public abstract ListIterator<E> listIterator()
 public abstract ListIterator<E> listIterator(int index)
 ```
+
+## 描述
+
+`List` 的 **`listIterator`** 返回列表的双向迭代器：除了普通迭代器的正向遍历，还能往回走，并支持在遍历过程中替换（`set`）、插入（`add`）和删除（`remove`）元素。带 `index` 的重载让迭代器从指定位置开始。
+
+`listIterator(int index)` 的 `index` 合法范围是 `0` 到 `size()`（含两端）：`index == size()` 时迭代器位于末尾，`hasNext()` 为 `false`，但它可以从后往前遍历整个列表。`listIterator()` 等价于 `listIterator(0)`。
+
+使用 `ListIterator` 遍历时，`set`、`add`、`remove` 操作的是迭代器的当前位置，不会像列表自身的方法那样导致迭代器失效（前提是通过迭代器做修改）。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public abstract ListIterator<E> listIterator(int index)
 ## 返回值
 
 返回 `ListIterator<E>`：按列表顺序访问元素的列表迭代器。无参版本从下标 `0` 开始；带 `index` 的版本从指定位置开始。每次调用都会返回一个新的迭代器。
-
-## 说明
-
-`listIterator(int index)` 的 `index` 合法范围是 `0` 到 `size()`（含两端）：`index == size()` 时迭代器位于末尾，`hasNext()` 为 `false`，但它可以从后往前遍历整个列表。`listIterator()` 等价于 `listIterator(0)`。
-
-使用 `ListIterator` 遍历时，`set`、`add`、`remove` 操作的是迭代器的当前位置，不会像列表自身的方法那样导致迭代器失效（前提是通过迭代器做修改）。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.lang.Double#compareTo
 
 # compareTo()
 
-按数值比较两个 `Double` 对象的大小。它实现 `Comparable<Double>` 的自然顺序，内部直接委托给 `Double.compare(value, anotherDouble.value)`。
-
 ```java
 public int compareTo(Double anotherDouble)
 ```
+
+## 描述
+
+按数值比较两个 `Double` 对象的大小。它实现 `Comparable<Double>` 的自然顺序，内部直接委托给 `Double.compare(value, anotherDouble.value)`。
 
 与 Java 语言对原始 `double` 的数值比较运算符（`<`、`<=`、`==`、`>=`、`>`）相比，本方法的比较有**两处不同**：
 

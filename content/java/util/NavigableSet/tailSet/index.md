@@ -5,14 +5,19 @@ compat: java.util.NavigableSet#tailSet
 
 # tailSet()
 
-`NavigableSet` 的 **`tailSet`** 返回本集合中「大于 `fromElement`」那部分元素的**范围视图**。单参数重载等价于 `tailSet(fromElement, true)`，即包含 `fromElement`；双参数重载用 `inclusive` 决定下界是否包含在视图内。
-
-返回的是**视图**而不是副本：它与本集合共享底层数据，对视图或原集合的修改会互相反映；视图支持本集合支持的全部可选集合操作，但向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
-
 ```java
 public abstract SortedSet<E> tailSet(E fromElement)
 public abstract NavigableSet<E> tailSet(E fromElement, boolean inclusive)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`tailSet`** 返回本集合中「大于 `fromElement`」那部分元素的**范围视图**。
+
+- `tailSet(E fromElement)`：等价于 `tailSet(fromElement, true)`，即包含 `fromElement`。
+- `tailSet(E fromElement, boolean inclusive)`：用 `inclusive` 决定下界是否包含在视图内。
+
+返回的是**视图**而不是副本：它与本集合共享底层数据，对视图或原集合的修改会互相反映；视图支持本集合支持的全部可选集合操作，但向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -28,8 +33,6 @@ public abstract NavigableSet<E> tailSet(E fromElement, boolean inclusive)
 返回本集合中元素大于（`inclusive` 为 `true` 时大于或等于）`fromElement` 的视图。
 
 - 双参数重载返回 `NavigableSet<E>`；单参数重载声明返回 `SortedSet<E>`，但任何 `NavigableSet` 的子集都必须实现 `NavigableSet` 接口，实现类（如 `TreeSet`）通常把它覆盖为返回 `NavigableSet<E>`。
-- 视图由本集合支撑：视图中的修改会反映到本集合，本集合的修改也会反映到视图；
-- 视图支持本集合支持的全部可选集合操作；试图插入范围之外的元素会抛 `IllegalArgumentException`。
 
 ## 异常
 

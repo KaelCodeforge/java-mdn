@@ -5,13 +5,15 @@ compat: java.lang.Class#getFields
 
 # getFields()
 
-返回当前 `Class` 所代表类或接口**所有可访问的 `public` 字段**，包括本类声明的、从父类继承的，以及接口（和父接口）里隐含的 `public static final` 常量。
-
 ```java
 public Field[] getFields()
 ```
 
-只找 `public` 字段，`private`、`protected` 和包级字段一律不返回；但继承链上的 `public` 字段会被带出来。
+## 描述
+
+返回当前 `Class` 所代表类或接口**所有可访问的 `public` 字段**，包括本类声明的、从父类继承的，以及接口（和父接口）里隐含的 `public static final` 常量。
+
+只找 `public` 字段，`private`、`protected` 和包级字段一律不返回；但继承链上的 `public` 字段会被带出来。返回的数组顺序不保证：元素没有排序，也不保证任何特定次序。
 
 ## 返回值
 
@@ -19,7 +21,6 @@ public Field[] getFields()
 - 表示的类没有可访问的 `public` 字段时返回长度为 0 的数组。
 - 表示类时，返回本类及其所有父类的 `public` 字段；表示接口时，返回该接口及其所有父接口的字段。
 - 数组类型、基本类型和 `void` 返回长度为 0 的数组，不会返回 `null`。
-- **顺序不保证**：元素没有排序，也不保证任何特定次序。
 
 ## 异常
 

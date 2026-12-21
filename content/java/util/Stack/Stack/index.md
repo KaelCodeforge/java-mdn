@@ -5,11 +5,13 @@ compat: java.util.Stack#Stack
 
 # Stack(...)
 
-`Stack()` 构造器创建一个空栈，刚创建时栈中不包含任何元素。
-
 ```java
 public Stack()
 ```
+
+## 描述
+
+`Stack()` 构造器创建一个空栈，刚创建时栈中不包含任何元素。
 
 ## 返回值
 

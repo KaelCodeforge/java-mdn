@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#count
 
 # count()
 
-返回流中元素的个数。
-
 ```java
 public abstract long count()
 ```
+
+## 描述
+
+返回流中元素的个数。
 
 ## 返回值
 

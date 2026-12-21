@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatPrecisionException#getPrecision
 
 # getPrecision()
 
-返回导致异常的精度值。
-
 ```java
 public int getPrecision()
 ```
+
+## 描述
+
+返回导致异常的精度值。
 
 返回值就是构造异常时传入的精度值，类型为 `int`；由 `String.format` 抛出时，它是格式说明符里 `'.'` 后面的那个数字，例如 `"%.2d"` 得到 `2`。
 

@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#toString
 
 # toString()
 
-返回这个对象的非空字符串表示，适合调试时查看当前的计数、总和、最小值、平均值和最大值。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+返回这个对象的非空字符串表示，适合调试时查看当前的计数、总和、最小值、平均值和最大值。
 
 javadoc 明确说明：**确切的展示格式没有规定**，不同实现、不同版本之间都可能不同，不应依赖这个字符串做解析。当前实现返回的格式形如 `DoubleSummaryStatistics{count=…, sum=…, min=…, average=…, max=…}`，数值部分用默认区域格式化，所以受默认区域的小数分隔符影响；页面示例展示的是默认区域下的实际输出。
 

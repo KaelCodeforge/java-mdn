@@ -5,8 +5,6 @@ compat: java.util.GregorianCalendar#constructors
 
 # GregorianCalendar(...)
 
-`GregorianCalendar` 的 **构造器**用于创建公历日历实例。不带日期字段的重载会以**当前时间**初始化日历；带 `year`、`month`、`dayOfMonth` 等字段的重载则把日历设到指定日期时间，省略的时间字段默认为 0。
-
 ```java
 public GregorianCalendar()
 public GregorianCalendar(java.util.Locale locale)
@@ -16,6 +14,10 @@ public GregorianCalendar(int year, int month, int dayOfMonth)
 public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute)
 public GregorianCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute, int second)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **构造器**用于创建公历日历实例。不带日期字段的重载会以**当前时间**初始化日历；带 `year`、`month`、`dayOfMonth` 等字段的重载则把日历设到指定日期时间，省略的时间字段默认为 0。
 
 各重载的取时与取值方式：
 

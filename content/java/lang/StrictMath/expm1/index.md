@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#expm1
 
 # expm1()
 
-`StrictMath.expm1` 返回 eˣ − 1。当 `x` 接近 0 时，它的结果比直接算 `exp(x) - 1` 更接近真实值。
-
 ```java
 public static double expm1(double value)
 ```
+
+## 描述
+
+`StrictMath.expm1` 返回 eˣ − 1。当 `x` 接近 0 时，它的结果比直接算 `exp(x) - 1` 更接近真实值。
 
 原因在于浮点数的抵消：`x` 很小时 `exp(x)` 非常接近 1，二者相减会丢掉有效数字，而 `expm1` 内部避免了这个相减。
 

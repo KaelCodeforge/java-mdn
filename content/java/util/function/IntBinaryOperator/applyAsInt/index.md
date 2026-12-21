@@ -5,13 +5,15 @@ compat: java.util.function.IntBinaryOperator#applyAsInt
 
 # applyAsInt()
 
-对两个 `int` 操作数应用这个运算，返回一个 `int` 结果。
-
-`applyAsInt` 是 `IntBinaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> left + right` 就是在实现这个方法。
-
 ```java
 public abstract int applyAsInt(int left, int right)
 ```
+
+## 描述
+
+对两个 `int` 操作数应用这个运算，返回一个 `int` 结果。
+
+`applyAsInt` 是 `IntBinaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> left + right` 就是在实现这个方法。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Process#getOutputStream
 
 # getOutputStream()
 
-返回连接到子进程标准输入（stdin）的输出流，往这个流写入的内容会通过管道送入子进程的标准输入。
-
 ```java
 public abstract OutputStream getOutputStream()
 ```
+
+## 描述
+
+返回连接到子进程标准输入（stdin）的输出流，往这个流写入的内容会通过管道送入子进程的标准输入。
 
 如果子进程的标准输入已经用 `ProcessBuilder.redirectInput(Redirect)` 重定向，那么本方法会返回一个空输出流（`null` 输出流，写入的内容被丢弃）。实现说明：返回的输出流最好做缓冲包装。写完输入后记得刷新并关闭，否则子进程可能一直等待输入。
 

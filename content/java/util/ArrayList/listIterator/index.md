@@ -5,14 +5,27 @@ compat: java.util.ArrayList#listIterator
 
 # listIterator()
 
-`ArrayList` 的 **`listIterator`** 返回一个功能更强的迭代器：能**往回走**，能读当前位置，还能就地 `set` 和 `add`。
-
 ```java
 public ListIterator<E> listIterator()
 public ListIterator<E> listIterator(int index)
 ```
 
+## 描述
+
+`ArrayList` 的 **`listIterator`** 返回一个功能更强的迭代器：能**往回走**，能读当前位置，还能就地 `set` 和 `add`。
+
 无参版本从下标 0 开始；带 `int` 的版本从指定位置开始，这样「从后往前」只需要 `listIterator(size())` 再一路 `hasPrevious()`。
+
+返回的迭代器比普通迭代器多四个方法：
+
+| 方法 | 作用 |
+|---|---|
+| `hasPrevious()` / `previous()` | 往前看、往前取 |
+| `nextIndex()` / `previousIndex()` | 游标两侧的下标 |
+| `set(e)` | 替换「刚才取出的那个」元素，不改变长度 |
+| `add(e)` | 在游标位置插一个元素，长度 +1 |
+
+`set` 和 `add` 都只能在上一次 `next()` / `previous()` 之后调用，否则抛 `IllegalStateException`。
 
 ## 参数
 
@@ -23,16 +36,7 @@ public ListIterator<E> listIterator(int index)
 
 ## 返回值
 
-返回 `ListIterator<E>`，比普通迭代器多四个方法：
-
-| 方法 | 作用 |
-|---|---|
-| `hasPrevious()` / `previous()` | 往前看、往前取 |
-| `nextIndex()` / `previousIndex()` | 游标两侧的下标 |
-| `set(e)` | 替换「刚才取出的那个」元素，不改变长度 |
-| `add(e)` | 在游标位置插一个元素，长度 +1 |
-
-`set` 和 `add` 都只能在上一次 `next()` / `previous()` 之后调用，否则抛 `IllegalStateException`。
+返回 `ListIterator<E>`。无参重载从下标 0 开始；带参重载从 `index` 位置开始（此时第一次 `next()` 返回下标 `index` 的元素，第一次 `previous()` 返回下标 `index - 1` 的元素）。
 
 ## 异常
 

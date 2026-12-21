@@ -5,11 +5,13 @@ compat: java.util.TreeMap#ceilingKey
 
 # ceilingKey()
 
-`TreeMap` 的 **`ceilingKey`** 返回映射中「大于或等于给定 key 的最小 key」；不存在这样的 key 时返回 `null`。
-
 ```java
 public K ceilingKey(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`ceilingKey`** 返回映射中「大于或等于给定 key 的最小 key」；不存在这样的 key 时返回 `null`。
 
 ## 参数
 

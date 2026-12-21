@@ -5,11 +5,13 @@ compat: java.lang.Math#sqrt
 
 # sqrt()
 
-`Math` 的 **`sqrt`** 返回 `double` 值的正平方根，而且是**正确舍入**的：结果与真实数学平方根最接近的那个 `double`。
-
 ```java
 public static double sqrt(double value)
 ```
+
+## 描述
+
+`Math` 的 **`sqrt`** 返回 `double` 值的正平方根，而且是**正确舍入**的：结果与真实数学平方根最接近的那个 `double`。
 
 它是 `Math` 里少数保证正确舍入（误差不超过 0.5 ulp）的方法。对负数不抛异常，而是返回 `NaN`；调用前若需要区分“负数错误”和“正常 `NaN`”，要自行检查参数符号。
 

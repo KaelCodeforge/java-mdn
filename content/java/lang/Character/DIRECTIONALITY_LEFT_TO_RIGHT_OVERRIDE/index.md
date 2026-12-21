@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE
 
 # DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE
 
-Unicode 双向类别 `LRO`（Left-to-Right Override，从左到右覆盖）的常量，属于强类型（Strong）。格式化字符 U+202D 的双向类别是 `LRO`，`Character.getDirectionality('\u202D')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE
 ```
+
+## 描述
+
+Unicode 双向类别 `LRO`（Left-to-Right Override，从左到右覆盖）的常量，属于强类型（Strong）。格式化字符 U+202D 的双向类别是 `LRO`，`Character.getDirectionality('\u202D')` 返回这个值。
 
 ## 字段值
 

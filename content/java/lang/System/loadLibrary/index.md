@@ -5,11 +5,13 @@ compat: java.lang.System#loadLibrary
 
 # loadLibrary()
 
-`System` 的 **`loadLibrary(String libraryName)`** 加载由 `libraryName` 参数指定的本地库。`libraryName` 不能包含任何平台相关的库前缀、文件扩展名或路径。
-
 ```java
 public static void loadLibrary(String libraryName)
 ```
+
+## 描述
+
+`System` 的 **`loadLibrary(String libraryName)`** 加载由 `libraryName` 参数指定的本地库。`libraryName` 不能包含任何平台相关的库前缀、文件扩展名或路径。
 
 如果名为 `libraryName` 的本地库已经与虚拟机**静态链接**，虚拟机会调用该库导出的 `JNI_OnLoad_<libraryName>` 函数，更多细节参见 JNI 规范。否则，`libraryName` 会从系统库位置加载，并按与实现相关的方式映射为本地库映像。`System.loadLibrary(name)` 等价于 `Runtime.getRuntime().loadLibrary(name)`。
 

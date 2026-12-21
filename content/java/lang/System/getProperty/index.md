@@ -5,12 +5,14 @@ compat: java.lang.System#getProperty
 
 # getProperty()
 
-`System` 的 **`getProperty`** 获取指定键的系统属性值，有两个重载：单参数版本在属性不存在时返回 `null`，双参数版本在属性不存在时返回给定的默认值。两个重载都会先检查 `key` 是否合法；如果存在安全管理器，还会以 `key` 为参数调用它的 `checkPropertyAccess` 方法，可能抛出 `SecurityException`。如果当前还没有系统属性集合，会先按 `getProperties` 的方式创建并初始化。
-
 ```java
 public static String getProperty(String key)
 public static String getProperty(String key, String defaultValue)
 ```
+
+## 描述
+
+`System` 的 **`getProperty`** 获取指定键的系统属性值，有两个重载：单参数版本在属性不存在时返回 `null`，双参数版本在属性不存在时返回给定的默认值。两个重载都会先检查 `key` 是否合法；如果存在安全管理器，还会以 `key` 为参数调用它的 `checkPropertyAccess` 方法，可能抛出 `SecurityException`。如果当前还没有系统属性集合，会先按 `getProperties` 的方式创建并初始化。
 
 ## 参数
 

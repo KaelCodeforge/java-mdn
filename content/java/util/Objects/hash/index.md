@@ -5,13 +5,19 @@ compat: java.util.Objects#hash
 
 # hash()
 
-`Objects` 的 **`hash`** 把一组值合成一个哈希值，专门用来写 `hashCode()`。
-
 ```java
 public static int hash(Object[] values)
 ```
 
+## 描述
+
+`Objects` 的 **`hash`** 把一组值合成一个哈希值，专门用来写 `hashCode()`。
+
 它等价于 `Arrays.hashCode(new Object[]{...})`：从 1 开始，每个值依次 `result = 31 * result + Objects.hashCode(v)`。参数是可变参数，所以 `Objects.hash(a, b, c)` 传几个都行。
+
+同样的输入一定得到同样的结果——「内容相等的对象，哈希必须相同」是哈希容器的前提，这个方法照办。
+
+**每次调用都会新建一个 `Object[]`**——在热点路径上（比如百万次 `HashMap` 查找）建议手写乘法，而不是每次 `Objects.hash`。
 
 ## 参数
 
@@ -22,9 +28,7 @@ public static int hash(Object[] values)
 
 ## 返回值
 
-返回合成后的 `int`。同样的输入一定得到同样的结果——「内容相等的对象，哈希必须相同」是哈希容器的前提，这个方法照办。
-
-**每次调用都会新建一个 `Object[]`**——在热点路径上（比如百万次 `HashMap` 查找）建议手写乘法，而不是每次 `Objects.hash`。
+返回合成后的 `int`。
 
 ## 示例
 

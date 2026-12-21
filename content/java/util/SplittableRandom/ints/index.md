@@ -5,14 +5,18 @@ compat: java.util.SplittableRandom#ints
 
 # ints()
 
-`SplittableRandom` 的 **`ints()`** 返回由本生成器（和/或由此拆分出的生成器）产生的伪随机 `int` 值流：无参形式是无限流，带 `origin`/`bound` 的形式限定在 `[origin, bound)` 内，带 `streamSize` 的形式只产生指定数量的值。
-
 ```java
 public IntStream ints()
 public IntStream ints(int randomNumberOrigin, int randomNumberBound)
 public IntStream ints(long streamSize)
 public IntStream ints(long streamSize, int randomNumberOrigin, int randomNumberBound)
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`ints()`** 返回由本生成器（和/或由此拆分出的生成器）产生的伪随机 `int` 值流：无参形式是无限流，带 `origin`/`bound` 的形式限定在 `[origin, bound)` 内，带 `streamSize` 的形式只产生指定数量的值。
+
+在流的 `parallel()` 模式下，流的各个分段会从本生成器或其拆分出的生成器取值。
 
 ## 参数
 
@@ -34,7 +38,7 @@ public IntStream ints(long streamSize, int randomNumberOrigin, int randomNumberB
 - `ints(int randomNumberOrigin, int randomNumberBound)`：一个实际上无限的流，每个值满足 `randomNumberOrigin <= v < randomNumberBound`。
 - `ints(long streamSize, int randomNumberOrigin, int randomNumberBound)`：产生 `streamSize` 个满足上述范围约束的值。
 
-在流的 `parallel()` 模式下，流的各个分段会从本生成器或其拆分出的生成器取值。`streamSize` 为 0 时得到空流。
+`streamSize` 为 0 时得到空流。
 
 ## 异常
 

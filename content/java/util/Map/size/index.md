@@ -5,11 +5,15 @@ compat: java.util.Map#size
 
 # size()
 
-`Map` 的 **`size()`** 返回当前映射中键值对（映射条目）的数量。空映射返回 `0`；同一个键反复放入只会覆盖值，数量不变。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+`Map` 的 **`size()`** 返回当前映射中键值对（映射条目）的数量。空映射返回 `0`；同一个键反复放入只会覆盖值，数量不变；删除键会减少数量。
+
+这是查询操作，不会修改映射。它与 `isEmpty()` 的关系是：`size() == 0` 等价于 `isEmpty()`。
 
 ## 返回值
 
@@ -17,8 +21,6 @@ public abstract int size()
 
 - 空映射返回 `0`。
 - 如果映射里的条目数超过 `Integer.MAX_VALUE`，按接口约定返回 `Integer.MAX_VALUE`，不会溢出成负数。
-- 覆盖已有键的值不会改变数量；删除键会减少数量。
-- 这是查询操作，不会修改映射。它与 `isEmpty()` 的关系是：`size() == 0` 等价于 `isEmpty()`。
 
 ## 示例
 

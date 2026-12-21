@@ -5,14 +5,16 @@ compat: java.util.LinkedHashSet#constructors
 
 # LinkedHashSet(...)
 
-`LinkedHashSet` 提供四个构造器：无参构造器创建初始容量 16、负载因子 0.75 的空集合；指定容量构造器在此基础上自定义初始容量；双参数构造器同时指定初始容量与负载因子；集合构造器把另一个集合的元素按迭代顺序复制进来。
-
 ```java
 public LinkedHashSet()
 public LinkedHashSet(java.util.Collection<? extends E> collection)
 public LinkedHashSet(int initialCapacity)
 public LinkedHashSet(int initialCapacity, float loadFactor)
 ```
+
+## 描述
+
+`LinkedHashSet` 提供四个构造器：无参构造器创建初始容量 16、负载因子 0.75 的空集合；指定容量构造器在此基础上自定义初始容量；双参数构造器同时指定初始容量与负载因子；集合构造器把另一个集合的元素按迭代顺序复制进来。
 
 四个重载怎么选：
 

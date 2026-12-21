@@ -5,11 +5,13 @@ compat: java.lang.Enum#getDeclaringClass
 
 # getDeclaringClass()
 
-`Enum` 的 `getDeclaringClass` 返回该枚举常量所属枚举类型的 `Class` 对象；两个枚举常量属于同一枚举类型，当且仅当它们的 `getDeclaringClass()` 返回同一个对象。
-
 ```java
 public final Class<E> getDeclaringClass()
 ```
+
+## 描述
+
+`Enum` 的 `getDeclaringClass` 返回该枚举常量所属枚举类型的 `Class` 对象；两个枚举常量属于同一枚举类型，当且仅当它们的 `getDeclaringClass()` 返回同一个对象。
 
 枚举常量可以带「常量专属类体」（常量后面跟 `{ ... }` 重写方法），这时编译器会为这个常量生成一个匿名子类，`getClass()` 拿到的是那个匿名子类；而 `getDeclaringClass()` 返回的仍是声明这些常量的枚举类型本身。因此判断两个常量是否同属一个枚举类型应比较 `getDeclaringClass()`，而不是 `getClass()`。
 

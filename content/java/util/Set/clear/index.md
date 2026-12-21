@@ -5,11 +5,13 @@ compat: java.util.Set#clear
 
 # clear()
 
-移除这个 set 中的所有元素（可选操作）。调用返回后，这个 set 是空的。
-
 ```java
 public abstract void clear()
 ```
+
+## 描述
+
+移除这个 set 中的所有元素（可选操作）。调用返回后，这个 set 是空的。
 
 ## 返回值
 

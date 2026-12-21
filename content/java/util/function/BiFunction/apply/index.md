@@ -5,13 +5,15 @@ compat: java.util.function.BiFunction#apply
 
 # apply()
 
-对给定的两个参数应用本函数，返回计算结果。
-
-`apply` 是 `BiFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> left + right` 就是在实现这个方法。
-
 ```java
 public abstract R apply(T value, U other)
 ```
+
+## 描述
+
+对给定的两个参数应用本函数，返回计算结果。
+
+`apply` 是 `BiFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> left + right` 就是在实现这个方法。
 
 ## 参数
 

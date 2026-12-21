@@ -5,11 +5,13 @@ compat: java.util.MissingFormatArgumentException#MissingFormatArgumentException
 
 # MissingFormatArgumentException(...)
 
-用未被匹配的格式说明符构造异常实例。通常由格式化器在找不到与格式说明符对应的参数时自动创建，也可以直接构造用来携带一个缺失参数的说明符。
-
 ```java
 public MissingFormatArgumentException(String string)
 ```
+
+## 描述
+
+用未被匹配的格式说明符构造异常实例。通常由格式化器在找不到与格式说明符对应的参数时自动创建，也可以直接构造用来携带一个缺失参数的说明符。
 
 构造器保存格式说明符字符串，由 `getFormatSpecifier()` 原样返回；`getMessage()` 把它拼成 `Format specifier '<说明符>'` 的消息。传入 `null` 时构造器立即抛出 `NullPointerException`。
 

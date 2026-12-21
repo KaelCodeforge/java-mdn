@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#summingLong
 
 # summingLong()
 
-`Collectors` 的 **`summingLong`** 返回一个对每个输入元素应用 `long` 映射函数并求总和的收集器，结果为 `Long`。没有元素时结果为 `0`。
-
 ```java
 public static Collector<T, ?, Long> summingLong(java.util.function.ToLongFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`summingLong`** 返回一个对每个输入元素应用 `long` 映射函数并求总和的收集器，结果为 `Long`。没有元素时结果为 `0`。
 
 ## 参数
 

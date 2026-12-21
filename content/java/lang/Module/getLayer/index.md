@@ -5,11 +5,13 @@ compat: java.lang.Module#getLayer
 
 # getLayer()
 
-`Module` 的 **`getLayer()`** 返回包含这个模块的模块层（`ModuleLayer`）；模块不在任何层里时返回 `null`。
-
 ```java
 public ModuleLayer getLayer()
 ```
+
+## 描述
+
+`Module` 的 **`getLayer()`** 返回包含这个模块的模块层（`ModuleLayer`）；模块不在任何层里时返回 `null`。
 
 模块层只包含命名模块，因此在未命名模块上调用总是返回 `null`。动态模块（例如 `java.lang.reflect.Proxy` 在运行时生成的模块）也是命名模块，它可能在某个层里，也可能不在。引导层里的 `java.base` 返回 `ModuleLayer.boot()`。
 

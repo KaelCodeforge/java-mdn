@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#resume
 
 # resume()
 
-`resume()` 恢复本线程组中所有被挂起的线程。方法先调用本组的 `checkAccess()`，然后对本组及所有子组中的每个线程调用 `Thread.resume()`。
-
 ```java
 public final void resume()
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`resume()` 恢复本线程组中所有被挂起的线程。方法先调用本组的 `checkAccess()`，然后对本组及所有子组中的每个线程调用 `Thread.resume()`。
 
 该方法**已废弃**：它只用于配合 {{Jref java.lang.ThreadGroup#suspend}} 和 `Thread.suspend`，而挂起操作本身容易导致死锁。新代码不应使用挂起/恢复，改用协作式中断或 `wait`/`notify` 之类的机制控制线程。
 

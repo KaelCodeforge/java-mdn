@@ -5,11 +5,13 @@ compat: java.util.Comparator#comparingDouble
 
 # comparingDouble()
 
-`Comparator` 的 **`comparingDouble`** 方法接收一个从元素里提取 `double` 排序键的函数，返回一个按键比较的比较器，省掉了把 `double` 装箱成 `Double` 的开销。
-
 ```java
 public static Comparator<T> comparingDouble(java.util.function.ToDoubleFunction<? super T> keyExtractor)
 ```
+
+## 描述
+
+`Comparator` 的 **`comparingDouble`** 方法接收一个从元素里提取 `double` 排序键的函数，返回一个按键比较的比较器，省掉了把 `double` 装箱成 `Double` 的开销。
 
 ## 参数
 

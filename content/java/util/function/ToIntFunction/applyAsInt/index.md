@@ -5,13 +5,17 @@ compat: java.util.function.ToIntFunction#applyAsInt
 
 # applyAsInt()
 
+```java
+public abstract int applyAsInt(T value)
+```
+
+## 描述
+
 对给定的参数应用这个函数，返回 `int` 结果。
 
 `applyAsInt` 是 `ToIntFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `text -> text.length()` 就是在实现这个方法。
 
-```java
-public abstract int applyAsInt(T value)
-```
+接口不限制输入范围，也不约定是否接受 `null`；实现里抛出的异常会原样传给调用方。把 `double` 或 `long` 转成 `int` 时是窄化转换：`double` 的小数部分被截断（`(int) 3.9` 得 `3`，`(int) -3.9` 得 `-3`），超出 `int` 范围时只保留低 32 位；两个 `int` 相加溢出时按二进制补码回绕，不抛异常。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public abstract int applyAsInt(T value)
 
 ## 返回值
 
-返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`）。接口不限制输入范围，也不约定是否接受 `null`；实现里抛出的异常会原样传给调用方。把 `double` 或 `long` 转成 `int` 时是窄化转换：`double` 的小数部分被截断（`(int) 3.9` 得 `3`，`(int) -3.9` 得 `-3`），超出 `int` 范围时只保留低 32 位；两个 `int` 相加溢出时按二进制补码回绕，不抛异常。
+返回函数计算出的 `int` 结果，可以是任意 `int` 值（包括 `Integer.MIN_VALUE` 和 `Integer.MAX_VALUE`）。
 
 ## 示例
 

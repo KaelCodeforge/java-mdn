@@ -5,11 +5,13 @@ compat: java.util.EnumMap#size
 
 # size()
 
-`EnumMap` 的 **`size`** 返回这张 map 中键值映射的数量。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+`EnumMap` 的 **`size`** 返回这张 map 中键值映射的数量。
 
 只有真正存在映射的键才计入大小：映射到 `null` 的键也算一条映射；用 `put` 覆盖已有键不会改变大小，只有新增键才会加一，`remove` 或 `clear` 会减少。该操作是常数时间。
 

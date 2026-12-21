@@ -5,11 +5,13 @@ compat: java.util.Calendar#PM
 
 # PM
 
-`Calendar.AM_PM` 字段的取值，表示从正午到午夜前夕的下午时段，值为 `1`。`cal.get(Calendar.AM_PM)` 在 12 点（含）到 24 点之前返回它，在午夜到正午之前返回 `AM`（0）。
-
 ```java
 public static final int PM
 ```
+
+## 描述
+
+`Calendar.AM_PM` 字段的取值，表示从正午到午夜前夕的下午时段，值为 `1`。`cal.get(Calendar.AM_PM)` 在 12 点（含）到 24 点之前返回它，在午夜到正午之前返回 `AM`（0）。
 
 ## 字段值
 

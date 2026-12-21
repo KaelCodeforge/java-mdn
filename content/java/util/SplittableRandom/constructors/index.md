@@ -5,12 +5,17 @@ compat: java.util.SplittableRandom#constructors
 
 # SplittableRandom(...)
 
-`SplittableRandom` 有两个构造器：无参构造器创建一个**与当前程序中其他实例的序列很可能统计独立**的生成器，并可能在多次程序运行之间变化；`SplittableRandom(long seed)` 使用指定的初始种子，相同种子在同一程序中生成完全相同的序列。
-
 ```java
 public SplittableRandom()
 public SplittableRandom(long seed)
 ```
+
+## 描述
+
+`SplittableRandom` 有两个构造器：无参构造器创建一个**与当前程序中其他实例的序列很可能统计独立**的生成器，并可能在多次程序运行之间变化；`SplittableRandom(long seed)` 使用指定的初始种子，相同种子在同一程序中生成完全相同的序列。
+
+- 无参构造器：新实例很可能生成与当前程序中任何其他实例统计独立的序列，并且通常会随程序调用而变化；内部相当于从一个公共的默认生成器拆分出来。
+- `SplittableRandom(long seed)`：使用指定的初始种子；**在同一个程序中，用相同种子创建的实例会生成完全相同的值序列**，因此它适合需要可复现结果的场景。
 
 ## 参数
 
@@ -22,12 +27,6 @@ public SplittableRandom(long seed)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-无参构造器创建的新实例很可能生成与当前程序中任何其他实例统计独立的序列，并且通常会随程序调用而变化；内部相当于从一个公共的默认生成器拆分出来。
-
-带种子的构造器创建的新实例使用指定的初始种子；**在同一个程序中，用相同种子创建的实例会生成完全相同的值序列**，因此它适合需要可复现结果的场景。
 
 ## 示例
 

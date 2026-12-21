@@ -5,11 +5,13 @@ compat: java.util.Properties#save
 
 # save()
 
-`Properties` 的 **`save`** 调用 `store(OutputStream out, String comments)`，并**抑制**抛出的 `IOException`。
-
 ```java
 public void save(java.io.OutputStream outputStream, String comments)
 ```
+
+## 描述
+
+`Properties` 的 **`save`** 调用 `store(OutputStream out, String comments)`，并**抑制**抛出的 `IOException`。
 
 该方法已废弃：保存属性列表时如果发生 I/O 错误，它不会抛出 `IOException`，调用方无从得知写入失败。保存属性列表应改用 {{Jref java.util.Properties#store-OutputStream-String}} 或 {{Jref java.util.Properties#storeToXML-OutputStream-String}}。
 

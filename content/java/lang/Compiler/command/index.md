@@ -5,11 +5,15 @@ compat: java.lang.Compiler#command
 
 # command()
 
-`Compiler.command(Object)` 检查参数的类型及其字段，并执行某种由编译器实现定义的操作。
-
 ```java
 public static Object command(Object any)
 ```
+
+## 描述
+
+> **已删除**：`Compiler` 类已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Compiler.command(Object)` 检查参数的类型及其字段，并执行某种由编译器实现定义的操作。
 
 官方文档没有规定必须支持哪些具体操作，具体行为取决于加载的编译器实现。没有可用编译器时什么都不做，返回 `null`。
 

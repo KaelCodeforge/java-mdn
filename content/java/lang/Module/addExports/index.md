@@ -5,11 +5,13 @@ compat: java.lang.Module#addExports
 
 # addExports()
 
-`Module` 的 **`addExports(String, Module)`** 在调用方模块就是本模块时，更新本模块，把指定包导出给指定模块；包已经导出（或已开放）给该模块时没有效果。
-
 ```java
 public Module addExports(String pn, Module other)
 ```
+
+## 描述
+
+`Module` 的 **`addExports(String, Module)`** 在调用方模块就是本模块时，更新本模块，把指定包导出给指定模块；包已经导出（或已开放）给该模块时没有效果。
 
 这是运行期调整导出关系的反射 API，通常由框架或模块层控制器使用。只有本模块自己（调用方代码所在模块等于 `this`）才能修改命名模块的导出关系；调用方不是本模块时抛 `IllegalCallerException`。对未命名模块调用是空操作：未命名模块本来就导出所有包。包已经无条件导出、已经导出给 `other`、或已经对 `other` 开放时，方法直接返回，不改变状态。
 

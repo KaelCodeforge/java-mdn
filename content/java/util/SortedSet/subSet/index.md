@@ -5,11 +5,15 @@ compat: java.util.SortedSet#subSet
 
 # subSet()
 
-返回本集合中元素值范围从 `fromElement`（包含）到 `toElement`（不包含）的那一部分视图。
-
 ```java
 public abstract SortedSet<E> subSet(E fromElement, E toElement)
 ```
+
+## 描述
+
+返回本集合中元素值范围从 `fromElement`（包含）到 `toElement`（不包含）的那一部分视图。
+
+视图支持原集合支持的全部可选集合操作。尝试向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -24,9 +28,7 @@ public abstract SortedSet<E> subSet(E fromElement, E toElement)
 
 返回一个 `SortedSet<E>` 视图，元素范围为 `fromElement <= e < toElement`。范围是半开的：两端点的值相等时返回空集合。
 
-这个视图**由本集合支撑**，不是拷贝：修改视图会反映到原集合，反之亦然。视图支持原集合支持的全部可选集合操作。
-
-尝试向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
+这个视图**由本集合支撑**，不是拷贝：修改视图会反映到原集合，反之亦然。
 
 ## 异常
 

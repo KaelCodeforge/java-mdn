@@ -5,11 +5,13 @@ compat: java.util.TreeSet#isEmpty
 
 # isEmpty()
 
-`TreeSet` 的 **`isEmpty`** 判断集合是否不含任何元素：不含时返回 `true`，否则返回 `false`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+`TreeSet` 的 **`isEmpty`** 判断集合是否不含任何元素：不含时返回 `true`，否则返回 `false`。
 
 ## 返回值
 

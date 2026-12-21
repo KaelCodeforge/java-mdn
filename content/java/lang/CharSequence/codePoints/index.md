@@ -5,19 +5,23 @@ compat: java.lang.CharSequence#codePoints
 
 # codePoints()
 
-返回一个 `IntStream`，输出本序列的 Unicode 码点值。
-
 ```java
 public IntStream codePoints()
 ```
 
-## 返回值
+## 描述
 
-返回本序列 Unicode 码点组成的 `IntStream`。序列中遇到的代理对会像 `Character.toCodePoint` 那样合并成一个码点再送入流；其他所有代码单元，包括普通 BMP 字符、未配对的孤立代理项以及未定义的代码单元，都被零扩展为 `int` 值后直接送入流。
+返回一个 `IntStream`，输出本序列的 Unicode 码点值。
+
+序列中遇到的代理对会像 `Character.toCodePoint` 那样合并成一个码点再送入流；其他所有代码单元，包括普通 BMP 字符、未配对的孤立代理项以及未定义的代码单元，都被零扩展为 `int` 值后直接送入流。
 
 因此对于包含代理对的文本，`codePoints().count()` 得到的是**字符（码点）数**，可能小于 `length()` 的 `char` 数；而孤立的代理项不会被合并，仍各自作为一个值输出。
 
 如果流在读取过程中序列被修改，结果是未定义的。该方法是一个默认方法。
+
+## 返回值
+
+返回本序列 Unicode 码点组成的 `IntStream`，按序列顺序输出：代理对合并后的增补码点以及零扩展的单个代码单元依次作为流的元素。
 
 ## 示例
 

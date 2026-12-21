@@ -5,15 +5,17 @@ compat: java.util.Deque#remove
 
 # remove()
 
-`Deque` 的 **`remove`** 有两个重载，分别对应两种删除：
-
-- 无参的 **`remove()`**：取出并移除这个双端队列所表示的队列的头部（第一个元素）；队列为空时抛 `NoSuchElementException`。它等价于 {{Jref java.util.Deque#removeFirst}}，与 {{Jref java.util.Deque#poll}} 的区别只在于空队列时是否抛异常。
-- 带参数的 **`remove(Object)`**：从双端队列中删掉指定元素的**第一个出现位置**；如果队列里没有这个元素，则保持不变。它等价于 {{Jref java.util.Deque#removeFirstOccurrence}}，按 `equals` 比较，判定条件为 `(o == null ? e == null : o.equals(e))`。
-
 ```java
 public abstract E remove()
 public abstract boolean remove(Object object)
 ```
+
+## 描述
+
+`Deque` 的 **`remove`** 有两个重载，分别对应两种删除：
+
+- 无参的 **`remove()`**：取出并移除这个双端队列所表示的队列的头部（第一个元素）；队列为空时抛 `NoSuchElementException`。它等价于 {{Jref java.util.Deque#removeFirst}}，与 {{Jref java.util.Deque#poll}} 的区别只在于空队列时是否抛异常。
+- 带参数的 **`remove(Object)`**：从双端队列中删掉指定元素的**第一个出现位置**；如果队列里没有这个元素，则保持不变。它等价于 {{Jref java.util.Deque#removeFirstOccurrence}}，按 `equals` 比较，判定条件为 `(o == null ? e == null : o.equals(e))`。
 
 ## 参数
 
@@ -24,9 +26,8 @@ public abstract boolean remove(Object object)
 
 ## 返回值
 
-无参重载返回被移除的头部元素，类型为 `E`，调用后队列少一个元素。
-
-带参数重载返回 `boolean`：队列原本包含该元素并因此发生变化时返回 `true`，否则返回 `false`（等价于“是否删掉了元素”）。
+- 无参重载：返回被移除的头部元素，类型为 `E`。
+- 带参数重载：返回 `boolean`，队列原本包含该元素并因此发生变化时返回 `true`，否则返回 `false`。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 
 # DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 
-Unicode 双向类别 `AL`（Arabic Letter，阿拉伯字母）的常量，属于强类型（Strong）。阿拉伯字母等字符按从右到左的阿拉伯书写方向排列，`Character.getDirectionality('\u0627')` 返回这个值。它与 `DIRECTIONALITY_RIGHT_TO_LEFT`（类别 `R`）同属从右到左的强类型，但 `AL` 专用于阿拉伯文等字符，在双向算法中处理数字的规则与 `R` 不同。
-
 ```java
 public static final byte DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
 ```
+
+## 描述
+
+Unicode 双向类别 `AL`（Arabic Letter，阿拉伯字母）的常量，属于强类型（Strong）。阿拉伯字母等字符按从右到左的阿拉伯书写方向排列，`Character.getDirectionality('\u0627')` 返回这个值。它与 `DIRECTIONALITY_RIGHT_TO_LEFT`（类别 `R`）同属从右到左的强类型，但 `AL` 专用于阿拉伯文等字符，在双向算法中处理数字的规则与 `R` 不同。
 
 ## 字段值
 

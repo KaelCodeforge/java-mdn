@@ -5,11 +5,13 @@ compat: java.lang.System#console
 
 # console()
 
-`System` 的 **`console()`** 返回与当前 Java 虚拟机关联的唯一 `Console` 对象；如果当前运行环境没有可用的控制台（例如标准输入输出被重定向到管道或文件），返回 `null`。
-
 ```java
 public static Console console()
 ```
+
+## 描述
+
+`System` 的 **`console()`** 返回与当前 Java 虚拟机关联的唯一 `Console` 对象；如果当前运行环境没有可用的控制台（例如标准输入输出被重定向到管道或文件），返回 `null`。
 
 ## 返回值
 

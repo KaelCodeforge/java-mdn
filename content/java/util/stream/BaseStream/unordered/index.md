@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#unordered
 
 # unordered()
 
-`BaseStream` 的 **`unordered()`** 返回一条等价的、声明为无序的流：它告诉后续管道「遇到顺序不再重要」。
-
 ```java
 public abstract S unordered()
 ```
+
+## 描述
+
+`BaseStream` 的 **`unordered()`** 返回一条等价的、声明为无序的流：它告诉后续管道「遇到顺序不再重要」。
 
 这是**中间操作**。规范允许它返回流自身：可能因为流本来就已经无序，也可能因为底层流的状态被改成了无序。无序声明并不改变集合里有哪些元素，也不保证顺序流遍历时的实际输出顺序；它解除的是「必须按遇到顺序处理」的约束，从而让 `distinct()`、`limit()` 这类操作在并行管道中可以更自由地选择实现。若确实需要顺序，不要调用本方法。
 

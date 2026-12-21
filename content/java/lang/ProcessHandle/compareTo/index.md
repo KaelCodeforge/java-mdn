@@ -5,11 +5,15 @@ compat: java.lang.ProcessHandle#compareTo
 
 # compareTo()
 
-`ProcessHandle` 的 **`compareTo`** 将该句柄与另一个 `ProcessHandle` 比较顺序。
-
 ```java
 public abstract int compareTo(ProcessHandle value)
 ```
+
+## 描述
+
+`ProcessHandle` 的 **`compareTo`** 将该句柄与另一个 `ProcessHandle` 比较顺序。
+
+顺序本身没有规定，但必须与 {{Jref java.lang.ProcessHandle#equals}} 一致：只有当两个句柄属于同一实现且代表同一个系统进程时，`compareTo` 才返回 `0`。比较只支持同一实现的 `ProcessHandle` 之间进行。
 
 ## 参数
 
@@ -17,11 +21,10 @@ public abstract int compareTo(ProcessHandle value)
 <dt><code>value</code></dt>
 <dd>要比较的另一个 <code>ProcessHandle</code>。</dd>
 </dl>
+
 ## 返回值
 
 返回 `int`：当前对象小于、等于或大于指定对象时分别返回负数、零或正数。
-
-顺序本身没有规定，但必须与 {{Jref java.lang.ProcessHandle#equals}} 一致：只有当两个句柄属于同一实现且代表同一个系统进程时，`compareTo` 才返回 `0`。比较只支持同一实现的 `ProcessHandle` 之间进行。
 
 ## 异常
 
@@ -29,6 +32,7 @@ public abstract int compareTo(ProcessHandle value)
 |---|---|
 | 指定的对象为 `null` | `NullPointerException` |
 | 指定的对象与本对象不是同一个实现类 | `ClassCastException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#compareTo -->

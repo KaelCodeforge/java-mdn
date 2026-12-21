@@ -5,11 +5,13 @@ compat: java.lang.Module#getAnnotation
 
 # getAnnotation()
 
-`Module` 的 **`getAnnotation(Class<T>)`** 返回这个模块上指定类型的注解，没有则返回 `null`；在未命名模块上调用始终返回 `null`。
-
 ```java
 public T getAnnotation(Class<T> type)
 ```
+
+## 描述
+
+`Module` 的 **`getAnnotation(Class<T>)`** 返回这个模块上指定类型的注解，没有则返回 `null`；在未命名模块上调用始终返回 `null`。
 
 它实现的是 `AnnotatedElement` 接口的约定：返回该元素上**存在**的指定类型注解，没有就是 `null`。模块上的注解来自模块声明（`module-info`），并且返回的是**声明注解**（declaration annotation），不是类型注解。未命名模块没有模块声明，所以总是返回 `null`。
 

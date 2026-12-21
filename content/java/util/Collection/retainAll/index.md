@@ -5,11 +5,13 @@ compat: java.util.Collection#retainAll
 
 # retainAll()
 
-只保留当前集合中也存在于指定集合里的元素（可选操作）。换句话说，从当前集合中移除所有不在指定集合里的元素。
-
 ```java
 public abstract boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+只保留当前集合中也存在于指定集合里的元素（可选操作）。换句话说，从当前集合中移除所有不在指定集合里的元素。
 
 ## 参数
 

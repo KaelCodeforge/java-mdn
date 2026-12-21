@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#iterator
 
 # iterator()
 
-`ArrayDeque` 的 **`iterator`** 返回一个按**正向**（从队头到队尾）遍历队列元素的迭代器。这个顺序与反复调用 `remove` 出队的顺序、以及反复调用 `pop` 出栈的顺序一致。
-
 ```java
 public Iterator<E> iterator()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`iterator`** 返回一个按**正向**（从队头到队尾）遍历队列元素的迭代器。这个顺序与反复调用 `remove` 出队的顺序、以及反复调用 `pop` 出栈的顺序一致。
 
 迭代器是**快速失败（fail-fast）**的：创建之后，只要队列在迭代器自身 `remove` 之外被以任何方式修改，迭代器通常会抛出 `ConcurrentModificationException`。快速失败只是尽力而为的 bug 检测手段，不应在程序中依赖它来保证正确性。
 

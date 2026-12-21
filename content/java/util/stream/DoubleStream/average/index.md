@@ -5,17 +5,19 @@ compat: java.util.stream.DoubleStream#average
 
 # average()
 
-`average` 返回描述本流元素算术平均值的 `OptionalDouble`；如果流为空则返回空的 `OptionalDouble`。它是终结操作，也是归约的特例。如果任一被记录的值为 `NaN`，或者累加过程中和曾在某处变成 `NaN`，平均值就是 `NaN`。
-
 ```java
 public abstract OptionalDouble average()
 ```
 
+## 描述
+
+`average` 返回描述本流元素算术平均值的 `OptionalDouble`；如果流为空则返回空的 `OptionalDouble`。它是终结操作，也是归约的特例。如果任一被记录的值为 `NaN`，或者累加过程中和曾在某处变成 `NaN`，平均值就是 `NaN`。
+
+平均值可能随值的记录顺序而变化；实现可能使用补偿求和等技巧来减小数值和的误差。按绝对值递增的顺序排列元素往往能得到更准确的结果。非空结果可用 `getAsDouble()` 或 `orElse(...)` 取值。
+
 ## 返回值
 
-返回 `OptionalDouble`：流非空时包含平均值，可用 `getAsDouble()` 或 `orElse(...)` 取值；流为空时返回 `OptionalDouble.empty()`。
-
-平均值可能随值的记录顺序而变化；实现可能使用补偿求和等技巧来减小数值和的误差。按绝对值递增的顺序排列元素往往能得到更准确的结果。
+返回 `OptionalDouble`：流非空时包含平均值，流为空时返回 `OptionalDouble.empty()`。
 
 ## 示例
 

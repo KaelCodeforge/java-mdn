@@ -5,11 +5,13 @@ compat: java.util.Properties#defaults
 
 # defaults
 
-`Properties` 的 **`defaults`** 字段保存「本属性表查不到某个键时要去查找的默认值表」。
-
 ```java
 protected Properties defaults
 ```
+
+## 描述
+
+`Properties` 的 **`defaults`** 字段保存「本属性表查不到某个键时要去查找的默认值表」。
 
 它表示一张属性表，其中包含当前属性表里找不到的那些键的默认值。查找按键进行：先查本表，本表没有时再递归地查 `defaults` 指向的表及其默认值表。没有默认值时该字段为 `null`。
 

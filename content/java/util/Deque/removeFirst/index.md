@@ -5,11 +5,13 @@ compat: java.util.Deque#removeFirst
 
 # removeFirst()
 
-`Deque` 的 **`removeFirst`** 取出并移除双端队列的**第一个元素（头部）**。它与 {{Jref java.util.Deque#pollFirst}} 的唯一区别是：队列为空时 `removeFirst` 抛 `NoSuchElementException`，而 `pollFirst` 返回 `null`。
-
 ```java
 public abstract E removeFirst()
 ```
+
+## 描述
+
+`Deque` 的 **`removeFirst`** 取出并移除双端队列的**第一个元素（头部）**。它与 {{Jref java.util.Deque#pollFirst}} 的唯一区别是：队列为空时 `removeFirst` 抛 `NoSuchElementException`，而 `pollFirst` 返回 `null`。
 
 它与库里的栈操作 `pop()`、无参 `remove()` 都等价。
 

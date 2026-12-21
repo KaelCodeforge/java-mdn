@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#mapToObj
 
 # mapToObj()
 
-`IntStream` 的 **`mapToObj(IntFunction<? extends U>)`** 把每个 `int` 元素映射成一个对象，得到对象流 `Stream<U>`。它是**无状态的中间操作**，用来从基本类型流切换到引用类型流。
-
 ```java
 public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U> mapper)
 ```
+
+## 描述
+
+`IntStream` 的 **`mapToObj(IntFunction<? extends U>)`** 把每个 `int` 元素映射成一个对象，得到对象流 `Stream<U>`。它是**无状态的中间操作**，用来从基本类型流切换到引用类型流。
+
+类型参数 `U` 没有写在调用处，由赋值目标或后续操作推断。如果只是想装箱成 `Integer`，也可以直接用 `boxed()`；`mapToObj` 的优势是能同时完成任意变换。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U> m
 ## 返回值
 
 返回类型为 `Stream<U>` 的延迟流，元素类型 `U` 由 `mapper` 的返回类型决定。常见返回值是装箱的 `Integer`（如 `Integer::valueOf`）、`String` 或自定义对象。
-
-## 说明
-
-类型参数 `U` 没有写在调用处，由赋值目标或后续操作推断。如果只是想装箱成 `Integer`，也可以直接用 `boxed()`；`mapToObj` 的优势是能同时完成任意变换。
 
 ## 示例
 

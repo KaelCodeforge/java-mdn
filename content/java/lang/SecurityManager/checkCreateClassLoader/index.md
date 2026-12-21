@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkCreateClassLoader
 
 # checkCreateClassLoader()
 
-`SecurityManager` 的 **`checkCreateClassLoader()`** 检查调用线程是否有权创建新的类加载器；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("createClassLoader")`。
-
 ```java
 public void checkCreateClassLoader()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkCreateClassLoader()`** 检查调用线程是否有权创建新的类加载器；没有权限时抛出 `SecurityException`。默认实现调用 `checkPermission`，传入 `RuntimePermission("createClassLoader")`。
 
 ## 返回值
 

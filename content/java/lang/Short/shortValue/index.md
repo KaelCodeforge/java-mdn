@@ -5,11 +5,13 @@ compat: java.lang.Short#shortValue
 
 # shortValue()
 
-`Short` 的实例方法 **`shortValue()`** 返回当前对象保存的原始 `short` 值，是自动拆箱的底层方法。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+`Short` 的实例方法 **`shortValue()`** 返回当前对象保存的原始 `short` 值，是自动拆箱的底层方法。
 
 ## 返回值
 

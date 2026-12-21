@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#push
 
 # push()
 
-`ArrayDeque` 的 **`push(E)`** 把元素压入本 deque 所表示的栈：换句话说，就是把元素插入 deque 的队头。它等价于 `addFirst(E)`，与 `pop()` 互为对偶操作。
-
 ```java
 public void push(E element)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`push(E)`** 把元素压入本 deque 所表示的栈：换句话说，就是把元素插入 deque 的队头。它等价于 `addFirst(E)`，与 `pop()` 互为对偶操作。
 
 ## 参数
 

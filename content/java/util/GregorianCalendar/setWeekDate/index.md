@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#setWeekDate
 
 # setWeekDate()
 
-`GregorianCalendar` 的 **`setWeekDate`** 用三个日期说明符设置日历：**周年**（`weekYear`）、**周年内的周号**（`weekOfYear`）和**星期几**（`dayOfWeek`）。
-
 ```java
 public void setWeekDate(int weekYear, int weekOfYear, int dayOfWeek)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`setWeekDate`** 用三个日期说明符设置日历：**周年**（`weekYear`）、**周年内的周号**（`weekOfYear`）和**星期几**（`dayOfWeek`）。
 
 `weekOfYear` 采用 `WEEK_OF_YEAR` 的编号规则。`dayOfWeek` 必须是 `DAY_OF_WEEK` 的常量之一：`SUNDAY` 到 `SATURDAY`。
 

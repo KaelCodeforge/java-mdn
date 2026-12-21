@@ -5,11 +5,13 @@ compat: java.util.ArrayList#forEach
 
 # forEach()
 
-`ArrayList` 的 **`forEach`** 把每个元素依次喂给一个 lambda。它是最短的「只读遍历」写法。
-
 ```java
 public void forEach(java.util.function.Consumer<? super E> action)
 ```
+
+## 描述
+
+`ArrayList` 的 **`forEach`** 把每个元素依次喂给一个 lambda。它是最短的「只读遍历」写法。
 
 `for (String s : list)` 和 `list.forEach(s -> ...)` 做同一件事，区别在后者**拿不到 `break`**——想中途退出就得用循环或在 lambda 里抛异常，所以有条件退出的场景仍然用 `for`。
 

@@ -5,12 +5,14 @@ compat: java.lang.ModuleLayer#defineModulesWithOneLoader
 
 # defineModulesWithOneLoader()
 
-`ModuleLayer` 的 **`defineModulesWithOneLoader`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，并**只创建一个 `ClassLoader`**，把配置里的所有模块都定义到这个类加载器；它的父加载器是传入的 `parentLoader`。
-
 ```java
 public ModuleLayer defineModulesWithOneLoader(java.lang.module.Configuration configuration, ClassLoader parentLoader)
 public static ModuleLayer.Controller defineModulesWithOneLoader(java.lang.module.Configuration configuration, java.util.List<java.lang.ModuleLayer> parentLayers, ClassLoader parentLoader)
 ```
+
+## 描述
+
+`ModuleLayer` 的 **`defineModulesWithOneLoader`** 把给定 `Configuration` 里的模块定义到 Java 虚拟机，并**只创建一个 `ClassLoader`**，把配置里的所有模块都定义到这个类加载器；它的父加载器是传入的 `parentLoader`。
 
 两个重载的关系：实例重载以当前层为唯一的父层，等价于 `ModuleLayer.defineModulesWithOneLoader(configuration, List.of(thisLayer), parentLoader).layer()`；静态重载可以指定多个父层，并返回 `ModuleLayer.Controller`。
 

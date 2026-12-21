@@ -5,22 +5,13 @@ compat: java.lang.String#matches
 
 # matches()
 
-`String` 的 **`matches()`** 方法判断**整串**是否与给定正则匹配，等价于 `Pattern.matches(regex, this)`。
-
 ```java
 public boolean matches(String regex)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>regex</code></dt>
-<dd>正则表达式。不能为 <code>null</code>（抛 <code>NullPointerException</code>）；语法非法时抛 <code>PatternSyntaxException</code>，它是 <code>IllegalArgumentException</code> 的子类。</dd>
-</dl>
-
-## 返回值
-
-整串完全匹配返回 `true`，否则 `false`。不匹配只是返回值，不是异常——异常只在正则本身写坏时发生。
+`String` 的 **`matches()`** 方法判断**整串**是否与给定正则匹配，等价于 `Pattern.matches(regex, this)`。
 
 关键是「整串」：`matches` 要求正则吃掉**全部**字符，相当于把模式用 `\A` 和 `\z` 包起来（口语上常写成 `^...$`）。`"abc123".matches("\\d+")` 是 `false`，尽管里面确实有数字。
 
@@ -33,6 +24,17 @@ public boolean matches(String regex)
 | `matcher.lookingAt()` | 从头开始匹配，但不必到结尾 | `Pattern.compile("\\d+").matcher("123abc").lookingAt()` → `true` |
 
 所以「字符串里有没有数字」要用 `find()`，或者把模式写成 `".*\\d+.*"` 再 `matches`。`matches()` 每次调用都会**重新编译**正则，循环或高频路径里应当预编译——先 `Pattern.compile(regex)`，再 `p.matcher(s).matches()`；另外注意反斜杠要写两次，Java 字符串里 `\\d` 才是正则的 `\d`。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>regex</code></dt>
+<dd>正则表达式。不能为 <code>null</code>（抛 <code>NullPointerException</code>）；语法非法时抛 <code>PatternSyntaxException</code>，它是 <code>IllegalArgumentException</code> 的子类。</dd>
+</dl>
+
+## 返回值
+
+整串完全匹配返回 `true`，否则 `false`。不匹配只是返回值，不是异常——异常只在正则本身写坏时发生。
 
 ## 示例
 

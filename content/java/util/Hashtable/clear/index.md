@@ -5,11 +5,13 @@ compat: java.util.Hashtable#clear
 
 # clear()
 
-`Hashtable` 的 **`clear()`** 方法清空此哈希表，使其中不再包含任何键。它直接修改当前对象，表的容量等内部结构保持不变，只是清掉全部条目并把计数归零。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+`Hashtable` 的 **`clear()`** 方法清空此哈希表，使其中不再包含任何键。它直接修改当前对象，表的容量等内部结构保持不变，只是清掉全部条目并把计数归零。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#peekLast
 
 # peekLast()
 
-`ArrayDeque` 的 **`peekLast`** 取出（但不移除）双端队列的最后一个元素（队尾）；如果队列为空则返回 `null`。
-
 ```java
 public E peekLast()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`peekLast`** 取出（但不移除）双端队列的最后一个元素（队尾）；如果队列为空则返回 `null`。
 
 它与 `getLast` 的区别是：空队列时 `peekLast` 返回 `null` 而不抛异常。队列禁止 `null` 元素，因此 `null` 返回值只可能表示「队列为空」。
 

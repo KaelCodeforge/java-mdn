@@ -5,11 +5,13 @@ compat: java.lang.Package#getSpecificationTitle
 
 # getSpecificationTitle()
 
-返回本包所实现的**规范的标题**（specification title）。规范标题、规范版本号和规范供应商一起标识这个包遵循的是哪一份规范；这些信息通常取自类加载时随类分发的清单（manifest）里的 `Specification-Title` 属性。
-
 ```java
 public String getSpecificationTitle()
 ```
+
+## 描述
+
+返回本包所实现的**规范的标题**（specification title）。规范标题、规范版本号和规范供应商一起标识这个包遵循的是哪一份规范；这些信息通常取自类加载时随类分发的清单（manifest）里的 `Specification-Title` 属性。
 
 ## 返回值
 

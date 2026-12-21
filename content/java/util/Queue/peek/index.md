@@ -5,11 +5,13 @@ compat: java.util.Queue#peek
 
 # peek()
 
-`peek()` 查看队列的队头但**不移除**它；如果队列为空，则返回 `null`。
-
 ```java
 public abstract E peek()
 ```
+
+## 描述
+
+`peek()` 查看队列的队头但**不移除**它；如果队列为空，则返回 `null`。
 
 它与 {{Jref java.util.Queue#element}} 的唯一区别在于队列为空时的行为：`peek()` 不抛异常，而是返回 `null`。
 

@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#summaryStatistics
 
 # summaryStatistics()
 
-`DoubleStream` 的 **`summaryStatistics`** 返回一个 `DoubleSummaryStatistics`，一次收集流的计数、和、最小值、最大值和平均值。
-
 ```java
 public abstract DoubleSummaryStatistics summaryStatistics()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`summaryStatistics`** 返回一个 `DoubleSummaryStatistics`，一次收集流的计数、和、最小值、最大值和平均值。
 
 这是**终止操作**（terminal operation），也是规约的特例。适合需要对同一批数据同时做多项统计、又不想多次遍历流或手工维护多个变量的场景。通过返回对象上的 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项结果。
 

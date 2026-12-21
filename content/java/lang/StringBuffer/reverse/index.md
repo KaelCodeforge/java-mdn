@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#reverse
 
 # reverse()
 
-`StringBuffer` 的 **`reverse`** 把当前字符序列替换成它的逆序。
-
 ```java
 public StringBuffer reverse()
 ```
+
+## 描述
+
+`StringBuffer` 的 **`reverse`** 把当前字符序列替换成它的逆序。
 
 逆转时，合法的代理对（高代理后紧跟低代理）被当作**一个字符**整体处理，因此高、低代理的顺序不会被颠倒。设逆转前按字符（不是按 `char`）计的长度为 n，则新序列下标 `k` 处的字符等于旧序列下标 `n - k - 1` 处的字符。
 

@@ -5,11 +5,13 @@ compat: java.util.Hashtable#replaceAll
 
 # replaceAll()
 
-`Hashtable` 的 **`replaceAll`** 用给定函数逐个计算每个条目的新值并写回表中，是同步方法，一次调用改完整张表。
-
 ```java
 public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? extends V> function)
 ```
+
+## 描述
+
+`Hashtable` 的 **`replaceAll`** 用给定函数逐个计算每个条目的新值并写回表中，是同步方法，一次调用改完整张表。
 
 对每个条目调用 `function.apply(key, value)`，把返回的非 `null` 结果替换原值。函数返回 `null` 时立即抛 `NullPointerException`，因为 `Hashtable` 不允许 `null` 值；若函数在遍历中改动了表结构，会抛 `ConcurrentModificationException`。该实现重写了 `Map` 的默认方法，加了 `synchronized`。
 

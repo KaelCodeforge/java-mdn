@@ -5,11 +5,13 @@ compat: java.lang.Character#MIN_SURROGATE
 
 # MIN_SURROGATE
 
-`Character` 的 **`MIN_SURROGATE`** 常量是 UTF-16 编码中代理码元（surrogate code unit）的最小值，固定为 `'\uD800'`。
-
 ```java
 public static final char MIN_SURROGATE
 ```
+
+## 描述
+
+`Character` 的 **`MIN_SURROGATE`** 常量是 UTF-16 编码中代理码元（surrogate code unit）的最小值，固定为 `'\uD800'`。
 
 ## 字段值
 

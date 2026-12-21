@@ -5,11 +5,13 @@ compat: java.lang.Record#toString
 
 # toString()
 
-`Record` 的抽象方法 `toString` 返回这个 record 的字符串表示。按照 `Object.toString` 的一般契约，它返回一个「在文本上表示」该 record 的字符串：应当简洁而有信息量，便于人阅读。
-
 ```java
 public abstract String toString()
 ```
+
+## 描述
+
+`Record` 的抽象方法 `toString` 返回这个 record 的字符串表示。按照 `Object.toString` 的一般契约，它返回一个「在文本上表示」该 record 的字符串：应当简洁而有信息量，便于人阅读。
 
 除一般契约外，record 类还必须满足一条不变量：任意两个相等的 record（按 `Record.equals` 判断）必须产生相等的字符串。只有在极少数情况下，相等组件的值本身无法产生相等字符串时，这条不变量才会被放宽。
 

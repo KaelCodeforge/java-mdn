@@ -5,11 +5,13 @@ compat: java.lang.Runtime#exit
 
 # exit()
 
-`Runtime` 的 **`exit(int)`** 通过启动关闭序列来终止当前运行的 Java 虚拟机，**永远不会正常返回**。
-
 ```java
 public void exit(int status)
 ```
+
+## 描述
+
+`Runtime` 的 **`exit(int)`** 通过启动关闭序列来终止当前运行的 Java 虚拟机，**永远不会正常返回**。
 
 参数 `status` 是状态码，按约定非零表示异常终止。虚拟机的关闭序列分两个阶段：
 

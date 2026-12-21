@@ -5,12 +5,14 @@ compat: java.lang.Character#isDigit
 
 # isDigit()
 
-判断指定字符是否是数字。只要 `Character.getType(ch)` 返回的一般类别是 `DECIMAL_DIGIT_NUMBER`，它就是数字：除了 `'0'` 到 `'9'`，还包括阿拉伯-印度数字（`\u0660` 到 `\u0669`）、扩展阿拉伯-印度数字、天城文数字、全角数字（`\uFF10` 到 `\uFF19`）以及其他文字的十进制数字。`char` 重载无法处理增补字符，要覆盖全部 Unicode 码点，用 `int` 重载。
-
 ```java
 public static boolean isDigit(char character)
 public static boolean isDigit(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是数字。只要 `Character.getType(ch)` 返回的一般类别是 `DECIMAL_DIGIT_NUMBER`，它就是数字：除了 `'0'` 到 `'9'`，还包括阿拉伯-印度数字（`\u0660` 到 `\u0669`）、扩展阿拉伯-印度数字、天城文数字、全角数字（`\uFF10` 到 `\uFF19`）以及其他文字的十进制数字。`char` 重载无法处理增补字符，要覆盖全部 Unicode 码点，用 `int` 重载。返回的是布尔值，不是数值本身；要取数值请用 `digit` 或 `getNumericValue`。
 
 ## 参数
 
@@ -23,7 +25,7 @@ public static boolean isDigit(int codePoint)
 
 ## 返回值
 
-字符是十进制数字（一般类别为 `DECIMAL_DIGIT_NUMBER`）时返回 `true`，否则返回 `false`。上标、分数这类 `OTHER_NUMBER` 类别返回 `false`。返回的是布尔值，不是数值本身；要取数值请用 `digit` 或 `getNumericValue`。
+字符是十进制数字（一般类别为 `DECIMAL_DIGIT_NUMBER`）时返回 `true`，否则返回 `false`。上标、分数这类 `OTHER_NUMBER` 类别返回 `false`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Math#floor
 
 # floor()
 
-向下取整：返回小于或等于参数、且等于某个数学整数的最大 `double` 值（最接近正无穷的那个）。
-
 ```java
 public static double floor(double value)
 ```
+
+## 描述
+
+向下取整：返回小于或等于参数、且等于某个数学整数的最大 `double` 值（最接近正无穷的那个）。
 
 ## 参数
 

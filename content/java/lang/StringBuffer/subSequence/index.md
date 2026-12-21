@@ -5,13 +5,17 @@ compat: java.lang.StringBuffer#subSequence
 
 # subSequence()
 
-`StringBuffer` 的 **`subSequence`** 返回当前序列的一个子序列：从 `start`（含）到 `end`（不含）的字符组成的新字符序列。调用 `sb.subSequence(start, end)` 的行为与 `sb.substring(start, end)` 完全相同，它存在是为了让 `StringBuffer` 实现 `CharSequence` 接口。
-
 ```java
 public CharSequence subSequence(int start, int end)
 ```
 
+## 描述
+
+`StringBuffer` 的 **`subSequence`** 返回当前序列的一个子序列：从 `start`（含）到 `end`（不含）的字符组成的新字符序列。调用 `sb.subSequence(start, end)` 的行为与 `sb.substring(start, end)` 完全相同，它存在是为了让 `StringBuffer` 实现 `CharSequence` 接口。
+
 返回的是**新的**字符序列（实际类型是 `String`），不是原缓冲区的视图：之后再修改 `StringBuffer` 的内容，已经取出的子序列不会跟着变化。
+
+`start` 或 `end` 为负、`end` 大于 `length()`、或 `start` 大于 `end` 时抛 `IndexOutOfBoundsException`（实际抛出其子类 `StringIndexOutOfBoundsException`）。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public CharSequence subSequence(int start, int end)
 
 ## 返回值
 
-返回 `CharSequence`：由 `[start, end)` 范围内字符组成的新序列，长度为 `end - start`；与 `substring(start, end)` 等价，不会修改原 `StringBuffer`。`start` 或 `end` 为负、`end` 大于 `length()`、或 `start` 大于 `end` 时抛 `IndexOutOfBoundsException`。
+返回 `CharSequence`：由 `[start, end)` 范围内字符组成的新序列，长度为 `end - start`；与 `substring(start, end)` 等价，不会修改原 `StringBuffer`，实际类型是 `String`。
 
 ## 异常
 

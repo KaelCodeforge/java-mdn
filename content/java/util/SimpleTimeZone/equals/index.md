@@ -5,13 +5,15 @@ compat: java.util.SimpleTimeZone#equals
 
 # equals()
 
-`SimpleTimeZone` 的 **`equals`** 比较两个时区对象是否相等：时区 ID 相同，且原始偏移与夏令时规则也相同。
-
 ```java
 public boolean equals(Object object)
 ```
 
-判断分两步：先要求参数是 `SimpleTimeZone` 实例，再要求 `getID()` 相同并且 `hasSameRules` 为 `true`。与同一个对象比较（`this == object`）直接返回 `true`；传入其他 `TimeZone` 子类（例如 `ZoneInfo`）或 `null` 返回 `false`。
+## 描述
+
+`SimpleTimeZone` 的 **`equals`** 比较两个时区对象是否相等：时区 ID 相同，且原始偏移与夏令时规则也相同。
+
+判断分两步：先要求参数是 `SimpleTimeZone` 实例，再要求 `getID()` 相同并且 `hasSameRules` 为 `true`。与同一个对象比较（`this == object`）直接返回 `true`；传入其他 `TimeZone` 子类（例如 `ZoneInfo`）或 `null` 返回 `false`。只差 ID 但规则相同的两个对象，`equals` 为 `false`，而 {{Jref java.util.SimpleTimeZone#hasSameRules}} 为 `true`。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public boolean equals(Object object)
 
 ## 返回值
 
-若 `object` 就是当前对象，或它是 `SimpleTimeZone` 且与本对象的 ID、原始偏移和夏令时规则完全相同，返回 `true`；否则返回 `false`。只差 ID 但规则相同的两个对象，`equals` 为 `false`，而 {{Jref java.util.SimpleTimeZone#hasSameRules}} 为 `true`。
+若 `object` 就是当前对象，或它是 `SimpleTimeZone` 且与本对象的 ID、原始偏移和夏令时规则完全相同，返回 `true`；否则返回 `false`。
 
 ## 示例
 

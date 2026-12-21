@@ -5,11 +5,13 @@ compat: java.lang.Module#canUse
 
 # canUse()
 
-`Module` 的 **`canUse(Class<?>)`** 判断本模块是否对指定服务类型有服务依赖（模块声明里的 `uses`，或者运行期用 {{Jref java.lang.Module#addUses}} 添加的）。
-
 ```java
 public boolean canUse(Class<?> service)
 ```
+
+## 描述
+
+`Module` 的 **`canUse(Class<?>)`** 判断本模块是否对指定服务类型有服务依赖（模块声明里的 `uses`，或者运行期用 {{Jref java.lang.Module#addUses}} 添加的）。
 
 在未命名模块或自动模块上调用时总是返回 `true`。
 

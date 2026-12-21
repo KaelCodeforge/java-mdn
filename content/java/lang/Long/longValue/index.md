@@ -5,11 +5,13 @@ compat: java.lang.Long#longValue
 
 # longValue()
 
-返回这个 `Long` 对象包装的原始 `long` 值，是 `Number` 抽象方法的实现，不会做任何转换或截断。
-
 ```java
 public long longValue()
 ```
+
+## 描述
+
+返回这个 `Long` 对象包装的原始 `long` 值，是 `Number` 抽象方法的实现，不会做任何转换或截断。
 
 ## 返回值
 

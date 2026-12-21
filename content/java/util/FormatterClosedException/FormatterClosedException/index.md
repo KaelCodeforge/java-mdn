@@ -5,21 +5,21 @@ compat: java.util.FormatterClosedException#FormatterClosedException
 
 # FormatterClosedException(...)
 
-`FormatterClosedException` 只有一个无参构造器，用来创建格式化器已关闭时抛出的异常。
-
 ```java
 public FormatterClosedException()
 ```
 
-## 返回值
+## 描述
 
-没有返回值。
-
-## 说明
+`FormatterClosedException` 只有一个无参构造器，用来创建格式化器已关闭时抛出的异常。
 
 - 构造出的异常对象 `getMessage()` 与 `getCause()` 都返回 `null`。
 - 它继承自 `IllegalStateException`，属于非受检异常。
 - `Formatter.close()` 之后再调用 `format()`、`out()` 等方法会抛出这个异常。
+
+## 返回值
+
+没有返回值。
 
 ## 示例
 

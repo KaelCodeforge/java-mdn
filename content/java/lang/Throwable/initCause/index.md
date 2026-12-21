@@ -5,11 +5,13 @@ compat: java.lang.Throwable#initCause
 
 # initCause()
 
-`Throwable` 的 **`initCause`** 方法把本异常的**原因**（cause）初始化为指定值。原因就是导致本异常被抛出的那个异常。
-
 ```java
 public Throwable initCause(Throwable cause)
 ```
+
+## 描述
+
+`Throwable` 的 **`initCause`** 方法把本异常的**原因**（cause）初始化为指定值。原因就是导致本异常被抛出的那个异常。
 
 这个方法最多只能调用一次，一般在构造器内部或创建异常之后立刻调用。如果本异常是用 `Throwable(Throwable)` 或 `Throwable(String, Throwable)` 创建的（哪怕传入的 cause 是 `null`），原因在创建时就已初始化，一次都不能再调用。
 

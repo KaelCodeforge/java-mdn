@@ -5,11 +5,13 @@ compat: java.util.Vector#toString
 
 # toString()
 
-`Vector.toString` 返回本 `Vector` 的字符串表示，其中包含每个元素的字符串表示。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Vector.toString` 返回本 `Vector` 的字符串表示，其中包含每个元素的字符串表示。
 
 它沿用 `AbstractCollection` 的约定：按迭代顺序把每个元素用 `String.valueOf(element)` 转成字符串，再用 `", "` 连接，并在首尾加上方括号，例如 `[甲, 乙, 丙]`。`Vector` 的迭代顺序就是下标顺序，即从下标 0 到 `size() - 1`。
 

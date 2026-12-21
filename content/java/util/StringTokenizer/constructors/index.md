@@ -5,13 +5,15 @@ compat: java.util.StringTokenizer#constructors
 
 # StringTokenizer(...)
 
-`StringTokenizer` 的构造器用于为指定字符串创建分词器：可以只传字符串使用默认分隔符，也可以指定分隔符字符集合，并决定是否把分隔符本身也作为 token 返回。
-
 ```java
 public StringTokenizer(String string)
 public StringTokenizer(String string, String delimiter)
 public StringTokenizer(String string, String delimiter, boolean returnDelims)
 ```
+
+## 描述
+
+`StringTokenizer` 的构造器用于为指定字符串创建分词器：可以只传字符串使用默认分隔符，也可以指定分隔符字符集合，并决定是否把分隔符本身也作为 token 返回。
 
 - 单参数重载使用默认分隔符集合，即空格、制表符 `\t`、换行符 `\n`、回车符 `\r` 和换页符 `\f`；分隔符字符本身不会作为 token 返回。
 - 双参数重载以 `delimiter` 中的每个字符作为分隔符，分隔符字符本身不会作为 token 返回。注意：`delimiter` 为 `null` 时构造器**不会**抛异常，但对得到的对象调用其他方法可能抛 `NullPointerException`。

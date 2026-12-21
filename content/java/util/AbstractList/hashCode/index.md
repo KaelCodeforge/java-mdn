@@ -5,11 +5,13 @@ compat: java.util.AbstractList#hashCode
 
 # hashCode()
 
-`hashCode()` 返回此列表的哈希码。`AbstractList` 的默认实现与 `List.hashCode` 文档中的列表哈希函数完全一致：从 `hashCode = 1` 开始，按迭代顺序对每个元素 `e` 执行 `hashCode = 31 * hashCode + (e == null ? 0 : e.hashCode())`。因此内容相同的不同列表实现（`ArrayList`、`LinkedList`、`Arrays.asList` 等）得到的哈希码相同。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`hashCode()` 返回此列表的哈希码。`AbstractList` 的默认实现与 `List.hashCode` 文档中的列表哈希函数完全一致：从 `hashCode = 1` 开始，按迭代顺序对每个元素 `e` 执行 `hashCode = 31 * hashCode + (e == null ? 0 : e.hashCode())`。因此内容相同的不同列表实现（`ArrayList`、`LinkedList`、`Arrays.asList` 等）得到的哈希码相同。
 
 ## 返回值
 

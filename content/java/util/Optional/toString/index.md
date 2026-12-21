@@ -5,11 +5,13 @@ compat: java.util.Optional#toString
 
 # toString()
 
-`Optional` 的 **`toString`** 返回适合调试的非空字符串表示。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`Optional` 的 **`toString`** 返回适合调试的非空字符串表示。
 
 规范要求：如果有值，结果必须包含该值的字符串表示；空的与有值的 `Optional` 必须能明确区分。精确的呈现格式并未规定，可能随实现或版本变化；当前实现中，有值时形如 `Optional[值]`，没有值时是 `Optional.empty`。不要解析这个字符串来读取值，取值请用 {{Jref java.util.Optional#get}} 等方法。
 

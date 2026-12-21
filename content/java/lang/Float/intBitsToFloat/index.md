@@ -5,11 +5,13 @@ compat: java.lang.Float#intBitsToFloat
 
 # intBitsToFloat()
 
-`Float.intBitsToFloat(int)` 把 `int` 参数的 32 位按 IEEE 754「single format」位布局解释成一个 `float` 值。它是 `floatToIntBits` / `floatToRawIntBits` 的反向操作，用于从二进制协议、字节缓冲或位运算中还原单精度浮点数。
-
 ```java
 public static float intBitsToFloat(int bits)
 ```
+
+## 描述
+
+`Float.intBitsToFloat(int)` 把 `int` 参数的 32 位按 IEEE 754「single format」位布局解释成一个 `float` 值。它是 `floatToIntBits` / `floatToRawIntBits` 的反向操作，用于从二进制协议、字节缓冲或位运算中还原单精度浮点数。
 
 特殊值的映射：
 

@@ -5,17 +5,21 @@ compat: java.util.Locale#getVariant
 
 # getVariant()
 
-返回该 `Locale` 的变体（variant）代码，没有指定变体时返回空字符串。
-
 ```java
 public String getVariant()
 ```
 
-## 返回值
+## 描述
 
-返回变体代码，类型是 `String`；未定义时返回 `""`。变体区分大小写，例如三参数构造器 `new Locale("en", "US", "POSIX")` 返回 `"POSIX"`，`Locale.forLanguageTag("de-DE-1996")` 返回 `"1996"`。多个变体以 `_` 或 `-` 连接。
+返回该 `Locale` 的变体（variant）代码，没有指定变体时返回空字符串。
+
+变体区分大小写，例如三参数构造器 `new Locale("en", "US", "POSIX")` 的变体是 `"POSIX"`，`Locale.forLanguageTag("de-DE-1996")` 的变体是 `"1996"`。多个变体以 `_` 或 `-` 连接。
 
 要给人看的变体名称，用 {{Jref java.util.Locale#getDisplayVariant}}。
+
+## 返回值
+
+返回变体代码，类型是 `String`；未定义时返回 `""`。
 
 ## 示例
 

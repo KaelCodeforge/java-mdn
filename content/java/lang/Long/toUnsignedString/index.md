@@ -5,12 +5,14 @@ compat: java.lang.Long#toUnsignedString
 
 # toUnsignedString()
 
-把参数当作无符号数值转成字符串，共 2 个重载：单参版按无符号十进制输出，双参版按指定进制输出。负数不会带负号，而是按“参数 + 2^64”的无符号值解释。
-
 ```java
 public static String toUnsignedString(long value)
 public static String toUnsignedString(long value, int radix)
 ```
+
+## 描述
+
+把参数当作无符号数值转成字符串，共 2 个重载：单参版按无符号十进制输出，双参版按指定进制输出。负数不会带负号，而是按“参数 + 2^64”的无符号值解释。
 
 ## 参数
 

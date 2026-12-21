@@ -5,11 +5,13 @@ compat: java.util.Calendar#OCTOBER
 
 # OCTOBER
 
-`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第十个月（十月），值为 `9`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，十月是 `9`。判断日历对象是否为十月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.OCTOBER)`。
-
 ```java
 public static final int OCTOBER
 ```
+
+## 描述
+
+`Calendar.MONTH` 字段的取值，表示公历与儒略历中的第十个月（十月），值为 `9`。`Calendar` 的月份从 `0` 开始计数，所以 `JANUARY` 是 `0`，十月是 `9`。判断日历对象是否为十月时把 `cal.get(Calendar.MONTH)` 与它比较，设置月份时把它传给 `cal.set(Calendar.MONTH, Calendar.OCTOBER)`。
 
 ## 字段值
 

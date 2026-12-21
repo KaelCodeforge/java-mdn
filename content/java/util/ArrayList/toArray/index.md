@@ -5,12 +5,14 @@ compat: java.util.ArrayList#toArray
 
 # toArray()
 
-`ArrayList` 的 **`toArray`** 把列表变成数组。两个重载的关键区别是**返回的数组是什么类型**：无参版本只能给 `Object[]`，带数组参数的版本才能给你要的 `String[]`。
-
 ```java
 public Object[] toArray()
 public T[] toArray(T[] array)
 ```
+
+## 描述
+
+`ArrayList` 的 **`toArray`** 把列表变成数组。两个重载的关键区别是**返回的数组是什么类型**：无参版本只能给 `Object[]`，带数组参数的版本才能给你要的 `String[]`。
 
 在泛型里写 `String[] arr = list.toArray();` 编译不过，就是因为无参版本返回 `Object[]`。别写 `(String[]) list.toArray()` 强转——运行时它对每个元素做类型检查，但这属于绕开类型系统的危险做法，正确写法是 `list.toArray(new String[0])`。
 

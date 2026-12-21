@@ -5,15 +5,19 @@ compat: java.util.Locale#getScript
 
 # getScript()
 
-返回该 `Locale` 的书写系统（script）代码：要么是空字符串，要么是 ISO 15924 的四字母代码，首字母大写、其余小写，例如 `"Latn"`、`"Cyrl"`、`"Hans"`。
-
 ```java
 public String getScript()
 ```
 
+## 描述
+
+返回该 `Locale` 的书写系统（script）代码：要么是空字符串，要么是 ISO 15924 的四字母代码，首字母大写、其余小写，例如 `"Latn"`、`"Cyrl"`、`"Hans"`。
+
+用三参数构造器 `new Locale("zh", "CN")` 创建的 Locale 没有书写系统，返回 `""`；通过 `forLanguageTag("zh-Hant-TW")` 或 `Locale.Builder#setScript` 指定的才带 script，且会被归一成首字母大写的形式。
+
 ## 返回值
 
-返回书写系统代码，类型是 `String`；未定义时返回 `""`。用三参数构造器 `new Locale("zh", "CN")` 创建的 Locale 没有书写系统，返回 `""`；通过 `forLanguageTag("zh-Hant-TW")` 或 `Locale.Builder#setScript` 指定的才带 script，且会被归一成首字母大写的形式。
+返回书写系统代码，类型是 `String`；未定义时返回 `""`。
 
 ## 示例
 

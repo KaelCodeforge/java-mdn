@@ -5,11 +5,13 @@ compat: java.util.TreeMap#clone
 
 # clone()
 
-`TreeMap` 的 **`clone`** 返回这个 `TreeMap` 实例的浅拷贝：映射结构（键值对应关系）被复制，但键和值对象本身不会被克隆。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`TreeMap` 的 **`clone`** 返回这个 `TreeMap` 实例的浅拷贝：映射结构（键值对应关系）被复制，但键和值对象本身不会被克隆。
 
 ## 返回值
 

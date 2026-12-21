@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatConversionException#getConversion
 
 # getConversion()
 
-返回不适用于该参数类型的格式转换符。
-
 ```java
 public char getConversion()
 ```
+
+## 描述
+
+返回不适用于该参数类型的格式转换符。
 
 返回值是构造异常时传入的转换符字符，即格式说明符里 `%` 之后的转换字符，例如 `'d'`、`'f'`、`'c'`。对于 `String.format("%d", "abc")` 抛出的异常，它返回 `'d'`。
 

@@ -5,15 +5,13 @@ compat: java.lang.String#strip
 
 # strip()
 
-`String` 的 **`strip()`** 方法去掉字符串首尾的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，所以全角空格这类「看起来是空格」的字符也能去掉。
-
 ```java
 public String strip()
 ```
 
-## 返回值
+## 描述
 
-去掉首尾空白后的字符串。没有可去掉的空白时返回原对象本身（`s.strip() == s` 为 `true`）；全是空白时返回 `""`。方法无参数、不抛异常。
+`String` 的 **`strip()`** 方法去掉字符串首尾的空白，返回新字符串。空白按 `Character.isWhitespace()` 判定，所以全角空格这类「看起来是空格」的字符也能去掉。
 
 `strip()` 从两端向中间扫，逐个跳过 `Character.isWhitespace()` 为 `true` 的字符，碰到第一个非空白字符就停，返回中间那段的新字符串。
 
@@ -27,6 +25,10 @@ public String strip()
 | 不换行空格 `U+00A0` | `false` | ❌ |
 
 它只管两端，不碰中间；要去掉字符串内部的空白得自己 `replace` 或走正则。`String` 不可变，原字符串不受影响。
+
+## 返回值
+
+去掉首尾空白后的字符串。没有可去掉的空白时返回原对象本身（`s.strip() == s` 为 `true`）；全是空白时返回 `""`。方法无参数、不抛异常。
 
 ## 示例
 

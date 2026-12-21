@@ -5,11 +5,13 @@ compat: java.lang.StringBuilder#deleteCharAt
 
 # deleteCharAt()
 
-`StringBuilder` 的 **`deleteCharAt`** 删除指定下标处的一个 `char`，序列长度减 1，返回当前对象本身。
-
 ```java
 public StringBuilder deleteCharAt(int index)
 ```
+
+## 描述
+
+`StringBuilder` 的 **`deleteCharAt`** 删除指定下标处的一个 `char`，序列长度减 1，返回当前对象本身。
 
 注意本方法按 **UTF-16 代码单元**（`char`）删除，而不是按 Unicode 字符。如果下标处是增补字符（由一对高低代理组成），它只会删掉其中的半个代理字符，剩下一个孤立的代理值。需要删除完整字符时，先用 `codePointAt(index)` 取码点，再用 `Character.charCount` 算出占用的 `char` 数，然后用 `delete(index, index + charCount)` 或 `deleteCharAt` 连续删除。
 

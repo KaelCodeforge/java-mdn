@@ -5,11 +5,13 @@ compat: java.lang.Class#getClassLoader
 
 # getClassLoader()
 
-`Class` 的 **`getClassLoader()`** 方法返回加载该类或接口的类加载器。某些实现用 `null` 表示启动类加载器，因此由启动类加载器加载的类在这些实现上会返回 `null`。
-
 ```java
 public ClassLoader getClassLoader()
 ```
+
+## 描述
+
+`Class` 的 **`getClassLoader()`** 方法返回加载该类或接口的类加载器。某些实现用 `null` 表示启动类加载器，因此由启动类加载器加载的类在这些实现上会返回 `null`。
 
 如果存在安全管理器，且调用方类加载器非 `null`，又与被查询类的类加载器不同、也不是它的祖先，那么本方法会以 `RuntimePermission("getClassLoader")` 调用安全管理器的 `checkPermission`。
 

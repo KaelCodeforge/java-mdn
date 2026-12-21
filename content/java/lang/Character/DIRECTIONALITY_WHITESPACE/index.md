@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_WHITESPACE
 
 # DIRECTIONALITY_WHITESPACE
 
-Unicode 双向类别 `WS`（Whitespace，空白）的常量，属于中性类型（Neutral）。空格 U+0020 的双向类别就是 `WS`，`Character.getDirectionality(' ')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_WHITESPACE
 ```
+
+## 描述
+
+Unicode 双向类别 `WS`（Whitespace，空白）的常量，属于中性类型（Neutral）。空格 U+0020 的双向类别就是 `WS`，`Character.getDirectionality(' ')` 返回这个值。
 
 ## 字段值
 

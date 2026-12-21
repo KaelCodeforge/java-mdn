@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_EUROPEAN_NUMBER_TERMINATOR
 
 # DIRECTIONALITY_EUROPEAN_NUMBER_TERMINATOR
 
-Unicode 双向类别 `ET`（European Number Terminator，欧洲数字终结符）的常量，属于弱类型（Weak）。井号 `#`、货币符号 `$` 等与数字组合的符号双向类别是 `ET`，`Character.getDirectionality('#')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_EUROPEAN_NUMBER_TERMINATOR
 ```
+
+## 描述
+
+Unicode 双向类别 `ET`（European Number Terminator，欧洲数字终结符）的常量，属于弱类型（Weak）。井号 `#`、货币符号 `$` 等与数字组合的符号双向类别是 `ET`，`Character.getDirectionality('#')` 返回这个值。
 
 ## 字段值
 

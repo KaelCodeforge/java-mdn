@@ -5,12 +5,14 @@ compat: java.util.Scanner#useDelimiter
 
 # useDelimiter()
 
-`Scanner` 的 **`useDelimiter`** 设置扫描器的定界模式：此后按定界符切分 token。`Pattern` 重载直接使用给定的正则，`String` 重载把字符串编译成正则（等价于 `useDelimiter(Pattern.compile(pattern))`）。
-
 ```java
 public Scanner useDelimiter(java.util.regex.Pattern pattern)
 public Scanner useDelimiter(String pattern)
 ```
+
+## 描述
+
+`Scanner` 的 **`useDelimiter`** 设置扫描器的定界模式：此后按定界符切分 token。`Pattern` 重载直接使用给定的正则，`String` 重载把字符串编译成正则（等价于 `useDelimiter(Pattern.compile(pattern))`）。
 
 调用 {{Jref java.util.Scanner#reset}} 会把定界符恢复为默认的空白定界符。
 

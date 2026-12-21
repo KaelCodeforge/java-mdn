@@ -5,13 +5,15 @@ compat: java.util.function.LongUnaryOperator#applyAsLong
 
 # applyAsLong()
 
-对给定的 `long` 操作数执行运算，返回另一个 `long` 结果。
-
-`applyAsLong` 是 `LongUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `x -> x * 2` 就是在实现这个方法。
-
 ```java
 public abstract long applyAsLong(long operand)
 ```
+
+## 描述
+
+对给定的 `long` 操作数执行运算，返回另一个 `long` 结果。
+
+`applyAsLong` 是 `LongUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `x -> x * 2` 就是在实现这个方法。
 
 ## 参数
 

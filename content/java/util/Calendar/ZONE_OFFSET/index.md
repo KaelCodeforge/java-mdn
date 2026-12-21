@@ -5,11 +5,13 @@ compat: java.util.Calendar#ZONE_OFFSET
 
 # ZONE_OFFSET
 
-用于 `get` 和 `set` 的字段编号，表示与 GMT 的原始偏移量（raw offset），单位为毫秒。如果 `TimeZone` 实现子类支持历史 GMT 偏移变化，该字段会反映对应时刻所在时区的正确 GMT 偏移。
-
 ```java
 public static final int ZONE_OFFSET
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示与 GMT 的原始偏移量（raw offset），单位为毫秒。如果 `TimeZone` 实现子类支持历史 GMT 偏移变化，该字段会反映对应时刻所在时区的正确 GMT 偏移。
 
 ## 字段值
 

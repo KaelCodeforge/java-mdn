@@ -5,11 +5,13 @@ compat: java.util.PropertyPermission#newPermissionCollection
 
 # newPermissionCollection()
 
-`newPermissionCollection()` 返回一个新的 `PermissionCollection` 对象，专门用来存放 `PropertyPermission` 权限。
-
 ```java
 public PermissionCollection newPermissionCollection()
 ```
+
+## 描述
+
+`newPermissionCollection()` 返回一个新的 `PermissionCollection` 对象，专门用来存放 `PropertyPermission` 权限。
 
 返回的集合支持按名字的通配规则与动作子集做蕴含检查：向集合中加入若干 `PropertyPermission` 后，调用集合自身的 `implies` 即可判断某个权限是否被其中某一项覆盖。
 

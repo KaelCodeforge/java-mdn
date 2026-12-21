@@ -5,11 +5,13 @@ compat: java.util.BitSet#stream
 
 # stream()
 
-`BitSet` 的 **`stream`** 返回一个由所有处于置位状态（`true`）的位的下标组成的 `IntStream`。
-
 ```java
 public IntStream stream()
 ```
+
+## 描述
+
+`BitSet` 的 **`stream`** 返回一个由所有处于置位状态（`true`）的位的下标组成的 `IntStream`。
 
 下标按从小到大的顺序返回；流的元素个数等于置位数量，也就是 `cardinality()` 的返回值。在执行终结型流操作期间，位集必须保持不变，否则终结操作的结果是未定义的。
 

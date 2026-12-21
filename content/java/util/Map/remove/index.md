@@ -5,16 +5,17 @@ compat: java.util.Map#remove
 
 # remove()
 
-`Map` 的 **`remove`** 有两个重载：单参数版本按键移除映射并返回旧值；两参数版本只在键当前恰好映射到指定值时才移除该条目。
-
 ```java
 public abstract V remove(Object key)
 public boolean remove(Object key, Object value)
 ```
 
-单参数版本形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射且满足 `(key==null ? k==null : key.equals(k))`，则移除该映射；调用返回后，map 将不再包含该键的映射。返回之前与该键关联的值，没有映射时返回 `null`（如果允许 `null` 值，则 `null` 也可能表示之前映射到 `null`）。
+## 描述
 
-两参数版本只在条目当前映射到指定值时移除它：默认实现等价于 `containsKey(key) && Objects.equals(get(key), value)` 成立时调用 `remove(key)` 并返回 `true`，否则返回 `false`。它常用于并发或检查后更新的场景。
+`Map` 的 **`remove`** 有两个重载：单参数版本按键移除映射并返回旧值；两参数版本只在键当前恰好映射到指定值时才移除该条目。
+
+- `remove(Object key)`：如果 map 中存在从键 `k` 到值 `v` 的映射且满足 `(key==null ? k==null : key.equals(k))`，则移除该映射；调用返回后，map 将不再包含该键的映射。
+- `remove(Object key, Object value)`：只在条目当前映射到指定值时移除它：默认实现等价于 `containsKey(key) && Objects.equals(get(key), value)` 成立时调用 `remove(key)`，否则什么也不做。它常用于并发或检查后更新的场景。
 
 ## 参数
 
@@ -27,7 +28,8 @@ public boolean remove(Object key, Object value)
 
 ## 返回值
 
-单参数重载返回该键之前关联的值，没有映射时返回 `null`。两参数重载在条目被移除时返回 `true`，键不存在或当前值不匹配时返回 `false`。
+- `remove(Object key)`：返回该键之前关联的值，没有映射时返回 `null`（如果允许 `null` 值，则 `null` 也可能表示之前映射到 `null`）。
+- `remove(Object key, Object value)`：条目被移除时返回 `true`；键不存在或当前值不匹配时返回 `false`。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#APRIL
 
 # APRIL
 
-`MONTH` 字段的取值，表示公历和儒略历的第三个月，即四月，值为 `3`。
-
 ```java
 public static final int APRIL
 ```
+
+## 描述
+
+`MONTH` 字段的取值，表示公历和儒略历的第三个月，即四月，值为 `3`。
 
 ## 字段值
 

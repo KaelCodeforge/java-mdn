@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#size
 
 # size()
 
-返回集合中的元素个数。这是 `AbstractCollection` 的**抽象方法**：子类必须实现它，否则子类本身也得声明为 `abstract`。
-
 ```java
 public abstract int size()
 ```
+
+## 描述
+
+返回集合中的元素个数。这是 `AbstractCollection` 的**抽象方法**：子类必须实现它，否则子类本身也得声明为 `abstract`。
 
 `AbstractCollection` 的若干默认实现依赖 `size()`：{{Jref java.util.AbstractCollection#isEmpty}} 直接返回 `size() == 0`；`toArray()` 用 `size()` 估算数组长度，但只把它当作优化提示，即使 `size()` 和迭代器实际返回的元素数不一致，也能返回正确结果。
 

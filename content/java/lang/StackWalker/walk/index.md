@@ -5,11 +5,13 @@ compat: java.lang.StackWalker#walk
 
 # walk()
 
-为当前线程打开一个 `StackFrame` 顺序流，把给定函数应用到这个流上并返回函数的结果。遍历从栈顶开始，而栈顶的第一帧就是调用 `walk` 的那个方法。
-
 ```java
 public T walk(java.util.function.Function<? super java.util.stream.Stream<java.lang.StackWalker.StackFrame>, ? extends T> function)
 ```
+
+## 描述
+
+为当前线程打开一个 `StackFrame` 顺序流，把给定函数应用到这个流上并返回函数的结果。遍历从栈顶开始，而栈顶的第一帧就是调用 `walk` 的那个方法。
 
 `walk` 返回时流会被关闭；如果之后试图复用这条已关闭的流，会抛出 `IllegalStateException`。流上的并行执行是关闭的，流水线只在当前线程中执行。
 

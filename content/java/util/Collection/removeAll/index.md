@@ -5,11 +5,13 @@ compat: java.util.Collection#removeAll
 
 # removeAll()
 
-移除当前集合中那些也存在于指定集合里的所有元素（可选操作）。调用返回后，当前集合与指定集合不再有任何共同元素。
-
 ```java
 public abstract boolean removeAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+移除当前集合中那些也存在于指定集合里的所有元素（可选操作）。调用返回后，当前集合与指定集合不再有任何共同元素。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.TreeMap#comparator
 
 # comparator()
 
-`TreeMap` 的 **`comparator`** 返回用于给这个映射的键排序的比较器；如果映射使用的是键的自然顺序，则返回 `null`。
-
 ```java
 public Comparator<? super K> comparator()
 ```
+
+## 描述
+
+`TreeMap` 的 **`comparator`** 返回用于给这个映射的键排序的比较器；如果映射使用的是键的自然顺序，则返回 `null`。
 
 ## 返回值
 

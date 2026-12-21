@@ -5,11 +5,13 @@ compat: java.util.StringJoiner#length
 
 # length()
 
-`StringJoiner.length()` 返回当前字符串表示的长度，等价于 `toString().length()`。
-
 ```java
 public int length()
 ```
+
+## 描述
+
+`StringJoiner.length()` 返回当前字符串表示的长度，等价于 `toString().length()`。
 
 如果还没有调用过 `add`，返回的是空状态下字符串表示的长度，也就是 `prefix + suffix` 或 `emptyValue` 的长度。实际结果与 `toString()` 的长度一致。
 

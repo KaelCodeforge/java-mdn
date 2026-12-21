@@ -5,12 +5,24 @@ compat: java.lang.Character#digit
 
 # digit()
 
-`Character` 的 **`digit`** 方法返回字符在指定进制下的数值：`'0'` 到 `'9'`、拉丁字母（大小写及全角形式）以及 Unicode 十进制数字都按进制换算；进制不合法或该字符在该进制下不是有效数字时返回 `-1`。
-
 ```java
 public static int digit(char character, int radix)
 public static int digit(int codePoint, int radix)
 ```
+
+## 描述
+
+`Character` 的 **`digit`** 方法返回字符在指定进制下的数值：`'0'` 到 `'9'`、拉丁字母（大小写及全角形式）以及 Unicode 十进制数字都按进制换算；进制不合法或该字符在该进制下不是有效数字时返回 `-1`。
+
+一个字符是有效数字，当且仅当满足下面任意一条：
+
+- `isDigit` 为 `true`，且它的 Unicode 十进制数字值（或其单字符分解后的值）小于 `radix`，此时得到该十进制数字值。
+- 是大写拉丁字母 `'A'` 到 `'Z'`，且编码小于 `radix + 'A' - 10`，得到 `ch - 'A' + 10`。
+- 是小写拉丁字母 `'a'` 到 `'z'`，且编码小于 `radix + 'a' - 10`，得到 `ch - 'a' + 10`。
+- 是全角大写拉丁字母 `A`（`\uFF21`）到 `Z`（`\uFF3A`），且编码小于 `radix + '\uFF21' - 10`，得到 `ch - '\uFF21' + 10`。
+- 是全角小写拉丁字母 `a`（`\uFF41`）到 `z`（`\uFF5A`），且编码小于 `radix + '\uFF41' - 10`，得到 `ch - '\uFF41' + 10`。
+
+注意：`digit(char, int)` 不能处理增补字符，处理所有 Unicode 字符请用 `digit(int, int)` 重载。方法不抛异常。
 
 ## 参数
 
@@ -26,16 +38,6 @@ public static int digit(int codePoint, int radix)
 ## 返回值
 
 返回 `int`：该字符在指定进制下的数值。返回值是基本类型，不涉及返回原对象。若 `radix` 不在 `MIN_RADIX` 到 `MAX_RADIX` 之间，或字符不是该进制下的有效数字，返回 `-1`。
-
-一个字符是有效数字，当且仅当满足下面任意一条：
-
-- `isDigit` 为 `true`，且它的 Unicode 十进制数字值（或其单字符分解后的值）小于 `radix`，此时返回该十进制数字值。
-- 是大写拉丁字母 `'A'` 到 `'Z'`，且编码小于 `radix + 'A' - 10`，返回 `ch - 'A' + 10`。
-- 是小写拉丁字母 `'a'` 到 `'z'`，且编码小于 `radix + 'a' - 10`，返回 `ch - 'a' + 10`。
-- 是全角大写拉丁字母 `A`（`\uFF21`）到 `Z`（`\uFF3A`），且编码小于 `radix + '\uFF21' - 10`，返回 `ch - '\uFF21' + 10`。
-- 是全角小写拉丁字母 `a`（`\uFF41`）到 `z`（`\uFF5A`），且编码小于 `radix + '\uFF41' - 10`，返回 `ch - '\uFF41' + 10`。
-
-注意：`digit(char, int)` 不能处理增补字符，处理所有 Unicode 字符请用 `digit(int, int)` 重载。方法不抛异常。
 
 ## 示例
 

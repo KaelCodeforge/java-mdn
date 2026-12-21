@@ -5,12 +5,14 @@ compat: java.lang.Math#nextDown
 
 # nextDown()
 
-`Math` 的 **`nextDown`** 返回朝负无穷方向与参数相邻的浮点数，也就是“往小的方向走最小的一步”。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double nextDown(double value)
 public static float nextDown(float value)
 ```
+
+## 描述
+
+`Math` 的 **`nextDown`** 返回朝负无穷方向与参数相邻的浮点数，也就是“往小的方向走最小的一步”。有 `double` 和 `float` 两个重载。
 
 它语义上等价于 `nextAfter(value, NEGATIVE_INFINITY)`，但通常比后者更快。常见用途是构造开区间上界，例如想找严格小于 `x` 的最大浮点数，就是 `nextDown(x)`。
 

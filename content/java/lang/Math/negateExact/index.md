@@ -5,12 +5,14 @@ compat: java.lang.Math#negateExact
 
 # negateExact()
 
-`Math` 的 **`negateExact`** 返回参数的相反数；如果相反数超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int negateExact(int value)
 public static long negateExact(long value)
 ```
+
+## 描述
+
+`Math` 的 **`negateExact`** 返回参数的相反数；如果相反数超出对应整数类型的范围，就抛 `ArithmeticException`。有 `int` 和 `long` 两个重载。
 
 负数的最小值没有对应的正数：`-Integer.MIN_VALUE` 在普通取反下会回绕成 `Integer.MIN_VALUE` 本身。`negateExact` 检测这种情况并抛出异常，`long` 重载对 `Long.MIN_VALUE` 同理。
 

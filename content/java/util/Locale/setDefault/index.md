@@ -5,16 +5,26 @@ compat: java.util.Locale#setDefault
 
 # setDefault()
 
-静态方法，设置当前 Java 虚拟机实例的默认 `Locale`，共两个重载：不带分类的 `setDefault(Locale)` 同时设置所有分类的默认值；带 `Locale.Category` 的重载只设置指定分类（`DISPLAY` 或 `FORMAT`）的默认值。
-
 ```java
 public static void setDefault(java.util.Locale newLocale)
 public static void setDefault(java.util.Locale.Category category, java.util.Locale newLocale)
 ```
 
-设置默认 Locale 不会影响宿主机系统的区域设置。虚拟机的默认 Locale 在启动时根据宿主环境确定，很多区域敏感的方法在没有显式传入 Locale 时都会使用它。由于修改默认值可能影响虚拟机内各个方面的功能，只有调用方准备好重新初始化同一虚拟机中区域敏感的代码时才应该调用它。
+## 描述
 
-对单参数重载来说，设置之后每个 `Category` 的默认值也会一并变成新 Locale。
+静态方法，设置当前 Java 虚拟机实例的默认 `Locale`。
+
+### setDefault(Locale)
+
+不带分类，同时设置所有分类的默认值；设置之后，每个 `Locale.Category` 的默认值也会一并变成新 Locale。
+
+### setDefault(Locale.Category, Locale)
+
+只设置指定分类（`DISPLAY` 或 `FORMAT`）的默认值。
+
+### 注意事项
+
+设置默认 Locale 不会影响宿主机系统的区域设置。虚拟机的默认 Locale 在启动时根据宿主环境确定，很多区域敏感的方法在没有显式传入 Locale 时都会使用它。由于修改默认值可能影响虚拟机内各个方面的功能，只有调用方准备好重新初始化同一虚拟机中区域敏感的代码时才应该调用它。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Byte#toUnsignedLong
 
 # toUnsignedLong()
 
-`Byte` 的静态方法 **`toUnsignedLong(byte)`** 把参数按无符号数解释并转换成 `long`。
-
 ```java
 public static long toUnsignedLong(byte value)
 ```
+
+## 描述
+
+`Byte` 的静态方法 **`toUnsignedLong(byte)`** 把参数按无符号数解释并转换成 `long`。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#definePackage
 
 # definePackage()
 
-`ClassLoader` 的 **`definePackage`** 在当前类加载器中按名字定义一个包，让类加载器能为自己的类登记包信息（规范标题、版本、厂商、是否密封等）。
-
 ```java
 protected Package definePackage(String name, String specTitle, String specVersion, String specVendor, String implTitle, String implVersion, String implVendor, java.net.URL sealBase)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`definePackage`** 在当前类加载器中按名字定义一个包，让类加载器能为自己的类登记包信息（规范标题、版本、厂商、是否密封等）。
 
 包必须在类被定义**之前**创建，且同一个类加载器内的包名必须唯一，一旦创建就不能重新定义或修改。如果当前加载器或它的祖先加载器里已经存在同名包，会抛 `IllegalArgumentException`。`sealBase` 非 `null` 表示该包相对于这个代码源 URL 密封，否则不密封。
 

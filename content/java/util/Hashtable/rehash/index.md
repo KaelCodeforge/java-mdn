@@ -5,11 +5,13 @@ compat: java.util.Hashtable#rehash
 
 # rehash()
 
-`Hashtable` 的 **`rehash`** 扩大内部桶数组的容量并重新排列所有条目，让存取更高效。它由 `Hashtable` 在键的数量超过「容量乘以加载因子」时自动调用，一般不需要手动调用。
-
 ```java
 protected void rehash()
 ```
+
+## 描述
+
+`Hashtable` 的 **`rehash`** 扩大内部桶数组的容量并重新排列所有条目，让存取更高效。它由 `Hashtable` 在键的数量超过「容量乘以加载因子」时自动调用，一般不需要手动调用。
 
 `protected` 可见性意味着只有 `Hashtable` 自身及其子类能调用它。默认实现会分配一个两倍再加一的新数组，把所有现有条目按新容量重新计算桶下标后搬过去，条目本身（键值对）不变。
 

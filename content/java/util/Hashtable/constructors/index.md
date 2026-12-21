@@ -5,14 +5,16 @@ compat: java.util.Hashtable#constructors
 
 # Hashtable(...)
 
-`Hashtable` 提供 4 个构造器：可以创建使用默认初始容量（11）与默认负载因子（0.75）的空表，也可以指定初始容量、指定初始容量与负载因子，或者从已有的 `Map` 复制全部映射。
-
 ```java
 public Hashtable()
 public Hashtable(java.util.Map<? extends K, ? extends V> map)
 public Hashtable(int initialCapacity)
 public Hashtable(int initialCapacity, float loadFactor)
 ```
+
+## 描述
+
+`Hashtable` 提供 4 个构造器：可以创建使用默认初始容量（11）与默认负载因子（0.75）的空表，也可以指定初始容量、指定初始容量与负载因子，或者从已有的 `Map` 复制全部映射。
 
 - 无参构造器使用默认初始容量 11 和负载因子 0.75。
 - 单参构造器只指定初始容量，负载因子仍为默认的 0.75。

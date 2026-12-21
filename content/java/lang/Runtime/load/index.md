@@ -5,11 +5,13 @@ compat: java.lang.Runtime#load
 
 # load()
 
-`Runtime` 的 **`load(String)`** 按文件路径加载指定的本地库，`filename` 必须是**绝对路径**。
-
 ```java
 public void load(String filename)
 ```
+
+## 描述
+
+`Runtime` 的 **`load(String)`** 按文件路径加载指定的本地库，`filename` 必须是**绝对路径**。
 
 例如 `Runtime.getRuntime().load("/home/avh/lib/libX11.so");`。如果去掉平台相关的库前缀、路径和扩展名后，得到的库名（比如 `L`）对应的本地库已经静态链接进虚拟机，则会调用该库导出的 `JNI_OnLoad_L` 函数，而不是尝试动态加载，此时磁盘上甚至不必存在匹配该参数的文件。
 

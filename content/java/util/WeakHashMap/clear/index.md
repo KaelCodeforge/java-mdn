@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#clear
 
 # clear()
 
-移除 `WeakHashMap` 中的所有映射。调用返回后表为空（`size()` 为 0、`isEmpty()` 为 `true`），之前放入的键值关系全部失效。
-
 ```java
 public void clear()
 ```
+
+## 描述
+
+移除 `WeakHashMap` 中的所有映射。调用返回后表为空（`size()` 为 0、`isEmpty()` 为 `true`），之前放入的键值关系全部失效。
 
 实现上会清空底层表、把大小归零，并顺带清掉引用队列里已失效的弱引用条目。清空后之前拿到的 `keySet`、`values`、`entrySet` 视图仍然可用，只是它们反映的表内容也变成了空。
 

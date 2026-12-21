@@ -5,25 +5,30 @@ compat: java.lang.ProcessHandle#onExit
 
 # onExit()
 
-`ProcessHandle` 的 **`onExit`** 返回一个 `CompletableFuture<ProcessHandle>`，在该进程终止时完成。
-
 ```java
 public abstract CompletableFuture<ProcessHandle> onExit()
 ```
 
-## 返回值
+## 描述
 
-返回一个新的 `CompletableFuture<ProcessHandle>`，用于等待该进程终止；进程终止后 future 会被完成，**无论进程的退出状态是什么**。`onExit()` 可以多次调用，以便在进程退出时触发各自独立的动作。
+`ProcessHandle` 的 **`onExit`** 返回一个 `CompletableFuture<ProcessHandle>`，在该进程终止时完成。
+
+进程终止后 future 会被完成，**无论进程的退出状态是什么**。`onExit()` 可以多次调用，以便在进程退出时触发各自独立的动作。
 
 调用 `onExit().get()` 会等待进程终止并返回该 `ProcessHandle`；`isDone()` 可以检查是否已经结束。取消这个 `CompletableFuture` 不会影响进程本身。
 
 需要注意：`isAlive()` 可能先返回已终止，而 future 尚未完成、依赖动作尚未执行。
+
+## 返回值
+
+返回一个新的 `CompletableFuture<ProcessHandle>`，用于等待该进程终止；进程终止后 future 会被完成。
 
 ## 异常
 
 | 情况 | 抛出的异常 |
 |---|---|
 | 该进程就是当前进程 | `IllegalStateException` |
+
 ## 示例
 
 <!-- doctest java/lang/ProcessHandle/ProcessHandleJob059.java#onExit -->

@@ -5,13 +5,15 @@ compat: java.util.SplittableRandom#nextInt
 
 # nextInt()
 
-`SplittableRandom` 的 **`nextInt()`** 返回一个伪随机的 `int` 值：无参形式可以是任意 `int`，单参数形式在 `[0, bound)` 内，双参数形式在 `[origin, bound)` 内。
-
 ```java
 public int nextInt()
 public int nextInt(int bound)
 public int nextInt(int origin, int bound)
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`nextInt()`** 返回一个伪随机的 `int` 值：无参形式可以是任意 `int`，单参数形式在 `[0, bound)` 内，双参数形式在 `[origin, bound)` 内。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Boolean#getBoolean
 
 # getBoolean()
 
-`getBoolean(String)` 读取名为 `name` 的**系统属性**，当且仅当该属性存在且值（不区分大小写）等于 `"true"` 时返回 `true`。系统属性通过 `System.getProperty` 访问。注意它读的是系统属性，而不是把任意字符串解析成布尔值；字符串解析请用 `parseBoolean`。
-
 ```java
 public static boolean getBoolean(String name)
 ```
+
+## 描述
+
+`getBoolean(String)` 读取名为 `name` 的**系统属性**，当且仅当该属性存在且值（不区分大小写）等于 `"true"` 时返回 `true`。系统属性通过 `System.getProperty` 访问。注意它读的是系统属性，而不是把任意字符串解析成布尔值；字符串解析请用 `parseBoolean`。
 
 ## 参数
 

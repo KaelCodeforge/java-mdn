@@ -5,16 +5,18 @@ compat: java.util.Properties#store
 
 # store()
 
-`Properties` 的 **`store`** 把本属性表（键和元素对）写到输出流或字符流中，写出的格式可以用 `load(InputStream)` 或 `load(Reader)` 重新读回。
-
 ```java
 public void store(java.io.OutputStream outputStream, String comments)
 public void store(java.io.Writer writer, String comments)
 ```
 
+## 描述
+
+`Properties` 的 **`store`** 把本属性表（键和元素对）写到输出流或字符流中，写出的格式可以用 `load(InputStream)` 或 `load(Reader)` 重新读回。
+
 本属性表**默认值表**里的属性（如果有）**不会**被本方法写出。
 
-## 格式
+### 格式
 
 `store(Writer, String)` 写成字符格式：
 

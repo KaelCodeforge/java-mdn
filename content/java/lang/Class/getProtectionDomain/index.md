@@ -5,11 +5,13 @@ compat: java.lang.Class#getProtectionDomain
 
 # getProtectionDomain()
 
-返回这个类的 `ProtectionDomain`，它描述该类的代码源、权限集合与签名证书等安全上下文。
-
 ```java
 public ProtectionDomain getProtectionDomain()
 ```
+
+## 描述
+
+返回这个类的 `ProtectionDomain`，它描述该类的代码源、权限集合与签名证书等安全上下文。
 
 如果安装了安全管理器，本方法会先调用安全管理器的 `checkPermission`，检查 `RuntimePermission("getProtectionDomain")` 权限，确认允许后再返回 `ProtectionDomain`。
 

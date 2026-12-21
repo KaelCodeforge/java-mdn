@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT_EMBEDDING
 
 # DIRECTIONALITY_RIGHT_TO_LEFT_EMBEDDING
 
-Unicode 双向类别 `RLE`（Right-to-Left Embedding，从右到左嵌入）的常量，属于强类型（Strong）。格式控制字符 U+202B RIGHT-TO-LEFT EMBEDDING 的双向类别就是 `RLE`，它开启一段从右到左的嵌入文本，直到对应的 `PDF`（U+202C）结束。
-
 ```java
 public static final byte DIRECTIONALITY_RIGHT_TO_LEFT_EMBEDDING
 ```
+
+## 描述
+
+Unicode 双向类别 `RLE`（Right-to-Left Embedding，从右到左嵌入）的常量，属于强类型（Strong）。格式控制字符 U+202B RIGHT-TO-LEFT EMBEDDING 的双向类别就是 `RLE`，它开启一段从右到左的嵌入文本，直到对应的 `PDF`（U+202C）结束。
 
 ## 字段值
 

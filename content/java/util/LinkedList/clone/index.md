@@ -5,11 +5,13 @@ compat: java.util.LinkedList#clone
 
 # clone()
 
-`LinkedList.clone` 返回这个链表的一层浅拷贝：得到一个内容相同、顺序相同的新 `LinkedList`，但元素对象本身不会被克隆。方法声明的返回类型是 `Object`，实际返回的是 `LinkedList<E>`，通常需要强制转换回所需的类型。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`LinkedList.clone` 返回这个链表的一层浅拷贝：得到一个内容相同、顺序相同的新 `LinkedList`，但元素对象本身不会被克隆。方法声明的返回类型是 `Object`，实际返回的是 `LinkedList<E>`，通常需要强制转换回所需的类型。
 
 新链表与原链表是两个不同的对象，增删元素互不影响；但两边保存的是同一批元素引用，因此修改某个元素对象的内部状态，在原链表和副本里都会看到变化。常见的替代写法是 `new LinkedList<E>(list)`，效果同样是一层浅拷贝。
 

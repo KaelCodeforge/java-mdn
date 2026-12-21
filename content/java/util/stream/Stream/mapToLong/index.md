@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#mapToLong
 
 # mapToLong()
 
-`Stream` 的 **`mapToLong`** 把每个元素经给定函数映射成一个 `long`，得到一条 `LongStream`，适合把计数、时间戳、大整数等 `long` 值收集到原始类型流里做 `sum`、`max`、`average` 等统计。
-
 ```java
 public abstract LongStream mapToLong(java.util.function.ToLongFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`mapToLong`** 把每个元素经给定函数映射成一个 `long`，得到一条 `LongStream`，适合把计数、时间戳、大整数等 `long` 值收集到原始类型流里做 `sum`、`max`、`average` 等统计。
 
 这是**中间操作**：`mapper` 在终结操作执行时才被逐个调用，调用本方法本身只负责把操作挂到管道上。返回的是新流，原流不被修改或消费。
 

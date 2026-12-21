@@ -5,22 +5,13 @@ compat: java.lang.String#formatted
 
 # formatted()
 
-`String` 的 **`formatted(Object... arguments)`** 把本字符串当格式串，用给定参数填占位符，返回新字符串。它与 `String.format(this, arguments)` 完全等价。
-
 ```java
 public String formatted(Object... arguments)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>arguments</code></dt>
-<dd>依次对应格式串里说明符的参数，可以是任意对象（基本类型自动装箱）。个数可以少于或多于实际需要。</dd>
-</dl>
-
-## 返回值
-
-格式化后的新字符串。格式串里没有说明符时内容原样返回；空格式串返回 `""`。
+`String` 的 **`formatted(Object... arguments)`** 把本字符串当格式串，用给定参数填占位符，返回新字符串。它与 `String.format(this, arguments)` 完全等价。
 
 它只是把 `String.format` 的参数顺序换了个位置：接收者成了格式串。好处是模板可以先存进变量或常量，再在链上填值：
 
@@ -32,6 +23,17 @@ public String formatted(Object... arguments)
 格式说明符的语法、宽度对齐、`%n`、`%%` 这些细节与 {{Jref java.lang.String#format-String-Object}} 一模一样，用默认 `Locale`，所以千分位和小数点跟着机器区域设置走。
 
 异常也一致，都是 `IllegalFormatException` 的非受检子类：类型不匹配（`%d` 收到 `String`）抛 `IllegalFormatConversionException`，说明符比参数多抛 `MissingFormatArgumentException`，不认识的转换符抛 `UnknownFormatConversionException`。参数为 `null` 不抛异常，`%s` 直接输出 `null`；多给的参数被静默忽略。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>arguments</code></dt>
+<dd>依次对应格式串里说明符的参数，可以是任意对象（基本类型自动装箱）。个数可以少于或多于实际需要。</dd>
+</dl>
+
+## 返回值
+
+格式化后的新字符串。格式串里没有说明符时内容原样返回；空格式串返回 `""`。
 
 ## 示例
 

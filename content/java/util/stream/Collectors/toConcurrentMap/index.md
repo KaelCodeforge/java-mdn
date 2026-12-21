@@ -5,17 +5,21 @@ compat: java.util.stream.Collectors#toConcurrentMap
 
 # toConcurrentMap()
 
+```java
+public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper)
+public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction)
+public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction, java.util.function.Supplier<M> mapSupplier)
+```
+
+## 描述
+
 `Collectors` 的 **`toConcurrentMap`** 返回一个并发且无序的收集器，把元素累积到 `ConcurrentMap`，键和值分别由 `keyMapper`、`valueMapper` 从元素计算，共 3 个重载：
 
 - `toConcurrentMap(keyMapper, valueMapper)`：键重复时抛 `IllegalStateException`。
 - `toConcurrentMap(keyMapper, valueMapper, mergeFunction)`：键重复时用 `mergeFunction` 合并新旧值。
 - `toConcurrentMap(keyMapper, valueMapper, mergeFunction, mapSupplier)`：再用 `mapSupplier` 指定并发映射的实现（如 `ConcurrentSkipListMap::new`）。
 
-```java
-public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper)
-public static Collector<T, ?, ConcurrentMap<K, U>> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction)
-public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? super T, ? extends K> keyMapper, java.util.function.Function<? super T, ? extends U> valueMapper, java.util.function.BinaryOperator<U> mergeFunction, java.util.function.Supplier<M> mapSupplier)
-```
+返回的收集器带 `CONCURRENT` 与 `UNORDERED` 特性。前两个重载默认使用 `ConcurrentHashMap`，四参数重载的结果映射类型由 `mapSupplier` 决定。键的相等性按 `Object.equals` 判断：不带合并函数的重载遇到重复键会抛异常；带合并函数时，同一键的所有值会按合并函数归并。结果不保留元素的遇到顺序。
 
 ## 参数
 
@@ -34,10 +38,8 @@ public static Collector<T, ?, M> toConcurrentMap(java.util.function.Function<? s
 
 返回一个并发、无序的收集器（带 `CONCURRENT` 与 `UNORDERED` 特性），收集结果是 `ConcurrentMap`：
 
-- 前两个重载返回 `Collector<T, ?, ConcurrentMap<K, U>>`，默认用 `ConcurrentHashMap`。
+- 前两个重载返回 `Collector<T, ?, ConcurrentMap<K, U>>`。
 - 四参数重载返回 `Collector<T, ?, M>`，其中 `M extends ConcurrentMap<K, U>`，具体类型由 `mapSupplier` 决定。
-
-键的相等性按 `Object.equals` 判断：不带合并函数的重载遇到重复键会抛异常；带合并函数时，同一键的所有值会按合并函数归并。结果不保留元素的遇到顺序。
 
 ## 异常
 

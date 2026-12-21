@@ -5,11 +5,13 @@ compat: java.lang.Class#getAnnotatedInterfaces
 
 # getAnnotatedInterfaces()
 
-`Class` 的 **`getAnnotatedInterfaces()`** 方法返回一组 `AnnotatedType`，用于表示当前 `Class` 所代表实体的父接口在“类型使用处”的信息。类型使用处的注解（例如 `implements @TypeUse Foo` 中的注解）与类型的声明处的注解是两回事。
-
 ```java
 public AnnotatedType[] getAnnotatedInterfaces()
 ```
+
+## 描述
+
+`Class` 的 **`getAnnotatedInterfaces()`** 方法返回一组 `AnnotatedType`，用于表示当前 `Class` 所代表实体的父接口在“类型使用处”的信息。类型使用处的注解（例如 `implements @TypeUse Foo` 中的注解）与类型的声明处的注解是两回事。
 
 如果当前 `Class` 表示一个类，返回数组中的元素对应声明里 `implements` 子句列出的各个接口；如果当前 `Class` 表示接口，则对应其 `extends` 子句直接扩展的接口。数组顺序与声明中子句的书序一致。数组中的每个元素都对应一个父接口，接口上没有类型注解时，该元素仍存在，只是 `getAnnotations()` 返回长度为 0 的数组。
 

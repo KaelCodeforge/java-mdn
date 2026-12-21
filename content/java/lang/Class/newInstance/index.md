@@ -5,11 +5,15 @@ compat: java.lang.Class#newInstance
 
 # newInstance()
 
-`Class` 的 `newInstance` 创建并返回当前 `Class` 代表类的新实例，效果相当于对该类调用无参 `new`：类若尚未初始化会先初始化，然后调用无参构造器。它会把构造器抛出的任何异常（包括受检异常）原样向外传播，绕过了编译期异常检查；需要保留受检异常信息时用 `Constructor.newInstance`，它会把构造器抛出的异常包进 `InvocationTargetException`。
-
 ```java
 public T newInstance()
 ```
+
+## 描述
+
+> **已废弃**：`Class.newInstance()` 已废弃，新代码应改用 `getDeclaredConstructor().newInstance()`，构造器抛出的异常会被包装为 `InvocationTargetException`。
+
+`Class` 的 `newInstance` 创建并返回当前 `Class` 代表类的新实例，效果相当于对该类调用无参 `new`：类若尚未初始化会先初始化，然后调用无参构造器。它会把构造器抛出的任何异常（包括受检异常）原样向外传播，绕过了编译期异常检查；需要保留受检异常信息时用 `Constructor.newInstance`，它会把构造器抛出的异常包进 `InvocationTargetException`。
 
 ## 返回值
 

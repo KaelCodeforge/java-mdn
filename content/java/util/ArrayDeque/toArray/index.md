@@ -5,15 +5,19 @@ compat: java.util.ArrayDeque#toArray
 
 # toArray()
 
+```java
+public Object[] toArray()
+public T[] toArray(T[] array)
+```
+
+## 描述
+
 `ArrayDeque` 的 **`toArray`** 有两个重载，都把 deque 的全部元素按正确的顺序（从第一个到最后一个元素）拷贝到数组中：
 
 - `toArray()` 返回一个 `Object[]`。返回的数组是"安全"的：deque 不保留对它的引用（也就是说本方法必须分配新数组），调用方可以随意修改它。本方法是数组 API 与集合 API 之间的桥梁。
 - `toArray(T[])` 返回数组的运行时类型与传入数组相同。如果 deque 能放进指定数组，就返回放进元素后的那个数组本身；否则按指定数组的运行时类型和 deque 的大小分配一个新数组。如果 deque 放进指定数组后还有富余位置，紧跟 deque 末尾之后的那个元素会被置为 `null`。
 
-```java
-public Object[] toArray()
-public T[] toArray(T[] array)
-```
+`x.toArray(new String[0])` 是获得 `String[]` 的常见写法；`toArray(new Object[0])` 的功能与 `toArray()` 相同。
 
 ## 参数
 
@@ -27,7 +31,7 @@ public T[] toArray(T[] array)
 两个重载都返回包含 deque 全部元素、按从队头到队尾排列的数组。
 
 - `toArray()` 返回新分配的 `Object[]`，与 deque 的内部存储无关；修改返回的数组不影响 deque。
-- `toArray(T[])` 若传入数组长度不小于 deque 大小，返回传入的同一个数组对象（身份相同），并在末尾之后的一个位置写 `null`（仅紧跟末尾的那一格）；否则返回新分配的数组，运行时类型为传入数组的组件类型。`x.toArray(new String[0])` 是获得 `String[]` 的常见写法；`toArray(new Object[0])` 的功能与 `toArray()` 相同。
+- `toArray(T[])` 若传入数组长度不小于 deque 大小，返回传入的同一个数组对象（身份相同），并在末尾之后的一个位置写 `null`（仅紧跟末尾的那一格）；否则返回新分配的数组，运行时类型为传入数组的组件类型。
 
 ## 异常
 

@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#onClose
 
 # onClose()
 
-`BaseStream` 的 **`onClose(Runnable)`** 返回一条等价的流，并给它额外注册一个关闭处理器：当流上调用 [`close()`](../close/index.md) 时，这些处理器按注册顺序执行。
-
 ```java
 public abstract S onClose(Runnable closeHandler)
 ```
+
+## 描述
+
+`BaseStream` 的 **`onClose(Runnable)`** 返回一条等价的流，并给它额外注册一个关闭处理器：当流上调用 [`close()`](../close/index.md) 时，这些处理器按注册顺序执行。
 
 这是**中间操作**，可以链式调用多次来叠加多个处理器。处理器按添加顺序依次执行；即使前面的处理器抛出异常，后面的处理器也全部会运行。如果某个处理器抛出异常，第一个异常会转交给 `close()` 的调用方，其余异常作为 suppressed 附加在它上面（如果后续异常与第一个是同一个异常对象，则不重复附加，因为异常不能抑制自己）。规范允许本方法返回流自身。
 

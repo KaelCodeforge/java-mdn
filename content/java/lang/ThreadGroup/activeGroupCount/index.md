@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#activeGroupCount
 
 # activeGroupCount()
 
-`activeGroupCount()` 返回本线程组及其所有子组中**活动线程组数量的估计值**：它会递归遍历本组的所有子组，统计后代线程组的数量。
-
 ```java
 public int activeGroupCount()
 ```
+
+## 描述
+
+`activeGroupCount()` 返回本线程组及其所有子组中**活动线程组数量的估计值**：它会递归遍历本组的所有子组，统计后代线程组的数量。
 
 和 `activeCount()` 一样，返回的只是估计值：遍历内部数据结构期间可能有线程组被创建或销毁。这个方法主要用于调试和监控；要拿到线程组对象本身，见 {{Jref java.lang.ThreadGroup#enumerate}}。
 

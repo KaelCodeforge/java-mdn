@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_VALUE
 
 # MAX_VALUE
 
-`char` 类型能表示的最大值，常量 `\uFFFF`（十进制 `65535`）。无符号 16 位字符的所有取值都在 `\u0000` 到 `\uFFFF` 之间。
-
 ```java
 public static final char MAX_VALUE
 ```
+
+## 描述
+
+`char` 类型能表示的最大值，常量 `\uFFFF`（十进制 `65535`）。无符号 16 位字符的所有取值都在 `\u0000` 到 `\uFFFF` 之间。
 
 ## 字段值
 

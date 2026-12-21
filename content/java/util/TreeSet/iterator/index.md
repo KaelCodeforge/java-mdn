@@ -5,15 +5,17 @@ compat: java.util.TreeSet#iterator
 
 # iterator()
 
-`TreeSet` 的 **`iterator`** 返回一个按**升序**（从小到大）遍历集合元素的迭代器。需要逆序时用 `descendingIterator`。
-
 ```java
 public Iterator<E> iterator()
 ```
 
+## 描述
+
+`TreeSet` 的 **`iterator`** 返回一个按**升序**（从小到大）遍历集合元素的迭代器。需要逆序时用 `descendingIterator`。返回的迭代器是 **fail-fast** 的：迭代器创建之后，如果集合被以任何方式修改（除了通过迭代器自己的 `remove`），迭代器会抛 `ConcurrentModificationException`，而不是在将来某个不确定的时刻给出不确定的结果。要注意 fail-fast 只是尽力检测，不能依赖它来保证正确性，它的用途是尽早发现 bug。
+
 ## 返回值
 
-返回按升序遍历集合元素的 `Iterator<E>`，也支持 `remove()` 移除当前元素。返回的迭代器是 **fail-fast** 的：迭代器创建之后，如果集合被以任何方式修改（除了通过迭代器自己的 `remove`），迭代器会抛 `ConcurrentModificationException`，而不是在将来某个不确定的时刻给出不确定的结果。要注意 fail-fast 只是尽力检测，不能依赖它来保证正确性，它的用途是尽早发现 bug。
+返回按升序遍历集合元素的 `Iterator<E>`，也支持 `remove()` 移除当前元素。
 
 ## 示例
 

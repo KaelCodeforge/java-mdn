@@ -5,11 +5,13 @@ compat: java.lang.Long#SIZE
 
 # SIZE
 
-`Long.SIZE` 是 `long` 值的二进制补码表示所占的位数，恒为 `64`。
-
 ```java
 public static final int SIZE
 ```
+
+## 描述
+
+`Long.SIZE` 是 `long` 值的二进制补码表示所占的位数，恒为 `64`。
 
 ## 字段值
 

@@ -5,11 +5,15 @@ compat: java.lang.Long#toHexString
 
 # toHexString()
 
-把 `long` 参数当作无符号整数，返回它的十六进制（基数 16）字符串表示。
-
 ```java
 public static String toHexString(long value)
 ```
+
+## 描述
+
+把 `long` 参数当作无符号整数，返回它的十六进制（基数 16）字符串表示。
+
+使用的数字字符是小写的 `0123456789abcdef`；需要大写时对结果调用 `toUpperCase()`，例如 `Long.toHexString(n).toUpperCase()`。返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 16)` 还原出原来的 64 位模式。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public static String toHexString(long value)
 ## 返回值
 
 返回无符号 `long` 值的十六进制字符串。参数为负时，无符号值是参数加 2^64；非负时就是参数本身。结果不带多余的十六进制前导 `0`，无符号值为 0 时用单个 `'0'` 表示。
-
-使用的数字字符是小写的 `0123456789abcdef`；需要大写时对结果调用 `toUpperCase()`，例如 `Long.toHexString(n).toUpperCase()`。返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 16)` 还原出原来的 64 位模式。
 
 ## 示例
 

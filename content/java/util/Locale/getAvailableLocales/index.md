@@ -5,15 +5,19 @@ compat: java.util.Locale#getAvailableLocales
 
 # getAvailableLocales()
 
-返回当前运行环境里所有已安装的 `Locale` 数组，是 Java 运行时支持的区域与已安装的 `LocaleServiceProvider` 实现所支持区域的并集。规范保证其中至少包含一个与 `Locale.US` 相等的实例。
-
 ```java
 public static Locale[] getAvailableLocales()
 ```
 
+## 描述
+
+返回当前运行环境里所有已安装的 `Locale` 数组，是 Java 运行时支持的区域与已安装的 `LocaleServiceProvider` 实现所支持区域的并集。规范保证其中至少包含一个与 `Locale.US` 相等的实例。
+
+数组内容取决于运行环境与已安装的 provider，顺序不作保证。可以把它当作候选池传给 {{Jref java.util.Locale#filter}}，或在设置界面里列出可选区域。判断某个区域是否可用时用 `Arrays.asList(...).contains(locale)` 或 `equals` 比较，不要比较引用。
+
 ## 返回值
 
-返回一个 `Locale[]` 数组，包含所有已安装的区域。可以把它当作候选池传给 {{Jref java.util.Locale#filter}}，或在设置界面里列出可选区域。数组内容取决于运行环境与已安装的 provider，顺序不作保证；每次调用返回的数组彼此独立，修改它不会影响系统状态。判断某个区域是否可用时用 `Arrays.asList(...).contains(locale)` 或 `equals` 比较，不要比较引用。
+返回一个 `Locale[]` 数组，包含所有已安装的区域。每次调用返回的数组彼此独立，修改它不会影响系统状态。
 
 ## 示例
 

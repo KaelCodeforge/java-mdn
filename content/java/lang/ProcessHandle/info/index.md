@@ -5,15 +5,19 @@ compat: java.lang.ProcessHandle#info
 
 # info()
 
-`ProcessHandle` 的 **`info()`** 返回该进程当前的信息快照，包括启动命令、参数、启动时间、所属用户和累计 CPU 耗时等。快照在调用那一刻采集，之后进程状态变化不会更新已返回的对象。
-
 ```java
 public abstract ProcessHandle.Info info()
 ```
 
+## 描述
+
+`ProcessHandle` 的 **`info()`** 返回该进程当前的信息快照，包括启动命令、参数、启动时间、所属用户和累计 CPU 耗时等。快照在调用那一刻采集，之后进程状态变化不会更新已返回的对象。
+
+`Info` 实例的各个访问器（`command()`、`arguments()`、`commandLine()`、`startInstant()`、`user()`、`totalCpuDuration()`）在信息可用时返回对应的值，返回类型都是 `Optional`；属性是否可得取决于操作系统与权限，不可得时返回空 `Optional`。
+
 ## 返回值
 
-返回一个非 null 的 `ProcessHandle.Info` 快照。`Info` 实例的各个访问器（`command()`、`arguments()`、`commandLine()`、`startInstant()`、`user()`、`totalCpuDuration()`）在信息可用时返回对应的值，返回类型都是 `Optional`；属性是否可得取决于操作系统与权限，不可得时返回空 `Optional`。
+返回一个非 null 的 `ProcessHandle.Info` 快照。
 
 ## 示例
 

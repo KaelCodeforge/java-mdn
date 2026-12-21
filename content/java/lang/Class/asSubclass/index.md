@@ -5,11 +5,13 @@ compat: java.lang.Class#asSubclass
 
 # asSubclass()
 
-`Class` 的 **`asSubclass(Class<U>)`** 方法把当前 `Class` 对象“收窄”为指定类 `type` 所代表类的子类。它先检查转换是否合法，不合法就抛出 `ClassCastException`；转换成功时总是返回当前这个 `Class` 对象本身的引用。
-
 ```java
 public Class<? extends U> asSubclass(Class<U> type)
 ```
+
+## 描述
+
+`Class` 的 **`asSubclass(Class<U>)`** 方法把当前 `Class` 对象“收窄”为指定类 `type` 所代表类的子类。它先检查转换是否合法，不合法就抛出 `ClassCastException`；转换成功时总是返回当前这个 `Class` 对象本身的引用。
 
 当客户端需要把一个 `Class` 对象传给只接受某类及其子类的 API 时，这个方法很有用。直接强转会产生编译期未检查警告，因为泛型在运行期被擦除、编译器无法检查转换的正确性；`asSubclass` 把这项检查挪到运行期并给出清晰的失败异常。
 

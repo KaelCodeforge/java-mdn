@@ -5,11 +5,15 @@ compat: java.lang.Long#toOctalString
 
 # toOctalString()
 
-把 `long` 参数当作无符号整数，返回它的八进制（基数 8）字符串表示。
-
 ```java
 public static String toOctalString(long value)
 ```
+
+## 描述
+
+把 `long` 参数当作无符号整数，返回它的八进制（基数 8）字符串表示。
+
+使用的数字字符是 `01234567`。返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 8)` 还原出原来的 64 位模式；因为按无符号输出，`-1L` 得到的是 22 个 `7`（即 `"1777777777777777777777"`）。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public static String toOctalString(long value)
 ## 返回值
 
 返回无符号 `long` 值的八进制字符串。参数为负时，无符号值是参数加 2^64；非负时就是参数本身。结果不带多余的八进制前导 `0`，无符号值为 0 时用单个 `'0'` 表示。
-
-使用的数字字符是 `01234567`。返回的字符串 `s` 可以用 `Long.parseUnsignedLong(s, 8)` 还原出原来的 64 位模式；因为按无符号输出，`-1L` 得到的是 22 个 `7`（即 `"1777777777777777777777"`）。
 
 ## 示例
 

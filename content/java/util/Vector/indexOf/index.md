@@ -5,12 +5,14 @@ compat: java.util.Vector#indexOf
 
 # indexOf()
 
-`Vector.indexOf` 有两个重载：`indexOf(Object)` 返回指定元素第一次出现的下标，`indexOf(Object, int)` 从指定下标 `index` 开始向后查找第一次出现的位置。
-
 ```java
 public int indexOf(Object object)
 public int indexOf(Object object, int index)
 ```
+
+## 描述
+
+`Vector.indexOf` 有两个重载：`indexOf(Object)` 返回指定元素第一次出现的下标，`indexOf(Object, int)` 从指定下标 `index` 开始向后查找第一次出现的位置。
 
 更正式地说，`indexOf(Object)` 返回满足 `(o == null ? get(i) == null : o.equals(get(i)))` 的最小下标 `i`；带起始位置的重载返回满足 `i >= index` 且同样条件的下标 `i`。找不到时都返回 `-1`。查找从前往后线性扫描，比较用元素的 `equals`，`null` 也可以作为查找目标。
 

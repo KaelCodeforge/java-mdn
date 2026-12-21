@@ -5,11 +5,13 @@ compat: java.lang.Class#isArray
 
 # isArray()
 
-`Class` 的 `isArray` 判断当前对象是否代表**数组类型**。任意维度、任意组件类型的数组都返回 `true`；数组类型对象的 `getName()` 以 `[` 开头。
-
 ```java
 public boolean isArray()
 ```
+
+## 描述
+
+`Class` 的 `isArray` 判断当前对象是否代表**数组类型**。任意维度、任意组件类型的数组都返回 `true`；数组类型对象的 `getName()` 以 `[` 开头。
 
 ## 返回值
 

@@ -5,15 +5,19 @@ compat: java.util.stream.IntStream#builder
 
 # builder()
 
-`IntStream` 的静态方法 **`builder()`** 创建一个新的 `IntStream.Builder`，用于逐个添加 `int` 元素，最后一次性构建有序的 `IntStream`。适合元素需要边计算边添加、或需要按分支条件决定是否追加的场景，避免额外的装箱或集合中转。
-
 ```java
 public static IntStream.Builder builder()
 ```
 
+## 描述
+
+`IntStream` 的静态方法 **`builder()`** 创建一个新的 `IntStream.Builder`，用于逐个添加 `int` 元素，最后一次性构建有序的 `IntStream`。适合元素需要边计算边添加、或需要按分支条件决定是否追加的场景，避免额外的装箱或集合中转。
+
+构建器上的 `add(int)` 和 `accept(int)` 都能追加元素，`add` 还返回构建器自身以便链式调用；调用 `build()` 后得到按添加顺序排列的 `IntStream`，此后该构建器不能再添加元素，否则抛 `IllegalStateException`。每次调用 `builder()` 都返回相互独立的构建器。
+
 ## 返回值
 
-返回一个新的、处于构建阶段的 `IntStream.Builder`，初始不含元素。`add(int)` 和 `accept(int)` 都能追加元素，`add` 还返回构建器自身以便链式调用；调用 `build()` 后得到按添加顺序排列的 `IntStream`，此后该构建器不能再添加元素，否则抛 `IllegalStateException`。每次调用 `builder()` 都返回相互独立的构建器。
+返回一个新的、处于构建阶段的 `IntStream.Builder`，初始不含元素。
 
 ## 示例
 

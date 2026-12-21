@@ -5,8 +5,6 @@ compat: java.lang.Runtime#exec
 
 # exec()
 
-`Runtime` 的 **`exec`** 系列方法在一个单独的进程中执行指定的系统命令，共 6 个重载：既可以传一整条命令字符串，也可以传命令与参数数组；还可以附带环境变量数组和工作目录。
-
 ```java
 public Process exec(String command)
 public Process exec(String[] commandArray)
@@ -15,6 +13,12 @@ public Process exec(String[] commandArray, String[] environment)
 public Process exec(String command, String[] environment, java.io.File directory)
 public Process exec(String[] commandArray, String[] environment, java.io.File directory)
 ```
+
+## 描述
+
+> **已废弃**：`Runtime.exec` 系列方法已废弃，新代码应改用 `ProcessBuilder` 启动子进程。
+
+`Runtime` 的 **`exec`** 系列方法在一个单独的进程中执行指定的系统命令，共 6 个重载：既可以传一整条命令字符串，也可以传命令与参数数组；还可以附带环境变量数组和工作目录。
 
 各重载之间的关系：
 

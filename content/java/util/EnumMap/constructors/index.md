@@ -5,13 +5,15 @@ compat: java.util.EnumMap#constructors
 
 # EnumMap(...)
 
-`EnumMap` 有三个构造器，用来新建一张空表、从另一张 `EnumMap` 复制，或者从普通 `Map` 推断键类型后复制。
-
 ```java
 public EnumMap(Class<K> keyType)
 public EnumMap(java.util.EnumMap<K, ? extends V> map)
 public EnumMap(java.util.Map<K, ? extends V> map)
 ```
+
+## 描述
+
+`EnumMap` 有三个构造器，用来新建一张空表、从另一张 `EnumMap` 复制，或者从普通 `Map` 推断键类型后复制。
 
 键类型在创建时就必须确定：要么直接传枚举类的 `Class` 对象，要么由已有映射里的键推断出来。`EnumMap` 内部用数组按枚举常量的序号存放值，所以键类型一经确定就不能再换。
 

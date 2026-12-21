@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#hashCode
 
 # hashCode()
 
-返回当前 map 的**哈希码**。map 的哈希码定义为 `entrySet()` 视图中**每个条目的哈希码之和**，这保证了只要 `m1.equals(m2)`，就有 `m1.hashCode() == m2.hashCode()`，满足 `Object.hashCode` 的一般约定。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回当前 map 的**哈希码**。map 的哈希码定义为 `entrySet()` 视图中**每个条目的哈希码之和**，这保证了只要 `m1.equals(m2)`，就有 `m1.hashCode() == m2.hashCode()`，满足 `Object.hashCode` 的一般约定。
 
 `AbstractMap` 的默认实现遍历 `entrySet()`，对每个条目调用 `hashCode()` 并累加。单个条目的哈希码按 `(key == null ? 0 : key.hashCode()) ^ (value == null ? 0 : value.hashCode())` 计算，所以哈希码与条目的迭代顺序无关。
 

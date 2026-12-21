@@ -5,17 +5,19 @@ compat: java.util.SortedMap#keySet
 
 # keySet()
 
-`SortedMap` 的 **`keySet()`** 返回包含本映射中所有键的 `Set` 视图，其迭代器按键的**升序**返回键。
-
 ```java
 public abstract Set<K> keySet()
 ```
 
+## 描述
+
+`SortedMap` 的 **`keySet()`** 返回包含本映射中所有键的 `Set` 视图，其迭代器按键的**升序**返回键。
+
+如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作除外），迭代的结果是未定义的。
+
 ## 返回值
 
 返回本映射所含键的 `Set` 视图，按**升序**排列。集合由映射**支撑**，不是副本：对映射的修改会反映到集合中，反之亦然。它支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素（同时删除映射中对应的映射关系），但**不支持** `add` 或 `addAll`。
-
-如果在遍历这个集合期间修改了映射（迭代器自身的 `remove` 操作除外），迭代的结果是未定义的。
 
 ## 示例
 

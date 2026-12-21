@@ -5,12 +5,18 @@ compat: java.util.ResourceBundle#clearCache
 
 # clearCache()
 
-`ResourceBundle` 的 **`clearCache`** 方法清空资源包缓存：无参重载清掉用调用方类加载器加载的全部资源包，带 `ClassLoader` 的重载只清掉用指定类加载器加载的那些。`getBundle` 默认会缓存实例并重复返回同一个对象，清空缓存后下一次 `getBundle` 会重新加载并创建新实例。
-
 ```java
 public static final void clearCache()
 public static final void clearCache(ClassLoader loader)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`clearCache`** 方法清空资源包缓存：无参重载清掉用调用方类加载器加载的全部资源包，带 `ClassLoader` 的重载只清掉用指定类加载器加载的那些。`getBundle` 默认会缓存实例并重复返回同一个对象，清空缓存后下一次 `getBundle` 会重新加载并创建新实例。
+
+无参重载使用**调用方**的类加载器（调用 `clearCache()` 的那个类所属的类加载器），而不是 `ResourceBundle` 自身的类加载器。清理后再次调用 `getBundle` 仍会命中同一套查找与父链逻辑，只是拿到的是新创建的实例，内容相同。
+
+缓存的生命周期也可以交给 `ResourceBundle.Control` 控制：通过 `getTimeToLive` 决定缓存多久（返回 `TTL_DONT_CACHE` 表示不缓存，返回 `TTL_NO_EXPIRATION_CONTROL` 表示不做过期控制），过期后由 `needsReload` 判断是否重新加载。
 
 ## 参数
 
@@ -28,12 +34,6 @@ public static final void clearCache(ClassLoader loader)
 | 情况 | 抛出的异常 |
 |---|---|
 | `clearCache(ClassLoader)` 的 `loader` 为 `null` | `NullPointerException` |
-
-## 说明
-
-无参重载使用**调用方**的类加载器（调用 `clearCache()` 的那个类所属的类加载器），而不是 `ResourceBundle` 自身的类加载器。清理后再次调用 `getBundle` 仍会命中同一套查找与父链逻辑，只是拿到的是新创建的实例，内容相同。
-
-缓存的生命周期也可以交给 `ResourceBundle.Control` 控制：通过 `getTimeToLive` 决定缓存多久（返回 `TTL_DONT_CACHE` 表示不缓存，返回 `TTL_NO_EXPIRATION_CONTROL` 表示不做过期控制），过期后由 `needsReload` 判断是否重新加载。
 
 ## 示例
 

@@ -5,12 +5,18 @@ compat: java.lang.IllegalAccessError#constructors
 
 # IllegalAccessError(...)
 
-`IllegalAccessError` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的错误对象；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public IllegalAccessError()
 public IllegalAccessError(String string)
 ```
+
+## 描述
+
+`IllegalAccessError` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的错误对象；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `IllegalAccessError(String)` 只设置详细消息，不设置 cause。
+- 两个构造器创建的都是 `Error` 的子类对象（`IllegalAccessError` 继承自 `IncompatibleClassChangeError`），不需要在方法签名里声明 `throws`，普通业务代码也不应捕获它。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public IllegalAccessError(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `IllegalAccessError(String)` 只设置详细消息，不设置 cause。
-- 两个构造器创建的都是 `Error` 的子类对象（`IllegalAccessError` 继承自 `IncompatibleClassChangeError`），不需要在方法签名里声明 `throws`，普通业务代码也不应捕获它。
 
 ## 示例
 

@@ -5,12 +5,14 @@ compat: java.util.ArrayList#addAll
 
 # addAll()
 
-`ArrayList` 的 **`addAll`** 把另一个集合里的元素整批搬进当前列表：不带下标是全部追加到末尾，带下标是从指定位置开始挤进去。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`ArrayList` 的 **`addAll`** 把另一个集合里的元素整批搬进当前列表：不带下标是全部追加到末尾，带下标是从指定位置开始挤进去。
 
 和逐个 `add` 的区别不只是少写循环：`addAll` 一次性把源集合转成数组、一次性确保容量，比循环 `add` 少掉多次扩容与多次方法调用。
 

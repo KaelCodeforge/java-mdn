@@ -5,11 +5,13 @@ compat: java.util.Comparator#reverseOrder
 
 # reverseOrder()
 
-`Comparator` 的 **`reverseOrder`** 方法返回一个施加「自然顺序的逆序」的比较器：本来最大的元素排在最前面。它是 {{Jref java.util.Comparator#naturalOrder}} 的镜像，不需要先拿到自然顺序比较器再调 `reversed()`。
-
 ```java
 public static Comparator<T> reverseOrder()
 ```
+
+## 描述
+
+`Comparator` 的 **`reverseOrder`** 方法返回一个施加「自然顺序的逆序」的比较器：本来最大的元素排在最前面。它是 {{Jref java.util.Comparator#naturalOrder}} 的镜像，不需要先拿到自然顺序比较器再调 `reversed()`。
 
 ## 返回值
 

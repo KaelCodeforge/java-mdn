@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#allowThreadSuspension
 
 # allowThreadSuspension()
 
-`allowThreadSuspension(boolean)` 供虚拟机在内存不足时控制是否允许隐式挂起线程。该方法**已废弃**：它的行为依赖同样已废弃的 {{Jref java.lang.ThreadGroup#suspend}}，而且从未被精确规范过，新代码不应使用。
-
 ```java
 public boolean allowThreadSuspension(boolean value)
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`allowThreadSuspension(boolean)` 供虚拟机在内存不足时控制是否允许隐式挂起线程。该方法**已废弃**：它的行为依赖同样已废弃的 {{Jref java.lang.ThreadGroup#suspend}}，而且从未被精确规范过，新代码不应使用。
 
 ## 参数
 

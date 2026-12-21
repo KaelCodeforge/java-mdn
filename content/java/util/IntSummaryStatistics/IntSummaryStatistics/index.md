@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#IntSummaryStatistics
 
 # IntSummaryStatistics(...)
 
-构造一个**空的** `IntSummaryStatistics`：计数为 `0`、总和为 `0`、最小值为 `Integer.MAX_VALUE`、最大值为 `Integer.MIN_VALUE`、平均值为 `0.0`，还没有记录任何数值。
-
 ```java
 public IntSummaryStatistics()
 ```
+
+## 描述
+
+构造一个**空的** `IntSummaryStatistics`：计数为 `0`、总和为 `0`、最小值为 `Integer.MAX_VALUE`、最大值为 `Integer.MIN_VALUE`、平均值为 `0.0`，还没有记录任何数值。
 
 它没有参数，可以在任何需要开始新一轮统计的地方直接 `new`；也可以作为方法引用 `IntSummaryStatistics::new` 传给 `Stream.collect`，由流框架为每个分区各创建一个实例。
 

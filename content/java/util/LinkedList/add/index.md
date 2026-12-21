@@ -5,12 +5,14 @@ compat: java.util.LinkedList#add
 
 # add()
 
-`LinkedList.add` 有两个重载：`add(E)` 把元素追加到链表末尾，等价于 `addLast(E)`；`add(int, E)` 把元素插入指定下标，原位置及其后的元素整体右移一位（下标各加一）。
-
 ```java
 public boolean add(E element)
 public void add(int index, E element)
 ```
+
+## 描述
+
+`LinkedList.add` 有两个重载：`add(E)` 把元素追加到链表末尾，等价于 `addLast(E)`；`add(int, E)` 把元素插入指定下标，原位置及其后的元素整体右移一位（下标各加一）。
 
 链表允许重复元素，也允许 `null`。按索引插入时需要从头或尾走到插入位置，代价与下标到较近一端的距离成正比；`index` 等于 `size()` 时等同于追加到末尾。
 
@@ -25,7 +27,8 @@ public void add(int index, E element)
 
 ## 返回值
 
-`add(E)` 返回 `boolean`：按 `Collection.add` 的约定，链表因这次调用发生变化时返回 `true`；`LinkedList` 允许重复元素，所以每次追加都返回 `true`。`add(int, E)` 没有返回值。
+- `add(E)`：返回 `boolean`，按 `Collection.add` 的约定，链表因这次调用发生变化时返回 `true`；`LinkedList` 允许重复元素，所以每次追加都返回 `true`。
+- `add(int, E)`：没有返回值。
 
 ## 异常
 

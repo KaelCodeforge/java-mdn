@@ -5,11 +5,13 @@ compat: java.util.Spliterator#characteristics
 
 # characteristics()
 
-`Spliterator` 的 **`characteristics`** 返回这个 Spliterator 及其元素的一组特征，用 {{Jref java.util.Spliterator#ORDERED}}、{{Jref java.util.Spliterator#DISTINCT}}、{{Jref java.util.Spliterator#SORTED}}、{{Jref java.util.Spliterator#SIZED}}、{{Jref java.util.Spliterator#NONNULL}}、{{Jref java.util.Spliterator#IMMUTABLE}}、{{Jref java.util.Spliterator#CONCURRENT}}、{{Jref java.util.Spliterator#SUBSIZED}} 这些常量按位或（OR）组合而成的整数表示。
-
 ```java
 public abstract int characteristics()
 ```
+
+## 描述
+
+`Spliterator` 的 **`characteristics`** 返回这个 Spliterator 及其元素的一组特征，用 {{Jref java.util.Spliterator#ORDERED}}、{{Jref java.util.Spliterator#DISTINCT}}、{{Jref java.util.Spliterator#SORTED}}、{{Jref java.util.Spliterator#SIZED}}、{{Jref java.util.Spliterator#NONNULL}}、{{Jref java.util.Spliterator#IMMUTABLE}}、{{Jref java.util.Spliterator#CONCURRENT}}、{{Jref java.util.Spliterator#SUBSIZED}} 这些常量按位或（OR）组合而成的整数表示。
 
 在调用 `trySplit()` 之前或两次 `trySplit()` 之间，对同一个 Spliterator 重复调用 `characteristics()` 应当总是返回相同的结果。如果一个 Spliterator 报告的特征集合自相矛盾（无论单次调用返回的集合本身矛盾，还是多次调用之间不一致），那么基于它的任何计算都没有保证。
 

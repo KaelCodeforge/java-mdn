@@ -5,15 +5,13 @@ compat: java.lang.String#toString
 
 # toString()
 
-`String` 的 **`toString()`** 方法直接返回这个字符串对象本身，不做任何转换或复制。
-
 ```java
 public String toString()
 ```
 
-## 返回值
+## 描述
 
-永远返回 `this`，所以 `s.toString() == s` 为 `true`。无参数，不抛异常。
+`String` 的 **`toString()`** 方法直接返回这个字符串对象本身，不做任何转换或复制。
 
 `Object.toString()` 默认返回「类名@哈希」，`String` 覆写它只是为了符合「字符串的字符串表示就是自己」这个直觉。方法体就一句 `return this;`，因此没有拷贝开销。
 
@@ -23,6 +21,10 @@ public String toString()
 - **传给需要 `Object` 或 `CharSequence` 的 API 是零成本的**。`System.out.println(s)`、`log.info(s)`、`StringBuilder.append(s)` 内部都会调到它，但拿到的就是同一个对象，不产生副本。
 - **`null` 上调用会抛 `NullPointerException`**。想要 `null` 安全的转换用 {{Jref java.lang.String#valueOf-Object}}，它对 `null` 返回字符串 `"null"`。
 - **覆写 `equals` 的类通常也覆写 `toString`**，`String` 是最简单的示范：内容一样，`toString` 的结果就一样，两个不同实例的 `toString()` 返回值 `equals` 为 `true`（但 `==` 为 `false`，因为各自返回自己的 `this`）。
+
+## 返回值
+
+永远返回 `this`，所以 `s.toString() == s` 为 `true`。无参数，不抛异常。
 
 ## 示例
 

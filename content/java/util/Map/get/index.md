@@ -5,11 +5,13 @@ compat: java.util.Map#get
 
 # get()
 
-`Map` 的 **`get`** 返回指定键所映射到的值；如果这个 map 不包含该键的映射，则返回 `null`。
-
 ```java
 public abstract V get(Object key)
 ```
+
+## 描述
+
+`Map` 的 **`get`** 返回指定键所映射到的值；如果这个 map 不包含该键的映射，则返回 `null`。
 
 形式化地说，如果这个 map 包含一个从键 `k` 到值 `v` 的映射，且满足 `(key==null ? k==null : key.equals(k))`，则返回 `v`，否则返回 `null`（最多只有一个这样的映射）。
 

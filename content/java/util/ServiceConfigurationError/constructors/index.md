@@ -5,12 +5,18 @@ compat: java.util.ServiceConfigurationError#constructors
 
 # ServiceConfigurationError(...)
 
-`ServiceConfigurationError` 的构造器重载组，共 2 个：一个只指定详细消息，另一个同时指定详细消息与原因。
-
 ```java
 public ServiceConfigurationError(String message)
 public ServiceConfigurationError(String message, Throwable cause)
 ```
+
+## 描述
+
+`ServiceConfigurationError` 的构造器重载组，共 2 个：一个只指定详细消息，另一个同时指定详细消息与原因。
+
+- `(String message)`：设置详细消息，`getCause()` 返回 `null`。
+- `(String message, Throwable cause)`：同时设置详细消息与原因，`getCause()` 返回传入的同一个对象；两个参数都允许传 `null`。
+- 两个构造器创建的对象都属于 `Error`（非受检），编译器不会要求调用方捕获。
 
 ## 参数
 
@@ -24,12 +30,6 @@ public ServiceConfigurationError(String message, Throwable cause)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `(String message)`：设置详细消息，`getCause()` 返回 `null`。
-- `(String message, Throwable cause)`：同时设置详细消息与原因，`getCause()` 返回传入的同一个对象；两个参数都允许传 `null`。
-- 两个构造器创建的对象都属于 `Error`（非受检），编译器不会要求调用方捕获。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#interrupt
 
 # interrupt()
 
-`interrupt()` 中断本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.interrupt()`。
-
 ```java
 public final void interrupt()
 ```
+
+## 描述
+
+`interrupt()` 中断本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.interrupt()`。
 
 这是对整棵子树的一次批量中断：递归覆盖所有后代子组。它只设置线程的中断状态、唤醒阻塞在可中断方法上的线程，具体如何响应由线程自己的代码决定。需要停止某个线程组时，优先用这个方法配合线程的协作式退出逻辑。
 

@@ -5,11 +5,13 @@ compat: java.util.Date#setMonth
 
 # setMonth()
 
-`Date` 的 **`setMonth(int month)`** 方法把此 `Date` 对象的月份设为指定值，`0` 表示一月，`11` 表示十二月。方法直接修改当前对象：年份、日、时、分、秒在本地时区解释下保持不变；如果原日期在目标月份里不存在（例如 10 月 31 日改成 6 月），新日期按字段溢出规则顺延到下一个月的 1 日。
-
 ```java
 public void setMonth(int month)
 ```
+
+## 描述
+
+`Date` 的 **`setMonth(int month)`** 方法把此 `Date` 对象的月份设为指定值，`0` 表示一月，`11` 表示十二月。方法直接修改当前对象：年份、日、时、分、秒在本地时区解释下保持不变；如果原日期在目标月份里不存在（例如 10 月 31 日改成 6 月），新日期按字段溢出规则顺延到下一个月的 1 日。
 
 月份字段从 0 开始计数，和 `Calendar.MONTH` 的约定一致。此方法已废弃，新代码应使用 `Calendar.set(Calendar.MONTH, month)` 或 `java.time` 的日期时间类型。
 

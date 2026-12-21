@@ -5,15 +5,22 @@ compat: java.util.Observer#update
 
 # update()
 
-当被观察的对象发生变化时，`Observable` 会调用观察者的 `update` 方法，把这次变化通知给观察者。
-
-`update` 是 `Observer` 的唯一方法，也是它的函数式方法。应用调用 `Observable` 对象的 `notifyObservers` 方法，让该对象的全部观察者都收到变化通知；每个已注册观察者的 `update` 会被调用一次。传入的 `Observable` 就是发生变化的对象本身，传入的 `argument` 就是 `notifyObservers` 调用方给出的附加参数。
-
 ```java
 public abstract void update(java.util.Observable value, Object argument)
 ```
 
+## 描述
+
+当被观察的对象发生变化时，`Observable` 会调用观察者的 `update` 方法，把这次变化通知给观察者。
+
+`update` 是 `Observer` 的唯一方法，也是它的函数式方法。应用调用 `Observable` 对象的 `notifyObservers` 方法，让该对象的全部观察者都收到变化通知；每个已注册观察者的 `update` 会被调用一次。传入的 `Observable` 就是发生变化的对象本身，传入的 `argument` 就是 `notifyObservers` 调用方给出的附加参数。
+
 `Observer` 已被官方标记为废弃，新代码不建议再基于这套观察者机制设计事件通知。
+
+- 实现方不能主动触发这个方法，它只会由 `Observable` 在变更标记已置位时通过 `notifyObservers` 调用。
+- 如果被观察对象没有处于「已变更」状态（未调用 `setChanged()`），`notifyObservers` 不发出通知，`update` 也不会被调用。
+- `update` 声明为 `abstract`，实现 `Observer` 的类必须给出具体实现；由于接口只有一个抽象方法，也可以用 lambda 或方法引用实现。
+- 多个观察者收到通知的顺序未作规定，不要依赖注册顺序。
 
 ## 参数
 
@@ -27,13 +34,6 @@ public abstract void update(java.util.Observable value, Object argument)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- 实现方不能主动触发这个方法，它只会由 `Observable` 在变更标记已置位时通过 `notifyObservers` 调用。
-- 如果被观察对象没有处于「已变更」状态（未调用 `setChanged()`），`notifyObservers` 不发出通知，`update` 也不会被调用。
-- `update` 声明为 `abstract`，实现 `Observer` 的类必须给出具体实现；由于接口只有一个抽象方法，也可以用 lambda 或方法引用实现。
-- 多个观察者收到通知的顺序未作规定，不要依赖注册顺序。
 
 ## 示例
 

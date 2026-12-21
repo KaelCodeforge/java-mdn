@@ -5,11 +5,13 @@ compat: java.lang.Thread#setName
 
 # setName()
 
-将该线程的名称修改为参数 `name` 的值。方法会先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`。
-
 ```java
 public final void setName(String name)
 ```
+
+## 描述
+
+将该线程的名称修改为参数 `name` 的值。方法会先无参调用该线程的 `checkAccess`，这可能抛出 `SecurityException`。
 
 ## 参数
 

@@ -5,12 +5,17 @@ compat: java.util.LongSummaryStatistics#accept
 
 # accept()
 
-`LongSummaryStatistics` 的 `accept` 把一个新值收录进统计信息。它有两个重载：接收 `int` 的重载会先转成 `long`，再交给接收 `long` 的重载走同一套累积逻辑。
-
 ```java
 public void accept(int value)
 public void accept(long value)
 ```
+
+## 描述
+
+`LongSummaryStatistics` 的 `accept` 把一个新值收录进统计信息。它有两个重载：
+
+- `accept(int)`：先把 `int` 转成 `long`，再交给接收 `long` 的重载走同一套累积逻辑。
+- `accept(long)`：把值收录进统计。
 
 每次调用会把计数加一、把值累加到总和，并相应更新最小值与最大值；重复的值每一次调用都会被计入。该方法同时是 `LongConsumer` 与 `IntConsumer` 的函数式接口方法，所以实例可以直接作为回调目标，或以方法引用 `LongSummaryStatistics::accept` 的形式传给流的 `collect` 等接受消费者参数的方法。
 

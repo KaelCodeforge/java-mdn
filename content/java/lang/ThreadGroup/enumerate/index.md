@@ -5,14 +5,16 @@ compat: java.lang.ThreadGroup#enumerate
 
 # enumerate()
 
-`enumerate` 有 4 个重载，把本线程组中的活动线程或活动子组的引用复制到调用方提供的数组里，并返回实际写入的元素个数。
-
 ```java
 public int enumerate(Thread[] list)
 public int enumerate(Thread[] list, boolean recurse)
 public int enumerate(ThreadGroup[] list)
 public int enumerate(ThreadGroup[] list, boolean recurse)
 ```
+
+## 描述
+
+`enumerate` 有 4 个重载，把本线程组中的活动线程或活动子组的引用复制到调用方提供的数组里，并返回实际写入的元素个数。
 
 四个重载分成两组：
 

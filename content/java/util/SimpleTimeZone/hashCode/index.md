@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#hashCode
 
 # hashCode()
 
-`SimpleTimeZone` 的 **`hashCode`** 返回当前时区对象的哈希码，与 {{Jref java.util.SimpleTimeZone#equals}} 的相等性保持一致。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`hashCode`** 返回当前时区对象的哈希码，与 {{Jref java.util.SimpleTimeZone#equals}} 的相等性保持一致。
 
 哈希值由原始偏移和夏令时起止规则的各个字段组合得到：两个 `equals` 返回 `true` 的对象一定得到相同的哈希码，因此可以安全地把 `SimpleTimeZone` 放进 `HashMap` 或 `HashSet`。方法带有 `synchronized` 修饰，读取规则字段时是线程安全的。
 

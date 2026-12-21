@@ -5,24 +5,23 @@ compat: java.lang.ExceptionInInitializerError#getException
 
 # getException()
 
-`getException()` 返回导致创建这个错误的静态初始化期间发生的异常；如果这个 `ExceptionInInitializerError` 没有保存 throwable 对象，则返回 `null`。这是通用异常链机制出现之前就存在的旧式方法，现在更推荐使用 `Throwable.getCause()`。
-
 ```java
 public Throwable getException()
 ```
 
-## 返回值
+## 描述
 
-返回这个 `ExceptionInInitializerError` 保存的 throwable 对象，也就是构造时通过 `ExceptionInInitializerError(Throwable)` 传入的那个异常（返回引用本身，不是副本）；如果没有保存 throwable 对象，返回 `null`。
-
-本方法的返回值与 `getCause()` 完全一致：两者读取同一个字段，对任何实例都有 `getException() == getCause()`。
-
-## 说明
+`getException()` 返回导致创建这个错误的静态初始化期间发生的异常；如果这个 `ExceptionInInitializerError` 没有保存 throwable 对象，则返回 `null`。这是通用异常链机制出现之前就存在的旧式方法，现在更推荐使用 `Throwable.getCause()`。
 
 - 这个方法早于通用的异常链机制（`Throwable.getCause()` 与 `initCause()`）。在 `getCause()` 出现之前，`ExceptionInInitializerError` 用自己单独保存的字段来记录“静态初始化期间发生的异常”；后来这个异常被纳入了通用的 cause 概念，`getCause()` 也被重写为返回同一个对象。
 - 新代码应该优先使用 `getCause()`；`getException()` 主要为了兼容旧代码而保留，语义与 `getCause()` 没有区别。
 - 只有接收 `Throwable` 的构造器会保存对象；无参构造器和只接收 `String` 的构造器产生的实例，`getException()` 返回 `null`。
 - 和 `getCause()` 一样，无法在构造之后用 `initCause` 设置这个值（会抛 `IllegalStateException`）。
+- 本方法的返回值与 `getCause()` 完全一致：两者读取同一个字段，对任何实例都有 `getException() == getCause()`。
+
+## 返回值
+
+返回这个 `ExceptionInInitializerError` 保存的 throwable 对象，也就是构造时通过 `ExceptionInInitializerError(Throwable)` 传入的那个异常（返回引用本身，不是副本）；如果没有保存 throwable 对象，返回 `null`。
 
 ## 示例
 

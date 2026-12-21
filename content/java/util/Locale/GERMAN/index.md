@@ -5,11 +5,13 @@ compat: java.util.Locale#GERMAN
 
 # GERMAN
 
-`Locale.GERMAN` 是表示德语的 `Locale` 常量，相当于 `new Locale("de")`：语言为 `de`，国家（地区）为空字符串，`toString()` 得到 `de`。
-
 ```java
 public static final Locale GERMAN
 ```
+
+## 描述
+
+`Locale.GERMAN` 是表示德语的 `Locale` 常量，相当于 `new Locale("de")`：语言为 `de`，国家（地区）为空字符串，`toString()` 得到 `de`。
 
 它只指定语言、不指定地区。要表示德国德语，用 {{Jref java.util.Locale#GERMANY}}。
 

@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableMap
 
 # unmodifiableMap()
 
-`Collections.unmodifiableMap` 返回指定映射的**不可修改视图**。它让模块可以把内部映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用还是通过其集合视图，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static Map<K, V> unmodifiableMap(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`Collections.unmodifiableMap` 返回指定映射的**不可修改视图**。它让模块可以把内部映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用还是通过其集合视图，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层映射做的修改，会反映在返回的映射上。需要彻底只读时，不要保留原映射的可变引用。
 

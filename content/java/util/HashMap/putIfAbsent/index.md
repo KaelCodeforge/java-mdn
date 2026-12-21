@@ -5,11 +5,13 @@ compat: java.util.HashMap#putIfAbsent
 
 # putIfAbsent()
 
-`HashMap` 的 **`putIfAbsent`** 在指定键还没有关联值（不存在映射，或者映射为 `null`）时，把它与给定值关联并返回 `null`；否则不修改 map，返回该键当前的值。
-
 ```java
 public V putIfAbsent(K key, V value)
 ```
+
+## 描述
+
+`HashMap` 的 **`putIfAbsent`** 在指定键还没有关联值（不存在映射，或者映射为 `null`）时，把它与给定值关联并返回 `null`；否则不修改 map，返回该键当前的值。
 
 它相当于「先 `get`，为 `null` 再 `put`」的原子化写法。注意判断是否缺失的标准是值是否为 `null`，而不是键是否存在：如果键存在但映射为 `null`，会被替换成给定值，并返回旧的 `null`。`HashMap` 允许 `null` 键和 `null` 值，因此两个参数都可以传 `null`。
 

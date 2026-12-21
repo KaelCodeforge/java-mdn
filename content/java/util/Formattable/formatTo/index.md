@@ -5,11 +5,19 @@ compat: java.util.Formattable#formatTo
 
 # formatTo()
 
-`Formattable` 的 **`formatTo`** 方法使用给定的 `Formatter` 格式化当前对象。当 `Formatter` 用 `%s`（或 `%S`）格式化一个实现了 `Formattable` 的对象时，会调用它并把标志、宽度、精度传进来。
-
 ```java
 public abstract void formatTo(java.util.Formatter formatter, int flags, int width, int precision)
 ```
+
+## 描述
+
+`Formattable` 的 **`formatTo`** 方法使用给定的 `Formatter` 格式化当前对象。当 `Formatter` 用 `%s`（或 `%S`）格式化一个实现了 `Formattable` 的对象时，会调用它并把标志、宽度、精度传进来。
+
+- 这个方法由 `Formatter` 调用：只有实现了 `Formattable` 的对象走 `%s` / `%S` 转换时才会触发它，普通对象仍然调用 `toString()`。
+- `flags` 是位掩码，用按位与检查某一位，例如 `(flags & FormattableFlags.UPPERCASE) != 0`。
+- 应用 `width` 之前先应用 `precision`；`width` 与 `precision` 都是 `-1` 时表示既不补空格也不截断。
+- 实现类自己负责解释和校验所有的标志，`Formatter` 只做转换。
+- 方法返回 `void`，结果通过 `formatter` 写入，而不是作为返回值返回。
 
 ## 参数
 
@@ -34,14 +42,6 @@ public abstract void formatTo(java.util.Formatter formatter, int flags, int widt
 |---|---|
 | 传入的参数不合法（格式化错误的完整列表见 `Formatter` 的 Details 章节） | `IllegalFormatException` |
 | 传入 `null` 参数（除非另有说明） | `NullPointerException` |
-
-## 说明
-
-- 这个方法由 `Formatter` 调用：只有实现了 `Formattable` 的对象走 `%s` / `%S` 转换时才会触发它，普通对象仍然调用 `toString()`。
-- `flags` 是位掩码，用按位与检查某一位，例如 `(flags & FormattableFlags.UPPERCASE) != 0`。
-- 应用 `width` 之前先应用 `precision`；`width` 与 `precision` 都是 `-1` 时表示既不补空格也不截断。
-- 实现类自己负责解释和校验所有的标志，`Formatter` 只做转换。
-- 方法返回 `void`，结果通过 `formatter` 写入，而不是作为返回值返回。
 
 ## 示例
 

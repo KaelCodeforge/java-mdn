@@ -5,11 +5,13 @@ compat: java.lang.Process#getErrorStream
 
 # getErrorStream()
 
-返回连接到子进程标准错误输出（stderr）的输入流，从流中能读到子进程写入错误输出的数据。
-
 ```java
 public abstract InputStream getErrorStream()
 ```
+
+## 描述
+
+返回连接到子进程标准错误输出（stderr）的输入流，从流中能读到子进程写入错误输出的数据。
 
 如果子进程的标准错误已经被 `ProcessBuilder.redirectError(Redirect)` 重定向，或者用 `ProcessBuilder.redirectErrorStream(true)` 合并进了标准输出，那么本方法返回一个空输入流（读取时直接到达末尾）。实现说明：返回的输入流最好做缓冲包装。父进程应当及时读取这个流，否则管道缓冲区写满后子进程可能阻塞。
 

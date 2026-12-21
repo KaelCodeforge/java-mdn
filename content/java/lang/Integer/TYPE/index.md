@@ -5,11 +5,13 @@ compat: java.lang.Integer#TYPE
 
 # TYPE
 
-`int` 这个基本类型自己的 `Class` 对象，即 `int.class`。反射里判断「参数是不是 int」就靠它（`Integer.TYPE == int.class`，而 `Integer.class` 是包装类自己）。
-
 ```java
 public static final Class<Integer> TYPE
 ```
+
+## 描述
+
+`int` 这个基本类型自己的 `Class` 对象，即 `int.class`。反射里判断「参数是不是 int」就靠它（`Integer.TYPE == int.class`，而 `Integer.class` 是包装类自己）。
 
 ## 示例
 

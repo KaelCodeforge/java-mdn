@@ -5,11 +5,13 @@ compat: java.util.DoubleSummaryStatistics#accept
 
 # accept()
 
-把一个 `double` 值记录到统计信息中：计数加一，并更新总和、最小值与最大值。
-
 ```java
 public void accept(double value)
 ```
+
+## 描述
+
+把一个 `double` 值记录到统计信息中：计数加一，并更新总和、最小值与最大值。
 
 这个方法就是 `java.util.function.DoubleConsumer` 的 `accept` 实现。每调用一次就相当于把 `value` 并入统计：`count` 递增、参与 `sum` 计算，并用 `Math.min` / `Math.max` 更新极值。因为 `Math.min` 与 `Math.max` 对 `NaN` 的传播规则，一旦传入 `NaN`，最小值与最大值也会变成 `NaN`；而计数仍会照常加一。传入 `-0.0` 和 `0.0` 时，最小值取 `-0.0`、最大值取 `0.0`。
 

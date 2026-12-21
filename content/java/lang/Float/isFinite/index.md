@@ -5,11 +5,13 @@ compat: java.lang.Float#isFinite
 
 # isFinite()
 
-`Float` 的静态方法 **`isFinite(float)`** 判断参数是不是有限浮点值：既不是 `NaN`，也不是正、负无穷大时返回 `true`。
-
 ```java
 public static boolean isFinite(float value)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`isFinite(float)`** 判断参数是不是有限浮点值：既不是 `NaN`，也不是正、负无穷大时返回 `true`。有限值包括 `0.0f`、`-0.0f`、次正规数（如 `Float.MIN_VALUE`）以及 `Float.MAX_VALUE`；实现上等价于比较绝对值不超过 `Float.MAX_VALUE`。
 
 ## 参数
 
@@ -21,8 +23,6 @@ public static boolean isFinite(float value)
 ## 返回值
 
 返回 `boolean`：参数是有限浮点值时返回 `true`；参数为 `NaN`、`Float.POSITIVE_INFINITY` 或 `Float.NEGATIVE_INFINITY` 时返回 `false`。
-
-有限值包括 `0.0f`、`-0.0f`、次正规数（如 `Float.MIN_VALUE`）以及 `Float.MAX_VALUE`。实现上等价于比较绝对值不超过 `Float.MAX_VALUE`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#SPACE_SEPARATOR
 
 # SPACE_SEPARATOR
 
-`Character` 的 **`SPACE_SEPARATOR`** 常量是 Unicode 通用类别「空格分隔符」（Space Separator）的类别值，固定为 `12`。
-
 ```java
 public static final byte SPACE_SEPARATOR
 ```
+
+## 描述
+
+`Character` 的 **`SPACE_SEPARATOR`** 常量是 Unicode 通用类别「空格分隔符」（Space Separator）的类别值，固定为 `12`。
 
 ## 字段值
 

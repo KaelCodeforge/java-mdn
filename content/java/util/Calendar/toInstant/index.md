@@ -5,11 +5,13 @@ compat: java.util.Calendar#toInstant
 
 # toInstant()
 
-`Calendar` 的 **`toInstant()`** 方法把当前日历转换为 `java.time.Instant`。转换得到的 `Instant` 与当前 `Calendar` 在时间线上表示同一时刻。
-
 ```java
 public final Instant toInstant()
 ```
+
+## 描述
+
+`Calendar` 的 **`toInstant()`** 方法把当前日历转换为 `java.time.Instant`。转换得到的 `Instant` 与当前 `Calendar` 在时间线上表示同一时刻。
 
 ## 返回值
 

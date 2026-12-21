@@ -5,11 +5,13 @@ compat: java.util.HashMap#entrySet
 
 # entrySet()
 
-`HashMap` 的 **`entrySet`** 返回这个 map 中所含映射的 `Set` 视图，集合中的每个元素都是一个 `Map.Entry<K, V>`。
-
 ```java
 public Set<Map.Entry<K, V>> entrySet()
 ```
+
+## 描述
+
+`HashMap` 的 **`entrySet`** 返回这个 map 中所含映射的 `Set` 视图，集合中的每个元素都是一个 `Map.Entry<K, V>`。
 
 这个集合由 map 支撑，视图与 map 双向联动：map 中的增删改会立即反映到集合里，通过集合（或集合的迭代器、集合中条目的 `setValue`）做的修改也会写回 map。通过迭代器调用 `Map.Entry.setValue` 修改当前条目的值时，map 中对应键的值随之改变；调用迭代器的 `remove` 或集合的 `remove`、`removeAll`、`retainAll`、`clear` 会删除 map 中对应的映射。集合不支持 `add` 和 `addAll` 操作。
 

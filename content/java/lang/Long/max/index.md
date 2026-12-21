@@ -5,11 +5,15 @@ compat: java.lang.Long#max
 
 # max()
 
-返回两个 `long` 中较大的那个，效果等同于调用 `Math.max(value, other)`。只做比较，不抛异常。
-
 ```java
 public static long max(long value, long other)
 ```
+
+## 描述
+
+返回两个 `long` 中较大的那个，效果等同于调用 `Math.max(value, other)`。只做比较，不抛异常。
+
+比较与参数顺序无关，所以很适合作为方法引用传给归约，例如 `stream.reduce(Long::max)`。
 
 ## 参数
 
@@ -23,8 +27,6 @@ public static long max(long value, long other)
 ## 返回值
 
 返回 `value` 与 `other` 中较大的 `long`。两者相等时返回该值本身；`Long.MIN_VALUE` 与 `Long.MAX_VALUE` 也能直接比较，没有溢出问题。
-
-比较与参数顺序无关，所以很适合作为方法引用传给归约，例如 `stream.reduce(Long::max)`。
 
 ## 示例
 

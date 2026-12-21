@@ -5,12 +5,14 @@ compat: java.util.Properties#list
 
 # list()
 
-`Properties` 的 **`list`** 把本属性表打印到指定的输出流，主要用于调试。
-
 ```java
 public void list(java.io.PrintStream outputStream)
 public void list(java.io.PrintWriter outputStream)
 ```
+
+## 描述
+
+`Properties` 的 **`list`** 把本属性表打印到指定的输出流，主要用于调试。
 
 输出内容包含本属性表自己的键值对，也包含默认值表里的属性（同名的键以本表为准）。实际输出先是一行 `-- listing properties --`，随后每行一条 `key=value`；值的长度超过 40 个字符时只打印前 37 个字符，后面接 `...`。键的打印顺序不做保证。
 

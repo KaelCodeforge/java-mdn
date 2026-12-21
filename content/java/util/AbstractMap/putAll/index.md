@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#putAll
 
 # putAll()
 
-把指定 map 的**全部映射**复制到当前 map 中。`AbstractMap` 的默认实现遍历参数 map 的 `entrySet()`，对每个条目调用一次本 map 的 {{Jref java.util.AbstractMap#put}}。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+把指定 map 的**全部映射**复制到当前 map 中。`AbstractMap` 的默认实现遍历参数 map 的 `entrySet()`，对每个条目调用一次本 map 的 {{Jref java.util.AbstractMap#put}}。
 
 因此：如果子类没有重写 `put`（即 map 是只读的），而传入的 map 非空，这个调用就会抛 `UnsupportedOperationException`；传入的 map 为空时，循环一次也不执行，不会抛异常。如果参数 map 中有与当前 map 相同的键，对应的值会被覆盖。
 

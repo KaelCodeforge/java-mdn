@@ -5,12 +5,14 @@ compat: java.lang.ClassLoader#constructors
 
 # ClassLoader(...)
 
-`ClassLoader` 的构造器是 `protected` 的，只会被 `ClassLoader` 的子类调用。无参构造器把系统类加载器设为父加载器；带参数的构造器允许显式指定父加载器，用于定制委派链。
-
 ```java
 protected ClassLoader()
 protected ClassLoader(ClassLoader parent)
 ```
+
+## 描述
+
+`ClassLoader` 的构造器是 `protected` 的，只会被 `ClassLoader` 的子类调用。无参构造器把系统类加载器设为父加载器；带参数的构造器允许显式指定父加载器，用于定制委派链。
 
 - `ClassLoader()`：以 `getSystemClassLoader()` 返回的类加载器作为父加载器。通常应用启动时使用的就是它。
 - `ClassLoader(ClassLoader parent)`：以指定的 `parent` 作为委派父加载器。传入 `null` 时，委派到虚拟机内置的引导类加载器（bootstrap class loader）。

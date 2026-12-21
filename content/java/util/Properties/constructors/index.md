@@ -5,12 +5,14 @@ compat: java.util.Properties#constructors
 
 # Properties(...)
 
-`Properties` 的构造器创建一张**空的属性表**：无参构造器不带默认值，带参构造器可以把另一张属性表设为默认值表。
-
 ```java
 public Properties()
 public Properties(java.util.Properties defaults)
 ```
+
+## 描述
+
+`Properties` 的构造器创建一张**空的属性表**：无参构造器不带默认值，带参构造器可以把另一张属性表设为默认值表。
 
 `Properties` 表示一组可持久化的属性：每一对键和对应的值都是字符串。属性表可以包含另一张属性表作为自己的「默认值」（`defaults`）；如果在当前属性表里找不到某个键，就会去第二张属性表里查找。
 

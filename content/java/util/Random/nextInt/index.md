@@ -5,12 +5,14 @@ compat: java.util.Random#nextInt
 
 # nextInt()
 
-`Random` 的 **`nextInt`** 返回伪随机整数：无参重载返回整个 `int` 范围内的值，带 `bound` 的重载返回 `[0, bound)` 内的值。
-
 ```java
 public int nextInt()
 public int nextInt(int bound)
 ```
+
+## 描述
+
+`Random` 的 **`nextInt`** 返回伪随机整数：无参重载返回整个 `int` 范围内的值，带 `bound` 的重载返回 `[0, bound)` 内的值。
 
 - `nextInt()` 的一般约定是：伪随机产生并返回一个 `int` 值，全部 2³² 个 `int` 值以（近似）相等的概率产生。类 `Random` 的实现等价于 `next(32)`。
 - `nextInt(int bound)` 的一般约定是：伪随机产生并返回指定范围 `[0, bound)` 内的一个 `int` 值，`bound` 个可能的 `int` 值以（近似）相等的概率产生。实现会拒绝会造成分布不均的候选值；当 `bound` 是 2 的幂时，直接取底层随机数的高位，以获得更好的低比特质量。

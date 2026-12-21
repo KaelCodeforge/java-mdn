@@ -5,11 +5,13 @@ compat: java.util.UUID#version
 
 # version()
 
-返回与此 UUID 关联的版本号。版本号描述这个 UUID 是如何生成的。
-
 ```java
 public int version()
 ```
+
+## 描述
+
+返回与此 UUID 关联的版本号。版本号描述这个 UUID 是如何生成的。
 
 版本号的含义如下：
 

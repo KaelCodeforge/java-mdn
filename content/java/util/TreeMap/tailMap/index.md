@@ -5,15 +5,17 @@ compat: java.util.TreeMap#tailMap
 
 # tailMap()
 
-`TreeMap` 的 **`tailMap`** 返回键大于（或大于等于）下界的**视图**，不是独立副本：
-
-- `tailMap(K fromKey)`：返回键 `>= fromKey` 的 `SortedMap` 视图，等价于 `tailMap(fromKey, true)`。
-- `tailMap(K fromKey, boolean inclusive)`：返回 `NavigableMap` 视图，`inclusive` 决定是否包含 `fromKey` 本身。
-
 ```java
 public SortedMap<K, V> tailMap(K fromKey)
 public NavigableMap<K, V> tailMap(K fromKey, boolean inclusive)
 ```
+
+## 描述
+
+`TreeMap` 的 **`tailMap`** 返回键大于（或大于等于）下界的**视图**，不是独立副本：
+
+- `tailMap(K fromKey)`：返回键 `>= fromKey` 的 `SortedMap` 视图，等价于 `tailMap(fromKey, true)`。
+- `tailMap(K fromKey, boolean inclusive)`：返回 `NavigableMap` 视图，`inclusive` 决定是否包含 `fromKey` 本身。视图由原 map 支撑，双方的修改互相反映；视图支持当前 map 支持的所有可选操作。往视图里插入小于下界的键，或在视图上切出下界更小的子视图，都会抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -28,9 +30,7 @@ public NavigableMap<K, V> tailMap(K fromKey, boolean inclusive)
 
 返回类型是 `SortedMap<K, V>`（单参重载）或 `NavigableMap<K, V>`（两参重载）：键值位于下界及以上（或严格大于下界）的视图。
 
-- 视图由原 map 支撑，双方的修改互相反映；视图支持当前 map 支持的所有可选操作。
 - 单参重载包含 `fromKey`；两参重载由 `inclusive` 决定。
-- 往视图里插入小于下界的键，或在视图上切出下界更小的子视图，都会抛 `IllegalArgumentException`。
 
 ## 异常
 

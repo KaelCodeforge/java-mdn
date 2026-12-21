@@ -5,11 +5,13 @@ compat: java.util.DuplicateFormatFlagsException#DuplicateFormatFlagsException
 
 # DuplicateFormatFlagsException(...)
 
-构造一个 `DuplicateFormatFlagsException` 实例，用指定的字符串记录包含重复标志的格式标志集合。
-
 ```java
 public DuplicateFormatFlagsException(String string)
 ```
+
+## 描述
+
+构造一个 `DuplicateFormatFlagsException` 实例，用指定的字符串记录包含重复标志的格式标志集合。
 
 `Formatter` 解析格式说明符的标志部分时，如果某个标志字符第二次出现，就会用该标志字符构造并抛出这个异常。构造器把传入的字符串直接保存下来，供 {{Jref java.util.DuplicateFormatFlagsException#getFlags}} 读取；{{Jref java.util.DuplicateFormatFlagsException#getMessage}} 则把它格式化为 `Flags = '<flags>'`。构造器不检查字符串内容，只拒绝 `null`。
 

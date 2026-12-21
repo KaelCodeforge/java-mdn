@@ -5,11 +5,13 @@ compat: java.lang.Math#toRadians
 
 # toRadians()
 
-`Math.toRadians(double)` 把以度计量的角度换算成近似等价的、以弧度计量的角度。
-
 ```java
 public static double toRadians(double angleDegrees)
 ```
+
+## 描述
+
+`Math.toRadians(double)` 把以度计量的角度换算成近似等价的、以弧度计量的角度。
 
 三角函数（`sin`、`cos`、`tan` 等）的参数都以弧度为单位，日常说的「90 度」先过一遍 `toRadians` 再交给它们。从度到弧度的换算通常是不精确的，结果只是近似值。
 

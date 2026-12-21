@@ -5,11 +5,13 @@ compat: java.util.Deque#pollFirst
 
 # pollFirst()
 
-`Deque` 的 **`pollFirst`** 取出并移除双端队列的**头部（第一个）元素**；如果双端队列为空，返回 `null`。它与 {{Jref java.util.Deque#removeFirst}} 的唯一区别是：空队列时 `pollFirst` 返回 `null`，而 `removeFirst` 抛 `NoSuchElementException`。
-
 ```java
 public abstract E pollFirst()
 ```
+
+## 描述
+
+`Deque` 的 **`pollFirst`** 取出并移除双端队列的**头部（第一个）元素**；如果双端队列为空，返回 `null`。它与 {{Jref java.util.Deque#removeFirst}} 的唯一区别是：空队列时 `pollFirst` 返回 `null`，而 `removeFirst` 抛 `NoSuchElementException`。
 
 ## 返回值
 

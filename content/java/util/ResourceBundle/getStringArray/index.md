@@ -5,11 +5,13 @@ compat: java.util.ResourceBundle#getStringArray
 
 # getStringArray()
 
-`ResourceBundle` 的 **`getStringArray`** 方法按键从本资源包或其父包中取出一个 `String[]`，等价于 `(String[]) getObject(key)`。它用于存放多段文本（如列表项、按钮文案组）的资源：先查本包，找不到时沿父链查找。
-
 ```java
 public final String[] getStringArray(String key)
 ```
+
+## 描述
+
+`ResourceBundle` 的 **`getStringArray`** 方法按键从本资源包或其父包中取出一个 `String[]`，等价于 `(String[]) getObject(key)`。它用于存放多段文本（如列表项、按钮文案组）的资源：先查本包，找不到时沿父链查找。
 
 ## 参数
 

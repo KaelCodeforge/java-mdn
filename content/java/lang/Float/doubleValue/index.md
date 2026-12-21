@@ -5,11 +5,13 @@ compat: java.lang.Float#doubleValue
 
 # doubleValue()
 
-把 `Float` 对象包装的 `float` 值经**拓宽基本类型转换**（widening primitive conversion）转成 `double` 返回，效果等同于 `(double) value`。它继承自 `Number`，转为双精度后可以交给只接受 `double` 的 API。
-
 ```java
 public double doubleValue()
 ```
+
+## 描述
+
+把 `Float` 对象包装的 `float` 值经**拓宽基本类型转换**（widening primitive conversion）转成 `double` 返回，效果等同于 `(double) value`。它继承自 `Number`，转为双精度后可以交给只接受 `double` 的 API。
 
 `float` 的精度（24 位有效二进制位）比 `double`（53 位）低，所以这个拓宽转换是**精确**的：`double` 能完整表示原来的 `float` 值，不会引入新的误差。只是因为十进制显示时 `double` 保留了更多位，看起来会「变长」，例如 `0.1f` 转成 `double` 得到的是 `0.10000000149011612`，而不是 `0.1`。`NaN` 和正负无穷原样保留，`-0.0f` 转成 `-0.0d`。
 

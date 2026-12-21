@@ -5,11 +5,13 @@ compat: java.util.Spliterator#trySplit
 
 # trySplit()
 
-`Spliterator` 的 **`trySplit`** 尝试把元素划分成两部分：如果这个 Spliterator 可以分片，就返回一个覆盖其中一部分元素的 Spliterator，而这些元素在方法返回后不再由原来的 Spliterator 覆盖。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，返回的 Spliterator 必须覆盖元素的**严格前缀**。
-
 ```java
 public abstract Spliterator<T> trySplit()
 ```
+
+## 描述
+
+`Spliterator` 的 **`trySplit`** 尝试把元素划分成两部分：如果这个 Spliterator 可以分片，就返回一个覆盖其中一部分元素的 Spliterator，而这些元素在方法返回后不再由原来的 Spliterator 覆盖。报告了 {{Jref java.util.Spliterator#ORDERED}} 时，返回的 Spliterator 必须覆盖元素的**严格前缀**。
 
 除非这个 Spliterator 覆盖无限多个元素，反复调用 `trySplit()` 最终必须返回 `null`。返回非 `null` 时有两个约束：
 

@@ -141,21 +141,16 @@ function renderMembers(cls: string) {
       const removedFlags = group.map((g) => !!g.removed || classRemoved)
       const deprecatedFlags = group.map((g) => !!g.deprecated || classDeprecated)
       const allRemoved = removedFlags.every(Boolean)
-      const anyRemoved = removedFlags.some(Boolean)
       const allDeprecated = deprecatedFlags.every(Boolean)
-      const anyDeprecated = deprecatedFlags.some(Boolean)
       const noneJava8 = group.every((g) => !g.java8)
       const onlyProtected = group.every((g) => g.protected)
       const since = group.find((g) => g.since)?.since
       const badges: string[] = []
       // protected 先说：它决定了「谁能调」，比版本信息更靠前
       if (onlyProtected) badges.push(' <span class="badge badge--warn">protected</span>')
+      // 只有整组状态一致时才打徽标；部分重载废弃/删除的情况在成员页正文中写明
       if (allRemoved) badges.push(' <span class="badge badge--removed">已删除</span>')
-      else if (anyRemoved) badges.push(' <span class="badge badge--removed">含已删除</span>')
-      if (!allRemoved) {
-        if (allDeprecated) badges.push(' <span class="badge badge--deprecated">已废弃</span>')
-        else if (anyDeprecated) badges.push(' <span class="badge badge--deprecated">含已废弃</span>')
-      }
+      else if (allDeprecated) badges.push(' <span class="badge badge--deprecated">已废弃</span>')
       if (noneJava8) {
         badges.push(` <span class="badge badge--warn">${since ? `Java ${since} 起` : 'Java 8 不可用'}</span>`)
       }

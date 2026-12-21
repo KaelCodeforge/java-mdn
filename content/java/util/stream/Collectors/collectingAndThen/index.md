@@ -5,11 +5,15 @@ compat: java.util.stream.Collectors#collectingAndThen
 
 # collectingAndThen()
 
-`Collectors` 的 **`collectingAndThen`** 把一个已有收集器适配为“收集完成后再做一次收尾变换”的收集器：先用 `downstream` 收集，再对它的最终结果应用 `finisher`，得到类型 `RR` 的结果。典型用法是把 `toList()` 收集到的列表包成不可变列表。
-
 ```java
 public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T, A, R> downstream, java.util.function.Function<R, RR> finisher)
 ```
+
+## 描述
+
+`Collectors` 的 **`collectingAndThen`** 把一个已有收集器适配为“收集完成后再做一次收尾变换”的收集器：先用 `downstream` 收集，再对它的最终结果应用 `finisher`，得到类型 `RR` 的结果。典型用法是把 `toList()` 收集到的列表包成不可变列表。
+
+中间累积类型与下游相同，都是 `A`；最终结果类型变成 `finisher` 的返回类型 `RR`。空流同样会先得到下游的初始结果，再应用 `finisher`，例如对 `toList()` 做收尾时输入为空列表。若下游带 `IDENTITY_FINISH` 特性，返回的收集器会去掉该特性，因为结果必须再经过 `finisher`。
 
 ## 参数
 
@@ -23,10 +27,6 @@ public static Collector<T, A, RR> collectingAndThen(java.util.stream.Collector<T
 ## 返回值
 
 返回 `Collector<T, A, RR>`，最终结果是 `finisher.apply(下游结果)`。
-
-- 中间累积类型与下游相同，都是 `A`；最终结果类型变成 `finisher` 的返回类型 `RR`。
-- 空流同样会先得到下游的初始结果，再应用 `finisher`，例如对 `toList()` 做收尾时输入为空列表。
-- 若下游带 `IDENTITY_FINISH` 特性，返回的收集器会去掉该特性，因为结果必须再经过 `finisher`。
 
 ## 异常
 

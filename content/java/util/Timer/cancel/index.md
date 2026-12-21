@@ -5,11 +5,13 @@ compat: java.util.Timer#cancel
 
 # cancel()
 
-`cancel` 终止这个定时器，并丢弃所有当前已安排的任务；正在执行的任务不受影响。
-
 ```java
 public void cancel()
 ```
+
+## 描述
+
+`cancel` 终止这个定时器，并丢弃所有当前已安排的任务；正在执行的任务不受影响。
 
 定时器一旦终止，其执行线程会优雅终止，之后不能再向它安排任务（会抛 `IllegalStateException`）。如果从本定时器调用、正在执行的任务的 `run` 方法内部调用 `cancel`，可以绝对保证当前这次任务执行是该定时器执行的最后一次任务。
 

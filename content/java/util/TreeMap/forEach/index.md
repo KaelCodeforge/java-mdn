@@ -5,11 +5,13 @@ compat: java.util.TreeMap#forEach
 
 # forEach()
 
-`TreeMap` 的 **`forEach`** 对映射中的每个条目执行给定操作，直到所有条目都处理完或操作抛出异常为止；`TreeMap` 按条目集的迭代顺序执行，也就是**按键升序**。操作抛出的异常会传给调用方。
-
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
+
+## 描述
+
+`TreeMap` 的 **`forEach`** 对映射中的每个条目执行给定操作，直到所有条目都处理完或操作抛出异常为止；`TreeMap` 按条目集的迭代顺序执行，也就是**按键升序**。操作抛出的异常会传给调用方。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#retainAll
 
 # retainAll()
 
-只保留本集合中**也包含在指定集合里**的元素，其余全部删除。`AbstractCollection` 的默认实现遍历本集合，对迭代器返回的每个元素检查它是否在参数集合中，若不在则调用迭代器的 `remove` 方法删除。
-
 ```java
 public boolean retainAll(java.util.Collection<?> collection)
 ```
+
+## 描述
+
+只保留本集合中**也包含在指定集合里**的元素，其余全部删除。`AbstractCollection` 的默认实现遍历本集合，对迭代器返回的每个元素检查它是否在参数集合中，若不在则调用迭代器的 `remove` 方法删除。
 
 调用返回后，本集合只包含同时属于参数集合的元素。实现上会先调用 `Objects.requireNonNull(collection)`，所以参数为 `null` 时即使本集合为空也会立刻抛 `NullPointerException`。
 

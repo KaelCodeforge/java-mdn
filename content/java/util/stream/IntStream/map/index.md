@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#map
 
 # map()
 
-`IntStream` 的 **`map(IntUnaryOperator)`** 把每个 `int` 元素经给定函数映射成另一个 `int`，返回结果流。它是**无状态的中间操作**：一个元素进、一个元素出，元素个数不变。
-
 ```java
 public abstract IntStream map(java.util.function.IntUnaryOperator mapper)
 ```
+
+## 描述
+
+`IntStream` 的 **`map(IntUnaryOperator)`** 把每个 `int` 元素经给定函数映射成另一个 `int`，返回结果流。它是**无状态的中间操作**：一个元素进、一个元素出，元素个数不变。
+
+`map` 的输出仍是 `int` 流；要转换成别的元素类型，用 `mapToLong`、`mapToDouble` 或 `mapToObj`。
 
 ## 参数
 
@@ -21,10 +25,6 @@ public abstract IntStream map(java.util.function.IntUnaryOperator mapper)
 ## 返回值
 
 返回应用 `mapper` 之后的新 `IntStream`。它是延迟执行的中间操作，调用时不计算任何元素，链路里允许出现多次 `map`。
-
-## 说明
-
-`map` 的输出仍是 `int` 流；要转换成别的元素类型，用 `mapToLong`、`mapToDouble` 或 `mapToObj`。
 
 ## 示例
 

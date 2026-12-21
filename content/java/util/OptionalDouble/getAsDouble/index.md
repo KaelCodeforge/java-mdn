@@ -5,17 +5,19 @@ compat: java.util.OptionalDouble#getAsDouble
 
 # getAsDouble()
 
-`OptionalDouble` 的 **`getAsDouble`** 取出实例里保存的 `double` 值；如果它是空实例，则抛 `NoSuchElementException`。
-
 ```java
 public double getAsDouble()
 ```
 
+## 描述
+
+`OptionalDouble` 的 **`getAsDouble`** 取出实例里保存的 `double` 值；如果它是空实例，则抛 `NoSuchElementException`。
+
+调用前不确定是否为空时，先用 `isPresent()` 判断，或者改用 `orElse` 给默认值、用 `orElseThrow` 抛出自定义的异常。
+
 ## 返回值
 
 有值时返回实例持有的 `double` 值（基本类型，不经过 `Double` 装箱）。空实例不返回值，而是抛出 `NoSuchElementException`。
-
-调用前不确定是否为空时，先用 `isPresent()` 判断，或者改用 `orElse` 给默认值、用 `orElseThrow` 抛出自定义的异常。
 
 ## 异常
 

@@ -5,12 +5,14 @@ compat: java.util.Collections#sort
 
 # sort()
 
-`Collections.sort` 把指定的列表**就地**按顺序排好：单参数重载按元素的自然顺序（`Comparable`）升序排列，双参数重载按传入的 `Comparator` 排序，比较器传 `null` 时退回自然顺序。
-
 ```java
 public static void sort(java.util.List<T> list)
 public static void sort(java.util.List<T> list, java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Collections.sort` 把指定的列表**就地**按顺序排好：单参数重载按元素的自然顺序（`Comparable`）升序排列，双参数重载按传入的 `Comparator` 排序，比较器传 `null` 时退回自然顺序。
 
 列表里的所有元素都必须实现 `Comparable`（自然序重载）或能交给比较器比较，并且彼此**可互相比较**：任意两个元素 `e1`、`e2` 做比较时不能抛 `ClassCastException`。
 

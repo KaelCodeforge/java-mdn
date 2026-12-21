@@ -5,15 +5,19 @@ compat: java.util.stream.LongStream#empty
 
 # empty()
 
-返回一个空的顺序 `LongStream`。
-
 ```java
 public static LongStream empty()
 ```
 
+## 描述
+
+返回一个空的顺序 `LongStream`。
+
+没有参数，也不会抛异常。对空流做终结操作得到的都是中性结果：`count()` 为 `0`、`sum()` 为 `0`、`toArray()` 长度为 `0`、`average()` / `min()` / `max()` 返回空的可选值；`allMatch` 和 `noneMatch` 返回 `true`，`anyMatch` 返回 `false`。
+
 ## 返回值
 
-返回不含任何元素的顺序 `LongStream`。对空流做终结操作得到的都是中性结果：`count()` 为 `0`、`sum()` 为 `0`、`toArray()` 长度为 `0`、`average()` / `min()` / `max()` 返回空的可选值；`allMatch` 和 `noneMatch` 返回 `true`，`anyMatch` 返回 `false`。没有参数，也不会抛异常。
+返回不含任何元素的顺序 `LongStream`。
 
 ## 示例
 

@@ -5,14 +5,18 @@ compat: java.lang.Package#isSealed
 
 # isSealed()
 
-判断这个包是否**密封**（sealed）。密封包要求该包下的所有类都必须来自同一份代码源（同一个 jar 或同一个目录）：一旦包的清单里写了 `Sealed: true`，其他来源的同名包就不能再向这个包追加类。
-
 ```java
 public boolean isSealed()
 public boolean isSealed(java.net.URL url)
 ```
 
+## 描述
+
+判断这个包是否**密封**（sealed）。密封包要求该包下的所有类都必须来自同一份代码源（同一个 jar 或同一个目录）：一旦包的清单里写了 `Sealed: true`，其他来源的同名包就不能再向这个包追加类。
+
 无参重载只看这个包有没有密封源；带 `url` 的重载则判断它**是否针对指定的代码源地址密封**。密封信息同样来自类加载时读取的清单：没有清单或清单里没写 `Sealed: true` 的包一律不密封。
+
+带 `url` 重载的实现是以传入的 `url` 调用 `equals` 与密封源比较，所以传 `null` 会抛出 `NullPointerException`。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public boolean isSealed(java.net.URL url)
 ## 返回值
 
 - `isSealed()`：包已密封返回 `true`，否则返回 `false`。它等价于“密封源不为 `null`”。
-- `isSealed(URL url)`：当 `url` 等于该包的密封源时返回 `true`；包未密封，或 `url` 是另一个地址，都返回 `false`。注意实现里是以传入的 `url` 调用 `equals`，所以传 `null` 会抛出 `NullPointerException`。
+- `isSealed(URL url)`：当 `url` 等于该包的密封源时返回 `true`；包未密封，或 `url` 是另一个地址，都返回 `false`。
 
 ## 异常
 

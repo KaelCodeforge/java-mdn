@@ -5,11 +5,13 @@ compat: java.lang.Character#reverseBytes
 
 # reverseBytes()
 
-`Character` 的 **`reverseBytes`** 返回把指定 `char` 的两个字节顺序颠倒（等价于交换高低字节）后的值。
-
 ```java
 public static char reverseBytes(char character)
 ```
+
+## 描述
+
+`Character` 的 **`reverseBytes`** 返回把指定 `char` 的两个字节顺序颠倒（等价于交换高低字节）后的值。
 
 ## 参数
 
@@ -23,6 +25,15 @@ public static char reverseBytes(char character)
 返回 `char`：把参数的高 8 位与低 8 位互换的结果。再调用一次 `reverseBytes` 会还原成原值。不抛异常。
 
 ## 示例
+
+## 版本兼容性
+
+{{Compat java.lang.Character#reverseBytes}}
+
+## 参见
+
+- {{Jref java.lang.Character#toChars}} —— 字符与 UTF-16 表示之间的转换
+- [`Character`](../index.md) —— 这个类型的全部成员
 
 ## 示例
 
@@ -43,12 +54,3 @@ System.out.println("reverseBytes('\\u00FF') -> U+"
 // => reverseBytes('\u00FF') -> U+FF00
 ```
 <!-- /doctest -->
-
-## 版本兼容性
-
-{{Compat java.lang.Character#reverseBytes}}
-
-## 参见
-
-- {{Jref java.lang.Character#toChars}} —— 字符与 UTF-16 表示之间的转换
-- [`Character`](../index.md) —— 这个类型的全部成员

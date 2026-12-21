@@ -5,11 +5,13 @@ compat: java.util.Date#getMinutes
 
 # getMinutes()
 
-`Date` 的 **`getMinutes()`** 返回本日期在小时内的分钟数，按**本地时区**解释。返回值在 `0` 到 `59` 之间。
-
 ```java
 public int getMinutes()
 ```
+
+## 描述
+
+`Date` 的 **`getMinutes()`** 返回本日期在小时内的分钟数，按**本地时区**解释。返回值在 `0` 到 `59` 之间。
 
 该方法已废弃，官方建议改用 `Calendar.get(Calendar.MINUTE)`。
 

@@ -5,11 +5,13 @@ compat: java.util.TreeMap#remove
 
 # remove()
 
-`TreeMap` 的 **`remove(Object key)`** 从这个 `TreeMap` 中删除指定键的映射（如果存在），并返回该键之前关联的值。键不存在时什么都不改，返回 `null`。
-
 ```java
 public V remove(Object key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`remove(Object key)`** 从这个 `TreeMap` 中删除指定键的映射（如果存在），并返回该键之前关联的值。键不存在时什么都不改，返回 `null`。
 
 ## 参数
 

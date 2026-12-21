@@ -5,12 +5,21 @@ compat: java.util.NavigableMap#subMap
 
 # subMap()
 
-`NavigableMap` 的 **`subMap`** 返回键落在 `fromKey` 与 `toKey` 之间（两端是否包含可指定）的范围视图。
-
 ```java
 public abstract SortedMap<K, V> subMap(K fromKey, K toKey)
 public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)
 ```
+
+## 描述
+
+`NavigableMap` 的 **`subMap`** 返回键落在 `fromKey` 与 `toKey` 之间（两端是否包含可指定）的范围视图。
+
+- `subMap(K fromKey, K toKey)`：等价于 `subMap(fromKey, true, toKey, false)`（下界包含、上界不包含），返回类型为 `SortedMap<K, V>`。
+- `subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive)`：返回类型为 `NavigableMap<K, V>`，端点开闭由参数决定。
+
+如果 `fromKey` 与 `toKey` 相等，返回的 map 为空，除非 `fromInclusive` 和 `toInclusive` 同时为 `true`（此时只包含该键这一个映射）。
+
+返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`；在受限视图上再构造端点越界的子范围也会抛 `IllegalArgumentException`。
 
 ## 参数
 
@@ -24,13 +33,10 @@ public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K to
 <dt><code>toInclusive</code></dt>
 <dd><code>true</code> 时上界 <code>toKey</code> 本身包含在视图内；<code>false</code> 时视图只包含严格小于 <code>toKey</code> 的键。</dd>
 </dl>
+
 ## 返回值
 
-返回键位于 `[fromKey, toKey]` 区间（端点开闭由参数决定）的 `NavigableMap<K, V>` 视图。两参数版本 `subMap(fromKey, toKey)` 等价于 `subMap(fromKey, true, toKey, false)`（下界包含、上界不包含），返回类型为 `SortedMap<K, V>`。
-
-如果 `fromKey` 与 `toKey` 相等，返回的 map 为空，除非 `fromInclusive` 和 `toInclusive` 同时为 `true`（此时只包含该键这一个映射）。
-
-返回的视图**由原 map 支撑**，对视图的修改会反映到原 map，反之亦然；视图支持原 map 支持的全部可选操作，但试图插入范围外的键会抛 `IllegalArgumentException`；在受限视图上再构造端点越界的子范围也会抛 `IllegalArgumentException`。
+返回键位于 `[fromKey, toKey]` 区间（端点开闭由参数决定）的视图：两参数重载返回 `SortedMap<K, V>`，四参数重载返回 `NavigableMap<K, V>`。
 
 ## 异常
 
@@ -39,6 +45,7 @@ public abstract NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K to
 | `fromKey` 与 `toKey` 无法用 map 的比较器（或自然顺序）互相比较 | `ClassCastException` |
 | `fromKey` 或 `toKey` 为 `null`，且该 map 不允许 `null` 键 | `NullPointerException` |
 | `fromKey` 大于 `toKey`；或 map 本身已有受限范围，而 `fromKey` 或 `toKey` 落在范围之外 | `IllegalArgumentException` |
+
 ## 示例
 
 <!-- doctest java/util/NavigableMap/NavigableMapJob059.java#subMap -->

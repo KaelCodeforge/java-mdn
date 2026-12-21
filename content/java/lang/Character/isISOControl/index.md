@@ -5,12 +5,14 @@ compat: java.lang.Character#isISOControl
 
 # isISOControl()
 
-判断指定字符是否是 ISO 控制字符。一个字符的码值落在 `\u0000` 到 `\u001F` 或 `\u007F` 到 `\u009F` 范围内时，就被认为是 ISO 控制字符。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
-
 ```java
 public static boolean isISOControl(char character)
 public static boolean isISOControl(int codePoint)
 ```
+
+## 描述
+
+判断指定字符是否是 ISO 控制字符。一个字符的码值落在 `\u0000` 到 `\u001F` 或 `\u007F` 到 `\u009F` 范围内时，就被认为是 ISO 控制字符。`char` 重载无法处理增补字符，要支持全部 Unicode 字符，用 `int` 重载。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#cast
 
 # cast()
 
-`Class` 的 **`cast(Object)`** 方法把对象转换为当前 `Class` 对象所表示的类或接口。转换成功返回原对象本身，失败抛出 `ClassCastException`。
-
 ```java
 public T cast(Object object)
 ```
+
+## 描述
+
+`Class` 的 **`cast(Object)`** 方法把对象转换为当前 `Class` 对象所表示的类或接口。转换成功返回原对象本身，失败抛出 `ClassCastException`。
 
 ## 参数
 

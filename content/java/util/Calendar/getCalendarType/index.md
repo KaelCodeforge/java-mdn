@@ -5,11 +5,13 @@ compat: java.util.Calendar#getCalendarType
 
 # getCalendarType()
 
-返回本 `Calendar` 的日历类型。日历类型由 Unicode 地区数据标记语言（LDML）规范定义，例如公历为 `"gregory"`、佛历为 `"buddhist"`。默认实现返回本实例的类名；凡是实现了 LDML 定义的日历系统的子类，都应覆写本方法返回对应的日历类型。
-
 ```java
 public String getCalendarType()
 ```
+
+## 描述
+
+返回本 `Calendar` 的日历类型。日历类型由 Unicode 地区数据标记语言（LDML）规范定义，例如公历为 `"gregory"`、佛历为 `"buddhist"`。默认实现返回本实例的类名；凡是实现了 LDML 定义的日历系统的子类，都应覆写本方法返回对应的日历类型。
 
 ## 返回值
 

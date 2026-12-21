@@ -5,11 +5,13 @@ compat: java.util.BitSet#length
 
 # length()
 
-`BitSet` 的 **`length`** 返回这个位集的"逻辑大小"：最高置位下标加一。位集中没有任何置位时返回 0。
-
 ```java
 public int length()
 ```
+
+## 描述
+
+`BitSet` 的 **`length`** 返回这个位集的"逻辑大小"：最高置位下标加一。位集中没有任何置位时返回 0。
 
 `length()` 关心的是**最高的那个 `true` 位在哪里**，与实现当前分配了多少空间无关；`size()` 才反映实际分配的空间大小，所以 `length()` 通常小于或等于 `size()`。清除最高位之后，`length()` 会回落到新的最高置位下标加一。
 

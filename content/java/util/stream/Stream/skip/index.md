@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#skip
 
 # skip()
 
-`Stream` 的 **`skip`** 跳过流开头的 `n` 个元素，返回由剩余元素组成的流。它常用来分页：跳过前几页的元素，再 `limit` 取一页。
-
 ```java
 public abstract Stream<T> skip(long count)
 ```
+
+## 描述
+
+`Stream` 的 **`skip`** 跳过流开头的 `n` 个元素，返回由剩余元素组成的流。它常用来分页：跳过前几页的元素，再 `limit` 取一页。
 
 这是**有状态的中间操作**（还带短路性质）：它需要记住已经丢掉了多少个元素；如果流中元素不足 `n` 个，跳完后没有任何元素，结果就是空流。`n` 为 0 时所有元素原样通过。
 

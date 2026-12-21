@@ -5,11 +5,13 @@ compat: java.lang.Double#isFinite
 
 # isFinite()
 
-`Double.isFinite(double)` 是一个静态判定方法：参数是**有限**的浮点值时返回 `true`，`NaN` 和正负无穷都返回 `false`。需要把「正常数值」与「`NaN` / 无穷」分开处理时用它，比排除法（`!isNaN(d) && !isInfinite(d)`）更直接。
-
 ```java
 public static boolean isFinite(double value)
 ```
+
+## 描述
+
+`Double.isFinite(double)` 是一个静态判定方法：参数是**有限**的浮点值时返回 `true`，`NaN` 和正负无穷都返回 `false`。需要把「正常数值」与「`NaN` / 无穷」分开处理时用它，比排除法（`!isNaN(d) && !isInfinite(d)`）更直接。
 
 浮点运算不会因为溢出或除以零抛异常，而是产生 `Infinity`、`-Infinity` 或 `NaN`。校验计算结果是否可用时，`isFinite` 一次就能把这三类非有限值全部排除；`0.0`、`-0.0` 以及非规格化数都算有限值。
 

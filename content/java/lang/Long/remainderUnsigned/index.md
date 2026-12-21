@@ -5,13 +5,17 @@ compat: java.lang.Long#remainderUnsigned
 
 # remainderUnsigned()
 
-把两个参数都当作无符号数，返回第一个参数除以第二个参数的余数。它不是 `dividend % divisor`：后者按有符号数运算，这一条把两个操作数以及结果的 64 位模式都解释成无符号值。
-
 ```java
 public static long remainderUnsigned(long dividend, long divisor)
 ```
 
+## 描述
+
+把两个参数都当作无符号数，返回第一个参数除以第二个参数的余数。它不是 `dividend % divisor`：后者按有符号数运算，这一条把两个操作数以及结果的 64 位模式都解释成无符号值。
+
 补码运算里加法、减法、乘法在有符号和无符号解释下位模式完全相同，所以没有单独的 `addUnsigned` 之类的方法；除法和取余不同，才需要这一对无符号方法（另一个是 `divideUnsigned`）。
+
+典型的差别：`-1L % 10L` 得到 `-1`，而 `remainderUnsigned(-1L, 10L)` 把 `-1L` 看作 18446744073709551615，得到 `5`。余数大于 `Long.MAX_VALUE` 时，返回的 `long` 在有符号视图下是负数；打印成无符号文本用 `Long.toUnsignedString`。
 
 ## 参数
 
@@ -24,9 +28,7 @@ public static long remainderUnsigned(long dividend, long divisor)
 
 ## 返回值
 
-返回无符号意义下 `dividend` 除以 `divisor` 的余数的 `long` 位模式。余数小于无符号除数，但当它大于 `Long.MAX_VALUE` 时，返回的 `long` 在有符号视图下是负数；打印成无符号文本用 `Long.toUnsignedString`。
-
-典型的差别：`-1L % 10L` 得到 `-1`，而 `remainderUnsigned(-1L, 10L)` 把 `-1L` 看作 18446744073709551615，得到 `5`。
+返回无符号意义下 `dividend` 除以 `divisor` 的余数的 `long` 位模式。余数小于无符号除数，但当它大于 `Long.MAX_VALUE` 时，返回的 `long` 在有符号视图下是负数。
 
 ## 异常
 

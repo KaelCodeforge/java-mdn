@@ -5,15 +5,19 @@ compat: java.util.stream.IntStream#sum
 
 # sum()
 
-`IntStream` 的 **`sum()`** 求流中所有元素的和。它是规约的特例，等价于 `reduce(0, Integer::sum)`，属于**终端操作**。
-
 ```java
 public abstract int sum()
 ```
 
+## 描述
+
+`IntStream` 的 **`sum()`** 求流中所有元素的和。它是规约的特例，等价于 `reduce(0, Integer::sum)`，属于**终端操作**。
+
+需要更大范围时先用 `mapToLong` 转成 `LongStream` 再求和。
+
 ## 返回值
 
-返回 `int` 类型的元素总和。空流返回 `0`。累加按 `int` 的 32 位补码运算进行，溢出时**直接回绕**（例如 `Integer.MAX_VALUE` 再加 1 得到 `Integer.MIN_VALUE`），不会抛 `ArithmeticException`。需要更大范围时先用 `mapToLong` 转成 `LongStream` 再求和。
+返回 `int` 类型的元素总和。空流返回 `0`。累加按 `int` 的 32 位补码运算进行，溢出时**直接回绕**（例如 `Integer.MAX_VALUE` 再加 1 得到 `Integer.MIN_VALUE`），不会抛 `ArithmeticException`。
 
 ## 示例
 

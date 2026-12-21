@@ -5,11 +5,13 @@ compat: java.util.Optional#orElseGet
 
 # orElseGet()
 
-`Optional` 的 **`orElseGet`** 在有值时返回其中的值，没有值时调用给定的 `Supplier` 并返回其结果。
-
 ```java
 public T orElseGet(java.util.function.Supplier<? extends T> other)
 ```
+
+## 描述
+
+`Optional` 的 **`orElseGet`** 在有值时返回其中的值，没有值时调用给定的 `Supplier` 并返回其结果。
 
 与 `orElse` 的区别是 `other` 是延迟求值的：只有 `Optional` 为空时才调用 `other.get()`；有值时 `Supplier` 根本不会被调用（因此此时即使传 `null` 也不会抛异常）。`other` 的返回结果可以就是 `null`。
 

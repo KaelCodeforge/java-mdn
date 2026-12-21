@@ -5,11 +5,13 @@ compat: java.util.stream.BaseStream#spliterator
 
 # spliterator()
 
-`BaseStream` 的 **`spliterator()`** 返回一个遍历这条流元素的 `Spliterator`（可切分遍历器）。与 `iterator()` 一样，这是一项**终结操作**：调用后流被消费，不能再执行其他操作。
-
 ```java
 public abstract Spliterator<T> spliterator()
 ```
+
+## 描述
+
+`BaseStream` 的 **`spliterator()`** 返回一个遍历这条流元素的 `Spliterator`（可切分遍历器）。与 `iterator()` 一样，这是一项**终结操作**：调用后流被消费，不能再执行其他操作。
 
 `Spliterator` 是流并行执行的底层基础：它能把元素序列切成多段（`trySplit()`），并报告自身特征（如 `SIZED`、`ORDERED`、`DISTINCT`）。流框架内部用它驱动并行管道；对普通调用者而言，常见用法是用 `forEachRemaining` 一次性消费，或把它交给只接受 `Spliterator` 的 API。
 

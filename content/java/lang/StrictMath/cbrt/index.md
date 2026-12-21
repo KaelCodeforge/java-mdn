@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#cbrt
 
 # cbrt()
 
-`StrictMath.cbrt` 返回一个 `double` 值的立方根。
-
 ```java
 public static double cbrt(double value)
 ```
+
+## 描述
+
+`StrictMath.cbrt` 返回一个 `double` 值的立方根。
 
 与平方根 {{Jref java.lang.StrictMath#sqrt}} 只接受非负数不同，立方根对所有实数都有定义：对正的有限值 `x`，`cbrt(-x) == -cbrt(x)`。
 

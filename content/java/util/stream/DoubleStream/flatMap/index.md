@@ -5,11 +5,15 @@ compat: java.util.stream.DoubleStream#flatMap
 
 # flatMap()
 
-`flatMap` 返回一个流，其内容是用给定映射函数对每个元素求值，并把每个元素替换成所得映射流的内容。每个映射流在其内容被放入结果流之后会被关闭；如果映射函数对某个元素返回 `null`，则用空流代替。这是一个中间操作。
-
 ```java
 public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream> mapper)
 ```
+
+## 描述
+
+`flatMap` 返回一个流，其内容是用给定映射函数对每个元素求值，并把每个元素替换成所得映射流的内容。每个映射流在其内容被放入结果流之后会被关闭；如果映射函数对某个元素返回 `null`，则用空流代替。这是一个中间操作。
+
+它适合把「一个元素变成零个或多个元素」的变换串接起来；如果是一对一映射，用 `map` 即可。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends
 ## 返回值
 
 返回一个新的 `DoubleStream`，包含把每个元素展开后得到的全部值，按原元素顺序依次拼接。映射结果为空流或 `null` 的元素不会贡献任何元素。
-
-它适合把「一个元素变成零个或多个元素」的变换串接起来；如果是一对一映射，用 `map` 即可。
 
 ## 示例
 

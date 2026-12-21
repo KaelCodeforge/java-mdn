@@ -5,15 +5,19 @@ compat: java.util.Scanner#next
 
 # next()
 
-`Scanner` 的 **`next`** 查找并返回扫描器输入中的下一个完整 token。完整 token 的前后都由匹配分隔符模式的输入包围。
-
 ```java
 public String next()
 public String next(java.util.regex.Pattern pattern)
 public String next(String pattern)
 ```
 
+## 描述
+
+`Scanner` 的 **`next`** 查找并返回扫描器输入中的下一个完整 token。完整 token 的前后都由匹配分隔符模式的输入包围。
+
 无参版本读取下一个 token；即使之前调用 `hasNext` 返回了 `true`，本方法仍可能阻塞等待输入。带模式的重载只返回匹配指定模式的 token，匹配成功时扫描器前进到匹配到的输入之后；传入字符串的重载等价于 `next(Pattern.compile(pattern))`。调用前会先跳过匹配分隔符模式的输入。
+
+没有可用 token 时抛 `NoSuchElementException`；带模式时如果下一个 token 不匹配模式，会抛 `InputMismatchException`，且扫描器不前进。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public String next(String pattern)
 
 ## 返回值
 
-返回下一个 token，类型为 `String`。无参版本返回跳过分隔符后的下一个完整 token；带模式版本在下一个 token 匹配指定模式时返回该 token 并向前推进。没有可用 token 时抛 `NoSuchElementException`；带模式时如果下一个 token 不匹配模式，会抛 `InputMismatchException` 且不前进。
+返回下一个 token，类型为 `String`。无参版本返回跳过分隔符后的下一个完整 token；带模式版本在下一个 token 匹配指定模式时返回该 token。
 
 ## 异常
 

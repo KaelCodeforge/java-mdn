@@ -5,14 +5,18 @@ compat: java.util.SplittableRandom#doubles
 
 # doubles()
 
-`SplittableRandom` 的 **`doubles()`** 返回由本生成器（和/或由此拆分出的生成器）产生的伪随机 `double` 值流：无参形式无限流，各值在 `[0.0, 1.0)` 内；带 `origin`/`bound` 的形式限定在 `[origin, bound)` 内；带 `streamSize` 的形式只产生指定数量的值。
-
 ```java
 public DoubleStream doubles()
 public DoubleStream doubles(double randomNumberOrigin, double randomNumberBound)
 public DoubleStream doubles(long streamSize)
 public DoubleStream doubles(long streamSize, double randomNumberOrigin, double randomNumberBound)
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`doubles()`** 返回由本生成器（和/或由此拆分出的生成器）产生的伪随机 `double` 值流：无参形式无限流，各值在 `[0.0, 1.0)` 内；带 `origin`/`bound` 的形式限定在 `[origin, bound)` 内；带 `streamSize` 的形式只产生指定数量的值。
+
+在流的 `parallel()` 模式下，流的各个分段会从本生成器或其拆分出的生成器取值。
 
 ## 参数
 
@@ -34,7 +38,7 @@ public DoubleStream doubles(long streamSize, double randomNumberOrigin, double r
 - `doubles(double randomNumberOrigin, double randomNumberBound)`：一个实际上无限的流，每个值满足 `randomNumberOrigin <= v < randomNumberBound`。
 - `doubles(long streamSize, double randomNumberOrigin, double randomNumberBound)`：产生 `streamSize` 个满足上述范围约束的值。
 
-在流的 `parallel()` 模式下，流的各个分段会从本生成器或其拆分出的生成器取值。`streamSize` 为 0 时得到空流。
+`streamSize` 为 0 时得到空流。
 
 ## 异常
 

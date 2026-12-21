@@ -5,11 +5,13 @@ compat: java.util.Calendar#FRIDAY
 
 # FRIDAY
 
-`Calendar.DAY_OF_WEEK` 字段的取值，表示星期五，值为 `6`。
-
 ```java
 public static final int FRIDAY
 ```
+
+## 描述
+
+`Calendar.DAY_OF_WEEK` 字段的取值，表示星期五，值为 `6`。
 
 ## 字段值
 

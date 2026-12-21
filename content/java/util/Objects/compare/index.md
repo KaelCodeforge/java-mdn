@@ -5,13 +5,17 @@ compat: java.util.Objects#compare
 
 # compare()
 
-`Objects` 的 **`compare`** 用给定比较器比较两个对象，一个方法搞定「比较器复用 + `null` 检查」。
-
 ```java
 public static int compare(T value, T other, java.util.Comparator<? super T> comparator)
 ```
 
+## 描述
+
+`Objects` 的 **`compare`** 用给定比较器比较两个对象，一个方法搞定「比较器复用 + `null` 检查」。
+
 它就是 `comparator.compare(value, other)` 的包装，唯一多做的事是：**两个参数是同一个引用时直接返回 0**，连比较器都不调。这也是它叫「空指针安全」的地方——`null` 和 `null` 相比得 `0`，不会崩；但一边有值一边是 `null` 时，崩不崩取决于你给的比较器。
+
+**返回 `0` 不代表 `equals` 为 `true`**——比较器可以只比某个字段，两个不同对象完全可能比较结果为 0。
 
 ## 参数
 
@@ -33,8 +37,6 @@ public static int compare(T value, T other, java.util.Comparator<? super T> comp
 | 负数 | `value` 排在 `other` 前面 |
 | `0` | 二者相等（按比较器的标准） |
 | 正数 | `value` 排在 `other` 后面 |
-
-**返回 `0` 不代表 `equals` 为 `true`**——比较器可以只比某个字段，两个不同对象完全可能比较结果为 0。
 
 ## 异常
 

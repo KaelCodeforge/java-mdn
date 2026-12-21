@@ -5,11 +5,13 @@ compat: java.util.Scanner#hasNextLine
 
 # hasNextLine()
 
-`Scanner` 的 **`hasNextLine`** 判断输入中是否还有下一行。
-
 ```java
 public boolean hasNextLine()
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextLine`** 判断输入中是否还有下一行。
 
 这个方法可能会阻塞等待输入；它**不会前进**越过任何输入，因此连续多次调用会得到相同的结果，直到真正读取这一行。
 

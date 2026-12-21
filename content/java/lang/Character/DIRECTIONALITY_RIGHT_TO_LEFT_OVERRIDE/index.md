@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_RIGHT_TO_LEFT_OVERRIDE
 
 # DIRECTIONALITY_RIGHT_TO_LEFT_OVERRIDE
 
-Unicode 双向类别 `RLO`（Right-to-Left Override，从右到左覆盖）的常量，属于强类型（Strong）。格式控制字符 U+202E RIGHT-TO-LEFT OVERRIDE 的双向类别就是 `RLO`，它会强制其后的字符按从右到左的方向显示，直到对应的 `PDF`（U+202C）结束。
-
 ```java
 public static final byte DIRECTIONALITY_RIGHT_TO_LEFT_OVERRIDE
 ```
+
+## 描述
+
+Unicode 双向类别 `RLO`（Right-to-Left Override，从右到左覆盖）的常量，属于强类型（Strong）。格式控制字符 U+202E RIGHT-TO-LEFT OVERRIDE 的双向类别就是 `RLO`，它会强制其后的字符按从右到左的方向显示，直到对应的 `PDF`（U+202C）结束。
 
 ## 字段值
 

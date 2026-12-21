@@ -5,11 +5,13 @@ compat: java.util.Vector#elementCount
 
 # elementCount
 
-`elementCount` 是 `Vector` 的 `protected` 字段：记录这个 `Vector` 对象中有效元素的个数。
-
 ```java
 protected int elementCount
 ```
+
+## 描述
+
+`elementCount` 是 `Vector` 的 `protected` 字段：记录这个 `Vector` 对象中有效元素的个数。
 
 `elementData[0]` 到 `elementData[elementCount - 1]` 是实际存放的元素，之后的槽位都是 `null`。它和公开的 `size()` 是同一个值；字段是 `protected` 的，只能在 `Vector` 的子类里直接访问。
 

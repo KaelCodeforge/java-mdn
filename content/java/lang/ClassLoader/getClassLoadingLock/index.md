@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getClassLoadingLock
 
 # getClassLoadingLock()
 
-`ClassLoader` 的 **`getClassLoadingLock`** 返回类加载操作所用的锁对象，供 `loadClass` 在加载过程中同步使用。
-
 ```java
 protected Object getClassLoadingLock(String className)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getClassLoadingLock`** 返回类加载操作所用的锁对象，供 `loadClass` 在加载过程中同步使用。
 
 为了向后兼容，默认实现的行为是：
 

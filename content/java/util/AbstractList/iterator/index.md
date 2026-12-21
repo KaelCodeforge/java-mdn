@@ -5,11 +5,13 @@ compat: java.util.AbstractList#iterator
 
 # iterator()
 
-`iterator()` 按列表顺序返回遍历元素的迭代器。`AbstractList` 的默认实现返回一个简单的 `Iterator`，它依赖底层列表的 `size()`、`get(int)` 和 `remove(int)` 方法。这意味着子类只要实现 `get` 和 `size` 就自动拥有可用的迭代器；迭代器的 `remove()` 会调用列表的 `remove(int)`，若子类没有重写 `remove(int)`，调用 `remove()` 会抛 `UnsupportedOperationException`。
-
 ```java
 public Iterator<E> iterator()
 ```
+
+## 描述
+
+`iterator()` 按列表顺序返回遍历元素的迭代器。`AbstractList` 的默认实现返回一个简单的 `Iterator`，它依赖底层列表的 `size()`、`get(int)` 和 `remove(int)` 方法。这意味着子类只要实现 `get` 和 `size` 就自动拥有可用的迭代器；迭代器的 `remove()` 会调用列表的 `remove(int)`，若子类没有重写 `remove(int)`，调用 `remove()` 会抛 `UnsupportedOperationException`。
 
 迭代器会在创建时记下 `modCount` 的值，若遍历过程中列表被结构性修改导致 `modCount` 变化，`next` 或 `remove` 会抛 `ConcurrentModificationException`，即 fail-fast 行为。在调用 `next()` 之前（或连续两次）调用 `remove()` 会抛 `IllegalStateException`。
 

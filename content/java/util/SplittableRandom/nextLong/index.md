@@ -5,13 +5,15 @@ compat: java.util.SplittableRandom#nextLong
 
 # nextLong()
 
-`SplittableRandom` 的 **`nextLong()`** 返回一个伪随机的 `long` 值：无参形式可以是任意 `long`，单参数形式在 `[0, bound)` 内，双参数形式在 `[origin, bound)` 内。
-
 ```java
 public long nextLong()
 public long nextLong(long bound)
 public long nextLong(long origin, long bound)
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`nextLong()`** 返回一个伪随机的 `long` 值：无参形式可以是任意 `long`，单参数形式在 `[0, bound)` 内，双参数形式在 `[origin, bound)` 内。
 
 ## 参数
 

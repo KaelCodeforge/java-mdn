@@ -5,11 +5,13 @@ compat: java.lang.System#setProperties
 
 # setProperties()
 
-`System` 的 **`setProperties`** 把整个系统属性表替换成传入的 `Properties` 对象。替换之后，`getProperty` 等方法读到的就是这张新表；传入 `null` 则会丢弃当前属性表，并按默认值重新初始化一套系统属性。
-
 ```java
 public static void setProperties(java.util.Properties properties)
 ```
+
+## 描述
+
+`System` 的 **`setProperties`** 把整个系统属性表替换成传入的 `Properties` 对象。替换之后，`getProperty` 等方法读到的就是这张新表；传入 `null` 则会丢弃当前属性表，并按默认值重新初始化一套系统属性。
 
 它会替换**整张表**，而不是合并：新表里没有的键（比如 `java.version`）读出来就是 `null`。所以调用前最好先保存 `System.getProperties()` 返回的旧表，用完再传回去恢复。如果安装了安全管理器，会先无参调用其 `checkPropertiesAccess` 检查权限。
 

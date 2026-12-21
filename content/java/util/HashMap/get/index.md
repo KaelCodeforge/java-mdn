@@ -5,11 +5,13 @@ compat: java.util.HashMap#get
 
 # get()
 
-`HashMap` 的 **`get`** 返回指定键所映射的值；如果这个 map 中不包含该键的映射，则返回 `null`。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+`HashMap` 的 **`get`** 返回指定键所映射的值；如果这个 map 中不包含该键的映射，则返回 `null`。
 
 更形式化地说，如果 map 中存在一个从键 `k` 到值 `v` 的映射，满足 `key == null ? k == null : key.equals(k)`，那么本方法返回 `v`，否则返回 `null`（这样的映射至多只有一个）。
 

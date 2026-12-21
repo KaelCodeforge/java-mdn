@@ -5,11 +5,13 @@ compat: java.lang.Character#TYPE
 
 # TYPE
 
-`Character` 的 **`TYPE`** 常量是表示基本类型 `char` 的 `Class<Character>` 对象，等同于 `char.class`。
-
 ```java
 public static final Class<Character> TYPE
 ```
+
+## 描述
+
+`Character` 的 **`TYPE`** 常量是表示基本类型 `char` 的 `Class<Character>` 对象，等同于 `char.class`。
 
 ## 字段值
 

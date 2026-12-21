@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_NONSPACING_MARK
 
 # DIRECTIONALITY_NONSPACING_MARK
 
-Unicode 双向类别 `NSM`（Nonspacing Mark，非间距标记）的常量，属于弱类型（Weak）。组合重音 U+0300 等不占间距的附加标记双向类别是 `NSM`，`Character.getDirectionality(char)` 对它们返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_NONSPACING_MARK
 ```
+
+## 描述
+
+Unicode 双向类别 `NSM`（Nonspacing Mark，非间距标记）的常量，属于弱类型（Weak）。组合重音 U+0300 等不占间距的附加标记双向类别是 `NSM`，`Character.getDirectionality(char)` 对它们返回这个值。
 
 ## 字段值
 

@@ -5,17 +5,19 @@ compat: java.lang.ModuleLayer#boot
 
 # boot()
 
-`ModuleLayer` 的 **`boot`** 方法返回 Java 虚拟机的**引导层**（boot layer）：虚拟机启动时创建的、至少包含 `java.base` 模块的模块层，它的父层是空层（{{Jref java.lang.ModuleLayer#empty}}）。
-
 ```java
 public static ModuleLayer boot()
 ```
 
+## 描述
+
+`ModuleLayer` 的 **`boot`** 方法返回 Java 虚拟机的**引导层**（boot layer）：虚拟机启动时创建的、至少包含 `java.base` 模块的模块层，它的父层是空层（{{Jref java.lang.ModuleLayer#empty}}）。
+
+引导层里的模块映射到引导类加载器和虚拟机内置的其他类加载器。创建新的模块层时，通常把引导层作为父层传入。
+
 ## 返回值
 
 返回引导层 `ModuleLayer`。每次调用都返回同一个对象，它包含 `java.base`，并且是虚拟机中唯一含有 `java.base` 的层；它的父层是空层。在虚拟机启动、引导层尚未完全初始化的短暂阶段，该方法可能返回 `null`。
-
-引导层里的模块映射到引导类加载器和虚拟机内置的其他类加载器。创建新的模块层时，通常把引导层作为父层传入。
 
 ## 示例
 

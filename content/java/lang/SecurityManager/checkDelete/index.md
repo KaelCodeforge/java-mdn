@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkDelete
 
 # checkDelete()
 
-`SecurityManager` 的 **`checkDelete(String file)`** 检查调用线程是否有权删除指定文件；没有权限时抛出 `SecurityException`。`File.delete` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `FilePermission(file, "delete")`。
-
 ```java
 public void checkDelete(String file)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkDelete(String file)`** 检查调用线程是否有权删除指定文件；没有权限时抛出 `SecurityException`。`File.delete` 会在当前安全管理器上调用它。默认实现调用 `checkPermission`，传入 `FilePermission(file, "delete")`。
 
 ## 参数
 

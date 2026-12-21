@@ -5,11 +5,15 @@ compat: java.util.function.LongUnaryOperator#andThen
 
 # andThen()
 
-返回一个组合运算符：先把输入交给当前运算符计算，再把结果交给 `after` 继续计算。
-
 ```java
 public LongUnaryOperator andThen(java.util.function.LongUnaryOperator after)
 ```
+
+## 描述
+
+返回一个组合运算符：先对输入应用当前运算符，再把结果交给传入的运算符 `after` 计算。对输入 `t`，组合运算符的结果等价于 `after.applyAsLong(applyAsLong(t))`：先算当前运算符，再算传入的 `after`。
+
+求值时任一运算符抛出的异常都会原样传给组合运算符的调用方；如果当前运算符抛了异常，`after` 不会被调用。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public LongUnaryOperator andThen(java.util.function.LongUnaryOperator after)
 
 ## 返回值
 
-返回一个**新的** `LongUnaryOperator`，当前运算符和 `after` 本身都不受影响。对输入 `t`，组合运算符的结果等价于 `after.applyAsLong(applyAsLong(t))`：先算当前运算符，再算 `after`。
-
-求值时任一运算符抛出的异常都会原样传给组合运算符的调用方；如果当前运算符抛了异常，`after` 不会被调用。
+返回一个**新的** `LongUnaryOperator`，当前运算符和 `after` 本身都不受影响。
 
 ## 异常
 

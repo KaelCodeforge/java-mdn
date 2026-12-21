@@ -5,24 +5,13 @@ compat: java.lang.String#replaceAll
 
 # replaceAll()
 
-`String` 的 **`replaceAll(String regex, String replacement)`** 方法把所有匹配**正则表达式** `regex` 的子串替换成 `replacement`，返回结果。两个参数都是正则语义：第一个按正则解释，第二个里的 `$1` 是组引用。
-
 ```java
 public String replaceAll(String regex, String replacement)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>regex</code></dt>
-<dd>正则表达式。不能为 <code>null</code>；语法错误抛 <code>PatternSyntaxException</code>。</dd>
-<dt><code>replacement</code></dt>
-<dd>替换文本，<b>也是正则语义</b>：<code>$1</code> 引用第 1 个捕获组，<code>\</code> 转义下一个字符。不能为 <code>null</code>。</dd>
-</dl>
-
-## 返回值
-
-替换后的字符串。没有任何匹配时返回**原对象本身**。正则语法错误抛 `PatternSyntaxException`；替换串里的组引用非法时抛 `IllegalArgumentException` 或 `IndexOutOfBoundsException`。
+`String` 的 **`replaceAll(String regex, String replacement)`** 方法把所有匹配**正则表达式** `regex` 的子串替换成 `replacement`，返回结果。两个参数都是正则语义：第一个按正则解释，第二个里的 `$1` 是组引用。
 
 **第一个坑是双反斜杠。** Java 字符串字面量里的 `\\` 是一个反斜杠，而正则里要写 `\.` 才能表示「字面的句号」。两层转义叠起来：源码里的 `"\\."` 是运行时的正则 `\.`（字面的句号），源码里的 `"\\\\"` 是运行时的正则 `\\`（字面的反斜杠）。
 
@@ -38,6 +27,19 @@ public String replaceAll(String regex, String replacement)
 **性能。** 每次调用都会 `Pattern.compile(regex)` 再匹配一次，没有任何缓存。循环里对同一模式反复替换时，先在循环外 `Pattern.compile` 一次、再用 `matcher(...).replaceAll(...)`，能省掉重复编译。（`String.split`、`String.matches` 也是同样情况。）
 
 **空匹配**的行为要留意：`x*` 能匹配空串，`"abc".replaceAll("x*", "-")` 得到 `-a-b-c-`，每个字符位置（含两端）各插一个。想在每行开头加前缀，用 `replaceAll("(?m)^", "> ")` 这类零宽匹配正是它的用途。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>regex</code></dt>
+<dd>正则表达式。不能为 <code>null</code>；语法错误抛 <code>PatternSyntaxException</code>。</dd>
+<dt><code>replacement</code></dt>
+<dd>替换文本，<b>也是正则语义</b>：<code>$1</code> 引用第 1 个捕获组，<code>\</code> 转义下一个字符。不能为 <code>null</code>。</dd>
+</dl>
+
+## 返回值
+
+替换后的字符串。没有任何匹配时返回**原对象本身**。正则语法错误抛 `PatternSyntaxException`；替换串里的组引用非法时抛 `IllegalArgumentException` 或 `IndexOutOfBoundsException`。
 
 ## 示例
 

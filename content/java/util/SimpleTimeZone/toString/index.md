@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#toString
 
 # toString()
 
-`SimpleTimeZone` 的 **`toString`** 返回这个时区的字符串表示，包含类名、时区 ID、原始偏移以及夏令时规则的各项参数。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`toString`** 返回这个时区的字符串表示，包含类名、时区 ID、原始偏移以及夏令时规则的各项参数。
 
 返回值的形如 `java.util.SimpleTimeZone[id=...,offset=...,dstSavings=...,useDaylight=...,startYear=...,startMode=...,startMonth=...,...]`，便于调试时一眼看到对象内部保存的全部规则字段；日志和界面展示请改用 `getID()` 等具体接口，不要解析这个字符串。
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#getInterfaces
 
 # getInterfaces()
 
-返回这个类或接口直接实现或继承的接口数组。
-
 ```java
 public Class<?>[] getInterfaces()
 ```
+
+## 描述
+
+返回这个类或接口直接实现或继承的接口数组。
 
 规则按 `Class` 代表的类型区分：
 

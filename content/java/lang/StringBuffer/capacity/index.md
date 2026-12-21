@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#capacity
 
 # capacity()
 
-`StringBuffer` 的 **`capacity`** 返回当前容量：在触发重新分配内部数组之前，还能容纳多少字符的存储空间。
-
 ```java
 public int capacity()
 ```
+
+## 描述
+
+`StringBuffer` 的 **`capacity`** 返回当前容量：在触发重新分配内部数组之前，还能容纳多少字符的存储空间。
 
 容量总是大于等于 `length()`。新建的无参缓冲容量是 16；用字符串初始化时容量是 `16` 加字符串长度。内部数组溢出时会自动扩容，新容量取「`minimumCapacity` 与旧容量两倍加 2 中的较大者」。
 

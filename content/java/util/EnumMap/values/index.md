@@ -5,11 +5,13 @@ compat: java.util.EnumMap#values
 
 # values()
 
-`EnumMap` 的 **`values`** 返回这张 map 中值的 `Collection` 视图，遵守 `Map.values` 的通用约定。
-
 ```java
 public Collection<V> values()
 ```
+
+## 描述
+
+`EnumMap` 的 **`values`** 返回这张 map 中值的 `Collection` 视图，遵守 `Map.values` 的通用约定。
 
 返回集合的迭代器按对应键的自然顺序（枚举常量声明的顺序）返回各个值，而不是按插入顺序。视图与 map 双向联动：从集合中删除某个值会删除第一个匹配的映射（按枚举顺序），清空集合等同于清空 map。同一个值可以出现在多个键上，集合也会包含重复元素。
 

@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#get
 
 # get()
 
-返回指定键映射到的值，或者当本 map 不包含该键的映射时返回 `null`。更形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射，使得 `key == null ? k == null : key.equals(k)`，则返回 `v`，否则返回 `null`（这样的映射最多只有一个）。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+返回指定键映射到的值，或者当本 map 不包含该键的映射时返回 `null`。更形式化地说：如果 map 中存在从键 `k` 到值 `v` 的映射，使得 `key == null ? k == null : key.equals(k)`，则返回 `v`，否则返回 `null`（这样的映射最多只有一个）。
 
 返回 `null` **不一定**表示 map 中没有该键的映射：也可能 map 显式地把该键映射到了 `null`。要区分这两种情况，可以配合 `containsKey` 判断。`WeakHashMap` 支持 `null` 键与 `null` 值。查找时会顺便清理已失效的弱引用条目；如果某个键已不再被强引用而被回收，它的映射会被当作不存在，`get` 返回 `null`。
 

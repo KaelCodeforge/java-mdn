@@ -5,11 +5,13 @@ compat: java.util.LinkedList#contains
 
 # contains()
 
-`LinkedList.contains` 判断链表是否包含指定元素。更正式地说：当且仅当链表中至少存在一个元素 `e` 满足 `(object == null ? e == null : object.equals(e))` 时返回 `true`。查找从头到尾线性扫描，比较用的是 `equals` 而不是 `==`，并正确处理 `null`。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+`LinkedList.contains` 判断链表是否包含指定元素。更正式地说：当且仅当链表中至少存在一个元素 `e` 满足 `(object == null ? e == null : object.equals(e))` 时返回 `true`。查找从头到尾线性扫描，比较用的是 `equals` 而不是 `==`，并正确处理 `null`。
 
 ## 参数
 

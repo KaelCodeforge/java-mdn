@@ -5,17 +5,21 @@ compat: java.lang.Thread#getContextClassLoader
 
 # getContextClassLoader()
 
-`Thread` 的实例方法 **`getContextClassLoader()`** 返回这个线程的**上下文类加载器**（context ClassLoader）。上下文类加载器由创建该线程的代码提供，供此线程中运行的代码在加载类和资源时使用。
-
 ```java
 public ClassLoader getContextClassLoader()
 ```
 
+## 描述
+
+`Thread` 的实例方法 **`getContextClassLoader()`** 返回这个线程的**上下文类加载器**（context ClassLoader）。上下文类加载器由创建该线程的代码提供，供此线程中运行的代码在加载类和资源时使用。
+
+如果从未通过 `setContextClassLoader` 设置过，默认值来自父线程（创建者线程）的上下文类加载器；原始线程（虚拟机启动时的主线程）的上下文类加载器通常被设为加载应用程序的类加载器。
+
+如果存在安全管理器，且调用方的类加载器不为 `null`、也不是该上下文类加载器的同一个或祖先，则本方法会以 `RuntimePermission("getClassLoader")` 权限调用安全管理器的 `checkPermission`，验证是否允许读取上下文类加载器，可能抛出 `SecurityException`。
+
 ## 返回值
 
-返回这个线程的上下文 `ClassLoader`。如果从未通过 `setContextClassLoader` 设置过，默认值来自父线程（创建者线程）的上下文类加载器；原始线程（虚拟机启动时的主线程）的上下文类加载器通常被设为加载应用程序的类加载器。如果上下文类加载器被显式设为 `null`，本方法返回 `null`，表示使用系统类加载器（若系统类加载器不可用，则使用启动类加载器）。
-
-如果存在安全管理器，且调用方的类加载器不为 `null`、也不是该上下文类加载器的同一个或祖先，则本方法会以 `RuntimePermission("getClassLoader")` 权限调用安全管理器的 `checkPermission`，验证是否允许读取上下文类加载器。
+返回这个线程的上下文 `ClassLoader`。如果上下文类加载器被显式设为 `null`，本方法返回 `null`，表示使用系统类加载器（若系统类加载器不可用，则使用启动类加载器）。
 
 ## 异常
 

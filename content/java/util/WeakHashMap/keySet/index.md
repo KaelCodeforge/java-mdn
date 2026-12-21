@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#keySet
 
 # keySet()
 
-返回本 map 中键的 `Set` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作除外），遍历结果未定义。
-
 ```java
 public Set<K> keySet()
 ```
+
+## 描述
+
+返回本 map 中键的 `Set` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作除外），遍历结果未定义。
 
 集合支持通过 `Iterator.remove`、`Set.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，对应的操作会删除 map 中的映射；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。由于键是弱引用，某个键不再被外部强引用后，它会随垃圾回收从视图中消失，遍历时失效条目会被跳过。
 

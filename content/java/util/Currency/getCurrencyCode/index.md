@@ -5,11 +5,13 @@ compat: java.util.Currency#getCurrencyCode
 
 # getCurrencyCode()
 
-`Currency` 的 **`getCurrencyCode()`** 返回这个货币的 ISO 4217 货币代码，也就是创建实例时使用的三个大写字母，例如 `USD`、`EUR`、`JPY`。
-
 ```java
 public String getCurrencyCode()
 ```
+
+## 描述
+
+`Currency` 的 **`getCurrencyCode()`** 返回这个货币的 ISO 4217 货币代码，也就是创建实例时使用的三个大写字母，例如 `USD`、`EUR`、`JPY`。
 
 它返回的字符串与 {{Jref java.util.Currency#toString}} 的结果完全相同。
 

@@ -5,11 +5,13 @@ compat: java.util.Calendar#NARROW_STANDALONE
 
 # NARROW_STANDALONE
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的窄名称，值为 `32772`。窄名称通常只有一个字符，例如星期一的 `M`。
-
 ```java
 public static final int NARROW_STANDALONE
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的窄名称，值为 `32772`。窄名称通常只有一个字符，例如星期一的 `M`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#mapping
 
 # mapping()
 
-`Collectors` 的 **`mapping`** 把一个接收 `U` 的下游收集器适配成接收 `T` 的收集器：每个输入元素先经过 `mapper` 变换为 `U`，再交给 `downstream` 累积。它最常用于多级归约，例如作为 `groupingBy` 或 `partitioningBy` 的下游收集器，把每组元素先映射成需要的字段再收集。
-
 ```java
 public static Collector<T, ?, R> mapping(java.util.function.Function<? super T, ? extends U> mapper, java.util.stream.Collector<? super U, A, R> downstream)
 ```
+
+## 描述
+
+`Collectors` 的 **`mapping`** 把一个接收 `U` 的下游收集器适配成接收 `T` 的收集器：每个输入元素先经过 `mapper` 变换为 `U`，再交给 `downstream` 累积。它最常用于多级归约，例如作为 `groupingBy` 或 `partitioningBy` 的下游收集器，把每组元素先映射成需要的字段再收集。
 
 ## 参数
 

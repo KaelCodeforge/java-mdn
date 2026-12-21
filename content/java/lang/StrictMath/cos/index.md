@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#cos
 
 # cos()
 
-`StrictMath.cos` 返回一个角度的余弦值，角度以弧度为单位。
-
 ```java
 public static double cos(double value)
 ```
+
+## 描述
+
+`StrictMath.cos` 返回一个角度的余弦值，角度以弧度为单位。
 
 结果在 `-1.0` 到 `1.0` 之间。要把角度转成弧度，用 `Math.toRadians` 或相应的换算方法。
 

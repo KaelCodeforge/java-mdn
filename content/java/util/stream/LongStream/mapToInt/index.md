@@ -5,11 +5,15 @@ compat: java.util.stream.LongStream#mapToInt
 
 # mapToInt()
 
-`mapToInt` 返回一个 `IntStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
-
 ```java
 public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
 ```
+
+## 描述
+
+`mapToInt` 返回一个 `IntStream`，其元素是把给定函数 `mapper` 应用到当前流每个 `long` 元素后的结果。这是一个中间操作。
+
+映射函数把 `long` 收窄为 `int` 时会按 Java 的窄化转换截断高位，不会自动做范围检查；需要检测溢出请在函数里自行判断。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract IntStream mapToInt(java.util.function.LongToIntFunction mapper)
 ## 返回值
 
 返回一个新的 `IntStream`，元素个数和顺序与原流一致。原流不会被修改。
-
-映射函数把 `long` 收窄为 `int` 时会按 Java 的窄化转换截断高位，不会自动做范围检查；需要检测溢出请在函数里自行判断。
 
 ## 示例
 

@@ -5,12 +5,14 @@ compat: java.lang.ProcessBuilder#directory
 
 # directory()
 
-读取或设置该 `ProcessBuilder` 的工作目录。之后通过这个对象的 `start()` 启动的子进程会把它作为工作目录。
-
 ```java
 public File directory()
 public ProcessBuilder directory(java.io.File directory)
 ```
+
+## 描述
+
+读取或设置该 `ProcessBuilder` 的工作目录。之后通过这个对象的 `start()` 启动的子进程会把它作为工作目录。
 
 工作目录可以是 `null`，表示使用**当前 Java 进程**的工作目录作为子进程的工作目录，通常就是系统属性 `user.dir` 指定的目录。新建的 builder 其工作目录初始值正是 `null`；调用 `directory(null)` 可以恢复为这个默认行为。
 

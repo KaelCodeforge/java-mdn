@@ -5,16 +5,22 @@ compat: java.lang.Double#valueOf
 
 # valueOf()
 
-把字符串或原始 `double` 值转成 `Double` 对象。两个重载分别对应文本框解析和自动装箱两条路径：
-
 ```java
 public static Double valueOf(String string)
 public static Double valueOf(double value)
 ```
 
-**`valueOf(String)`** 返回一个包装了字符串所表示数值的 `Double` 对象，效果等同于 `new Double(Double.parseDouble(string))`。解析规则与 `Double.parseDouble` 完全相同：忽略首尾空白，接受 `NaN`、`Infinity`、十进制、十六进制浮点和 `f` / `d` 后缀，不接受数字间下划线；输入不合法时抛 `NumberFormatException`，字符串为 `null` 时抛 `NullPointerException`。文档也提醒：字符串直接舍入到 `double`，不会经过 `float` 中转。
+## 描述
 
-**`valueOf(double)`** 返回表示该 `double` 值的 `Double` 实例，也是自动装箱走的方法。官方建议不需要新对象时优先用它而不是构造器 `new Double(double)`：实现可以缓存常用值以节省空间与时间。比较两个 `Double` 的数值一律用 `equals`，不要用 `==`，因为 `==` 比较的是对象引用。
+把字符串或原始 `double` 值转成 `Double` 对象。两个重载分别对应文本框解析和自动装箱两条路径：
+
+### valueOf(String)
+
+返回一个包装了字符串所表示数值的 `Double` 对象，效果等同于 `new Double(Double.parseDouble(string))`。解析规则与 `Double.parseDouble` 完全相同：忽略首尾空白，接受 `NaN`、`Infinity`、十进制、十六进制浮点和 `f` / `d` 后缀，不接受数字间下划线；输入不合法时抛 `NumberFormatException`，字符串为 `null` 时抛 `NullPointerException`。文档也提醒：字符串直接舍入到 `double`，不会经过 `float` 中转。
+
+### valueOf(double)
+
+返回表示该 `double` 值的 `Double` 实例，也是自动装箱走的方法。官方建议不需要新对象时优先用它而不是构造器 `new Double(double)`：实现可以缓存常用值以节省空间与时间。比较两个 `Double` 的数值一律用 `equals`，不要用 `==`，因为 `==` 比较的是对象引用。
 
 需要把结果作为本地化文本展示时用 `java.text.NumberFormat`；要把字符串转成原始 `double` 而不要对象时直接调用 `Double.parseDouble`。
 

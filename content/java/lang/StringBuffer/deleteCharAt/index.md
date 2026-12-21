@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#deleteCharAt
 
 # deleteCharAt()
 
-`StringBuffer` 的 **`deleteCharAt`** 删除序列中指定位置的 `char`，序列长度相应减少 1。
-
 ```java
 public StringBuffer deleteCharAt(int index)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`deleteCharAt`** 删除序列中指定位置的 `char`，序列长度相应减少 1。
 
 它删除的是**一个 `char`**（一个 UTF-16 代码单元），不是「一个字」。如果该位置是增补字符（由高、低两个代理组成），本方法只会删掉其中一个代理，留下孤立的另一个；要完整删除一个增补字符，先用 `Character.charCount(sb.codePointAt(index))` 算出它占几个 `char`，再调用 {{Jref java.lang.StringBuffer#delete}} 删除 `[index, index + charCount)`。
 

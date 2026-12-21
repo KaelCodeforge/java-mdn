@@ -5,11 +5,13 @@ compat: java.util.ListIterator#remove
 
 # remove()
 
-`ListIterator` 的 **`remove`** 从列表中删除**最近一次调用 {{Jref java.util.ListIterator#next}} 或 {{Jref java.util.ListIterator#previous}} 返回的那个元素**。这是一个可选操作。注意它按「最后返回的元素」定位，而不是按游标位置。
-
 ```java
 public abstract void remove()
 ```
+
+## 描述
+
+`ListIterator` 的 **`remove`** 从列表中删除**最近一次调用 {{Jref java.util.ListIterator#next}} 或 {{Jref java.util.ListIterator#previous}} 返回的那个元素**。这是一个可选操作。注意它按「最后返回的元素」定位，而不是按游标位置。
 
 每次调用 `next()` 或 `previous()` 之后，`remove()` 只能调用**一次**：删除之后必须先再调用 `next()` 或 `previous()` 才能再次删除。而且如果在上次 `next()` / `previous()` 之后调用过 {{Jref java.util.ListIterator#add}}，就不能再调用 `remove()`。删除后游标位置保持不变，`nextIndex()` 与 `previousIndex()` 反映新的列表。
 

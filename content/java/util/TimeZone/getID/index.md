@@ -5,11 +5,13 @@ compat: java.util.TimeZone#getID
 
 # getID()
 
-`TimeZone` 的 **`getID`** 返回这个时区对象的 ID 字符串，例如 `"Asia/Shanghai"`、`"America/Los_Angeles"`、`"GMT+08:00"` 或 `"UTC"`。
-
 ```java
 public String getID()
 ```
+
+## 描述
+
+`TimeZone` 的 **`getID`** 返回这个时区对象的 ID 字符串，例如 `"Asia/Shanghai"`、`"America/Los_Angeles"`、`"GMT+08:00"` 或 `"UTC"`。
 
 如果时区来自自定义 GMT 偏移的写法，返回的是归一化之后的 ID：`getTimeZone("GMT-8")` 得到 `"GMT-08:00"`；传入无法识别的 ID 时，`getTimeZone` 会退回 GMT 时区，其 ID 为 `"GMT"`。
 

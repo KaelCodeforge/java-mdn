@@ -5,11 +5,13 @@ compat: java.util.OptionalLong#getAsLong
 
 # getAsLong()
 
-`OptionalLong` 的 **`getAsLong`** 返回实例保存的 `long` 值；如果实例是空的，则抛出 `NoSuchElementException`。
-
 ```java
 public long getAsLong()
 ```
+
+## 描述
+
+`OptionalLong` 的 **`getAsLong`** 返回实例保存的 `long` 值；如果实例是空的，则抛出 `NoSuchElementException`。
 
 它是 `OptionalLong` 的取值方法，调用前应当用 {{Jref java.util.OptionalLong#isPresent}} 确认有值，或者改用带兜底逻辑的 {{Jref java.util.OptionalLong#orElse}}、{{Jref java.util.OptionalLong#orElseGet}}、{{Jref java.util.OptionalLong#orElseThrow}}。
 

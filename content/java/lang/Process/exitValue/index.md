@@ -5,11 +5,13 @@ compat: java.lang.Process#exitValue
 
 # exitValue()
 
-返回子进程的退出值。
-
 ```java
 public abstract int exitValue()
 ```
+
+## 描述
+
+返回子进程的退出值。
 
 按约定，退出值 `0` 表示正常终止，非 `0` 通常表示异常退出。只能对已经结束的进程调用：如果进程尚未终止，会抛出 `IllegalThreadStateException`。在不确定进程是否结束时，先调用 `waitFor()` 等待其结束，或者先用 `isAlive()` 判断。
 

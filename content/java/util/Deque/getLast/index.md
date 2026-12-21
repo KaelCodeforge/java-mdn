@@ -5,11 +5,13 @@ compat: java.util.Deque#getLast
 
 # getLast()
 
-`Deque` 的 **`getLast`** 返回双端队列的**尾部（最后一个）元素，但不移除**它。它与 {{Jref java.util.Deque#peekLast}} 的唯一区别是：队列为空时 `getLast` 抛 `NoSuchElementException`，而 `peekLast` 返回 `null`。
-
 ```java
 public abstract E getLast()
 ```
+
+## 描述
+
+`Deque` 的 **`getLast`** 返回双端队列的**尾部（最后一个）元素，但不移除**它。它与 {{Jref java.util.Deque#peekLast}} 的唯一区别是：队列为空时 `getLast` 抛 `NoSuchElementException`，而 `peekLast` 返回 `null`。
 
 ## 返回值
 

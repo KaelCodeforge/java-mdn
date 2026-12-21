@@ -5,11 +5,13 @@ compat: java.lang.ThreadLocal#get
 
 # get()
 
-返回当前线程在 `ThreadLocal` 变量里的那份副本的值。如果当前线程还没有值，就先把它初始化为 `initialValue` 方法返回的值（用 `withInitial` 创建时则是调用 `Supplier.get()` 的结果）。
-
 ```java
 public T get()
 ```
+
+## 描述
+
+返回当前线程在 `ThreadLocal` 变量里的那份副本的值。如果当前线程还没有值，就先把它初始化为 `initialValue` 方法返回的值（用 `withInitial` 创建时则是调用 `Supplier.get()` 的结果）。
 
 每个线程各自初始化，互不影响：一个线程第一次调用 `get` 触发初始化，不会改变其他线程的值。初始化只发生一次；之后除非调用了 {{Jref java.lang.ThreadLocal#set}} 或 {{Jref java.lang.ThreadLocal#remove}}，否则再次 `get` 直接返回已有值，不会重复调用 `initialValue`。
 

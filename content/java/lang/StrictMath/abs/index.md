@@ -5,14 +5,18 @@ compat: java.lang.StrictMath#abs
 
 # abs()
 
-`StrictMath.abs` 返回参数的绝对值：参数非负时原样返回，为负时返回它的相反数。
-
 ```java
 public static double abs(double value)
 public static float abs(float value)
 public static int abs(int value)
 public static long abs(long value)
 ```
+
+## 描述
+
+`StrictMath.abs` 返回参数的绝对值：参数非负时原样返回，为负时返回它的相反数。
+
+对 `float` 和 `double` 来说，效果等价于把符号位清零：`Float.intBitsToFloat(0x7fffffff & Float.floatToIntBits(a))`（浮点数版本对应 `Double.longBitsToDouble((Double.doubleToLongBits(a) << 1) >>> 1)`）。
 
 ## 参数
 
@@ -31,8 +35,6 @@ public static long abs(long value)
 | `float` / `double` 的正零或负零 | 返回正零 `0.0` |
 | 无穷 | 返回正无穷 |
 | `NaN` | 返回 `NaN` |
-
-对 `float` 和 `double` 来说，效果等价于把符号位清零：`Float.intBitsToFloat(0x7fffffff & Float.floatToIntBits(a))`（浮点数版本对应 `Double.longBitsToDouble((Double.doubleToLongBits(a) << 1) >>> 1)`）。
 
 ## 示例
 

@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkMemberAccess
 
 # checkMemberAccess()
 
-`SecurityManager` 的 **`checkMemberAccess(Class<?> type, int which)`** 检查调用线程是否有权通过反射访问某个类的成员；没有权限时抛出 `SecurityException`。默认策略允许访问 `PUBLIC` 成员，也允许访问与调用方由同一个类加载器加载的类；其他情况调用 `checkPermission`，传入 `RuntimePermission("accessDeclaredMembers")`。
-
 ```java
 public void checkMemberAccess(Class<?> type, int which)
 ```
+
+## 描述
+
+> **已废弃并已删除**：`SecurityManager` 已废弃，本成员随之废弃，且已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`SecurityManager` 的 **`checkMemberAccess(Class<?> type, int which)`** 检查调用线程是否有权通过反射访问某个类的成员；没有权限时抛出 `SecurityException`。默认策略允许访问 `PUBLIC` 成员，也允许访问与调用方由同一个类加载器加载的类；其他情况调用 `checkPermission`，传入 `RuntimePermission("accessDeclaredMembers")`。
 
 ## 参数
 

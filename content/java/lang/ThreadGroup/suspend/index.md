@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#suspend
 
 # suspend()
 
-`suspend()` 挂起本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.suspend()`。
-
 ```java
 public final void suspend()
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`suspend()` 挂起本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.suspend()`。
 
 该方法**已废弃**，因为容易导致死锁：被挂起的线程可能正持有某个锁，其他线程再去获取这个锁就会永远阻塞。需要暂停或停止线程时，改用协作式机制（如 `wait`/`notify`、`LockSupport.park` 或中断标志）。如果目标线程组里包含当前线程，挂起后当前线程自己也会被暂停，必须由其他线程恢复。
 

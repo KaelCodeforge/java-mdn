@@ -5,22 +5,13 @@ compat: java.lang.String#equalsIgnoreCase
 
 # equalsIgnoreCase()
 
-`String` 的 **`equalsIgnoreCase()`** 方法按**忽略大小写**的方式比较两个字符串：长度相同、且每一对字符经大小写折叠后相同，才返回 `true`。
-
 ```java
 public boolean equalsIgnoreCase(String anotherString)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>anotherString</code></dt>
-<dd>与此字符串比较的另一个字符串。可以传 <code>null</code>，不会抛异常，直接返回 <code>false</code>。</dd>
-</dl>
-
-## 返回值
-
-忽略大小写后内容相同返回 `true`，否则返回 `false`。长度不同、参数为 `null`、字符折叠后仍不同（全角字母、emoji 等）都返回 `false`。
+`String` 的 **`equalsIgnoreCase()`** 方法按**忽略大小写**的方式比较两个字符串：长度相同、且每一对字符经大小写折叠后相同，才返回 `true`。
 
 判定规则只有三步：
 
@@ -33,6 +24,17 @@ public boolean equalsIgnoreCase(String anotherString)
 这正是它和 `toLowerCase().equals()` 的分水岭。`toLowerCase()` 走默认 `Locale` 的规则，土耳其语区域里 `I` 的小写是 `ı`（U+0131），于是 `"I".toLowerCase().equals("i".toLowerCase())` 会变成 `false`，而 `equalsIgnoreCase` 依然 `true`。要按某个语言的大小写规则比较，显式用 `toLowerCase(Locale)`；要按语言的排序和重音规则比较，用 `java.text.Collator`。
 
 它也不做任何归一化：全角 `Ａ` 与 `a`、`é` 与 `e`、`😀` 与 `😁` 全部算不同，字符折不出来就返回 `false`。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>anotherString</code></dt>
+<dd>与此字符串比较的另一个字符串。可以传 <code>null</code>，不会抛异常，直接返回 <code>false</code>。</dd>
+</dl>
+
+## 返回值
+
+忽略大小写后内容相同返回 `true`，否则返回 `false`。长度不同、参数为 `null`、字符折叠后仍不同（全角字母、emoji 等）都返回 `false`。
 
 ## 示例
 

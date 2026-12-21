@@ -5,11 +5,13 @@ compat: java.lang.Character#TITLECASE_LETTER
 
 # TITLECASE_LETTER
 
-`Character` 的 **`TITLECASE_LETTER`** 常量是 Unicode 通用类别「标题大写字母」（Titlecase Letter）的类别值，固定为 `3`。
-
 ```java
 public static final byte TITLECASE_LETTER
 ```
+
+## 描述
+
+`Character` 的 **`TITLECASE_LETTER`** 常量是 Unicode 通用类别「标题大写字母」（Titlecase Letter）的类别值，固定为 `3`。
 
 ## 字段值
 

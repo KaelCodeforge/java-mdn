@@ -5,14 +5,16 @@ compat: java.lang.StringBuilder#constructors
 
 # StringBuilder(...)
 
-`StringBuilder` 的四个构造器用来创建不同初始内容和初始容量的可变字符序列：无参构造器给出空构建器与容量 16；也可以指定初始容量、用 `String` 初始化，或用任意 `CharSequence` 初始化。
-
 ```java
 public StringBuilder()
 public StringBuilder(CharSequence sequence)
 public StringBuilder(String string)
 public StringBuilder(int capacity)
 ```
+
+## 描述
+
+`StringBuilder` 的四个构造器用来创建不同初始内容和初始容量的可变字符序列：无参构造器给出空构建器与容量 16；也可以指定初始容量、用 `String` 初始化，或用任意 `CharSequence` 初始化。
 
 每个 `StringBuilder` 都有一个容量：只要字符长度不超过容量，就不必重新分配内部数组；超出时自动扩容。用字符串或字符序列初始化时，初始容量是 `16` 加上参数的长度。
 

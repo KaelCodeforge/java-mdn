@@ -5,12 +5,18 @@ compat: java.lang.StackOverflowError#constructors
 
 # StackOverflowError(...)
 
-`StackOverflowError` 的构造器重载组，共 2 个：无参构造器不带详细消息；`String` 构造器可以指定详细消息。虚拟机在栈溢出时也会使用这些构造方式创建错误对象。
-
 ```java
 public StackOverflowError()
 public StackOverflowError(String string)
 ```
+
+## 描述
+
+`StackOverflowError` 的构造器重载组，共 2 个：无参构造器不带详细消息；`String` 构造器可以指定详细消息。虚拟机在栈溢出时也会使用这些构造方式创建错误对象。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 两个构造器创建的对象都继承自 `VirtualMachineError` 与 `Error`，属于非受检错误。
 
 ## 参数
 
@@ -22,12 +28,6 @@ public StackOverflowError(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 两个构造器创建的对象都继承自 `VirtualMachineError` 与 `Error`，属于非受检错误。
 
 ## 示例
 

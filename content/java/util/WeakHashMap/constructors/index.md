@@ -5,14 +5,16 @@ compat: java.util.WeakHashMap#constructors
 
 # WeakHashMap(...)
 
-`WeakHashMap` 的四个构造器：无参版本使用默认初始容量 16 和默认负载因子 0.75；带 `initialCapacity` 的版本可指定初始容量，带 `loadFactor` 的版本可同时指定负载因子；接收 `Map` 的版本用指定 map 的全部映射构造新表，使用默认负载因子 0.75，并分配足以容纳这些映射的初始容量。
-
 ```java
 public WeakHashMap()
 public WeakHashMap(java.util.Map<? extends K, ? extends V> map)
 public WeakHashMap(int initialCapacity)
 public WeakHashMap(int initialCapacity, float loadFactor)
 ```
+
+## 描述
+
+`WeakHashMap` 的四个构造器：无参版本使用默认初始容量 16 和默认负载因子 0.75；带 `initialCapacity` 的版本可指定初始容量，带 `loadFactor` 的版本可同时指定负载因子；接收 `Map` 的版本用指定 map 的全部映射构造新表，使用默认负载因子 0.75，并分配足以容纳这些映射的初始容量。
 
 四个构造器创建的都是空表（复制构造器除外，它创建后立即装入 `map` 的全部映射）。弱键的语义与构造器无关：键以弱引用的方式保存，不再被普通强引用指向时，对应条目可能被垃圾回收器清除。
 

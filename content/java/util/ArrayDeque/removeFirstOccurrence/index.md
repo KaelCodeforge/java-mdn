@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#removeFirstOccurrence
 
 # removeFirstOccurrence()
 
-`ArrayDeque` 的 **`removeFirstOccurrence(Object)`** 移除 deque 中指定元素的第一次出现（从队头到队尾遍历）。若 deque 不包含该元素则保持不变；更正式地说，移除第一个满足 `object.equals(e)` 的元素 `e`（若存在），并返回 deque 是否包含该元素（等价于是否因本次调用而改变）。
-
 ```java
 public boolean removeFirstOccurrence(Object object)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`removeFirstOccurrence(Object)`** 移除 deque 中指定元素的第一次出现（从队头到队尾遍历）。若 deque 不包含该元素则保持不变；更正式地说，移除第一个满足 `object.equals(e)` 的元素 `e`（若存在），并返回 deque 是否包含该元素（等价于是否因本次调用而改变）。
 
 ## 参数
 

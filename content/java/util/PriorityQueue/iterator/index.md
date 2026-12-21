@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#iterator
 
 # iterator()
 
-`PriorityQueue` 的 **`iterator`** 返回遍历队列元素的迭代器；它不保证按任何特定顺序返回元素。
-
 ```java
 public Iterator<E> iterator()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`iterator`** 返回遍历队列元素的迭代器；它不保证按任何特定顺序返回元素。
 
 虽然队列本身始终按堆序排列，迭代器只是顺序扫描底层数组，因此遍历顺序既不是升序也不是降序。需要有序遍历时，可以先取出数组再排序，例如 `Arrays.sort(pq.toArray())`。迭代器支持 `remove`，会从队列中移除上一次返回的元素；迭代结束后继续调用 `next` 抛 `NoSuchElementException`。
 

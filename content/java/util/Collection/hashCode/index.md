@@ -5,11 +5,13 @@ compat: java.util.Collection#hashCode
 
 # hashCode()
 
-返回当前集合的哈希码值。`Collection` 接口本身没有给 `Object.hashCode` 的通用约定附加新的规定，但任何重写了 `equals` 的类都必须同时重写 `hashCode`，以满足 `Object.hashCode` 的通用契约：特别地，`c1.equals(c2)` 意味着 `c1.hashCode() == c2.hashCode()`。
-
 ```java
 public abstract int hashCode()
 ```
+
+## 描述
+
+返回当前集合的哈希码值。`Collection` 接口本身没有给 `Object.hashCode` 的通用约定附加新的规定，但任何重写了 `equals` 的类都必须同时重写 `hashCode`，以满足 `Object.hashCode` 的通用契约：特别地，`c1.equals(c2)` 意味着 `c1.hashCode() == c2.hashCode()`。
 
 ## 返回值
 

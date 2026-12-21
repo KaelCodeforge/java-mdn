@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#element
 
 # element()
 
-`ArrayDeque` 的 **`element`** 取出（但不移除）队列所代表的队头元素，也就是双端队列的第一个元素；等价于 `getFirst`。它与 `peek` 的区别在于：队列为空时 `element` 会抛出异常，而不是返回 `null`。
-
 ```java
 public E element()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`element`** 取出（但不移除）队列所代表的队头元素，也就是双端队列的第一个元素；等价于 `getFirst`。它与 `peek` 的区别在于：队列为空时 `element` 会抛出异常，而不是返回 `null`。
 
 这是 `Queue` 接口定义的方法，适合「队列按约定不可能为空」的场景；如果空队列属于正常情况，应使用返回 `null` 的 `peek` 或 `peekFirst`。
 

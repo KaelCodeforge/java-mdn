@@ -5,11 +5,13 @@ compat: java.lang.Class#getResource
 
 # getResource()
 
-按给定名字查找与某个类关联的资源，返回资源的 `URL`；找不到返回 `null`。
-
 ```java
 public URL getResource(String name)
 ```
+
+## 描述
+
+按给定名字查找与某个类关联的资源，返回资源的 `URL`；找不到返回 `null`。
 
 查找规则由定义该类的类加载器实现，本方法把工作委托给该对象的类加载器；如果这个对象由引导类加载器加载，则委托给 `ClassLoader.getSystemResource`。
 

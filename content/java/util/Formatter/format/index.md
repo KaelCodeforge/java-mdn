@@ -5,12 +5,14 @@ compat: java.util.Formatter#format
 
 # format()
 
-按格式字符串和参数生成格式化文本，并写入这个 `Formatter` 的输出目标。两个重载的区别只有一个：是否在本次调用中临时指定 `Locale`。
-
 ```java
 public Formatter format(java.util.Locale locale, String format, Object[] arguments)
 public Formatter format(String format, Object[] arguments)
 ```
+
+## 描述
+
+按格式字符串和参数生成格式化文本，并写入这个 `Formatter` 的输出目标。两个重载的区别只有一个：是否在本次调用中临时指定 `Locale`。
 
 - `format(String, Object[])` 使用**构造这个 `Formatter` 时确定的区域**（见 {{Jref java.util.Formatter#locale}}）。
 - `format(Locale, String, Object[])` 对本次调用使用指定的区域；`locale` 传 `null` 表示不应用本地化。这个参数**不会改变**构造时设置的区域，后续不带区域参数的 `format` 仍使用构造时的区域。

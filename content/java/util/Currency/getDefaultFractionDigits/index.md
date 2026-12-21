@@ -5,11 +5,13 @@ compat: java.util.Currency#getDefaultFractionDigits
 
 # getDefaultFractionDigits()
 
-`Currency` 的 **`getDefaultFractionDigits()`** 返回这种货币默认使用的小数位数。例如欧元是 2 位，日元是 0 位；对于国际货币基金组织特别提款权这类伪货币，返回 `-1`。
-
 ```java
 public int getDefaultFractionDigits()
 ```
+
+## 描述
+
+`Currency` 的 **`getDefaultFractionDigits()`** 返回这种货币默认使用的小数位数。例如欧元是 2 位，日元是 0 位；对于国际货币基金组织特别提款权这类伪货币，返回 `-1`。
 
 格式化金额时，这个值决定了小数点后保留几位，以及舍入到哪个最小单位。
 

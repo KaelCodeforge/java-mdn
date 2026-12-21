@@ -5,13 +5,15 @@ compat: java.util.SimpleTimeZone#setStartRule
 
 # setStartRule()
 
-`SimpleTimeZone` 的 **`setStartRule`** 设置夏令时起始规则的月份、日期和时刻，共 3 个重载。
-
 ```java
 public void setStartRule(int startMonth, int startDay, int startTime)
 public void setStartRule(int startMonth, int startDay, int startDayOfWeek, int startTime)
 public void setStartRule(int startMonth, int startDay, int startDayOfWeek, int startTime, boolean after)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`setStartRule`** 设置夏令时起始规则的月份、日期和时刻，共 3 个重载。
 
 - 三参数重载把起始规则设为某月中的固定日期，等价于 `setStartRule(startMonth, startDay, 0, startTime)`。
 - 四参数重载接受「月份 + 日期 + 星期几 + 时刻」的组合，编码方式与构造器一致。例如夏令时在四月第一个星期日凌晨 2 点（墙上时钟）开始，可调用 `setStartRule(Calendar.APRIL, 1, Calendar.SUNDAY, 2 * 60 * 60 * 1000)`。

@@ -5,8 +5,6 @@ compat: java.util.Scanner#constructors
 
 # Scanner(...)
 
-`Scanner` 的构造器组：从文件、输入流、`Path`、`Readable`、可读字节通道或字符串创建扫描器，按指定来源逐词读取并解析原始类型与字符串。
-
 ```java
 public Scanner(java.io.File source)
 public Scanner(java.io.File source, String charsetName)
@@ -19,6 +17,10 @@ public Scanner(java.nio.channels.ReadableByteChannel source)
 public Scanner(java.nio.channels.ReadableByteChannel source, String charsetName)
 public Scanner(String source)
 ```
+
+## 描述
+
+`Scanner` 的构造器组：从文件、输入流、`Path`、`Readable`、可读字节通道或字符串创建扫描器，按指定来源逐词读取并解析原始类型与字符串。
 
 带字符集参数的重载会把来源的字节按指定字符集解码成字符；不带的版本对 `InputStream`、`ReadableByteChannel`、`File`、`Path` 使用平台的默认字符集。`Readable` 和 `String` 来源本身已经是字符，不需要字符集。构造完成后默认使用空白字符作为分隔符。
 

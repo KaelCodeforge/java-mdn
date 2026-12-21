@@ -5,11 +5,13 @@ compat: java.lang.Double#equals
 
 # equals()
 
-把这个对象与指定对象比较。结果为 `true` 当且仅当参数非 `null`、是一个 `Double` 对象，并且它表示的 `double` 值与本对象表示的 `double` 值相同。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+把这个对象与指定对象比较。结果为 `true` 当且仅当参数非 `null`、是一个 `Double` 对象，并且它表示的 `double` 值与本对象表示的 `double` 值相同。
 
 这里的「相同」有严格定义：当且仅当对两个值分别调用 `doubleToLongBits(double)` 得到**完全相同**的 `long` 值时，两个 `double` 值才被视为相同。因此它和 `doubleValue() ==` 运算符在绝大多数情况下一致，但有两处例外：
 

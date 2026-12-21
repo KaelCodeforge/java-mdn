@@ -5,11 +5,23 @@ compat: java.lang.String#repeat
 
 # repeat()
 
-`String` 的 **`repeat(int)`** 方法把本字符串重复 `count` 次，拼成一个新字符串返回。
-
 ```java
 public String repeat(int count)
 ```
+
+## 描述
+
+`String` 的 **`repeat(int)`** 方法把本字符串重复 `count` 次，拼成一个新字符串返回。
+
+三个边界：
+
+- **`count == 0` 返回 `""`**，不是返回原串。`"".repeat(5)` 也是 `""`，因为长度 0 乘任何数都是 0。
+- **`count < 0` 抛 `IllegalArgumentException`**，消息形如 `count is negative: -1`。这是运行期检查，编译期看不出来。
+- **长度溢出抛 `OutOfMemoryError`**：`length() * count` 超过 `Integer.MAX_VALUE`，或申请到的数组撑爆内存时抛。注意它是 `Error` 不是 `Exception`，`catch (Exception e)` 接不住。
+
+字符串不可变，原字符串不受影响。实测 `count == 1` 时返回的就是原对象——这是实现细节，别把它写成依赖。
+
+要拼的片段数量本身不固定时（逐次追加、多元素加分隔符），`repeat` 顶不上，见 {{Jref java.lang.String#concat}}、{{Jref java.lang.String#join-CharSequence-CharSequence}}。
 
 ## 参数
 
@@ -21,16 +33,6 @@ public String repeat(int count)
 ## 返回值
 
 重复 `count` 次的新字符串，长度是 `length() * count`。`count == 0` 返回 `""`；本字符串本来就是空串时，任何 `count` 都返回 `""`。
-
-三个边界：
-
-- **`count == 0` 返回 `""`**，不是返回原串。`"".repeat(5)` 也是 `""`，因为长度 0 乘任何数都是 0。
-- **`count < 0` 抛 `IllegalArgumentException`**，消息形如 `count is negative: -1`。这是运行期检查，编译期看不出来。
-- **长度溢出抛 `OutOfMemoryError`**：`length() * count` 超过 `Integer.MAX_VALUE`，或申请到的数组撑爆内存时抛。注意它是 `Error` 不是 `Exception`，`catch (Exception e)` 接不住。
-
-字符串不可变，原字符串不受影响。实测 `count == 1` 时返回的就是原对象——这是实现细节，别把它写成依赖。
-
-要拼的片段数量本身不固定时（逐次追加、多元素加分隔符），`repeat` 顶不上，见 {{Jref java.lang.String#concat}}、{{Jref java.lang.String#join-CharSequence-CharSequence}}。
 
 ## 示例
 

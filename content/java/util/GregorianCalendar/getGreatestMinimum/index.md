@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getGreatestMinimum
 
 # getGreatestMinimum()
 
-`GregorianCalendar` 的 **`getGreatestMinimum`** 返回该日历系统中指定字段**最高可能的最小值**：也就是在所有可能的时间值上调用 `getActualMinimum(field)` 能得到的结果里的最大值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
-
 ```java
 public int getGreatestMinimum(int field)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getGreatestMinimum`** 返回该日历系统中指定字段**最高可能的最小值**：也就是在所有可能的时间值上调用 `getActualMinimum(field)` 能得到的结果里的最大值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
 
 对大多数字段来说，它等于 `getMinimum(field)`；当一个字段的最小值会随时间（例如改历日期造成的日期跳跃）变化时，它给出这些最小值中的上界。
 

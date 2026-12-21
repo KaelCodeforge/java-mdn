@@ -5,17 +5,19 @@ compat: java.util.Calendar#toString
 
 # toString()
 
-`Calendar` 的 **`toString()`** 方法返回当前日历的字符串表示。文档说明它只用于调试，返回格式可能随实现不同而变化；返回值可能为空字符串，但绝不会是 `null`。
-
 ```java
 public String toString()
 ```
 
-## 返回值
+## 描述
 
-返回 `String`，表示当前日历的状态。`Calendar` 的默认实现以“类名加左方括号”开头、以右方括号结尾，列出 `time`、`areFieldsSet`、`areAllFieldsSet`、`lenient`、`zone`、一周起始日、第一周最少天数以及各日历字段的当前值和是否已设置。
+`Calendar` 的 **`toString()`** 方法返回当前日历的字符串表示。文档说明它只用于调试，返回格式可能随实现不同而变化；返回值可能为空字符串，但绝不会是 `null`。
 
 由于格式属于实现细节（不同子类、不同实现都可能不同），不要解析这个字符串来获取日历数据，需要值时请用对应的 getter。
+
+## 返回值
+
+返回 `String`，表示当前日历的状态；结果不为 `null`。`Calendar` 的默认实现以“类名加左方括号”开头、以右方括号结尾，列出 `time`、`areFieldsSet`、`areAllFieldsSet`、`lenient`、`zone`、一周起始日、第一周最少天数以及各日历字段的当前值和是否已设置。
 
 ## 示例
 

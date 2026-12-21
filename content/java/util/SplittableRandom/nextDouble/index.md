@@ -5,13 +5,15 @@ compat: java.util.SplittableRandom#nextDouble
 
 # nextDouble()
 
-`SplittableRandom` 的 **`nextDouble()`** 返回一个伪随机的 `double` 值：无参形式在 `[0.0, 1.0)` 内，单参数形式在 `[0.0, bound)` 内，双参数形式在 `[origin, bound)` 内。
-
 ```java
 public double nextDouble()
 public double nextDouble(double bound)
 public double nextDouble(double origin, double bound)
 ```
+
+## 描述
+
+`SplittableRandom` 的 **`nextDouble()`** 返回一个伪随机的 `double` 值：无参形式在 `[0.0, 1.0)` 内，单参数形式在 `[0.0, bound)` 内，双参数形式在 `[origin, bound)` 内。
 
 ## 参数
 

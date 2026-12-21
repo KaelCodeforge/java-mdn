@@ -5,11 +5,13 @@ compat: java.util.UUID#getLeastSignificantBits
 
 # getLeastSignificantBits()
 
-返回这个 UUID 的 128 位值的最低有效 64 位。
-
 ```java
 public long getLeastSignificantBits()
 ```
+
+## 描述
+
+返回这个 UUID 的 128 位值的最低有效 64 位。
 
 在 Leach-Salz 布局里，这 64 位包含 `variant`、`clock_seq` 和 `node` 字段。返回值与构造器 `UUID(long, long)` 的第二个参数完全相同，也是 `compareTo` 在高 64 位相同时比较的部分。
 

@@ -5,13 +5,17 @@ compat: java.util.ArrayList#lastIndexOf
 
 # lastIndexOf()
 
-`ArrayList` 的 **`lastIndexOf`** 从尾部往前找某个元素**最后一次**出现的位置，找不到返回 `-1`。
-
 ```java
 public int lastIndexOf(Object object)
 ```
 
+## 描述
+
+`ArrayList` 的 **`lastIndexOf`** 从尾部往前找某个元素**最后一次**出现的位置，找不到返回 `-1`。
+
 和 `indexOf` 是一对反方向的方法。判断逻辑一样（`equals`），一样 `O(n)`，区别只在扫描方向：`lastIndexOf` 从 `size() - 1` 往 0 走，返回的是**下标最大**的那个匹配。
+
+`indexOf(object) == lastIndexOf(object)` 是「这个元素只出现一次」的简便判据（都为 `-1` 时说明一次都没出现）。
 
 ## 参数
 
@@ -27,8 +31,6 @@ public int lastIndexOf(Object object)
 | 找到了 | 最大下标 |
 | 没找到 | `-1` |
 | 只有一个匹配 | 和 `indexOf` 相同 |
-
-`indexOf(object) == lastIndexOf(object)` 是「这个元素只出现一次」的简便判据（都为 `-1` 时说明一次都没出现）。
 
 ## 示例
 

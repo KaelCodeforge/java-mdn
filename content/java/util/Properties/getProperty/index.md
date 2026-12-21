@@ -5,14 +5,16 @@ compat: java.util.Properties#getProperty
 
 # getProperty()
 
-`Properties` 的 **`getProperty`** 按指定的键查找属性值。如果本属性表里没有这个键，就递归地检查默认值表及默认值表的默认值表；仍然找不到时，单参数重载返回 `null`，双参数重载返回给定的默认值参数。
-
 ```java
 public String getProperty(String key)
 public String getProperty(String key, String defaultValue)
 ```
 
-只有对应的值确实是 `String` 时才会返回；值为其他类型时视为本表未找到，继续沿默认值表查找。双参数重载在查到的结果为 `null` 时返回 `defaultValue`（即使 `defaultValue` 本身是 `null` 也照常返回）。
+## 描述
+
+`Properties` 的 **`getProperty`** 按指定的键查找属性值。如果本属性表里没有这个键，就递归地检查默认值表及默认值表的默认值表。
+
+只有对应的值确实是 `String` 时才会返回；值为其他类型时视为本表未找到，继续沿默认值表查找。两个重载的区别只在找不到时的处理：单参数重载返回 `null`，双参数重载返回给定的默认值参数（即使 `defaultValue` 本身是 `null` 也照常返回）。
 
 ## 参数
 
@@ -25,7 +27,10 @@ public String getProperty(String key, String defaultValue)
 
 ## 返回值
 
-返回本属性表中与 `key` 对应的值；本表没有时递归查默认值表。单参数重载查不到返回 `null`；双参数重载查不到返回 `defaultValue`。
+返回本属性表中与 `key` 对应的 `String` 值；本表没有时递归查默认值表。
+
+- `getProperty(String key)`：查不到时返回 `null`。
+- `getProperty(String key, String defaultValue)`：查不到时返回 `defaultValue`（`defaultValue` 为 `null` 时返回 `null`）。
 
 ## 示例
 

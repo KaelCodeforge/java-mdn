@@ -5,11 +5,13 @@ compat: java.util.Scanner#ioException
 
 # ioException()
 
-`Scanner` 的 **`ioException`** 返回底层 `Readable` 最近一次抛出的 `IOException`；如果从未抛出过，则返回 `null`。
-
 ```java
 public IOException ioException()
 ```
+
+## 描述
+
+`Scanner` 的 **`ioException`** 返回底层 `Readable` 最近一次抛出的 `IOException`；如果从未抛出过，则返回 `null`。
 
 当底层可读来源的 `read` 方法抛出 `IOException` 时，扫描器会认为输入已经结束（不再继续读取），并把该异常保存下来供此方法返回。关闭扫描器时，如果底层来源的 `close` 抛出 `IOException`，同样会记录在这里。
 

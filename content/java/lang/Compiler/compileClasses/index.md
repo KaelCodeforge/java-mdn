@@ -5,11 +5,15 @@ compat: java.lang.Compiler#compileClasses
 
 # compileClasses()
 
-`Compiler.compileClasses(String)` 请求编译器编译名称与给定字符串匹配的所有类。
-
 ```java
 public static boolean compileClasses(String string)
 ```
+
+## 描述
+
+> **已删除**：`Compiler` 类已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Compiler.compileClasses(String)` 请求编译器编译名称与给定字符串匹配的所有类。
 
 这是 `Compiler` 预留的原生静态方法：有可用的编译器实现时交由它编译；没有可用编译器时什么都不做，直接返回 `false`。
 

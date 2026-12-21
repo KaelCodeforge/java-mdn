@@ -5,11 +5,13 @@ compat: java.lang.Short#intValue
 
 # intValue()
 
-`Short` 的实例方法 **`intValue()`** 把当前对象的值经拓宽基本类型转换后作为 `int` 返回。
-
 ```java
 public int intValue()
 ```
+
+## 描述
+
+`Short` 的实例方法 **`intValue()`** 把当前对象的值经拓宽基本类型转换后作为 `int` 返回。
 
 ## 返回值
 

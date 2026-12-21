@@ -5,11 +5,13 @@ compat: java.util.EnumSet#complementOf
 
 # complementOf()
 
-`EnumSet` 的 **`complementOf`** 创建一个元素类型与给定枚举集合相同的枚举集合，其中包含该枚举类型中所有**不在**给定集合里的元素。
-
 ```java
 public static EnumSet<E> complementOf(java.util.EnumSet<E> set)
 ```
+
+## 描述
+
+`EnumSet` 的 **`complementOf`** 创建一个元素类型与给定枚举集合相同的枚举集合，其中包含该枚举类型中所有**不在**给定集合里的元素。
 
 结果就是「给定集合在同一枚举全集中的补集」：给定集合里有的元素，结果里没有；给定集合里没有的元素，结果里全都有。结果是一个新集合，不会修改传入的集合。若传入的是全集，补集为空集合；若传入的是空集合，补集就是全集。
 

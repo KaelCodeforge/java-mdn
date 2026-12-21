@@ -5,12 +5,14 @@ compat: java.lang.Long#parseLong
 
 # parseLong()
 
-把字符串解析成有符号的 `long`，两个重载：纯十进制版本和显式指定进制的版本。这是字符串到 `long` 的正统入口，与装箱的 `valueOf` 不同，它直接返回基本类型。
-
 ```java
 public static long parseLong(String string)
 public static long parseLong(String string, int radix)
 ```
+
+## 描述
+
+把字符串解析成有符号的 `long`，两个重载：纯十进制版本和显式指定进制的版本。这是字符串到 `long` 的正统入口，与装箱的 `valueOf` 不同，它直接返回基本类型。
 
 两版规则相同，只是进制不同：
 

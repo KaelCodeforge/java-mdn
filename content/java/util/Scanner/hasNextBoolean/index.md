@@ -5,11 +5,13 @@ compat: java.util.Scanner#hasNextBoolean
 
 # hasNextBoolean()
 
-`Scanner` 的 **`hasNextBoolean`** 判断下一个 token 能否解释为布尔值。
-
 ```java
 public boolean hasNextBoolean()
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextBoolean`** 判断下一个 token 能否解释为布尔值。
 
 判断使用由 `true|false` 构造的、不区分大小写的模式，所以 `true`、`TRUE`、`False` 都算合法的布尔值。扫描器**不会前进**越过匹配到的输入。
 

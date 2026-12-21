@@ -5,11 +5,13 @@ compat: java.util.function.Predicate#isEqual
 
 # isEqual()
 
-`Predicate` 的静态方法 `isEqual` 返回一个谓词：判断传给它的参数是否与指定的目标对象**相等**，判等口径是 `Objects.equals(Object, Object)`。
-
 ```java
 public static Predicate<T> isEqual(Object targetRef)
 ```
+
+## 描述
+
+`Predicate` 的静态方法 `isEqual` 返回一个谓词：判断传给它的参数是否与指定的目标对象**相等**，判等口径是 `Objects.equals(Object, Object)`。
 
 目标对象可以是 `null`：此时得到的谓词只对 `null` 参数返回 `true`，不会因为目标为 `null` 而在判等时抛 `NullPointerException`。
 
@@ -22,7 +24,7 @@ public static Predicate<T> isEqual(Object targetRef)
 
 ## 返回值
 
-返回一个新的谓词 `Predicate<T>`。对参数 `t` 调用 `test(t)` 时：`targetRef` 为 `null` 则判断 `t == null`，否则返回 `targetRef.equals(t)` 的结果；两种情况都与 `Objects.equals(targetRef, t)` 的语义一致。返回类型参数 `T` 由调用处的目标类型推断。
+返回一个新的谓词 `Predicate<T>`，其 `test(t)` 的判定与 `Objects.equals(targetRef, t)` 一致：`targetRef` 为 `null` 时判断 `t == null`，否则返回 `targetRef.equals(t)` 的结果。返回类型参数 `T` 由调用处的目标类型推断。
 
 ## 示例
 

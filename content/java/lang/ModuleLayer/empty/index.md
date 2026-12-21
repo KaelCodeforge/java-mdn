@@ -5,15 +5,19 @@ compat: java.lang.ModuleLayer#empty
 
 # empty()
 
-`ModuleLayer` 的 **`empty`** 方法返回**空层**（empty layer）：一个不包含任何模块、也没有父层的模块层。它是引导层的父层，也常作为“没有模块”的占位层。
-
 ```java
 public static ModuleLayer empty()
 ```
 
+## 描述
+
+`ModuleLayer` 的 **`empty`** 方法返回**空层**（empty layer）：一个不包含任何模块、也没有父层的模块层。它是引导层的父层，也常作为“没有模块”的占位层。
+
+空层的 `modules()` 是空集合，`parents()` 是空列表，`configuration()` 是 `Configuration.empty()`，`findModule` 对任何名字都返回空 `Optional`，`toString()` 返回空字符串。空层没有父层可搜索，所以 `findLoader` 对任何模块名都抛 `IllegalArgumentException`。
+
 ## 返回值
 
-返回空层 `ModuleLayer`，每次调用都返回同一个对象。空层的 `modules()` 是空集合，`parents()` 是空列表，`configuration()` 是 `Configuration.empty()`，`findModule` 对任何名字都返回空 `Optional`，`toString()` 返回空字符串。空层没有父层可搜索，所以 `findLoader` 对任何模块名都抛 `IllegalArgumentException`。
+返回空层 `ModuleLayer`，每次调用都返回同一个对象。
 
 ## 示例
 

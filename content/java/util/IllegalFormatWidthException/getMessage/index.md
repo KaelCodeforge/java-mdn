@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatWidthException#getMessage
 
 # getMessage()
 
-返回此异常的详细消息：不合法的宽度值的十进制字符串。
-
 ```java
 public String getMessage()
 ```
+
+## 描述
+
+返回此异常的详细消息：不合法的宽度值的十进制字符串。
 
 实现等价于 `Integer.toString(w)`，其中 `w` 是构造时传入并由 `getWidth()` 返回的宽度值。
 

@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#iterator
 
 # iterator()
 
-`NavigableSet` 的 **`iterator`** 返回一个按**升序**遍历本集合元素的迭代器。
-
-它覆盖了 `Set` 的 `iterator`，把遍历顺序明确为升序；需要降序遍历时用 {{Jref java.util.NavigableSet#descendingIterator}}。
-
 ```java
 public abstract Iterator<E> iterator()
 ```
+
+## 描述
+
+`NavigableSet` 的 **`iterator`** 返回一个按**升序**遍历本集合元素的迭代器。
+
+它覆盖了 `Set` 的 `iterator`，把遍历顺序明确为升序；需要降序遍历时用 {{Jref java.util.NavigableSet#descendingIterator}}。
 
 ## 返回值
 

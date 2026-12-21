@@ -5,13 +5,15 @@ compat: java.util.function.DoubleUnaryOperator#applyAsDouble
 
 # applyAsDouble()
 
-对给定的 `double` 操作数应用本运算，返回计算结果。
-
-`applyAsDouble` 是 `DoubleUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> value * value` 就是在实现这个方法。它的形状和 `Function<Double, Double>` 的 `apply` 一样，只是入参和返回值都是原始类型 `double`。
-
 ```java
 public abstract double applyAsDouble(double operand)
 ```
+
+## 描述
+
+对给定的 `double` 操作数应用本运算，返回计算结果。
+
+`applyAsDouble` 是 `DoubleUnaryOperator` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> value * value` 就是在实现这个方法。它的形状和 `Function<Double, Double>` 的 `apply` 一样，只是入参和返回值都是原始类型 `double`。
 
 ## 参数
 

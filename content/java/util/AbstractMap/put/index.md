@@ -5,11 +5,13 @@ compat: java.util.AbstractMap#put
 
 # put()
 
-把指定的值与指定的键关联起来。`AbstractMap` 的**默认实现永远抛出 `UnsupportedOperationException`**，以此表示“这个 map 不支持修改”。想得到可修改的 map，子类必须重写 `put`，并让 `entrySet().iterator()` 支持 `remove()`。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+把指定的值与指定的键关联起来。`AbstractMap` 的**默认实现永远抛出 `UnsupportedOperationException`**，以此表示“这个 map 不支持修改”。想得到可修改的 map，子类必须重写 `put`，并让 `entrySet().iterator()` 支持 `remove()`。
 
 重写后应遵循 `Map.put` 的约定：如果键已存在，用新值替换旧值并返回旧值；如果键不存在，新增一条映射并返回 `null`。
 

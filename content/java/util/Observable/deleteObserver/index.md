@@ -5,11 +5,15 @@ compat: java.util.Observable#deleteObserver
 
 # deleteObserver()
 
-`Observable` 的 `deleteObserver` 从本对象的观察者集合中删除一个观察者；之后的通知不会再发给它。
-
 ```java
 public void deleteObserver(java.util.Observer value)
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `deleteObserver` 从本对象的观察者集合中删除一个观察者；之后的通知不会再发给它。
 
 匹配依据是观察者的 `equals` 方法。向该方法传入 `null` 不会产生任何效果，也不会抛出异常；删除一个本来就没有注册过的观察者同样只是无操作。
 

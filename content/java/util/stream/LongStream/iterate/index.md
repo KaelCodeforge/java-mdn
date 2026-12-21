@@ -5,11 +5,13 @@ compat: java.util.stream.LongStream#iterate
 
 # iterate()
 
-返回一个无限的、顺序的、有序的流，由函数 `f` 反复作用于初始元素 `seed` 产生：`seed`、`f(seed)`、`f(f(seed))`、……
-
 ```java
 public static LongStream iterate(long seed, java.util.function.LongUnaryOperator function)
 ```
+
+## 描述
+
+返回一个无限的、顺序的、有序的流，由函数 `f` 反复作用于初始元素 `seed` 产生：`seed`、`f(seed)`、`f(f(seed))`、……
 
 位置 0 的元素是传入的 `seed`；对 n 大于 0，位置 n 的元素就是把 `function` 应用到位置 n - 1 的元素上的结果。
 

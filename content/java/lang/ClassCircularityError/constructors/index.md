@@ -5,12 +5,19 @@ compat: java.lang.ClassCircularityError#constructors
 
 # ClassCircularityError(...)
 
-`ClassCircularityError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public ClassCircularityError()
 public ClassCircularityError(String string)
 ```
+
+## 描述
+
+`ClassCircularityError` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- 这个类继承自 `LinkageError`，再往上是 `Error`，属于非受检的 `Throwable`；按 `LinkageError` 或 `Error` 捕获即可，`catch (Exception e)` 接不住它。
+- 类加载时检测到的循环继承由虚拟机抛出；手工构造主要用于测试或模拟类加载失败的场景。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public ClassCircularityError(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- 这个类继承自 `LinkageError`，再往上是 `Error`，属于非受检的 `Throwable`；按 `LinkageError` 或 `Error` 捕获即可，`catch (Exception e)` 接不住它。
-- 类加载时检测到的循环继承由虚拟机抛出；手工构造主要用于测试或模拟类加载失败的场景。
 
 ## 示例
 

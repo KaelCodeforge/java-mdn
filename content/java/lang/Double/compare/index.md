@@ -5,11 +5,13 @@ compat: java.lang.Double#compare
 
 # compare()
 
-静态方法，比较两个 `double` 值的大小。返回整数的**符号**与 `Double.valueOf(value).compareTo(Double.valueOf(other))` 相同。
-
 ```java
 public static int compare(double value, double other)
 ```
+
+## 描述
+
+静态方法，比较两个 `double` 值的大小。返回整数的**符号**与 `Double.valueOf(value).compareTo(Double.valueOf(other))` 相同。
 
 它和直接用 `<`、`>`、`==` 比较原始 `double` 有两点不同，恰好弥补了运算符无法处理的情况：
 

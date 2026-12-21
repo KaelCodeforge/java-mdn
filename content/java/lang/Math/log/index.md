@@ -5,13 +5,17 @@ compat: java.lang.Math#log
 
 # log()
 
-`Math` 的 **`log`** 返回 `double` 值的自然对数（以 e 为底），即 ln(value)。
-
 ```java
 public static double log(double value)
 ```
 
+## 描述
+
+`Math` 的 **`log`** 返回 `double` 值的自然对数（以 e 为底），即 ln(value)。
+
 它只对正数给出实数结果；输入为零、负数或 `NaN` 时按特殊值规则返回负无穷或 `NaN`，不会抛异常。要算其他底的对数，可以用换底公式 `log(x) / log(base)`，但以 10 为底时直接用 {{Jref java.lang.Math#log10}} 更准。
+
+计算结果必须在精确结果的 1 ulp 以内，并且半单调。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public static double log(double value)
 
 ## 返回值
 
-返回 `value` 的自然对数 ln(value)，类型是 `double`。计算结果必须在精确结果的 1 ulp 以内，并且半单调。特殊情况：
+返回 `value` 的自然对数 ln(value)，类型是 `double`。特殊情况：
 
 | `value` | 结果 |
 |---|---|

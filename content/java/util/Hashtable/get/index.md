@@ -5,11 +5,13 @@ compat: java.util.Hashtable#get
 
 # get()
 
-`Hashtable` 的 **`get(Object key)`** 方法返回指定键映射到的值，如果此映射不包含该键的映射则返回 `null`。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+`Hashtable` 的 **`get(Object key)`** 方法返回指定键映射到的值，如果此映射不包含该键的映射则返回 `null`。
 
 更形式化地说，如果此映射包含从键 `k` 到值 `v` 的映射满足 `key.equals(k)`，则返回 `v`，否则返回 `null`。这样的映射最多只有一个。由于 `Hashtable` 不允许 `null` 值，返回 `null` 可以放心地理解为“键不存在”。
 

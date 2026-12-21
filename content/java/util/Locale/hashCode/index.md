@@ -5,11 +5,13 @@ compat: java.util.Locale#hashCode
 
 # hashCode()
 
-返回该 `Locale` 的哈希码。实现上会缓存计算结果（`Locale` 常被放进哈希表），同一个实例多次调用直接返回缓存值。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+返回该 `Locale` 的哈希码。实现上会缓存计算结果（`Locale` 常被放进哈希表），同一个实例多次调用直接返回缓存值。
 
 ## 返回值
 

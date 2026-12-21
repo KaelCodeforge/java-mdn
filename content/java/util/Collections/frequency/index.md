@@ -5,11 +5,13 @@ compat: java.util.Collections#frequency
 
 # frequency()
 
-`Collections.frequency` 返回指定集合中与指定对象**相等**的元素个数。更正式地说，统计集合中满足 `(o == null ? e == null : o.equals(e))` 的元素 `e` 的个数。
-
 ```java
 public static int frequency(java.util.Collection<?> collection, Object object)
 ```
+
+## 描述
+
+`Collections.frequency` 返回指定集合中与指定对象**相等**的元素个数。更正式地说，统计集合中满足 `(o == null ? e == null : o.equals(e))` 的元素 `e` 的个数。
 
 ## 参数
 

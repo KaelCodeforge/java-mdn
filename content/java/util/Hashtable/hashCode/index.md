@@ -5,11 +5,13 @@ compat: java.util.Hashtable#hashCode
 
 # hashCode()
 
-`Hashtable` 的 **`hashCode()`** 方法按 `Map` 接口的定义返回此映射的哈希码值：映射的哈希码等于其 `entrySet()` 中每个条目的哈希码之和。
-
 ```java
 public int hashCode()
 ```
+
+## 描述
+
+`Hashtable` 的 **`hashCode()`** 方法按 `Map` 接口的定义返回此映射的哈希码值：映射的哈希码等于其 `entrySet()` 中每个条目的哈希码之和。
 
 单个映射条目的哈希码为 `key.hashCode() ^ value.hashCode()`（异或），空映射的哈希码为 `0`。满足 `equals` 相等的两个映射，其 `hashCode()` 必然相等。
 

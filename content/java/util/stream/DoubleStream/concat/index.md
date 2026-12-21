@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#concat
 
 # concat()
 
-`concat` 创建一个延迟拼接的流：先包含第一个流的全部元素，再紧跟第二个流的全部元素。结果流在两个输入流都有序时有序；只要任一输入流是并行流，结果流就是并行流。关闭结果流时会调用两个输入流的关闭处理程序。
-
 ```java
 public static DoubleStream concat(java.util.stream.DoubleStream stream, java.util.stream.DoubleStream otherStream)
 ```
+
+## 描述
+
+`concat` 创建一个延迟拼接的流：先包含第一个流的全部元素，再紧跟第二个流的全部元素。结果流在两个输入流都有序时有序；只要任一输入流是并行流，结果流就是并行流。关闭结果流时会调用两个输入流的关闭处理程序。
 
 ## 参数
 

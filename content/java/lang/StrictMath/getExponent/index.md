@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#getExponent
 
 # getExponent()
 
-`StrictMath.getExponent` 返回 `float` 或 `double` 值在浮点表示中的无偏指数（unbiased exponent）。
-
 ```java
 public static int getExponent(double value)
 public static int getExponent(float value)
 ```
+
+## 描述
+
+`StrictMath.getExponent` 返回 `float` 或 `double` 值在浮点表示中的无偏指数（unbiased exponent）。
 
 例如规格化数 `8.0 = 1.0 × 2³` 的指数是 `3`，`0.5 = 1.0 × 2⁻¹` 的指数是 `-1`。
 

@@ -5,11 +5,15 @@ compat: java.util.stream.IntStream#toArray
 
 # toArray()
 
-`IntStream` 的 **`toArray()`** 把流中的元素收集到一个新分配的 `int[]` 里返回。它是**终端操作**，调用后流被消费。
-
 ```java
 public abstract int[] toArray()
 ```
+
+## 描述
+
+`IntStream` 的 **`toArray()`** 把流中的元素收集到一个新分配的 `int[]` 里返回。它是**终端操作**，调用后流被消费。
+
+因为要先知道长度，有界流会预分配；对无限流调用 `toArray()` 永远不会返回，必须先 `limit` 截断。
 
 ## 返回值
 
@@ -17,7 +21,7 @@ public abstract int[] toArray()
 
 - 每次调用都分配新数组，两次调用不会共享同一个数组对象；
 - 空流返回长度为 0 的数组，而不是 `null`；
-- 数组长度等于流的元素个数。因为要先知道长度，有界流会预分配；对无限流调用 `toArray()` 永远不会返回，必须先 `limit` 截断。
+- 数组长度等于流的元素个数。
 
 ## 示例
 

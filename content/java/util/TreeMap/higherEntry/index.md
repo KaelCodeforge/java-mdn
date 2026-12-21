@@ -5,11 +5,15 @@ compat: java.util.TreeMap#higherEntry
 
 # higherEntry()
 
-`TreeMap` 的 **`higherEntry`** 返回与「严格大于给定 key 的最小 key」关联的键值对；不存在这样的 key 时返回 `null`。
-
 ```java
 public Map.Entry<K, V> higherEntry(K key)
 ```
+
+## 描述
+
+`TreeMap` 的 **`higherEntry`** 返回与「严格大于给定 key 的最小 key」关联的键值对；不存在这样的 key 时返回 `null`。与 `ceilingEntry` 不同，即使映射中存在等于 `key` 的键，`higherEntry` 也不会返回它，而是继续找更大的键。
+
+返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
 
 ## 参数
 
@@ -20,9 +24,7 @@ public Map.Entry<K, V> higherEntry(K key)
 
 ## 返回值
 
-返回一个 `Map.Entry<K, V>`：键为映射中严格大于 `key` 的最小键；没有这样的键时返回 `null`。与 `ceilingEntry` 不同，即使映射中存在等于 `key` 的键，`higherEntry` 也不会返回它，而是继续找更大的键。
-
-返回的条目是产生映射快照的 `Map.Entry`，不支持 `Entry.setValue`，试图修改会抛 `UnsupportedOperationException`；要修改映射请用 `put`。
+返回一个 `Map.Entry<K, V>`：键为映射中严格大于 `key` 的最小键；没有这样的键时返回 `null`。
 
 ## 异常
 

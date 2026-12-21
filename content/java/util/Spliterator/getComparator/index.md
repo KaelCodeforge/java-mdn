@@ -5,11 +5,13 @@ compat: java.util.Spliterator#getComparator
 
 # getComparator()
 
-`Spliterator` 的 **`getComparator`** 返回源元素的排序比较器：如果源的相遇顺序按某个 `Comparator` 排序（即报告了 {{Jref java.util.Spliterator#SORTED}}），返回那个 `Comparator`；如果源按 `Comparable` 的自然顺序排序，返回 `null`；如果源没有报告 `SORTED`，抛出 `IllegalStateException`。
-
 ```java
 public Comparator<? super T> getComparator()
 ```
+
+## 描述
+
+`Spliterator` 的 **`getComparator`** 返回源元素的排序比较器：如果源的相遇顺序按某个 `Comparator` 排序（即报告了 {{Jref java.util.Spliterator#SORTED}}），返回那个 `Comparator`；如果源按 `Comparable` 的自然顺序排序，返回 `null`；如果源没有报告 `SORTED`，抛出 `IllegalStateException`。
 
 默认实现总是抛出 `IllegalStateException`，因为抽象地看默认的 Spliterator 并不承诺源是排序的。只有报告了 `SORTED` 的实现才需要重写它并返回准确的比较器，`null` 在这里有明确含义：元素本身可比较且已按自然顺序排好，不需要外部比较器。
 

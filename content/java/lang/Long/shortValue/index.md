@@ -5,11 +5,13 @@ compat: java.lang.Long#shortValue
 
 # shortValue()
 
-把当前 `Long` 对象的值做窄化基本类型转换后作为 `short` 返回：只保留低 16 位，并按 `short` 的补码解释。它是 `Number` 抽象方法在 `Long` 里的实现。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+把当前 `Long` 对象的值做窄化基本类型转换后作为 `short` 返回：只保留低 16 位，并按 `short` 的补码解释。它是 `Number` 抽象方法在 `Long` 里的实现。
 
 ## 返回值
 

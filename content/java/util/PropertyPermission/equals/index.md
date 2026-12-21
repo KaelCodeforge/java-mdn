@@ -5,11 +5,13 @@ compat: java.util.PropertyPermission#equals
 
 # equals()
 
-`equals()` 检查两个 `PropertyPermission` 是否相等：要求参数也是一个 `PropertyPermission`，并且与本对象具有相同的属性名和相同的动作集合。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+`equals()` 检查两个 `PropertyPermission` 是否相等：要求参数也是一个 `PropertyPermission`，并且与本对象具有相同的属性名和相同的动作集合。
 
 比较依据是属性名和动作掩码，因此动作串的大小写与书写顺序不影响判断：`"read,write"` 与 `"write,read"` 两个权限彼此相等。
 

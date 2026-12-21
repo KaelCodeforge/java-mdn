@@ -5,13 +5,15 @@ compat: java.util.ArrayDeque#constructors
 
 # ArrayDeque(...)
 
-`ArrayDeque` 提供三个构造器：无参构造器创建初始容量足以容纳 16 个元素的空双端队列；指定容量构造器按给定数量的下界分配初始数组；集合构造器把另一个集合的元素按迭代顺序复制进新队列。
-
 ```java
 public ArrayDeque()
 public ArrayDeque(java.util.Collection<? extends E> collection)
 public ArrayDeque(int initialCapacity)
 ```
+
+## 描述
+
+`ArrayDeque` 提供三个构造器：无参构造器创建初始容量足以容纳 16 个元素的空双端队列；指定容量构造器按给定数量的下界分配初始数组；集合构造器把另一个集合的元素按迭代顺序复制进新队列。
 
 三个构造器创建的都是空队列或只含传入元素的新队列，初始容量只是底层环形数组的起点；队列没有容量上限，元素多到装不下时会自动扩容，所以构造时给的容量并不是限制。
 

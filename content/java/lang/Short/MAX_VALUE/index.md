@@ -5,11 +5,13 @@ compat: java.lang.Short#MAX_VALUE
 
 # MAX_VALUE
 
-`Short` 的 **`MAX_VALUE`** 常量保存 `short` 能表示的最大值，即 2<sup>15</sup> - 1，等于 `32767`。
-
 ```java
 public static final short MAX_VALUE
 ```
+
+## 描述
+
+`Short` 的 **`MAX_VALUE`** 常量保存 `short` 能表示的最大值，即 2<sup>15</sup> - 1，等于 `32767`。
 
 ## 字段值
 

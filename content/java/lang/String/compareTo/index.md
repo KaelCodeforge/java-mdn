@@ -5,22 +5,13 @@ compat: java.lang.String#compareTo
 
 # compareTo()
 
-`String` 的 **`compareTo()`** 方法按**字典序**比较两个字符串，返回一个整数：负数表示本字符串排在参数前面，`0` 表示相同，正数表示排在后面。它是 `Comparable<String>` 接口的实现，排序、`TreeMap`、`TreeSet` 都靠它定序。
-
 ```java
 public int compareTo(String anotherString)
 ```
 
-## 参数
+## 描述
 
-<dl class="api-list">
-<dt><code>anotherString</code></dt>
-<dd>与此字符串比较的另一个字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
-</dl>
-
-## 返回值
-
-`0` 表示两个字符串内容相同；负数表示本字符串字典序在前，正数在后。**返回值不是 `-1` / `1`**，而是首个不同字符的 `char` 差值——`"apple".compareTo("apricot")` 返回 `-2`（`'p' - 'r'`），`"apple".compareTo("Apple")` 返回 `32`。
+`String` 的 **`compareTo()`** 方法按**字典序**比较两个字符串，返回一个整数：负数表示本字符串排在参数前面，`0` 表示相同，正数表示排在后面。它是 `Comparable<String>` 接口的实现，排序、`TreeMap`、`TreeSet` 都靠它定序。
 
 比较过程：从下标 `0` 开始逐位比 UTF-16 code unit，找到第一个不同的位置 `k` 就返回 `this.charAt(k) - anotherString.charAt(k)`；一路比完都相同，就返回两个字符串的长度差 `length() - anotherString.length()`，所以 `"app".compareTo("apple")` 是 `-2`。
 
@@ -32,6 +23,17 @@ public int compareTo(String anotherString)
 - **它是 code unit 序，不是语言序**。`'Z'`（90）排在 `'a'`（97）前面，中文按 Unicode 码点排而不是拼音。要按语言习惯排序（忽略重音、按拼音/字母表），用 `java.text.Collator`。
 
 `compareTo` 与 `equals` 都是最坏 O(n) 的逐位比较，性能上不存在谁明显更快，决定用哪个的是语义：要相等性用 `equals`，要先后顺序才用 `compareTo`。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>anotherString</code></dt>
+<dd>与此字符串比较的另一个字符串。不能为 <code>null</code>，传 <code>null</code> 抛 <code>NullPointerException</code>。</dd>
+</dl>
+
+## 返回值
+
+`0` 表示两个字符串内容相同；负数表示本字符串字典序在前，正数在后。**返回值不是 `-1` / `1`**，而是首个不同字符的 `char` 差值——`"apple".compareTo("apricot")` 返回 `-2`（`'p' - 'r'`），`"apple".compareTo("Apple")` 返回 `32`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#add
 
 # add()
 
-`AbstractCollection` 对 `add` 的默认实现**永远抛出 `UnsupportedOperationException`**。也就是说：只实现 `iterator()` 和 `size()` 得到的集合天然是只读的；想让它可修改，子类必须重写 `add`。
-
 ```java
 public boolean add(E element)
 ```
+
+## 描述
+
+`AbstractCollection` 对 `add` 的默认实现**永远抛出 `UnsupportedOperationException`**。也就是说：只实现 `iterator()` 和 `size()` 得到的集合天然是只读的；想让它可修改，子类必须重写 `add`。
 
 这是模版方法模式的约定：`AbstractCollection` 用这个方法表示“要不要支持添加”，而 `addAll` 等批量方法内部都会逐个调用 `add`，所以重写这一个方法就能同时让批量添加生效。
 

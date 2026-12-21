@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#findAny
 
 # findAny()
 
-`findAny` 返回描述本流中某个元素的 `OptionalDouble`，如果流为空则返回空的 `OptionalDouble`。它是短路终结操作。该方法的行为明确是**非确定性的**：可以自由选择流中的任意元素，以便在并行操作中获得最大性能；代价是对同一数据源多次调用可能不会返回相同结果。如果需要稳定的结果，请改用 `findFirst`。
-
 ```java
 public abstract OptionalDouble findAny()
 ```
+
+## 描述
+
+`findAny` 返回描述本流中某个元素的 `OptionalDouble`，如果流为空则返回空的 `OptionalDouble`。它是短路终结操作。该方法的行为明确是**非确定性的**：可以自由选择流中的任意元素，以便在并行操作中获得最大性能；代价是对同一数据源多次调用可能不会返回相同结果。如果需要稳定的结果，请改用 `findFirst`。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.Deque#offer
 
 # offer()
 
-`Deque` 的 **`offer`** 把一个元素插入这个双端队列所表示的队列的尾部（即在双端队列末尾），等价于 {{Jref java.util.Deque#offerLast}}。只要不违反容量限制就立即插入并返回 `true`；没有空间时返回 `false`，**不抛异常**。
-
 ```java
 public abstract boolean offer(E element)
 ```
+
+## 描述
+
+`Deque` 的 **`offer`** 把一个元素插入这个双端队列所表示的队列的尾部（即在双端队列末尾），等价于 {{Jref java.util.Deque#offerLast}}。只要不违反容量限制就立即插入并返回 `true`；没有空间时返回 `false`，**不抛异常**。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.OptionalDouble#orElseGet
 
 # orElseGet()
 
-`OptionalDouble` 的 **`orElseGet`** 在有值时返回保存的值，空实例则调用 `other.getAsDouble()` 并把那次调用的结果返回。与 `orElse` 的区别是：默认值由 supplier 延迟计算，有值时它根本不会被调用。
-
 ```java
 public double orElseGet(java.util.function.DoubleSupplier other)
 ```
+
+## 描述
+
+`OptionalDouble` 的 **`orElseGet`** 在有值时返回保存的值，空实例则调用 `other.getAsDouble()` 并把那次调用的结果返回。与 `orElse` 的区别是：默认值由 supplier 延迟计算，有值时它根本不会被调用。
 
 ## 参数
 

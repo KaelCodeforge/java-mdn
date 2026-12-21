@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#inClassLoader
 
 # inClassLoader()
 
-`SecurityManager.inClassLoader` 判断执行栈上是否存在来自由类加载器加载的类的方法，更准确地说，是判断 `currentClassLoader()` 是否返回非 `null` 值。实现就是 `return currentClassLoader() != null;`。
-
 ```java
 protected boolean inClassLoader()
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager.inClassLoader` 判断执行栈上是否存在来自由类加载器加载的类的方法，更准确地说，是判断 `currentClassLoader()` 是否返回非 `null` 值。实现就是 `return currentClassLoader() != null;`。
 
 由于 `currentClassLoader()` 只认非系统类加载器（既不是系统类加载器，也不是它的祖先），所以当调用链上全部是由系统类加载器加载的类时，这里返回 `false`。
 

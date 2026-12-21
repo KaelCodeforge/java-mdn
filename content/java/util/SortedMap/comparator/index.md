@@ -5,17 +5,19 @@ compat: java.util.SortedMap#comparator
 
 # comparator()
 
-`SortedMap` 的 **`comparator()`** 返回用于给本映射中的键排序的比较器；如果本映射使用键的自然顺序，则返回 `null`。
-
 ```java
 public abstract Comparator<? super K> comparator()
 ```
 
+## 描述
+
+`SortedMap` 的 **`comparator()`** 返回用于给本映射中的键排序的比较器；如果本映射使用键的自然顺序，则返回 `null`。
+
+它反映的是映射创建时确定的排序方式，不是某个临时计算出来的比较器；使用 `TreeMap` 时，不传比较器的实例返回 `null`，传入比较器的实例返回创建时传入的那个对象。
+
 ## 返回值
 
 返回对本映射中的键排序所用的 `Comparator<? super K>`；如果本映射使用键的 `Comparable` 自然顺序，则返回 `null`。
-
-它反映的是映射创建时确定的排序方式，不是某个临时计算出来的比较器；使用 `TreeMap` 时，不传比较器的实例返回 `null`，传入比较器的实例返回创建时传入的那个对象。
 
 ## 示例
 

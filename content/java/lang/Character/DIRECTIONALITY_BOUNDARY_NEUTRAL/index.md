@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_BOUNDARY_NEUTRAL
 
 # DIRECTIONALITY_BOUNDARY_NEUTRAL
 
-Unicode 双向类别 `BN`（Boundary Neutral，边界中性）的常量，属于弱类型（Weak）。软连字符 U+00AD 等字符的双向类别是 `BN`，`Character.getDirectionality(char)` 对它们返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_BOUNDARY_NEUTRAL
 ```
+
+## 描述
+
+Unicode 双向类别 `BN`（Boundary Neutral，边界中性）的常量，属于弱类型（Weak）。软连字符 U+00AD 等字符的双向类别是 `BN`，`Character.getDirectionality(char)` 对它们返回这个值。
 
 ## 字段值
 

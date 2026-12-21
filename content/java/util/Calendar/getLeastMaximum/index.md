@@ -5,11 +5,13 @@ compat: java.util.Calendar#getLeastMaximum
 
 # getLeastMaximum()
 
-返回给定日历字段的「最小最大值」：对所有可能的时间值调用 {{Jref java.util.Calendar#getActualMaximum}} 所能得到的最小值。它表示字段最大值的下界。例如公历的 `DAY_OF_MONTH` 返回 28，因为平年二月的 28 日是公历最短月份的最后一天，也就是实际最大值可能出现的最小值。具体取值取决于日历系统的参数，本方法是抽象方法，由具体的日历子类实现。
-
 ```java
 public abstract int getLeastMaximum(int field)
 ```
+
+## 描述
+
+返回给定日历字段的「最小最大值」：对所有可能的时间值调用 {{Jref java.util.Calendar#getActualMaximum}} 所能得到的最小值。它表示字段最大值的下界。例如公历的 `DAY_OF_MONTH` 返回 28，因为平年二月的 28 日是公历最短月份的最后一天，也就是实际最大值可能出现的最小值。具体取值取决于日历系统的参数，本方法是抽象方法，由具体的日历子类实现。
 
 ## 参数
 

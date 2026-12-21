@@ -5,11 +5,13 @@ compat: java.lang.Character#START_PUNCTUATION
 
 # START_PUNCTUATION
 
-`Character` 的 **`START_PUNCTUATION`** 常量是 Unicode 通用类别「起始标点」（Open Punctuation）的类别值，固定为 `21`。
-
 ```java
 public static final byte START_PUNCTUATION
 ```
+
+## 描述
+
+`Character` 的 **`START_PUNCTUATION`** 常量是 Unicode 通用类别「起始标点」（Open Punctuation）的类别值，固定为 `21`。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.lang.Boolean#parseBoolean
 
 # parseBoolean()
 
-`parseBoolean(String)` 把字符串参数解析成基本类型 `boolean`：当且仅当字符串非 `null` 且忽略大小写等于 `"true"` 时返回 `true`，否则返回 `false`。它从不抛异常，也不识别其他“真值”写法，例如 `"yes"`、`"1"` 或前后带空格的 `" true "` 都得到 `false`。
-
 ```java
 public static boolean parseBoolean(String string)
 ```
+
+## 描述
+
+`parseBoolean(String)` 把字符串参数解析成基本类型 `boolean`：当且仅当字符串非 `null` 且忽略大小写等于 `"true"` 时返回 `true`，否则返回 `false`。它从不抛异常，也不识别其他“真值”写法，例如 `"yes"`、`"1"` 或前后带空格的 `" true "` 都得到 `false`。
 
 ## 参数
 

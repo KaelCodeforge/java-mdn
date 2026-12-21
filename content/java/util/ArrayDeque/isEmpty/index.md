@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#isEmpty
 
 # isEmpty()
 
-`ArrayDeque` 的 **`isEmpty`** 判断双端队列是否不含任何元素：没有元素返回 `true`，否则返回 `false`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`isEmpty`** 判断双端队列是否不含任何元素：没有元素返回 `true`，否则返回 `false`。
 
 值等于 `size() == 0`，判断是否为空应当用它或 `isEmpty()`，而不是 `poll()` 之后是否得到 `null`（尽管 `ArrayDeque` 本身不允许 `null` 元素，但用布尔判断意图更清楚）。
 

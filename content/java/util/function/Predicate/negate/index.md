@@ -5,11 +5,13 @@ compat: java.util.function.Predicate#negate
 
 # negate()
 
-`Predicate` 的 `negate` 返回一个**逻辑取反**的谓词：对参数求值时调用当前谓词的 `test`，再把结果取反。
-
 ```java
 public Predicate<T> negate()
 ```
+
+## 描述
+
+`Predicate` 的 `negate` 返回一个**逻辑取反**的谓词：对参数求值时调用当前谓词的 `test`，再把结果取反。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#computeFields
 
 # computeFields()
 
-`GregorianCalendar` 的 **`computeFields`** 是受保护的钩子方法，把时间值（自纪元起的毫秒偏移量）转换成日历字段值。
-
 ```java
 protected void computeFields()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`computeFields`** 是受保护的钩子方法，把时间值（自纪元起的毫秒偏移量）转换成日历字段值。
 
 它**不会**先重新计算时间值：要从日历字段反算时间、再同步字段，应调用 `Calendar.complete()`。这个方法覆写 `Calendar.computeFields`，供子类在自定义计算流程时调用，普通代码通过 `get` 等方法间接触发它。
 

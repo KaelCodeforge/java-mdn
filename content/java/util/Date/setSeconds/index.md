@@ -5,11 +5,13 @@ compat: java.util.Date#setSeconds
 
 # setSeconds()
 
-`Date` 的 **`setSeconds(int seconds)`** 方法把此 `Date` 对象的秒字段设为指定值，年、月、日、时、分在本地时区解释下保持不变。方法直接修改当前对象。
-
 ```java
 public void setSeconds(int seconds)
 ```
+
+## 描述
+
+`Date` 的 **`setSeconds(int seconds)`** 方法把此 `Date` 对象的秒字段设为指定值，年、月、日、时、分在本地时区解释下保持不变。方法直接修改当前对象。
 
 秒的合法取值通常为 `0` 到 `59`。此方法已废弃，新代码应使用 `Calendar.set(Calendar.SECOND, seconds)` 或 `java.time` 的日期时间类型。
 

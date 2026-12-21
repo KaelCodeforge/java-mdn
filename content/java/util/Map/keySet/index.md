@@ -5,11 +5,13 @@ compat: java.util.Map#keySet
 
 # keySet()
 
-`Map` 的 **`keySet`** 返回这个 map 中包含的键的集合视图，只想遍历键或者按集合方式处理键时用它。
-
 ```java
 public abstract Set<K> keySet()
 ```
+
+## 描述
+
+`Map` 的 **`keySet`** 返回这个 map 中包含的键的集合视图，只想遍历键或者按集合方式处理键时用它。
 
 返回的集合**由 map 支撑**：修改 map 会反映到集合里，修改集合也会反映到 map 里。如果在遍历这个集合的过程中修改了 map（通过迭代器自己的 `remove` 除外），遍历结果未定义。
 

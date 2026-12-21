@@ -5,11 +5,13 @@ compat: java.util.Hashtable#put
 
 # put()
 
-`Hashtable` 的 **`put(K key, V value)`** 方法把指定的键映射到指定的值。键和值都不能为 `null`。之后可以用等于原键的键调用 {{Jref java.util.Hashtable#get}} 取回这个值。
-
 ```java
 public V put(K key, V value)
 ```
+
+## 描述
+
+`Hashtable` 的 **`put(K key, V value)`** 方法把指定的键映射到指定的值。键和值都不能为 `null`。之后可以用等于原键的键调用 {{Jref java.util.Hashtable#get}} 取回这个值。
 
 如果键已经存在，旧值会被新值替换，原映射保留。方法整体是同步的。
 

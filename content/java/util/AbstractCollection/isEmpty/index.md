@@ -5,11 +5,13 @@ compat: java.util.AbstractCollection#isEmpty
 
 # isEmpty()
 
-判断集合是否不包含任何元素。`AbstractCollection` 的实现直接复用 `size()`：返回 `size() == 0`。
-
 ```java
 public boolean isEmpty()
 ```
+
+## 描述
+
+判断集合是否不包含任何元素。`AbstractCollection` 的实现直接复用 `size()`：返回 `size() == 0`。
 
 因为它是用 `size()` 实现的，集合到底算不算空取决于子类的 `size()` 实现；子类如果知道自己怎么判空更省事，也可以重写它。
 

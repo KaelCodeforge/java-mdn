@@ -5,11 +5,15 @@ compat: java.lang.ThreadGroup#stop
 
 # stop()
 
-`stop()` 停止本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.stop()`。
-
 ```java
 public final void stop()
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`stop()` 停止本线程组中的所有线程。方法先调用本组的 `checkAccess()`，然后对本组以及所有子组中的每个线程调用 `Thread.stop()`。
 
 该方法**已废弃**，因为本质上不安全：`Thread.stop()` 会在线程执行的任意位置异步抛出 `ThreadDeath`，可能让对象停留在不一致的状态、锁被释放而数据只改了一半。需要停止线程或线程组时，改用 {{Jref java.lang.ThreadGroup#interrupt}} 并让线程协作地退出。
 

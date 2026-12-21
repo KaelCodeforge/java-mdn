@@ -5,13 +5,15 @@ compat: java.util.NavigableSet#higher
 
 # higher()
 
-`NavigableSet` 的 **`higher`** 返回集合中**严格大于**给定元素的**最小**元素；不存在这样的元素时返回 `null`。
-
-即便集合里正好包含目标值，`higher` 也会跳过它继续往后找；需要包含目标本身时用 {{Jref java.util.NavigableSet#ceiling}}。
-
 ```java
 public abstract E higher(E element)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`higher`** 返回集合中**严格大于**给定元素的**最小**元素；不存在这样的元素时返回 `null`。
+
+即便集合里正好包含目标值，`higher` 也会跳过它继续往后找；需要包含目标本身时用 {{Jref java.util.NavigableSet#ceiling}}。
 
 ## 参数
 

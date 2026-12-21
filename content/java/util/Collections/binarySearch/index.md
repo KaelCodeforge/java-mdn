@@ -5,14 +5,16 @@ compat: java.util.Collections#binarySearch
 
 # binarySearch()
 
-`Collections.binarySearch` 用**二分查找**在已按升序排好序的列表中查找指定对象，返回命中下标或「未找到时的插入点」编码。调用前列表必须已按自然顺序（或传入的比较器顺序）排好，否则结果未定义；列表里若有多个相等的元素，不保证返回哪一个的下标。
-
-时间复杂度：对支持随机访问的列表（实现 `RandomAccess`，按位置取值接近常数时间）是 `O(log n)`；对不实现 `RandomAccess` 的大列表，会改用迭代器做二分，需要 `O(n)` 次链接遍历和 `O(log n)` 次元素比较。
-
 ```java
 public static int binarySearch(java.util.List<? extends java.lang.Comparable<? super T>> list, T key)
 public static int binarySearch(java.util.List<? extends T> list, T key, java.util.Comparator<? super T> comparator)
 ```
+
+## 描述
+
+`Collections.binarySearch` 用**二分查找**在已按升序排好序的列表中查找指定对象，返回命中下标或「未找到时的插入点」编码。调用前列表必须已按自然顺序（或传入的比较器顺序）排好，否则结果未定义；列表里若有多个相等的元素，不保证返回哪一个的下标。
+
+时间复杂度：对支持随机访问的列表（实现 `RandomAccess`，按位置取值接近常数时间）是 `O(log n)`；对不实现 `RandomAccess` 的大列表，会改用迭代器做二分，需要 `O(n)` 次链接遍历和 `O(log n)` 次元素比较。
 
 ## 参数
 

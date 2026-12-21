@@ -5,13 +5,15 @@ compat: java.util.GregorianCalendar#getActualMaximum
 
 # getActualMaximum()
 
-`GregorianCalendar` 的 **`getActualMaximum`** 返回指定日历字段在当前日历时间值下**可能的最大值**。它会结合当前时间值以及 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange`、`getTimeZone` 的设置来计算，而不是只给理论上的固定上限。
-
 ```java
 public int getActualMaximum(int field)
 ```
 
-例如当前日期是 2004 年 2 月 1 日时，`DAY_OF_MONTH` 的实际最大值是 29（2004 年是闰年）；如果是 2005 年 2 月 1 日则是 28。需要注意：`WEEK_OF_YEAR` 的最大值是按 `YEAR`（日历年）而不是按 week year 计算的，要取得当前 week year 的周数请使用 `getWeeksInWeekYear()`。
+## 描述
+
+`GregorianCalendar` 的 **`getActualMaximum`** 返回指定日历字段在当前日历时间值下**可能的最大值**。它会结合当前时间值以及 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange`、`getTimeZone` 的设置来计算，而不是只给理论上的固定上限。
+
+例如当前日期是 2004 年 2 月 1 日时，`DAY_OF_MONTH` 的实际最大值是 29（2004 年是闰年）；如果是 2005 年 2 月 1 日则是 28。需要注意：`WEEK_OF_YEAR` 的最大值是按 `YEAR`（日历年）而不是按 week year 计算的，要取得当前 week year 的周数请使用 `getWeeksInWeekYear()`。对于 `ERA`、`DAY_OF_WEEK`、`HOUR`、`AM_PM`、`HOUR_OF_DAY`、`MINUTE`、`SECOND`、`MILLISECOND`、`ZONE_OFFSET`、`DST_OFFSET` 这些固定范围的字段，结果与 `getMaximum(field)` 相同。
 
 ## 参数
 
@@ -22,7 +24,7 @@ public int getActualMaximum(int field)
 
 ## 返回值
 
-返回当前 `GregorianCalendar` 时间值下给定字段的实际最大值，类型为 `int`。对于 `ERA`、`DAY_OF_WEEK`、`HOUR`、`AM_PM`、`HOUR_OF_DAY`、`MINUTE`、`SECOND`、`MILLISECOND`、`ZONE_OFFSET`、`DST_OFFSET` 这些固定范围的字段，结果与 `getMaximum(field)` 相同。
+返回当前 `GregorianCalendar` 时间值下给定字段的实际最大值，类型为 `int`。
 
 ## 示例
 

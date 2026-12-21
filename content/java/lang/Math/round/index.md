@@ -5,12 +5,14 @@ compat: java.lang.Math#round
 
 # round()
 
-`Math` 的 **`round`** 返回最接近参数的整数，平局（恰好 `.5`）时统一向正无穷方向取整。有 `double` 和 `float` 两个重载，分别返回 `long` 和 `int`。
-
 ```java
 public static long round(double value)
 public static int round(float value)
 ```
+
+## 描述
+
+`Math` 的 **`round`** 返回最接近参数的整数，平局（恰好 `.5`）时统一向正无穷方向取整。有 `double` 和 `float` 两个重载，分别返回 `long` 和 `int`。
 
 返回值是整数类型：`double` 重载返回 `long`，`float` 重载返回 `int`。平局规则和 {{Jref java.lang.Math#rint}} 不同：`round(2.5)` 是 `3`、`round(-2.5)` 是 `-2`，而 `rint` 这两者都取偶数（`2.0` 和 `-2.0`）。另外对超出范围的输入不会抛异常，而是饱和到 `Long` / `Integer` 的最小或最大值，需要留意。
 

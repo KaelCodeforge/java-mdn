@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#containsKey
 
 # containsKey()
 
-判断 `WeakHashMap` 是否包含指定键的映射。键相等按 `key == null ? k == null : key.equals(k)` 判断；`WeakHashMap` 支持 `null` 键，因此 `containsKey(null)` 也可能为 `true`。
-
 ```java
 public boolean containsKey(Object key)
 ```
+
+## 描述
+
+判断 `WeakHashMap` 是否包含指定键的映射。键相等按 `key == null ? k == null : key.equals(k)` 判断；`WeakHashMap` 支持 `null` 键，因此 `containsKey(null)` 也可能为 `true`。
 
 查找时会顺便清理已失效的弱引用条目。即使某个键映射的值是 `null`，只要这条映射还在，`containsKey` 就返回 `true`；这正好可以用来区分“键不存在”和“键显式映射到 `null`”。反过来，由于键是弱引用，如果某个键已经没有外部强引用而被回收，它的条目随时可能消失，`containsKey` 的结果也可能从 `true` 变成 `false`。
 

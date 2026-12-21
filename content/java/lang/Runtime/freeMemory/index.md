@@ -5,11 +5,13 @@ compat: java.lang.Runtime#freeMemory
 
 # freeMemory()
 
-`Runtime` 的 **`freeMemory()`** 返回 Java 虚拟机当前空闲内存量的近似值，单位是字节。
-
 ```java
 public long freeMemory()
 ```
+
+## 描述
+
+`Runtime` 的 **`freeMemory()`** 返回 Java 虚拟机当前空闲内存量的近似值，单位是字节。
 
 返回的是「当前可供将来分配对象使用的内存」的估计值。调用 {{Jref java.lang.Runtime#gc}} 建议虚拟机回收垃圾后，`freeMemory()` 的返回值可能增大。已用内存可以粗略地用 {{Jref java.lang.Runtime#totalMemory}} 减去本方法的返回值来估算。
 

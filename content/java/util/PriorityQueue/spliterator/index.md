@@ -5,11 +5,13 @@ compat: java.util.PriorityQueue#spliterator
 
 # spliterator()
 
-`PriorityQueue` 的 **`spliterator`** 创建一个**延迟绑定**（late-binding）且 **fail-fast** 的 `Spliterator`，用来遍历队列中的元素。
-
 ```java
 public final Spliterator<E> spliterator()
 ```
+
+## 描述
+
+`PriorityQueue` 的 **`spliterator`** 创建一个**延迟绑定**（late-binding）且 **fail-fast** 的 `Spliterator`，用来遍历队列中的元素。
 
 这个 `Spliterator` 报告 `SIZED`、`SUBSIZED` 和 `NONNULL` 三种特征：它知道准确的大小、可以拆分成同样知道大小的子拆分器，并且遍历出的元素都非 `null`。拆分与遍历基于底层数组，元素顺序同样没有保证。重写实现应当说明额外报告的特征值。
 

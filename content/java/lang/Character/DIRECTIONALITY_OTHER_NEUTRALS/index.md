@@ -5,11 +5,13 @@ compat: java.lang.Character#DIRECTIONALITY_OTHER_NEUTRALS
 
 # DIRECTIONALITY_OTHER_NEUTRALS
 
-Unicode 双向类别 `ON`（Other Neutral，其他中性）的常量，属于中性类型（Neutral）。感叹号 `!`、问号 `?` 等既不属于数字也不属于字母的符号双向类别是 `ON`，`Character.getDirectionality('!')` 返回这个值。
-
 ```java
 public static final byte DIRECTIONALITY_OTHER_NEUTRALS
 ```
+
+## 描述
+
+Unicode 双向类别 `ON`（Other Neutral，其他中性）的常量，属于中性类型（Neutral）。感叹号 `!`、问号 `?` 等既不属于数字也不属于字母的符号双向类别是 `ON`，`Character.getDirectionality('!')` 返回这个值。
 
 ## 字段值
 

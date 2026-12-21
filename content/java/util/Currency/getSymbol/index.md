@@ -5,12 +5,14 @@ compat: java.util.Currency#getSymbol
 
 # getSymbol()
 
-`Currency` 的 **`getSymbol`** 返回这种货币在某个区域下用于显示的货币符号：无参重载使用默认的 `DISPLAY` 区域，带 `Locale` 的重载使用指定区域。以美元为例，在 `Locale.US` 下符号是 `$`，在其它区域可能是 `US$`；如果确定不了符号，就回退到 ISO 4217 货币代码。
-
 ```java
 public String getSymbol()
 public String getSymbol(java.util.Locale locale)
 ```
+
+## 描述
+
+`Currency` 的 **`getSymbol`** 返回这种货币在某个区域下用于显示的货币符号：无参重载使用默认的 `DISPLAY` 区域，带 `Locale` 的重载使用指定区域。以美元为例，在 `Locale.US` 下符号是 `$`，在其它区域可能是 `US$`；如果确定不了符号，就回退到 ISO 4217 货币代码。
 
 无参形式等价于调用 `getSymbol(Locale.getDefault(Locale.Category.DISPLAY))`。
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#isSurrogate
 
 # isSurrogate()
 
-判断给定的 `char` 是否是 Unicode 代理项代码单元（surrogate code unit）。代理项本身不代表字符，只在 UTF-16 编码中用来表示增补字符。一个 `char` 是代理项代码单元，当且仅当它是低代理项或高代理项。
-
 ```java
 public static boolean isSurrogate(char character)
 ```
+
+## 描述
+
+判断给定的 `char` 是否是 Unicode 代理项代码单元（surrogate code unit）。代理项本身不代表字符，只在 UTF-16 编码中用来表示增补字符。一个 `char` 是代理项代码单元，当且仅当它是低代理项或高代理项。
 
 ## 参数
 

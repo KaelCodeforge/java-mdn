@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#forEach
 
 # forEach()
 
-对 map 中的每个条目执行给定的操作，直到所有条目都被处理或操作抛出异常为止。异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；如果在遍历期间 map 被结构修改，会抛出 `ConcurrentModificationException`。条目的处理顺序没有保证。
-
 ```java
 public void forEach(java.util.function.BiConsumer<? super K, ? super V> action)
 ```
+
+## 描述
+
+对 map 中的每个条目执行给定的操作，直到所有条目都被处理或操作抛出异常为止。异常会原样传给调用方。`IdentityHashMap` 覆写了这个默认方法，直接遍历内部表；如果在遍历期间 map 被结构修改，会抛出 `ConcurrentModificationException`。条目的处理顺序没有保证。
 
 ## 参数
 

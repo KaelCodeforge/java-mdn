@@ -5,16 +5,19 @@ compat: java.lang.Integer#hashCode
 
 # hashCode()
 
-两个重载：实例版返回**被包装的值本身**（`42` 的 `hashCode` 就是 42）；静态版是同一规则对裸 `int` 的提取，写 `hash(Object)` 时用得上。
-
 ```java
 public int hashCode()
 public static int hashCode(int value)
 ```
 
+## 描述
+
+两个重载：实例版返回**被包装的值本身**（`42` 的 `hashCode` 就是 42）；静态版是同一规则对裸 `int` 的提取，写 `hash(Object)` 时用得上。
+
 ## 返回值
 
-实例版返回被包装的值本身（`42` 的 `hashCode` 是 42）；静态版对裸 `int` 是同一规则。
+- 实例方法 `hashCode()`：返回被包装的值本身（`Integer.valueOf(42).hashCode()` 返回 `42`）。
+- 静态方法 `hashCode(int value)`：返回传入的 `int` 值本身。
 
 ## 示例
 

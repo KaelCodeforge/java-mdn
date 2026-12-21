@@ -5,12 +5,14 @@ compat: java.util.stream.Stream#collect
 
 # collect()
 
-`Stream` 的 **`collect`** 对流元素执行**可变归约**（mutable reduction）：结果是一个可变的结果容器（例如 `ArrayList`、`StringBuilder`），元素通过更新容器的状态并入，而不是替换整个结果。它是终端操作，有两个重载：传入现成的 `Collector`，或直接传入三件套（容器工厂、累加器、合并器）。
-
 ```java
 public abstract R collect(java.util.stream.Collector<? super T, A, R> collector)
 public abstract R collect(java.util.function.Supplier<R> supplier, java.util.function.BiConsumer<R, ? super T> accumulator, java.util.function.BiConsumer<R, R> combiner)
 ```
+
+## 描述
+
+`Stream` 的 **`collect`** 对流元素执行**可变归约**（mutable reduction）：结果是一个可变的结果容器（例如 `ArrayList`、`StringBuilder`），元素通过更新容器的状态并入，而不是替换整个结果。它是终端操作，有两个重载：传入现成的 `Collector`，或直接传入三件套（容器工厂、累加器、合并器）。
 
 三参数重载的语义等价于：
 
@@ -20,6 +22,9 @@ for (T element : this stream)
     accumulator.accept(result, element);
 return result;
 ```
+
+- `collect(Collector)` 重载在并行且收集器是 `CONCURRENT`、同时流无序或收集器无序时，会执行并发归约，可能只有一个结果容器。
+- 即使并行执行时使用了非线程安全的容器（如 `ArrayList`），实现也会维护隔离并合并中间结果，调用方不需要额外同步。
 
 ## 参数
 
@@ -39,8 +44,6 @@ return result;
 返回归约得到的结果容器，类型为 `R`：就是由 `supplier` 创建、经 `accumulator` 累积（并行时经 `combiner` 合并）的那个容器对象本身。
 
 - 三参数重载在流为空时返回 `supplier` 创建的空容器。
-- `Collector` 重载在并行且收集器是 `CONCURRENT`、同时流无序或收集器无序时，会执行并发归约，可能只有一个结果容器。
-- 即使并行执行时使用了非线程安全的容器（如 `ArrayList`），实现也会维护隔离并合并中间结果，调用方不需要额外同步。
 
 ## 示例
 

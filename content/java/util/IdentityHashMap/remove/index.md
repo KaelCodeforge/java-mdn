@@ -5,11 +5,13 @@ compat: java.util.IdentityHashMap#remove
 
 # remove()
 
-如果存在该键的映射（键按引用相等判断），就从 map 中移除它。
-
 ```java
 public V remove(Object key)
 ```
+
+## 描述
+
+如果存在该键的映射（键按引用相等判断），就从 map 中移除它。
 
 ## 参数
 

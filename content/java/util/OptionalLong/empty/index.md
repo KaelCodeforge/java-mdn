@@ -5,17 +5,19 @@ compat: java.util.OptionalLong#empty
 
 # empty()
 
-`OptionalLong` 的 **`empty`** 静态工厂返回一个不含值的空实例：它表示「没有 `long` 值」这一结果本身，而不是某个特殊数值。
-
 ```java
 public static OptionalLong empty()
 ```
 
+## 描述
+
+`OptionalLong` 的 **`empty`** 静态工厂返回一个不含值的空实例：它表示「没有 `long` 值」这一结果本身，而不是某个特殊数值。
+
+不要用 `==` 去和某个 `empty()` 返回值比较来判断「有没有值」：规范并不保证空实例是同一个单例对象，请用 `isPresent()` 判断。
+
 ## 返回值
 
 返回一个空的 `OptionalLong` 实例：`isPresent()` 为 `false`，`getAsLong()` 会抛 `NoSuchElementException`，`orElse` 一类兜底方法会生效。
-
-不要用 `==` 去和某个 `empty()` 返回值比较来判断「有没有值」：规范并不保证空实例是同一个单例对象，请用 `isPresent()` 判断。
 
 ## 示例
 

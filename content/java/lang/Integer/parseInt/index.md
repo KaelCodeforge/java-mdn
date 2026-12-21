@@ -5,12 +5,16 @@ compat: java.lang.Integer#parseInt
 
 # parseInt()
 
-把字符串解析成 `int`，两个重载：纯十进制版本和显式进制版本。数字符串解析的**正统入口**。
-
 ```java
 public static int parseInt(String string) throws NumberFormatException
 public static int parseInt(String string, int radix) throws NumberFormatException
 ```
+
+## 描述
+
+把字符串解析成 `int`，两个重载：纯十进制版本和显式进制版本。数字符串解析的**正统入口**。
+
+**所有非法输入一律 `NumberFormatException`**（运行时异常，不必显式捕获声明）：首尾空白、非法字符、超出 `int` 范围。要「宽松解析」先自己 `trim`。
 
 ## 参数
 
@@ -18,9 +22,7 @@ public static int parseInt(String string, int radix) throws NumberFormatExceptio
 
 ## 返回值
 
-解析出的 `int`。
-
-**所有非法输入一律 `NumberFormatException`**（运行时异常，不必显式捕获声明）：首尾空白、非法字符、超出 `int` 范围。要「宽松解析」先自己 `trim`：
+返回解析出的 `int`。两个重载都返回原始类型 `int`，不返回 `Integer` 对象。
 
 ## 示例
 

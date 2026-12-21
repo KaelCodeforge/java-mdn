@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#length
 
 # length()
 
-`StringBuffer` 的 **`length`** 返回当前字符序列的长度，也就是字符的个数（按 UTF-16 代码单元计）。
-
 ```java
 public int length()
 ```
+
+## 描述
+
+`StringBuffer` 的 **`length`** 返回当前字符序列的长度，也就是字符的个数（按 UTF-16 代码单元计）。
 
 长度随 `append`、`insert`、`delete`、`replace`、`setLength` 等操作变化：每次追加或插入增加相应字符数，删除则减少。缓冲区内部另有 `capacity()` 表示存储空间大小，`length()` 永远不超过当前容量。
 

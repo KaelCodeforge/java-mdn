@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#removeFirst
 
 # removeFirst()
 
-`ArrayDeque` 的 **`removeFirst()`** 移除并返回 deque 的第一个元素（队头）。它遵循 `Deque.removeFirst` 的约定：deque 为空时抛出 `NoSuchElementException`。与 `pollFirst()` 的区别只在于空 deque 时的行为。
-
 ```java
 public E removeFirst()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`removeFirst()`** 移除并返回 deque 的第一个元素（队头）。它遵循 `Deque.removeFirst` 的约定：deque 为空时抛出 `NoSuchElementException`。与 `pollFirst()` 的区别只在于空 deque 时的行为。
 
 ## 返回值
 

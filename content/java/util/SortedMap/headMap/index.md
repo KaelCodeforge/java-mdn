@@ -5,11 +5,13 @@ compat: java.util.SortedMap#headMap
 
 # headMap()
 
-`SortedMap` 的 **`headMap(K toKey)`** 返回本映射中键**严格小于** `toKey` 的部分的视图。
-
 ```java
 public abstract SortedMap<K, V> headMap(K toKey)
 ```
+
+## 描述
+
+`SortedMap` 的 **`headMap(K toKey)`** 返回本映射中键**严格小于** `toKey` 的部分的视图。
 
 ## 参数
 

@@ -5,11 +5,13 @@ compat: java.util.Deque#removeFirstOccurrence
 
 # removeFirstOccurrence()
 
-`Deque` 的 **`removeFirstOccurrence`** 从队头向队尾查找并删除第一个与给定对象相等的元素：删掉了返回 `true`，队列里没有该元素则原样不动并返回 `false`。
-
 ```java
 public abstract boolean removeFirstOccurrence(Object object)
 ```
+
+## 描述
+
+`Deque` 的 **`removeFirstOccurrence`** 从队头向队尾查找并删除第一个与给定对象相等的元素：删掉了返回 `true`，队列里没有该元素则原样不动并返回 `false`。
 
 判断相等用的是 `(object == null ? e == null : object.equals(e))`：`object` 为 `null` 时匹配的是队列中的 `null` 元素（前提是该实现允许 `null`）。它是 `Deque` 为删除内部元素专门提供的两个方法之一，另一个是从另一端找的 {{Jref java.util.Deque#removeLastOccurrence}}；在 `Deque` 接口里它与 `remove(Object)` 等价。
 

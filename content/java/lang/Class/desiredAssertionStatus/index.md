@@ -5,11 +5,13 @@ compat: java.lang.Class#desiredAssertionStatus
 
 # desiredAssertionStatus()
 
-`Class` 的 **`desiredAssertionStatus()`** 方法返回一个 `boolean`：如果这个类在调用时刻被初始化，将会分配给它的断言状态。
-
 ```java
 public boolean desiredAssertionStatus()
 ```
+
+## 描述
+
+`Class` 的 **`desiredAssertionStatus()`** 方法返回一个 `boolean`：如果这个类在调用时刻被初始化，将会分配给它的断言状态。
 
 状态按优先级确定：如果该类本身设置过断言状态，返回最近一次的设置；否则，如果存在适用于该类的包默认断言状态，返回最具体的相关包默认设置；否则，如果该类不是系统类（即有自己的类加载器），返回其类加载器的默认断言状态；最后返回系统类默认断言状态。
 

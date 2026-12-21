@@ -5,11 +5,13 @@ compat: java.util.LinkedHashMap#get
 
 # get()
 
-`LinkedHashMap` 的 **`get`** 返回指定键所映射到的值；如果 map 中不包含该键的映射，则返回 `null`。
-
 ```java
 public V get(Object key)
 ```
+
+## 描述
+
+`LinkedHashMap` 的 **`get`** 返回指定键所映射到的值；如果 map 中不包含该键的映射，则返回 `null`。
 
 更正式地说，如果 map 中存在从键 `k` 到值 `v` 的映射，且满足 `key == null ? k == null : key.equals(k)`，则返回 `v`；否则返回 `null`（最多只可能有一个这样的映射）。返回 `null` **并不一定**说明 map 中没有该键的映射：也可能 map 显式地把该键映射到 `null`，这时可以用 `containsKey` 加以区分。
 

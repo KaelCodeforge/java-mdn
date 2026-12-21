@@ -5,11 +5,15 @@ compat: java.lang.SecurityManager#checkTopLevelWindow
 
 # checkTopLevelWindow()
 
-`SecurityManager.checkTopLevelWindow` 判断调用线程是否受信任弹出一个新的顶层窗口。返回 `false` 时，调用方仍然可以显示窗口，但应当附带某种可见的警告；返回 `true` 时可以不加特殊限制地显示。它和大多数 `check` 方法不同：拒绝访问时**不向外抛异常**，而是用布尔值表达“是否受信任”。
-
 ```java
 public boolean checkTopLevelWindow(Object window)
 ```
+
+## 描述
+
+> **已废弃并已删除**：`SecurityManager` 已废弃，本成员随之废弃，且已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`SecurityManager.checkTopLevelWindow` 判断调用线程是否受信任弹出一个新的顶层窗口。返回 `false` 时，调用方仍然可以显示窗口，但应当附带某种可见的警告；返回 `true` 时可以不加特殊限制地显示。它和大多数 `check` 方法不同：拒绝访问时**不向外抛异常**，而是用布尔值表达“是否受信任”。
 
 默认实现调用 `checkPermission(new AWTPermission("showWindowWithoutWarningBanner"))`：没有抛出 `SecurityException` 就返回 `true`，否则返回 `false`。在不包含 `java.awt` 的精简 Profile 中改为检查 `java.security.AllPermission`。子类如果重写这个方法，应在原本要返回 `false` 的位置调用 `super.checkTopLevelWindow`，并返回它的结果。
 

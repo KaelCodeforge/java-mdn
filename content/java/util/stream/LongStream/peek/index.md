@@ -5,11 +5,15 @@ compat: java.util.stream.LongStream#peek
 
 # peek()
 
-`peek` 返回一个流，在从结果流消费元素时，对每个元素额外执行给定的动作 `action`。这是一个中间操作，它是惰性的：没有终结操作时 `action` 一次也不会执行。它主要用来支持调试，观察元素流经流水线某个位置时的值。
-
 ```java
 public abstract LongStream peek(java.util.function.LongConsumer action)
 ```
+
+## 描述
+
+`peek` 返回一个流，在从结果流消费元素时，对每个元素额外执行给定的动作 `action`。这是一个中间操作，它是惰性的：没有终结操作时 `action` 一次也不会执行。它主要用来支持调试，观察元素流经流水线某个位置时的值。
+
+在并行流水线中，`action` 可以在上游元素变得可用的任意时间、任意线程上被调用；如果动作修改共享状态，调用方必须自行提供所需的同步。除调试外，常见合法用途是在终结操作触发时顺便记录日志。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract LongStream peek(java.util.function.LongConsumer action)
 ## 返回值
 
 返回一个新的 `LongStream`，元素与原流完全相同，只是在消费过程中顺带执行 `action`。
-
-在并行流水线中，`action` 可以在上游元素变得可用的任意时间、任意线程上被调用；如果动作修改共享状态，调用方必须自行提供所需的同步。除调试外，常见合法用途是在终结操作触发时顺便记录日志。
 
 ## 示例
 

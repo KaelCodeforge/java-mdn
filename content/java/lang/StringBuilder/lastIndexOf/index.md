@@ -5,14 +5,16 @@ compat: java.lang.StringBuilder#lastIndexOf
 
 # lastIndexOf()
 
-`StringBuilder` 的 **`lastIndexOf`** 返回指定子串在字符序列中**最后一次**出现的起始下标；找不到时返回 `-1`。有两个重载：一个在整个序列里查找，另一个只在下标不超过 `fromIndex` 的范围内查找。
-
 ```java
 public int lastIndexOf(String string)
 public int lastIndexOf(String string, int fromIndex)
 ```
 
-单参数版本返回满足 `startsWith(string, k)` 的最大下标 `k`；空串 `""` 被认为出现在 `length()` 处，所以空串返回当前长度。双参数版本返回满足 `k <= Math.min(fromIndex, this.length())` 且 `startsWith(string, k)` 的最大下标 `k`；`fromIndex` 为负数时直接返回 `-1`，大于等于长度时按长度处理。
+## 描述
+
+`StringBuilder` 的 **`lastIndexOf`** 返回指定子串在字符序列中**最后一次**出现的起始下标；找不到时返回 `-1`。有两个重载：一个在整个序列里查找，另一个只在下标不超过 `fromIndex` 的范围内查找。
+
+单参数版本返回满足 `startsWith(string, k)` 的最大下标 `k`；空串 `""` 被认为出现在 `length()` 处，所以空串返回当前长度。双参数版本返回满足 `k <= Math.min(fromIndex, this.length())` 且 `startsWith(string, k)` 的最大下标 `k`；`fromIndex` 为负数时直接返回 `-1`，大于等于长度时按长度处理。方法只读取序列，不修改序列内容。
 
 ## 参数
 
@@ -25,7 +27,7 @@ public int lastIndexOf(String string, int fromIndex)
 
 ## 返回值
 
-返回 `int`：子串最后一次出现的起始下标（从 0 开始）；找不到返回 `-1`。单参数版本查找空串返回 `length()`；本方法不修改序列内容。
+返回 `int`：子串最后一次出现的起始下标（从 0 开始）；找不到返回 `-1`。单参数版本查找空串返回 `length()`；双参数版本在 `fromIndex` 为负数时返回 `-1`。
 
 ## 示例
 

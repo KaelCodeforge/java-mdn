@@ -5,11 +5,13 @@ compat: java.util.Calendar#internalGet
 
 # internalGet()
 
-返回给定日历字段的内部原始值。本方法**不做规范化或校验**，也不会触发 {{Jref java.util.Calendar#complete}} 的计算，只是读取内部 `fields` 数组中的当前值；它主要供子类在实现 `computeFields`、`computeTime` 时使用。与 {{Jref java.util.Calendar#get}} 的区别是：`get` 会先补全并规范化字段（例如把宽松模式下非法的 2 月 31 日归一化为 3 月 2 日），而 `internalGet` 读到的仍是原始设置值。
-
 ```java
 protected final int internalGet(int field)
 ```
+
+## 描述
+
+返回给定日历字段的内部原始值。本方法**不做规范化或校验**，也不会触发 {{Jref java.util.Calendar#complete}} 的计算，只是读取内部 `fields` 数组中的当前值；它主要供子类在实现 `computeFields`、`computeTime` 时使用。与 {{Jref java.util.Calendar#get}} 的区别是：`get` 会先补全并规范化字段（例如把宽松模式下非法的 2 月 31 日归一化为 3 月 2 日），而 `internalGet` 读到的仍是原始设置值。
 
 ## 参数
 

@@ -5,14 +5,18 @@ compat: java.util.Scanner#nextByte
 
 # nextByte()
 
-`Scanner` 的 **`nextByte`** 把下一个 token 解析为 `byte`，匹配成功后扫描位置前进到 token 之后。无参重载使用扫描器的默认基数，带 `radix` 的重载按指定基数解释该 token。
-
 ```java
 public byte nextByte()
 public byte nextByte(int radix)
 ```
 
+## 描述
+
+`Scanner` 的 **`nextByte`** 把下一个 token 解析为 `byte`，匹配成功后扫描位置前进到 token 之后。无参重载使用扫描器的默认基数，带 `radix` 的重载按指定基数解释该 token。
+
 `nextByte()` 的行为与 `nextByte(radix)` 完全相同，其中 `radix` 是扫描器的默认基数（初始为 10）。
+
+解析时，token 会先去掉与区域相关的正负前缀、分组分隔符和后缀，非 ASCII 数字经 `Character.digit` 映射为 ASCII 数字，再交给 `Byte.parseByte(String, int)` 按对应基数转换。
 
 ## 参数
 
@@ -24,8 +28,6 @@ public byte nextByte(int radix)
 ## 返回值
 
 返回从输入中扫描到的 `byte` 值。若 token 不匹配整数语法或超出 `byte` 范围（-128 到 127），则不会返回，而是抛 `InputMismatchException`，且该 token 留在输入中不被跳过。
-
-解析时，token 会先去掉与区域相关的正负前缀、分组分隔符和后缀，非 ASCII 数字经 `Character.digit` 映射为 ASCII 数字，再交给 `Byte.parseByte(String, int)` 按对应基数转换。
 
 ## 异常
 

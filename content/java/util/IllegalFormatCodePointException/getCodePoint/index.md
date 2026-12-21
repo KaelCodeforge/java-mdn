@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatCodePointException#getCodePoint
 
 # getCodePoint()
 
-返回导致异常的非法 Unicode 码点，即按 `Character.isValidCodePoint` 判定为无效的那个码点值。
-
 ```java
 public int getCodePoint()
 ```
+
+## 描述
+
+返回导致异常的非法 Unicode 码点，即按 `Character.isValidCodePoint` 判定为无效的那个码点值。
 
 返回值就是创建异常时传入的整数：`Formatter` 抛出异常时是 `%c` 转换收到的那个非法整数（例如 `0x110000` 或 `-1`），直接构造时是传给构造器的 `value`。本方法不做范围检查、不做格式化，原样返回保存的 `int`。
 

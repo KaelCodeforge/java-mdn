@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#scalb
 
 # scalb()
 
-`StrictMath` 的 **`scalb`** 返回 `value × 2^scaleFactor`，相当于把浮点数的指数整体平移 `scaleFactor` 位，舍入效果等同于一次正确舍入的浮点乘法。
-
 ```java
 public static double scalb(double value, int scaleFactor)
 public static float scalb(float value, int scaleFactor)
 ```
+
+## 描述
+
+`StrictMath` 的 **`scalb`** 返回 `value × 2^scaleFactor`，相当于把浮点数的指数整体平移 `scaleFactor` 位，舍入效果等同于一次正确舍入的浮点乘法。
 
 如果结果的指数落在 `MIN_EXPONENT` 与 `MAX_EXPONENT` 之间，答案是精确计算的；如果结果的指数会大于 `MAX_EXPONENT`，返回同符号的无穷。注意结果若为次正规数（subnormal）可能丢失精度：当 `scalb(x, n)` 是次正规数时，`scalb(scalb(x, n), -n)` 不一定等于 `x`。只要结果不是 `NaN`，它的符号就和 `value` 相同。
 

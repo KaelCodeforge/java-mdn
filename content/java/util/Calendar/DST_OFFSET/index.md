@@ -5,11 +5,13 @@ compat: java.util.Calendar#DST_OFFSET
 
 # DST_OFFSET
 
-用于 `get` 和 `set` 的字段编号，表示夏令时偏移量，单位为毫秒。如果日历所用的 `TimeZone` 实现支持历史夏令时规则变更，这个字段会反映对应时刻正确的夏令时偏移。
-
 ```java
 public static final int DST_OFFSET
 ```
+
+## 描述
+
+用于 `get` 和 `set` 的字段编号，表示夏令时偏移量，单位为毫秒。如果日历所用的 `TimeZone` 实现支持历史夏令时规则变更，这个字段会反映对应时刻正确的夏令时偏移。
 
 ## 字段值
 

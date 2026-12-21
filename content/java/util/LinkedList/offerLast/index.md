@@ -5,11 +5,13 @@ compat: java.util.LinkedList#offerLast
 
 # offerLast()
 
-`LinkedList.offerLast` 把指定元素插入链表的末尾（作为最后一个元素）。它是 `Deque` 接口的尾部插入方法，与 `addLast` 的区别在于失败时返回 `false`；`LinkedList` 容量不受限，总能插入成功。
-
 ```java
 public boolean offerLast(E element)
 ```
+
+## 描述
+
+`LinkedList.offerLast` 把指定元素插入链表的末尾（作为最后一个元素）。它是 `Deque` 接口的尾部插入方法，与 `addLast` 的区别在于失败时返回 `false`；`LinkedList` 容量不受限，总能插入成功。
 
 ## 参数
 

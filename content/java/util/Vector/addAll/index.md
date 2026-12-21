@@ -5,12 +5,14 @@ compat: java.util.Vector#addAll
 
 # addAll()
 
-`Vector.addAll` 有两个重载：`addAll(Collection)` 把集合的全部元素按迭代器顺序追加到末尾，`addAll(int, Collection)` 把全部元素插入到指定下标处。
-
 ```java
 public boolean addAll(java.util.Collection<? extends E> collection)
 public boolean addAll(int index, java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`Vector.addAll` 有两个重载：`addAll(Collection)` 把集合的全部元素按迭代器顺序追加到末尾，`addAll(int, Collection)` 把全部元素插入到指定下标处。
 
 插入时，原下标处的元素及之后的所有元素整体右移；新元素按集合迭代器返回的顺序排列。如果在操作进行期间修改了传入的集合，行为未定义；`addAll(this)` 就是这种情况的典型，因此不要把自己加给自己。
 

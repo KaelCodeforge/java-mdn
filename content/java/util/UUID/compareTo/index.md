@@ -5,11 +5,13 @@ compat: java.util.UUID#compareTo
 
 # compareTo()
 
-把这个 UUID 与指定的 UUID 比较大小。两个 UUID 比较时，第一个不相同的最高有效字段较大的那个 UUID 更大；由于 `UUID` 实现了 `Comparable<UUID>`，可以直接交给排序和比较工具使用。
-
 ```java
 public int compareTo(java.util.UUID value)
 ```
+
+## 描述
+
+把这个 UUID 与指定的 UUID 比较大小。两个 UUID 比较时，第一个不相同的最高有效字段较大的那个 UUID 更大；由于 `UUID` 实现了 `Comparable<UUID>`，可以直接交给排序和比较工具使用。
 
 当前实现先把两个 UUID 当作由高 64 位、低 64 位组成的数来比：先比 `getMostSignificantBits()`，不同就定出结果；高 64 位相同再比 `getLeastSignificantBits()`。
 

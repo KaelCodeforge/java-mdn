@@ -5,12 +5,24 @@ compat: java.util.stream.IntStream#reduce
 
 # reduce()
 
-`IntStream` 的 **`reduce`** 把流中所有元素通过一个结合性的二元运算折叠成一个值，有两个重载：带 `identity` 的把空流归约为 `identity` 本身并返回 `int`；不带 `identity` 的把空流表示为 `OptionalInt.empty()`。两者都是**终端操作**。
-
 ```java
 public abstract OptionalInt reduce(java.util.function.IntBinaryOperator operation)
 public abstract int reduce(int identity, java.util.function.IntBinaryOperator operation)
 ```
+
+## 描述
+
+`IntStream` 的 **`reduce`** 把流中所有元素通过一个结合性的二元运算折叠成一个值，有两个重载：带 `identity` 的把空流归约为 `identity` 本身并返回 `int`；不带 `identity` 的把空流表示为 `OptionalInt.empty()`。两者都是**终端操作**。
+
+`sum`、`min`、`max`、`average` 都是规约的特例，例如求和可以写成：
+
+```java
+int sum = integers.reduce(0, Integer::sum);
+```
+
+与循环里维护一个累加变量相比，`reduce` 式的写法在并行时更容易安全地拆分与合并，数据竞争的风险小得多。
+
+两种规约都不要求顺序执行，因此可以无缝并行化，不需要额外同步。
 
 ## 参数
 
@@ -25,18 +37,6 @@ public abstract int reduce(int identity, java.util.function.IntBinaryOperator op
 
 - `reduce(int identity, IntBinaryOperator operation)`：返回 `int`，等价于 `result = identity; for (int e : 流) result = operation.applyAsInt(result, e);`。流为空时直接返回 `identity`。
 - `reduce(IntBinaryOperator operation)`：返回 `OptionalInt`，流为空时返回 `OptionalInt.empty()`；只有一个元素时直接返回该元素，不调用 `operation`。
-
-两种规约都不要求顺序执行，因此可以无缝并行化，不需要额外同步。
-
-## 说明
-
-`sum`、`min`、`max`、`average` 都是规约的特例，例如求和可以写成：
-
-```java
-int sum = integers.reduce(0, Integer::sum);
-```
-
-与循环里维护一个累加变量相比，`reduce` 式的写法在并行时更容易安全地拆分与合并，数据竞争的风险小得多。
 
 ## 示例
 

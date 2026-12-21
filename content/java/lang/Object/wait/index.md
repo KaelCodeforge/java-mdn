@@ -5,8 +5,6 @@ compat: java.lang.Object#wait
 
 # wait()
 
-让当前线程在这个对象的监视器上**释放锁并等待**，直到被 `notify` / `notifyAll` 唤醒、被中断或（带超时的版本）超时。三个重载的差别只在等多久：
-
 ```java
 public final void wait() throws InterruptedException
 
@@ -14,6 +12,10 @@ public final void wait(long timeoutMillis) throws InterruptedException
 
 public final void wait(long timeoutMillis, int nanoseconds) throws InterruptedException
 ```
+
+## 描述
+
+让当前线程在这个对象的监视器上**释放锁并等待**，直到被 `notify` / `notifyAll` 唤醒、被中断或（带超时的版本）超时。三个重载的差别只在等多久：
 
 **通用规则**
 
@@ -32,11 +34,51 @@ synchronized (lock) {
 
 **不持锁就调用**
 
+不持有这个对象的锁就调用 `wait()`，会直接抛 `IllegalMonitorStateException`。
+
+**日常代码别直接用它**
+
+`wait` / `notify` 是监视器模型的底层原语，正确使用要同时处理好锁、条件、虚假唤醒和中断。`java.util.concurrent` 里的 `BlockingQueue`、`Condition`、`CountDownLatch` 封装了同一套能力，出错的余地小得多。
+
+### Object.wait()
+
+<span id="wait-void"></span>
+
+```java
+public final void wait() throws InterruptedException
+```
+
+无限期等待，只能被 `notify` / `notifyAll` 或中断唤醒。示例里用的就是它。
+
+### Object.wait(long timeoutMillis)
+
+<span id="wait-long"></span>
+
+```java
+public final void wait(long timeoutMillis) throws InterruptedException
+```
+
+最多等 `timeoutMillis` 毫秒，没人唤醒也会自己回来——所以醒来**必须**重新检查条件，不能默认「醒了就是被通知了」。
+
+`timeoutMillis` 为 `0` 表示无限期；负数抛 `IllegalArgumentException`。
+
+### Object.wait(long timeoutMillis, int nanoseconds)
+
+<span id="wait-long-int"></span>
+
+```java
+public final void wait(long timeoutMillis, int nanoseconds) throws InterruptedException
+```
+
+带纳秒补充的超时：实际等待时间约为 `timeoutMillis + nanoseconds`（`nanoseconds` 在 `[0, 999999]` 之外抛 `IllegalArgumentException`）。粒度上很少有系统能精确到纳秒，JVM 只保证**至少**等满要求的时间。
+
 ## 返回值
 
 没有返回值。
 
 ## 示例
+
+**不持锁就调用**
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-illegal-monitor -->
 ```java
@@ -79,31 +121,7 @@ System.out.println(w2.toGenericString());
 ```
 <!-- /doctest -->
 
-**日常代码别直接用它**
-
-`wait` / `notify` 是监视器模型的底层原语，正确使用要同时处理好锁、条件、虚假唤醒和中断。`java.util.concurrent` 里的 `BlockingQueue`、`Condition`、`CountDownLatch` 封装了同一套能力，出错的余地小得多。
-
-#### 逐重载说明
-
-**Object.wait()**
-
-<span id="wait-void"></span>
-
-```java
-public final void wait() throws InterruptedException
-```
-
-无限期等待，只能被 `notify` / `notifyAll` 或中断唤醒。上面握手示例用的就是它。
-
-**Object.wait(long timeoutMillis)**
-
-<span id="wait-long"></span>
-
-```java
-public final void wait(long timeoutMillis) throws InterruptedException
-```
-
-最多等 `timeoutMillis` 毫秒，没人唤醒也会自己回来——所以醒来**必须**重新检查条件，不能默认「醒了就是被通知了」：
+**wait(long) 超时醒来**
 
 <!-- doctest java/lang/Object/ObjectWait.java#wait-timeout -->
 ```java
@@ -117,18 +135,6 @@ System.out.println("等满了吗（40ms <= 实际耗时 < 5000ms）：" + (elaps
 // => 等满了吗（40ms <= 实际耗时 < 5000ms）：true
 ```
 <!-- /doctest -->
-
-`timeoutMillis` 为 `0` 表示无限期；负数抛 `IllegalArgumentException`。
-
-**Object.wait(long timeoutMillis, int nanoseconds)**
-
-<span id="wait-long-int"></span>
-
-```java
-public final void wait(long timeoutMillis, int nanoseconds) throws InterruptedException
-```
-
-带纳秒补充的超时：实际等待时间约为 `timeoutMillis + nanoseconds`（`nanoseconds` 在 `[0, 999999]` 之外抛 `IllegalArgumentException`）。粒度上很少有系统能精确到纳秒，JVM 只保证**至少**等满要求的时间。
 
 ## 版本兼容性
 

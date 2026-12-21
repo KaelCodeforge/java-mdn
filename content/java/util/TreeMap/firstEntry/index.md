@@ -5,11 +5,13 @@ compat: java.util.TreeMap#firstEntry
 
 # firstEntry()
 
-`TreeMap` 的 **`firstEntry`** 返回与映射中最小键关联的键值对；映射为空时返回 `null`。
-
 ```java
 public Map.Entry<K, V> firstEntry()
 ```
+
+## 描述
+
+`TreeMap` 的 **`firstEntry`** 返回与映射中最小键关联的键值对；映射为空时返回 `null`。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.Character#MAX_RADIX
 
 # MAX_RADIX
 
-字符串与数字相互转换时允许的最大进制数，常量的值是 `36`。`Character.digit`、`Character.forDigit` 以及 `Integer.toString(int, int)` 等方法的 `radix` 参数都不应超过这个值。
-
 ```java
 public static final int MAX_RADIX
 ```
+
+## 描述
+
+字符串与数字相互转换时允许的最大进制数，常量的值是 `36`。`Character.digit`、`Character.forDigit` 以及 `Integer.toString(int, int)` 等方法的 `radix` 参数都不应超过这个值。
 
 ## 字段值
 

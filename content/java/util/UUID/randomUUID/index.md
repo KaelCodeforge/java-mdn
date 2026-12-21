@@ -5,11 +5,13 @@ compat: java.util.UUID#randomUUID
 
 # randomUUID()
 
-静态工厂方法，返回一个类型 4（伪随机生成）的 UUID。这个 UUID 使用密码学强度的伪随机数生成器产生。
-
 ```java
 public static UUID randomUUID()
 ```
+
+## 描述
+
+静态工厂方法，返回一个类型 4（伪随机生成）的 UUID。这个 UUID 使用密码学强度的伪随机数生成器产生。
 
 生成过程取 16 个随机字节，把其中第 6 个字节的高 4 位设为版本号 4、第 8 个字节的高 2 位设为 IETF 变体，其余位全部随机。因此每次调用得到的值几乎不可能相同，适合作为订单号、会话 ID、文件名等需要全局唯一的标识；需要可复现、由固定输入决定的 UUID 时改用 `nameUUIDFromBytes()`。
 

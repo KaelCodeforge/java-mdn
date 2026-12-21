@@ -5,11 +5,13 @@ compat: java.lang.Package#getImplementationVendor
 
 # getImplementationVendor()
 
-返回提供这份实现的**组织、供应商或公司名称**。它对应清单里的 `Implementation-Vendor` 属性，和实现标题、实现版本一起标识具体的实现。
-
 ```java
 public String getImplementationVendor()
 ```
+
+## 描述
+
+返回提供这份实现的**组织、供应商或公司名称**。它对应清单里的 `Implementation-Vendor` 属性，和实现标题、实现版本一起标识具体的实现。
 
 ## 返回值
 

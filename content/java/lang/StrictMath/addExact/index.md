@@ -5,12 +5,14 @@ compat: java.lang.StrictMath#addExact
 
 # addExact()
 
-`StrictMath.addExact` 返回两个参数之和；结果超出 `int` 或 `long` 的表示范围时抛 `ArithmeticException`，而不是像 `+` 那样静默回绕。
-
 ```java
 public static int addExact(int value, int other)
 public static long addExact(long value, long other)
 ```
+
+## 描述
+
+`StrictMath.addExact` 返回两个参数之和；结果超出 `int` 或 `long` 的表示范围时抛 `ArithmeticException`，而不是像 `+` 那样静默回绕。
 
 ## 参数
 

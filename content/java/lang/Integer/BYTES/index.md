@@ -5,11 +5,13 @@ compat: java.lang.Integer#BYTES
 
 # BYTES
 
-常量：一个 `int` 占用的字节数，恒为 `4`（`SIZE / 8`）。写数组长度、算缓冲大小时比手写 `4` 自觉。
-
 ```java
 public static final int BYTES
 ```
+
+## 描述
+
+常量：一个 `int` 占用的字节数，恒为 `4`（`SIZE / 8`）。写数组长度、算缓冲大小时比手写 `4` 自觉。
 
 ## 示例
 

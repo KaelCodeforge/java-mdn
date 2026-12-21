@@ -5,11 +5,13 @@ compat: java.util.UnknownFormatFlagsException#getFlags
 
 # getFlags()
 
-返回包含未知标志的标志集合。
-
 ```java
 public String getFlags()
 ```
+
+## 描述
+
+返回包含未知标志的标志集合。
 
 返回值就是构造时传入的标志字符串，原样保存、不解析也不拆分，例如 `?`、`!+`。由格式化器抛出时，它对应格式说明符里出现的那一组标志。
 

@@ -5,11 +5,13 @@ compat: java.lang.Class#getDeclaredAnnotations
 
 # getDeclaredAnnotations()
 
-`Class` 的 **`getDeclaredAnnotations()`** 方法返回直接存在于当前元素上的所有注解，忽略继承的注解。
-
 ```java
 public Annotation[] getDeclaredAnnotations()
 ```
+
+## 描述
+
+`Class` 的 **`getDeclaredAnnotations()`** 方法返回直接存在于当前元素上的所有注解，忽略继承的注解。
 
 如果当前元素上没有直接存在的注解，返回长度为 0 的数组。对于可重复注解，返回的是容器注解，不会展开成多个注解实例。调用方可以自由修改返回的数组，这不会影响其他调用方拿到的数组。
 

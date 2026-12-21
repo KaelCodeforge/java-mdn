@@ -5,11 +5,13 @@ compat: java.util.Calendar#SHORT_STANDALONE
 
 # SHORT_STANDALONE
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的短名称，值为 `32769`。适合日历列头这类单独出现的月份缩写。
-
 ```java
 public static final int SHORT_STANDALONE
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的短名称，值为 `32769`。适合日历列头这类单独出现的月份缩写。
 
 ## 字段值
 

@@ -5,11 +5,13 @@ compat: java.util.stream.Stream#flatMap
 
 # flatMap()
 
-`Stream` 的 **`flatMap`** 对每个元素应用映射函数得到一条流，再把所有映射出的流的内容摊平成一条新流。它把「一对多」的变换结果合并回单条流，是中间操作，惰性执行。
-
 ```java
 public abstract Stream<R> flatMap(java.util.function.Function<? super T, ? extends java.util.stream.Stream<? extends R>> mapper)
 ```
+
+## 描述
+
+`Stream` 的 **`flatMap`** 对每个元素应用映射函数得到一条流，再把所有映射出的流的内容摊平成一条新流。它把「一对多」的变换结果合并回单条流，是中间操作，惰性执行。
 
 ## 参数
 

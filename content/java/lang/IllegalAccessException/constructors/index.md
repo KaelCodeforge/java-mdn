@@ -5,12 +5,19 @@ compat: java.lang.IllegalAccessException#constructors
 
 # IllegalAccessException(...)
 
-`IllegalAccessException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的受检异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public IllegalAccessException()
 public IllegalAccessException(String string)
 ```
+
+## 描述
+
+`IllegalAccessException` 的构造器重载组，共 2 个：无参构造器创建一个不带详细消息的受检异常；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `IllegalAccessException(String)` 只设置详细消息，不设置 cause。
+- 反射 API 在访问权限不足时抛出的 `IllegalAccessException` 会带有运行时生成的详细消息；你也可以用这两个构造器自行创建它。
+- 它是受检异常（继承自 `ReflectiveOperationException`），抛出它的方法必须在签名中声明 `throws IllegalAccessException`，或者就地捕获。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public IllegalAccessException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- 无参构造器不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `IllegalAccessException(String)` 只设置详细消息，不设置 cause。
-- 反射 API 在访问权限不足时抛出的 `IllegalAccessException` 会带有运行时生成的详细消息；你也可以用这两个构造器自行创建它。
-- 它是受检异常（继承自 `ReflectiveOperationException`），抛出它的方法必须在签名中声明 `throws IllegalAccessException`，或者就地捕获。
 
 ## 示例
 

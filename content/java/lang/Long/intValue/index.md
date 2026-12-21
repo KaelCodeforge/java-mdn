@@ -5,11 +5,13 @@ compat: java.lang.Long#intValue
 
 # intValue()
 
-返回这个 `Long` 的值经过**窄化基本类型转换**后的 `int`：只保留低 32 位，高 32 位丢弃，可能改变符号。
-
 ```java
 public int intValue()
 ```
+
+## 描述
+
+返回这个 `Long` 的值经过**窄化基本类型转换**后的 `int`：只保留低 32 位，高 32 位丢弃，可能改变符号。
 
 ## 返回值
 

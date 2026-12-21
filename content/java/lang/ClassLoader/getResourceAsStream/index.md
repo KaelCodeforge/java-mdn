@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#getResourceAsStream
 
 # getResourceAsStream()
 
-`ClassLoader` 的 **`getResourceAsStream`** 找到指定资源并打开输入流，方便直接读取资源内容。它的查找顺序与 `getResource` 完全相同：先父加载器，再 `findResource`。
-
 ```java
 public InputStream getResourceAsStream(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`getResourceAsStream`** 找到指定资源并打开输入流，方便直接读取资源内容。它的查找顺序与 `getResource` 完全相同：先父加载器，再 `findResource`。
 
 实现上先调用 `getResource(name)` 拿到 `URL`，再打开流；如果资源不存在或打开流时发生 I/O 异常，都返回 `null` 而不抛异常。调用方负责关闭返回的流。
 

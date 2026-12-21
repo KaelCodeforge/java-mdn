@@ -5,11 +5,13 @@ compat: java.util.stream.Collectors#summarizingDouble
 
 # summarizingDouble()
 
-`Collectors` 的 **`summarizingDouble`** 返回一个对每个输入元素应用 `double` 映射函数、并返回 `DoubleSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值。
-
 ```java
 public static Collector<T, ?, DoubleSummaryStatistics> summarizingDouble(java.util.function.ToDoubleFunction<? super T> mapper)
 ```
+
+## 描述
+
+`Collectors` 的 **`summarizingDouble`** 返回一个对每个输入元素应用 `double` 映射函数、并返回 `DoubleSummaryStatistics` 汇总统计的收集器；统计对象里包含个数、总和、最小值、最大值和平均值，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 
 ## 参数
 
@@ -20,9 +22,8 @@ public static Collector<T, ?, DoubleSummaryStatistics> summarizingDouble(java.ut
 
 ## 返回值
 
-返回 `Collector<T, ?, DoubleSummaryStatistics>`。
+返回 `Collector<T, ?, DoubleSummaryStatistics>`，收集结果是一次性算好的 `DoubleSummaryStatistics`。
 
-- 收集结果是一次性算好的 `DoubleSummaryStatistics`，可通过 `getCount()`、`getSum()`、`getMin()`、`getMax()`、`getAverage()` 读取各项统计量。
 - 输入为空时返回初始统计：`count = 0`、`sum = 0.0`、`average = 0.0`，`min` 为 `Double.POSITIVE_INFINITY`，`max` 为 `Double.NEGATIVE_INFINITY`。
 
 ## 示例

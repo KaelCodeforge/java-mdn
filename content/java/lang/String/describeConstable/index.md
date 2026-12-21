@@ -5,21 +5,23 @@ compat: java.lang.String#describeConstable
 
 # describeConstable()
 
-`String` 的 **`describeConstable()`** 返回一个装着本字符串的 `Optional<String>`。字符串本来就是可以被加载的常量，所以它的「常量描述」就是它自己。
-
 ```java
 public Optional<String> describeConstable()
 ```
 
-## 返回值
+## 描述
 
-`Optional` 里的值就是接收者本身：`isPresent()` 恒为 `true`，`get()` 拿到的和原字符串是同一个对象引用。不会返回空 `Optional`，也不抛异常。
+`String` 的 **`describeConstable()`** 返回一个装着本字符串的 `Optional<String>`。字符串本来就是可以被加载的常量，所以它的「常量描述」就是它自己。
 
 它是 `Constable` 这套常量 API 的一半，回答「这个值能不能用常量描述、描述是什么」；把描述解析回值的那一半见 {{Jref java.lang.String#resolveConstantDesc}}。`String` 在字节码里对应 `CONSTANT_String`，是天然的可加载常量，所以描述符不需要包装、也不需要查找，直接就是 `this`。
 
 普通业务代码几乎用不到它。会碰到它的场景基本只有三类：写字节码生成/修改工具、处理 `invokedynamic` 与动态常量（condy）、自己实现 `Constable`。日常的字符串拼接、比较、拆分完全不需要。
 
 顺带一提：本方法返回 `Optional` 而不是直接返回 `String`，是为了让「不可描述成常量」的类型（比如任意对象）能合法地返回 `Optional.empty()`，`String` 只是永远走有值那一支。
+
+## 返回值
+
+`Optional` 里的值就是接收者本身：`isPresent()` 恒为 `true`，`get()` 拿到的和原字符串是同一个对象引用。不会返回空 `Optional`，也不抛异常。
 
 ## 示例
 

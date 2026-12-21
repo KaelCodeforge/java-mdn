@@ -5,11 +5,13 @@ compat: java.util.HashMap#putAll
 
 # putAll()
 
-`HashMap` 的 **`putAll`** 把指定 map 中的全部映射复制到当前 map 中。
-
 ```java
 public void putAll(java.util.Map<? extends K, ? extends V> map)
 ```
+
+## 描述
+
+`HashMap` 的 **`putAll`** 把指定 map 中的全部映射复制到当前 map 中。
 
 对于参数 map 中的每个键值对，效果相当于在当前 map 上依次调用 {{Jref java.util.HashMap#put}}：当前 map 已有的同键映射会被参数 map 中的值覆盖，当前 map 独有的条目保持不变。传入空 map 不会改变当前 map。
 

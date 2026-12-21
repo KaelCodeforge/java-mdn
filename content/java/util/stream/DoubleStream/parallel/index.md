@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#parallel
 
 # parallel()
 
-`DoubleStream` 的 **`parallel`** 返回一个等价的并行流。
-
 ```java
 public abstract DoubleStream parallel()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`parallel`** 返回一个等价的并行流。
 
 这是**中间操作**（intermediate operation）。如果流已经是并行的，或者底层流状态已被改为并行，方法可能直接返回它自己。并行执行会利用多核，但结果必须与顺序执行语义一致；如果处理逻辑依赖遍历顺序或共享可变状态，需要自行同步或改用顺序流。
 

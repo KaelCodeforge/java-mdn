@@ -5,11 +5,13 @@ compat: java.lang.Integer#MIN_VALUE
 
 # MIN_VALUE
 
-`int` 能表示的最小值 `-2147483648`（−2³¹）。注意 `Math.abs(MIN_VALUE)` 仍是负数——补码里没有对应它的正数。
-
 ```java
 public static final int MIN_VALUE
 ```
+
+## 描述
+
+`int` 能表示的最小值 `-2147483648`（−2³¹）。注意 `Math.abs(MIN_VALUE)` 仍是负数——补码里没有对应它的正数。
 
 ## 示例
 

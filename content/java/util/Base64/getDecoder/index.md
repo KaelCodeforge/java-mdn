@@ -5,17 +5,21 @@ compat: java.util.Base64#getDecoder
 
 # getDecoder()
 
-返回一个使用 **Basic** 类型 Base64 编码方案进行解码的 `Decoder`。
-
 ```java
 public static Base64.Decoder getDecoder()
 ```
 
-## 返回值
+## 描述
 
-返回一个使用基本（Basic）方案的 `Base64.Decoder` 实例。它接受标准 Base64 字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`）和填充字符 `=`；遇到字母表之外的任何字符（包括换行、空格等空白字符）都会拒绝并抛出 `IllegalArgumentException`。返回的解码器是线程安全的，可以被多个线程并发使用。
+返回一个使用 **Basic** 类型 Base64 编码方案进行解码的 `Decoder`。
+
+它接受标准 Base64 字母表（`A`–`Z`、`a`–`z`、`0`–`9`、`+`、`/`）和填充字符 `=`；遇到字母表之外的任何字符（包括换行、空格等空白字符）都会拒绝并抛出 `IllegalArgumentException`。
 
 按 `Decoder` 的通用规则，末尾的填充字符 `=` 可以省略；但一旦出现填充字符，就必须有正确数量的填充。带有行分隔符或空格的 MIME 文本应改用 [`getMimeDecoder`](../getMimeDecoder/index.md)，URL 安全编码的结果应改用 [`getUrlDecoder`](../getUrlDecoder/index.md)。
+
+## 返回值
+
+返回一个使用基本（Basic）方案的 `Base64.Decoder` 实例。返回的解码器是线程安全的，可以被多个线程并发使用。
 
 ## 示例
 

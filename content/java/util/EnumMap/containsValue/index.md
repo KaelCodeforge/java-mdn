@@ -5,11 +5,13 @@ compat: java.util.EnumMap#containsValue
 
 # containsValue()
 
-`EnumMap` 的 **`containsValue`** 判断这张 map 是否把一个或多个键映射到指定值。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+`EnumMap` 的 **`containsValue`** 判断这张 map 是否把一个或多个键映射到指定值。
 
 判断按 `equals` 比较值，遍历内部数组逐个检查，因此是线性时间。值允许为 `null`，传 `null` 时会检查是否有键显式映射到 `null`。
 

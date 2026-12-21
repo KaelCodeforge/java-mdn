@@ -5,11 +5,13 @@ compat: java.util.Deque#removeLastOccurrence
 
 # removeLastOccurrence()
 
-`Deque` 的 **`removeLastOccurrence`** 从队尾向队头查找并删除最后一个与给定对象相等的元素：删掉了返回 `true`，队列里没有该元素则原样不动并返回 `false`。
-
 ```java
 public abstract boolean removeLastOccurrence(Object object)
 ```
+
+## 描述
+
+`Deque` 的 **`removeLastOccurrence`** 从队尾向队头查找并删除最后一个与给定对象相等的元素：删掉了返回 `true`，队列里没有该元素则原样不动并返回 `false`。
 
 判断相等用的是 `(object == null ? e == null : object.equals(e))`：`object` 为 `null` 时匹配的是队列中的 `null` 元素（前提是该实现允许 `null`）。它和从头找的 {{Jref java.util.Deque#removeFirstOccurrence}} 成对，用来删除「最近一次加入」的那个匹配项。
 

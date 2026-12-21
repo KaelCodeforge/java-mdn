@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getTimeZone
 
 # getTimeZone()
 
-`GregorianCalendar` 的 **`getTimeZone`** 返回当前日历关联的时区对象，也就是构造时传入或通过 `setTimeZone` 设置的时区。
-
 ```java
 public TimeZone getTimeZone()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getTimeZone`** 返回当前日历关联的时区对象，也就是构造时传入或通过 `setTimeZone` 设置的时区。
 
 日历用它把时间值与日历字段互相换算，`ZONE_OFFSET` 和 `DST_OFFSET` 字段也由它决定。无参构造或只传 `Locale` 的构造使用默认时区；其它构造可以显式指定时区，之后还能通过 `setTimeZone` 更换。
 

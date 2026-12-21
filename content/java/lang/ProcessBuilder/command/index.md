@@ -5,13 +5,15 @@ compat: java.lang.ProcessBuilder#command
 
 # command()
 
-读取或设置该 `ProcessBuilder` 的操作系统程序及其参数。无参重载返回内部的命令列表，另外两个重载接收 `List` 和 `String...` 用来替换命令，并返回 builder 本身。
-
 ```java
 public List<String> command()
 public ProcessBuilder command(java.util.List<java.lang.String> command)
 public ProcessBuilder command(String[] command)
 ```
+
+## 描述
+
+读取或设置该 `ProcessBuilder` 的操作系统程序及其参数。无参重载返回内部的命令列表，另外两个重载接收 `List` 和 `String...` 用来替换命令，并返回 builder 本身。
 
 命令是一个字符串列表，第一个元素是外部程序文件，其余元素是它的参数。命令是否合法取决于具体的操作系统，这几个方法都不会去检查：至少要等到 `start()` 时才验证命令是非空且不含 `null` 元素。
 

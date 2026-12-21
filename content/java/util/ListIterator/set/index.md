@@ -5,11 +5,13 @@ compat: java.util.ListIterator#set
 
 # set()
 
-`ListIterator` 的 **`set`** 用指定元素替换**最近一次调用 {{Jref java.util.ListIterator#next}} 或 {{Jref java.util.ListIterator#previous}} 返回的那个元素**。这是一个可选操作。注意它按「最后返回的元素」定位，而不是按游标位置。
-
 ```java
 public abstract void set(E element)
 ```
+
+## 描述
+
+`ListIterator` 的 **`set`** 用指定元素替换**最近一次调用 {{Jref java.util.ListIterator#next}} 或 {{Jref java.util.ListIterator#previous}} 返回的那个元素**。这是一个可选操作。注意它按「最后返回的元素」定位，而不是按游标位置。
 
 只有当上一次 `next()` 或 `previous()` 之后**既没有调用过 {{Jref java.util.ListIterator#remove}}，也没有调用过 {{Jref java.util.ListIterator#add}}** 时，才能调用 `set()`。替换不会改变列表长度，也不会移动游标位置。
 

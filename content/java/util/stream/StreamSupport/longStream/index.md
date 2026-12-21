@@ -5,12 +5,26 @@ compat: java.util.stream.StreamSupport#longStream
 
 # longStream()
 
-`StreamSupport.longStream` 把一个描述 `long` 元素的 `Spliterator.OfLong` 包装成 `LongStream`，可选顺序或并行。共有两个重载：一个直接接收已有的 `Spliterator.OfLong`，另一个接收提供 `Spliterator.OfLong` 的 `Supplier` 并显式声明它的特征。
-
 ```java
 public static LongStream longStream(java.util.Spliterator.OfLong spliterator, boolean parallel)
 public static LongStream longStream(java.util.function.Supplier<? extends java.util.Spliterator.OfLong> supplier, int characteristics, boolean parallel)
 ```
+
+## 描述
+
+`StreamSupport.longStream` 把一个描述 `long` 元素的 `Spliterator.OfLong` 包装成 `LongStream`，可选顺序或并行。共有两个重载：一个直接接收已有的 `Spliterator.OfLong`，另一个接收提供 `Spliterator.OfLong` 的 `Supplier` 并显式声明它的特征。
+
+**直接传入 `Spliterator.OfLong`。** 创建流时不会立刻读取元素：只有流的终端操作开始之后，这个 `Spliterator.OfLong` 才会被遍历、拆分或查询预估大小。
+
+官方强烈建议这个 `Spliterator.OfLong` 报告 `IMMUTABLE` 或 `CONCURRENT` 特征，或者是延迟绑定（late-binding）的。否则应该改用带 `Supplier` 的重载，以缩小可能与数据源发生干扰的范围。
+
+**传入 `Supplier`。** `Supplier.get()` 最多被调用一次，而且只在终端操作开始之后调用。由于 `Supplier` 推迟了 `Spliterator.OfLong` 的创建，在终端操作开始之前对数据源做的任何修改都会反映在流的结果里。对于已经报告 `IMMUTABLE`、`CONCURRENT` 或延迟绑定的 `Spliterator.OfLong`，直接用另一个重载通常更高效。
+
+**空参数。** `spliterator` 为 `null` 会抛出 `NullPointerException`。
+
+**与 `LongStream` 自带工厂方法的关系。** `LongStream.of`、`LongStream.range` 这些是面向使用者的便捷入口；`StreamSupport.longStream` 面向需要把自定义数据源包装成 `LongStream` 的场景，例如自己实现的 `Spliterator.OfLong`。
+
+每次调用都创建一个新的流对象，元素在终端操作开始前不会被遍历。返回的流只能消费一次。
 
 ## 参数
 
@@ -27,19 +41,7 @@ public static LongStream longStream(java.util.function.Supplier<? extends java.u
 
 ## 返回值
 
-返回一个新的 `LongStream`：`parallel` 为 `false` 时是顺序流，为 `true` 时是并行流。每次调用都创建一个新的流对象，元素来自传入的 `Spliterator.OfLong`；它在终端操作开始前不会被遍历。返回的流只能消费一次。
-
-## 说明
-
-**直接传入 `Spliterator.OfLong`。** 创建流时不会立刻读取元素：只有流的终端操作开始之后，这个 `Spliterator.OfLong` 才会被遍历、拆分或查询预估大小。
-
-官方强烈建议这个 `Spliterator.OfLong` 报告 `IMMUTABLE` 或 `CONCURRENT` 特征，或者是延迟绑定（late-binding）的。否则应该改用带 `Supplier` 的重载，以缩小可能与数据源发生干扰的范围。
-
-**传入 `Supplier`。** `Supplier.get()` 最多被调用一次，而且只在终端操作开始之后调用。由于 `Supplier` 推迟了 `Spliterator.OfLong` 的创建，在终端操作开始之前对数据源做的任何修改都会反映在流的结果里。对于已经报告 `IMMUTABLE`、`CONCURRENT` 或延迟绑定的 `Spliterator.OfLong`，直接用另一个重载通常更高效。
-
-**空参数。** `spliterator` 为 `null` 会抛出 `NullPointerException`。
-
-**与 `LongStream` 自带工厂方法的关系。** `LongStream.of`、`LongStream.range` 这些是面向使用者的便捷入口；`StreamSupport.longStream` 面向需要把自定义数据源包装成 `LongStream` 的场景，例如自己实现的 `Spliterator.OfLong`。
+返回一个新的 `LongStream`：`parallel` 为 `false` 时是顺序流，为 `true` 时是并行流。元素来自传入的 `Spliterator.OfLong`。
 
 ## 示例
 

@@ -5,12 +5,14 @@ compat: java.lang.Math#signum
 
 # signum()
 
-`Math` 的 **`signum`** 返回参数的符号函数值：大于 0 返回 `1.0`，小于 0 返回 `-1.0`，等于 0 返回参数本身（保留 `+0.0` 或 `-0.0` 的符号）。有 `double` 和 `float` 两个重载。
-
 ```java
 public static double signum(double value)
 public static float signum(float value)
 ```
+
+## 描述
+
+`Math` 的 **`signum`** 返回参数的符号函数值：大于 0 返回 `1.0`，小于 0 返回 `-1.0`，等于 0 返回参数本身（保留 `+0.0` 或 `-0.0` 的符号）。有 `double` 和 `float` 两个重载。
 
 `Integer.signum` 那样的整数符号函数很好写，但浮点数有 `NaN` 和带符号的零，手写 `value > 0 ? 1 : value < 0 ? -1 : 0` 会把 `-0.0` 变成 `+0.0`（符号丢失）、把 `NaN` 变成 `0`。`Math.signum` 明确规定这两类输入的结果，需要判断符号位并保留它们时用它。
 

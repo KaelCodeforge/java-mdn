@@ -5,15 +5,19 @@ compat: java.lang.SecurityManager#checkConnect
 
 # checkConnect()
 
-`SecurityManager` 的 **`checkConnect`** 检查调用线程（或指定安全上下文）是否有权打开到指定主机和端口的套接字连接；不允许时抛出 `SecurityException`。共有两个重载：
-
-- `checkConnect(String host, int port)`：检查调用线程；端口为 `-1` 表示只解析主机名。
-- `checkConnect(String host, int port, Object context)`：按 `context` 所代表的安全上下文检查。
-
 ```java
 public void checkConnect(String host, int port)
 public void checkConnect(String host, int port, Object context)
 ```
+
+## 描述
+
+> **已废弃**：`SecurityManager` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`SecurityManager` 的 **`checkConnect`** 检查调用线程（或指定安全上下文）是否有权打开到指定主机和端口的套接字连接；不允许时抛出 `SecurityException`。共有两个重载：
+
+- `checkConnect(String host, int port)`：检查调用线程；端口为 `-1` 表示只解析主机名。
+- `checkConnect(String host, int port, Object context)`：按 `context` 所代表的安全上下文检查。
 
 ## 参数
 

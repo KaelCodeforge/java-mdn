@@ -5,11 +5,13 @@ compat: java.lang.Class#getModifiers
 
 # getModifiers()
 
-返回这个类或接口的修饰符，编码成一个 `int` 位掩码。掩码由 `public`、`protected`、`private`、`final`、`static`、`abstract`、`interface` 等常量按位或组成，应交给 `java.lang.reflect.Modifier` 的方法解码。
-
 ```java
 public int getModifiers()
 ```
+
+## 描述
+
+返回这个类或接口的修饰符，编码成一个 `int` 位掩码。掩码由 `public`、`protected`、`private`、`final`、`static`、`abstract`、`interface` 等常量按位或组成，应交给 `java.lang.reflect.Modifier` 的方法解码。
 
 特殊类型的规则：
 

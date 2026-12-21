@@ -5,11 +5,13 @@ compat: java.util.MissingResourceException#MissingResourceException
 
 # MissingResourceException(...)
 
-用详细消息、资源类名和缺失键构造异常实例。常由 `ResourceBundle` 在找不到资源包或资源包中缺少某个键时创建。
-
 ```java
 public MissingResourceException(String string, String className, String key)
 ```
+
+## 描述
+
+用详细消息、资源类名和缺失键构造异常实例。常由 `ResourceBundle` 在找不到资源包或资源包中缺少某个键时创建。
 
 构造器把详细消息交给父类 `RuntimeException`，同时保存 `className` 与 `key`，分别由 `getClassName()`、`getKey()` 取回。与部分格式化异常不同，这个构造器不检查 `null`：三个参数都可以为 `null`，之后对应的读取方法会返回 `null`。
 

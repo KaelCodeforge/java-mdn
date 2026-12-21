@@ -5,11 +5,13 @@ compat: java.lang.Byte#shortValue
 
 # shortValue()
 
-`Byte` 的实例方法 **`shortValue()`** 把当前对象的值经拓宽基本类型转换后作为 `short` 返回。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+`Byte` 的实例方法 **`shortValue()`** 把当前对象的值经拓宽基本类型转换后作为 `short` 返回。
 
 ## 返回值
 

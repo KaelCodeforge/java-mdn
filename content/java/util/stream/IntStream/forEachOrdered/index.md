@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#forEachOrdered
 
 # forEachOrdered()
 
-`IntStream` 的 **`forEachOrdered`** 对流中的每个元素执行给定动作，并且**保证**对有明确遇到顺序的流按遇到顺序逐个处理元素。这是终端操作。
-
 ```java
 public abstract void forEachOrdered(java.util.function.IntConsumer action)
 ```
+
+## 描述
+
+`IntStream` 的 **`forEachOrdered`** 对流中的每个元素执行给定动作，并且**保证**对有明确遇到顺序的流按遇到顺序逐个处理元素。这是终端操作。
 
 它与 `forEach` 的区别只在顺序保证上：并行流上 `forEach` 可能以任意顺序、在任意线程执行动作，而 `forEachOrdered` 即使在并行流上也会按原流的遇到顺序处理（必要时会牺牲一部分并行收益）。
 

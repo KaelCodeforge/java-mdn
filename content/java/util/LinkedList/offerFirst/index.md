@@ -5,11 +5,13 @@ compat: java.util.LinkedList#offerFirst
 
 # offerFirst()
 
-`LinkedList.offerFirst` 把指定元素插入链表的最前面（作为第一个元素）。它是 `Deque` 接口的头部插入方法，与 `addFirst` 的区别在于失败时返回 `false`；`LinkedList` 容量不受限，总能插入成功。
-
 ```java
 public boolean offerFirst(E element)
 ```
+
+## 描述
+
+`LinkedList.offerFirst` 把指定元素插入链表的最前面（作为第一个元素）。它是 `Deque` 接口的头部插入方法，与 `addFirst` 的区别在于失败时返回 `false`；`LinkedList` 容量不受限，总能插入成功。
 
 ## 参数
 

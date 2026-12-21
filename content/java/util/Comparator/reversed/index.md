@@ -5,17 +5,17 @@ compat: java.util.Comparator#reversed
 
 # reversed()
 
-`Comparator` 的 **`reversed`** 方法返回一个顺序恰好与本比较器相反的新比较器：原来排在前面的元素现在排在后边。原比较器本身不会被修改。
-
 ```java
 public Comparator<T> reversed()
 ```
 
+## 描述
+
+`Comparator` 的 **`reversed`** 方法返回一个顺序恰好与本比较器相反的新比较器：原来排在前面的元素现在排在后边。原比较器本身不会被修改。在内部，默认实现等价于 `Collections.reverseOrder(this)`。对 `reversed()` 返回的比较器再调用一次 `reversed()`，排序会恢复成原比较器的方向。
+
 ## 返回值
 
 返回一个 `Comparator<T>`，它施加的是本比较器顺序的逆序。它是**新的比较器对象**，不是当前对象本身；对同一个比较器多次调用会得到各自的逆序比较器。
-
-在内部，默认实现等价于 `Collections.reverseOrder(this)`。对 `reversed()` 返回的比较器再调用一次 `reversed()`，排序会恢复成原比较器的方向。
 
 ## 示例
 

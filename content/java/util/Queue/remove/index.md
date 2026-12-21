@@ -5,11 +5,13 @@ compat: java.util.Queue#remove
 
 # remove()
 
-`remove()` 取出并移除队列的队头。它与 {{Jref java.util.Queue#poll}} 的唯一区别在于队列为空时的行为：队列为空时 `remove()` 抛出 `NoSuchElementException`。
-
 ```java
 public abstract E remove()
 ```
+
+## 描述
+
+`remove()` 取出并移除队列的队头。它与 {{Jref java.util.Queue#poll}} 的唯一区别在于队列为空时的行为：队列为空时 `remove()` 抛出 `NoSuchElementException`。
 
 具体移除哪个元素由队列的顺序策略决定：FIFO 队列移除最早插入的元素，优先队列移除当前优先级最高（或最小）的元素。
 

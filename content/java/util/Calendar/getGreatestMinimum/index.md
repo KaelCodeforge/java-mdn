@@ -5,11 +5,13 @@ compat: java.util.Calendar#getGreatestMinimum
 
 # getGreatestMinimum()
 
-返回给定日历字段的「最大最小值」：对所有可能的时间值调用 {{Jref java.util.Calendar#getActualMinimum}} 所能得到的最大值。它表示字段最小值的上界，与 {{Jref java.util.Calendar#getMinimum}}、{{Jref java.util.Calendar#getLeastMaximum}}、{{Jref java.util.Calendar#getMaximum}} 一起描述日历字段的取值范围。具体取值取决于日历系统的参数，例如公历的 `DAY_OF_MONTH` 最小值为 1，所以最大最小值也是 1。本方法是抽象方法，由具体的日历子类实现。
-
 ```java
 public abstract int getGreatestMinimum(int field)
 ```
+
+## 描述
+
+返回给定日历字段的「最大最小值」：对所有可能的时间值调用 {{Jref java.util.Calendar#getActualMinimum}} 所能得到的最大值。它表示字段最小值的上界，与 {{Jref java.util.Calendar#getMinimum}}、{{Jref java.util.Calendar#getLeastMaximum}}、{{Jref java.util.Calendar#getMaximum}} 一起描述日历字段的取值范围。具体取值取决于日历系统的参数，例如公历的 `DAY_OF_MONTH` 最小值为 1，所以最大最小值也是 1。本方法是抽象方法，由具体的日历子类实现。
 
 ## 参数
 

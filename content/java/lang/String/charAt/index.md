@@ -5,11 +5,23 @@ compat: java.lang.String#charAt
 
 # charAt()
 
-`String` 的 **`charAt(int)`** 方法返回指定下标处的单个 `char`，下标从 0 开始，上限是 `length() - 1`。
-
 ```java
 public char charAt(int index)
 ```
+
+## 描述
+
+`String` 的 **`charAt(int)`** 方法返回指定下标处的单个 `char`，下标从 0 开始，上限是 `length() - 1`。
+
+`charAt` 按**代码单元**取字符，返回 `char` 而不是 `String`，所以能直接和字符字面量比较，比如 `s.charAt(0) == 'h'`。它的边界值得记一下：
+
+| 情况 | `charAt` 的行为 |
+|---|---|
+| `index < 0` 或 `index >= length()` | 抛 `StringIndexOutOfBoundsException`，它是 `IndexOutOfBoundsException` 的子类 |
+| 空串 `""` 上取任何下标 | 一定抛异常，因为没有合法下标 |
+| BMP 之外的字符（emoji、部分生僻字） | 只能取到「半个字符」：高代理或低代理，单个 `char` 无法表示 |
+
+最后一条是本方法最容易踩的坑。`"😀"` 的 `length()` 是 2，`charAt(0)` 和 `charAt(1)` 分别拿到代理对的两半，两个 `char` 拼起来才是完整的字符。要按「字符」访问，见 {{Jref java.lang.String#codePointAt}}。
 
 ## 参数
 
@@ -21,16 +33,6 @@ public char charAt(int index)
 ## 返回值
 
 该下标处的 UTF-16 代码单元，类型是 `char`（16 位无符号）。`index` 为负数或不小于 `length()` 时抛 `StringIndexOutOfBoundsException`。
-
-`charAt` 按**代码单元**取字符，返回 `char` 而不是 `String`，所以能直接和字符字面量比较，比如 `s.charAt(0) == 'h'`。它的边界值得记一下：
-
-| 情况 | `charAt` 的行为 |
-|---|---|
-| `index < 0` 或 `index >= length()` | 抛 `StringIndexOutOfBoundsException`，它是 `IndexOutOfBoundsException` 的子类 |
-| 空串 `""` 上取任何下标 | 一定抛异常，因为没有合法下标 |
-| BMP 之外的字符（emoji、部分生僻字） | 只能取到「半个字符」：高代理或低代理，单个 `char` 无法表示 |
-
-最后一条是本方法最容易踩的坑。`"😀"` 的 `length()` 是 2，`charAt(0)` 和 `charAt(1)` 分别拿到代理对的两半，两个 `char` 拼起来才是完整的字符。要按「字符」访问，见 {{Jref java.lang.String#codePointAt}}。
 
 ## 示例
 

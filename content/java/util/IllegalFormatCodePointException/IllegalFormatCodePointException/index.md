@@ -5,11 +5,13 @@ compat: java.util.IllegalFormatCodePointException#IllegalFormatCodePointExceptio
 
 # IllegalFormatCodePointException(...)
 
-用指定的非法 Unicode 码点构造一个 `IllegalFormatCodePointException` 实例。
-
 ```java
 public IllegalFormatCodePointException(int value)
 ```
+
+## 描述
+
+用指定的非法 Unicode 码点构造一个 `IllegalFormatCodePointException` 实例。
 
 构造器把传入的码点原样保存，供 {{Jref java.util.IllegalFormatCodePointException#getCodePoint}} 读取；{{Jref java.util.IllegalFormatCodePointException#getMessage}} 会把它格式化为 `Code point = 0x...`。`Formatter` 的 `%c` 转换遇到非法码点时，内部就是用这个构造器创建并抛出异常的。
 

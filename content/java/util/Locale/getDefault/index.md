@@ -5,12 +5,16 @@ compat: java.util.Locale#getDefault
 
 # getDefault()
 
-获取当前 JVM 实例的默认区域，或不带参数时为整个默认区域，带 `Category` 时为该类别（显示或格式化）的默认区域。JVM 启动时根据宿主环境初始化默认区域；许多区域敏感方法在没有显式指定区域时就会用它。默认值可以通过 `setDefault` 修改。
-
 ```java
 public static Locale getDefault()
 public static Locale getDefault(java.util.Locale.Category category)
 ```
+
+## 描述
+
+获取当前 JVM 实例的默认区域，或不带参数时为整个默认区域，带 `Category` 时为该类别（显示或格式化）的默认区域。JVM 启动时根据宿主环境初始化默认区域；许多区域敏感方法在没有显式指定区域时就会用它。默认值可以通过 `setDefault` 修改。
+
+`DISPLAY` 与 `FORMAT` 两套默认值可以不同：用 `setDefault(Category, Locale)` 只改一类不会影响另一类，也不会改变无参 `getDefault()` 返回的默认区域；而 `setDefault(Locale)` 会把三类一起设成同一个区域。所以无参 `getDefault()` 和 `getDefault(Category.FORMAT)` 在分别设置后可能不一致。
 
 ## 参数
 
@@ -22,8 +26,6 @@ public static Locale getDefault(java.util.Locale.Category category)
 ## 返回值
 
 无参重载返回 JVM 当前默认区域；带参重载返回指定类别的默认区域。
-
-`DISPLAY` 与 `FORMAT` 两套默认值可以不同：用 `setDefault(Category, Locale)` 只改一类不会影响另一类，也不会改变无参 `getDefault()` 返回的默认区域；而 `setDefault(Locale)` 会把三类一起设成同一个区域。所以无参 `getDefault()` 和 `getDefault(Category.FORMAT)` 在分别设置后可能不一致。
 
 ## 异常
 

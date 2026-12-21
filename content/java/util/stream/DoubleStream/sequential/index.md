@@ -5,11 +5,13 @@ compat: java.util.stream.DoubleStream#sequential
 
 # sequential()
 
-`DoubleStream` 的 **`sequential`** 返回一个等价的顺序流。
-
 ```java
 public abstract DoubleStream sequential()
 ```
+
+## 描述
+
+`DoubleStream` 的 **`sequential`** 返回一个等价的顺序流。
 
 这是**中间操作**（intermediate operation）。如果流已经是顺序的，或者底层流状态被修改为顺序的，方法可能直接返回它自己。对顺序流，元素按来源的遇到顺序处理；如果并行流水线里 `peek` 等操作依赖顺序，切回顺序执行可以恢复确定的行为。
 

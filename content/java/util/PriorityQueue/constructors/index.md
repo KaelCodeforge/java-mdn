@@ -5,8 +5,6 @@ compat: java.util.PriorityQueue#constructors
 
 # PriorityQueue(...)
 
-`PriorityQueue` 有 7 个构造器重载：可以按元素的**自然顺序**或传入的 `Comparator` 排序，可以指定初始容量，也可以从集合、有序集或另一个优先队列复制元素并沿用其排序规则。
-
 ```java
 public PriorityQueue()
 public PriorityQueue(java.util.Collection<? extends E> collection)
@@ -17,10 +15,16 @@ public PriorityQueue(int initialCapacity)
 public PriorityQueue(int initialCapacity, java.util.Comparator<? super E> comparator)
 ```
 
-- 无参构造器使用默认初始容量（11）和元素的自然顺序。
-- `PriorityQueue(int, Comparator)` 允许同时指定初始容量和比较器；`comparator` 为 `null` 时按自然顺序排序。
-- 从 `Collection` 构造时，如果该集合是 `SortedSet` 或另一个 `PriorityQueue`，新队列沿用同样的排序规则；否则按元素的自然顺序排序。
-- `PriorityQueue(PriorityQueue)` 与 `PriorityQueue(SortedSet)` 分别明确要求来源是优先队列或有序集，并沿用来源的排序规则。
+## 描述
+
+`PriorityQueue` 有 7 个构造器重载：可以按元素的**自然顺序**或传入的 `Comparator` 排序，可以指定初始容量，也可以从集合、有序集或另一个优先队列复制元素并沿用其排序规则。
+
+- `PriorityQueue()`：使用默认初始容量（11）和元素的自然顺序。
+- `PriorityQueue(int)`：使用指定的初始容量和元素的自然顺序。
+- `PriorityQueue(int, Comparator)`：同时指定初始容量和比较器；`comparator` 为 `null` 时按自然顺序排序。
+- `PriorityQueue(Comparator)`：使用默认初始容量和指定的比较器；`comparator` 为 `null` 时按自然顺序排序。
+- `PriorityQueue(Collection)`：放入集合中的全部元素；如果该集合是 `SortedSet` 或另一个 `PriorityQueue`，新队列沿用同样的排序规则，否则按元素的自然顺序排序。
+- `PriorityQueue(PriorityQueue)` 与 `PriorityQueue(SortedSet)`：分别明确要求来源是优先队列或有序集，并沿用来源的排序规则。
 - 初始容量小于 1 会抛 `IllegalArgumentException`；来源集合、优先队列或有序集为 `null`，或者其中含 `null` 元素，都会抛 `NullPointerException`。
 
 ## 参数

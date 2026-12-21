@@ -5,11 +5,13 @@ compat: java.util.Hashtable#getOrDefault
 
 # getOrDefault()
 
-`Hashtable` 的 **`getOrDefault(Object key, V defaultValue)`** 方法返回指定键映射到的值；如果此映射不包含该键的映射，则返回 `defaultValue`。
-
 ```java
 public V getOrDefault(Object key, V defaultValue)
 ```
+
+## 描述
+
+`Hashtable` 的 **`getOrDefault(Object key, V defaultValue)`** 方法返回指定键映射到的值；如果此映射不包含该键的映射，则返回 `defaultValue`。
 
 `Hashtable` 覆写了 `Map` 的默认实现并加上了 `synchronized`。查找本身委托给 `get(key)`，因此键为 `null` 时会直接抛 `NullPointerException`。`defaultValue` 可以为 `null`，此时键不存在就返回 `null`；`defaultValue` 不会被写入表中，只是作为返回值。
 

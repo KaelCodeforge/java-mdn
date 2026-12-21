@@ -5,14 +5,16 @@ compat: java.lang.StringBuilder#indexOf
 
 # indexOf()
 
-`StringBuilder` 的 **`indexOf`** 返回指定子串在字符序列中**第一次**出现的起始下标；找不到时返回 `-1`。有两个重载：一个从开头搜索，另一个从指定下标 `fromIndex` 开始搜索。
-
 ```java
 public int indexOf(String string)
 public int indexOf(String string, int fromIndex)
 ```
 
-单参数版本返回满足 `this.toString().startsWith(string, k)` 的最小下标 `k`；双参数版本返回满足 `k >= Math.min(fromIndex, this.length())` 且 `startsWith(string, k)` 的最小下标，两者都不存在时返回 `-1`。`fromIndex` 为负数时按 0 处理，大于等于长度时按长度处理；空串 `""` 在任意位置都匹配，因此不带 `fromIndex` 时返回 0。
+## 描述
+
+`StringBuilder` 的 **`indexOf`** 返回指定子串在字符序列中**第一次**出现的起始下标；找不到时返回 `-1`。有两个重载：一个从开头搜索，另一个从指定下标 `fromIndex` 开始搜索。
+
+单参数版本返回满足 `this.toString().startsWith(string, k)` 的最小下标 `k`；双参数版本返回满足 `k >= Math.min(fromIndex, this.length())` 且 `startsWith(string, k)` 的最小下标，两者都不存在时返回 `-1`。`fromIndex` 为负数时按 0 处理，大于等于长度时按长度处理；空串 `""` 在任意位置都匹配，因此不带 `fromIndex` 时返回 0。方法只读取序列，不修改序列内容。
 
 ## 参数
 
@@ -25,7 +27,10 @@ public int indexOf(String string, int fromIndex)
 
 ## 返回值
 
-返回 `int`：子串第一次出现的起始下标（从 0 开始）；找不到返回 `-1`。搜索空串 `""` 时，单参数版本返回 `0`，双参数版本返回 `Math.min(fromIndex, length())`（非负时）；空序列上也是 0。本方法不修改序列内容。
+返回 `int`：子串第一次出现的起始下标（从 0 开始）；找不到返回 `-1`。
+
+- `indexOf(String)`：搜索空串 `""` 时返回 `0`。
+- `indexOf(String, int)`：搜索空串 `""` 时返回 `Math.min(fromIndex, length())`（`fromIndex` 非负时）；空序列上也是 `0`。
 
 ## 示例
 

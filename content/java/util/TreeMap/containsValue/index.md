@@ -5,11 +5,13 @@ compat: java.util.TreeMap#containsValue
 
 # containsValue()
 
-`TreeMap` 的 **`containsValue`** 判断这个映射是否把一个或多个键映射到指定值，存在则返回 `true`。
-
 ```java
 public boolean containsValue(Object value)
 ```
+
+## 描述
+
+`TreeMap` 的 **`containsValue`** 判断这个映射是否把一个或多个键映射到指定值，存在则返回 `true`。
 
 ## 参数
 

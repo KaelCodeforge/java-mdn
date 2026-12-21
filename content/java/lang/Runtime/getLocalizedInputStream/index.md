@@ -5,11 +5,15 @@ compat: java.lang.Runtime#getLocalizedInputStream
 
 # getLocalizedInputStream()
 
-`Runtime` 的 **`getLocalizedInputStream(InputStream)`** 创建一个本地化的输入流：从流中按本地字符集读取字符时，自动从本地字符集转换为 Unicode。
-
 ```java
 public InputStream getLocalizedInputStream(java.io.InputStream inputStream)
 ```
+
+## 描述
+
+> **已删除**：该成员已在后续 JDK 中删除；此处仅保留供对照旧代码。
+
+`Runtime` 的 **`getLocalizedInputStream(InputStream)`** 创建一个本地化的输入流：从流中按本地字符集读取字符时，自动从本地字符集转换为 Unicode。
 
 该方法接受一个 `InputStream`，返回一个除了「本地化」之外与原参数完全等价的 `InputStream`。如果传入的已经是本地化流，则可能直接返回它。
 

@@ -5,11 +5,13 @@ compat: java.lang.Integer#byteValue
 
 # byteValue()
 
-继承自 `Number`：把包装的数值**窄化成 `byte`**。高 24 位直接截断，不做范围检查、不抛异常——300 变 44、65535 变 -1，全看截断后的 8 位补码。
-
 ```java
 public byte byteValue()
 ```
+
+## 描述
+
+继承自 `Number`：把包装的数值**窄化成 `byte`**。高 24 位直接截断，不做范围检查、不抛异常——300 变 44、65535 变 -1，全看截断后的 8 位补码。
 
 ## 返回值
 

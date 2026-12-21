@@ -5,12 +5,14 @@ compat: java.util.GregorianCalendar#roll
 
 # roll()
 
-`GregorianCalendar` 的 **`roll`** 在指定日历字段上加、减若干单位，**不改变更大的字段**：例如把月份向前滚一个月，年份保持不变，即使跨过了年尾。
-
 ```java
 public void roll(int field, boolean increasing)
 public void roll(int field, int amount)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`roll`** 在指定日历字段上加、减若干单位，**不改变更大的字段**：例如把月份向前滚一个月，年份保持不变，即使跨过了年尾。
 
 两个重载的关系是 `roll(field, true)` 等价于 `roll(field, 1)`，`roll(field, false)` 等价于 `roll(field, -1)`。
 

@@ -5,12 +5,16 @@ compat: java.lang.Math#floorMod
 
 # floorMod()
 
-返回两个参数的向下取模（floor modulus），定义为 `x - (floorDiv(x, y) * y)`：结果的符号与除数 `y` 相同，取值范围在 `-abs(y)` 与 `+abs(y)` 之间（开区间）。有 `int` 和 `long` 两个重载。
-
 ```java
 public static int floorMod(int dividend, int divisor)
 public static long floorMod(long dividend, long divisor)
 ```
+
+## 描述
+
+返回两个参数的向下取模（floor modulus），定义为 `x - (floorDiv(x, y) * y)`：结果的符号与除数 `y` 相同，取值范围在 `-abs(y)` 与 `+abs(y)` 之间（开区间）。有 `int` 和 `long` 两个重载。
+
+它和 `%` 运算符的差异来自 `floorDiv` 与 `/` 取整方向不同。符号未知而又需要正的模数时，可以写成 `(floorMod(x, y) + abs(y)) % abs(y)`。
 
 ## 参数
 
@@ -23,7 +27,7 @@ public static long floorMod(long dividend, long divisor)
 
 ## 返回值
 
-返回 `int` / `long` 类型的向下取模结果，满足 `floorDiv(x, y) * y + floorMod(x, y) == x`。它和 `%` 运算符的差异来自 `floorDiv` 与 `/` 取整方向不同：
+返回 `int` / `long` 类型的向下取模结果，满足 `floorDiv(x, y) * y + floorMod(x, y) == x`。与 `%` 运算符的对比如下：
 
 | 表达式 | `floorMod` | `%` |
 |---|---|---|
@@ -32,7 +36,7 @@ public static long floorMod(long dividend, long divisor)
 | `(4, -3)` | `-2` | `1` |
 | `(-4, -3)` | `-1` | `-1` |
 
-符号未知而又需要正的模数时，可以写成 `(floorMod(x, y) + abs(y)) % abs(y)`。除数为 0 时抛 `ArithmeticException`。
+除数为 0 时抛 `ArithmeticException`。
 
 ## 异常
 

@@ -5,15 +5,19 @@ compat: java.util.Scanner#nextDouble
 
 # nextDouble()
 
-`Scanner` 的 **`nextDouble`** 读取下一个 token 并解析为 `double`。转换成功后扫描位置前进到 token 之后；token 不能转成合法 `double` 时抛 `InputMismatchException`，且不消耗该 token。
-
 ```java
 public double nextDouble()
 ```
 
+## 描述
+
+`Scanner` 的 **`nextDouble`** 读取下一个 token 并解析为 `double`。转换成功后扫描位置前进到 token 之后；token 不能转成合法 `double` 时抛 `InputMismatchException`，且不消耗该 token。
+
+token 需匹配浮点语法（`Float` 正则表达式，包括十进制小数、科学计数法、十六进制浮点以及本地化的 NaN / Infinity 字符串）。转换时先去掉区域相关的前缀、分组分隔符和后缀，把非 ASCII 数字映射为 ASCII 数字，必要时补上负号，再交给 `Double.parseDouble`。匹配到本地化的 NaN 或无穷大字符串时，会分别向 `Double.parseDouble` 传入 `"Nan"` 或 `"Infinity"`。
+
 ## 返回值
 
-返回从输入中扫描到的 `double` 值。若 token 匹配浮点语法（`Float` 正则表达式，包括十进制小数、科学计数法、十六进制浮点以及本地化的 NaN / Infinity 字符串），转换时先去掉区域相关的前缀、分组分隔符和后缀，把非 ASCII 数字映射为 ASCII 数字，必要时补上负号，再交给 `Double.parseDouble`。匹配到本地化的 NaN 或无穷大字符串时，会分别向 `Double.parseDouble` 传入 `"Nan"` 或 `"Infinity"`。
+返回从输入中扫描到的 `double` 值。
 
 ## 异常
 

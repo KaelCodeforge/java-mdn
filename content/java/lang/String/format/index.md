@@ -5,16 +5,14 @@ compat: java.lang.String#format
 
 # format()
 
-`String` 的 **`format()`** 按格式串把参数拼成一个新字符串。两个重载只差一件事：`Locale` 是显式传，还是干脆不给——而不给和给 `null` 又是两种不同的行为。
-
 ```java
 public static String format(String format, Object... arguments)
 public static String format(Locale locale, String format, Object... arguments)
 ```
 
-## 返回值
+## 描述
 
-拼好的新字符串；格式串里没有说明符时就是它本身的内容。`format` 参数为 `null` 抛 `NullPointerException`，格式串非法抛 `IllegalFormatException`（实际抛的是它的子类，如 `UnknownFormatConversionException`）。
+`String` 的 **`format()`** 按格式串把参数拼成一个新字符串。两个重载只差一件事：`Locale` 是显式传，还是干脆不给——而不给和给 `null` 又是两种不同的行为。
 
 **格式说明符的写法**
 
@@ -32,18 +30,7 @@ public static String format(Locale locale, String format, Object... arguments)
 
 对齐靠 `width` 加旗标：`%6s` 右对齐补空格，`%-6s` 左对齐，`%08.2f` 总宽 8 位、小数 2 位、补零。`%1$s` 是按位置引用参数，可以让同一个参数被用多次。
 
-**出错一律抛非受检异常**
-
-| 情况 | 异常 |
-|---|---|
-| 类型不匹配（`%d` 收到 `String`） | `IllegalFormatConversionException` |
-| 说明符比参数多 | `MissingFormatArgumentException` |
-| 不认识的转换符（`%q`、结尾孤零零一个 `%`） | `UnknownFormatConversionException` |
-| `format` 为 `null` | `NullPointerException` |
-| 参数为 `null` | 不抛：`%s`、`%d`、`%f` 输出 `null`，`%b` 输出 `false` |
-| 参数比说明符多 | 静默忽略 |
-
-这些都是 `java.util.IllegalFormatException` 的子类。格式串来自配置文件或用户输入时，catch 父类才不会漏。
+参数为 `null` 不会抛异常：`%s`、`%d`、`%f` 输出 `null`，`%b` 输出 `false`；参数比说明符多时静默忽略。
 
 **Locale 决定数字与日期怎么写**
 
@@ -72,7 +59,7 @@ public static String format(Locale locale, String format, Object... arguments)
 
 `"%s-%s".formatted("a", "b")` 只是把格式串换成接收者，输出与 `String.format(...)` 完全相同，见 [formatted()](../formatted/)。如果只是拼接、不需要宽度精度，用 `+` 或 `StringBuilder` 更快。
 
-#### 使用默认 Locale 的版本
+### 使用默认 Locale 的版本
 
 **String.format(String, Object...)**
 
@@ -84,7 +71,47 @@ public static String format(String format, Object... arguments)
 
 用 `Locale.getDefault()`。机器换个区域设置，千分位、小数点、月份名都跟着变，所以它不适合产出要跨机器比对的字符串。`format` 不能为 `null`（抛 `NullPointerException`），`arguments` 可以多给。
 
+### 指定 Locale 的版本
+
+**String.format(Locale, String, Object...)**
+
+<span id="format-Locale-String-Object"></span>
+
+```java
+public static String format(Locale locale, String format, Object... arguments)
+```
+
+参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`locale` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。
+
+## 参数
+
+<dl class="api-list">
+<dt><code>format</code></dt>
+<dd>格式串，不能为 <code>null</code>；其中 <code>%</code> 开头的说明符按格式规则替换，<code>%%</code> 表示字面 <code>%</code>。</dd>
+<dt><code>arguments</code></dt>
+<dd>要填入格式串的可变参数；可以比说明符多（多余的静默忽略），参数本身可以为 <code>null</code>（<code>%s</code>、<code>%d</code>、<code>%f</code> 输出 <code>null</code>，<code>%b</code> 输出 <code>false</code>）。</dd>
+<dt><code>locale</code></dt>
+<dd>本地化区域。传 <code>(Locale) null</code> 表示不做本地化（与 <code>Locale.ROOT</code> 一致），不是使用默认 Locale；省略该参数的重载使用 <code>Locale.getDefault()</code>。</dd>
+</dl>
+
+## 返回值
+
+返回拼好的新字符串；格式串里没有说明符时就是它本身的内容。两个重载返回值相同。
+
+## 异常
+
+| 情况 | 异常 |
+|---|---|
+| 类型不匹配（`%d` 收到 `String`） | `IllegalFormatConversionException` |
+| 说明符比参数多 | `MissingFormatArgumentException` |
+| 不认识的转换符（`%q`、结尾孤零零一个 `%`） | `UnknownFormatConversionException` |
+| `format` 为 `null` | `NullPointerException` |
+
+这些都是 `java.util.IllegalFormatException` 的子类。格式串来自配置文件或用户输入时，catch 父类才不会漏。
+
 ## 示例
+
+**String.format(String, Object...)**
 
 <!-- doctest java/lang/String/StaticFactory.java#format-basic -->
 ```java
@@ -120,17 +147,7 @@ System.out.println("多余参数被忽略 -> " + String.format("%s", "a", "b"));
 ```
 <!-- /doctest -->
 
-#### 指定 Locale 的版本
-
 **String.format(Locale, String, Object...)**
-
-<span id="format-Locale-String-Object"></span>
-
-```java
-public static String format(Locale locale, String format, Object... arguments)
-```
-
-参数顺序是 `Locale` 在前、格式串在后。要跨机器稳定就传 `Locale.ROOT` 或 `Locale.US`；`locale` 传 `(Locale) null` 得到的是「不做本地化」的结果，不是默认 Locale 的结果。
 
 <!-- doctest java/lang/String/StaticFactory.java#format-locale -->
 ```java

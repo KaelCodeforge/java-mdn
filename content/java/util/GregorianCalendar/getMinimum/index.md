@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#getMinimum
 
 # getMinimum()
 
-`GregorianCalendar` 的 **`getMinimum`** 返回指定日历字段的**最小理论值**：也就是该日历系统下 `get` 方法对任意可能时间值能返回的最小值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
-
 ```java
 public int getMinimum(int field)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`getMinimum`** 返回指定日历字段的**最小理论值**：也就是该日历系统下 `get` 方法对任意可能时间值能返回的最小值，计算时会考虑 `getFirstDayOfWeek`、`getMinimalDaysInFirstWeek`、`getGregorianChange` 和 `getTimeZone` 的当前设置。
 
 它返回的是固定的下界，不随当前日期变化。例如 `DAY_OF_MONTH` 的 `getMinimum` 永远是 1，而改历当月的实际最小日期要看 `getActualMinimum`。
 

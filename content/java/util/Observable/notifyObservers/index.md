@@ -5,12 +5,19 @@ compat: java.util.Observable#notifyObservers
 
 # notifyObservers()
 
-`Observable` 的 `notifyObservers` 在对象处于「已变更」状态时通知所有观察者，随后清除变更标记。它有两个重载：无参版本把 `null` 作为附加参数传给观察者，相当于调用 `notifyObservers(null)`；另一个版本把调用方给出的对象原样传给观察者。
-
 ```java
 public void notifyObservers()
 public void notifyObservers(Object argument)
 ```
+
+## 描述
+
+> **已废弃**：`Observable` 与 `Observer` 已废弃，本成员随之废弃，新代码不应再使用。
+
+`Observable` 的 `notifyObservers` 在对象处于「已变更」状态时通知所有观察者，随后清除变更标记。它有两个重载：
+
+- `notifyObservers()`：把 `null` 作为附加参数传给观察者，相当于调用 `notifyObservers(null)`。
+- `notifyObservers(Object argument)`：把调用方给出的对象原样传给观察者。
 
 通知是否发出取决于 `hasChanged()`：如果本对象没有变更（`hasChanged()` 返回 `false`），两个重载都**什么也不做**，也不会清除任何东西。若 `hasChanged()` 为 `true`，则通知全部观察者，然后调用 `clearChanged()` 表示本对象不再处于已变更状态。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#get
 
 # get()
 
-`Vector.get(int)` 返回这个 `Vector` 中指定位置的元素。
-
 ```java
 public E get(int index)
 ```
+
+## 描述
+
+`Vector.get(int)` 返回这个 `Vector` 中指定位置的元素。
 
 下标从 0 开始，必须小于 `size()`。因为 `Vector` 实现了 `RandomAccess` 且底层是数组，按下标读取是常数时间。
 

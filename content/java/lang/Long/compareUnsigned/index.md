@@ -5,11 +5,15 @@ compat: java.lang.Long#compareUnsigned
 
 # compareUnsigned()
 
-静态工具：把两个 `long` 的 64 位模式**当作无符号数**比较大小。`long` 本身只有有符号类型，负数（最高位为 1）在无符号视角下反而比所有非负数都大。
-
 ```java
 public static int compareUnsigned(long value, long other)
 ```
+
+## 描述
+
+静态工具：把两个 `long` 的 64 位模式**当作无符号数**比较大小。`long` 本身只有有符号类型，负数（最高位为 1）在无符号视角下反而比所有非负数都大。
+
+例如 `compareUnsigned(-1L, 1L)` 为正（`-1L` 的位模式是全 1，是最大的无符号 64 位数），`compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE)` 也为正（`Long.MIN_VALUE` 的位模式是 `0x8000000000000000`，大于 `0x7fffffffffffffff`）。实现等价于 `compare(value + MIN_VALUE, other + MIN_VALUE)`。
 
 ## 参数
 
@@ -22,7 +26,7 @@ public static int compareUnsigned(long value, long other)
 
 ## 返回值
 
-返回 `int`：按无符号数值比较，相等返回 `0`，`value` 较小返回负数，`value` 较大返回正数。例如 `compareUnsigned(-1L, 1L)` 为正（`-1L` 的位模式是全 1，是最大的无符号 64 位数），`compareUnsigned(Long.MIN_VALUE, Long.MAX_VALUE)` 也为正（`Long.MIN_VALUE` 的位模式是 `0x8000000000000000`，大于 `0x7fffffffffffffff`）。实现等价于 `compare(value + MIN_VALUE, other + MIN_VALUE)`。
+返回 `int`：按无符号数值比较，相等返回 `0`，`value` 较小返回负数，`value` 较大返回正数。
 
 ## 示例
 

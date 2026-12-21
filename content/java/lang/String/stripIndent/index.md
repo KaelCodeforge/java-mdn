@@ -5,15 +5,13 @@ compat: java.lang.String#stripIndent
 
 # stripIndent()
 
-`String` 的 **`stripIndent()`** 方法去掉每行行首的**最小公共缩进**和行尾空白，并把行尾统一成 `\n`。
-
 ```java
 public String stripIndent()
 ```
 
-## 返回值
+## 描述
 
-处理后的新字符串。空串返回 `""`；输入不以行终止符结尾时，结果也不以 `\n` 结尾。
+`String` 的 **`stripIndent()`** 方法去掉每行行首的**最小公共缩进**和行尾空白，并把行尾统一成 `\n`。
 
 「最小公共缩进」（min）是算出来的，规则两条：
 
@@ -35,6 +33,10 @@ public String stripIndent()
 | `"··a\n··b  "` | `"a\nb"` | 行尾空白一律去掉 |
 
 与 {{Jref java.lang.String#indent}} 的差别是：缩进量由内容算出，而不是你给的固定值；它还会删行尾空白。
+
+## 返回值
+
+处理后的新字符串。空串返回 `""`；输入不以行终止符结尾时，结果也不以 `\n` 结尾。
 
 ## 示例
 

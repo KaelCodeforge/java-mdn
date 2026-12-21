@@ -5,11 +5,13 @@ compat: java.util.TreeMap#lastEntry
 
 # lastEntry()
 
-`TreeMap` 的 **`lastEntry`** 返回与映射中最大键关联的键值对；映射为空时返回 `null`。
-
 ```java
 public Map.Entry<K, V> lastEntry()
 ```
+
+## 描述
+
+`TreeMap` 的 **`lastEntry`** 返回与映射中最大键关联的键值对；映射为空时返回 `null`。
 
 ## 返回值
 

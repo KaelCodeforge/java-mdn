@@ -5,12 +5,16 @@ compat: java.lang.Long#hashCode
 
 # hashCode()
 
-两个重载都返回 `long` 的哈希码：把 64 位值拆成高、低两个 32 位，做异或后取低 32 位，即 `(int)(value ^ (value >>> 32))`。实例方法 `hashCode()` 为当前 `Long` 对象计算哈希；静态方法 `hashCode(long)` 为任意 `long` 值计算，与实例方法结果兼容。
-
 ```java
 public int hashCode()
 public static int hashCode(long value)
 ```
+
+## 描述
+
+两个重载都返回 `long` 的哈希码：把 64 位值拆成高、低两个 32 位，做异或后取低 32 位，即 `(int)(value ^ (value >>> 32))`。实例方法 `hashCode()` 为当前 `Long` 对象计算哈希；静态方法 `hashCode(long)` 为任意 `long` 值计算，与实例方法结果兼容。
+
+高 32 位与低 32 位相同的值（如 `0x0000000100000001L`）异或后为 `0`；相等 `Long` 对象一定得到相同哈希，符合 `equals` / `hashCode` 约定。
 
 ## 参数
 
@@ -25,8 +29,6 @@ public static int hashCode(long value)
 
 - `hashCode()`：等价于 `hashCode(longValue())`，即 `(int)(longValue() ^ (longValue() >>> 32))`；
 - `hashCode(long value)`：`(int)(value ^ (value >>> 32))`。
-
-高 32 位与低 32 位相同的值（如 `0x0000000100000001L`）异或后为 `0`；相等 `Long` 对象一定得到相同哈希，符合 `equals` / `hashCode` 约定。
 
 ## 示例
 

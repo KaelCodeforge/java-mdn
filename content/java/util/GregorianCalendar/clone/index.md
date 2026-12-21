@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#clone
 
 # clone()
 
-`GregorianCalendar` 的 **`clone`** 创建并返回当前日历对象的一份副本。副本与原对象内容相同，但彼此独立：修改副本不会影响原对象。
-
 ```java
 public Object clone()
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`clone`** 创建并返回当前日历对象的一份副本。副本与原对象内容相同，但彼此独立：修改副本不会影响原对象。
 
 它覆写 `Calendar.clone` 并额外复制内部的日期计算状态，复制后的两个对象可以各自独立地调用 `add`、`set` 等方法。返回值类型声明为 `Object`，使用时需要转型为 `GregorianCalendar`。
 

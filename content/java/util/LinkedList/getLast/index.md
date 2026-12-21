@@ -5,11 +5,13 @@ compat: java.util.LinkedList#getLast
 
 # getLast()
 
-`LinkedList.getLast` 返回链表的最后一个元素，但不移除它。它是 `Deque` 接口查询队尾的方法；链表为空时抛出 `NoSuchElementException`。
-
 ```java
 public E getLast()
 ```
+
+## 描述
+
+`LinkedList.getLast` 返回链表的最后一个元素，但不移除它。它是 `Deque` 接口查询队尾的方法；链表为空时抛出 `NoSuchElementException`。
 
 ## 返回值
 

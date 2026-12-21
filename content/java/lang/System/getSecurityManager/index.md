@@ -5,11 +5,15 @@ compat: java.lang.System#getSecurityManager
 
 # getSecurityManager()
 
-`System` 的 **`getSecurityManager()`** 获取系统安全接口，也就是当前应用已经建立的安全管理器。
-
 ```java
 public static SecurityManager getSecurityManager()
 ```
+
+## 描述
+
+> **已废弃**：安全管理器机制已废弃，`System.getSecurityManager()` 随之废弃，新代码不应再依赖它。
+
+`System` 的 **`getSecurityManager()`** 获取系统安全接口，也就是当前应用已经建立的安全管理器。
 
 ## 返回值
 

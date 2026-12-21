@@ -5,11 +5,13 @@ compat: java.util.SimpleTimeZone#setStartYear
 
 # setStartYear()
 
-`SimpleTimeZone` 的 **`setStartYear`** 设置夏令时规则开始生效的年份。早于该年份的时刻不再套用夏令时规则，直接使用原始偏移。
-
 ```java
 public void setStartYear(int year)
 ```
+
+## 描述
+
+`SimpleTimeZone` 的 **`setStartYear`** 设置夏令时规则开始生效的年份。早于该年份的时刻不再套用夏令时规则，直接使用原始偏移。
 
 由于 `SimpleTimeZone` 只保存单一的一套偏移与规则，无法表达历史上的变更；`setStartYear` 是它唯一能表达时间界限的手段。例如设置为 2023 后，2022 年夏天的时刻 `getOffset` 返回原始偏移，而 2023 年夏天才按夏令时规则调整。
 

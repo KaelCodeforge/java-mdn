@@ -5,17 +5,19 @@ compat: java.util.stream.IntStream#empty
 
 # empty()
 
-`IntStream` 的静态方法 **`empty()`** 返回一个空的顺序 `IntStream`。
-
 ```java
 public static IntStream empty()
 ```
 
+## 描述
+
+`IntStream` 的静态方法 **`empty()`** 返回一个空的顺序 `IntStream`。
+
+空流可以安全地与其他流拼接或链式操作。对它求 `count()` 得到 `0`，`toArray()` 得到长度为 0 的数组，`sum()` 得到 `0`，`average()`、`findFirst()`、`findAny()` 等返回空的 optional 类型。需要「一个什么都没有的流」作为返回值时用它，比返回 `null` 让调用方安全得多。
+
 ## 返回值
 
-返回一个**新的**空顺序 `IntStream`，其中没有任何元素。对它求 `count()` 得到 `0`，`toArray()` 得到长度为 0 的数组，`sum()` 得到 `0`，`average()`、`findFirst()`、`findAny()` 等返回空的 optional 类型。空流可以安全地与其他流拼接或链式操作。
-
-需要「一个什么都没有的流」作为返回值时用它，比返回 `null` 让调用方安全得多。
+返回一个**新的**空顺序 `IntStream`，其中没有任何元素。
 
 ## 示例
 

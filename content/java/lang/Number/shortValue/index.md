@@ -5,11 +5,13 @@ compat: java.lang.Number#shortValue
 
 # shortValue()
 
-`Number` 的 **`shortValue()`** 返回此数值转换为 `short` 后的值，转换过程可能涉及舍入或截断。
-
 ```java
 public short shortValue()
 ```
+
+## 描述
+
+`Number` 的 **`shortValue()`** 返回此数值转换为 `short` 后的值，转换过程可能涉及舍入或截断。
 
 `Number` 给出的默认实现等价于 `(short) intValue()`：先通过 [`intValue()`](../intValue/index.md) 取整为 `int`，再截成低 16 位的有符号数。结果范围固定是 `-32768` 到 `32767`，超出范围的值按补码回绕。具体子类可以重写本方法。
 

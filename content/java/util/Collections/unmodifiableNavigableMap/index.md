@@ -5,11 +5,13 @@ compat: java.util.Collections#unmodifiableNavigableMap
 
 # unmodifiableNavigableMap()
 
-`Collections.unmodifiableNavigableMap` 返回指定可导航映射的**不可修改视图**。它让模块可以把内部可导航映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用、通过其集合视图，还是通过 `subMap`、`headMap`、`tailMap` 视图，都会抛 `UnsupportedOperationException`。
-
 ```java
 public static NavigableMap<K, V> unmodifiableNavigableMap(java.util.NavigableMap<K, ? extends V> map)
 ```
+
+## 描述
+
+`Collections.unmodifiableNavigableMap` 返回指定可导航映射的**不可修改视图**。它让模块可以把内部可导航映射以“只读”的方式交给调用方：查询操作直接读到底层映射，而任何修改视图的尝试，无论直接调用、通过其集合视图，还是通过 `subMap`、`headMap`、`tailMap` 视图，都会抛 `UnsupportedOperationException`。
 
 它是**视图**而不是副本：通过原始引用对底层映射做的修改，会反映在返回的映射上。导航方法（如 `lowerEntry`、`floorEntry`、`ceilingEntry`、`higherEntry`、`descendingMap`）仍然可用，只是其中会改动映射的操作（如 `pollFirstEntry`、`pollLastEntry`）被禁止。
 

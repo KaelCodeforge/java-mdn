@@ -5,13 +5,17 @@ compat: java.util.function.ToLongBiFunction#applyAsLong
 
 # applyAsLong()
 
+```java
+public abstract long applyAsLong(T value, U other)
+```
+
+## 描述
+
 对给定的两个参数应用这个函数，返回 `long` 结果。
 
 `applyAsLong` 是 `ToLongBiFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `(left, right) -> (long) left * right` 就是在实现这个方法。
 
-```java
-public abstract long applyAsLong(T value, U other)
-```
+结果的具体含义由实现决定；接口不限制输入范围，也不约定是否接受 `null`，实现里抛出的异常会原样传给调用方。注意 lambda 里的运算类型：`left * right` 如果两个操作数都是 `int`，会先按 `int` 相乘、溢出回绕后再拓宽成 `long`，要得到精确的 `long` 结果须先写 `(long) left * right`；`long` 自身的溢出同样会回绕而不抛异常。
 
 ## 参数
 
@@ -24,7 +28,7 @@ public abstract long applyAsLong(T value, U other)
 
 ## 返回值
 
-返回函数计算出的 `long` 结果，可以是任意 `long` 值（包括 `Long.MIN_VALUE` 和 `Long.MAX_VALUE`）。结果的具体含义由实现决定；接口不限制输入范围，也不约定是否接受 `null`，实现里抛出的异常会原样传给调用方。注意 lambda 里的运算类型：`left * right` 如果两个操作数都是 `int`，会先按 `int` 相乘、溢出回绕后再拓宽成 `long`，要得到精确的 `long` 结果须先写 `(long) left * right`；`long` 自身的溢出同样会回绕而不抛异常。
+返回函数计算出的 `long` 结果，可以是任意 `long` 值（包括 `Long.MIN_VALUE` 和 `Long.MAX_VALUE`），具体含义由实现决定。
 
 ## 示例
 

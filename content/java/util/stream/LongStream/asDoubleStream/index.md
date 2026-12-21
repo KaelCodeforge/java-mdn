@@ -5,17 +5,21 @@ compat: java.util.stream.LongStream#asDoubleStream
 
 # asDoubleStream()
 
-返回一个由当前流元素转成 `double` 后组成的 `DoubleStream`，元素一一对应。
-
 ```java
 public abstract DoubleStream asDoubleStream()
 ```
 
-## 返回值
+## 描述
 
-返回新的 `DoubleStream`，每个 `long` 元素经过宽化基本类型转换变成 `double`，顺序与原流一致。这是中间操作：惰性执行，不消耗原流，返回的是一个新流，后续仍可继续链式处理。
+返回一个由当前流元素转成 `double` 后组成的 `DoubleStream`，元素一一对应。
+
+这是中间操作：惰性执行，不消耗原流，返回的是一个新流，后续仍可继续链式处理。
 
 需要注意精度：`double` 只有 53 位尾数，而 `long` 的有效位数最多 63 位，超过 2^53 的整数转换成 `double` 时低位会被舍入。例如 `Long.MAX_VALUE - 1` 转成 `double` 得到 9.223372036854776E18，再强转回 `long` 已经拿不回原值。
+
+## 返回值
+
+返回新的 `DoubleStream`，每个 `long` 元素经过宽化基本类型转换变成 `double`，顺序与原流一致。
 
 ## 示例
 

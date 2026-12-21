@@ -5,11 +5,15 @@ compat: java.util.stream.DoubleStream#allMatch
 
 # allMatch()
 
-`allMatch` 返回本流是否所有元素都匹配给定谓词。它不一定对所有元素都求值：一旦发现有元素不匹配就可以立即得出 `false`（短路）。如果流为空则返回 `true`，且不会调用谓词；这种情形称为谓词被「空真地」满足。它是短路终结操作。
-
 ```java
 public abstract boolean allMatch(java.util.function.DoublePredicate predicate)
 ```
+
+## 描述
+
+`allMatch` 返回本流是否所有元素都匹配给定谓词。它不一定对所有元素都求值：一旦发现有元素不匹配就可以立即得出 `false`（短路）。如果流为空则返回 `true`，且不会调用谓词；这种情形称为谓词被「空真地」满足。它是短路终结操作。
+
+它等价于对谓词做全称量化。判断「是否存在任一元素匹配」用 `anyMatch`，判断「是否没有元素匹配」用 `noneMatch`。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public abstract boolean allMatch(java.util.function.DoublePredicate predicate)
 ## 返回值
 
 返回 `boolean`：当流中每个元素都满足 `predicate`，或者流为空时返回 `true`；只要有一个元素不满足就返回 `false`。
-
-它等价于对谓词做全称量化。判断「是否存在任一元素匹配」用 `anyMatch`，判断「是否没有元素匹配」用 `noneMatch`。
 
 ## 示例
 

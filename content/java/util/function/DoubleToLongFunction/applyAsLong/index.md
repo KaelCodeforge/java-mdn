@@ -5,13 +5,15 @@ compat: java.util.function.DoubleToLongFunction#applyAsLong
 
 # applyAsLong()
 
-对给定的 `double` 参数应用这个函数，返回 `long` 结果。
-
-`applyAsLong` 是 `DoubleToLongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> (long) value` 或直接传方法引用 `Math::round` 就是在实现这个方法。
-
 ```java
 public abstract long applyAsLong(double value)
 ```
+
+## 描述
+
+对给定的 `double` 参数应用这个函数，返回 `long` 结果。
+
+`applyAsLong` 是 `DoubleToLongFunction` 唯一的抽象方法（函数式方法），写 lambda 如 `value -> (long) value` 或直接传方法引用 `Math::round` 就是在实现这个方法。
 
 ## 参数
 

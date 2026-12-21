@@ -5,11 +5,13 @@ compat: java.lang.System#load
 
 # load()
 
-`System` 的 **`load(String filename)`** 加载由 `filename` 参数指定的本地库。`filename` 必须是绝对路径名。
-
 ```java
 public static void load(String filename)
 ```
+
+## 描述
+
+`System` 的 **`load(String filename)`** 加载由 `filename` 参数指定的本地库。`filename` 必须是绝对路径名。
 
 如果去掉平台相关的库前缀、路径和文件扩展名之后，`filename` 表示的是一个名为 L 的库，并且名为 L 的本地库已经与虚拟机**静态链接**，那么虚拟机会调用该库导出的 `JNI_OnLoad_L` 函数，而不会尝试加载动态库；这种情况下与参数匹配的文件不必存在于文件系统中。更多细节参见 JNI 规范。
 

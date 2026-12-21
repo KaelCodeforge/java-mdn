@@ -5,11 +5,13 @@ compat: java.lang.Class#getAnnotations
 
 # getAnnotations()
 
-`Class` 的 **`getAnnotations()`** 方法返回当前元素上存在的所有注解。
-
 ```java
 public Annotation[] getAnnotations()
 ```
+
+## 描述
+
+`Class` 的 **`getAnnotations()`** 方法返回当前元素上存在的所有注解。
 
 如果元素上没有任何注解，返回长度为 0 的数组。在 `Class` 上调用时，返回结果包含直接声明在当前类上的注解，以及从父类继承下来的可继承注解（注解类型带有 `@Inherited`）。
 

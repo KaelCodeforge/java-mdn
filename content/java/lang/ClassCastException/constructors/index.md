@@ -5,12 +5,19 @@ compat: java.lang.ClassCastException#constructors
 
 # ClassCastException(...)
 
-`ClassCastException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
-
 ```java
 public ClassCastException()
 public ClassCastException(String string)
 ```
+
+## 描述
+
+`ClassCastException` 的构造器重载组，共 2 个：无参构造器创建不带详细消息的实例；接收 `String` 的构造器把传入的字符串保存为详细消息，之后通过 `getMessage()` 读取。
+
+- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
+- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
+- `ClassCastException` 继承自 `RuntimeException`，属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
+- 虚拟机在强转失败时抛出的实例与手工构造的实例是同一个类，因此捕获 `ClassCastException` 的代码同样能接住手工抛出的实例。
 
 ## 参数
 
@@ -22,13 +29,6 @@ public ClassCastException(String string)
 ## 返回值
 
 没有返回值。
-
-## 说明
-
-- `()`：不设置详细消息，`getMessage()` 与 `getCause()` 都返回 `null`。
-- `(String)`：只设置详细消息，不设置 cause；消息允许为 `null`。
-- `ClassCastException` 继承自 `RuntimeException`，属于非受检异常，可以直接抛出而无需在方法签名里声明 `throws`。
-- 虚拟机在强转失败时抛出的实例与手工构造的实例是同一个类，因此捕获 `ClassCastException` 的代码同样能接住手工抛出的实例。
 
 ## 示例
 

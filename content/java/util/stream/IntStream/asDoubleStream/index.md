@@ -5,11 +5,13 @@ compat: java.util.stream.IntStream#asDoubleStream
 
 # asDoubleStream()
 
-`IntStream` 的 **`asDoubleStream`** 返回一个 `DoubleStream`，其元素是当前流中的每个 `int` 转换为 `double` 后的结果。这是中间操作，延迟执行。
-
 ```java
 public abstract DoubleStream asDoubleStream()
 ```
+
+## 描述
+
+`IntStream` 的 **`asDoubleStream`** 返回一个 `DoubleStream`，其元素是当前流中的每个 `int` 转换为 `double` 后的结果。这是中间操作，延迟执行。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.util.Scanner#useLocale
 
 # useLocale()
 
-`Scanner` 的 **`useLocale`** 设置扫描器的区域（locale）。区域会影响数字匹配正则中的许多元素，例如小数分隔符、分组分隔符、正负号前后缀、NaN 与无穷大的本地化写法。
-
 ```java
 public Scanner useLocale(java.util.Locale locale)
 ```
+
+## 描述
+
+`Scanner` 的 **`useLocale`** 设置扫描器的区域（locale）。区域会影响数字匹配正则中的许多元素，例如小数分隔符、分组分隔符、正负号前后缀、NaN 与无穷大的本地化写法。
 
 调用 {{Jref java.util.Scanner#reset}} 会把区域恢复为初始区域，即 `Locale.getDefault(Locale.Category.FORMAT)`。
 

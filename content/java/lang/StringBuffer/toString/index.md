@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#toString
 
 # toString()
 
-`StringBuffer` 的 **`toString`** 返回当前字符序列对应的 `String`。返回的是调用那一刻的内容快照：之后继续修改缓冲区，不会影响已经拿到的字符串。
-
 ```java
 public String toString()
 ```
+
+## 描述
+
+`StringBuffer` 的 **`toString`** 返回当前字符序列对应的 `String`。返回的是调用那一刻的内容快照：之后继续修改缓冲区，不会影响已经拿到的字符串。
 
 ## 返回值
 

@@ -5,11 +5,13 @@ compat: java.lang.Long#compare
 
 # compare()
 
-静态工具：数值比较两个 `long`，返回 `-1`、`0` 或 `1`。返回值与 `Long.valueOf(x).compareTo(Long.valueOf(y))` 完全一致。
-
 ```java
 public static int compare(long value, long other)
 ```
+
+## 描述
+
+静态工具：数值比较两个 `long`，返回 `-1`、`0` 或 `1`。返回值与 `Long.valueOf(x).compareTo(Long.valueOf(y))` 完全一致。
 
 ## 参数
 

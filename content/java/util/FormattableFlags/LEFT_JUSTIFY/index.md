@@ -5,11 +5,13 @@ compat: java.util.FormattableFlags#LEFT_JUSTIFY
 
 # LEFT_JUSTIFY
 
-`FormattableFlags` 的 **`LEFT_JUSTIFY`** 常量是传给 `Formattable.formatTo` 的左对齐标志位，对应格式说明符里的 `-` 标志。设置时要求输出左对齐：不足最小宽度时在转换结果末尾补空格；未设置时输出右对齐。
-
 ```java
 public static final int LEFT_JUSTIFY
 ```
+
+## 描述
+
+`FormattableFlags` 的 **`LEFT_JUSTIFY`** 常量是传给 `Formattable.formatTo` 的左对齐标志位，对应格式说明符里的 `-` 标志。设置时要求输出左对齐：不足最小宽度时在转换结果末尾补空格；未设置时输出右对齐。
 
 在 `formatTo` 中通过 `(flags & FormattableFlags.LEFT_JUSTIFY) != 0` 判断是否设置。标志本身不会移动内容：`Formattable` 实现需要根据 `width` 参数自行补齐空格（`'\u0020'`）到最小宽度，左对齐时补在末尾，右对齐时补在前面。
 

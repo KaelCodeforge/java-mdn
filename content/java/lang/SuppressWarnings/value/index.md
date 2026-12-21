@@ -5,21 +5,23 @@ compat: java.lang.SuppressWarnings#value
 
 # value()
 
-`SuppressWarnings` 的 **`value`** 元素返回要抑制的编译告警名称数组。
-
 ```java
 public abstract String[] value()
 ```
 
-## 返回值
+## 描述
 
-返回 `String[]`：列出要被抑制的告警名称。
+`SuppressWarnings` 的 **`value`** 元素返回要抑制的编译告警名称数组。
 
 - **`"unchecked"`** 用于抑制未检查告警（例如未经检查的强制转换、原始类型的使用）；各编译器还会支持并文档化额外的告警名称。
 - **名称允许重复**：同一个名称出现多次时，第二次及之后出现的名称会被忽略。
 - **未识别的名称不是错误**：编译器必须忽略自己不认识的告警名称；不过如果注解中包含未识别的名称，编译器也可以发出告警。
 - 注解不带默认值，因此使用 `@SuppressWarnings` 时必须显式提供名称，例如 `@SuppressWarnings("unchecked")` 或 `@SuppressWarnings({"unchecked", "deprecation"})`。
 - 该注解只在源码阶段保留（`RetentionPolicy.SOURCE`），所以这里描述的是编译器读取的元素，运行期通过反射读不到注解。
+
+## 返回值
+
+返回 `String[]`：列出要被抑制的告警名称。
 
 ## 示例
 

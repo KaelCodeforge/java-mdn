@@ -5,17 +5,19 @@ compat: java.util.OptionalInt#empty
 
 # empty()
 
-`OptionalInt` 的 **`empty`** 返回一个不含任何值的实例，代表「确实没有 `int` 值」这一结果。空值不等于 `0`：它是单独的一种状态。
-
 ```java
 public static OptionalInt empty()
 ```
 
+## 描述
+
+`OptionalInt` 的 **`empty`** 返回一个不含任何值的实例，代表「确实没有 `int` 值」这一结果。空值不等于 `0`：它是单独的一种状态。
+
+判空请用 {{Jref java.util.OptionalInt#isPresent}}，不要拿实例跟 `OptionalInt.empty()` 做 `==` 比较：实现上通常会复用同一个空实例，但规范没有保证它是单例。
+
 ## 返回值
 
 返回一个空的 `OptionalInt`，`isPresent()` 对它返回 `false`，取值方法（如 `getAsInt()`）会抛异常。
-
-判空请用 {{Jref java.util.OptionalInt#isPresent}}，不要拿实例跟 `OptionalInt.empty()` 做 `==` 比较：实现上通常会复用同一个空实例，但规范没有保证它是单例。
 
 ## 示例
 

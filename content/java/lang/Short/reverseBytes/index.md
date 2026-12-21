@@ -5,11 +5,13 @@ compat: java.lang.Short#reverseBytes
 
 # reverseBytes()
 
-`Short` 的静态方法 **`reverseBytes(short)`** 返回把指定 `short` 值的二进制补码表示中高、低两个字节交换后的结果。
-
 ```java
 public static short reverseBytes(short value)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`reverseBytes(short)`** 返回把指定 `short` 值的二进制补码表示中高、低两个字节交换后的结果。
 
 ## 参数
 

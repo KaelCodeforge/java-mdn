@@ -5,11 +5,15 @@ compat: java.util.Locale#equals
 
 # equals()
 
-判断两个 `Locale` 是否相等：语言、文字（script）、国家、变体、扩展字段全部相同才返回 `true`；与任何不是 `Locale` 的对象（包括 `null`）比较都返回 `false`。
-
 ```java
 public boolean equals(Object object)
 ```
+
+## 描述
+
+判断两个 `Locale` 是否相等：语言、文字（script）、国家、变体、扩展字段全部相同才返回 `true`；与任何不是 `Locale` 的对象（包括 `null`）比较都返回 `false`。
+
+比较的是规范化后的各字段，所以大小写不敏感的写法会相等：`new Locale("ZH", "cn")` 构造时就被归一成 `zh_CN`，与 `Locale.SIMPLIFIED_CHINESE` 相等、哈希值也相同。存在扩展字段也参与比较：`en-US` 与 `en-US-u-ca-buddhist` 不相等。两个 `Locale` 只有在五个字段都一致时才相等，与国家或语言相近无关（`zh_CN` 与 `zh_TW` 不相等）。
 
 ## 参数
 
@@ -21,8 +25,6 @@ public boolean equals(Object object)
 ## 返回值
 
 相等返回 `true`，否则返回 `false`。
-
-比较的是规范化后的各字段，所以大小写不敏感的写法会相等：`new Locale("ZH", "cn")` 构造时就被归一成 `zh_CN`，与 `Locale.SIMPLIFIED_CHINESE` 相等、哈希值也相同。存在扩展字段也参与比较：`en-US` 与 `en-US-u-ca-buddhist` 不相等。两个 `Locale` 只有在五个字段都一致时才相等，与国家或语言相近无关（`zh_CN` 与 `zh_TW` 不相等）。
 
 ## 示例
 

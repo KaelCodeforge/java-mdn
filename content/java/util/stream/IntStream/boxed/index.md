@@ -5,17 +5,19 @@ compat: java.util.stream.IntStream#boxed
 
 # boxed()
 
-`IntStream` 的 **`boxed`** 返回一个 `Stream<Integer>`，当前流的每个元素都装箱为 `Integer`。这是中间操作，延迟执行。
-
 ```java
 public abstract Stream<Integer> boxed()
 ```
 
+## 描述
+
+`IntStream` 的 **`boxed`** 返回一个 `Stream<Integer>`，当前流的每个元素都装箱为 `Integer`。这是中间操作，延迟执行。
+
+`int` 自动装箱，`-128` 到 `127` 之间的值会复用 `Integer` 缓存。需要把原始 `int` 流当作对象流使用（例如配合 `Collectors.toList()` 收集成 `List<Integer>`，或调用只有 `Stream` 才有的泛型操作）时用它；反过来从对象流到 `int` 流用 `mapToInt`。
+
 ## 返回值
 
-返回一个**新的** `Stream<Integer>`，元素是对应的 `Integer` 对象（`int` 自动装箱，`-128` 到 `127` 之间的值会复用 `Integer` 缓存）。原流不会被修改；空流得到空的 `Stream`。
-
-需要把原始 `int` 流当作对象流使用（例如配合 `Collectors.toList()` 收集成 `List<Integer>`，或调用只有 `Stream` 才有的泛型操作）时用它；反过来从对象流到 `int` 流用 `mapToInt`。
+返回一个**新的** `Stream<Integer>`，元素是对应的 `Integer` 对象。原流不会被修改；空流得到空的 `Stream`。
 
 ## 示例
 

@@ -5,11 +5,13 @@ compat: java.util.WeakHashMap#values
 
 # values()
 
-返回本 map 中值的 `Collection` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作除外），遍历结果未定义。
-
 ```java
 public Collection<V> values()
 ```
+
+## 描述
+
+返回本 map 中值的 `Collection` 视图。这个集合由 map 支撑（backed by the map）：对 map 的修改会反映到集合中，反之亦然。如果在遍历集合的过程中修改了 map（迭代器自身的 `remove` 操作除外），遍历结果未定义。
 
 集合支持通过 `Iterator.remove`、`Collection.remove`、`removeAll`、`retainAll` 和 `clear` 删除元素，对应的操作会删除 map 中的相应映射；**不支持** `add` 和 `addAll`，调用会抛 `UnsupportedOperationException`。不同的键可以映射到相同的值，所以视图里允许重复元素；`contains(null)` 在存在值显式为 `null` 的映射时为 `true`。由于键是弱引用，某个键被回收后，它对应的值也会从视图中消失。
 

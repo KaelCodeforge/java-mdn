@@ -5,11 +5,13 @@ compat: java.util.IllformedLocaleException#getErrorIndex
 
 # getErrorIndex()
 
-返回错误被发现的位置索引：从被解析值的开头算起，到解析首次检测到错误处为止的近似偏移量。
-
 ```java
 public int getErrorIndex()
 ```
+
+## 描述
+
+返回错误被发现的位置索引：从被解析值的开头算起，到解析首次检测到错误处为止的近似偏移量。
 
 ## 返回值
 

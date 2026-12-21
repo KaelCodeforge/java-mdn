@@ -5,11 +5,13 @@ compat: java.lang.ThreadGroup#getName
 
 # getName()
 
-`getName()` 返回本线程组的名称，也就是构造时传入的 `name`。
-
 ```java
 public final String getName()
 ```
+
+## 描述
+
+`getName()` 返回本线程组的名称，也就是构造时传入的 `name`。
 
 名称在构造后不会改变，同一个组内可以有任意多个同名线程组，名称不要求唯一。
 

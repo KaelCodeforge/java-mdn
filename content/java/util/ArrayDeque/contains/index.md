@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#contains
 
 # contains()
 
-`ArrayDeque` 的 **`contains`** 判断双端队列中是否包含指定元素：当且仅当队列中至少存在一个元素 `e` 满足 `o.equals(e)` 时返回 `true`。
-
 ```java
 public boolean contains(Object object)
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`contains`** 判断双端队列中是否包含指定元素：当且仅当队列中至少存在一个元素 `e` 满足 `o.equals(e)` 时返回 `true`。
 
 由于 `ArrayDeque` 禁止 `null` 元素，传入 `null` 直接返回 `false`，不会抛异常。判断是线性扫描：它按队列顺序逐个用 `equals` 比较（是给定参数调用元素的 `equals`，不是反过来），所以时间复杂度与队列长度成正比。
 

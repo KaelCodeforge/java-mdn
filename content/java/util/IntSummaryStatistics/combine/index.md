@@ -5,11 +5,13 @@ compat: java.util.IntSummaryStatistics#combine
 
 # combine()
 
-`IntSummaryStatistics` 的 **`combine`** 把另一个 `IntSummaryStatistics` 的状态合并到当前实例：计数与总和分别相加，最小值取两者较小者，最大值取两者较大者。它让分区的统计结果可以合并回总结果，例如 `Stream.collect` 在并行执行时把各分区的统计两两合并。
-
 ```java
 public void combine(java.util.IntSummaryStatistics other)
 ```
+
+## 描述
+
+`IntSummaryStatistics` 的 **`combine`** 把另一个 `IntSummaryStatistics` 的状态合并到当前实例：计数与总和分别相加，最小值取两者较小者，最大值取两者较大者。它让分区的统计结果可以合并回总结果，例如 `Stream.collect` 在并行执行时把各分区的统计两两合并。
 
 合并只读取 `other` 的统计量，不修改 `other`；也不会保存原始数值。两边的总和相加时不做溢出检查，超出 `long` 范围会回绕。如果 `other` 是空实例（没有任何记录），当前实例的各统计量保持不变。
 

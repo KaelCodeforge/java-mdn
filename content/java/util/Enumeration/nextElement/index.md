@@ -5,11 +5,13 @@ compat: java.util.Enumeration#nextElement
 
 # nextElement()
 
-如果这个枚举对象至少还有一个元素，就返回它的下一个元素；每调用一次，枚举位置向前推进一步。
-
 ```java
 public abstract E nextElement()
 ```
+
+## 描述
+
+如果这个枚举对象至少还有一个元素，就返回它的下一个元素；每调用一次，枚举位置向前推进一步。
 
 ## 返回值
 

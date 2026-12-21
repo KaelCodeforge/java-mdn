@@ -5,11 +5,13 @@ compat: java.lang.Character#lowSurrogate
 
 # lowSurrogate()
 
-`Character` 的 **`lowSurrogate`** 返回表示指定增补字符（Unicode 码点）的 UTF-16 代理对中的**尾代理**（低代理项，trailing surrogate）。如果传入的不是增补字符，返回值未指定。
-
 ```java
 public static char lowSurrogate(int codePoint)
 ```
+
+## 描述
+
+`Character` 的 **`lowSurrogate`** 返回表示指定增补字符（Unicode 码点）的 UTF-16 代理对中的**尾代理**（低代理项，trailing surrogate）。如果传入的不是增补字符，返回值未指定。
 
 若 `isSupplementaryCodePoint(x)` 为 `true`，则 `isLowSurrogate(lowSurrogate(x))` 以及 `toCodePoint(highSurrogate(x), lowSurrogate(x)) == x` 也一定成立。
 
@@ -25,6 +27,18 @@ public static char lowSurrogate(int codePoint)
 返回 `char`：在 UTF-16 编码中表示该字符的尾代理代码单元。两个重载不抛异常；对非增补码点结果未指定，不要依赖。
 
 ## 示例
+
+## 版本兼容性
+
+{{Compat java.lang.Character#lowSurrogate}}
+
+## 参见
+
+- {{Jref java.lang.Character#highSurrogate}} —— 取同一代理对的首代理
+- {{Jref java.lang.Character#toCodePoint}} —— 把代理对还原成码点
+- {{Jref java.lang.Character#isLowSurrogate}} —— 判断某个 `char` 是否低代理项
+- {{Jref java.lang.Character#toChars}} —— 一次取出整个代理对
+- [`Character`](../index.md) —— 这个类型的全部成员
 
 ## 示例
 
@@ -48,15 +62,3 @@ System.out.println("lowSurrogate(0x10000) -> U+" + Integer.toHexString(lowMin).t
 // => lowSurrogate(0x10000) -> U+DC00
 ```
 <!-- /doctest -->
-
-## 版本兼容性
-
-{{Compat java.lang.Character#lowSurrogate}}
-
-## 参见
-
-- {{Jref java.lang.Character#highSurrogate}} —— 取同一代理对的首代理
-- {{Jref java.lang.Character#toCodePoint}} —— 把代理对还原成码点
-- {{Jref java.lang.Character#isLowSurrogate}} —— 判断某个 `char` 是否低代理项
-- {{Jref java.lang.Character#toChars}} —— 一次取出整个代理对
-- [`Character`](../index.md) —— 这个类型的全部成员

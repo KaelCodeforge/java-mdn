@@ -5,11 +5,13 @@ compat: java.util.Scanner#hasNextBigDecimal
 
 # hasNextBigDecimal()
 
-`Scanner` 的 **`hasNextBigDecimal`** 判断下一个 token 能否按 `nextBigDecimal` 的方式解释为 `BigDecimal`。
-
 ```java
 public boolean hasNextBigDecimal()
 ```
+
+## 描述
+
+`Scanner` 的 **`hasNextBigDecimal`** 判断下一个 token 能否按 `nextBigDecimal` 的方式解释为 `BigDecimal`。
 
 它检查下一个 token 是否匹配十进制数字的格式；扫描器**不会前进**越过任何输入。判断成功后再调用 `nextBigDecimal()` 可以取出对应的值。
 

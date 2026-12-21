@@ -5,11 +5,13 @@ compat: java.lang.Double#NaN
 
 # NaN
 
-`Double.NaN` 是 `double` 类型的 **Not-a-Number（非数）**常量，等于 `0.0d / 0.0`，其位模式等价于 `Double.longBitsToDouble(0x7ff8000000000000L)` 得到的值。
-
 ```java
 public static final double NaN
 ```
+
+## 描述
+
+`Double.NaN` 是 `double` 类型的 **Not-a-Number（非数）**常量，等于 `0.0d / 0.0`，其位模式等价于 `Double.longBitsToDouble(0x7ff8000000000000L)` 得到的值。
 
 `NaN` 出现在没有实数结果的浮点运算中，例如 `0.0 / 0.0`、`Math.sqrt(-1)`。它的关键规则：
 

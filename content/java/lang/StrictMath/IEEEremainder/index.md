@@ -5,11 +5,13 @@ compat: java.lang.StrictMath#IEEEremainder
 
 # IEEEremainder()
 
-`StrictMath.IEEEremainder` 按 IEEE 754 标准计算两个参数相除的余数，结果满足 `f1 - f2 × n`，其中 `n` 是离精确商 `f1 / f2` 最近的整数；两个整数同样近时取偶数。
-
 ```java
 public static double IEEEremainder(double value, double other)
 ```
+
+## 描述
+
+`StrictMath.IEEEremainder` 按 IEEE 754 标准计算两个参数相除的余数，结果满足 `f1 - f2 × n`，其中 `n` 是离精确商 `f1 / f2` 最近的整数；两个整数同样近时取偶数。
 
 它和取模运算符 `%` 不同：`%` 相当于把商向零截断，而这里把商舍入到**最近的整数**（所以结果可能是负数，即便两个参数都是正数）。余数为零时，零的符号与被除数 `value` 相同。
 

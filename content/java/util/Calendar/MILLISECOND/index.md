@@ -5,11 +5,13 @@ compat: java.util.Calendar#MILLISECOND
 
 # MILLISECOND
 
-`Calendar` 中表示一秒内的毫秒的字段编号，值为 `14`。`get(Calendar.MILLISECOND)` 取出该字段，`set(Calendar.MILLISECOND, value)` 设置它；例如时刻 22:04:15.250 时，`MILLISECOND` 字段的值为 `250`。
-
 ```java
 public static final int MILLISECOND
 ```
+
+## 描述
+
+`Calendar` 中表示一秒内的毫秒的字段编号，值为 `14`。`get(Calendar.MILLISECOND)` 取出该字段，`set(Calendar.MILLISECOND, value)` 设置它；例如时刻 22:04:15.250 时，`MILLISECOND` 字段的值为 `250`。
 
 ## 字段值
 

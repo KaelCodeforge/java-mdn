@@ -5,12 +5,14 @@ compat: java.util.LinkedList#constructors
 
 # LinkedList(...)
 
-`LinkedList` 有两个构造器：无参构造器创建一个空链表；带 `Collection` 参数的构造器按集合迭代器返回的顺序，把给定集合的全部元素依次加入新链表。
-
 ```java
 public LinkedList()
 public LinkedList(java.util.Collection<? extends E> collection)
 ```
+
+## 描述
+
+`LinkedList` 有两个构造器：无参构造器创建一个空链表；带 `Collection` 参数的构造器按集合迭代器返回的顺序，把给定集合的全部元素依次加入新链表。
 
 无参构造器创建的列表可以立即使用。带参数的构造器相当于先把元素逐个追加进空表；它只是复制元素引用，不会持有原集合，构造完成后再修改原集合不会影响新链表。
 

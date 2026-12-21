@@ -5,11 +5,13 @@ compat: java.lang.Float#sum
 
 # sum()
 
-`Float` 的静态方法 **`sum(float, float)`** 按 `+` 运算符的规则把两个 `float` 值相加并返回结果。
-
 ```java
 public static float sum(float value, float other)
 ```
+
+## 描述
+
+`Float` 的静态方法 **`sum(float, float)`** 按 `+` 运算符的规则把两个 `float` 值相加并返回结果。它常作为方法引用传给 `reduce` 等归约操作，与 `Float.max`、`Float.min` 一起构成数值流归约的常用函数。
 
 ## 参数
 
@@ -23,8 +25,6 @@ public static float sum(float value, float other)
 ## 返回值
 
 返回 `value + other` 的结果。因为就是浮点加法，所以遵循 IEEE 754 的规则：超出 `float` 范围时溢出成对应符号的无穷大；任一操作数为 `NaN` 时结果为 `NaN`；正无穷加负无穷得到 `NaN`。
-
-它常作为方法引用传给 `reduce` 等归约操作，与 `Float.max`、`Float.min` 一起构成数值流归约的常用函数。
 
 ## 示例
 

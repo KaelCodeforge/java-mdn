@@ -5,11 +5,13 @@ compat: java.lang.StringBuffer#replace
 
 # replace()
 
-`StringBuffer` 的 **`replace`** 用指定字符串替换序列中从 `start` 到 `end - 1` 的子串（左闭右开区间）。
-
 ```java
 public StringBuffer replace(int start, int end, String string)
 ```
+
+## 描述
+
+`StringBuffer` 的 **`replace`** 用指定字符串替换序列中从 `start` 到 `end - 1` 的子串（左闭右开区间）。
 
 替换的子串从 `start` 开始，延伸到下标 `end - 1` 的字符；若 `end` 超出序列末尾，就替换到序列末尾。实现上先删除子串里的字符，再把指定字符串插到 `start` 处；替换后的内容比原区间长时，缓冲区会相应加长。`start == end` 时相当于在 `start` 处插入字符串。
 

@@ -5,11 +5,13 @@ compat: java.util.Vector#size
 
 # size()
 
-返回这个 `Vector` 中当前元素的个数。
-
 ```java
 public int size()
 ```
+
+## 描述
+
+返回这个 `Vector` 中当前元素的个数。
 
 它是逻辑大小，不等同于底层数组的容量 `capacity()`：容量是分配的空间，可能大于 `size()`。有效下标范围是 `0` 到 `size() - 1`。
 

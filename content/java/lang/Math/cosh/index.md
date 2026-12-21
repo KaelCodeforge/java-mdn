@@ -5,11 +5,13 @@ compat: java.lang.Math#cosh
 
 # cosh()
 
-返回参数的双曲余弦值。x 的双曲余弦定义为 `(e^x + e^-x) / 2`，其中 e 是 {{Jref java.lang.Math#E}}。
-
 ```java
 public static double cosh(double value)
 ```
+
+## 描述
+
+返回参数的双曲余弦值。x 的双曲余弦定义为 `(e^x + e^-x) / 2`，其中 e 是 {{Jref java.lang.Math#E}}。
 
 ## 参数
 

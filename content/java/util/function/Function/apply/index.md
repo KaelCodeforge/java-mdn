@@ -5,13 +5,15 @@ compat: java.util.function.Function#apply
 
 # apply()
 
-对给定的输入参数应用本函数，返回计算结果。
-
-`apply` 是 `Function` 唯一的抽象方法（函数式方法），写 lambda 如 `text -> text.length()` 就是在实现这个方法。
-
 ```java
 public abstract R apply(T value)
 ```
+
+## 描述
+
+对给定的输入参数应用本函数，返回计算结果。
+
+`apply` 是 `Function` 唯一的抽象方法（函数式方法），写 lambda 如 `text -> text.length()` 就是在实现这个方法。
 
 ## 参数
 

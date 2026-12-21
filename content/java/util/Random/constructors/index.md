@@ -5,12 +5,14 @@ compat: java.util.Random#constructors
 
 # Random(...)
 
-`Random` 有两个构造器：无参构造器生成与以往调用都不同的种子，带 `long` 参数的构造器用指定种子初始化生成器。
-
 ```java
 public Random()
 public Random(long seed)
 ```
+
+## 描述
+
+`Random` 有两个构造器：无参构造器生成与以往调用都不同的种子，带 `long` 参数的构造器用指定种子初始化生成器。
 
 - 无参构造器把种子设为一个很可能与任何其他调用都不同的值。
 - 带种子的构造器使用单个 `long` 种子创建随机数生成器。种子是内部状态的初始值，之后由 `next` 方法维护。调用 `new Random(seed)` 等价于先 `new Random()` 再 `rnd.setSeed(seed)`。

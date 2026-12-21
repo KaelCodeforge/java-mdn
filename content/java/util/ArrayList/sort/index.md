@@ -5,11 +5,13 @@ compat: java.util.ArrayList#sort
 
 # sort()
 
-`ArrayList` 的 **`sort`** 用给定比较器**就地**排序，返回 `void`——排的是这个列表本身。
-
 ```java
 public void sort(java.util.Comparator<? super E> comparator)
 ```
+
+## 描述
+
+`ArrayList` 的 **`sort`** 用给定比较器**就地**排序，返回 `void`——排的是这个列表本身。
 
 等价于 `Collections.sort(list, comparator)`，但现在推荐写 `list.sort(comparator)`：一眼看出动的是哪个列表。传 `null` 表示按元素的自然顺序（元素得实现 `Comparable`），和 `Collections.sort(list)` 一个效果。
 

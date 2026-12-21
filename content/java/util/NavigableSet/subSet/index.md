@@ -5,14 +5,19 @@ compat: java.util.NavigableSet#subSet
 
 # subSet()
 
-`NavigableSet` 的 **`subSet`** 返回本集合中从 `fromElement` 到 `toElement` 的**范围视图**。双参数重载等价于 `subSet(fromElement, true, toElement, false)`，即包含下界、不包含上界；四参数重载可以分别指定两端是否包含。
-
-返回的是**视图**而不是副本：它与本集合共享底层数据，对视图或原集合的修改会互相反映；视图支持本集合支持的全部可选集合操作，但向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
-
 ```java
 public abstract SortedSet<E> subSet(E fromElement, E toElement)
 public abstract NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive)
 ```
+
+## 描述
+
+`NavigableSet` 的 **`subSet`** 返回本集合中从 `fromElement` 到 `toElement` 的**范围视图**。
+
+- `subSet(E fromElement, E toElement)`：等价于 `subSet(fromElement, true, toElement, false)`，即包含下界、不包含上界。
+- `subSet(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive)`：可以分别指定两端是否包含。
+
+返回的是**视图**而不是副本：它与本集合共享底层数据，对视图或原集合的修改会互相反映；视图支持本集合支持的全部可选集合操作，但向视图插入范围之外的元素会抛出 `IllegalArgumentException`。
 
 ## 参数
 
@@ -32,9 +37,7 @@ public abstract NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E t
 返回本集合中落在 `fromElement` 与 `toElement` 之间的视图：
 
 - 端点是否包含由 `fromInclusive` 与 `toInclusive` 决定；如果 `fromElement` 与 `toElement` 相等，除非两个包含标志都为 `true`，否则返回的集合为空（双参数重载两端相等时总是空集）；
-- 双参数重载返回 `SortedSet<E>`，四参数重载返回 `NavigableSet<E>`；任何 `NavigableSet` 的子集都必须实现 `NavigableSet` 接口；
-- 视图由本集合支撑：视图中的修改会反映到本集合，本集合的修改也会反映到视图；
-- 视图支持本集合支持的全部可选集合操作；试图插入范围之外的元素会抛 `IllegalArgumentException`。
+- 双参数重载返回 `SortedSet<E>`，四参数重载返回 `NavigableSet<E>`；任何 `NavigableSet` 的子集都必须实现 `NavigableSet` 接口。
 
 ## 异常
 

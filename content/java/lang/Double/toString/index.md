@@ -5,12 +5,14 @@ compat: java.lang.Double#toString
 
 # toString()
 
-把 `double` 值转成十进制字符串。有两个重载：无参实例方法 `toString()` 把当前 `Double` 对象包装的值转成字符串，效果等同于调用静态方法 `Double.toString(double)`；静态方法接受原始 `double` 参数。
-
 ```java
 public String toString()
 public static String toString(double value)
 ```
+
+## 描述
+
+把 `double` 值转成十进制字符串。有两个重载：无参实例方法 `toString()` 把当前 `Double` 对象包装的值转成字符串，效果等同于调用静态方法 `Double.toString(double)`；静态方法接受原始 `double` 参数。
 
 字符串里出现的字符都是 ASCII，规则如下：
 

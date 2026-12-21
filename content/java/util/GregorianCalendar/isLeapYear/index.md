@@ -5,11 +5,13 @@ compat: java.util.GregorianCalendar#isLeapYear
 
 # isLeapYear()
 
-`GregorianCalendar` 的 **`isLeapYear`** 判断给定年份是不是闰年。
-
 ```java
 public boolean isLeapYear(int year)
 ```
+
+## 描述
+
+`GregorianCalendar` 的 **`isLeapYear`** 判断给定年份是不是闰年。
 
 判断规则取决于年份相对改历日期的位置：改历之后按公历规则（能被 4 整除，且不能被 100 整除，除非能被 400 整除）；改历之前按儒略历规则（每 4 年一个闰年）。要表示公元前年份，需要传入 `1 - 年份`，例如公元前 4 年传入 `-3`。
 

@@ -5,11 +5,13 @@ compat: java.util.ArrayDeque#getFirst
 
 # getFirst()
 
-`ArrayDeque` 的 **`getFirst`** 取出（但不移除）双端队列的**第一个元素**（队头）。它与 `peekFirst` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
-
 ```java
 public E getFirst()
 ```
+
+## 描述
+
+`ArrayDeque` 的 **`getFirst`** 取出（但不移除）双端队列的**第一个元素**（队头）。它与 `peekFirst` 的区别仅在于：队列为空时抛异常，而不是返回 `null`。
 
 它不会改变队列内容，可以反复调用得到同一个队头元素；等价的 `Queue` 风格方法见 `element`。
 

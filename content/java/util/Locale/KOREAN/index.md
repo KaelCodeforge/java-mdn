@@ -5,11 +5,13 @@ compat: java.util.Locale#KOREAN
 
 # KOREAN
 
-`Locale.KOREAN` 是表示韩语的 `Locale` 常量，相当于 `new Locale("ko")`：语言为 `ko`，国家（地区）为空字符串，`toString()` 得到 `ko`。
-
 ```java
 public static final Locale KOREAN
 ```
+
+## 描述
+
+`Locale.KOREAN` 是表示韩语的 `Locale` 常量，相当于 `new Locale("ko")`：语言为 `ko`，国家（地区）为空字符串，`toString()` 得到 `ko`。
 
 它只指定语言、不指定地区。要表示韩国韩语，用 {{Jref java.util.Locale#KOREA}}。
 

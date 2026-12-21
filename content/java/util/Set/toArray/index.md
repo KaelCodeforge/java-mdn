@@ -5,12 +5,14 @@ compat: java.util.Set#toArray
 
 # toArray()
 
-返回一个包含这个 set 所有元素的数组。如果这个 set 对迭代器返回元素的顺序有任何保证，那么本方法必须按相同的顺序返回元素。这个方法是基于数组的 API 与基于集合的 API 之间的桥梁。
-
 ```java
 public abstract Object[] toArray()
 public abstract T[] toArray(T[] array)
 ```
+
+## 描述
+
+返回一个包含这个 set 所有元素的数组。如果这个 set 对迭代器返回元素的顺序有任何保证，那么本方法必须按相同的顺序返回元素。这个方法是基于数组的 API 与基于集合的 API 之间的桥梁。
 
 两个重载的行为如下：
 

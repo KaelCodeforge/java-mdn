@@ -5,11 +5,13 @@ compat: java.lang.Short#toUnsignedLong
 
 # toUnsignedLong()
 
-`Short` 的静态方法 **`toUnsignedLong(short)`** 把参数按无符号转换得到 `long`：结果的高 48 位全为 0，低 16 位与参数的位模式相同。
-
 ```java
 public static long toUnsignedLong(short value)
 ```
+
+## 描述
+
+`Short` 的静态方法 **`toUnsignedLong(short)`** 把参数按无符号转换得到 `long`：结果的高 48 位全为 0，低 16 位与参数的位模式相同。它等价于 `((long) value) & 0xFFFFL`。
 
 ## 参数
 
@@ -20,7 +22,7 @@ public static long toUnsignedLong(short value)
 
 ## 返回值
 
-返回 `long`。零和正的 `short` 映射为数值相同的 `long`；负的 `short` 映射为原值加 2<sup>16</sup> 的结果，范围落在 `32768L` 到 `65535L`。例如 `-1` 变成 `65535L`，`MIN_VALUE`（`-32768`）变成 `32768L`。它等价于 `((long) value) & 0xFFFFL`。
+返回 `long`。零和正的 `short` 映射为数值相同的 `long`；负的 `short` 映射为原值加 2<sup>16</sup> 的结果，范围落在 `32768L` 到 `65535L`。例如 `-1` 变成 `65535L`，`MIN_VALUE`（`-32768`）变成 `32768L`。
 
 ## 示例
 

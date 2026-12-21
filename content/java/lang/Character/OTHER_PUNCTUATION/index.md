@@ -5,11 +5,13 @@ compat: java.lang.Character#OTHER_PUNCTUATION
 
 # OTHER_PUNCTUATION
 
-`Character` 的 **`OTHER_PUNCTUATION`** 常量是 Unicode 通用类别「其他标点」（Other Punctuation）的类别值，固定为 `24`。
-
 ```java
 public static final byte OTHER_PUNCTUATION
 ```
+
+## 描述
+
+`Character` 的 **`OTHER_PUNCTUATION`** 常量是 Unicode 通用类别「其他标点」（Other Punctuation）的类别值，固定为 `24`。
 
 ## 字段值
 

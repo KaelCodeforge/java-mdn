@@ -5,11 +5,13 @@ compat: java.util.Calendar#getMinimum
 
 # getMinimum()
 
-返回本 `Calendar` 实例中给定日历字段的理论最小值：它是任何可能的时间值下 {{Jref java.util.Calendar#get}} 方法能返回的最小值。该值与日历系统的参数有关，是固定下界，不随当前日期变化；某个日期下的实际下限要用 {{Jref java.util.Calendar#getActualMinimum}} 查询。例如公历中 `DAY_OF_MONTH` 的最小值是 1，`MONTH` 是 0，`HOUR_OF_DAY` 是 0。本方法是抽象方法，由具体的日历子类实现。
-
 ```java
 public abstract int getMinimum(int field)
 ```
+
+## 描述
+
+返回本 `Calendar` 实例中给定日历字段的理论最小值：它是任何可能的时间值下 {{Jref java.util.Calendar#get}} 方法能返回的最小值。该值与日历系统的参数有关，是固定下界，不随当前日期变化；某个日期下的实际下限要用 {{Jref java.util.Calendar#getActualMinimum}} 查询。例如公历中 `DAY_OF_MONTH` 的最小值是 1，`MONTH` 是 0，`HOUR_OF_DAY` 是 0。本方法是抽象方法，由具体的日历子类实现。
 
 ## 参数
 

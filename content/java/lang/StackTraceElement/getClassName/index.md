@@ -5,11 +5,13 @@ compat: java.lang.StackTraceElement#getClassName
 
 # getClassName()
 
-返回包含该栈帧元素所表示执行点的类的全限定名。
-
 ```java
 public String getClassName()
 ```
+
+## 描述
+
+返回包含该栈帧元素所表示执行点的类的全限定名。
 
 ## 返回值
 

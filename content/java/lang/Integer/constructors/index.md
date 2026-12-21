@@ -5,8 +5,6 @@ compat: java.lang.Integer#constructors
 
 # Integer(...)
 
-两个构造器：接 `int` 或数字字符串。**两个构造器都已废弃**（构建新实例一律用 [valueOf()](../valueOf/)，走缓存）；新的代码永远不该写 `new Integer(...)`。
-
 ```java
 @Deprecated(since = "9")
 public Integer(int value)
@@ -15,12 +13,16 @@ public Integer(int value)
 public Integer(String string) throws NumberFormatException
 ```
 
+## 描述
+
+两个构造器：接 `int` 或数字字符串。**两个构造器都已废弃**（构建新实例一律用 [valueOf()](../valueOf/)，走缓存）；新的代码永远不该写 `new Integer(...)`。
+
+构造器**不走装箱缓存**：`new Integer(42)` 每次都建新对象，这也是它被废弃的理由之一。两个 `new` 出来的对象即使同值，`==` 也是 `false`。
+
 ## 参数
 
 - `value` —— 装箱的数值
 - `string` —— 待解析的十进制字符串，规则与 `parseInt(String)` 一致，非法时抛 `NumberFormatException`
-
-构造器**不走装箱缓存**：`new Integer(42)` 每次都建新对象，这也是它被废弃的理由之一。两个 `new` 出来的对象即使同值，`==` 也是 `false`：
 
 ## 返回值
 

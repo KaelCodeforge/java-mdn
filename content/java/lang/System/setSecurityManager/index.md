@@ -5,11 +5,15 @@ compat: java.lang.System#setSecurityManager
 
 # setSecurityManager()
 
-`System` 的 **`setSecurityManager`** 设置系统级安全管理器。传入非 `null` 对象会把它安装为当前安全管理器；传入 `null` 则卸载当前安全管理器。
-
 ```java
 public static void setSecurityManager(SecurityManager value)
 ```
+
+## 描述
+
+> **已废弃**：安全管理器机制已废弃，`System.setSecurityManager(...)` 随之废弃，新代码不应再安装安全管理器。
+
+`System` 的 **`setSecurityManager`** 设置系统级安全管理器。传入非 `null` 对象会把它安装为当前安全管理器；传入 `null` 则卸载当前安全管理器。
 
 如果当前已经安装了安全管理器，本方法会先调用现有管理器的 `checkPermission`，以 `RuntimePermission("setSecurityManager")` 检查是否允许替换，不允许就抛 `SecurityException`。如果当前没有安装安全管理器，而传入参数也是 `null`，则什么也不做直接返回。
 

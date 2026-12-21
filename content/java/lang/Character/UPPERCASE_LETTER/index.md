@@ -5,11 +5,13 @@ compat: java.lang.Character#UPPERCASE_LETTER
 
 # UPPERCASE_LETTER
 
-`Character` 的 **`UPPERCASE_LETTER`** 是 `byte` 常量，对应 Unicode 通用类别 `Lu`（大写字母）。`getType` 对大写字母返回这个值。
-
 ```java
 public static final byte UPPERCASE_LETTER
 ```
+
+## 描述
+
+`Character` 的 **`UPPERCASE_LETTER`** 是 `byte` 常量，对应 Unicode 通用类别 `Lu`（大写字母）。`getType` 对大写字母返回这个值。
 
 ## 字段值
 

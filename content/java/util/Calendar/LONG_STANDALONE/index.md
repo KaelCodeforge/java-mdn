@@ -5,11 +5,13 @@ compat: java.util.Calendar#LONG_STANDALONE
 
 # LONG_STANDALONE
 
-`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的长名称，值为 `32770`。适合标题、表头这种单独出现的完整月份或星期名称。
-
 ```java
 public static final int LONG_STANDALONE
 ```
+
+## 描述
+
+`getDisplayName` 与 `getDisplayNames` 的样式说明符，表示**独立**（standalone）上下文中的长名称，值为 `32770`。适合标题、表头这种单独出现的完整月份或星期名称。
 
 ## 字段值
 

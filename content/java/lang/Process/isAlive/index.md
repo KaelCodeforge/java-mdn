@@ -5,11 +5,13 @@ compat: java.lang.Process#isAlive
 
 # isAlive()
 
-测试这个 `Process` 所代表的子进程是否还活着。
-
 ```java
 public boolean isAlive()
 ```
+
+## 描述
+
+测试这个 `Process` 所代表的子进程是否还活着。
 
 默认实现调用 `exitValue()`：如果它成功返回，说明进程已经终止，返回 `false`；如果抛出 `IllegalThreadStateException`，说明进程尚未终止，返回 `true`。调用 `destroy()` 或 `destroyForcibly()` 之后，子进程可能不会立即终止，短时间内 `isAlive()` 仍可能返回 `true`。
 

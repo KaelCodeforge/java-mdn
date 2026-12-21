@@ -5,11 +5,13 @@ compat: java.util.UUID#UUID
 
 # UUID(...)
 
-使用指定的数据构造一个新的 `UUID`。`mostSignificantBits` 用作 UUID 的最高有效 64 位，`leastSignificantBits` 成为最低有效 64 位。
-
 ```java
 public UUID(long mostSignificantBits, long leastSignificantBits)
 ```
+
+## 描述
+
+使用指定的数据构造一个新的 `UUID`。`mostSignificantBits` 用作 UUID 的最高有效 64 位，`leastSignificantBits` 成为最低有效 64 位。
 
 构造器只是把两个 `long` 原样保存为 128 位的两半，**不会**校验或改写版本位、变体位：传进去什么位，`version()`、`variant()` 就按这些位算出来什么值。需要规范的默认值或从标准字符串创建时，改用对应的静态工厂。
 

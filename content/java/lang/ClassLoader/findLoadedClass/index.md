@@ -5,11 +5,13 @@ compat: java.lang.ClassLoader#findLoadedClass
 
 # findLoadedClass()
 
-`ClassLoader` 的 **`findLoadedClass`** 查询虚拟机是否已经把指定名字的类记录为「由当前加载器发起加载」：如果是，返回对应的 `Class` 对象；否则返回 `null`。它不会触发任何加载动作，只是检查缓存。
-
 ```java
 protected final Class<?> findLoadedClass(String name)
 ```
+
+## 描述
+
+`ClassLoader` 的 **`findLoadedClass`** 查询虚拟机是否已经把指定名字的类记录为「由当前加载器发起加载」：如果是，返回对应的 `Class` 对象；否则返回 `null`。它不会触发任何加载动作，只是检查缓存。
 
 方法为 `final`，子类不能重写。`loadClass` 的默认实现第一步就是调用它，检查类是否已经加载过，避免重复定义。如果 `name` 不是合法的二进制名（例如包含 `/`），直接返回 `null`。
 
