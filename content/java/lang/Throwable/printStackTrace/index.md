@@ -13,11 +13,39 @@ public void printStackTrace(java.io.PrintWriter value)
 
 ## 描述
 
-`Throwable` 的 **`printStackTrace`** 方法把这个异常及其栈回溯打印成文本：三个重载分别输出到标准错误流 `System.err`、指定的 `PrintStream` 或指定的 `PrintWriter`。
+`Throwable` 的 **`printStackTrace`** 方法把这个异常及其栈回溯打印成文本：三个重载分别输出到标准错误流（即字段 `System.err` 的值）、指定的 `PrintStream` 或指定的 `PrintWriter`。
 
-输出的第一行是本对象 {{Jref java.lang.Throwable#toString}} 的结果，后面的行是之前由 {{Jref java.lang.Throwable#fillInStackTrace}} 记录下来的栈帧信息，每行形如 `at MyClass.mash(MyClass.java:9)`；具体格式取决于实现，但通常如此。栈帧包含在创建异常时（或调用 `fillInStackTrace` 时）记录的调用序列。
+输出的第一行是本对象 {{Jref java.lang.Throwable#toString}} 的结果，后面的行是之前由 {{Jref java.lang.Throwable#fillInStackTrace}} 记录下来的栈帧信息，每行形如 `at MyClass.mash(MyClass.java:9)`；具体格式取决于实现，但通常如此。栈帧包含在创建异常时（或调用 `fillInStackTrace` 时）记录的调用序列。官方给出的典型输出形如：
 
-如果异常有已初始化的非空原因，回溯里一般会带出原因的栈回溯，以 `Caused by: ` 开头；原因与被包装异常共享的底部栈帧用 `... n more` 省略。同理，被抑制的异常打印在所属异常的回溯下面，以 `Suppressed: ` 开头，并比所属异常多缩进一级；被抑制的异常也可以有自己的 `Caused by: ` 原因。例如：
+```text
+java.lang.NullPointerException
+	at MyClass.mash(MyClass.java:9)
+	at MyClass.crunch(MyClass.java:6)
+	at MyClass.main(MyClass.java:3)
+```
+
+这是 `main` 调用 `crunch(null)`、`crunch` 再调用 `mash(a)`、`mash` 访问 `b[0]` 时抛出空指针异常所打印的结果。
+
+如果异常有已初始化的非空原因（cause），回溯里一般会带出原因的栈回溯，以 `Caused by: ` 开头。回溯中可能出现包含 `...` 的行：`... n more` 表示该异常栈回溯的剩余部分与引起它的「外层」异常栈回溯底部的 `n` 个栈帧相同；当包装异常是从捕获原因异常的同一个方法中抛出时，这种缩写能大幅缩短输出。官方给出的典型输出形如：
+
+```text
+// 调用 e.printStackTrace() 的典型输出
+HighLevelException: MidLevelException: LowLevelException
+	at Junk.a(Junk.java:13)
+	at Junk.main(Junk.java:4)
+Caused by: MidLevelException: LowLevelException
+	at Junk.c(Junk.java:23)
+	at Junk.b(Junk.java:17)
+	at Junk.a(Junk.java:11)
+	... 1 more
+Caused by: LowLevelException
+	at Junk.e(Junk.java:30)
+	at Junk.d(Junk.java:27)
+	at Junk.c(Junk.java:21)
+	... 3 more
+```
+
+与 `try`-with-resources 语句配合使用的**被抑制的异常**（suppressed exceptions），凡是因交付另一个异常而被抑制的异常，都会打印在该异常的栈回溯下面。被抑制的异常同样以 `Suppressed: ` 开头，并且与 `Caused by:` 不同，它比所属的“包含异常”多缩进一级；`... n more` 记法也用于被抑制的异常。一个异常可以同时带有一个原因和一个或多个被抑制的异常，被抑制的异常也可以有自己的 `Caused by: ` 原因。例如：
 
 ```text
 java.lang.Throwable: Main block

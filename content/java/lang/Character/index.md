@@ -11,7 +11,7 @@ compat: java.lang.Character
 
 `Character` 是 `char` 的包装类，是不可变类，实现了 `Serializable` 和 `Comparable<Character>`。除了包装单个 `char` 值，这个类还提供多种方法判断字符属于哪一类（小写字母、数字等），并在大写与小写之间转换字符。
 
-字符信息依据 Unicode 标准，由 Unicode 联盟维护的 Unicode 字符数据库中的 `UnicodeData` 文件定义。该文件为每个已定义的 Unicode 码点或字符范围规定了名称、通用类别等属性。
+字符信息基于 Unicode 标准 6.2.0 版。`Character` 类的方法和数据由 Unicode 联盟（Unicode Consortium）维护的 Unicode 字符数据库中的 `UnicodeData` 文件定义。该文件为每个已定义的 Unicode 码点或字符范围规定了名称、通用类别等属性。该文件及其说明可以从 Unicode 联盟网站 <http://www.unicode.org> 获取。
 
 ### Unicode 字符表示
 
@@ -27,7 +27,7 @@ compat: java.lang.Character
 - 只接受 `char` 值的方法不支持补充字符，它们把代理范围内的 `char` 当作未定义字符。例如 `Character.isLetter('\uD840')` 返回 `false`，尽管这个值后面紧跟任意低代理值时在字符串中正是某个字母的一部分。
 - 接受 `int` 值的方法支持包括补充字符在内的所有 Unicode 字符。例如 `Character.isLetter(0x2F81A)` 返回 `true`，因为这个码点表示一个 CJK 表意文字（字母）。
 
-在正文的术语里，**Unicode 码点**指 U+0000 到 U+10FFFF 范围内的字符值，**Unicode 代码单元**指作为 UTF-16 编码单位的 16 位 `char` 值。
+在正文的术语里，**Unicode 码点**指 U+0000 到 U+10FFFF 范围内的字符值，**Unicode 代码单元**指作为 UTF-16 编码单位的 16 位 `char` 值；U+*n* 记法的定义可参见 Unicode 标准。关于 Unicode 术语的更多信息，请参考 Unicode Glossary（<http://www.unicode.org/glossary/>）。
 
 <!-- doctest java/lang/Character/CharacterBasics.java#char-vs-codepoint -->
 ```java

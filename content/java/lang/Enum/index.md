@@ -15,7 +15,7 @@ public abstract class Enum<E> implements Comparable<E>, java.io.Serializable
 
 `Enum` 是所有 Java 语言枚举类型的公共基类。枚举是语言层面的类型，声明出来的每个常量都是所属枚举类的一个**单例实例**，编译器会为它合成 `public static T[] values()` 和 `public static T valueOf(String)` 两个隐式方法，分别用来取全部常量和按名称查常量。关于枚举语法的完整说明（包括编译器合成的方法）见《Java 语言规范》第 8.9 节。
 
-类型参数 `E` 是枚举类型自身（自限定泛型 `E extends Enum<E>`），所以 `compareTo`、`getDeclaringClass` 的返回类型都能精确到具体的枚举类型，不需要强转。`Enum` 实现了 `Comparable<E>` 与 `Serializable`。
+类型参数 `E` 是枚举类型的子类，也就是枚举类型自身（自限定泛型 `E extends Enum<E>`）；此外，通过 `Class.getEnumConstants()` 也能从某个枚举类的 `Class` 对象取得它的全部枚举常量。所以 `compareTo`、`getDeclaringClass` 的返回类型都能精确到具体的枚举类型，不需要强转。`Enum` 实现了 `Comparable<E>` 与 `Serializable`。
 
 `Enum` 对枚举常量做了几条固定约定，这些约定由它的 `final` 方法保证，枚举类无法推翻：
 

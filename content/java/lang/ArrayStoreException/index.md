@@ -13,7 +13,7 @@ public class ArrayStoreException extends RuntimeException
 
 ## 描述
 
-当试图把一个错误类型的对象放进对象数组时抛出 `ArrayStoreException`。javadoc 给出的例子是：
+官方 javadoc 的定义是：抛出 `ArrayStoreException` 表示曾试图把错误类型的对象存入对象数组。也就是说，当试图把一个错误类型的对象放进对象数组时抛出 `ArrayStoreException`。javadoc 给出的例子是：
 
 ```java
 Object x[] = new String[3];

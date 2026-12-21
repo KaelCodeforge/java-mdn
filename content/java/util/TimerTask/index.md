@@ -9,7 +9,7 @@ compat: java.util.TimerTask
 
 ## 描述
 
-`TimerTask` 是一个实现 `Runnable` 的抽象类，只负责描述「任务是什么」和「任务状态」；什么时候执行由 [`Timer`](../Timer/index.md) 决定。每个任务在生命周期中会经历这些状态：
+`TimerTask` 是可由 `Timer` 调度为一次性或重复执行的任务。它是一个实现 `Runnable` 的抽象类，只负责描述「任务是什么」和「任务状态」；什么时候执行由 [`Timer`](../Timer/index.md) 决定。每个任务在生命周期中会经历这些状态：
 
 - **尚未调度**：刚创建，还没交给 `Timer`；
 - **已调度**：已经交给 `Timer`，对一次性任务来说还没有执行；

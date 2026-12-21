@@ -15,6 +15,19 @@ public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? supe
 
 如果重映射函数返回非 `null`，该值会替换旧值并作为返回值；如果函数返回 `null`，该键的映射会被删除。如果函数本身抛出未受检异常，异常会原样重抛，当前映射保持不变。
 
+默认实现说明（`@implSpec`）：默认实现对当前 `map` 执行以下步骤，然后返回当前值；若此时映射已不存在，则返回 `null`：
+
+    if (map.get(key) != null) {
+        V oldValue = map.get(key);
+        V newValue = remappingFunction.apply(key, oldValue);
+        if (newValue != null)
+            map.put(key, newValue);
+        else
+            map.remove(key);
+    }
+
+默认实现不对本方法的同步或原子性作任何保证。任何提供原子性保证的实现都必须重写此方法，并说明其并发特性。特别是，`java.util.concurrent.ConcurrentMap` 子接口的所有实现都必须说明：是否仅在值不存在时才原子地应用该函数一次。
+
 ## 参数
 
 <dl class="api-list">
@@ -32,8 +45,10 @@ public V computeIfPresent(K key, java.util.function.BiFunction<? super K, ? supe
 
 | 情况 | 抛出的异常 |
 |---|---|
-| `remappingFunction` 为 `null` | `NullPointerException` |
+| `key` 为 `null` 且此 map 不支持 `null` 键，或 `remappingFunction` 为 `null` | `NullPointerException` |
 | 重映射函数抛出未受检异常 | 原样重抛该异常，当前映射保持不变 |
+| `put` 操作不受此 map 支持（可选） | `UnsupportedOperationException` |
+| 指定键或值的类阻止其存入此 map（可选） | `ClassCastException` |
 
 ## 示例
 

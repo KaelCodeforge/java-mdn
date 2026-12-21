@@ -11,7 +11,9 @@ public V remove(Object key)
 
 ## 描述
 
-如果存在指定键的映射，就**删除这条映射**并返回它原来的值。`AbstractMap` 的默认实现先遍历 `entrySet()` 找到对应条目，记下它的值，再调用迭代器的 `remove()` 把它从 map 中删掉；时间复杂度是 O(n)。
+如果存在指定键的映射，就**删除这条映射**并返回它原来的值（可选操作）。更形式化地说，如果此 map 包含从键 `k` 到值 `v` 的映射，并且满足 `key == null ? k == null : key.equals(k)`，那么该映射会被移除（map 中最多只能包含一条这样的映射）。调用返回后，此 map 不再包含指定键的映射。
+
+`AbstractMap` 的默认实现先遍历 `entrySet()` 找到对应条目，记下它的值，再调用迭代器的 `remove()` 把它从 map 中删掉；时间复杂度是 O(n)。
 
 默认实现要求 `entrySet()` 返回的迭代器支持 `remove()`：如果迭代器不支持删除，且 map 中确实存在该键的映射，就会抛出 `UnsupportedOperationException`；如果键本来就不存在，不会调用 `remove()`，也就不会抛异常。
 

@@ -71,6 +71,8 @@ public static Encoder getEncoder(String encodingName) {
 
 如果用于加载提供者的类加载器，其类路径中包含远程网络 URL，那么在搜索提供者配置文件的过程中会去访问这些 URL。这是正常行为，但可能在 Web 服务器日志里留下令人费解的记录。如果 Web 服务器配置不当，还可能让提供者加载算法莫名其妙地失败：请求的资源不存在时服务器本应返回 HTTP 404；有些服务器会错误地返回 HTTP 200 并附带一个 HTML 错误页，此时 `ServiceLoader` 尝试把这个 HTML 页面当作配置文件解析，就会抛出 `ServiceConfigurationError`。最好的解决办法是修正服务器配置，让它返回正确的 404 状态码。
 
+**类型参数**：`S` —— 由此加载器加载的服务类型。
+
 ## 示例
 
 <!-- doctest java/util/ServiceLoader/ServiceLoaderBasics.java#class-demo -->

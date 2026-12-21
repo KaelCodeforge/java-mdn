@@ -11,7 +11,7 @@ public static char lowSurrogate(int codePoint)
 
 ## 描述
 
-`Character` 的 **`lowSurrogate`** 返回表示指定增补字符（Unicode 码点）的 UTF-16 代理对中的**尾代理**（低代理项，trailing surrogate）。如果传入的不是增补字符，返回值未指定。
+`Character` 的 **`lowSurrogate`** 返回表示指定增补字符（Unicode 码点）的 UTF-16 代理对中的**尾代理**（低代理代码单元，trailing surrogate）。如果传入的不是增补字符（不是增补码点），返回的是一个未指定的 `char`。
 
 若 `isSupplementaryCodePoint(x)` 为 `true`，则 `isLowSurrogate(lowSurrogate(x))` 以及 `toCodePoint(highSurrogate(x), lowSurrogate(x)) == x` 也一定成立。
 
@@ -24,9 +24,7 @@ public static char lowSurrogate(int codePoint)
 
 ## 返回值
 
-返回 `char`：在 UTF-16 编码中表示该字符的尾代理代码单元。两个重载不抛异常；对非增补码点结果未指定，不要依赖。
-
-## 示例
+返回 `char`：在 UTF-16 编码中表示该字符的尾代理代码单元。本方法不抛异常；对非增补码点，返回的是一个未指定的 `char`，不要依赖其具体值。
 
 ## 版本兼容性
 

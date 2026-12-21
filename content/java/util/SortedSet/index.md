@@ -9,6 +9,8 @@ compat: java.util.SortedSet
 
 ## 描述
 
+类型参数 `E` 是本集合所维护的元素的类型。
+
 `SortedSet` 是 `Set` 在有序场景下的对应物，和 `SortedMap` 互为镜像。它要求集合中的元素满足以下条件：
 
 - 所有插入的元素都必须实现 `Comparable` 接口，或者能被指定的比较器接受；

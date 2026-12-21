@@ -19,13 +19,18 @@ public class Package implements java.lang.reflect.AnnotatedElement
 
 构成一个包的类集合可能实现了某份**规范**，由三个字符串标识：规范标题（specification title）、规范版本号（specification version）、规范供应商（specification vendor）。应用可以问这个包是否兼容某个版本，详见 {{Jref java.lang.Package#isCompatibleWith}}。
 
-规范版本号由**点号分隔的非负十进制整数**组成，例如 `2.0` 或 `1.2.3.4.5.6.7`，用来表示主版本、次版本、修订号等可扩展的层级。每一段数字字符以 `Character.isDigit` 返回 `true` 为准。
+规范版本号由**点号分隔的非负十进制整数**组成，例如 `2.0` 或 `1.2.3.4.5.6.7`，用来表示主版本、次版本、修订号等可扩展的层级。每一段数字字符以 `Character.isDigit` 返回 `true` 为准。其形式语法如下：
+
+- `SpecificationVersion`：`Digits RefinedVersion_opt`，即若干数字，后面可选地跟一个细化版本部分；
+- `RefinedVersion`：`.` 后接 `Digits`，或者 `.` 后接 `Digits` 再接另一个 `RefinedVersion`；
+- `Digits`：单个 `Digit`，或 `Digits` 再接 `Digit`；
+- `Digit`：任何 `Character.isDigit` 返回 `true` 的字符，例如 `0`、`1`、`2` 等。
 
 **实现**信息另外由实现标题、实现版本、实现供应商三个字符串标识：它们用来在出问题时准确报告涉及的包是哪一个实现。三者的内容完全由供应商自行决定；实现版本文本没有任何规定的语法，只应与该供应商为该包提供的其他实现版本字符串做**相等比较**，不要按大小比较。
 
 ### 类加载器与包对象
 
-在**同一个 `ClassLoader` 实例内**，来自同一个包的所有类共享同一个 `Package` 对象；不同的类加载器可能各自持有自己的 `Package` 实例。正因为如此，`Package` 的查找方法都是围绕“调用方的类加载器”展开的：
+在**同一个 `ClassLoader` 实例内**，来自同一个包的所有类共享同一个 `Package` 对象；不同的类加载器可能各自持有自己的 `Package` 实例。这些 `Package` 对象由定义该包的 `ClassLoader#definePackage` 创建。正因为如此，`Package` 的查找方法都是围绕“调用方的类加载器”展开的：
 
 - {{Jref java.lang.Package#getPackage}}：按包名在调用方类加载器里查找一个包，找不到返回 `null`；
 - {{Jref java.lang.Package#getPackages}}：取出调用方类加载器当前已知的全部包。

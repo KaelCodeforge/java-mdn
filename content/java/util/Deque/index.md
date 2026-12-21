@@ -49,6 +49,7 @@ compat: java.util.Deque
 - 接口并不严格禁止插入 `null`，但强烈鼓励实现禁止它。官方也强烈建议使用者**不要**利用允许插入 `null` 的实现去插入 `null`，因为多个方法用 `null` 作为特殊返回值来表示双端队列为空，`null` 元素会让返回值产生歧义。
 - `Deque` 实现通常不定义基于元素内容的 `equals` 和 `hashCode`，而是继承 `Object` 基于对象身份的版本。
 - 元素类型 `E` 是这个集合所持有元素的类型。
+- 这个接口是 Java Collections Framework 的成员。
 
 示例：两端进出与栈用法。
 

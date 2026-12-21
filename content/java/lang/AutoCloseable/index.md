@@ -19,7 +19,7 @@ public interface AutoCloseable
 
 **`close()` 的约定。** 接口只有一个方法 `close()`，签名声明为 `throws Exception`。实现者被强烈建议让具体的 `close()` 实现抛出更具体的异常；如果关闭操作不可能失败，也可以不声明任何异常。详细的实现注意事项见 [`close()`](close/)。
 
-**基类也可以实现它。** 有个常见做法是让基类实现 `AutoCloseable`，即使它并不是所有子类或实例都持有需要释放的资源。javadoc 的建议是：需要以完全通用的方式编写的代码，或者明确知道某个 `AutoCloseable` 实例需要释放资源时，使用 try-with-resources 是合适的。但是，对于像 `Stream` 这样既支持基于 I/O 的形式、也支持不基于 I/O 的形式的设施，使用非 I/O 形式时通常不需要 try-with-resources 块。
+**基类也可以实现它（官方 `@apiNote`）。** 让基类实现 `AutoCloseable` 完全可能，而且很常见，即使它并非所有子类或实例都持有需要释放的资源。官方 `@apiNote` 的建议是：对于必须以完全通用的方式运行的代码，或者已知某个 `AutoCloseable` 实例需要释放资源时，推荐使用 try-with-resources 构造。但是，对于像 `Stream` 这样同时支持基于 I/O 的形式和不基于 I/O 的形式的设施，使用非 I/O 形式时通常不需要 try-with-resources 块。
 
 **与 `Closeable` 的关系。** `java.io.Closeable` 是 `AutoCloseable` 的子接口，它的 `close()` 只声明抛出 `IOException`，并且要求多次调用没有副作用；而 `AutoCloseable.close()` 并不要求幂等，调用多次可能产生可见的副作用，不过实现者仍被强烈鼓励把 `close()` 实现成幂等的。
 

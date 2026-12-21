@@ -11,7 +11,7 @@ public V get(Object key)
 
 ## 描述
 
-返回指定键所映射到的值，**没有该键的映射时返回 `null`**。由于值本身也可以是 `null`，单看 `get` 的返回值无法区分“键不存在”和“键存在但值为 `null`”，需要区分时配合 {{Jref java.util.AbstractMap#containsKey}} 使用。
+返回指定键所映射到的值，**没有该键的映射时返回 `null`**。更正式地说，如果此 map 包含从键 `k` 到值 `v` 的映射，且满足 `(key == null ? k == null : key.equals(k))`，则返回 `v`；否则返回 `null`（这样的映射至多只有一个）。如果此 map 允许 `null` 值，那么返回 `null` 并不*必然*表示 map 中没有该键的映射：map 也可能显式地把该键映射到 `null`。可以用 {{Jref java.util.AbstractMap#containsKey}} 区分这两种情况。由于值本身也可以是 `null`，单看 `get` 的返回值无法区分“键不存在”和“键存在但值为 `null`”，需要区分时配合 `containsKey` 使用。
 
 `AbstractMap` 的默认实现线性遍历 `entrySet()` 查找键，时间复杂度是 O(n)；内部有哈希表或有序结构的子类应当重写它以获得更快的查找。
 

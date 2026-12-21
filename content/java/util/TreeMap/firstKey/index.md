@@ -11,11 +11,11 @@ public K firstKey()
 
 ## 描述
 
-`TreeMap` 的 **`firstKey`** 返回映射中当前最小的键。
+`TreeMap` 的 **`firstKey`** 返回映射中当前最小的键（官方表述：返回此映射中当前第一个（最低）的键，the first (lowest) key currently in this map）。
 
 ## 返回值
 
-返回当前映射中最小的键，类型为 `K`。映射为空时不会返回，而是抛 `NoSuchElementException`。返回的是映射中已有的键对象，不是副本。
+返回当前映射中第一个（最小的）键，类型为 `K`。映射为空时不会返回，而是抛 `NoSuchElementException`。返回的是映射中已有的键对象，不是副本。
 
 ## 异常
 

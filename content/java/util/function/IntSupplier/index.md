@@ -9,7 +9,7 @@ compat: java.util.function.IntSupplier
 
 ## 描述
 
-`Supplier<Integer>` 也能产出整数，但每次调用都要把结果装箱成 `Integer`。`IntSupplier` 的返回值是原始类型 `int`，没有这层装箱开销，适合在 `IntStream.generate` 这类需要反复取数的场合使用。
+`IntSupplier` 表示 `int` 值结果的供应者（supplier），是 `Supplier` 产出 `int` 结果的原始类型特化版本。`Supplier<Integer>` 也能产出整数，但每次调用都要把结果装箱成 `Integer`。`IntSupplier` 的返回值是原始类型 `int`，没有这层装箱开销，适合在 `IntStream.generate` 这类需要反复取数的场合使用。
 
 ```java
 public interface IntSupplier

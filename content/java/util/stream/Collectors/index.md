@@ -13,6 +13,8 @@ compat: java.util.stream.Collectors
 public final class Collectors
 ```
 
+`Collectors` 是 `Collector` 的实现集合，提供执行各种有用归约操作的收集器，例如把元素累积到集合中、按各种条件汇总元素等。
+
 `Collector` 描述“怎样把元素累积进一个可变容器，以及最后怎样把容器变成结果”。手写一个 `Collector` 要同时实现 supplier、accumulator、combiner、finisher 四部分；`Collectors` 把最常用的那些提前实现好了，所以绝大多数场景只需要一行：
 
 ```java

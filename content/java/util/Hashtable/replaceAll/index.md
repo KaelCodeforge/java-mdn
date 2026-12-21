@@ -11,9 +11,19 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 
 ## 描述
 
-`Hashtable` 的 **`replaceAll`** 用给定函数逐个计算每个条目的新值并写回表中，是同步方法，一次调用改完整张表。
+`Hashtable` 的 **`replaceAll`** 用给定函数逐个计算每个条目的新值并写回表中：对每个条目调用给定函数，用其返回值替换该条目的值，直到所有条目都处理完毕，或者函数抛出异常为止。函数抛出的异常会原样传递给调用者。它是同步方法，一次调用改完整张表。
 
-对每个条目调用 `function.apply(key, value)`，把返回的非 `null` 结果替换原值。函数返回 `null` 时立即抛 `NullPointerException`，因为 `Hashtable` 不允许 `null` 值；若函数在遍历中改动了表结构，会抛 `ConcurrentModificationException`。该实现重写了 `Map` 的默认方法，加了 `synchronized`。
+对每个条目调用 `function.apply(key, value)`，把返回的非 `null` 结果替换原值。函数返回 `null` 时立即抛 `NullPointerException`，因为 `Hashtable` 不允许 `null` 值；若函数在遍历中改动了表结构，会抛 `ConcurrentModificationException`。
+
+官方给出的 `Map` 默认实现说明（@implSpec）等价于：
+
+```java
+// Hashtable 覆写的 Map.replaceAll 默认实现
+for (Map.Entry<K, V> entry : map.entrySet())
+    entry.setValue(function.apply(entry.getKey(), entry.getValue()));
+```
+
+接口默认实现不保证此方法的同步或原子性，任何提供原子性保证的实现都必须重写此方法并说明其并发特性。`Hashtable` 重写了该方法，并加上了 `synchronized`。
 
 ## 参数
 
@@ -32,7 +42,10 @@ public void replaceAll(java.util.function.BiFunction<? super K, ? super V, ? ext
 |---|---|
 | `function` 为 `null` | `NullPointerException` |
 | `function` 对某个条目返回 `null` | `NullPointerException` |
-| 遍历过程中表被结构化修改 | `ConcurrentModificationException` |
+| 此 map 的条目集迭代器不支持 `set` 操作（官方 `Map` 约定的可选行为） | `UnsupportedOperationException` |
+| 替换值的类不允许存入此 map（可选行为） | `ClassCastException` |
+| 替换值的某个属性不允许存入此 map（可选行为） | `IllegalArgumentException` |
+| 遍历过程中发现条目被移除 | `ConcurrentModificationException` |
 
 ## 示例
 

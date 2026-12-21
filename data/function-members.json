@@ -15,10 +15,19 @@
         "signature": "public abstract void accept(T, U)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first input argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -95,11 +104,20 @@
         "signature": "public abstract R apply(T, U)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first function argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -186,11 +204,20 @@
         "signature": "public abstract boolean test(T, U)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Evaluates this predicate on the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first input argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second input argument"
+          }
+        ],
+        "returns": "true if the input arguments match the predicate, otherwise false",
         "throws": [],
         "abstract": true
       }
@@ -280,11 +307,11 @@
         "signature": "public abstract boolean getAsBoolean()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets a result.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a result",
         "throws": [],
         "abstract": true
       }
@@ -306,10 +333,15 @@
         "signature": "public abstract void accept(T)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -357,11 +389,20 @@
         "signature": "public abstract double applyAsDouble(double, double)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operands.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "left",
+            "doc": "the first operand"
+          },
+          {
+            "name": "right",
+            "doc": "the second operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       }
@@ -383,10 +424,15 @@
         "signature": "public abstract void accept(double)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -434,11 +480,16 @@
         "signature": "public abstract R apply(double)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -525,11 +576,16 @@
         "signature": "public abstract boolean test(double)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Evaluates this predicate on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": "true if the input argument matches the predicate, otherwise false",
         "throws": [],
         "abstract": true
       }
@@ -551,11 +607,11 @@
         "signature": "public abstract double getAsDouble()",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets a result.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a result",
         "throws": [],
         "abstract": true
       }
@@ -577,11 +633,16 @@
         "signature": "public abstract int applyAsInt(double)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -603,11 +664,16 @@
         "signature": "public abstract long applyAsLong(double)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -654,11 +720,16 @@
         "signature": "public abstract double applyAsDouble(double)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operand.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       },
@@ -749,11 +820,16 @@
         "signature": "public abstract R apply(T)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       },
@@ -824,11 +900,20 @@
         "signature": "public abstract int applyAsInt(int, int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operands.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "left",
+            "doc": "the first operand"
+          },
+          {
+            "name": "right",
+            "doc": "the second operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       }
@@ -850,10 +935,15 @@
         "signature": "public abstract void accept(int)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -901,11 +991,16 @@
         "signature": "public abstract R apply(int)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -992,11 +1087,16 @@
         "signature": "public abstract boolean test(int)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Evaluates this predicate on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": "true if the input argument matches the predicate, otherwise false",
         "throws": [],
         "abstract": true
       }
@@ -1018,11 +1118,11 @@
         "signature": "public abstract int getAsInt()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets a result.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a result",
         "throws": [],
         "abstract": true
       }
@@ -1044,11 +1144,16 @@
         "signature": "public abstract double applyAsDouble(int)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1070,11 +1175,16 @@
         "signature": "public abstract long applyAsLong(int)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1121,11 +1231,16 @@
         "signature": "public abstract int applyAsInt(int)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operand.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       },
@@ -1187,11 +1302,20 @@
         "signature": "public abstract long applyAsLong(long, long)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operands.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "left",
+            "doc": "the first operand"
+          },
+          {
+            "name": "right",
+            "doc": "the second operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       }
@@ -1213,10 +1337,15 @@
         "signature": "public abstract void accept(long)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1264,11 +1393,16 @@
         "signature": "public abstract R apply(long)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1355,11 +1489,16 @@
         "signature": "public abstract boolean test(long)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Evaluates this predicate on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": "true if the input argument matches the predicate, otherwise false",
         "throws": [],
         "abstract": true
       }
@@ -1381,11 +1520,11 @@
         "signature": "public abstract long getAsLong()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets a result.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a result",
         "throws": [],
         "abstract": true
       }
@@ -1407,11 +1546,16 @@
         "signature": "public abstract double applyAsDouble(long)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1433,11 +1577,16 @@
         "signature": "public abstract int applyAsInt(long)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1484,11 +1633,16 @@
         "signature": "public abstract long applyAsLong(long)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this operator to the given operand.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "operand",
+            "doc": "the operand"
+          }
+        ],
+        "returns": "the operator result",
         "throws": [],
         "abstract": true
       },
@@ -1550,10 +1704,19 @@
         "signature": "public abstract void accept(T, double)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first input argument"
+          },
+          {
+            "name": "value",
+            "doc": "the second input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1576,10 +1739,19 @@
         "signature": "public abstract void accept(T, int)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first input argument"
+          },
+          {
+            "name": "value",
+            "doc": "the second input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1602,10 +1774,19 @@
         "signature": "public abstract void accept(T, long)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs this operation on the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first input argument"
+          },
+          {
+            "name": "value",
+            "doc": "the second input argument"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1717,11 +1898,16 @@
         "signature": "public abstract boolean test(T)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Evaluates this predicate on the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the input argument"
+          }
+        ],
+        "returns": "true if the input argument matches the predicate, otherwise false",
         "throws": [],
         "abstract": true
       }
@@ -1743,11 +1929,11 @@
         "signature": "public abstract T get()",
         "returns_type": "T",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Gets a result.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a result",
         "throws": [],
         "abstract": true
       }
@@ -1769,11 +1955,20 @@
         "signature": "public abstract double applyAsDouble(T, U)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first function argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1795,11 +1990,16 @@
         "signature": "public abstract double applyAsDouble(T)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1821,11 +2021,20 @@
         "signature": "public abstract int applyAsInt(T, U)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first function argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1847,11 +2056,16 @@
         "signature": "public abstract int applyAsInt(T)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1873,11 +2087,20 @@
         "signature": "public abstract long applyAsLong(T, U)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given arguments.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "t",
+            "doc": "the first function argument"
+          },
+          {
+            "name": "u",
+            "doc": "the second function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1899,11 +2122,16 @@
         "signature": "public abstract long applyAsLong(T)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Applies this function to the given argument.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "the function argument"
+          }
+        ],
+        "returns": "the function result",
         "throws": [],
         "abstract": true
       }
@@ -1935,7 +2163,8 @@
           }
         ],
         "returns": "a unary operator that always returns its input argument",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.util.function.Function"
       }
     }
   }

@@ -9,7 +9,7 @@ compat: java.util.function.ToIntFunction
 
 ## 描述
 
-`ToIntFunction<T>` 表示产生 `int` 结果的函数，是 [`Function`](../Function/index.md) 的 `int` 产出特化：`Function<T, Integer>` 也能用，但每次返回都要把结果装箱成 `Integer`，而这里直接返回原始类型 `int`。
+官方定义：`ToIntFunction<T>` 表示产生 `int` 值结果的函数，是 [`Function`](../Function/index.md) 针对 `int` 产出的原始类型特化：`Function<T, Integer>` 也能用，但每次返回都要把结果装箱成 `Integer`，而这里直接返回原始类型 `int`。
 
 ```java
 public interface ToIntFunction<T>

@@ -55,6 +55,8 @@ Note: this class has a natural ordering that is inconsistent with equals.
 
 类 `C` 上自然顺序的关系是 `{(x, y) | x.compareTo(y) <= 0}`，这个全序的商集是 `{(x, y) | x.compareTo(y) == 0}`。由 `compareTo` 的约定可推出：商集是 `C` 上的等价关系，自然顺序是 `C` 上的全序。「自然顺序与 equals 一致」的意思是，这个商集恰好等于 `equals(Object)` 定义的等价关系 `{(x, y) | x.equals(y)}`。
 
+本接口是 Java Collections Framework 的成员。
+
 ### 实现约束
 
 [`compareTo`](compareTo/) 有三条必须保证的性质（反对称、传递、与第三个元素无关），见成员小节。一个类只能有一个自然顺序；需要其他顺序时使用 `java.util.Comparator`，不必修改类。

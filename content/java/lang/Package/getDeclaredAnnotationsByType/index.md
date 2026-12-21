@@ -13,7 +13,9 @@ public A[] getDeclaredAnnotationsByType(Class<A> annotationClass)
 
 返回**直接或间接出现在**这个包上的指定类型注解，并支持**可重复注解**：查询带 `@Repeatable` 的注解类型时，会“看穿”容器注解，把容器里的每个注解按顺序展开返回。包上的注解来自同包的 `package-info` 类。
 
-“直接出现”指注解本身标在 `package-info` 上；“间接出现”指它被包在容器注解里。两种情况下本方法都能取到，这正是它与 `getDeclaredAnnotation` 的区别。
+“直接出现”指注解本身标在 `package-info` 上；“间接出现”指它被包在容器注解里。两种情况下本方法都能取到，这正是它与 `getDeclaredAnnotation` 的区别：本方法会检测 `annotationClass` 是否是**可重复注解类型**（JLS 9.6），如果是，则在存在容器注解时“看穿”容器注解，尝试找出该类型的一个或多个注解。本方法忽略继承来的注解；如果当前元素上既没有直接出现、也没有间接出现指定注解，则返回长度为 0 的数组。
+
+默认实现可以多次调用 `getDeclaredAnnotation(Class)`，以找到一个直接出现的注解，并在注解类型可重复时找到一个容器注解；如果注解类型 `annotationClass` 的注解被发现有既有直接出现、又有间接出现的情况，则会调用 `getDeclaredAnnotations()` 来决定返回数组中元素的顺序。另一种方式是，默认实现只调用一次 `getDeclaredAnnotations()`，再检查返回的数组以同时找出直接出现和间接出现的注解；此时假定调用 `getDeclaredAnnotations()` 的结果与调用 `getDeclaredAnnotation(Class)` 的结果一致。
 
 ## 参数
 

@@ -9,6 +9,8 @@ compat: java.util.function.Function
 
 ## 描述
 
+`Function` 表示一个接收单个参数并产生一个结果的函数；它是一个函数式接口，函数式方法是 `apply(Object)`。
+
 把“输入怎么变成输出”的那段逻辑当作值来传递时，用的就是 `Function`：`map`、`compose`、各种转换回调的参数类型都是它。它的抽象方法只有一个，所以 lambda、方法引用都能直接写成 `Function`：
 
 ```java

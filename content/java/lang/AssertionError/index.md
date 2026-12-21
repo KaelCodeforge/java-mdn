@@ -23,7 +23,7 @@ public class AssertionError extends Error
 new AssertionError(expression)
 ```
 
-无论 `expression` 是什么类型，得到的 `AssertionError` 的详细消息都是该表达式的**字符串转换**（string conversion）结果。编译器会根据 `expression` 的静态类型选择最匹配的重载，再把值转换成字符串保存为详细消息。
+无论 `expression` 是什么类型，得到的 `AssertionError` 的详细消息都是该表达式的**字符串转换**（string conversion）结果（字符串转换的定义见《Java 语言规范》15.18.1.1 节）。编译器会根据 `expression` 的静态类型选择最匹配的重载，再把值转换成字符串保存为详细消息。
 
 **传入 `Throwable` 时成为 cause。** `AssertionError(Object detailMessage)` 有一个特殊行为：如果传入的对象是 `Throwable` 的实例，它除了把该对象的 `toString()` 作为详细消息，还会把这个 `Throwable` 设为新错误的 cause，之后可以通过 `getCause()` 取回。
 

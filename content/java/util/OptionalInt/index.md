@@ -9,6 +9,8 @@ compat: java.util.OptionalInt
 
 ## 描述
 
+一个可能包含、也可能不包含 `int` 值的容器对象。如果值存在，`isPresent()` 返回 `true`，`getAsInt()` 返回该值。
+
 ```java
 public final class OptionalInt
 ```

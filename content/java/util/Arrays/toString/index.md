@@ -17,7 +17,11 @@ public static String toString(char[] array)
 
 共 9 个重载：8 个基本类型 + `Object[]`。
 
-元素本身是对象时，输出的是它的 `toString()` 结果。所以 `Object[]` 里装数组的话，内层数组仍然打印成 `[I@…` 地址——`Arrays.toString` 只走一层。多层数组要用 {{Jref java.util.Arrays#deepToString}}。
+元素本身是对象时，输出的是它的 `toString()` 结果。对 `Object[]` 来说，如果数组中的元素又是数组，它们会通过继承自 `Object` 的 `Object.toString` 方法转换成字符串，该方法描述的是这些数组的*身份*（identity）而不是内容。所以 `Object[]` 里装数组的话，内层数组仍然打印成 `[I@…` 地址——`Arrays.toString` 只走一层。多层数组要用 {{Jref java.util.Arrays#deepToString}}。
+
+对 `Object[]`，此方法返回的值等于 `Arrays.asList(a).toString()` 返回的值，除非 `a` 为 `null`，此时返回字符串 `"null"`。
+
+对基本类型数组，字符串表示由方括号（`"[]"`）包围的数组元素列表组成；相邻元素之间用字符 `", "`（逗号和空格）分隔；元素按对应基本类型的 `String.valueOf` 方法转换成字符串。如果 `a` 为 `null`，返回字符串 `"null"`。
 
 这个方法的实用价值在调试：日志里 `log.info("ids={}", Arrays.toString(ids))` 才能看到内容。SLF4J 的 `{}` 占位符和 `String.format("%s")` 都不会自动展开数组，都得自己调 `Arrays.toString`。
 

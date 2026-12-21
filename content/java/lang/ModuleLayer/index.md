@@ -25,7 +25,7 @@ public final class ModuleLayer
 | {{Jref java.lang.ModuleLayer#defineModulesWithManyLoaders-Configuration-List-ClassLoader}} | 每个模块各创建一个类加载器 | 希望模块之间按类加载器隔离 |
 | {{Jref java.lang.ModuleLayer#defineModules-Configuration-List-String-ClassLoader}} | 由调用方提供的函数决定每个模块的类加载器 | 高级场景：复用已有类加载器或自定义委托策略 |
 
-这三种方法都有**实例**和**静态**两个变体。实例方法的接收者就是新层的父层；静态方法面向更高级的场景：可以指定多个父层，也可以拿到一个 `ModuleLayer.Controller` 来控制层里的模块（例如在创建后添加读取或导出关系）。静态方法返回 `Controller`，调用它的 `layer()` 才能得到层本身。
+这三种方法都有**实例**和**静态**两个变体。实例方法的接收者就是新层的父层；静态方法面向更高级的场景：可以指定多个父层，也可以拿到一个 `ModuleLayer.Controller` 来控制层里的模块（例如在创建后添加读取或导出关系）。需要拿到 `Controller` 时，使用返回 `ModuleLayer.Controller` 的静态重载，再调用它的 `layer()` 取得层本身；另一些静态重载直接返回 `ModuleLayer`。
 
 ### 引导层
 

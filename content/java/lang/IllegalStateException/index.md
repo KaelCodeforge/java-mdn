@@ -13,7 +13,7 @@ public class IllegalStateException extends RuntimeException
 
 ## 描述
 
-`IllegalStateException` 表示方法在不合法或不合适的时机被调用。换句话说，Java 环境或 Java 应用程序当前并不处于执行该请求操作所要求的状态。调用本身可能完全合法、参数也都没问题，只是对象当前的状态不允许这样做。
+`IllegalStateException` 表示在非法或不适宜的时机调用了某个方法。换句话说，Java 环境或 Java 应用程序不处于执行所请求操作所需的适当状态。调用本身可能完全合法、参数也都没问题，只是对象当前的状态不允许这样做。
 
 **它是非受检异常。** `IllegalStateException` 继承自 `RuntimeException`，不需要在方法签名里声明 `throws`。它和 `IllegalArgumentException` 一样是对调用方编程错误的提示，而不是可恢复的业务异常。
 

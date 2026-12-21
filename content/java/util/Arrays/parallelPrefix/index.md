@@ -16,17 +16,23 @@ public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryO
 
 `Arrays` 的 **`parallelPrefix`** 对数组做**原地前缀累积**：填完后每个位置是「从头到这里的累积值」。求前缀和是最典型的用法——`{1, 2, 3, 4}` 变成 `{1, 3, 6, 10}`。
 
-共 8 个重载：`int` / `long` / `double` / 对象数组 4 种 × 全数组版 + 区间版。
+官方说明：使用提供的函数并行地原地累积给定数组的每个元素。例如数组初始为 `[2, 1, 0, 3]`，运算是加法，那么返回时数组变为 `[2, 3, 3, 6]`。对于大数组，并行前缀计算通常比顺序循环更高效。
+
+共 8 个重载：`int` / `long` / `double` / 对象数组 4 种 × 全数组版 + 区间版。区间版对数组的给定子区间执行与全数组版相同的操作。
+
+对于 `double` 数组：由于浮点运算不一定严格满足结合律，返回的结果可能与按顺序执行该运算得到的结果不完全相同。
 
 ## 参数
 
 <dl class="api-list">
+<dt><code>&lt;T&gt;</code></dt>
+<dd>数组中对象的类型（对象数组重载）。</dd>
 <dt><code>array</code></dt>
 <dd>要累积的数组，<strong>就地修改</strong>：调完它就是累积结果，原数据不保留。</dd>
 <dt><code>operation</code></dt>
 <dd>二元结合运算，<code>(left, right) -&gt; …</code>。必须是<strong>无副作用、可结合</strong>的（如 +、×、min、字符串拼接），并行正确性全靠结合律。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
-<dd>累积范围，半开区间 <code>[fromIndex, toIndex)</code>。区间内做前缀累积，区间外不动。</dd>
+<dd>累积范围，半开区间 <code>[fromIndex, toIndex)</code>：<code>fromIndex</code> 是第一个元素的下标（含），<code>toIndex</code> 是最后一个元素之后的下标（不含）。区间内做前缀累积，区间外不动。</dd>
 </dl>
 
 调用后 `array[i]` 的语义是「`array[0] operation array[1] operation … operation array[i]`」（区间版则是从 `fromIndex` 起算）。
@@ -46,6 +52,14 @@ public static void parallelPrefix(T[] array, int fromIndex, int toIndex, BinaryO
 ## 返回值
 
 没有返回值。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| `array` 或 `operation` 为 `null` | `NullPointerException` |
+| 区间版中 `fromIndex > toIndex` | `IllegalArgumentException` |
+| 区间版中 `fromIndex < 0` 或 `toIndex > array.length` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 

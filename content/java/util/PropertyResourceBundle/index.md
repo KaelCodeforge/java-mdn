@@ -13,7 +13,7 @@ compat: java.util.PropertyResourceBundle
 
 ### 属性文件示例
 
-下面是一个基础名为 `MyResources` 的资源包族中的德语成员 `MyResources_de`，对应文件 `MyResources_de.properties` 的内容：
+下面是一个基础名为 `MyResources` 的资源包族中的德语成员 `MyResources_de`，对应文件 `MyResources_de.properties` 的内容（官方文档里的一个相关示例还展示了如何向这个资源族添加以 `ListResourceBundle` 子类实现的资源包）：
 
 ```properties
 # MessageFormat 模式

@@ -15,7 +15,20 @@ public static Long getLong(String propertyName, long value)
 
 读取**系统属性**的 `long` 值并包装成 `Long`。第一个参数是系统属性名，通过 `System.getProperty(String)` 取得字符串，再按 `decode` 的语法解释成 `long`。三个重载的区别在于属性缺失或格式不正确时怎么办：返回 `null`、返回 `Long` 默认值，或返回 `long` 默认值。
 
-属性值的解析规则与 `decode` 相同：`0x` 或 `#` 开头按十六进制，`0` 后跟其他字符按八进制，其余按十进制；末尾不允许 `L` 或 `l` 后缀。
+属性值的解析规则与 `decode` 相同，官方 javadoc 的完整说明如下：
+
+- 如果属性值以两个 ASCII 字符 `0x` 或 ASCII 字符 `#` 开头，且后面没有紧跟负号，则其余部分按十六进制整数解析，规则与以基数 16 调用的 `valueOf(String, int)` 完全一致。
+- 如果属性值以 ASCII 字符 `0` 开头且后面还跟着另一个字符，则按八进制整数解析，规则与以基数 8 调用的 `valueOf(String, int)` 完全一致。
+- 否则属性值按十进制整数解析，规则与以基数 10 调用的 `valueOf(String, int)` 完全一致。
+
+需要注意，无论哪种情况，属性值末尾都不允许出现 `L`（`'\u004C'`）或 `l`（`'\u006C'`）作为类型指示符，而这种写法在 Java 编程语言源码里是允许的。
+
+对于 `getLong(String, long)` 重载，官方给出的等价写法是 `getLong(propertyName, new Long(value))`；实际实现可以采用类似下面的方式，在不需要默认值时避免分配多余的 `Long` 对象：
+
+```java
+Long result = getLong(propertyName, null);
+return (result == null) ? new Long(value) : result;
+```
 
 ## 参数
 

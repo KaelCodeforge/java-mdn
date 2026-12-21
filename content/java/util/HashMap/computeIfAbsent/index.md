@@ -13,7 +13,20 @@ public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends
 
 `HashMap` 的 **`computeIfAbsent`** 在键还没有映射（或者映射到 `null`）时，用给定函数计算一个值并写入 map；如果键已经有非 `null` 的映射，则直接返回现有值，不调用函数。
 
-如果函数返回 `null`，不会记录任何映射。如果函数本身抛出未受检异常，异常会原样重抛，也不会记录映射。最常见的用法是构造一个新对象作为初始值或缓存记忆化结果，例如 `map.computeIfAbsent(key, k -> new Value(f(k)))`；也常用于实现一个键对应多个值的 `Map<K, Collection<V>>`。
+如果函数返回 `null`，不会记录任何映射。如果函数本身抛出未受检异常，异常会原样重抛，也不会记录映射。最常见的用法是构造一个新对象作为初始值或缓存记忆化结果，例如 `map.computeIfAbsent(key, k -> new Value(f(k)))`；也常用于实现一个键对应多个值的 `Map<K, Collection<V>>`，例如 `map.computeIfAbsent(key, k -> new HashSet<V>()).add(v);`。
+
+`Map` 接口给出的默认实现等价于对当前 map 执行以下步骤，然后返回当前值（如果现在不存在则返回 `null`）：
+
+```java
+// Map.computeIfAbsent 的默认实现步骤
+if (map.get(key) == null) {
+    V newValue = mappingFunction.apply(key);
+    if (newValue != null)
+        map.put(key, newValue);
+}
+```
+
+默认实现不保证此方法的同步或原子性属性。任何提供原子性保证的实现都必须重写此方法并说明其并发属性；特别是 `java.util.concurrent.ConcurrentMap` 的所有实现，都必须说明仅在值不存在时函数是否以原子方式只应用一次。
 
 ## 参数
 
@@ -32,7 +45,10 @@ public V computeIfAbsent(K key, java.util.function.Function<? super K, ? extends
 
 | 情况 | 抛出的异常 |
 |---|---|
+| `key` 为 `null` 且此 map 不支持 `null` 键（`HashMap` 允许 `null` 键，因此不会因此抛异常） | `NullPointerException` |
 | `mappingFunction` 为 `null` | `NullPointerException` |
+| `put` 操作不受此 map 支持（可选） | `UnsupportedOperationException` |
+| 键或值的类型不允许存入此 map（可选） | `ClassCastException` |
 | 映射函数抛出未受检异常 | 原样重抛该异常，不记录映射 |
 
 ## 示例

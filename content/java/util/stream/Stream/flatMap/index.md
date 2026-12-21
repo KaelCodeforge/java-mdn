@@ -11,18 +11,39 @@ public abstract Stream<R> flatMap(java.util.function.Function<? super T, ? exten
 
 ## 描述
 
-`Stream` 的 **`flatMap`** 对每个元素应用映射函数得到一条流，再把所有映射出的流的内容摊平成一条新流。它把「一对多」的变换结果合并回单条流，是中间操作，惰性执行。
+`Stream` 的 **`flatMap`** 返回一条流，其中每个元素都被替换为：对当前流的每个元素应用所提供的映射函数后得到的映射流的内容。它把「一对多」的变换结果合并回单条流，是中间操作，惰性执行。
+
+每条映射出的流在其内容被放入本流之后都会被关闭（`close()`）；如果映射出的流是 `null`，则改用空流。典型场景是把嵌套集合（订单里的订单项、每行拆成的单词）展开成单层流。
+
+官方 `@apiNote` 给出的示例：
+
+如果 `orders` 是采购订单流，每个订单包含一组订单项，那么下面的代码会生成一条包含所有订单中全部订单项的流：
+
+```java
+orders.flatMap(order -> order.getLineItems().stream())...
+```
+
+如果 `path` 是某个文件的路径，那么下面的代码会生成该文件中所有单词（`words`）组成的流：
+
+```java
+Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8);
+Stream<String> words = lines.flatMap(line -> Stream.of(line.split(" +")));
+```
+
+传给 `flatMap` 的 `mapper` 函数用简单的正则表达式把一行拆成单词数组，再由该数组创建单词流。
 
 ## 参数
 
 <dl class="api-list">
+<dt><code>&lt;R&gt;</code></dt>
+<dd>新流的元素类型，即映射函数产生的流中的元素类型。</dd>
 <dt><code>mapper</code></dt>
 <dd>非干扰、无状态的函数，对每个元素产生一条包含新值的流。映射函数返回 <code>null</code> 时按空流处理；<code>mapper</code> 本身为 <code>null</code> 时会在求值过程中抛 <code>NullPointerException</code>。</dd>
 </dl>
 
 ## 返回值
 
-返回摊平后的新流 `Stream<R>`。每条映射出的流在其内容被放入结果流之后会被关闭。典型场景是把嵌套集合（订单里的订单项、每行拆成的单词）展开成单层流。
+返回摊平后的新流 `Stream<R>`，包含对每个元素应用映射函数后所得各条映射流的内容。返回的是新流。
 
 ## 异常
 

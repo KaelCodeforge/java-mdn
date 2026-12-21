@@ -15,7 +15,7 @@ public static void fill(Object[] array, Object object)
 
 `Arrays` 的 **`fill`** 把整个数组（或其中一段）的每个位置都填成同一个值。返回 `void`，就地修改。
 
-共 18 个重载：9 个类型（8 个基本类型 + `Object[]`）各有一个全数组版和一个区间版。
+共 18 个重载：9 个类型（8 个基本类型 + `Object[]`）各有一个全数组版和一个区间版。全数组版把指定的值赋给指定数组的每个元素；区间版把指定的值赋给指定数组的指定范围，范围从下标 `fromIndex`（含）延伸到下标 `toIndex`（不含）。如果 `fromIndex == toIndex`，要填充的范围为空。
 
 ## 参数
 
@@ -25,7 +25,7 @@ public static void fill(Object[] array, Object object)
 <dt><code>value</code></dt>
 <dd>填进去的值（<code>char[]</code> 的签名里写作 <code>character</code>，<code>Object[]</code> 写作 <code>object</code>，是同一个参数在不同类型版本的叫法）。对象数组里所有位置都指向<strong>同一个</strong>对象。</dd>
 <dt><code>fromIndex</code> / <code>toIndex</code></dt>
-<dd>填充范围，半开区间 <code>[fromIndex, toIndex)</code>。区间外保持原值。</dd>
+<dd>填充范围，半开区间 <code>[fromIndex, toIndex)</code>：<code>fromIndex</code> 是第一个要填充的元素下标（含），<code>toIndex</code> 是最后一个要填充的元素下标（不含）。区间外保持原值；<code>fromIndex == toIndex</code> 时范围为空。</dd>
 </dl>
 
 `fill` 最常见的用途是给新数组设初值——`new int[10]` 里全是 `0`，但业务上往往要 `-1`；另一个用途是复用同一个数组前把它清干净（`fill(array, 0)` 或 `fill(array, null)`）。
@@ -39,11 +39,19 @@ for (int i = 0; i < arr.length; i++) {
 }
 ```
 
-参数错误分两类：`fromIndex > toIndex` 抛 `IllegalArgumentException`；`fromIndex < 0` 或 `toIndex > array.length` 抛 `ArrayIndexOutOfBoundsException`。`fromIndex == toIndex` 合法，什么都不填。
+参数错误分两类：`fromIndex > toIndex` 抛 `IllegalArgumentException`；`fromIndex < 0` 或 `toIndex > array.length` 抛 `ArrayIndexOutOfBoundsException`。`fromIndex == toIndex` 合法，什么都不填。对 `Object[]` 重载，如果指定的值不是可存入该数组的运行时类型（例如把 `Integer` 填入 `String[]`），会抛出 `ArrayStoreException`。
 
 ## 返回值
 
 没有返回值。
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 区间版中 `fromIndex > toIndex` | `IllegalArgumentException` |
+| 区间版中 `fromIndex < 0` 或 `toIndex > array.length` | `ArrayIndexOutOfBoundsException` |
+| `Object[]` 重载中指定的值不是可存入该数组的运行时类型 | `ArrayStoreException` |
 
 ## 示例
 

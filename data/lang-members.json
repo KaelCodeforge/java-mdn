@@ -60,12 +60,22 @@
         "signature": "public abstract Appendable append(char)",
         "returns_type": "Appendable",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified character to this <tt>Appendable</tt>.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "c",
+            "doc": "The character to append"
+          }
+        ],
+        "returns": "A reference to this <tt>Appendable</tt>",
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "If an I/O error occurs"
+          }
+        ],
         "abstract": true
       },
       "append-CharSequence": {
@@ -76,12 +86,22 @@
         "signature": "public abstract Appendable append(CharSequence)",
         "returns_type": "Appendable",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends the specified character sequence to this <tt>Appendable</tt>. <p> Depending on which class implements the character sequence <tt>csq</tt>, the entire sequence may not be appended. For instance, if <tt>csq</tt> is a java.nio.CharBuffer then the subsequence to append is defined by the buffer's position and limit.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "csq",
+            "doc": "The character sequence to append. If <tt>csq</tt> is <tt>null</tt>, then the four characters <tt>\"null\"</tt> are appended to this Appendable."
+          }
+        ],
+        "returns": "A reference to this <tt>Appendable</tt>",
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "If an I/O error occurs"
+          }
+        ],
         "abstract": true
       },
       "append-CharSequence-int-int": {
@@ -92,12 +112,34 @@
         "signature": "public abstract Appendable append(CharSequence, int, int)",
         "returns_type": "Appendable",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Appends a subsequence of the specified character sequence to this <tt>Appendable</tt>. <p> An invocation of this method of the form <tt>out.append(csq, start, end)</tt> when <tt>csq</tt> is not <tt>null</tt>, behaves in exactly the same way as the invocation <pre> out.append(csq.subSequence(start, end)) </pre>",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "csq",
+            "doc": "The character sequence from which a subsequence will be appended. If <tt>csq</tt> is <tt>null</tt>, then characters will be appended as if <tt>csq</tt> contained the four characters <tt>\"null\"</tt>."
+          },
+          {
+            "name": "start",
+            "doc": "The index of the first character in the subsequence"
+          },
+          {
+            "name": "end",
+            "doc": "The index of the character following the last character in the subsequence"
+          }
+        ],
+        "returns": "A reference to this <tt>Appendable</tt>",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "If <tt>start</tt> or <tt>end</tt> are negative, <tt>start</tt> is greater than <tt>end</tt>, or <tt>end</tt> is greater than <tt>csq.length()</tt>"
+          },
+          {
+            "type": "IOException",
+            "doc": "If an I/O error occurs"
+          }
+        ],
         "abstract": true
       }
     }
@@ -462,12 +504,17 @@
         "signature": "public abstract void close()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Closes this resource, relinquishing any underlying resources. This method is invoked automatically on objects managed by the try-with-resources statement. <p>While this interface method is declared to throw Exception, implementers are <em>strongly</em> encouraged to declare concrete implementations of the close method to throw more specific exceptions, or to throw no exception at all if the close operation cannot fail. <p> Cases where the close operation may fail require careful attention by implementers. It is strongly advised to relinquish the underlying resources and to internally <em>mark</em> the resource as closed, prior to throwing the exception. The close method is unlikely to be invoked more than once and so this ensures that the resources are released in a timely manner. Furthermore it reduces problems that could arise when the resource wraps, or is wrapped, by another resource. <p><em>Implementers of this interface are also strongly advised to not have the close method throw InterruptedException.</em> This exception interacts with a thread's interrupted status, and runtime misbehavior is likely to occur if an InterruptedException is Throwable#addSuppressed suppressed. More generally, if it would cause problems for an exception to be suppressed, the AutoCloseable.close method should not throw it. <p>Note that unlike the close method of java.io.Closeable, this close method is <em>not</em> required to be idempotent. In other words, calling this close method more than once may have some visible side effect, unlike Closeable.close which is required to have no effect if called more than once. However, implementers of this interface are strongly encouraged to make their close methods idempotent.",
         "since": "1.7",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "Exception",
+            "doc": "if this resource cannot be closed"
+          }
+        ],
         "abstract": true
       }
     }
@@ -650,7 +697,8 @@
           }
         ],
         "returns": "true if the Boolean objects represent the same value; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "getBoolean": {
         "kind": "method",
@@ -690,7 +738,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the integer 1231 if this object represents true; returns the integer 1237 if this object represents false.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-boolean": {
         "kind": "method",
@@ -817,7 +866,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-boolean": {
         "kind": "method",
@@ -1117,6 +1167,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "compare": {
@@ -1201,7 +1252,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -1221,7 +1273,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatValue": {
         "kind": "method",
@@ -1236,7 +1289,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "hashCode": {
         "kind": "method",
@@ -1251,7 +1305,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this Byte",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-byte": {
         "kind": "method",
@@ -1286,7 +1341,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "longValue": {
         "kind": "method",
@@ -1301,7 +1357,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "parseByte-String": {
         "kind": "method",
@@ -1371,6 +1428,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "toString": {
@@ -1386,7 +1444,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of the value of this object in base 10.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-byte": {
         "kind": "method",
@@ -1540,12 +1599,22 @@
         "signature": "public abstract char charAt(int)",
         "returns_type": "char",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the <code>char</code> value at the specified index. An index ranges from zero to <tt>length() - 1</tt>. The first <code>char</code> value of the sequence is at index zero, the next at index one, and so on, as for array indexing. <p>If the <code>char</code> value specified by the index is a <a href=\"/java/lang/Character.html#unicode\">surrogate</a>, the surrogate value is returned.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "index",
+            "doc": "the index of the <code>char</code> value to be returned"
+          }
+        ],
+        "returns": "the specified <code>char</code> value",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the <tt>index</tt> argument is negative or not less than <tt>length()</tt>"
+          }
+        ],
         "abstract": true
       },
       "chars": {
@@ -1586,11 +1655,11 @@
         "signature": "public abstract int length()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the length of this character sequence. The length is the number of 16-bit <code>char</code>s in the sequence.",
         "since": "1.4",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the number of <code>char</code>s in this sequence",
         "throws": [],
         "abstract": true
       },
@@ -1602,12 +1671,26 @@
         "signature": "public abstract CharSequence subSequence(int, int)",
         "returns_type": "CharSequence",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a <code>CharSequence</code> that is a subsequence of this sequence. The subsequence starts with the <code>char</code> value at the specified index and ends with the <code>char</code> value at index <tt>end - 1</tt>. The length (in <code>char</code>s) of the returned sequence is <tt>end - start</tt>, so if <tt>start == end</tt> then an empty sequence is returned.",
         "since": "1.4",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "start",
+            "doc": "the start index, inclusive"
+          },
+          {
+            "name": "end",
+            "doc": "the end index, exclusive"
+          }
+        ],
+        "returns": "the specified subsequence",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if <tt>start</tt> or <tt>end</tt> are negative, if <tt>end</tt> is greater than <tt>length()</tt>, or if <tt>start</tt> is greater than <tt>end</tt>"
+          }
+        ],
         "abstract": true
       },
       "toString": {
@@ -1618,11 +1701,11 @@
         "signature": "public abstract String toString()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a string containing the characters in this sequence in the same order as this sequence. The length of the string will be the length of this sequence.",
         "since": "1.4",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a string consisting of exactly this sequence of characters",
         "throws": [],
         "abstract": true
       }
@@ -3060,7 +3143,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "forDigit": {
         "kind": "method",
@@ -3239,7 +3323,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-char": {
         "kind": "method",
@@ -4397,7 +4482,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-char": {
         "kind": "method",
@@ -4742,7 +4828,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getAnnotations": {
         "kind": "method",
@@ -4757,7 +4844,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getAnnotationsByType": {
         "kind": "method",
@@ -4777,7 +4865,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getCanonicalName": {
         "kind": "method",
@@ -4842,11 +4931,11 @@
         "signature": "public Class<?> getComponentType()",
         "returns_type": "Class<?>",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Returns the Class representing the component type of an array. If this class does not represent an array class this method returns null.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the Class representing the component type of this class if this class is an array",
         "throws": []
       },
       "getConstructor": {
@@ -4917,7 +5006,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredAnnotations": {
         "kind": "method",
@@ -4932,7 +5022,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredAnnotationsByType": {
         "kind": "method",
@@ -4952,7 +5043,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredClasses": {
         "kind": "method",
@@ -5415,11 +5507,11 @@
         "signature": "public int getModifiers()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Returns the Java language modifiers for this class or interface, encoded in an integer. The modifiers consist of the Java Virtual Machine's constants for public, protected, private, final, static, abstract and interface; they should be decoded using the methods of class Modifier. <p> If the underlying class is an array class, then its public, private and protected modifiers are the same as those of its component type. If this Class represents a primitive type or void, its public modifier is always true, and its protected and private modifiers are always false. If this object represents an array class, a primitive type or void, then its final modifier is always true and its interface modifier is always false. The values of its other modifiers are not determined by this specification. <p> The modifier encodings are defined in <em>The Java Virtual Machine Specification</em>, table 4.1.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the int representing the modifiers for this class",
         "throws": []
       },
       "getName": {
@@ -5525,11 +5617,11 @@
         "signature": "public Object[] getSigners()",
         "returns_type": "Object[]",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Gets the signers of this class.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the signers of this class, or null if there are no signers. In particular, this method returns null if this object represents a primitive type or void.",
         "throws": []
       },
       "getSimpleName": {
@@ -5555,11 +5647,11 @@
         "signature": "public Class<? super T> getSuperclass()",
         "returns_type": "Class<? super T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the Class representing the superclass of the entity (class, interface, primitive type or void) represented by this Class. If this Class represents either the Object class, an interface, a primitive type, or void, then null is returned. If this object represents an array class then the Class object representing the Object class is returned.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the superclass of the class represented by this object.",
         "throws": []
       },
       "getTypeName": {
@@ -5575,7 +5667,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "an informative string for the name of this type",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.Type"
       },
       "getTypeParameters": {
         "kind": "method",
@@ -5595,7 +5688,8 @@
             "type": "java.lang.reflect.GenericSignatureFormatError",
             "doc": "if the generic signature of this generic declaration does not conform to the format specified in <cite>The Java Virtual Machine Specification</cite>"
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.GenericDeclaration"
       },
       "isAnnotation": {
         "kind": "method",
@@ -5630,7 +5724,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "isAnonymousClass": {
         "kind": "method",
@@ -5655,11 +5750,11 @@
         "signature": "public boolean isArray()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Determines if this Class object represents an array class.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if this object represents an array class; false otherwise.",
         "throws": []
       },
       "isAssignableFrom": {
@@ -5670,11 +5765,16 @@
         "signature": "public boolean isAssignableFrom(Class<?>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Determines if the class or interface represented by this Class object is either the same as, or is a superclass or superinterface of, the class or interface represented by the specified Class parameter. It returns true if so; otherwise it returns false. If this Class object represents a primitive type, this method returns true if the specified Class parameter is exactly this Class object; otherwise it returns false. <p> Specifically, this method tests whether the type represented by the specified Class parameter can be converted to the type represented by this Class object via an identity conversion or via a widening reference conversion. See <em>The Java Language Specification</em>, sections 5.1.1 and 5.1.4 , for details.",
+        "since": "1.1",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "cls",
+            "doc": "the Class object to be checked"
+          }
+        ],
+        "returns": "the boolean value indicating whether objects of the type cls can be assigned to objects of this class",
         "throws": []
       },
       "isEnum": {
@@ -5700,11 +5800,16 @@
         "signature": "public boolean isInstance(Object)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Determines if the specified Object is assignment-compatible with the object represented by this Class. This method is the dynamic equivalent of the Java language instanceof operator. The method returns true if the specified Object argument is non-null and can be cast to the reference type represented by this Class object without raising a ClassCastException. It returns false otherwise. <p> Specifically, if this Class object represents a declared class, this method returns true if the specified Object argument is an instance of the represented class (or of any of its subclasses); it returns false otherwise. If this Class object represents an array class, this method returns true if the specified Object argument can be converted to an object of the array class by an identity conversion or by a widening reference conversion; it returns false otherwise. If this Class object represents an interface, this method returns true if the class or any superclass of the specified Object argument implements this interface; it returns false otherwise. If this Class object represents a primitive type, this method returns false.",
+        "since": "1.1",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "the object to check"
+          }
+        ],
+        "returns": "true if obj is an instance of this class",
         "throws": []
       },
       "isInterface": {
@@ -5715,11 +5820,11 @@
         "signature": "public boolean isInterface()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Determines if the specified Class object represents an interface type.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if this object represents an interface; false otherwise.",
         "throws": []
       },
       "isLocalClass": {
@@ -5760,11 +5865,11 @@
         "signature": "public boolean isPrimitive()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Determines if the specified Class object represents a primitive type. <p> There are nine predefined Class objects to represent the eight primitive types and void. These are created by the Java Virtual Machine, and have the same names as the primitive types that they represent, namely boolean, byte, char, short, int, long, float, and double. <p> These objects may only be accessed via the following public static final variables, and are the only Class objects for which this method returns true.",
+        "since": "1.1",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if and only if this class represents a primitive type",
         "throws": []
       },
       "isSynthetic": {
@@ -5842,7 +5947,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of this class object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       }
     }
   },
@@ -6953,7 +7059,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the cause of this exception.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Throwable"
       },
       "getException": {
         "kind": "method",
@@ -7004,11 +7111,16 @@
         "signature": "protected abstract T computeValue(Class<?>)",
         "returns_type": "T",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Computes the given class's derived value for this ClassValue. <p> This method will be invoked within the first thread that accesses the value with the get method. <p> Normally, this method is invoked at most once per class, but it may be invoked again if there has been a call to remove. <p> If this method throws an exception, the corresponding call to get will terminate abnormally with that exception, and no class value will be recorded.",
         "since": "1.7",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "type",
+            "doc": "the type whose class value must be computed"
+          }
+        ],
+        "returns": "the newly computed value associated with this ClassValue, for the given class or interface",
         "throws": [],
         "abstract": true,
         "protected": true
@@ -7135,12 +7247,26 @@
         "signature": "public abstract int compareTo(T)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Compares this object with the specified object for order. Returns a negative integer, zero, or a positive integer as this object is less than, equal to, or greater than the specified object. <p>The implementor must ensure <tt>sgn(x.compareTo(y)) == -sgn(y.compareTo(x))</tt> for all <tt>x</tt> and <tt>y</tt>. (This implies that <tt>x.compareTo(y)</tt> must throw an exception iff <tt>y.compareTo(x)</tt> throws an exception.) <p>The implementor must also ensure that the relation is transitive: <tt>(x.compareTo(y) 0 y.compareTo(z) 0)</tt> implies <tt>x.compareTo(z) 0</tt>. <p>Finally, the implementor must ensure that <tt>x.compareTo(y)==0</tt> implies that <tt>sgn(x.compareTo(z)) == sgn(y.compareTo(z))</tt>, for all <tt>z</tt>. <p>It is strongly recommended, but <i>not</i> strictly required that <tt>(x.compareTo(y)==0) == (x.equals(y))</tt>. Generally speaking, any class that implements the <tt>Comparable</tt> interface and violates this condition should clearly indicate this fact. The recommended language is \"Note: this class has a natural ordering that is inconsistent with equals.\" <p>In the foregoing description, the notation <tt>sgn(</tt><i>expression</i><tt>)</tt> designates the mathematical <i>signum</i> function, which is defined to return one of <tt>-1</tt>, <tt>0</tt>, or <tt>1</tt> according to whether the value of <i>expression</i> is negative, zero or positive.",
         "since": "1.2",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "o",
+            "doc": "the object to be compared."
+          }
+        ],
+        "returns": "a negative integer, zero, or a positive integer as this object is less than, equal to, or greater than the specified object.",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified object is null"
+          },
+          {
+            "type": "ClassCastException",
+            "doc": "if the specified object's type prevents it from being compared to this object."
+          }
+        ],
         "abstract": true
       }
     }
@@ -7161,12 +7287,22 @@
         "signature": "public static Object command(Object)",
         "returns_type": "Object",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Examines the argument type and its fields and perform some documented operation. No specific operations are required.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "any",
+            "doc": "An argument"
+          }
+        ],
+        "returns": "A compiler-specific value, or null if no compiler is available",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "If any is null"
+          }
+        ]
       },
       "compileClass": {
         "kind": "method",
@@ -7176,12 +7312,22 @@
         "signature": "public static boolean compileClass(Class<?>)",
         "returns_type": "boolean",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Compiles the specified class.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "clazz",
+            "doc": "A class"
+          }
+        ],
+        "returns": "true if the compilation succeeded; false if the compilation failed or no compiler is available",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "If clazz is null"
+          }
+        ]
       },
       "compileClasses": {
         "kind": "method",
@@ -7191,12 +7337,22 @@
         "signature": "public static boolean compileClasses(String)",
         "returns_type": "boolean",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Compiles all classes whose name matches the specified string.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "The name of the classes to compile"
+          }
+        ],
+        "returns": "true if the compilation succeeded; false if the compilation failed or no compiler is available",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "If string is null"
+          }
+        ]
       },
       "disable": {
         "kind": "method",
@@ -7206,7 +7362,7 @@
         "signature": "public static void disable()",
         "returns_type": "void",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Cause the Compiler to cease operation.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -7221,7 +7377,7 @@
         "signature": "public static void enable()",
         "returns_type": "void",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Cause the Compiler to resume operation.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -7481,7 +7637,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the double value represented by this object converted to type byte",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "compare": {
         "kind": "method",
@@ -7555,11 +7712,16 @@
         "signature": "public static long doubleToRawLongBits(double)",
         "returns_type": "long",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a representation of the specified floating-point value according to the IEEE 754 floating-point \"double format\" bit layout, preserving Not-a-Number (NaN) values. <p>Bit 63 (the bit that is selected by the mask 0x8000000000000000L) represents the sign of the floating-point number. Bits 62-52 (the bits that are selected by the mask 0x7ff0000000000000L) represent the exponent. Bits 51-0 (the bits that are selected by the mask 0x000fffffffffffffL) represent the significand (sometimes called the mantissa) of the floating-point number. <p>If the argument is positive infinity, the result is 0x7ff0000000000000L. <p>If the argument is negative infinity, the result is 0xfff0000000000000L. <p>If the argument is NaN, the result is the long integer representing the actual NaN value. Unlike the doubleToLongBits method, doubleToRawLongBits does not collapse all the bit patterns encoding a NaN to a single \"canonical\" NaN value. <p>In all cases, the result is a long integer that, when given to the #longBitsToDouble(long) method, will produce a floating-point value the same as the argument to doubleToRawLongBits.",
+        "since": "1.3",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a double precision floating-point number."
+          }
+        ],
+        "returns": "the bits that represent the floating-point number.",
         "throws": []
       },
       "doubleValue": {
@@ -7575,7 +7737,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the double value represented by this object",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -7595,7 +7758,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatValue": {
         "kind": "method",
@@ -7610,7 +7774,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the double value represented by this object converted to type float",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "hashCode": {
         "kind": "method",
@@ -7625,7 +7790,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-double": {
         "kind": "method",
@@ -7660,7 +7826,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the double value represented by this object converted to type int",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "isFinite": {
         "kind": "method",
@@ -7760,11 +7927,16 @@
         "signature": "public static double longBitsToDouble(long)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the double value corresponding to a given bit representation. The argument is considered to be a representation of a floating-point value according to the IEEE 754 floating-point \"double format\" bit layout. <p>If the argument is 0x7ff0000000000000L, the result is positive infinity. <p>If the argument is 0xfff0000000000000L, the result is negative infinity. <p>If the argument is any value in the range 0x7ff0000000000001L through 0x7fffffffffffffffL or in the range 0xfff0000000000001L through 0xffffffffffffffffL, the result is a NaN. No IEEE 754 floating-point operation provided by Java can distinguish between two NaN values of the same type with different bit patterns. Distinct values of NaN are only distinguishable by use of the Double.doubleToRawLongBits method. <p>In all other cases, let <i>s</i>, <i>e</i>, and <i>m</i> be three values that can be computed from the argument: <blockquote><pre>int s = ((bits >> 63) == 0) ? 1 : -1; int e = (int)((bits >> 52) & 0x7ffL); long m = (e == 0) ? (bits & 0xfffffffffffffL) << 1 : (bits & 0xfffffffffffffL) | 0x10000000000000L; </pre></blockquote> Then the floating-point result equals the value of the mathematical expression <i>s</i> <i>m</i> 2<sup><i>e</i>-1075</sup>. <p>Note that this method may not be able to return a double NaN with exactly same bit pattern as the long argument. IEEE 754 distinguishes between two kinds of NaNs, quiet NaNs and <i>signaling NaNs</i>. The differences between the two kinds of NaN are generally not visible in Java. Arithmetic operations on signaling NaNs turn them into quiet NaNs with a different, but often similar, bit pattern. However, on some processors merely copying a signaling NaN also performs that conversion. In particular, copying a signaling NaN to return it to the calling method may perform this conversion. So longBitsToDouble may not be able to return a double with a signaling NaN bit pattern. Consequently, for some long values, doubleToRawLongBits(longBitsToDouble(start)) may <i>not</i> equal start. Moreover, which particular bit patterns represent signaling NaNs is platform dependent; although all NaN bit patterns, quiet or signaling, must be in the NaN range identified above.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "bits",
+            "doc": "any long integer."
+          }
+        ],
+        "returns": "the double floating-point value with the same bit pattern.",
         "throws": []
       },
       "longValue": {
@@ -7780,7 +7952,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the double value represented by this object converted to type long",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "max": {
         "kind": "method",
@@ -7872,7 +8045,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the double value represented by this object converted to type short",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "sum": {
         "kind": "method",
@@ -7931,7 +8105,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a String representation of this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-double": {
         "kind": "method",
@@ -8048,7 +8223,8 @@
         "returns": "(never returns)",
         "throws": [],
         "final": true,
-        "protected": true
+        "protected": true,
+        "declared_in": "java.lang.Object"
       },
       "compareTo": {
         "kind": "method",
@@ -8085,7 +8261,8 @@
         ],
         "returns": "true if the specified object is equal to this enum constant.",
         "throws": [],
-        "final": true
+        "final": true,
+        "declared_in": "java.lang.Object"
       },
       "finalize": {
         "kind": "method",
@@ -8102,7 +8279,8 @@
         "returns": null,
         "throws": [],
         "final": true,
-        "protected": true
+        "protected": true,
+        "declared_in": "java.lang.Object"
       },
       "getDeclaringClass": {
         "kind": "method",
@@ -8134,7 +8312,8 @@
         "param_docs": [],
         "returns": "a hash code for this enum constant.",
         "throws": [],
-        "final": true
+        "final": true,
+        "declared_in": "java.lang.Object"
       },
       "name": {
         "kind": "method",
@@ -8181,7 +8360,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the name of this enum constant",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "valueOf": {
         "kind": "method",
@@ -8606,7 +8786,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the cause of this error or <code>null</code> if the cause is nonexistent or unknown.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Throwable"
       },
       "getException": {
         "kind": "method",
@@ -8888,6 +9069,7 @@
         "param_docs": [],
         "returns": "the float value represented by this object converted to type byte",
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "compare": {
@@ -8947,7 +9129,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the float value represented by this object converted to type double",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -8967,7 +9150,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatToIntBits": {
         "kind": "method",
@@ -8997,11 +9181,16 @@
         "signature": "public static int floatToRawIntBits(float)",
         "returns_type": "int",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns a representation of the specified floating-point value according to the IEEE 754 floating-point \"single format\" bit layout, preserving Not-a-Number (NaN) values. <p>Bit 31 (the bit that is selected by the mask 0x80000000) represents the sign of the floating-point number. Bits 30-23 (the bits that are selected by the mask 0x7f800000) represent the exponent. Bits 22-0 (the bits that are selected by the mask 0x007fffff) represent the significand (sometimes called the mantissa) of the floating-point number. <p>If the argument is positive infinity, the result is 0x7f800000. <p>If the argument is negative infinity, the result is 0xff800000. <p>If the argument is NaN, the result is the integer representing the actual NaN value. Unlike the floatToIntBits method, floatToRawIntBits does not collapse all the bit patterns encoding a NaN to a single \"canonical\" NaN value. <p>In all cases, the result is an integer that, when given to the #intBitsToFloat(int) method, will produce a floating-point value the same as the argument to floatToRawIntBits.",
+        "since": "1.3",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a floating-point number."
+          }
+        ],
+        "returns": "the bits that represent the floating-point number.",
         "throws": []
       },
       "floatValue": {
@@ -9017,7 +9206,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the float value represented by this object",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "hashCode": {
         "kind": "method",
@@ -9032,7 +9222,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-float": {
         "kind": "method",
@@ -9062,11 +9253,16 @@
         "signature": "public static float intBitsToFloat(int)",
         "returns_type": "float",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the float value corresponding to a given bit representation. The argument is considered to be a representation of a floating-point value according to the IEEE 754 floating-point \"single format\" bit layout. <p>If the argument is 0x7f800000, the result is positive infinity. <p>If the argument is 0xff800000, the result is negative infinity. <p>If the argument is any value in the range 0x7f800001 through 0x7fffffff or in the range 0xff800001 through 0xffffffff, the result is a NaN. No IEEE 754 floating-point operation provided by Java can distinguish between two NaN values of the same type with different bit patterns. Distinct values of NaN are only distinguishable by use of the Float.floatToRawIntBits method. <p>In all other cases, let <i>s</i>, <i>e</i>, and <i>m</i> be three values that can be computed from the argument: <blockquote><pre>int s = ((bits >> 31) == 0) ? 1 : -1; int e = ((bits >> 23) & 0xff); int m = (e == 0) ? (bits & 0x7fffff) << 1 : (bits & 0x7fffff) | 0x800000; </pre></blockquote> Then the floating-point result equals the value of the mathematical expression <i>s</i> <i>m</i> 2<sup><i>e</i>-150</sup>. <p>Note that this method may not be able to return a float NaN with exactly same bit pattern as the int argument. IEEE 754 distinguishes between two kinds of NaNs, quiet NaNs and <i>signaling NaNs</i>. The differences between the two kinds of NaN are generally not visible in Java. Arithmetic operations on signaling NaNs turn them into quiet NaNs with a different, but often similar, bit pattern. However, on some processors merely copying a signaling NaN also performs that conversion. In particular, copying a signaling NaN to return it to the calling method may perform this conversion. So intBitsToFloat may not be able to return a float with a signaling NaN bit pattern. Consequently, for some int values, floatToRawIntBits(intBitsToFloat(start)) may <i>not</i> equal start. Moreover, which particular bit patterns represent signaling NaNs is platform dependent; although all NaN bit patterns, quiet or signaling, must be in the NaN range identified above.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "bits",
+            "doc": "an integer."
+          }
+        ],
+        "returns": "the float floating-point value with the same bit pattern.",
         "throws": []
       },
       "intValue": {
@@ -9082,7 +9278,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the float value represented by this object converted to type int",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "isFinite": {
         "kind": "method",
@@ -9187,7 +9384,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the float value represented by this object converted to type long",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "max": {
         "kind": "method",
@@ -9279,7 +9477,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "the float value represented by this object converted to type short",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "sum": {
         "kind": "method",
@@ -9338,7 +9537,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a String representation of this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-float": {
         "kind": "method",
@@ -9906,7 +10106,8 @@
         ],
         "returns": "the child thread's initial value",
         "throws": [],
-        "protected": true
+        "protected": true,
+        "declared_in": "java.lang.ThreadLocal"
       }
     }
   },
@@ -10162,6 +10363,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "compare": {
@@ -10289,7 +10491,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -10309,7 +10512,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatValue": {
         "kind": "method",
@@ -10324,7 +10528,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "getInteger-String": {
         "kind": "method",
@@ -10422,7 +10627,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this object, equal to the primitive int value represented by this Integer object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-int": {
         "kind": "method",
@@ -10477,7 +10683,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "longValue": {
         "kind": "method",
@@ -10492,7 +10699,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "lowestOneBit": {
         "kind": "method",
@@ -10826,6 +11034,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "signum": {
@@ -10945,7 +11154,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of the value of this object in base 10.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-int": {
         "kind": "method",
@@ -11296,11 +11506,11 @@
         "signature": "public abstract Iterator<T> iterator()",
         "returns_type": "Iterator<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an iterator over elements of type T.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an Iterator.",
         "throws": [],
         "abstract": true
       },
@@ -11557,6 +11767,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "compare": {
@@ -11689,7 +11900,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -11709,7 +11921,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatValue": {
         "kind": "method",
@@ -11724,7 +11937,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "getLong-String": {
         "kind": "method",
@@ -11822,7 +12036,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-long": {
         "kind": "method",
@@ -11877,7 +12092,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "longValue": {
         "kind": "method",
@@ -11892,7 +12108,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "lowestOneBit": {
         "kind": "method",
@@ -12236,6 +12453,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "signum": {
@@ -12355,7 +12573,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of the value of this object in base 10.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-long": {
         "kind": "method",
@@ -14576,11 +14795,11 @@
         "signature": "public abstract double doubleValue()",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value of the specified number as a double, which may involve rounding.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the numeric value represented by this object after conversion to type double.",
         "throws": [],
         "abstract": true
       },
@@ -14592,11 +14811,11 @@
         "signature": "public abstract float floatValue()",
         "returns_type": "float",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value of the specified number as a float, which may involve rounding.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the numeric value represented by this object after conversion to type float.",
         "throws": [],
         "abstract": true
       },
@@ -14608,11 +14827,11 @@
         "signature": "public abstract int intValue()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value of the specified number as an int, which may involve rounding or truncation.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the numeric value represented by this object after conversion to type int.",
         "throws": [],
         "abstract": true
       },
@@ -14624,11 +14843,11 @@
         "signature": "public abstract long longValue()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the value of the specified number as a long, which may involve rounding or truncation.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the numeric value represented by this object after conversion to type long.",
         "throws": [],
         "abstract": true
       },
@@ -14725,12 +14944,17 @@
         "signature": "protected Object clone()",
         "returns_type": "Object",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Creates and returns a copy of this object. The precise meaning of \"copy\" may depend on the class of the object. The general intent is that, for any object x, the expression: <blockquote> <pre> x.clone() != x</pre></blockquote> will be true, and that the expression: <blockquote> <pre> x.clone().getClass() == x.getClass()</pre></blockquote> will be true, but these are not absolute requirements. While it is typically the case that: <blockquote> <pre> x.clone().equals(x)</pre></blockquote> will be true, this is not an absolute requirement. <p> By convention, the returned object should be obtained by calling super.clone. If a class and all of its superclasses (except Object) obey this convention, it will be the case that x.clone().getClass() == x.getClass(). <p> By convention, the object returned by this method should be independent of this object (which is being cloned). To achieve this independence, it may be necessary to modify one or more fields of the object returned by super.clone before returning it. Typically, this means copying any mutable objects that comprise the internal \"deep structure\" of the object being cloned and replacing the references to these objects with references to the copies. If a class contains only primitive fields or references to immutable objects, then it is usually the case that no fields in the object returned by super.clone need to be modified. <p> The method clone for class Object performs a specific cloning operation. First, if the class of this object does not implement the interface Cloneable, then a CloneNotSupportedException is thrown. Note that all arrays are considered to implement the interface Cloneable and that the return type of the clone method of an array type T[] is T[] where T is any reference or primitive type. Otherwise, this method creates a new instance of the class of this object and initializes all its fields with exactly the contents of the corresponding fields of this object, as if by assignment; the contents of the fields are not themselves cloned. Thus, this method performs a \"shallow copy\" of this object, not a \"deep copy\" operation. <p> The class Object does not itself implement the interface Cloneable, so calling the clone method on an object whose class is Object will result in throwing an exception at run time.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "a clone of this instance.",
+        "throws": [
+          {
+            "type": "CloneNotSupportedException",
+            "doc": "if the object's class does not support the Cloneable interface. Subclasses that override the clone method can also throw this exception to indicate that an instance cannot be cloned."
+          }
+        ],
         "protected": true
       },
       "equals": {
@@ -14782,11 +15006,11 @@
         "signature": "public final Class<?> getClass()",
         "returns_type": "Class<?>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the runtime class of this Object. The returned Class object is the object that is locked by static synchronized methods of the represented class. <p><b>The actual result type is Class<? extends |X|> where |X| is the erasure of the static type of the expression on which getClass is called.</b> For example, no cast is required in this code fragment:</p> <p> Number n = 0; <br> Class<? extends Number> c = n.getClass(); </p>",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "The Class object that represents the runtime class of this object.",
         "throws": [],
         "final": true
       },
@@ -14798,11 +15022,11 @@
         "signature": "public int hashCode()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a hash code value for the object. This method is supported for the benefit of hash tables such as those provided by java.util.HashMap. <p> The general contract of hashCode is: <ul> <li>Whenever it is invoked on the same object more than once during an execution of a Java application, the hashCode method must consistently return the same integer, provided no information used in equals comparisons on the object is modified. This integer need not remain consistent from one execution of an application to another execution of the same application. <li>If two objects are equal according to the equals(Object) method, then calling the hashCode method on each of the two objects must produce the same integer result. <li>It is <em>not</em> required that if two objects are unequal according to the java.lang.Object#equals(java.lang.Object) method, then calling the hashCode method on each of the two objects must produce distinct integer results. However, the programmer should be aware that producing distinct integer results for unequal objects may improve the performance of hash tables. </ul> <p> As much as is reasonably practical, the hashCode method defined by class Object does return distinct integers for distinct objects. (This is typically implemented by converting the internal address of the object into an integer, but this implementation technique is not required by the Java programming language.)",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a hash code value for this object.",
         "throws": []
       },
       "notify": {
@@ -14813,12 +15037,17 @@
         "signature": "public final void notify()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Wakes up a single thread that is waiting on this object's monitor. If any threads are waiting on this object, one of them is chosen to be awakened. The choice is arbitrary and occurs at the discretion of the implementation. A thread waits on an object's monitor by calling one of the wait methods. <p> The awakened thread will not be able to proceed until the current thread relinquishes the lock on this object. The awakened thread will compete in the usual manner with any other threads that might be actively competing to synchronize on this object; for example, the awakened thread enjoys no reliable privilege or disadvantage in being the next thread to lock this object. <p> This method should only be called by a thread that is the owner of this object's monitor. A thread becomes the owner of the object's monitor in one of three ways: <ul> <li>By executing a synchronized instance method of that object. <li>By executing the body of a synchronized statement that synchronizes on the object. <li>For objects of type Class, by executing a synchronized static method of that class. </ul> <p> Only one thread at a time can own an object's monitor.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "IllegalMonitorStateException",
+            "doc": "if the current thread is not the owner of this object's monitor."
+          }
+        ],
         "final": true
       },
       "notifyAll": {
@@ -14829,12 +15058,17 @@
         "signature": "public final void notifyAll()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Wakes up all threads that are waiting on this object's monitor. A thread waits on an object's monitor by calling one of the wait methods. <p> The awakened threads will not be able to proceed until the current thread relinquishes the lock on this object. The awakened threads will compete in the usual manner with any other threads that might be actively competing to synchronize on this object; for example, the awakened threads enjoy no reliable privilege or disadvantage in being the next thread to lock this object. <p> This method should only be called by a thread that is the owner of this object's monitor. See the notify method for a description of the ways in which a thread can become the owner of a monitor.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "IllegalMonitorStateException",
+            "doc": "if the current thread is not the owner of this object's monitor."
+          }
+        ],
         "final": true
       },
       "toString": {
@@ -14885,12 +15119,30 @@
         "signature": "public final void wait(long)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Causes the current thread to wait until either another thread invokes the java.lang.Object#notify() method or the java.lang.Object#notifyAll() method for this object, or a specified amount of time has elapsed. <p> The current thread must own this object's monitor. <p> This method causes the current thread (call it <var>T</var>) to place itself in the wait set for this object and then to relinquish any and all synchronization claims on this object. Thread <var>T</var> becomes disabled for thread scheduling purposes and lies dormant until one of four things happens: <ul> <li>Some other thread invokes the notify method for this object and thread <var>T</var> happens to be arbitrarily chosen as the thread to be awakened. <li>Some other thread invokes the notifyAll method for this object. <li>Some other thread interrupts thread <var>T</var>. <li>The specified amount of real time has elapsed, more or less. If timeout is zero, however, then real time is not taken into consideration and the thread simply waits until notified. </ul> The thread <var>T</var> is then removed from the wait set for this object and re-enabled for thread scheduling. It then competes in the usual manner with other threads for the right to synchronize on the object; once it has gained control of the object, all its synchronization claims on the object are restored to the status quo ante - that is, to the situation as of the time that the wait method was invoked. Thread <var>T</var> then returns from the invocation of the wait method. Thus, on return from the wait method, the synchronization state of the object and of thread T is exactly as it was when the wait method was invoked. <p> A thread can also wake up without being notified, interrupted, or timing out, a so-called <i>spurious wakeup</i>. While this will rarely occur in practice, applications must guard against it by testing for the condition that should have caused the thread to be awakened, and continuing to wait if the condition is not satisfied. In other words, waits should always occur in loops, like this one: <pre> synchronized (obj) { while ( condition does not hold ) obj.wait(timeout); ... // Perform action appropriate to condition } </pre> (For more information on this topic, see Section 3.2.3 in Doug Lea's \"Concurrent Programming in Java (Second Edition)\" (Addison-Wesley, 2000), or Item 50 in Joshua Bloch's \"Effective Java Programming Language Guide\" (Addison-Wesley, 2001). <p>If the current thread is java.lang.Thread#interrupt() interrupted by any thread before or while it is waiting, then an InterruptedException is thrown. This exception is not thrown until the lock status of this object has been restored as described above. <p> Note that the wait method, as it places the current thread into the wait set for this object, unlocks only this object; any other objects on which the current thread may be synchronized remain locked while the thread waits. <p> This method should only be called by a thread that is the owner of this object's monitor. See the notify method for a description of the ways in which a thread can become the owner of a monitor.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "timeout",
+            "doc": "the maximum time to wait in milliseconds."
+          }
+        ],
         "returns": null,
-        "throws": [],
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the value of timeout is negative."
+          },
+          {
+            "type": "IllegalMonitorStateException",
+            "doc": "if the current thread is not the owner of the object's monitor."
+          },
+          {
+            "type": "InterruptedException",
+            "doc": "if any thread interrupted the current thread before or while the current thread was waiting for a notification. The <i>interrupted status</i> of the current thread is cleared when this exception is thrown."
+          }
+        ],
         "final": true
       },
       "wait-long-int": {
@@ -15013,7 +15265,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getAnnotations": {
         "kind": "method",
@@ -15028,7 +15281,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getAnnotationsByType": {
         "kind": "method",
@@ -15048,7 +15302,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredAnnotation": {
         "kind": "method",
@@ -15068,7 +15323,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredAnnotations": {
         "kind": "method",
@@ -15083,7 +15339,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getDeclaredAnnotationsByType": {
         "kind": "method",
@@ -15103,7 +15360,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "getImplementationTitle": {
         "kind": "method",
@@ -15258,7 +15516,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the hash code computed from the package name.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "isAnnotationPresent": {
         "kind": "method",
@@ -15278,7 +15537,8 @@
             "type": "NullPointerException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.reflect.AnnotatedElement"
       },
       "isCompatibleWith": {
         "kind": "method",
@@ -15348,7 +15608,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the string representation of the package.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       }
     }
   },
@@ -15383,7 +15644,7 @@
         "signature": "public abstract void destroy()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Kills the subprocess. Whether the subprocess represented by this Process object is forcibly terminated or not is implementation dependent.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -15414,12 +15675,17 @@
         "signature": "public abstract int exitValue()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the exit value for the subprocess.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "the exit value of the subprocess represented by this Process object. By convention, the value 0 indicates normal termination.",
+        "throws": [
+          {
+            "type": "IllegalThreadStateException",
+            "doc": "if the subprocess represented by this Process object has not yet terminated"
+          }
+        ],
         "abstract": true
       },
       "getErrorStream": {
@@ -15430,11 +15696,11 @@
         "signature": "public abstract InputStream getErrorStream()",
         "returns_type": "InputStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the input stream connected to the error output of the subprocess. The stream obtains data piped from the error output of the process represented by this Process object. <p>If the standard error of the subprocess has been redirected using ProcessBuilder#redirectError(Redirect) ProcessBuilder.redirectError or ProcessBuilder#redirectErrorStream(boolean) ProcessBuilder.redirectErrorStream then this method will return a <a href=\"ProcessBuilder.html#redirect-output\">null input stream</a>. <p>Implementation note: It is a good idea for the returned input stream to be buffered.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the input stream connected to the error output of the subprocess",
         "throws": [],
         "abstract": true
       },
@@ -15446,11 +15712,11 @@
         "signature": "public abstract InputStream getInputStream()",
         "returns_type": "InputStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the input stream connected to the normal output of the subprocess. The stream obtains data piped from the standard output of the process represented by this Process object. <p>If the standard output of the subprocess has been redirected using ProcessBuilder#redirectOutput(Redirect) ProcessBuilder.redirectOutput then this method will return a <a href=\"ProcessBuilder.html#redirect-output\">null input stream</a>. <p>Otherwise, if the standard error of the subprocess has been redirected using ProcessBuilder#redirectErrorStream(boolean) ProcessBuilder.redirectErrorStream then the input stream returned by this method will receive the merged standard output and the standard error of the subprocess. <p>Implementation note: It is a good idea for the returned input stream to be buffered.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the input stream connected to the normal output of the subprocess",
         "throws": [],
         "abstract": true
       },
@@ -15462,11 +15728,11 @@
         "signature": "public abstract OutputStream getOutputStream()",
         "returns_type": "OutputStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the output stream connected to the normal input of the subprocess. Output to the stream is piped into the standard input of the process represented by this Process object. <p>If the standard input of the subprocess has been redirected using ProcessBuilder#redirectInput(Redirect) ProcessBuilder.redirectInput then this method will return a <a href=\"ProcessBuilder.html#redirect-input\">null output stream</a>. <p>Implementation note: It is a good idea for the returned output stream to be buffered.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the output stream connected to the normal input of the subprocess",
         "throws": [],
         "abstract": true
       },
@@ -15493,12 +15759,17 @@
         "signature": "public abstract int waitFor()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Causes the current thread to wait, if necessary, until the process represented by this Process object has terminated. This method returns immediately if the subprocess has already terminated. If the subprocess has not yet terminated, the calling thread will be blocked until the subprocess exits.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "the exit value of the subprocess represented by this Process object. By convention, the value 0 indicates normal termination.",
+        "throws": [
+          {
+            "type": "InterruptedException",
+            "doc": "if the current thread is interrupted by another thread while it is waiting, then the wait is ended and an InterruptedException is thrown."
+          }
+        ],
         "abstract": true
       },
       "waitFor-long-TimeUnit": {
@@ -16003,12 +16274,30 @@
         "signature": "public abstract int read(java.nio.CharBuffer)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Attempts to read characters into the specified character buffer. The buffer is used as a repository of characters as-is: the only changes made are the results of a put operation. No flipping or rewinding of the buffer is performed.",
         "since": "1.5",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "cb",
+            "doc": "the buffer to read characters into"
+          }
+        ],
+        "returns": "The number of char values added to the buffer, or -1 if this source of characters is at its end",
+        "throws": [
+          {
+            "type": "IOException",
+            "doc": "if an I/O error occurs"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if cb is null"
+          },
+          {
+            "type": "java.nio.ReadOnlyBufferException",
+            "doc": "if cb is a read only buffer"
+          }
+        ],
         "abstract": true
       }
     }
@@ -16118,7 +16407,7 @@
         "signature": "public abstract void run()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "When an object implementing interface <code>Runnable</code> is used to create a thread, starting the thread causes the object's <code>run</code> method to be called in that separately executing thread. <p> The general contract of the method <code>run</code> is that it may take any action whatsoever.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -16177,11 +16466,11 @@
         "signature": "public int availableProcessors()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Returns the number of processors available to the Java virtual machine. <p> This value may change during a particular invocation of the virtual machine. Applications that are sensitive to the number of available processors should therefore occasionally poll this property and adjust their resource usage appropriately. </p>",
+        "since": "1.4",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the maximum number of processors available to the virtual machine; never smaller than one",
         "throws": []
       },
       "exec-String": {
@@ -16463,11 +16752,11 @@
         "signature": "public long freeMemory()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the amount of free memory in the Java Virtual Machine. Calling the <code>gc</code> method may result in increasing the value returned by <code>freeMemory.</code>",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an approximation to the total amount of memory currently available for future allocated objects, measured in bytes.",
         "throws": []
       },
       "gc": {
@@ -16478,7 +16767,7 @@
         "signature": "public void gc()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Runs the garbage collector. Calling this method suggests that the Java virtual machine expend effort toward recycling unused objects in order to make the memory they currently occupy available for quick reuse. When control returns from the method call, the virtual machine has made its best effort to recycle all discarded objects. <p> The name <code>gc</code> stands for \"garbage collector\". The virtual machine performs this recycling process automatically as needed, in a separate thread, even if the <code>gc</code> method is not invoked explicitly. <p> The method System#gc() is the conventional and convenient means of invoking this method.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -16615,11 +16904,11 @@
         "signature": "public long maxMemory()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Returns the maximum amount of memory that the Java virtual machine will attempt to use. If there is no inherent limit then the value java.lang.Long#MAX_VALUE will be returned.",
+        "since": "1.4",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the maximum amount of memory that the virtual machine will attempt to use, measured in bytes",
         "throws": []
       },
       "removeShutdownHook": {
@@ -16700,11 +16989,11 @@
         "signature": "public long totalMemory()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the total amount of memory in the Java virtual machine. The value returned by this method may vary over time, depending on the host environment. <p> Note that the amount of memory required to hold an object of any given type may be implementation-dependent.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the total amount of memory currently available for current and future objects, measured in bytes.",
         "throws": []
       },
       "traceInstructions": {
@@ -16715,10 +17004,15 @@
         "signature": "public void traceInstructions(boolean)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Enables/Disables tracing of instructions. If the <code>boolean</code> argument is <code>true</code>, this method suggests that the Java virtual machine emit debugging information for each instruction in the virtual machine as it is executed. The format of this information, and the file or other output stream to which it is emitted, depends on the host environment. The virtual machine may ignore this request if it does not support this feature. The destination of the trace output is system dependent. <p> If the <code>boolean</code> argument is <code>false</code>, this method causes the virtual machine to stop performing the detailed instruction trace it is performing.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "on",
+            "doc": "<code>true</code> to enable instruction tracing; <code>false</code> to disable this feature."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -16730,10 +17024,15 @@
         "signature": "public void traceMethodCalls(boolean)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Enables/Disables tracing of method calls. If the <code>boolean</code> argument is <code>true</code>, this method suggests that the Java virtual machine emit debugging information for each method in the virtual machine as it is called. The format of this information, and the file or other output stream to which it is emitted, depends on the host environment. The virtual machine may ignore this request if it does not support this feature. <p> Calling this method with argument false suggests that the virtual machine cease emitting per-call debugging information.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "on",
+            "doc": "<code>true</code> to enable instruction tracing; <code>false</code> to disable this feature."
+          }
+        ],
         "returns": null,
         "throws": []
       }
@@ -17706,11 +18005,16 @@
         "signature": "protected int classDepth(String)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the stack depth of the specified class.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "name",
+            "doc": "the fully qualified name of the class to search for."
+          }
+        ],
+        "returns": "the depth on the stack frame of the first occurrence of a method from a class with the specified name; <code>-1</code> if such a frame cannot be found.",
         "throws": [],
         "deprecated": true,
         "protected": true
@@ -17774,11 +18078,11 @@
         "signature": "protected Class[] getClassContext()",
         "returns_type": "Class[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the current execution stack as an array of classes. <p> The length of the array is the number of methods on the execution stack. The element at index <code>0</code> is the class of the currently executing method, the element at index <code>1</code> is the class of that method's caller, and so on.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the execution stack.",
         "throws": [],
         "protected": true
       },
@@ -18016,6 +18320,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "compare": {
@@ -18100,7 +18405,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "equals": {
         "kind": "method",
@@ -18120,7 +18426,8 @@
           }
         ],
         "returns": "true if the objects are the same; false otherwise.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "floatValue": {
         "kind": "method",
@@ -18135,7 +18442,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "hashCode": {
         "kind": "method",
@@ -18150,7 +18458,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this Short",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "hashCode-short": {
         "kind": "method",
@@ -18185,7 +18494,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "longValue": {
         "kind": "method",
@@ -18200,7 +18510,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Number"
       },
       "parseShort-String": {
         "kind": "method",
@@ -18290,6 +18601,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.Number",
         "since_from": "java.lang.Number"
       },
       "toString": {
@@ -18305,7 +18617,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of the value of this object in base 10.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toString-short": {
         "kind": "method",
@@ -18551,7 +18864,8 @@
           }
         ],
         "returns": "true if the specified object is another StackTraceElement instance representing the same execution point as this instance.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "getClassName": {
         "kind": "method",
@@ -18626,7 +18940,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "isNativeMethod": {
         "kind": "method",
@@ -18656,7 +18971,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       }
     }
   },
@@ -18708,11 +19024,20 @@
         "signature": "public static double IEEEremainder(double, double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Computes the remainder operation on two arguments as prescribed by the IEEE 754 standard. The remainder value is mathematically equal to <code>f1 - f2</code> <i>n</i>, where <i>n</i> is the mathematical integer closest to the exact mathematical value of the quotient f1/f2, and if two mathematical integers are equally close to f1/f2, then <i>n</i> is the integer that is even. If the remainder is zero, its sign is the same as the sign of the first argument. Special cases: <ul><li>If either argument is NaN, or the first argument is infinite, or the second argument is positive zero or negative zero, then the result is NaN. <li>If the first argument is finite and the second argument is infinite, then the result is the same as the first argument.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "f1",
+            "doc": "the dividend."
+          },
+          {
+            "name": "f2",
+            "doc": "the divisor."
+          }
+        ],
+        "returns": "the remainder when f1 is divided by f2.",
         "throws": []
       },
       "abs-double": {
@@ -18803,11 +19128,16 @@
         "signature": "public static double acos(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the arc cosine of a value; the returned angle is in the range 0.0 through <i>pi</i>. Special case: <ul><li>If the argument is NaN or its absolute value is greater than 1, then the result is NaN.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the value whose arc cosine is to be returned."
+          }
+        ],
+        "returns": "the arc cosine of the argument.",
         "throws": []
       },
       "addExact-int-int": {
@@ -18876,11 +19206,16 @@
         "signature": "public static double asin(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the arc sine of a value; the returned angle is in the range -<i>pi</i>/2 through <i>pi</i>/2. Special cases: <ul><li>If the argument is NaN or its absolute value is greater than 1, then the result is NaN. <li>If the argument is zero, then the result is a zero with the same sign as the argument.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the value whose arc sine is to be returned."
+          }
+        ],
+        "returns": "the arc sine of the argument.",
         "throws": []
       },
       "atan": {
@@ -18891,11 +19226,16 @@
         "signature": "public static double atan(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the arc tangent of a value; the returned angle is in the range -<i>pi</i>/2 through <i>pi</i>/2. Special cases: <ul><li>If the argument is NaN, then the result is NaN. <li>If the argument is zero, then the result is a zero with the same sign as the argument.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the value whose arc tangent is to be returned."
+          }
+        ],
+        "returns": "the arc tangent of the argument.",
         "throws": []
       },
       "atan2": {
@@ -18906,11 +19246,20 @@
         "signature": "public static double atan2(double, double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the angle <i>theta</i> from the conversion of rectangular coordinates (x, y) to polar coordinates (r, <i>theta</i>). This method computes the phase <i>theta</i> by computing an arc tangent of y/x in the range of -<i>pi</i> to <i>pi</i>. Special cases: <ul><li>If either argument is NaN, then the result is NaN. <li>If the first argument is positive zero and the second argument is positive, or the first argument is positive and finite and the second argument is positive infinity, then the result is positive zero. <li>If the first argument is negative zero and the second argument is positive, or the first argument is negative and finite and the second argument is positive infinity, then the result is negative zero. <li>If the first argument is positive zero and the second argument is negative, or the first argument is positive and finite and the second argument is negative infinity, then the result is the double value closest to <i>pi</i>. <li>If the first argument is negative zero and the second argument is negative, or the first argument is negative and finite and the second argument is negative infinity, then the result is the double value closest to -<i>pi</i>. <li>If the first argument is positive and the second argument is positive zero or negative zero, or the first argument is positive infinity and the second argument is finite, then the result is the double value closest to <i>pi</i>/2. <li>If the first argument is negative and the second argument is positive zero or negative zero, or the first argument is negative infinity and the second argument is finite, then the result is the double value closest to -<i>pi</i>/2. <li>If both arguments are positive infinity, then the result is the double value closest to <i>pi</i>/4. <li>If the first argument is positive infinity and the second argument is negative infinity, then the result is the double value closest to 3*<i>pi</i>/4. <li>If the first argument is negative infinity and the second argument is positive infinity, then the result is the double value closest to -<i>pi</i>/4. <li>If both arguments are negative infinity, then the result is the double value closest to -3*<i>pi</i>/4.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "y",
+            "doc": "the ordinate coordinate"
+          },
+          {
+            "name": "x",
+            "doc": "the abscissa coordinate"
+          }
+        ],
+        "returns": "the <i>theta</i> component of the point (<i>r</i>, <i>theta</i>) in polar coordinates that corresponds to the point (<i>x</i>, <i>y</i>) in Cartesian coordinates.",
         "throws": []
       },
       "cbrt": {
@@ -18921,11 +19270,16 @@
         "signature": "public static double cbrt(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the cube root of a double value. For positive finite x, cbrt(-x) == -cbrt(x); that is, the cube root of a negative value is the negative of the cube root of that value's magnitude. Special cases: <ul> <li>If the argument is NaN, then the result is NaN. <li>If the argument is infinite, then the result is an infinity with the same sign as the argument. <li>If the argument is zero, then the result is a zero with the same sign as the argument. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "a value."
+          }
+        ],
+        "returns": "the cube root of a.",
         "throws": []
       },
       "ceil": {
@@ -19004,11 +19358,16 @@
         "signature": "public static double cos(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the trigonometric cosine of an angle. Special cases: <ul><li>If the argument is NaN or an infinity, then the result is NaN.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "an angle, in radians."
+          }
+        ],
+        "returns": "the cosine of the argument.",
         "throws": []
       },
       "cosh": {
@@ -19019,11 +19378,16 @@
         "signature": "public static double cosh(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the hyperbolic cosine of a double value. The hyperbolic cosine of <i>x</i> is defined to be (<i>e<sup>x</sup> + e<sup>-x</sup></i>)/2 where <i>e</i> is number. <p>Special cases: <ul> <li>If the argument is NaN, then the result is NaN. <li>If the argument is infinite, then the result is positive infinity. <li>If the argument is zero, then the result is 1.0. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "The number whose hyperbolic cosine is to be returned."
+          }
+        ],
+        "returns": "The hyperbolic cosine of x.",
         "throws": []
       },
       "exp": {
@@ -19034,11 +19398,16 @@
         "signature": "public static double exp(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns Euler's number <i>e</i> raised to the power of a double value. Special cases: <ul><li>If the argument is NaN, the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is negative infinity, then the result is positive zero.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "the exponent to raise <i>e</i> to."
+          }
+        ],
+        "returns": "the value <i>e</i><sup>a</sup>, where <i>e</i> is the base of the natural logarithms.",
         "throws": []
       },
       "expm1": {
@@ -19049,11 +19418,16 @@
         "signature": "public static double expm1(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns <i>e</i><sup>x</sup> -1. Note that for values of <i>x</i> near 0, the exact sum of expm1(x) + 1 is much closer to the true result of <i>e</i><sup>x</sup> than exp(x). <p>Special cases: <ul> <li>If the argument is NaN, the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is negative infinity, then the result is -1.0. <li>If the argument is zero, then the result is a zero with the same sign as the argument. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "the exponent to raise <i>e</i> to in the computation of <i>e</i><sup>x</sup> -1."
+          }
+        ],
+        "returns": "the value <i>e</i><sup>x</sup> - 1.",
         "throws": []
       },
       "floor": {
@@ -19240,11 +19614,20 @@
         "signature": "public static double hypot(double, double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns sqrt(<i>x</i><sup>2</sup> +<i>y</i><sup>2</sup>) without intermediate overflow or underflow. <p>Special cases: <ul> <li> If either argument is infinite, then the result is positive infinity. <li> If either argument is NaN and neither argument is infinite, then the result is NaN. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "a value"
+          },
+          {
+            "name": "y",
+            "doc": "a value"
+          }
+        ],
+        "returns": "sqrt(<i>x</i><sup>2</sup> +<i>y</i><sup>2</sup>) without intermediate overflow or underflow",
         "throws": []
       },
       "log": {
@@ -19255,11 +19638,16 @@
         "signature": "public static double log(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the natural logarithm (base <i>e</i>) of a double value. Special cases: <ul><li>If the argument is NaN or less than zero, then the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is positive zero or negative zero, then the result is negative infinity.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "a value"
+          }
+        ],
+        "returns": "the value ln a, the natural logarithm of a.",
         "throws": []
       },
       "log10": {
@@ -19270,11 +19658,16 @@
         "signature": "public static double log10(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the base 10 logarithm of a double value. Special cases: <ul><li>If the argument is NaN or less than zero, then the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is positive zero or negative zero, then the result is negative infinity. <li> If the argument is equal to 10<sup><i>n</i></sup> for integer <i>n</i>, then the result is <i>n</i>. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "a value"
+          }
+        ],
+        "returns": "the base 10 logarithm of a.",
         "throws": []
       },
       "log1p": {
@@ -19285,11 +19678,16 @@
         "signature": "public static double log1p(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the natural logarithm of the sum of the argument and 1. Note that for small values x, the result of log1p(x) is much closer to the true result of ln(1 + x) than the floating-point evaluation of log(1.0+x). <p>Special cases: <ul> <li>If the argument is NaN or less than -1, then the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is negative one, then the result is negative infinity. <li>If the argument is zero, then the result is a zero with the same sign as the argument. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "a value"
+          }
+        ],
+        "returns": "the value ln(x + 1), the natural log of x + 1",
         "throws": []
       },
       "max-double-double": {
@@ -19678,11 +20076,20 @@
         "signature": "public static double pow(double, double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the value of the first argument raised to the power of the second argument. Special cases: <ul><li>If the second argument is positive or negative zero, then the result is 1.0. <li>If the second argument is 1.0, then the result is the same as the first argument. <li>If the second argument is NaN, then the result is NaN. <li>If the first argument is NaN and the second argument is nonzero, then the result is NaN. <li>If <ul> <li>the absolute value of the first argument is greater than 1 and the second argument is positive infinity, or <li>the absolute value of the first argument is less than 1 and the second argument is negative infinity, </ul> then the result is positive infinity. <li>If <ul> <li>the absolute value of the first argument is greater than 1 and the second argument is negative infinity, or <li>the absolute value of the first argument is less than 1 and the second argument is positive infinity, </ul> then the result is positive zero. <li>If the absolute value of the first argument equals 1 and the second argument is infinite, then the result is NaN. <li>If <ul> <li>the first argument is positive zero and the second argument is greater than zero, or <li>the first argument is positive infinity and the second argument is less than zero, </ul> then the result is positive zero. <li>If <ul> <li>the first argument is positive zero and the second argument is less than zero, or <li>the first argument is positive infinity and the second argument is greater than zero, </ul> then the result is positive infinity. <li>If <ul> <li>the first argument is negative zero and the second argument is greater than zero but not a finite odd integer, or <li>the first argument is negative infinity and the second argument is less than zero but not a finite odd integer, </ul> then the result is positive zero. <li>If <ul> <li>the first argument is negative zero and the second argument is a positive finite odd integer, or <li>the first argument is negative infinity and the second argument is a negative finite odd integer, </ul> then the result is negative zero. <li>If <ul> <li>the first argument is negative zero and the second argument is less than zero but not a finite odd integer, or <li>the first argument is negative infinity and the second argument is greater than zero but not a finite odd integer, </ul> then the result is positive infinity. <li>If <ul> <li>the first argument is negative zero and the second argument is a negative finite odd integer, or <li>the first argument is negative infinity and the second argument is a positive finite odd integer, </ul> then the result is negative infinity. <li>If the first argument is finite and less than zero <ul> <li> if the second argument is a finite even integer, the result is equal to the result of raising the absolute value of the first argument to the power of the second argument <li>if the second argument is a finite odd integer, the result is equal to the negative of the result of raising the absolute value of the first argument to the power of the second argument <li>if the second argument is finite and not an integer, then the result is NaN. </ul> <li>If both arguments are integers, then the result is exactly equal to the mathematical result of raising the first argument to the power of the second argument if that result can in fact be represented exactly as a double value.</ul> <p>(In the foregoing descriptions, a floating-point value is considered to be an integer if and only if it is finite and a fixed point of the method ceil or, equivalently, a fixed point of the method #floor floor. A value is a fixed point of a one-argument method if and only if the result of applying the method to the value is equal to the value.)",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "base."
+          },
+          {
+            "name": "b",
+            "doc": "the exponent."
+          }
+        ],
+        "returns": "the value a<sup>b</sup>.",
         "throws": []
       },
       "random": {
@@ -19856,11 +20263,16 @@
         "signature": "public static double sin(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the trigonometric sine of an angle. Special cases: <ul><li>If the argument is NaN or an infinity, then the result is NaN. <li>If the argument is zero, then the result is a zero with the same sign as the argument.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "an angle, in radians."
+          }
+        ],
+        "returns": "the sine of the argument.",
         "throws": []
       },
       "sinh": {
@@ -19871,11 +20283,16 @@
         "signature": "public static double sinh(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the hyperbolic sine of a double value. The hyperbolic sine of <i>x</i> is defined to be (<i>e<sup>x</sup> - e<sup>-x</sup></i>)/2 where <i>e</i> is number. <p>Special cases: <ul> <li>If the argument is NaN, then the result is NaN. <li>If the argument is infinite, then the result is an infinity with the same sign as the argument. <li>If the argument is zero, then the result is a zero with the same sign as the argument. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "The number whose hyperbolic sine is to be returned."
+          }
+        ],
+        "returns": "The hyperbolic sine of x.",
         "throws": []
       },
       "sqrt": {
@@ -19886,11 +20303,16 @@
         "signature": "public static double sqrt(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the correctly rounded positive square root of a double value. Special cases: <ul><li>If the argument is NaN or less than zero, then the result is NaN. <li>If the argument is positive infinity, then the result is positive infinity. <li>If the argument is positive zero or negative zero, then the result is the same as the argument.</ul> Otherwise, the result is the double value closest to the true mathematical square root of the argument value.",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "a value."
+          }
+        ],
+        "returns": "the positive square root of a.",
         "throws": []
       },
       "subtractExact-int-int": {
@@ -19959,11 +20381,16 @@
         "signature": "public static double tan(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the trigonometric tangent of an angle. Special cases: <ul><li>If the argument is NaN or an infinity, then the result is NaN. <li>If the argument is zero, then the result is a zero with the same sign as the argument.</ul>",
         "since": "1.3",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "a",
+            "doc": "an angle, in radians."
+          }
+        ],
+        "returns": "the tangent of the argument.",
         "throws": []
       },
       "tanh": {
@@ -19974,11 +20401,16 @@
         "signature": "public static double tanh(double)",
         "returns_type": "double",
         "static": true,
-        "summary_en": "",
-        "since": "1.3",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the hyperbolic tangent of a double value. The hyperbolic tangent of <i>x</i> is defined to be (<i>e<sup>x</sup> - e<sup>-x</sup></i>)/(<i>e<sup>x</sup> + e<sup>-x</sup></i>), in other words, Math#sinh sinh(<i>x</i>)/cosh(<i>x</i>). Note that the absolute value of the exact tanh is always less than 1. <p>Special cases: <ul> <li>If the argument is NaN, then the result is NaN. <li>If the argument is zero, then the result is a zero with the same sign as the argument. <li>If the argument is positive infinity, then the result is +1.0. <li>If the argument is negative infinity, then the result is -1.0. </ul>",
+        "since": "1.5",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "The number whose hyperbolic tangent is to be returned."
+          }
+        ],
+        "returns": "The hyperbolic tangent of x.",
         "throws": []
       },
       "toDegrees": {
@@ -20542,7 +20974,8 @@
           }
         ],
         "returns": "the char value at the specified index of this string. The first char value is at index 0.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.CharSequence"
       },
       "codePointAt": {
         "kind": "method",
@@ -20814,7 +21247,8 @@
           }
         ],
         "returns": "true if the given object represents a String equivalent to this string, false otherwise",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "equalsIgnoreCase": {
         "kind": "method",
@@ -21043,7 +21477,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a hash code value for this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "indexOf-int": {
         "kind": "method",
@@ -21141,11 +21576,11 @@
         "signature": "public String intern()",
         "returns_type": "String",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a canonical representation for the string object. <p> A pool of strings, initially empty, is maintained privately by the class String. <p> When the intern method is invoked, if the pool already contains a string equal to this String object as determined by the #equals(Object) method, then the string from the pool is returned. Otherwise, this String object is added to the pool and a reference to this String object is returned. <p> It follows that for any two strings s and t, s.intern() == t.intern() is true if and only if s.equals(t) is true. <p> All literal strings and string-valued constant expressions are interned. String literals are defined in section 3.10.5 of the <cite>The Java Language Specification</cite>.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a string that has the same contents as this string, but is guaranteed to be from a pool of unique strings.",
         "throws": []
       },
       "isEmpty": {
@@ -21323,7 +21758,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the length of the sequence of characters represented by this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.CharSequence"
       },
       "matches": {
         "kind": "method",
@@ -21673,7 +22109,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": "if beginIndex or endIndex is negative, if endIndex is greater than length(), or if beginIndex is greater than endIndex"
           }
-        ]
+        ],
+        "declared_in": "java.lang.CharSequence"
       },
       "substring-int": {
         "kind": "method",
@@ -21782,7 +22219,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "the string itself.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "toUpperCase": {
         "kind": "method",
@@ -22120,7 +22558,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char": {
         "kind": "method",
@@ -22135,7 +22574,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char-2": {
         "kind": "method",
@@ -22150,7 +22590,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-double": {
         "kind": "method",
@@ -22165,7 +22606,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-float": {
         "kind": "method",
@@ -22180,7 +22622,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-int": {
         "kind": "method",
@@ -22195,7 +22638,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-CharSequence": {
         "kind": "method",
@@ -22215,7 +22659,8 @@
           }
         ],
         "returns": "a reference to this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-Object": {
         "kind": "method",
@@ -22230,7 +22675,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-String": {
         "kind": "method",
@@ -22245,7 +22691,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-StringBuffer": {
         "kind": "method",
@@ -22265,7 +22712,8 @@
           }
         ],
         "returns": "a reference to this object.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-long": {
         "kind": "method",
@@ -22280,7 +22728,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char-int-int": {
         "kind": "method",
@@ -22300,7 +22749,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-CharSequence-int-int": {
         "kind": "method",
@@ -22320,7 +22770,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "appendCodePoint": {
         "kind": "method",
@@ -22335,7 +22786,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "capacity": {
         "kind": "method",
@@ -22350,7 +22802,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "charAt": {
         "kind": "method",
@@ -22370,7 +22823,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "codePointAt": {
         "kind": "method",
@@ -22385,7 +22839,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "codePointBefore": {
         "kind": "method",
@@ -22400,7 +22855,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "codePointCount": {
         "kind": "method",
@@ -22415,7 +22871,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "delete": {
         "kind": "method",
@@ -22435,7 +22892,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "deleteCharAt": {
         "kind": "method",
@@ -22455,7 +22913,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "ensureCapacity": {
         "kind": "method",
@@ -22470,7 +22929,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "getChars": {
         "kind": "method",
@@ -22490,7 +22950,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "indexOf-String": {
         "kind": "method",
@@ -22505,7 +22966,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "indexOf-String-int": {
         "kind": "method",
@@ -22520,7 +22982,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-boolean": {
         "kind": "method",
@@ -22540,7 +23003,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-double": {
         "kind": "method",
@@ -22560,7 +23024,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-float": {
         "kind": "method",
@@ -22580,7 +23045,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-int": {
         "kind": "method",
@@ -22600,7 +23066,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-CharSequence": {
         "kind": "method",
@@ -22620,7 +23087,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-long": {
         "kind": "method",
@@ -22640,7 +23108,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char": {
         "kind": "method",
@@ -22660,7 +23129,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char-2": {
         "kind": "method",
@@ -22680,7 +23150,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-Object": {
         "kind": "method",
@@ -22700,7 +23171,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-String": {
         "kind": "method",
@@ -22720,7 +23192,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char-int-int": {
         "kind": "method",
@@ -22740,7 +23213,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-CharSequence-int-int": {
         "kind": "method",
@@ -22760,7 +23234,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "lastIndexOf-String": {
         "kind": "method",
@@ -22775,7 +23250,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "lastIndexOf-String-int": {
         "kind": "method",
@@ -22790,7 +23266,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "length": {
         "kind": "method",
@@ -22805,7 +23282,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "offsetByCodePoints": {
         "kind": "method",
@@ -22820,7 +23298,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "replace": {
         "kind": "method",
@@ -22840,7 +23319,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "reverse": {
         "kind": "method",
@@ -22855,7 +23335,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "setCharAt": {
         "kind": "method",
@@ -22875,7 +23356,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "setLength": {
         "kind": "method",
@@ -22895,7 +23377,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "subSequence": {
         "kind": "method",
@@ -22915,7 +23398,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "substring-int": {
         "kind": "method",
@@ -22935,7 +23419,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "substring-int-int": {
         "kind": "method",
@@ -22955,7 +23440,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "toString": {
         "kind": "method",
@@ -22970,7 +23456,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "trimToSize": {
         "kind": "method",
@@ -22985,7 +23472,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       }
     }
   },
@@ -23090,7 +23578,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char": {
         "kind": "method",
@@ -23105,7 +23594,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char-2": {
         "kind": "method",
@@ -23120,7 +23610,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-double": {
         "kind": "method",
@@ -23135,7 +23626,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-float": {
         "kind": "method",
@@ -23150,7 +23642,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-int": {
         "kind": "method",
@@ -23165,7 +23658,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-CharSequence": {
         "kind": "method",
@@ -23181,6 +23675,7 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder",
         "since_from": "java.lang.AbstractStringBuilder"
       },
       "append-Object": {
@@ -23196,7 +23691,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-String": {
         "kind": "method",
@@ -23211,7 +23707,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-StringBuffer": {
         "kind": "method",
@@ -23232,6 +23729,7 @@
         ],
         "returns": "a reference to this object.",
         "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder",
         "since_from": "java.lang.AbstractStringBuilder"
       },
       "append-long": {
@@ -23247,7 +23745,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-char-int-int": {
         "kind": "method",
@@ -23267,7 +23766,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "append-CharSequence-int-int": {
         "kind": "method",
@@ -23287,7 +23787,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "appendCodePoint": {
         "kind": "method",
@@ -23302,7 +23803,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "delete": {
         "kind": "method",
@@ -23322,7 +23824,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "deleteCharAt": {
         "kind": "method",
@@ -23342,7 +23845,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "indexOf-String": {
         "kind": "method",
@@ -23357,7 +23861,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "indexOf-String-int": {
         "kind": "method",
@@ -23372,7 +23877,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-boolean": {
         "kind": "method",
@@ -23392,7 +23898,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char": {
         "kind": "method",
@@ -23412,7 +23919,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char-2": {
         "kind": "method",
@@ -23432,7 +23940,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-double": {
         "kind": "method",
@@ -23452,7 +23961,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-float": {
         "kind": "method",
@@ -23472,7 +23982,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-int": {
         "kind": "method",
@@ -23492,7 +24003,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-CharSequence": {
         "kind": "method",
@@ -23512,7 +24024,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-Object": {
         "kind": "method",
@@ -23532,7 +24045,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-String": {
         "kind": "method",
@@ -23552,7 +24066,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-long": {
         "kind": "method",
@@ -23572,7 +24087,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-char-int-int": {
         "kind": "method",
@@ -23592,7 +24108,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "insert-int-CharSequence-int-int": {
         "kind": "method",
@@ -23612,7 +24129,8 @@
             "type": "IndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "lastIndexOf-String": {
         "kind": "method",
@@ -23627,7 +24145,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "lastIndexOf-String-int": {
         "kind": "method",
@@ -23642,7 +24161,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "replace": {
         "kind": "method",
@@ -23662,7 +24182,8 @@
             "type": "StringIndexOutOfBoundsException",
             "doc": ""
           }
-        ]
+        ],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "reverse": {
         "kind": "method",
@@ -23677,7 +24198,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       },
       "toString": {
         "kind": "method",
@@ -23692,7 +24214,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.AbstractStringBuilder"
       }
     }
   },
@@ -23777,11 +24300,11 @@
         "signature": "public abstract String[] value()",
         "returns_type": "String[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "The set of warnings that are to be suppressed by the compiler in the annotated element. Duplicate names are permitted. The second and successive occurrences of a name are ignored. The presence of unrecognized warning names is <i>not</i> an error: Compilers must ignore any warning names they do not recognize. They are, however, free to emit a warning if an annotation contains an unrecognized warning name. <p> The string \"unchecked\" is used to suppress unchecked warnings. Compiler vendors should document the additional warning names they support in conjunction with this annotation type. They are encouraged to cooperate to ensure that the same names work across multiple compilers.",
         "since": "1.5",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the set of warnings to be suppressed",
         "throws": [],
         "abstract": true
       }
@@ -23851,10 +24374,31 @@
         "signature": "public static void arraycopy(Object, int, Object, int, int)",
         "returns_type": "void",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Copies an array from the specified source array, beginning at the specified position, to the specified position of the destination array. A subsequence of array components are copied from the source array referenced by <code>src</code> to the destination array referenced by <code>dest</code>. The number of components copied is equal to the <code>length</code> argument. The components at positions <code>srcPos</code> through <code>srcPos+length-1</code> in the source array are copied into positions <code>destPos</code> through <code>destPos+length-1</code>, respectively, of the destination array. <p> If the <code>src</code> and <code>dest</code> arguments refer to the same array object, then the copying is performed as if the components at positions <code>srcPos</code> through <code>srcPos+length-1</code> were first copied to a temporary array with <code>length</code> components and then the contents of the temporary array were copied into positions <code>destPos</code> through <code>destPos+length-1</code> of the destination array. <p> If <code>dest</code> is <code>null</code>, then a <code>NullPointerException</code> is thrown. <p> If <code>src</code> is <code>null</code>, then a <code>NullPointerException</code> is thrown and the destination array is not modified. <p> Otherwise, if any of the following is true, an <code>ArrayStoreException</code> is thrown and the destination is not modified: <ul> <li>The <code>src</code> argument refers to an object that is not an array. <li>The <code>dest</code> argument refers to an object that is not an array. <li>The <code>src</code> argument and <code>dest</code> argument refer to arrays whose component types are different primitive types. <li>The <code>src</code> argument refers to an array with a primitive component type and the <code>dest</code> argument refers to an array with a reference component type. <li>The <code>src</code> argument refers to an array with a reference component type and the <code>dest</code> argument refers to an array with a primitive component type. </ul> <p> Otherwise, if any of the following is true, an <code>IndexOutOfBoundsException</code> is thrown and the destination is not modified: <ul> <li>The <code>srcPos</code> argument is negative. <li>The <code>destPos</code> argument is negative. <li>The <code>length</code> argument is negative. <li><code>srcPos+length</code> is greater than <code>src.length</code>, the length of the source array. <li><code>destPos+length</code> is greater than <code>dest.length</code>, the length of the destination array. </ul> <p> Otherwise, if any actual component of the source array from position <code>srcPos</code> through <code>srcPos+length-1</code> cannot be converted to the component type of the destination array by assignment conversion, an <code>ArrayStoreException</code> is thrown. In this case, let <b><i>k</i></b> be the smallest nonnegative integer less than length such that <code>src[srcPos+</code><i>k</i><code>]</code> cannot be converted to the component type of the destination array; when the exception is thrown, source array components from positions <code>srcPos</code> through <code>srcPos+</code><i>k</i><code>-1</code> will already have been copied to destination array positions <code>destPos</code> through <code>destPos+</code><i>k</I><code>-1</code> and no other positions of the destination array will have been modified. (Because of the restrictions already itemized, this paragraph effectively applies only to the situation where both arrays have component types that are reference types.)",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "src",
+            "doc": "the source array."
+          },
+          {
+            "name": "srcPos",
+            "doc": "starting position in the source array."
+          },
+          {
+            "name": "dest",
+            "doc": "the destination array."
+          },
+          {
+            "name": "destPos",
+            "doc": "starting position in the destination data."
+          },
+          {
+            "name": "length",
+            "doc": "the number of array elements to be copied."
+          }
+        ],
         "returns": null,
         "throws": []
       },
@@ -23901,11 +24445,11 @@
         "signature": "public static long currentTimeMillis()",
         "returns_type": "long",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns the current time in milliseconds. Note that while the unit of time of the return value is a millisecond, the granularity of the value depends on the underlying operating system and may be larger. For example, many operating systems measure time in units of tens of milliseconds. <p> See the description of the class <code>Date</code> for a discussion of slight discrepancies that may arise between \"computer time\" and coordinated universal time (UTC).",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the difference, measured in milliseconds, between the current time and midnight, January 1, 1970 UTC.",
         "throws": []
       },
       "exit": {
@@ -24079,11 +24623,16 @@
         "signature": "public static int identityHashCode(Object)",
         "returns_type": "int",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Returns the same hash code for the given object as would be returned by the default method hashCode(), whether or not the given object's class overrides hashCode(). The hash code for the null reference is zero.",
+        "since": "1.1",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "x",
+            "doc": "object for which the hashCode is to be calculated"
+          }
+        ],
+        "returns": "the hashCode",
         "throws": []
       },
       "inheritedChannel": {
@@ -24173,11 +24722,16 @@
         "signature": "public static String mapLibraryName(String)",
         "returns_type": "String",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "summary_en": "Maps a library name into a platform-specific string representing a native library.",
+        "since": "1.2",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "libname",
+            "doc": "the name of the library."
+          }
+        ],
+        "returns": "a platform-dependent native library name.",
         "throws": []
       },
       "nanoTime": {
@@ -24188,11 +24742,11 @@
         "signature": "public static long nanoTime()",
         "returns_type": "long",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
+        "summary_en": "Returns the current value of the running Java Virtual Machine's high-resolution time source, in nanoseconds. <p>This method can only be used to measure elapsed time and is not related to any other notion of system or wall-clock time. The value returned represents nanoseconds since some fixed but arbitrary <i>origin</i> time (perhaps in the future, so values may be negative). The same origin is used by all invocations of this method in an instance of a Java virtual machine; other virtual machine instances are likely to use a different origin. <p>This method provides nanosecond precision, but not necessarily nanosecond resolution (that is, how frequently the value changes) - no guarantees are made except that the resolution is at least as good as that of #currentTimeMillis(). <p>Differences in successive calls that span greater than approximately 292 years (2<sup>63</sup> nanoseconds) will not correctly compute elapsed time due to numerical overflow. <p>The values returned by this method become meaningful only when the difference between two such values, obtained within the same instance of a Java virtual machine, is computed. <p> For example, to measure how long some code takes to execute: <pre> long startTime = System.nanoTime(); // ... the code being measured ... long estimatedTime = System.nanoTime() - startTime;</pre> <p>To compare two nanoTime values <pre> long t0 = System.nanoTime(); ... long t1 = System.nanoTime();</pre> one should use t1 - t0 < 0, not t1 < t0, because of the possibility of numerical overflow.",
+        "since": "1.5",
+        "since_inherited": false,
         "param_docs": [],
-        "returns": null,
+        "returns": "the current value of the running Java Virtual Machine's high-resolution time source, in nanoseconds",
         "throws": []
       },
       "runFinalization": {
@@ -24690,7 +25244,8 @@
             "doc": "always"
           }
         ],
-        "protected": true
+        "protected": true,
+        "declared_in": "java.lang.Object"
       },
       "countStackFrames": {
         "kind": "method",
@@ -24700,11 +25255,11 @@
         "signature": "public int countStackFrames()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Counts the number of stack frames in this thread. The thread must be suspended.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the number of stack frames in this thread.",
         "throws": [],
         "deprecated": true
       },
@@ -24716,11 +25271,11 @@
         "signature": "public static Thread currentThread()",
         "returns_type": "Thread",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Returns a reference to the currently executing thread object.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the currently executing thread.",
         "throws": []
       },
       "destroy": {
@@ -24960,12 +25515,22 @@
         "signature": "public static boolean holdsLock(Object)",
         "returns_type": "boolean",
         "static": true,
-        "summary_en": "",
-        "since": "1.0",
-        "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": []
+        "summary_en": "Returns <tt>true</tt> if and only if the current thread holds the monitor lock on the specified object. <p>This method is designed to allow a program to assert that the current thread already holds a specified lock: <pre> assert Thread.holdsLock(obj); </pre>",
+        "since": "1.4",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "the object on which to test lock ownership"
+          }
+        ],
+        "returns": "<tt>true</tt> if the current thread holds the monitor lock on the specified object.",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if obj is <tt>null</tt>"
+          }
+        ]
       },
       "interrupt": {
         "kind": "method",
@@ -25010,11 +25575,11 @@
         "signature": "public final boolean isAlive()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Tests if this thread is alive. A thread is alive if it has been started and has not yet died.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "<code>true</code> if this thread is alive; <code>false</code> otherwise.",
         "throws": [],
         "final": true
       },
@@ -25164,7 +25729,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Runnable"
       },
       "setContextClassLoader": {
         "kind": "method",
@@ -25321,12 +25887,26 @@
         "signature": "public static void sleep(long)",
         "returns_type": "void",
         "static": true,
-        "summary_en": "",
+        "summary_en": "Causes the currently executing thread to sleep (temporarily cease execution) for the specified number of milliseconds, subject to the precision and accuracy of system timers and schedulers. The thread does not lose ownership of any monitors.",
         "since": "1.0",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "millis",
+            "doc": "the length of time to sleep in milliseconds"
+          }
+        ],
         "returns": null,
-        "throws": []
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the value of millis is negative"
+          },
+          {
+            "type": "InterruptedException",
+            "doc": "if any thread has interrupted the current thread. The <i>interrupted status</i> of the current thread is cleared when this exception is thrown."
+          }
+        ]
       },
       "sleep-long-int": {
         "kind": "method",
@@ -25445,7 +26025,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of this thread.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "yield": {
         "kind": "method",
@@ -25455,7 +26036,7 @@
         "signature": "public static void yield()",
         "returns_type": "void",
         "static": true,
-        "summary_en": "",
+        "summary_en": "A hint to the scheduler that the current thread is willing to yield its current use of a processor. The scheduler is free to ignore this hint. <p> Yield is a heuristic attempt to improve relative progression between threads that would otherwise over-utilise a CPU. Its use should be combined with detailed profiling and benchmarking to ensure that it actually has the desired effect. <p> It is rarely appropriate to use this method. It may be useful for debugging or testing purposes, where it may help to reproduce bugs due to race conditions. It may also be useful when designing concurrency control constructs such as the ones in the java.util.concurrent.locks package.",
         "since": "1.0",
         "since_inherited": true,
         "param_docs": [],
@@ -26002,7 +26583,8 @@
         "since_inherited": false,
         "param_docs": [],
         "returns": "a string representation of this thread group.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       },
       "uncaughtException": {
         "kind": "method",
@@ -26026,7 +26608,8 @@
           }
         ],
         "returns": null,
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Thread$UncaughtExceptionHandler"
       }
     }
   },
@@ -26513,7 +27096,8 @@
         "since_inherited": true,
         "param_docs": [],
         "returns": "a string representation of this throwable.",
-        "throws": []
+        "throws": [],
+        "declared_in": "java.lang.Object"
       }
     }
   },

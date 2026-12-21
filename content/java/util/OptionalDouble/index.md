@@ -9,6 +9,8 @@ compat: java.util.OptionalDouble
 
 ## 描述
 
+`OptionalDouble` 是一个可能包含、也可能不包含 `double` 值的容器对象：如果值存在，`isPresent()` 会返回 `true`，`getAsDouble()` 会返回该值。除了 `isPresent()` 和 `getAsDouble()`，它还提供依赖「值是否存在」的方法，例如 {{Jref java.util.OptionalDouble#orElse}}（值不存在时返回默认值）和 {{Jref java.util.OptionalDouble#ifPresent}}（值存在时执行一段代码）。
+
 ```java
 public final class OptionalDouble
 ```

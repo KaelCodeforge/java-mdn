@@ -13,7 +13,7 @@ compat: java.lang.Module
 public final class Module implements java.lang.reflect.AnnotatedElement
 ```
 
-`Module` 表示运行期模块，分两种：
+`Module` 表示一个运行期模块，它要么是**命名模块**（named module），要么是**未命名模块**（unnamed module），分两种：
 
 | 种类 | 有没有名字 | 怎么来的 |
 |---|---|---|

@@ -9,7 +9,7 @@ compat: java.util.MissingResourceException
 
 ## 描述
 
-`ResourceBundle` 及其子类在加载资源失败时抛出这个异常，用来区分两类缺失情况：
+官方 javadoc 的表述是：`MissingResourceException` 表示某个资源缺失（Signals that a resource is missing）。`ResourceBundle` 及其子类在加载资源失败时抛出这个异常，用来区分两类缺失情况：
 
 - **整个资源包找不到**：例如 `ResourceBundle.getBundle("no.such.Bundle", Locale.US)` 找不到对应的资源类或属性文件，抛出本异常，详细消息为 `Can't find bundle for base name no.such.Bundle, locale en_US`；
 - **资源包存在但键缺失**：例如对资源包调用 `getString("hello")` 而包中没有这个键，抛出本异常，详细消息为 `Can't find resource for bundle <类名>, key <键>`。

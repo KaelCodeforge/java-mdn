@@ -21,6 +21,8 @@ public class ConcurrentModificationException extends RuntimeException
 
 **fail-fast 只是尽力而为。** 在存在未同步的并发修改时，通常无法做出任何硬性保证，因此 fail-fast 行为不能保证一定会发生，fail-fast 操作只是**尽力**抛出 `ConcurrentModificationException`。所以不应该编写依赖这个异常来保证正确性的程序：`ConcurrentModificationException` 只应该用来**检测 bug**。
 
+**相关类型。** 官方 `@see` 指向 `Collection`、`Iterator`、`Spliterator`、`ListIterator`，以及 `Vector`、`LinkedList`、`HashSet`、`Hashtable`、`TreeMap`、`AbstractList` 等常见集合实现。
+
 **它是非受检异常。** `ConcurrentModificationException` 继承自 `RuntimeException`，不需要在方法签名里声明 `throws`。
 
 **构造对象。** 它有四个构造器：无参、仅详细消息、同时指定消息与 cause、仅指定 cause，详见 [`ConcurrentModificationException(...)`](constructors/index.md)。

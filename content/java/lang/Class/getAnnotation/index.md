@@ -11,7 +11,7 @@ public A getAnnotation(Class<A> annotationClass)
 
 ## 描述
 
-`Class` 的 **`getAnnotation(Class<A>)`** 方法返回当前元素上指定类型的注解；如果该类型的注解不存在，返回 `null`。
+`Class` 的 **`getAnnotation(Class<A>)`** 方法返回当前元素上指定类型的注解；如果该类型的注解不存在，返回 `null`。类型参数 `T`（方法签名中的 `A`）是要查询并在存在时返回的注解类型。
 
 在 `Class` 上查询时，“存在”包括直接声明在当前类上的注解，以及按照 `@Inherited` 规则从父类继承下来的可继承注解类型。不是可继承注解类型的注解（未标 `@Inherited`）只看当前类自身，不会从父类继承。
 

@@ -24,14 +24,19 @@ public StringBuffer insert(int offset, long value)
 
 `StringBuffer` 的 **`insert`** 把第二个参数转成字符串或字符序列，插入到指定的 `offset` 位置，原来在该位置及其后的字符整体后移；共 12 个重载，覆盖基本类型、`Object`、`String`、`char[]` 与 `CharSequence`。所有重载返回的都是**当前这个** `StringBuffer` 对象本身，可链式调用。插入失败抛出异常时，原序列保持不变。
 
-`offset` 必须大于等于 0，且小于等于当前 `length()`（等于 `length()` 时相当于追加到末尾）。插入后序列变长，长度增加插入内容的长度。各重载的取值规则：
+`offset` 必须大于等于 0，且小于等于当前 `length()`（等于 `length()` 时相当于追加到末尾）。插入后序列变长，长度增加插入内容的长度：`char[]` 切片重载增加 `length` 个字符，`CharSequence` 子序列重载增加 `end - start` 个字符。各重载的取值规则：
 
 | 参数类型 | 插入的内容 |
 |---|---|
 | `boolean` / `char` / `int` / `long` / `float` / `double` | 对应的字符串表示；`char` 直接插入该字符 |
 | `String` / `Object` | 字符串本身；`Object` 先经 `String.valueOf(object)` 转换 |
 | `char[]` | 数组中的字符；带 `offset`、`length` 的重载只插入 `string[offset .. offset+length)` 这一段 |
-| `CharSequence` | 整个序列，等价于 `insert(dstOffset, s, 0, s.length())`；带 `start`、`end` 时只插入子序列 `[start, end)` |
+| `CharSequence` | 整个序列，等价于 `insert(destinationOffset, charSequence, 0, charSequence.length())`；带 `start`、`end` 时只插入子序列 `[start, end)` |
+
+插入后新序列中字符的对应关系：
+
+- `insert(int offset, String string)`：新序列中下标 `k` 的字符，当 `k < offset` 时是旧序列中下标 `k` 的字符；当 `offset <= k < offset + string.length()` 时是 `string` 中下标 `k - offset` 的字符；当 `k >= offset + string.length()` 时是旧序列中下标 `k - string.length()` 的字符。
+- `insert(int destinationOffset, CharSequence charSequence, int start, int end)`：新序列中下标 `k` 的字符，当 `k < destinationOffset` 时是旧序列中下标 `k` 的字符；当 `destinationOffset <= k < destinationOffset + end - start` 时是 `charSequence` 中下标 `k + start - destinationOffset` 的字符；当 `k >= destinationOffset + end - start` 时是旧序列中下标 `k - (end - start)` 的字符。
 
 `String`、`Object`、`CharSequence` 传 `null` 时插入四个字符 `"null"`（`insert(int, char[], int, int)` 的数组参数为 `null` 则抛 `NullPointerException`）。像 `insert(int, CharSequence, int, int)` 这种 `CharSequence` 重载在 `null` 时把参数当成内容为 `"null"` 的四字符序列，再按 `start`、`end` 取子序列。
 

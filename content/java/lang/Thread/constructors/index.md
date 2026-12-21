@@ -38,8 +38,9 @@ public Thread(ThreadGroup group, String name)
 - 新线程的优先级初始化为**创建它的线程**（即当前正在运行的线程）的优先级，之后可以用 `setPriority` 修改。
 - 新线程初始是否为守护线程，取决于创建它的线程当前是否为守护线程；之后可以用 `setDaemon` 修改。
 - 若安装了安全管理器，会以该线程组为参数调用其 `checkAccess(ThreadGroup)`。
+- 如果该构造器被子类构造器直接或间接调用，而该子类覆写了 `getContextClassLoader` 或 `setContextClassLoader` 方法，则还会以 `RuntimePermission("enableContextClassLoaderOverride")` 权限调用安全管理器的 `checkPermission` 方法。
 
-带 `stackSize` 的重载对栈大小的控制高度依赖平台：虚拟机只把它当作建议，可能采用平台特定的最小值或最大值、向上或向下取整，甚至完全忽略；有的平台上调大它可以让线程在抛出 `StackOverflowError` 之前达到更大的递归深度，调小它可以让更多线程同时存在而不抛出 `OutOfMemoryError`。由于不同 JRE 实现需要的线程栈大小不同，使用这个构造器需要谨慎调参。
+带 `stackSize` 的重载与 `Thread(ThreadGroup, Runnable, String)` 完全相同，只是额外允许指定线程栈大小。`stackSize` 指定的是虚拟机为该线程栈分配的地址空间的大致字节数。**`stackSize` 参数的实际效果（如果有的话）高度依赖平台**：在部分平台上，调大它可以让线程在抛出 `StackOverflowError` 之前达到更大的递归深度，调小它可以让更多线程同时存在而不抛出 `OutOfMemoryError`（或其他内部错误），具体关系因平台而异；在部分平台上它可能完全不起作用。虚拟机可以把这个参数只当作建议：指定值对平台来说低得不合理时，可能改用平台特定的最小值；高得不合理时，可能改用平台特定的最大值；也可以按自己的判断向上或向下取整，甚至完全忽略。`stackSize` 为 `0` 时，行为与 `Thread(ThreadGroup, Runnable, String)` 构造器完全一致。由于行为依赖平台，使用这个构造器需要格外小心：完成给定计算所需的线程栈大小在不同 JRE 实现之间往往不同，可能需要仔细调整该参数，并且针对应用程序要运行的每个 JRE 实现重新调整。实现说明：鼓励 Java 平台实现者在文档中说明各自的实现如何处理 `stackSize` 参数。
 
 ## 参数
 
@@ -64,7 +65,7 @@ public Thread(ThreadGroup group, String name)
 |---|---|
 | `name` 参数为 `null` | `NullPointerException` |
 | 当前线程不能在指定的线程组中创建线程 | `SecurityException` |
-| 通过覆写了 `getContextClassLoader` / `setContextClassLoader` 的子类构造器间接调用，且当前线程无权覆盖上下文类加载器 | `SecurityException` |
+| 通过覆写了 `getContextClassLoader` / `setContextClassLoader` 的子类构造器直接或间接调用，且当前线程没有 `RuntimePermission("enableContextClassLoaderOverride")` 权限（安全管理器的 `checkPermission` 拒绝） | `SecurityException` |
 
 ## 示例
 

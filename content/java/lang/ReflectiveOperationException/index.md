@@ -13,7 +13,7 @@ public class ReflectiveOperationException extends Exception
 
 ## 描述
 
-`ReflectiveOperationException` 是核心反射中反射操作所抛异常的公共父类（common superclass）。它的直接子类覆盖了反射调用最常见的五类失败：
+`ReflectiveOperationException` 是核心反射中反射操作所抛异常的公共父类（common superclass）。它的常见直接子类覆盖了反射调用最常见的几类失败：
 
 | 子类 | 什么时候抛出 |
 |---|---|
@@ -22,10 +22,11 @@ public class ReflectiveOperationException extends Exception
 | `InstantiationException` | 通过 `Class.newInstance` 或 `Constructor.newInstance` 实例化抽象类、接口、数组类等无法实例化的类型时 |
 | `NoSuchFieldException` | 按名称查找字段，但该类没有该字段时 |
 | `NoSuchMethodException` | 按名称和参数类型查找方法或构造器，但找不到匹配项时 |
+| `java.lang.reflect.InvocationTargetException` | 反射调用的底层方法或构造器抛出异常时，把它作为原因包装后抛出 |
 
 它的意义在于：**只捕获一种类型就能统一处理所有反射失败**。例如 `Class.forName` 只抛 `ClassNotFoundException`，`getMethod` 只抛 `NoSuchMethodException`，两者都继承自 `ReflectiveOperationException`，因此可以写一个 `catch (ReflectiveOperationException e)` 覆盖反射相关的多种失败。
 
-**与 `LinkageError` 的分工。** 反射操作除了这些受检异常，还可能因为类链接失败而抛出 `LinkageError`（属于 `Error`，非受检）。`ReflectiveOperationException` 只覆盖「反射本身找不到或不允许访问」这类可预期的失败，不包含链接错误。
+**与 `LinkageError` 的分工。** 官方类文档的 `@see` 指向 `LinkageError`，提示了这两类错误的边界。反射操作除了这些受检异常，还可能因为类链接失败而抛出 `LinkageError`（属于 `Error`，非受检）。`ReflectiveOperationException` 只覆盖「反射本身找不到或不允许访问」这类可预期的失败，不包含链接错误。
 
 **继承关系。** 它直接继承自 `Exception`，不继承自 `RuntimeException`，所以是**受检异常**：调用可能抛出它的方法时必须捕获或在 `throws` 中声明。它也不是 `RuntimeException` 的子类，因此 `catch (RuntimeException e)` 捕获不到它。
 

@@ -16,7 +16,7 @@ compat: java.util.ListResourceBundle
 - 第一个元素是**键**，必须是 `String`；
 - 第二个元素是该键关联的**值**，可以是任意对象，不限于字符串。
 
-键的形式完全由你决定，只要与程序里取值时使用的键一致即可。键**区分大小写**。
+示例中的键形如 `s1`、`s2` 等；键的形式完全由你决定，只要与程序里取值时使用的键一致即可。键**区分大小写**。
 
 下面的示例展示基础名为 `MyResources` 的一个资源包族里的两个成员：`MyResources` 是族的默认成员，`MyResources_fr` 是法语成员（用 `.properties` 文件实现的对应示例见 [`PropertyResourceBundle`](../PropertyResourceBundle/index.md)）：
 

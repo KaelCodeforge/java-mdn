@@ -21,7 +21,7 @@ javadoc 说明了它的来龙去脉和特殊地位：
 
 **未被捕获时由顶层处理器处理。** 如果 `ThreadDeath` 一直没有被捕获，顶层错误处理器（{{Jref java.lang.ThreadGroup#uncaughtException}}）不会打印任何消息，这与大多数 `Error` 不同。
 
-**为什么继承 `Error` 而不是 `Exception`。** javadoc 专门解释：它虽然在某种意义上算“正常现象”，却被特意设计成 `Error` 的子类，因为很多应用会用 `catch (Exception e)` 一网打尽所有异常然后丢弃；如果 `ThreadDeath` 继承 `Exception`，就会被这些捕获逻辑悄悄吞掉，线程无法终止。
+**为什么继承 `Error` 而不是 `Exception`。** 官方 javadoc 专门解释：虽然 `ThreadDeath` 属于一种“正常现象”（normal occurrence），它仍被特意设计成 `Error` 的子类而不是 `Exception` 的子类，因为很多应用会用 `catch (Exception e)` 捕获所有 `Exception` 然后丢弃；如果 `ThreadDeath` 继承 `Exception`，就会被这些捕获逻辑悄悄吞掉，线程无法终止。
 
 **不要在现代代码中主动使用。** `Thread.stop()` 早已废弃，因为它可能在对象状态不一致的时刻强行中断线程。停止线程应改为使用中断机制（协作式取消）。`ThreadDeath` 保留下来主要是为了兼容旧代码和让清理逻辑识别这种异步终止。
 

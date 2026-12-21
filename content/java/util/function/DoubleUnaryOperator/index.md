@@ -9,6 +9,8 @@ compat: java.util.function.DoubleUnaryOperator
 
 ## 描述
 
+`DoubleUnaryOperator` 表示对单个 `double` 值操作数进行运算并产生一个 `double` 值结果的操作，是 `UnaryOperator` 面向 `double` 原始类型的特化版本；它的函数式方法是 `applyAsDouble(double)`，因此是一个函数式接口。
+
 `UnaryOperator<Double>` 也能表示 `double` 到 `double` 的变换，但每次调用都要装箱、拆箱。`DoubleUnaryOperator` 入参和返回值都是原始类型 `double`，没有这层开销，适合在数值变换、循环和流式处理里反复使用。
 
 ```java

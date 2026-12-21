@@ -15,13 +15,14 @@
         "signature": "public abstract void close()",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Closes this stream, causing all close handlers for this stream pipeline to be called.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.lang.AutoCloseable"
       },
       "isParallel": {
         "kind": "method",
@@ -31,11 +32,11 @@
         "signature": "public abstract boolean isParallel()",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether this stream, if a terminal operation were to be executed, would execute in parallel. Calling this method after invoking an terminal stream operation method may yield unpredictable results.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "true if this stream would execute in parallel if executed",
         "throws": [],
         "abstract": true
       },
@@ -47,11 +48,11 @@
         "signature": "public abstract Iterator<T> iterator()",
         "returns_type": "Iterator<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an iterator for the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the element iterator for this stream",
         "throws": [],
         "abstract": true
       },
@@ -63,11 +64,16 @@
         "signature": "public abstract S onClose(Runnable)",
         "returns_type": "S",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an equivalent stream with an additional close handler. Close handlers are run when the #close() method is called on the stream, and are executed in the order they were added. All close handlers are run, even if earlier close handlers throw exceptions. If any close handler throws an exception, the first exception thrown will be relayed to the caller of close(), with any remaining exceptions added to that exception as suppressed exceptions (unless one of the remaining exceptions is the same exception as the first exception, since an exception cannot suppress itself.) May return itself. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "closeHandler",
+            "doc": "A task to execute when the stream is closed"
+          }
+        ],
+        "returns": "a stream with a handler that is run if the stream is closed",
         "throws": [],
         "abstract": true
       },
@@ -79,11 +85,11 @@
         "signature": "public abstract S parallel()",
         "returns_type": "S",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an equivalent stream that is parallel. May return itself, either because the stream was already parallel, or because the underlying stream state was modified to be parallel. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a parallel stream",
         "throws": [],
         "abstract": true
       },
@@ -95,11 +101,11 @@
         "signature": "public abstract S sequential()",
         "returns_type": "S",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an equivalent stream that is sequential. May return itself, either because the stream was already sequential, or because the underlying stream state was modified to be sequential. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a sequential stream",
         "throws": [],
         "abstract": true
       },
@@ -111,11 +117,11 @@
         "signature": "public abstract Spliterator<T> spliterator()",
         "returns_type": "Spliterator<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a spliterator for the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the element spliterator for this stream",
         "throws": [],
         "abstract": true
       },
@@ -127,11 +133,11 @@
         "signature": "public abstract S unordered()",
         "returns_type": "S",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an equivalent stream that is <a href=\"package-summary.html#Ordering\">unordered</a>. May return itself, either because the stream was already unordered, or because the underlying stream state was modified to be unordered. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an unordered stream",
         "throws": [],
         "abstract": true
       }
@@ -153,11 +159,11 @@
         "signature": "public abstract BiConsumer<A, T> accumulator()",
         "returns_type": "BiConsumer<A, T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "A function that folds a value into a mutable result container.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a function which folds a value into a mutable result container",
         "throws": [],
         "abstract": true
       },
@@ -169,11 +175,11 @@
         "signature": "public abstract Set<Collector.Characteristics> characteristics()",
         "returns_type": "Set<Collector.Characteristics>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Set of Collector.Characteristics indicating the characteristics of this Collector. This set should be immutable.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an immutable set of collector characteristics",
         "throws": [],
         "abstract": true
       },
@@ -185,11 +191,11 @@
         "signature": "public abstract BinaryOperator<A> combiner()",
         "returns_type": "BinaryOperator<A>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "A function that accepts two partial results and merges them. The combiner function may fold state from one argument into the other and return that, or may return a new result container.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a function which combines two partial results into a combined result",
         "throws": [],
         "abstract": true
       },
@@ -201,11 +207,11 @@
         "signature": "public abstract Function<A, R> finisher()",
         "returns_type": "Function<A, R>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Perform the final transformation from the intermediate accumulation type A to the final result type R. <p>If the characteristic IDENTITY_TRANSFORM is set, this function may be presumed to be an identity transform with an unchecked cast from A to R.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a function which transforms the intermediate result to the final result",
         "throws": [],
         "abstract": true
       },
@@ -317,11 +323,11 @@
         "signature": "public abstract Supplier<A> supplier()",
         "returns_type": "Supplier<A>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "A function that creates and returns a new mutable result container.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a function which returns a new, mutable result container",
         "throws": [],
         "abstract": true
       },
@@ -1492,11 +1498,16 @@
         "signature": "public abstract boolean allMatch(java.util.function.DoublePredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either all elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -1508,11 +1519,16 @@
         "signature": "public abstract boolean anyMatch(java.util.function.DoublePredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if any elements of the stream match the provided predicate, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -1524,11 +1540,11 @@
         "signature": "public abstract OptionalDouble average()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the arithmetic mean of elements of this stream, or an empty optional if this stream is empty. If any recorded value is a NaN or the sum is at any point a NaN then the average will be NaN. <p>The average returned can vary depending upon the order in which values are recorded. This method may be implemented using compensated summation or other technique to reduce the error bound in the sum used to compute the average. <p>The average is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble containing the average element of this stream, or an empty optional if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -1540,11 +1556,11 @@
         "signature": "public abstract Stream<Double> boxed()",
         "returns_type": "Stream<Double>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Stream consisting of the elements of this stream, boxed to Double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a Stream consistent of the elements of this stream, each boxed to a Double",
         "throws": [],
         "abstract": true
       },
@@ -1571,11 +1587,28 @@
         "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjDoubleConsumer<R>, java.util.function.BiConsumer<R, R>)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#MutableReduction\">mutable reduction</a> operation on the elements of this stream. A mutable reduction is one in which the reduced value is a mutable result container, such as an ArrayList, and elements are incorporated by updating the state of the result rather than by replacing the result. This produces a result equivalent to: <pre>R result = supplier.get(); for (double element : this stream) accumulator.accept(result, element); return result; </pre> <p>Like DoubleBinaryOperator), collect operations can be parallelized without requiring additional synchronization. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "type of the result"
+          },
+          {
+            "name": "supplier",
+            "doc": "a function that creates a new result container. For a parallel execution, this function may be called multiple times and must return a fresh value each time."
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for incorporating an additional element into a result"
+          },
+          {
+            "name": "combiner",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values, which must be compatible with the accumulator function"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -1611,11 +1644,11 @@
         "signature": "public abstract long count()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the count of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return mapToLong(e -> 1L).sum(); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the count of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -1627,11 +1660,11 @@
         "signature": "public abstract DoubleStream distinct()",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the distinct elements of this stream. The elements are compared for equality according to double). <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the result stream",
         "throws": [],
         "abstract": true
       },
@@ -1658,11 +1691,16 @@
         "signature": "public abstract DoubleStream filter(java.util.function.DoublePredicate)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream that match the given predicate. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to each element to determine if it should be included"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1674,11 +1712,11 @@
         "signature": "public abstract OptionalDouble findAny()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing some element of the stream, or an empty OptionalDouble if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble describing some element of this stream, or an empty OptionalDouble if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -1690,11 +1728,11 @@
         "signature": "public abstract OptionalDouble findFirst()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the first element of this stream, or an empty OptionalDouble if the stream is empty. If the stream has no encounter order, then any element may be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble describing the first element of this stream, or an empty OptionalDouble if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -1706,11 +1744,16 @@
         "signature": "public abstract DoubleStream flatMap(java.util.function.DoubleFunction<? extends java.util.stream.DoubleStream>)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a DoubleStream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1722,10 +1765,15 @@
         "signature": "public abstract void forEach(java.util.function.DoubleConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>For parallel stream pipelines, this operation does <em>not</em> guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1738,10 +1786,15 @@
         "signature": "public abstract void forEachOrdered(java.util.function.DoubleConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream, guaranteeing that each element is processed in encounter order for streams that have a defined encounter order. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -1804,7 +1857,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "limit": {
         "kind": "method",
@@ -1814,12 +1868,22 @@
         "signature": "public abstract DoubleStream limit(long)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, truncated to be no longer than maxSize in length. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "maxSize",
+            "doc": "the number of elements the stream should be limited to"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if maxSize is negative"
+          }
+        ],
         "abstract": true
       },
       "map": {
@@ -1830,11 +1894,16 @@
         "signature": "public abstract DoubleStream map(java.util.function.DoubleUnaryOperator)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1846,11 +1915,16 @@
         "signature": "public abstract IntStream mapToInt(java.util.function.DoubleToIntFunction)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an IntStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1862,11 +1936,16 @@
         "signature": "public abstract LongStream mapToLong(java.util.function.DoubleToLongFunction)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a LongStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1878,11 +1957,20 @@
         "signature": "public abstract Stream<U> mapToObj(java.util.function.DoubleFunction<? extends U>)",
         "returns_type": "Stream<U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an object-valued Stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\"> intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the element type of the new stream"
+          },
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -1894,11 +1982,11 @@
         "signature": "public abstract OptionalDouble max()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the maximum element of this stream, or an empty OptionalDouble if this stream is empty. The maximum element will be Double.NaN if any stream element was NaN. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Double::max); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble containing the maximum element of this stream, or an empty optional if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -1910,11 +1998,11 @@
         "signature": "public abstract OptionalDouble min()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the minimum element of this stream, or an empty OptionalDouble if this stream is empty. The minimum element will be Double.NaN if any stream element was NaN. Unlike the numerical comparison operators, this method considers negative zero to be strictly smaller than positive zero. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Double::min); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble containing the minimum element of this stream, or an empty optional if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -1926,11 +2014,16 @@
         "signature": "public abstract boolean noneMatch(java.util.function.DoublePredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either no elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -1989,7 +2082,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "peek": {
         "kind": "method",
@@ -1999,11 +2093,16 @@
         "signature": "public abstract DoubleStream peek(java.util.function.DoubleConsumer)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, additionally performing the provided action on each element as elements are consumed from the resulting stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>. <p>For parallel stream pipelines, the action may be called at whatever time and in whatever thread the element is made available by the upstream operation. If the action modifies shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements as they are consumed from the stream"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2015,11 +2114,16 @@
         "signature": "public abstract OptionalDouble reduce(java.util.function.DoubleBinaryOperator)",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns an OptionalDouble describing the reduced value, if any. This is equivalent to: <pre>boolean foundAny = false; double result = null; for (double element : this stream) { if (!foundAny) { foundAny = true; result = element; else result = accumulator.applyAsDouble(result, element); } return foundAny ? OptionalDouble.of(result) : OptionalDouble.empty(); }</pre> but is not constrained to execute sequentially. <p>The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -2031,11 +2135,20 @@
         "signature": "public abstract double reduce(double, java.util.function.DoubleBinaryOperator)",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using the provided identity value and an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns the reduced value. This is equivalent to: <pre>double result = identity; for (double element : this stream) result = accumulator.applyAsDouble(result, element) return result; </pre> but is not constrained to execute sequentially. <p>The identity value must be an identity for the accumulator function. This means that for all x, accumulator.apply(identity, x) is equal to x. The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "identity",
+            "doc": "the identity value for the accumulating function"
+          },
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -2053,7 +2166,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "skip": {
         "kind": "method",
@@ -2063,12 +2177,22 @@
         "signature": "public abstract DoubleStream skip(long)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the remaining elements of this stream after discarding the first n elements of the stream. If this stream contains fewer than n elements then an empty stream will be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "n",
+            "doc": "the number of leading elements to skip"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if n is negative"
+          }
+        ],
         "abstract": true
       },
       "sorted": {
@@ -2079,11 +2203,11 @@
         "signature": "public abstract DoubleStream sorted()",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream in sorted order. The elements are compared for equality according to double). <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the result stream",
         "throws": [],
         "abstract": true
       },
@@ -2101,7 +2225,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "sum": {
         "kind": "method",
@@ -2111,11 +2236,11 @@
         "signature": "public abstract double sum()",
         "returns_type": "double",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the sum of elements in this stream. Summation is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. If floating-point summation were exact, this method would be equivalent to: <pre>return reduce(0, Double::sum); </pre> However, since floating-point summation is not exact, the above code is not necessarily equivalent to the summation computation done by this method. <p>If any stream element is a NaN or the sum is at any point a NaN then the sum will be NaN. The value of a floating-point sum is a function both of the input values as well as the order of addition operations. The order of addition operations of this method is intentionally not defined to allow for implementation flexibility to improve the speed and accuracy of the computed result. In particular, this method may be implemented using compensated summation or other technique to reduce the error bound in the numerical sum compared to a simple summation of double values. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the sum of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -2127,11 +2252,11 @@
         "signature": "public abstract DoubleSummaryStatistics summaryStatistics()",
         "returns_type": "DoubleSummaryStatistics",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleSummaryStatistics describing various summary data about the elements of this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a DoubleSummaryStatistics describing various summary data about the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -2143,11 +2268,11 @@
         "signature": "public abstract double[] toArray()",
         "returns_type": "double[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an array containing the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an array containing the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -2186,11 +2311,16 @@
         "signature": "public abstract boolean allMatch(java.util.function.IntPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either all elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -2202,11 +2332,16 @@
         "signature": "public abstract boolean anyMatch(java.util.function.IntPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if any elements of the stream match the provided predicate, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -2218,11 +2353,11 @@
         "signature": "public abstract DoubleStream asDoubleStream()",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
         "throws": [],
         "abstract": true
       },
@@ -2234,11 +2369,11 @@
         "signature": "public abstract LongStream asLongStream()",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a LongStream consisting of the elements of this stream, converted to long. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a LongStream consisting of the elements of this stream, converted to long",
         "throws": [],
         "abstract": true
       },
@@ -2250,11 +2385,11 @@
         "signature": "public abstract OptionalDouble average()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the arithmetic mean of elements of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble containing the average element of this stream, or an empty optional if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -2266,11 +2401,11 @@
         "signature": "public abstract Stream<Integer> boxed()",
         "returns_type": "Stream<Integer>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Stream consisting of the elements of this stream, each boxed to an Integer. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a Stream consistent of the elements of this stream, each boxed to an Integer",
         "throws": [],
         "abstract": true
       },
@@ -2297,11 +2432,28 @@
         "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjIntConsumer<R>, java.util.function.BiConsumer<R, R>)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#MutableReduction\">mutable reduction</a> operation on the elements of this stream. A mutable reduction is one in which the reduced value is a mutable result container, such as an ArrayList, and elements are incorporated by updating the state of the result rather than by replacing the result. This produces a result equivalent to: <pre>R result = supplier.get(); for (int element : this stream) accumulator.accept(result, element); return result; </pre> <p>Like IntBinaryOperator), collect operations can be parallelized without requiring additional synchronization. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "type of the result"
+          },
+          {
+            "name": "supplier",
+            "doc": "a function that creates a new result container. For a parallel execution, this function may be called multiple times and must return a fresh value each time."
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for incorporating an additional element into a result"
+          },
+          {
+            "name": "combiner",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values, which must be compatible with the accumulator function"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -2337,11 +2489,11 @@
         "signature": "public abstract long count()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the count of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return mapToLong(e -> 1L).sum(); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the count of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -2353,11 +2505,11 @@
         "signature": "public abstract IntStream distinct()",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the distinct elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2384,11 +2536,16 @@
         "signature": "public abstract IntStream filter(java.util.function.IntPredicate)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream that match the given predicate. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to each element to determine if it should be included"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2400,11 +2557,11 @@
         "signature": "public abstract OptionalInt findAny()",
         "returns_type": "OptionalInt",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalInt describing some element of the stream, or an empty OptionalInt if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalInt describing some element of this stream, or an empty OptionalInt if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -2416,11 +2573,11 @@
         "signature": "public abstract OptionalInt findFirst()",
         "returns_type": "OptionalInt",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalInt describing the first element of this stream, or an empty OptionalInt if the stream is empty. If the stream has no encounter order, then any element may be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalInt describing the first element of this stream, or an empty OptionalInt if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -2432,11 +2589,16 @@
         "signature": "public abstract IntStream flatMap(java.util.function.IntFunction<? extends java.util.stream.IntStream>)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces an IntStream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2448,10 +2610,15 @@
         "signature": "public abstract void forEach(java.util.function.IntConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>For parallel stream pipelines, this operation does <em>not</em> guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -2464,10 +2631,15 @@
         "signature": "public abstract void forEachOrdered(java.util.function.IntConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream, guaranteeing that each element is processed in encounter order for streams that have a defined encounter order. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -2530,7 +2702,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "limit": {
         "kind": "method",
@@ -2540,12 +2713,22 @@
         "signature": "public abstract IntStream limit(long)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, truncated to be no longer than maxSize in length. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "maxSize",
+            "doc": "the number of elements the stream should be limited to"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if maxSize is negative"
+          }
+        ],
         "abstract": true
       },
       "map": {
@@ -2556,11 +2739,16 @@
         "signature": "public abstract IntStream map(java.util.function.IntUnaryOperator)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2572,11 +2760,16 @@
         "signature": "public abstract DoubleStream mapToDouble(java.util.function.IntToDoubleFunction)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2588,11 +2781,16 @@
         "signature": "public abstract LongStream mapToLong(java.util.function.IntToLongFunction)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a LongStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2604,11 +2802,20 @@
         "signature": "public abstract Stream<U> mapToObj(java.util.function.IntFunction<? extends U>)",
         "returns_type": "Stream<U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an object-valued Stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\"> intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the element type of the new stream"
+          },
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2620,11 +2827,11 @@
         "signature": "public abstract OptionalInt max()",
         "returns_type": "OptionalInt",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalInt describing the maximum element of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Integer::max); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalInt containing the maximum element of this stream, or an empty OptionalInt if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -2636,11 +2843,11 @@
         "signature": "public abstract OptionalInt min()",
         "returns_type": "OptionalInt",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalInt describing the minimum element of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Integer::min); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalInt containing the minimum element of this stream, or an empty OptionalInt if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -2652,11 +2859,16 @@
         "signature": "public abstract boolean noneMatch(java.util.function.IntPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either no elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -2715,7 +2927,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "peek": {
         "kind": "method",
@@ -2725,11 +2938,16 @@
         "signature": "public abstract IntStream peek(java.util.function.IntConsumer)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, additionally performing the provided action on each element as elements are consumed from the resulting stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>. <p>For parallel stream pipelines, the action may be called at whatever time and in whatever thread the element is made available by the upstream operation. If the action modifies shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements as they are consumed from the stream"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2789,11 +3007,16 @@
         "signature": "public abstract OptionalInt reduce(java.util.function.IntBinaryOperator)",
         "returns_type": "OptionalInt",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns an OptionalInt describing the reduced value, if any. This is equivalent to: <pre>boolean foundAny = false; int result = null; for (int element : this stream) { if (!foundAny) { foundAny = true; result = element; else result = accumulator.applyAsInt(result, element); } return foundAny ? OptionalInt.of(result) : OptionalInt.empty(); }</pre> but is not constrained to execute sequentially. <p>The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -2805,11 +3028,20 @@
         "signature": "public abstract int reduce(int, java.util.function.IntBinaryOperator)",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using the provided identity value and an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns the reduced value. This is equivalent to: <pre>int result = identity; for (int element : this stream) result = accumulator.applyAsInt(result, element) return result; </pre> but is not constrained to execute sequentially. <p>The identity value must be an identity for the accumulator function. This means that for all x, accumulator.apply(identity, x) is equal to x. The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "identity",
+            "doc": "the identity value for the accumulating function"
+          },
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -2827,7 +3059,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "skip": {
         "kind": "method",
@@ -2837,12 +3070,22 @@
         "signature": "public abstract IntStream skip(long)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the remaining elements of this stream after discarding the first n elements of the stream. If this stream contains fewer than n elements then an empty stream will be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "n",
+            "doc": "the number of leading elements to skip"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if n is negative"
+          }
+        ],
         "abstract": true
       },
       "sorted": {
@@ -2853,11 +3096,11 @@
         "signature": "public abstract IntStream sorted()",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream in sorted order. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -2875,7 +3118,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "sum": {
         "kind": "method",
@@ -2885,11 +3129,11 @@
         "signature": "public abstract int sum()",
         "returns_type": "int",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the sum of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(0, Integer::sum); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the sum of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -2901,11 +3145,11 @@
         "signature": "public abstract IntSummaryStatistics summaryStatistics()",
         "returns_type": "IntSummaryStatistics",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an IntSummaryStatistics describing various summary data about the elements of this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an IntSummaryStatistics describing various summary data about the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -2917,11 +3161,11 @@
         "signature": "public abstract int[] toArray()",
         "returns_type": "int[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an array containing the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an array containing the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -2960,11 +3204,16 @@
         "signature": "public abstract boolean allMatch(java.util.function.LongPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either all elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -2976,11 +3225,16 @@
         "signature": "public abstract boolean anyMatch(java.util.function.LongPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if any elements of the stream match the provided predicate, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -2992,11 +3246,11 @@
         "signature": "public abstract DoubleStream asDoubleStream()",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleStream consisting of the elements of this stream, converted to double. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a DoubleStream consisting of the elements of this stream, converted to double",
         "throws": [],
         "abstract": true
       },
@@ -3008,11 +3262,11 @@
         "signature": "public abstract OptionalDouble average()",
         "returns_type": "OptionalDouble",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalDouble describing the arithmetic mean of elements of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalDouble containing the average element of this stream, or an empty optional if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -3024,11 +3278,11 @@
         "signature": "public abstract Stream<Long> boxed()",
         "returns_type": "Stream<Long>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a Stream consisting of the elements of this stream, each boxed to a Long. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a Stream consistent of the elements of this stream, each boxed to Long",
         "throws": [],
         "abstract": true
       },
@@ -3055,11 +3309,28 @@
         "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.ObjLongConsumer<R>, java.util.function.BiConsumer<R, R>)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#MutableReduction\">mutable reduction</a> operation on the elements of this stream. A mutable reduction is one in which the reduced value is a mutable result container, such as an ArrayList, and elements are incorporated by updating the state of the result rather than by replacing the result. This produces a result equivalent to: <pre>R result = supplier.get(); for (long element : this stream) accumulator.accept(result, element); return result; </pre> <p>Like LongBinaryOperator), collect operations can be parallelized without requiring additional synchronization. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "type of the result"
+          },
+          {
+            "name": "supplier",
+            "doc": "a function that creates a new result container. For a parallel execution, this function may be called multiple times and must return a fresh value each time."
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for incorporating an additional element into a result"
+          },
+          {
+            "name": "combiner",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values, which must be compatible with the accumulator function"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -3095,11 +3366,11 @@
         "signature": "public abstract long count()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the count of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return map(e -> 1L).sum(); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the count of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -3111,11 +3382,11 @@
         "signature": "public abstract LongStream distinct()",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the distinct elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3142,11 +3413,16 @@
         "signature": "public abstract LongStream filter(java.util.function.LongPredicate)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream that match the given predicate. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to each element to determine if it should be included"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3158,11 +3434,11 @@
         "signature": "public abstract OptionalLong findAny()",
         "returns_type": "OptionalLong",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalLong describing some element of the stream, or an empty OptionalLong if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalLong describing some element of this stream, or an empty OptionalLong if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -3174,11 +3450,11 @@
         "signature": "public abstract OptionalLong findFirst()",
         "returns_type": "OptionalLong",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalLong describing the first element of this stream, or an empty OptionalLong if the stream is empty. If the stream has no encounter order, then any element may be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalLong describing the first element of this stream, or an empty OptionalLong if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -3190,11 +3466,16 @@
         "signature": "public abstract LongStream flatMap(java.util.function.LongFunction<? extends java.util.stream.LongStream>)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a LongStream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3206,10 +3487,15 @@
         "signature": "public abstract void forEach(java.util.function.LongConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>For parallel stream pipelines, this operation does <em>not</em> guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -3222,10 +3508,15 @@
         "signature": "public abstract void forEachOrdered(java.util.function.LongConsumer)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream, guaranteeing that each element is processed in encounter order for streams that have a defined encounter order. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -3288,7 +3579,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "limit": {
         "kind": "method",
@@ -3298,12 +3590,22 @@
         "signature": "public abstract LongStream limit(long)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, truncated to be no longer than maxSize in length. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "maxSize",
+            "doc": "the number of elements the stream should be limited to"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if maxSize is negative"
+          }
+        ],
         "abstract": true
       },
       "map": {
@@ -3314,11 +3616,16 @@
         "signature": "public abstract LongStream map(java.util.function.LongUnaryOperator)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3330,11 +3637,16 @@
         "signature": "public abstract DoubleStream mapToDouble(java.util.function.LongToDoubleFunction)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3346,11 +3658,16 @@
         "signature": "public abstract IntStream mapToInt(java.util.function.LongToIntFunction)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an IntStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3362,11 +3679,20 @@
         "signature": "public abstract Stream<U> mapToObj(java.util.function.LongFunction<? extends U>)",
         "returns_type": "Stream<U>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an object-valued Stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\"> intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "the element type of the new stream"
+          },
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3378,11 +3704,11 @@
         "signature": "public abstract OptionalLong max()",
         "returns_type": "OptionalLong",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalLong describing the maximum element of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Long::max); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalLong containing the maximum element of this stream, or an empty OptionalLong if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -3394,11 +3720,11 @@
         "signature": "public abstract OptionalLong min()",
         "returns_type": "OptionalLong",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an OptionalLong describing the minimum element of this stream, or an empty optional if this stream is empty. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(Long::min); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an OptionalLong containing the minimum element of this stream, or an empty OptionalLong if the stream is empty",
         "throws": [],
         "abstract": true
       },
@@ -3410,11 +3736,16 @@
         "signature": "public abstract boolean noneMatch(java.util.function.LongPredicate)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either no elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -3473,7 +3804,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "peek": {
         "kind": "method",
@@ -3483,11 +3815,16 @@
         "signature": "public abstract LongStream peek(java.util.function.LongConsumer)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, additionally performing the provided action on each element as elements are consumed from the resulting stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>. <p>For parallel stream pipelines, the action may be called at whatever time and in whatever thread the element is made available by the upstream operation. If the action modifies shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements as they are consumed from the stream"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3547,11 +3884,16 @@
         "signature": "public abstract OptionalLong reduce(java.util.function.LongBinaryOperator)",
         "returns_type": "OptionalLong",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns an OptionalLong describing the reduced value, if any. This is equivalent to: <pre>boolean foundAny = false; long result = null; for (long element : this stream) { if (!foundAny) { foundAny = true; result = element; else result = accumulator.applyAsLong(result, element); } return foundAny ? OptionalLong.of(result) : OptionalLong.empty(); }</pre> but is not constrained to execute sequentially. <p>The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -3563,11 +3905,20 @@
         "signature": "public abstract long reduce(long, java.util.function.LongBinaryOperator)",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using the provided identity value and an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns the reduced value. This is equivalent to: <pre>long result = identity; for (long element : this stream) result = accumulator.applyAsLong(result, element) return result; </pre> but is not constrained to execute sequentially. <p>The identity value must be an identity for the accumulator function. This means that for all x, accumulator.apply(identity, x) is equal to x. The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "identity",
+            "doc": "the identity value for the accumulating function"
+          },
+          {
+            "name": "op",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -3585,7 +3936,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "skip": {
         "kind": "method",
@@ -3595,12 +3947,22 @@
         "signature": "public abstract LongStream skip(long)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the remaining elements of this stream after discarding the first n elements of the stream. If this stream contains fewer than n elements then an empty stream will be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "n",
+            "doc": "the number of leading elements to skip"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if n is negative"
+          }
+        ],
         "abstract": true
       },
       "sorted": {
@@ -3611,11 +3973,11 @@
         "signature": "public abstract LongStream sorted()",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream in sorted order. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3633,7 +3995,8 @@
         "param_docs": [],
         "returns": null,
         "throws": [],
-        "abstract": true
+        "abstract": true,
+        "declared_in": "java.util.stream.BaseStream"
       },
       "sum": {
         "kind": "method",
@@ -3643,11 +4006,11 @@
         "signature": "public abstract long sum()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the sum of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return reduce(0, Long::sum); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the sum of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -3659,11 +4022,11 @@
         "signature": "public abstract LongSummaryStatistics summaryStatistics()",
         "returns_type": "LongSummaryStatistics",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a LongSummaryStatistics describing various summary data about the elements of this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "a LongSummaryStatistics describing various summary data about the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -3675,11 +4038,11 @@
         "signature": "public abstract long[] toArray()",
         "returns_type": "long[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an array containing the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an array containing the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -3718,11 +4081,16 @@
         "signature": "public abstract boolean allMatch(java.util.function.Predicate<? super T>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either all elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -3734,11 +4102,16 @@
         "signature": "public abstract boolean anyMatch(java.util.function.Predicate<? super T>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether any elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then false is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if any elements of the stream match the provided predicate, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -3770,11 +4143,24 @@
         "signature": "public abstract R collect(java.util.stream.Collector<? super T, A, R>)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#MutableReduction\">mutable reduction</a> operation on the elements of this stream using a Collector. A Collector encapsulates the functions used as arguments to BiConsumer), allowing for reuse of collection strategies and composition of collect operations such as multiple-level grouping or partitioning. <p>If the stream is parallel, and the Collector is concurrent, and either the stream is unordered or the collector is unordered, then a concurrent reduction will be performed (see Collector for details on concurrent reduction.) <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>When executed in parallel, multiple intermediate results may be instantiated, populated, and merged so as to maintain isolation of mutable data structures. Therefore, even when executed in parallel with non-thread-safe data structures (such as ArrayList), no additional synchronization is needed for a parallel reduction.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "the type of the result"
+          },
+          {
+            "name": "<A>",
+            "doc": "the intermediate accumulation type of the Collector"
+          },
+          {
+            "name": "collector",
+            "doc": "the Collector describing the reduction"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -3786,11 +4172,28 @@
         "signature": "public abstract R collect(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, ? super T>, java.util.function.BiConsumer<R, R>)",
         "returns_type": "R",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#MutableReduction\">mutable reduction</a> operation on the elements of this stream. A mutable reduction is one in which the reduced value is a mutable result container, such as an ArrayList, and elements are incorporated by updating the state of the result rather than by replacing the result. This produces a result equivalent to: <pre>R result = supplier.get(); for (T element : this stream) accumulator.accept(result, element); return result; </pre> <p>Like BinaryOperator), collect operations can be parallelized without requiring additional synchronization. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "type of the result"
+          },
+          {
+            "name": "supplier",
+            "doc": "a function that creates a new result container. For a parallel execution, this function may be called multiple times and must return a fresh value each time."
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for incorporating an additional element into a result"
+          },
+          {
+            "name": "combiner",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values, which must be compatible with the accumulator function"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -3830,11 +4233,11 @@
         "signature": "public abstract long count()",
         "returns_type": "long",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the count of elements in this stream. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a> and is equivalent to: <pre>return mapToLong(e -> 1L).sum(); </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the count of elements in this stream",
         "throws": [],
         "abstract": true
       },
@@ -3846,11 +4249,11 @@
         "signature": "public abstract Stream<T> distinct()",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the distinct elements (according to Object#equals(Object)) of this stream. <p>For ordered streams, the selection of distinct elements is stable (for duplicated elements, the element appearing first in the encounter order is preserved.) For unordered streams, no stability guarantees are made. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3882,11 +4285,16 @@
         "signature": "public abstract Stream<T> filter(java.util.function.Predicate<? super T>)",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream that match the given predicate. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to each element to determine if it should be included"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3898,12 +4306,17 @@
         "signature": "public abstract Optional<T> findAny()",
         "returns_type": "Optional<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an Optional describing some element of the stream, or an empty Optional if the stream is empty. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use #findFirst() instead.)",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "an Optional describing some element of this stream, or an empty Optional if the stream is empty",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the element selected is null"
+          }
+        ],
         "abstract": true
       },
       "findFirst": {
@@ -3914,12 +4327,17 @@
         "signature": "public abstract Optional<T> findFirst()",
         "returns_type": "Optional<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an Optional describing the first element of this stream, or an empty Optional if the stream is empty. If the stream has no encounter order, then any element may be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "returns": "an Optional describing the first element of this stream, or an empty Optional if the stream is empty",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the element selected is null"
+          }
+        ],
         "abstract": true
       },
       "flatMap": {
@@ -3946,11 +4364,16 @@
         "signature": "public abstract DoubleStream flatMapToDouble(java.util.function.Function<? super T, ? extends java.util.stream.DoubleStream>)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an DoubleStream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have placed been into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a stream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3962,11 +4385,16 @@
         "signature": "public abstract IntStream flatMapToInt(java.util.function.Function<? super T, ? extends java.util.stream.IntStream>)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an IntStream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a stream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3978,11 +4406,16 @@
         "signature": "public abstract LongStream flatMapToLong(java.util.function.Function<? super T, ? extends java.util.stream.LongStream>)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an LongStream consisting of the results of replacing each element of this stream with the contents of a mapped stream produced by applying the provided mapping function to each element. Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element which produces a stream of new values"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -3994,10 +4427,15 @@
         "signature": "public abstract void forEach(java.util.function.Consumer<? super T>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>The behavior of this operation is explicitly nondeterministic. For parallel stream pipelines, this operation does <em>not</em> guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -4010,10 +4448,15 @@
         "signature": "public abstract void forEachOrdered(java.util.function.Consumer<? super T>)",
         "returns_type": "void",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs an action for each element of this stream, in the encounter order of the stream if the stream has a defined encounter order. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>. <p>This operation processes the elements one at a time, in encounter order if one exists. Performing the action for one element <a href=\"../concurrent/package-summary.html#MemoryVisibility\"><i>happens-before</i></a> performing the action for subsequent elements, but for any given element, the action may be performed in whatever thread the library chooses.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements"
+          }
+        ],
         "returns": null,
         "throws": [],
         "abstract": true
@@ -4078,12 +4521,22 @@
         "signature": "public abstract Stream<T> limit(long)",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, truncated to be no longer than maxSize in length. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "maxSize",
+            "doc": "the number of elements the stream should be limited to"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if maxSize is negative"
+          }
+        ],
         "abstract": true
       },
       "map": {
@@ -4094,11 +4547,20 @@
         "signature": "public abstract Stream<R> map(java.util.function.Function<? super T, ? extends R>)",
         "returns_type": "Stream<R>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<R>",
+            "doc": "The element type of the new stream"
+          },
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4110,11 +4572,16 @@
         "signature": "public abstract DoubleStream mapToDouble(java.util.function.ToDoubleFunction<? super T>)",
         "returns_type": "DoubleStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a DoubleStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4126,11 +4593,16 @@
         "signature": "public abstract IntStream mapToInt(java.util.function.ToIntFunction<? super T>)",
         "returns_type": "IntStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an IntStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\"> intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4142,11 +4614,16 @@
         "signature": "public abstract LongStream mapToLong(java.util.function.ToLongFunction<? super T>)",
         "returns_type": "LongStream",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a LongStream consisting of the results of applying the given function to the elements of this stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "mapper",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function to apply to each element"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4158,12 +4635,22 @@
         "signature": "public abstract Optional<T> max(java.util.Comparator<? super T>)",
         "returns_type": "Optional<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the maximum element of this stream according to the provided Comparator. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "comparator",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> Comparator to compare elements of this stream"
+          }
+        ],
+        "returns": "an Optional describing the maximum element of this stream, or an empty Optional if the stream is empty",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the maximum element is null"
+          }
+        ],
         "abstract": true
       },
       "min": {
@@ -4174,12 +4661,22 @@
         "signature": "public abstract Optional<T> min(java.util.Comparator<? super T>)",
         "returns_type": "Optional<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns the minimum element of this stream according to the provided Comparator. This is a special case of a <a href=\"package-summary.html#Reduction\">reduction</a>. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "comparator",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> Comparator to compare elements of this stream"
+          }
+        ],
+        "returns": "an Optional describing the minimum element of this stream, or an empty Optional if the stream is empty",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the minimum element is null"
+          }
+        ],
         "abstract": true
       },
       "noneMatch": {
@@ -4190,11 +4687,16 @@
         "signature": "public abstract boolean noneMatch(java.util.function.Predicate<? super T>)",
         "returns_type": "boolean",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns whether no elements of this stream match the provided predicate. May not evaluate the predicate on all elements if not necessary for determining the result. If the stream is empty then true is returned and the predicate is not evaluated. <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "predicate",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> predicate to apply to elements of this stream"
+          }
+        ],
+        "returns": "true if either no elements of the stream match the provided predicate or the stream is empty, otherwise false",
         "throws": [],
         "abstract": true
       },
@@ -4255,11 +4757,16 @@
         "signature": "public abstract Stream<T> peek(java.util.function.Consumer<? super T>)",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, additionally performing the provided action on each element as elements are consumed from the resulting stream. <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate operation</a>. <p>For parallel stream pipelines, the action may be called at whatever time and in whatever thread the element is made available by the upstream operation. If the action modifies shared state, it is responsible for providing the required synchronization.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "action",
+            "doc": "a <a href=\"package-summary.html#NonInterference\"> non-interfering</a> action to perform on the elements as they are consumed from the stream"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4271,12 +4778,22 @@
         "signature": "public abstract Optional<T> reduce(java.util.function.BinaryOperator<T>)",
         "returns_type": "Optional<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns an Optional describing the reduced value, if any. This is equivalent to: <pre>boolean foundAny = false; T result = null; for (T element : this stream) { if (!foundAny) { foundAny = true; result = element; else result = accumulator.apply(result, element); } return foundAny ? Optional.of(result) : Optional.empty(); }</pre> but is not constrained to execute sequentially. <p>The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "an Optional describing the result of the reduction",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the result of the reduction is null"
+          }
+        ],
         "abstract": true
       },
       "reduce-T-BinaryOperator": {
@@ -4287,11 +4804,20 @@
         "signature": "public abstract T reduce(T, java.util.function.BinaryOperator<T>)",
         "returns_type": "T",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using the provided identity value and an <a href=\"package-summary.html#Associativity\">associative</a> accumulation function, and returns the reduced value. This is equivalent to: <pre>T result = identity; for (T element : this stream) result = accumulator.apply(result, element) return result; </pre> but is not constrained to execute sequentially. <p>The identity value must be an identity for the accumulator function. This means that for all t, accumulator.apply(identity, t) is equal to t. The accumulator function must be an <a href=\"package-summary.html#Associativity\">associative</a> function. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "identity",
+            "doc": "the identity value for the accumulating function"
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -4303,11 +4829,28 @@
         "signature": "public abstract U reduce(U, java.util.function.BiFunction<U, ? super T, U>, java.util.function.BinaryOperator<U>)",
         "returns_type": "U",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Performs a <a href=\"package-summary.html#Reduction\">reduction</a> on the elements of this stream, using the provided identity, accumulation and combining functions. This is equivalent to: <pre>U result = identity; for (T element : this stream) result = accumulator.apply(result, element) return result; </pre> but is not constrained to execute sequentially. <p>The identity value must be an identity for the combiner function. This means that for all u, combiner(identity, u) is equal to u. Additionally, the combiner function must be compatible with the accumulator function; for all u and t, the following must hold: <pre>combiner.apply(u, accumulator.apply(identity, t)) == accumulator.apply(u, t) </pre> <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "<U>",
+            "doc": "The type of the result"
+          },
+          {
+            "name": "identity",
+            "doc": "the identity value for the combiner function"
+          },
+          {
+            "name": "accumulator",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for incorporating an additional element into a result"
+          },
+          {
+            "name": "combiner",
+            "doc": "an <a href=\"package-summary.html#Associativity\">associative</a>, <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> function for combining two values, which must be compatible with the accumulator function"
+          }
+        ],
+        "returns": "the result of the reduction",
         "throws": [],
         "abstract": true
       },
@@ -4319,12 +4862,22 @@
         "signature": "public abstract Stream<T> skip(long)",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the remaining elements of this stream after discarding the first n elements of the stream. If this stream contains fewer than n elements then an empty stream will be returned. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "n",
+            "doc": "the number of leading elements to skip"
+          }
+        ],
+        "returns": "the new stream",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if n is negative"
+          }
+        ],
         "abstract": true
       },
       "sorted": {
@@ -4335,11 +4888,11 @@
         "signature": "public abstract Stream<T> sorted()",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, sorted according to natural order. If the elements of this stream are not Comparable, a java.lang.ClassCastException may be thrown when the terminal operation is executed. <p>For ordered streams, the sort is stable. For unordered streams, no stability guarantees are made. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4351,11 +4904,16 @@
         "signature": "public abstract Stream<T> sorted(java.util.Comparator<? super T>)",
         "returns_type": "Stream<T>",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns a stream consisting of the elements of this stream, sorted according to the provided Comparator. <p>For ordered streams, the sort is stable. For unordered streams, no stability guarantees are made. <p>This is a <a href=\"package-summary.html#StreamOps\">stateful intermediate operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
+        "param_docs": [
+          {
+            "name": "comparator",
+            "doc": "a <a href=\"package-summary.html#NonInterference\">non-interfering</a>, <a href=\"package-summary.html#Statelessness\">stateless</a> Comparator to be used to compare stream elements"
+          }
+        ],
+        "returns": "the new stream",
         "throws": [],
         "abstract": true
       },
@@ -4367,11 +4925,11 @@
         "signature": "public abstract Object[] toArray()",
         "returns_type": "Object[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an array containing the elements of this stream. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
         "param_docs": [],
-        "returns": null,
+        "returns": "an array containing the elements of this stream",
         "throws": [],
         "abstract": true
       },
@@ -4383,12 +4941,26 @@
         "signature": "public abstract A[] toArray(java.util.function.IntFunction<A[]>)",
         "returns_type": "A[]",
         "static": false,
-        "summary_en": "",
+        "summary_en": "Returns an array containing the elements of this stream, using the provided generator function to allocate the returned array, as well as any additional arrays that might be required for a partitioned execution or for resizing. <p>This is a <a href=\"package-summary.html#StreamOps\">terminal operation</a>.",
         "since": "1.8",
         "since_inherited": true,
-        "param_docs": [],
-        "returns": null,
-        "throws": [],
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "the element type of the resulting array"
+          },
+          {
+            "name": "generator",
+            "doc": "a function which produces a new array of the desired type and the provided length"
+          }
+        ],
+        "returns": "an array containing the elements in this stream",
+        "throws": [
+          {
+            "type": "ArrayStoreException",
+            "doc": "if the runtime type of the array returned from the array generator is not a supertype of the runtime type of every element in this stream"
+          }
+        ],
         "abstract": true
       },
       "Builder-nested": {

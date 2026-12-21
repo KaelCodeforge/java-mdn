@@ -11,7 +11,7 @@ public String getMessage()
 
 ## 描述
 
-返回此异常的详细消息：不合法的宽度值的十进制字符串。
+返回此 throwable 的详细消息字符串（按 `Throwable` 的通用约定，该值可能为 `null`）。本类覆写为返回不合法的宽度值的十进制字符串。
 
 实现等价于 `Integer.toString(w)`，其中 `w` 是构造时传入并由 `getWidth()` 返回的宽度值。
 

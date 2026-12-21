@@ -13,11 +13,13 @@ public String getMessage()
 
 返回此异常的详细消息：把非法的标志集合按 `Flags = '<标志>'` 的格式拼成一个字符串。
 
+官方 javadoc（继承自 `Throwable`）的通用约定是：返回此 throwable 的详细消息字符串；对应 `@return` 为「此 `Throwable` 实例的详细消息字符串」，并且**可能为 `null`**。本类重写了该方法，始终返回非 `null` 的详细消息。
+
 实现等价于 `"Flags = '" + flags + "'"`，其中 `flags` 是构造时传入并由 `getFlags()` 返回的字符串。
 
 ## 返回值
 
-返回非 `null` 的 `String`，格式为 `Flags = '<标志>'`，标志两侧各有一个单引号。每次调用都会重新拼接消息；它只用于展示，不包含堆栈信息。
+返回非 `null` 的 `String`，格式为 `Flags = '<标志>'`，标志两侧各有一个单引号（`Throwable.getMessage()` 的通用约定是返回值可能为 `null`，本类的重写实现不会返回 `null`）。每次调用都会重新拼接消息；它只用于展示，不包含堆栈信息。
 
 ## 示例
 

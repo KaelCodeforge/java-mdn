@@ -16,6 +16,8 @@ public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Com
 
 `Arrays` 的 **`binarySearch`** 在**已排序**的数组上做二分查找：找到就返回下标，找不到就返回一个**负数**，用它可以同时算出「应该插在哪儿」。
 
+调用前数组必须按其元素的顺序排成升序：自然顺序版要像先调用对应的 `sort` 方法（如 `sort(Object[])`）那样排好序，`Comparator` 版要按指定比较器排好序；如果数组没有排序，结果是未定义的。如果数组（或区间）包含彼此不可比较的元素（例如字符串和整数），就无法按其元素的自然顺序排序，结果同样是未定义的。
+
 共 18 个重载：7 个基本类型 + `Object[]` 的「全数组版 / 区间版」，泛型 `Comparator` 版 2 个，都是 18 个签名里的一员。
 
 为什么不用 `-1` 表示找不到？因为 `-1` 会和「找到了，下标是 -1」混淆——下标本来非负，用 `-1` 就浪费了负数区间的信息。
@@ -43,7 +45,7 @@ public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Com
 
 ## 返回值
 
-找到时返回该元素的下标（`int`，非负）；找不到时返回 `-(插入点) - 1`。这里的**插入点**是"第一个大于 `key` 的元素的下标"，如果所有元素都小于 `key`，插入点就是 `a.length`。返回值满足：
+找到时返回该元素的下标（`int`，非负）；找不到时返回 `-(插入点) - 1`。这里的**插入点**是"第一个大于 `key` 的元素的下标"，如果所有元素都小于 `key`，插入点就是 `a.length`。对区间重载而言，插入点是区间内第一个大于 `key` 的元素的下标；如果区间内所有元素都小于 `key`，插入点就是 `toIndex`。返回值满足：
 
 > 返回值 `>= 0` 当且仅当找到了。
 
@@ -54,6 +56,14 @@ public static int binarySearch(T[] array, int fromIndex, int toIndex, T key, Com
 | `>= 0` | 找到，`a[返回值] == key` | —— |
 | `-1` | 没找到，插入点是 0（比所有元素都小） | `-(-1) - 1 = 0` |
 | `-n` | 没找到，插入点是 `n - 1` | `-(-n) - 1 = n - 1` |
+
+## 异常
+
+| 情况 | 抛出的异常 |
+|---|---|
+| 查找键与数组中的元素不可比较（自然顺序版）；或数组包含用指定比较器彼此不可比较的元素，或查找键用该比较器不能与数组元素比较（`Comparator` 版） | `ClassCastException` |
+| 区间重载中 `fromIndex > toIndex` | `IllegalArgumentException` |
+| 区间重载中 `fromIndex < 0` 或 `toIndex > a.length` | `ArrayIndexOutOfBoundsException` |
 
 ## 示例
 

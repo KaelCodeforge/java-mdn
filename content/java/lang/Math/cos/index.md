@@ -13,6 +13,10 @@ public static double cos(double value)
 
 返回角度的三角余弦值，角度以弧度为单位。
 
+特殊情况：如果参数是 `NaN` 或无穷大，则结果为 `NaN`。
+
+计算结果的误差必须在精确结果的 1 ulp 以内，并且结果必须满足半单调性（semi-monotonic）。
+
 ## 参数
 
 <dl class="api-list">

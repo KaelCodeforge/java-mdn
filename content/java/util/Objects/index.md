@@ -9,6 +9,8 @@ compat: java.util.Objects
 
 ## 描述
 
+官方说明：本类由一组用于操作对象的 `static` 工具方法组成。这些工具包括计算对象的哈希码、返回对象的字符串表示以及比较两个对象时使用的 **null 安全**（null-safe）或 **容忍 null**（null-tolerant）的方法。
+
 `Object` 上的 `equals`、`hashCode`、`toString` 都是**实例方法**，调用前必须先有对象——而这恰恰是 `null` 做不到的事。`Objects` 把它们改写成静态方法、把两端都当参数传进来，于是"任意一边是 `null`"从崩溃变成了可定义的合法输入。
 
 ```java

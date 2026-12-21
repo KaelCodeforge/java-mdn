@@ -15,6 +15,14 @@ compat: java.util.Arrays
 public class Arrays
 ```
 
+按官方 javadoc：本类包含用于操作数组（例如排序和查找）的各种方法。本类还包含一个静态工厂，允许把数组当作列表来查看（即 `asList`）。
+
+除非另有说明，本类中的方法在指定的数组引用为 `null` 时都会抛出 `NullPointerException`。
+
+本类中各方法的文档包含对*实现*的简要描述。这些描述应被视为*实现说明*（implementation notes），而不是*规范*（specification）的一部分。实现者可以自由改用其他算法，只要遵守规范本身即可。（例如，`sort(Object[])` 使用的算法不必是归并排序，但它必须是*稳定的*。）
+
+本类是 Java Collections Framework 的成员。
+
 按用途分成五组：
 
 - **排序与查找**：{{Jref java.util.Arrays#sort}} 就地升序排序（基本类型用双轴快排，对象用稳定的归并排序），{{Jref java.util.Arrays#parallelSort}} 是它的多核版本；{{Jref java.util.Arrays#binarySearch}} 在**已排序**的数组上二分查找，找不到时返回的不是 -1 而是负的插入点。

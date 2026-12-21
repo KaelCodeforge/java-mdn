@@ -11,7 +11,7 @@ public Iterator<E> descendingIterator()
 
 ## 描述
 
-`ArrayDeque` 的 **`descendingIterator`** 返回一个按**逆序**（从队尾到队头）遍历队列元素的迭代器；正向遍历用 `iterator`。
+`ArrayDeque` 的 **`descendingIterator`** 返回一个按**逆序**（reverse sequential order，从队尾到队头）遍历队列元素的迭代器；正向遍历用 `iterator`。
 
 迭代器返回的元素顺序正好与正向迭代器相反：第一次 `next()` 得到队尾元素，最后一次得到队头元素。它不复制元素，也不改变队列本身；在迭代期间通过迭代器之外的任何方式修改队列，迭代器会快速失败（`ConcurrentModificationException`），这种快速失败只用于发现 bug，不能依赖它保证正确性。
 

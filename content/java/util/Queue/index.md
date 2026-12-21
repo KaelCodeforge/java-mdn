@@ -49,6 +49,8 @@ public interface Queue<E> extends java.util.Collection<E>
 
 `<E>`：本集合中保存的元素类型。
 
+本接口是 Java Collections Framework 的成员。
+
 ### 选择实现
 
 需要普通队列时可以用 `LinkedList` 或 `ArrayDeque`；需要按优先级出队时用 `PriorityQueue`；需要阻塞或并发队列时用 `BlockingQueue` 的实现。有界队列在满时属于正常情况的场景，应优先使用 `offer` 而不是 `add`。

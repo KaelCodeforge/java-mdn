@@ -23,7 +23,7 @@ Set<String> s = Collections.synchronizedSet(new HashSet<String>());
 
 需要注意，迭代器的 fail-fast 行为无法被保证：一般而言，在存在非同步并发修改时不可能做出任何硬性保证。fail-fast 迭代器只是尽最大努力抛出 `ConcurrentModificationException`。因此，写依赖这个异常来保证程序正确性的代码是错的：fail-fast 行为只应该用来检测 bug。
 
-本类是 Java 集合框架的成员。
+本类是 Java 集合框架的成员。类型参数 `E` 表示本集合维护的元素类型。
 
 ## 语法
 

@@ -13,7 +13,7 @@ public class NoClassDefFoundError extends LinkageError
 
 ## 描述
 
-当 Java 虚拟机或 `ClassLoader` 实例尝试加载某个类的定义（作为普通方法调用的一部分，或作为使用 `new` 表达式创建实例的一部分），却找不到该类的定义时，抛出 `NoClassDefFoundError`。当前正在执行的类编译时，这个被查找的类定义是存在的；但到了运行时，这个定义已经找不到了。
+官方 javadoc 的定义是：如果 Java 虚拟机或 `ClassLoader` 实例尝试加载某个类的定义——作为普通方法调用的一部分，或作为使用 `new` 表达式创建新实例的一部分——却找不到该类的定义，就抛出 `NoClassDefFoundError`。官方还强调了时间上的对比：被查找的类定义在当前正在执行的类被编译时是存在的，但现在已经无法找到。
 
 **两种常见触发方式。** 一是运行时类路径上确实缺少这个类：编译时依赖的 jar 没有打进运行环境，或者打包时漏掉了某个类。二是**类初始化失败留下的结果**：某个类的静态初始化器或静态变量初始化表达式抛出了异常，第一次访问时 JVM 抛出 `ExceptionInInitializerError` 并把这个类标记为初始化失败；之后再次访问同一个类时，不会重试初始化，而是直接抛出 `NoClassDefFoundError`。
 

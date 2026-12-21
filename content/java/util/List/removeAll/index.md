@@ -11,7 +11,7 @@ public abstract boolean removeAll(java.util.Collection<?> collection)
 
 ## 描述
 
-`List` 的 **`removeAll(Collection<?>)`** 删除当前列表中所有出现在指定集合里的元素。
+`List` 的 **`removeAll(Collection<?>)`** 删除当前列表中所有出现在指定集合里的元素（可选操作）。调用返回后，此列表与指定集合不再有共同元素。
 
 ## 参数
 

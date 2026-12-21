@@ -9,7 +9,7 @@ compat: java.util.ResourceBundle
 
 ## 描述
 
-当程序需要某个与区域相关的资源（例如一个 `String`）时，可以从适合当前用户区域的资源包中加载它。这样写出的程序代码在很大程度上与用户区域无关，把几乎所有区域相关的信息都隔离进资源包。这样一来，程序可以：
+资源包（resource bundle）包含与区域相关的对象。当程序需要某个与区域相关的资源（例如一个 `String`）时，可以从适合当前用户区域的资源包中加载它。这样写出的程序代码在很大程度上与用户区域无关，把大多数（即便不是全部）区域相关的信息隔离进资源包。这样一来，程序可以：
 
 - 轻松本地化或翻译成不同语言；
 - 同时处理多个区域；
@@ -43,6 +43,8 @@ public class MyResources extends ListResourceBundle {
     }
 }
 ```
+
+上面示例里的键是 `"OkKey"` 和 `"CancelKey"`；示例中的值恰好也是 `String`（`"OK"` 与 `"Cancel"`），但它们不必是字符串，值可以是任意类型的对象。
 
 取对象时使用对应的 getter：两个值都是字符串时用 {{Jref java.util.ResourceBundle#getString}}，文本数组用 {{Jref java.util.ResourceBundle#getStringArray}}，其他类型用通用的 {{Jref java.util.ResourceBundle#getObject}} 再自行强制转换：
 

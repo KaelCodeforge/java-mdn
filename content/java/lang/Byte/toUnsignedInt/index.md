@@ -11,7 +11,7 @@ public static int toUnsignedInt(byte value)
 
 ## 描述
 
-`Byte` 的静态方法 **`toUnsignedInt(byte)`** 把参数按无符号数解释并转换成 `int`。
+`Byte` 的静态方法 **`toUnsignedInt(byte)`** 通过无符号转换把参数转换成 `int`：结果 `int` 的高 24 位全部为零，低 8 位等于 `byte` 参数的位。因此，零和正数 `byte` 值映射为数值相等的 `int` 值，负数 `byte` 值则映射为输入值加上 2<sup>8</sup> 后的 `int` 值。
 
 ## 参数
 
