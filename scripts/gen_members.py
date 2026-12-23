@@ -269,12 +269,13 @@ def page(cls, simple, a, kind, slugs, mem, zh, fams):
     intro = hint or structural_sentence(head, kind, slugs, mem, simple)
     body = ['---', f'title: {title}', f'compat: {cls}#{a}', 'generated: true', '---\n']
     body.append(f'# {title}\n')
+    body.append(signature_block(cls, slugs, mem) + '\n')
+    body.append('## 描述\n')
     if hint:
         body.append(hint + '\n')
         body.append(structural_sentence(head, kind, slugs, mem, simple) + '\n')
     else:
         body.append(intro + '\n')
-    body.append(signature_block(cls, slugs, mem) + '\n')
     en = [clean(mem[s].get('summary_en') or '') for s in slugs]
     en = [x for x in en if x]
     if en:

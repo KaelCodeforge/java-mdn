@@ -44,9 +44,14 @@ JDK8_HOME = '/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home'
 def jdk_homes():
     """本机所有 JDK，按版本升序"""
     found = []
-    for pattern in ('/Library/Java/JavaVirtualMachines/*/Contents/Home', '/usr/lib/jvm/*',
-                    '/opt/homebrew/opt/openjdk@*', '/opt/homebrew/opt/openjdk'):
-        for p in sorted(Path('/').glob(pattern.lstrip('/'))):
+    for root, pattern in [(Path('/'), 'Library/Java/JavaVirtualMachines/*/Contents/Home'),
+                          (Path('/'), 'usr/lib/jvm/*'),
+                          (Path('/'), 'opt/homebrew/opt/openjdk@*'),
+                          (Path('/'), 'opt/homebrew/opt/openjdk'),
+                          (Path.home(), '.jdks/**/Contents/Home'),
+                          (Path.home(), '.jdks/*'),
+                          (Path.home(), '.sdkman/candidates/java/*')]:
+        for p in sorted(root.glob(pattern)):
             home = p
             if (p / 'libexec' / 'openjdk.jdk' / 'Contents' / 'Home').exists():
                 home = p / 'libexec' / 'openjdk.jdk' / 'Contents' / 'Home'

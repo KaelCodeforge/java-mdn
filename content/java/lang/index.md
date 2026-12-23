@@ -10,7 +10,7 @@ title: java.lang
 
 `String s = "abc";`、`System.out.println(...)`、`Math.abs(-7)` 这些不写 import 就能编译，原因就在这里。这些类型都属于 `java.base` 模块，任何 Java 程序都隐式依赖它。
 
-本页列出**直接位于 `java.lang` 下的全部公开类型**，一共 107 个。每个类型名都链到自己的类页，页面骨架一致——不做「挑几个代表」式的介绍。
+本页列出**直接位于 `java.lang` 下的全部公开类型**，一共 109 个。每个类型名都链到自己的类页，页面骨架一致——不做「挑几个代表」式的介绍。
 
 范围说明：`java.lang.annotation`、`java.lang.reflect`、`java.lang.invoke`、`java.lang.ref`、`java.lang.management`、`java.lang.constant`、`java.lang.foreign`、`java.lang.runtime` 都是 `java.lang` 的**子包**，各算一个包，不在本页范围内。
 
@@ -83,6 +83,8 @@ title: java.lang
 | [`Module`](./Module/index.md) | 模块本身：名称、依赖、导出的包 |
 | [`ModuleLayer`](./ModuleLayer/index.md) | 模块层，多个模块的配置与加载边界 |
 | [`ScopedValue`](./ScopedValue/index.md) | 作用域内的不可变值，用来替代 `ThreadLocal`（21–24 为预览） |
+| [`StableValue`](./StableValue/index.md) | 至多设置一次的稳定值容器，可安全地在多线程间共享（预览 API） |
+| [`IO`](./IO/index.md) | 面向行的标准输入输出静态工具：`print`、`println`、`readln` |
 | [`Compiler`](./Compiler/index.md) | 早期预留的 JIT 钩子，一直没有实现，已废弃 |
 
 ### 接口与标记：语言特性靠它们落地
@@ -184,7 +186,7 @@ title: java.lang
 
 ## 本包已收录
 
-- **107 个类型全部有页面**，菜单结构一致：概述 + 字段 / 构造函数 / 实例方法 / 嵌套类型
+- **109 个类型全部有页面**，菜单结构一致：概述 + 字段 / 构造函数 / 实例方法 / 嵌套类型
 - 每个类页都带成员一览与版本兼容表；每个成员页都有中文定义、签名、参数 / 返回值、真实 doctest 示例与版本兼容性
 - 类型覆盖 `String`、包装类、`Math` / `StrictMath`、线程与运行时、异常体系，以及 `Module`、`Record`、`ScopedValue` 等较新的类型
 
@@ -223,4 +225,4 @@ System.out.println(new java.util.ArrayList<String>());
 ## 参见
 
 - {{Jref java.lang.String#length}} —— 本包最常用的类：`String`
-- 本包 107 个类型都有页面；[`java.util`](../util/index.md) —— 工具包，105 个类型也都已收录
+- 本包 109 个类型都有页面；[`java.util`](../util/index.md) —— 工具包，109 个类型也都已收录

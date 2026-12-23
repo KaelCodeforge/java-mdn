@@ -1,0 +1,21 @@
+{
+  "java.lang.IO": "面向行的标准输入输出静态工具：从 System.in 读一行、向 System.out 打印",
+  "java.lang.IO#print": "把对象的字符串表示打印到标准输出，不换行",
+  "java.lang.IO#println": "向标准输出写一个换行符，或打印对象的字符串表示后换行",
+  "java.lang.IO#readln": "从标准输入读一行文本；带提示的重载先打印提示再读",
+  "java.lang.StableValue": "至多设置一次的稳定值容器：设置后内容不再变化，可安全地在多线程间共享",
+  "java.lang.StableValue#equals": "仅当与本对象是同一个实例时为 true",
+  "java.lang.StableValue#function": "创建按允许输入集合缓存结果的稳定函数",
+  "java.lang.StableValue#hashCode": "返回本对象的哈希码",
+  "java.lang.StableValue#intFunction": "创建按允许 int 输入缓存结果的稳定 IntFunction",
+  "java.lang.StableValue#isSet": "内容是否已经设置",
+  "java.lang.StableValue#list": "创建给定大小、元素延迟计算的不可变列表",
+  "java.lang.StableValue#map": "创建键已确定、值延迟计算的不可变映射",
+  "java.lang.StableValue#of": "创建未设置内容的稳定值，或创建时直接给出内容",
+  "java.lang.StableValue#orElse": "返回内容，未设置则返回给定的替代值",
+  "java.lang.StableValue#orElseSet": "返回内容；未设置时先用给定的 Supplier 计算并设置",
+  "java.lang.StableValue#orElseThrow": "返回内容，未设置则抛 NoSuchElementException",
+  "java.lang.StableValue#setOrThrow": "设置内容，已设置过则抛 IllegalStateException",
+  "java.lang.StableValue#supplier": "创建首次调用后缓存结果的稳定 Supplier",
+  "java.lang.StableValue#trySet": "尝试设置内容，已设置过则返回 false"
+}

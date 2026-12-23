@@ -4,7 +4,7 @@ MDN 风格的中文 Java 标准库 **API 参考站**，纯静态，部署在 Git
 
 **定位是权威的标准库 API 参考，不是语言语法教程。** 版本基线是 **JDK 25 LTS**：每个成员逐版本列出 1.0–25 的可用性；类型宇宙以 `scripts/scope.py` 对真实 JDK 25 的盘点为准（`data/scope.json`），首页的 `{{Scope}}` 覆盖进度与它同源，CI 校验两者一致。已写完的页面以 JDK 8 的公开 API 为底，JDK 9 之后新增的类型与成员按包逐步补齐。
 
-已完成的四个包：`java.lang`（107 个类型）、`java.util`（105 个）、`java.util.function`（43 个）与 `java.util.stream`（8 个），共 263 个类型 / 3493 个成员，全部页面均已写完并有真实 doctest：**每个 API 成员一页**，同名重载共用一页。`java.lang` 的清单维护在 `content/java/lang/index.md`（JDK 8 基线 97 个 + JDK 9 之后新增 10 个：`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`）。
+已完成的四个包：`java.lang`（109 个类型）、`java.util`（109 个）、`java.util.function`（43 个）与 `java.util.stream`（10 个），共 271 个类型 / 3594 个成员，覆盖 JDK 25 基线里这四个包的全部公开类型（0 缺口）。**每个 API 成员一页**，同名重载共用一页：手写成员页都有真实 doctest；`scripts/gen_members.py` 批量补上的成员页标了 `generated: true` 与 `<!-- 示例待补 -->`，示例等后续补写。`java.lang` 的清单维护在 `content/java/lang/index.md`（JDK 8 基线 97 个 + JDK 9 之后新增 12 个：`Module`、`ModuleLayer`、`LayerInstantiationException`、`ProcessHandle`、`StackWalker`、`IllegalCallerException`、`WrongThreadException`、`Record`、`MatchException`、`ScopedValue`、`IO`、`StableValue`）；`java.util` 补了 `HexFormat` 与 `SequencedCollection` / `SequencedMap` / `SequencedSet`，`java.util.stream` 补了 `Gatherer` / `Gatherers`。
 
 站点权威性相关的约定：
 
@@ -28,7 +28,7 @@ npm run compat       # data/km-members.json + data/members-jdk12plus.json -> dat
 npm run pages        # 给 data/lang-types.json 里还没有页面的类型补骨架页（不覆盖已写好的）
 npm run doctest      # 用真实 JDK 编译运行 examples/**.java，输出注入 content/**.md
 npm run flaws        # 质量检查：类页 / 成员页门槛、孤儿页、反射互校，产出 flaws.json
-npm run scope        # 用 JDK 25 盘点 java.* 包的公开类型，生成 data/scope.json（需 JAVA25_HOME）
+npm run scope        # 用 JDK 25 盘点 java.* 包的公开类型，生成 data/scope.json（JAVA25_HOME，或装在 ~/.jdks/ 等标准位置）
 npm run verify       # flaws + doctest --check + build，提交前跑这个
 npm run build        # 产出 .vitepress/dist
 ```
@@ -75,7 +75,7 @@ unzip -p "$JAVA8_HOME/src.zip" java/lang/Comparable.java | sed -n '/^\/\*\*/,/^p
 
 **面包屑就是目录层级，一级目录一格**：`参考 / java / lang / String / charAt`，对应 `/`、`/java/`、`/java/lang/`、`/java/lang/String/`、`/java/lang/String/charAt/` 五个真实页面，最后一项是当前页。宏按 `content/` 的相对路径逐段生成，**父级目录下有 `index.md` 才做成链接**，没有就退化成纯文本，不会点出 404。
 
-**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`、`/java/util/`）列这个包的类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。首页本身就是入口，**不给菜单**（VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染）；`/java/` 包索引页的左栏由 `packageDomains()` 直接从页面「## 包清单」的表格里抽：**每个三级小节（功能域）一组，组里是这个域的包**，包名掐掉 `java.` 前缀（「IO 与文件」下面是 `io`、`nio`、`nio.file`…）；表格第一列已经有页面链接的包做成链接，还没写页面的只显示名字，样式里把这类非链接项压暗一档（`.VPSidebarItem.level-1:not(.is-link)`）。「描述」「参见」这类收尾小节不进菜单。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（107 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
+**左栏是「当前这一层的目录」，不是全站树**：`.vitepress/config.ts` 按路径给每页生成自己的目录——包页（`/java/lang/`、`/java/util/`）列这个包的类型（按 类 / 接口 / 注解 分组），类页与它下面的成员页（`/java/lang/String/`、`/java/lang/String/charAt/`）共用同一份「概述 + 成员分组」，跨类跳转走面包屑。首页本身就是入口，**不给菜单**（VitePress 的 `sidebar` 是一张路径前缀表，没有匹配项就什么都不渲染）；`/java/` 包索引页的左栏由 `packageDomains()` 直接从页面「## 包清单」的表格里抽：**每个三级小节（功能域）一组，组里是这个域的包**，包名掐掉 `java.` 前缀（「IO 与文件」下面是 `io`、`nio`、`nio.file`…）；表格第一列已经有页面链接的包做成链接，还没写页面的只显示名字，样式里把这类非链接项压暗一档（`.VPSidebarItem.level-1:not(.is-link)`）。「描述」「参见」这类收尾小节不进菜单。成员页已经写了的逐个列出（链接到各自的页）**且分组默认展开**，当前页在左栏里高亮；一个都没写的分组降级成带计数的锚点（如 `实例方法（43）` → `#api-methods`），跳到类页的「成员一览」。包页的类型分组则默认折叠（109 个类型展开太长）。加新包时只需在 `sidebar` 里再加一行 `packageDirectory('java.util')`。**显示名只有一处定义**：`.vitepress/lib/compat.ts` 导出 `label()` / `groupsOf()` / `hasPage()` / `memberUrl()` / `KIND_GROUPS`，左栏（config.ts）与页内宏（macros.ts）共用同一套函数——同一个成员在两边不可能出现「左栏叫 A、页内叫 B」的漂移。
 
 **重载合并**：同名重载共用一个成员页（标题是 `indexOf()`，目录 `indexOf`），构造器全部归到 `constructors`。`scripts/gen_compat.py` 的 `merge_overloads()` 对同名且有多个重载的成员**自动**生成 `page` / `pageTitle` / `pageSummary`，**人工词条与反射生成的成员走同一套规则**——骨架页里 `toString` / `toString-int` / `toString-int-int` 也是同一个目录 `toString`，写一页就覆盖三个重载。`anchorOf()` 优先取 `page`——所以 `{{Members}}`、`{{Jref}}`、左栏三者链到同一个页面，一个方法名只占一条。要逐行看每个重载的版本，用类页底部的 `{{MemberCompat}}`。
 
@@ -155,7 +155,7 @@ System.out.println("strip -> [" + s.strip() + "]");
 ```
 content/               文档源码（VitePress srcDir）
   java/index.md        java 包的索引页：java.* 的 63 个包分组列全
-  java/lang/index.md   包概述页：java.lang 里有什么（107 个类型全量）
+  java/lang/index.md   包概述页：java.lang 里有什么（109 个类型全量）
   java/lang/String/    String 类页 index.md：概述 + 成员一览 + 版本兼容表
   java/lang/String/charAt/  成员页：一个成员一页（共 57 页，重载合并）
   java/lang/Object/    Object 类页：12 个成员（含 protected 的 clone / finalize）
@@ -171,10 +171,13 @@ data/
   function-members.json java.util.function 43 个函数式接口（同上）
   stream-members.json  java.util.stream 8 个类型（同上）
   lang-members.json    java.lang JDK 8 的 97 个类型 / 1307 个成员族的结构 + javadoc 事实（gen_pkg.py）；
-  lang-later-members.json  JDK 9+ 的 10 个 java.lang 类型（gen_lang_later.py）；
+  lang-later-members.json  JDK 9+ 的 12 个 java.lang 类型（gen_later.py）；
+  util-later-members.json  JDK 9+ 的 4 个 java.util 类型（HexFormat、Sequenced*，gen_later.py）；
+  stream-later-members.json JDK 9+ 的 2 个 java.util.stream 类型（Gatherer、Gatherers，gen_later.py）；
                        String / Object / Integer / Comparable 仍走上面的人工词条，不覆盖
-  util-zh.json         类与成员的中文说明："全限定类名" / "全限定类名#方法名" -> 一句话（人手写，可缺）
-  compat.json          生成的版本兼容数据（BCD 对应物，263 类 / 3493 成员）
+  util-zh.json         类与成员的中文说明："全限定类名" / "全限定类名#方法名" -> 一句话（人手写，可缺）；
+                       lang-zh.json / stream-zh.json 同格式，分别补 java.lang 与 java.util.stream
+  compat.json          生成的版本兼容数据（BCD 对应物，271 类 / 3594 成员）
 examples/              可编译运行的示例源码
 scripts/
   java/DumpLang.java   JDK 反射导出器：类型声明 + 公开成员 + visible（含继承 default 方法的可用性清单）

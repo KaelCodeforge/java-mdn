@@ -23,8 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import javadoc  # noqa: E402
 
-DATA_FILES = ('lang-members', 'util-members', 'function-members',
-              'stream-members', 'lang-later-members')
+DATA_FILES = tuple(sorted(p.stem for p in (ROOT / 'data').glob('*-members.json')))
 
 _SOURCE_HOMES = None
 

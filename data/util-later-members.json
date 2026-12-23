@@ -1,0 +1,1249 @@
+{
+  "java.util.HexFormat": {
+    "simple": "HexFormat",
+    "kind": "class",
+    "declaration": "public final class HexFormat",
+    "since": "17",
+    "java8": false,
+    "summary_en": "HexFormat converts between bytes and chars and hex-encoded strings which may include additional formatting markup such as prefixes, suffixes, and delimiters. <p> There are two factories of HexFormat with preset parameters #of() and ofDelimiter(delimiter). For other parameter combinations the withXXX methods return copies of HexFormat modified #withPrefix(String), #withSuffix(String), #withDelimiter(String) or choice of #withUpperCase() or #withLowerCase() parameters. <p> For primitive to hexadecimal string conversions the toHexDigits methods include #toHexDigits(byte), #toHexDigits(int), and #toHexDigits(long), etc. The default is to use lowercase characters \"0-9\",\"a-f\". For conversions producing uppercase hexadecimal the characters are \"0-9\",\"A-F\". Only the HexFormat.isUpperCase() parameter is considered; the delimiter, prefix and suffix are not used. <p> For hexadecimal string to primitive conversions the fromHexDigits methods include fromHexDigits(string), fromHexDigitsToLong(string), and fromHexDigit(int) converts a single character or codepoint. For conversions from hexadecimal characters the digits and uppercase and lowercase characters in \"0-9\", \"a-f\", and \"A-F\" are converted to corresponding values 0-15. The delimiter, prefix, suffix, and uppercase parameters are not used. <p> For byte array to formatted hexadecimal string conversions the formatHex methods include formatHex(byte[]) and byte[]). The formatted output is a string or is appended to an Appendable such as StringBuilder or java.io.PrintStream. Each byte value is formatted as the prefix, two hexadecimal characters from the uppercase or lowercase digits, and the suffix. A delimiter follows each formatted value, except the last. For conversions producing uppercase hexadecimal strings use #withUpperCase(). <p> For formatted hexadecimal string to byte array conversions the parseHex methods include parseHex(CharSequence) and length). Each byte value is parsed from the prefix, two case insensitive hexadecimal characters, and the suffix. A delimiter follows each formatted value, except the last.",
+    "members": {
+      "delimiter": {
+        "kind": "method",
+        "name": "delimiter",
+        "slug": "delimiter",
+        "params": "",
+        "signature": "public String delimiter()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the delimiter between hexadecimal values in formatted hexadecimal strings.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the delimiter, non-null, may be empty \"\"",
+        "throws": []
+      },
+      "equals": {
+        "kind": "method",
+        "name": "equals",
+        "slug": "equals",
+        "params": "Object",
+        "signature": "public boolean equals(Object)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if the other object is a HexFormat with the same parameters.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "o",
+            "doc": "an object, may be null"
+          }
+        ],
+        "returns": "true if the other object is a HexFormat and the parameters uppercase, delimiter, prefix, and suffix are equal; otherwise false",
+        "throws": [],
+        "declared_in": "java.lang.Object"
+      },
+      "formatHex-byte": {
+        "kind": "method",
+        "name": "formatHex",
+        "slug": "formatHex-byte",
+        "params": "byte[]",
+        "signature": "public String formatHex(byte[])",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns a hexadecimal string formatted from a byte array. Each byte value is formatted as the prefix, two hexadecimal characters from uppercase or lowercase digits, and the suffix. A delimiter follows each formatted value, except the last. The behavior is equivalent to bytes.length)).",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "bytes",
+            "doc": "a non-null array of bytes"
+          }
+        ],
+        "returns": "a string hexadecimal formatting of the byte array",
+        "throws": []
+      },
+      "formatHex-T-byte": {
+        "kind": "method",
+        "name": "formatHex",
+        "slug": "formatHex-T-byte",
+        "params": "A, byte[]",
+        "signature": "public A formatHex(A, byte[])",
+        "returns_type": "A",
+        "static": false,
+        "summary_en": "Appends formatted hexadecimal strings from a byte array to the Appendable. Each byte value is formatted as the prefix, two hexadecimal characters from uppercase or lowercase digits, and the suffix. A delimiter follows each formatted value, except the last. The formatted hexadecimal strings are appended in zero or more calls to the Appendable methods.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "The type of Appendable"
+          },
+          {
+            "name": "out",
+            "doc": "an Appendable, non-null"
+          },
+          {
+            "name": "bytes",
+            "doc": "a byte array"
+          }
+        ],
+        "returns": "the Appendable",
+        "throws": [
+          {
+            "type": "UncheckedIOException",
+            "doc": "if an I/O exception occurs appending to the output"
+          }
+        ]
+      },
+      "formatHex-byte-int-int": {
+        "kind": "method",
+        "name": "formatHex",
+        "slug": "formatHex-byte-int-int",
+        "params": "byte[], int, int",
+        "signature": "public String formatHex(byte[], int, int)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns a hexadecimal string formatted from a byte array range. Each byte value is formatted as the prefix, two hexadecimal characters from uppercase or lowercase digits, and the suffix. A delimiter follows each formatted value, except the last.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "bytes",
+            "doc": "a non-null array of bytes"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive"
+          }
+        ],
+        "returns": "a string hexadecimal formatting each byte of the array range",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the array range is out of bounds"
+          }
+        ]
+      },
+      "formatHex-T-byte-int-int": {
+        "kind": "method",
+        "name": "formatHex",
+        "slug": "formatHex-T-byte-int-int",
+        "params": "A, byte[], int, int",
+        "signature": "public A formatHex(A, byte[], int, int)",
+        "returns_type": "A",
+        "static": false,
+        "summary_en": "Appends formatted hexadecimal strings from a byte array range to the Appendable. Each byte value is formatted as the prefix, two hexadecimal characters from uppercase or lowercase digits, and the suffix. A delimiter follows each formatted value, except the last. The formatted hexadecimal strings are appended in zero or more calls to the Appendable methods.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "The type of Appendable"
+          },
+          {
+            "name": "out",
+            "doc": "an Appendable, non-null"
+          },
+          {
+            "name": "bytes",
+            "doc": "a byte array, non-null"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive."
+          }
+        ],
+        "returns": "the Appendable",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the array range is out of bounds"
+          },
+          {
+            "type": "UncheckedIOException",
+            "doc": "if an I/O exception occurs appending to the output"
+          }
+        ]
+      },
+      "fromHexDigit": {
+        "kind": "method",
+        "name": "fromHexDigit",
+        "slug": "fromHexDigit",
+        "params": "int",
+        "signature": "public static int fromHexDigit(int)",
+        "returns_type": "int",
+        "static": true,
+        "summary_en": "Returns the value for the hexadecimal character or codepoint. The value is: <ul> <li>(ch - '0') for '0' through '9' inclusive, <li>(ch - 'A' + 10) for 'A' through 'F' inclusive, and <li>(ch - 'a' + 10) for 'a' through 'f' inclusive. </ul>",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "ch",
+            "doc": "a character or codepoint"
+          }
+        ],
+        "returns": "the value 0-15",
+        "throws": [
+          {
+            "type": "NumberFormatException",
+            "doc": "if the codepoint is not a hexadecimal character"
+          }
+        ]
+      },
+      "fromHexDigits-CharSequence": {
+        "kind": "method",
+        "name": "fromHexDigits",
+        "slug": "fromHexDigits-CharSequence",
+        "params": "CharSequence",
+        "signature": "public static int fromHexDigits(CharSequence)",
+        "returns_type": "int",
+        "static": true,
+        "summary_en": "Returns the int value parsed from a string of up to eight hexadecimal characters. The hexadecimal characters are parsed from most significant to least significant using #fromHexDigit(int) to form an unsigned value. The value is zero extended to 32 bits and is returned as an int.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a CharSequence containing up to eight hexadecimal characters"
+          }
+        ],
+        "returns": "the value parsed from the string",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the string length is greater than eight (8) or if any of the characters is not a hexadecimal character"
+          }
+        ]
+      },
+      "fromHexDigits-CharSequence-int-int": {
+        "kind": "method",
+        "name": "fromHexDigits",
+        "slug": "fromHexDigits-CharSequence-int-int",
+        "params": "CharSequence, int, int",
+        "signature": "public static int fromHexDigits(CharSequence, int, int)",
+        "returns_type": "int",
+        "static": true,
+        "summary_en": "Returns the int value parsed from a string range of up to eight hexadecimal characters. The characters in the range fromIndex to toIndex, exclusive, are parsed from most significant to least significant using #fromHexDigit(int) to form an unsigned value. The value is zero extended to 32 bits and is returned as an int.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a CharSequence containing the characters"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive."
+          }
+        ],
+        "returns": "the value parsed from the string range",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the range is out of bounds for the CharSequence"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if length of the range is greater than eight (8) or if any of the characters is not a hexadecimal character"
+          }
+        ]
+      },
+      "fromHexDigitsToLong-CharSequence": {
+        "kind": "method",
+        "name": "fromHexDigitsToLong",
+        "slug": "fromHexDigitsToLong-CharSequence",
+        "params": "CharSequence",
+        "signature": "public static long fromHexDigitsToLong(CharSequence)",
+        "returns_type": "long",
+        "static": true,
+        "summary_en": "Returns the long value parsed from a string of up to sixteen hexadecimal characters. The hexadecimal characters are parsed from most significant to least significant using #fromHexDigit(int) to form an unsigned value. The value is zero extended to 64 bits and is returned as a long.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a CharSequence containing up to sixteen hexadecimal characters"
+          }
+        ],
+        "returns": "the value parsed from the string",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the string length is greater than sixteen (16) or if any of the characters is not a hexadecimal character"
+          }
+        ]
+      },
+      "fromHexDigitsToLong-CharSequence-int-int": {
+        "kind": "method",
+        "name": "fromHexDigitsToLong",
+        "slug": "fromHexDigitsToLong-CharSequence-int-int",
+        "params": "CharSequence, int, int",
+        "signature": "public static long fromHexDigitsToLong(CharSequence, int, int)",
+        "returns_type": "long",
+        "static": true,
+        "summary_en": "Returns the long value parsed from a string range of up to sixteen hexadecimal characters. The characters in the range fromIndex to toIndex, exclusive, are parsed from most significant to least significant using #fromHexDigit(int) to form an unsigned value. The value is zero extended to 64 bits and is returned as a long.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a CharSequence containing the characters"
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive."
+          }
+        ],
+        "returns": "the value parsed from the string range",
+        "throws": [
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the range is out of bounds for the CharSequence"
+          },
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the length of the range is greater than sixteen (16) or if any of the characters is not a hexadecimal character"
+          }
+        ]
+      },
+      "hashCode": {
+        "kind": "method",
+        "name": "hashCode",
+        "slug": "hashCode",
+        "params": "",
+        "signature": "public int hashCode()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "Returns a hashcode for this HexFormat.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a hashcode for this HexFormat",
+        "throws": [],
+        "declared_in": "java.lang.Object"
+      },
+      "isHexDigit": {
+        "kind": "method",
+        "name": "isHexDigit",
+        "slug": "isHexDigit",
+        "params": "int",
+        "signature": "public static boolean isHexDigit(int)",
+        "returns_type": "boolean",
+        "static": true,
+        "summary_en": "Returns true if the character is a valid hexadecimal character or codepoint. The valid hexadecimal characters are: <ul> <li>'0' ('\\u005Cu0030') through '9' ('\\u005Cu0039') inclusive, <li>'A' ('\\u005Cu0041') through 'F' ('\\u005Cu0046') inclusive, and <li>'a' ('\\u005Cu0061') through 'f' ('\\u005Cu0066') inclusive. </ul>",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "ch",
+            "doc": "a codepoint"
+          }
+        ],
+        "returns": "true if the character is valid a hexadecimal character, otherwise false",
+        "throws": []
+      },
+      "isUpperCase": {
+        "kind": "method",
+        "name": "isUpperCase",
+        "slug": "isUpperCase",
+        "params": "",
+        "signature": "public boolean isUpperCase()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Returns true if the hexadecimal digits are uppercase, otherwise false.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "true if the hexadecimal digits are uppercase, otherwise false",
+        "throws": []
+      },
+      "of": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of",
+        "params": "",
+        "signature": "public static HexFormat of()",
+        "returns_type": "HexFormat",
+        "static": true,
+        "summary_en": "Returns a hexadecimal formatter with no delimiter and lowercase characters. The delimiter, prefix, and suffix are empty. The methods withDelimiter, withUpperCase, withLowerCase, withPrefix, and withSuffix return copies of formatters with new parameters.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a hexadecimal formatter with no delimiter and lowercase characters",
+        "throws": []
+      },
+      "ofDelimiter": {
+        "kind": "method",
+        "name": "ofDelimiter",
+        "slug": "ofDelimiter",
+        "params": "String",
+        "signature": "public static HexFormat ofDelimiter(String)",
+        "returns_type": "HexFormat",
+        "static": true,
+        "summary_en": "Returns a hexadecimal formatter with the delimiter and lowercase characters. The prefix and suffix are empty. The methods withDelimiter, withUpperCase, withLowerCase, withPrefix, and withSuffix return copies of formatters with new parameters.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "delimiter",
+            "doc": "a delimiter, non-null, may be empty"
+          }
+        ],
+        "returns": "a HexFormat with the delimiter and lowercase characters",
+        "throws": []
+      },
+      "parseHex-CharSequence": {
+        "kind": "method",
+        "name": "parseHex",
+        "slug": "parseHex-CharSequence",
+        "params": "CharSequence",
+        "signature": "public byte[] parseHex(CharSequence)",
+        "returns_type": "byte[]",
+        "static": false,
+        "summary_en": "Returns a byte array containing hexadecimal values parsed from the string. Each byte value is parsed from the prefix, two case insensitive hexadecimal characters, and the suffix. A delimiter follows each formatted value, except the last. The delimiters, prefixes, and suffixes strings must be present; they may be empty strings. A valid string consists only of the above format.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a string containing the byte values with prefix, hexadecimal digits, suffix, and delimiters"
+          }
+        ],
+        "returns": "a byte array with the values parsed from the string",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the prefix or suffix is not present for each byte value, the byte values are not hexadecimal characters, or if the delimiter is not present after all but the last byte value"
+          }
+        ]
+      },
+      "parseHex-char-int-int": {
+        "kind": "method",
+        "name": "parseHex",
+        "slug": "parseHex-char-int-int",
+        "params": "char[], int, int",
+        "signature": "public byte[] parseHex(char[], int, int)",
+        "returns_type": "byte[]",
+        "static": false,
+        "summary_en": "Returns a byte array containing hexadecimal values parsed from a range of the character array. Each byte value is parsed from the prefix, two case insensitive hexadecimal characters, and the suffix. A delimiter follows each formatted value, except the last. The delimiters, prefixes, and suffixes strings must be present; they may be empty strings. A valid character array range consists only of the above format.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "chars",
+            "doc": "a character array range containing an even number of hexadecimal digits, delimiters, prefix, and suffix."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive."
+          }
+        ],
+        "returns": "a byte array with the values parsed from the character array range",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the prefix or suffix is not present for each byte value, the byte values are not hexadecimal characters, or if the delimiter is not present after all but the last byte value"
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the character array range is out of bounds"
+          }
+        ]
+      },
+      "parseHex-CharSequence-int-int": {
+        "kind": "method",
+        "name": "parseHex",
+        "slug": "parseHex-CharSequence-int-int",
+        "params": "CharSequence, int, int",
+        "signature": "public byte[] parseHex(CharSequence, int, int)",
+        "returns_type": "byte[]",
+        "static": false,
+        "summary_en": "Returns a byte array containing hexadecimal values parsed from a range of the string. Each byte value is parsed from the prefix, two case insensitive hexadecimal characters, and the suffix. A delimiter follows each formatted value, except the last. The delimiters, prefixes, and suffixes strings must be present; they may be empty strings. A valid string consists only of the above format.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "string",
+            "doc": "a string range containing hexadecimal digits, delimiters, prefix, and suffix."
+          },
+          {
+            "name": "fromIndex",
+            "doc": "the initial index of the range, inclusive"
+          },
+          {
+            "name": "toIndex",
+            "doc": "the final index of the range, exclusive."
+          }
+        ],
+        "returns": "a byte array with the values parsed from the string range",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the prefix or suffix is not present for each byte value, the byte values are not hexadecimal characters, or if the delimiter is not present after all but the last byte value"
+          },
+          {
+            "type": "IndexOutOfBoundsException",
+            "doc": "if the string range is out of bounds"
+          }
+        ]
+      },
+      "prefix": {
+        "kind": "method",
+        "name": "prefix",
+        "slug": "prefix",
+        "params": "",
+        "signature": "public String prefix()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the prefix used for each hexadecimal value in formatted hexadecimal strings.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the prefix, non-null, may be empty \"\"",
+        "throws": []
+      },
+      "suffix": {
+        "kind": "method",
+        "name": "suffix",
+        "slug": "suffix",
+        "params": "",
+        "signature": "public String suffix()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the suffix used for each hexadecimal value in formatted hexadecimal strings.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the suffix, non-null, may be empty \"\"",
+        "throws": []
+      },
+      "toHexDigits-byte": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-byte",
+        "params": "byte",
+        "signature": "public String toHexDigits(byte)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the two hexadecimal characters for the byte value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a byte value"
+          }
+        ],
+        "returns": "the two hexadecimal characters for the byte value",
+        "throws": []
+      },
+      "toHexDigits-char": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-char",
+        "params": "char",
+        "signature": "public String toHexDigits(char)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the four hexadecimal characters for the char value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a char value"
+          }
+        ],
+        "returns": "the four hexadecimal characters for the char value",
+        "throws": []
+      },
+      "toHexDigits-int": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-int",
+        "params": "int",
+        "signature": "public String toHexDigits(int)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the eight hexadecimal characters for the int value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "an int value"
+          }
+        ],
+        "returns": "the eight hexadecimal characters for the int value",
+        "throws": []
+      },
+      "toHexDigits-long": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-long",
+        "params": "long",
+        "signature": "public String toHexDigits(long)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the sixteen hexadecimal characters for the long value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a long value"
+          }
+        ],
+        "returns": "the sixteen hexadecimal characters for the long value",
+        "throws": []
+      },
+      "toHexDigits-short": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-short",
+        "params": "short",
+        "signature": "public String toHexDigits(short)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns the four hexadecimal characters for the short value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a short value"
+          }
+        ],
+        "returns": "the four hexadecimal characters for the short value",
+        "throws": []
+      },
+      "toHexDigits-T-byte": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-T-byte",
+        "params": "A, byte",
+        "signature": "public A toHexDigits(A, byte)",
+        "returns_type": "A",
+        "static": false,
+        "summary_en": "Appends two hexadecimal characters for the byte value to the Appendable. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The hexadecimal characters are appended in one or more calls to the Appendable methods. The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "The type of Appendable"
+          },
+          {
+            "name": "out",
+            "doc": "an Appendable, non-null"
+          },
+          {
+            "name": "value",
+            "doc": "a byte value"
+          }
+        ],
+        "returns": "the Appendable",
+        "throws": [
+          {
+            "type": "UncheckedIOException",
+            "doc": "if an I/O exception occurs appending to the output"
+          }
+        ]
+      },
+      "toHexDigits-long-int": {
+        "kind": "method",
+        "name": "toHexDigits",
+        "slug": "toHexDigits-long-int",
+        "params": "long, int",
+        "signature": "public String toHexDigits(long, int)",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns up to sixteen hexadecimal characters for the long value. Each nibble (4 bits) from most significant to least significant of the value is formatted as if by toLowHexDigit(nibble). The delimiter, prefix and suffix are not used.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a long value"
+          },
+          {
+            "name": "digits",
+            "doc": "the number of hexadecimal digits to return, 0 to 16"
+          }
+        ],
+        "returns": "the hexadecimal characters for the long value",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if digits is negative or greater than 16"
+          }
+        ]
+      },
+      "toHighHexDigit": {
+        "kind": "method",
+        "name": "toHighHexDigit",
+        "slug": "toHighHexDigit",
+        "params": "int",
+        "signature": "public char toHighHexDigit(int)",
+        "returns_type": "char",
+        "static": false,
+        "summary_en": "Returns the hexadecimal character for the high 4 bits of the value considering it to be a byte. If the parameter #isUpperCase() is true the character returned for values 10-15 is uppercase \"A-F\", otherwise the character returned is lowercase \"a-f\". The values in the range 0-9 are returned as \"0-9\".",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a value, only bits 4-7 of the value are used"
+          }
+        ],
+        "returns": "the hexadecimal character for the bits 4-7 of the value",
+        "throws": []
+      },
+      "toLowHexDigit": {
+        "kind": "method",
+        "name": "toLowHexDigit",
+        "slug": "toLowHexDigit",
+        "params": "int",
+        "signature": "public char toLowHexDigit(int)",
+        "returns_type": "char",
+        "static": false,
+        "summary_en": "Returns the hexadecimal character for the low 4 bits of the value considering it to be a byte. If the parameter #isUpperCase() is true the character returned for values 10-15 is uppercase \"A-F\", otherwise the character returned is lowercase \"a-f\". The values in the range 0-9 are returned as \"0-9\".",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "value",
+            "doc": "a value, only the low 4 bits 0-3 of the value are used"
+          }
+        ],
+        "returns": "the hexadecimal character for the low 4 bits 0-3 of the value",
+        "throws": []
+      },
+      "toString": {
+        "kind": "method",
+        "name": "toString",
+        "slug": "toString",
+        "params": "",
+        "signature": "public String toString()",
+        "returns_type": "String",
+        "static": false,
+        "summary_en": "Returns a description of the formatter parameters for uppercase, delimiter, prefix, and suffix.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a description of this HexFormat",
+        "throws": [],
+        "declared_in": "java.lang.Object"
+      },
+      "withDelimiter": {
+        "kind": "method",
+        "name": "withDelimiter",
+        "slug": "withDelimiter",
+        "params": "String",
+        "signature": "public HexFormat withDelimiter(String)",
+        "returns_type": "HexFormat",
+        "static": false,
+        "summary_en": "Returns a copy of this HexFormat with the delimiter.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "delimiter",
+            "doc": "the delimiter, non-null, may be empty"
+          }
+        ],
+        "returns": "a copy of this HexFormat with the delimiter",
+        "throws": []
+      },
+      "withLowerCase": {
+        "kind": "method",
+        "name": "withLowerCase",
+        "slug": "withLowerCase",
+        "params": "",
+        "signature": "public HexFormat withLowerCase()",
+        "returns_type": "HexFormat",
+        "static": false,
+        "summary_en": "Returns a copy of this HexFormat to use lowercase hexadecimal characters. The lowercase hexadecimal characters are \"0-9\", \"a-f\".",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a copy of this HexFormat with lowercase hexadecimal characters",
+        "throws": []
+      },
+      "withPrefix": {
+        "kind": "method",
+        "name": "withPrefix",
+        "slug": "withPrefix",
+        "params": "String",
+        "signature": "public HexFormat withPrefix(String)",
+        "returns_type": "HexFormat",
+        "static": false,
+        "summary_en": "Returns a copy of this HexFormat with the prefix.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "prefix",
+            "doc": "a prefix, non-null, may be empty"
+          }
+        ],
+        "returns": "a copy of this HexFormat with the prefix",
+        "throws": []
+      },
+      "withSuffix": {
+        "kind": "method",
+        "name": "withSuffix",
+        "slug": "withSuffix",
+        "params": "String",
+        "signature": "public HexFormat withSuffix(String)",
+        "returns_type": "HexFormat",
+        "static": false,
+        "summary_en": "Returns a copy of this HexFormat with the suffix.",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "suffix",
+            "doc": "a suffix, non-null, may be empty"
+          }
+        ],
+        "returns": "a copy of this HexFormat with the suffix",
+        "throws": []
+      },
+      "withUpperCase": {
+        "kind": "method",
+        "name": "withUpperCase",
+        "slug": "withUpperCase",
+        "params": "",
+        "signature": "public HexFormat withUpperCase()",
+        "returns_type": "HexFormat",
+        "static": false,
+        "summary_en": "Returns a copy of this HexFormat to use uppercase hexadecimal characters. The uppercase hexadecimal characters are \"0-9\", \"A-F\".",
+        "since": "17",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a copy of this HexFormat with uppercase hexadecimal characters",
+        "throws": []
+      }
+    }
+  },
+  "java.util.SequencedCollection": {
+    "simple": "SequencedCollection",
+    "kind": "interface",
+    "declaration": "public interface SequencedCollection<E> extends java.util.Collection<E>",
+    "since": "21",
+    "java8": false,
+    "summary_en": "A collection that has a well-defined encounter order, that supports operations at both ends, and that is reversible. The elements of a sequenced collection have an <a id=\"encounter\"> <i>encounter order</i></a>, where conceptually the elements have a linear arrangement from the first element to the last element. Given any two elements, one element is either before (closer to the first element) or after (closer to the last element) the other element. <p> (Note that this definition does not imply anything about physical positioning of elements, such as their locations in a computer's memory.) <p> Several methods inherited from the Collection interface are required to operate on elements according to this collection's encounter order. For instance, the iterator method provides elements starting from the first element, proceeding through successive elements, until the last element. Other methods that are required to operate on elements in encounter order include the following: forEach, parallelStream, spliterator, stream, and all overloads of the toArray method. <p> This interface provides methods to add, retrieve, and remove elements at either end of the collection. <p> This interface also defines the reversed method, which provides a reverse-ordered <a href=\"Collection.html#view\">view</a> of this collection. In the reverse-ordered view, the concepts of first and last are inverted, as are the concepts of successor and predecessor. The first element of this collection is the last element of the reverse-ordered view, and vice-versa. The successor of some element in this collection is its predecessor in the reversed view, and vice-versa. All methods that respect the encounter order of the collection operate as if the encounter order is inverted. For instance, the #iterator method of the reversed view reports the elements in order from the last element of this collection to the first. The availability of the reversed method, and its impact on the ordering semantics of all applicable methods, allow convenient iteration, searching, copying, and streaming of the elements of this collection in either forward order or reverse order. <p> This class is a member of the <a href=\"/java.base/java/util/package-summary.html#CollectionsFramework\"> Java Collections Framework</a>.",
+    "members": {
+      "addFirst": {
+        "kind": "method",
+        "name": "addFirst",
+        "slug": "addFirst",
+        "params": "E",
+        "signature": "public void addFirst(E)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Adds an element as the first element of this collection (optional operation). After this operation completes normally, the given element will be a member of this collection, and it will be the first element in encounter order.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the element to be added"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this collection does not permit null elements"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "addLast": {
+        "kind": "method",
+        "name": "addLast",
+        "slug": "addLast",
+        "params": "E",
+        "signature": "public void addLast(E)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Adds an element as the last element of this collection (optional operation). After this operation completes normally, the given element will be a member of this collection, and it will be the last element in encounter order.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "e",
+            "doc": "the element to be added."
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the specified element is null and this collection does not permit null elements"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "getFirst": {
+        "kind": "method",
+        "name": "getFirst",
+        "slug": "getFirst",
+        "params": "",
+        "signature": "public E getFirst()",
+        "returns_type": "E",
+        "static": false,
+        "summary_en": "Gets the first element of this collection.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the retrieved element",
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this collection is empty"
+          }
+        ]
+      },
+      "getLast": {
+        "kind": "method",
+        "name": "getLast",
+        "slug": "getLast",
+        "params": "",
+        "signature": "public E getLast()",
+        "returns_type": "E",
+        "static": false,
+        "summary_en": "Gets the last element of this collection.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the retrieved element",
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this collection is empty"
+          }
+        ]
+      },
+      "removeFirst": {
+        "kind": "method",
+        "name": "removeFirst",
+        "slug": "removeFirst",
+        "params": "",
+        "signature": "public E removeFirst()",
+        "returns_type": "E",
+        "static": false,
+        "summary_en": "Removes and returns the first element of this collection (optional operation).",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the removed element",
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this collection is empty"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "removeLast": {
+        "kind": "method",
+        "name": "removeLast",
+        "slug": "removeLast",
+        "params": "",
+        "signature": "public E removeLast()",
+        "returns_type": "E",
+        "static": false,
+        "summary_en": "Removes and returns the last element of this collection (optional operation).",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the removed element",
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if this collection is empty"
+          },
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "reversed": {
+        "kind": "method",
+        "name": "reversed",
+        "slug": "reversed",
+        "params": "",
+        "signature": "public abstract SequencedCollection<E> reversed()",
+        "returns_type": "SequencedCollection<E>",
+        "static": false,
+        "summary_en": "Returns a reverse-ordered <a href=\"Collection.html#view\">view</a> of this collection. The encounter order of elements in the returned view is the inverse of the encounter order of elements in this collection. The reverse ordering affects all order-sensitive operations, including those on the view collections of the returned view. If the collection implementation permits modifications to this view, the modifications \"write through\" to the underlying collection. Changes to the underlying collection might or might not be visible in this reversed view, depending upon the implementation.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a reverse-ordered view of this collection",
+        "throws": [],
+        "abstract": true
+      }
+    }
+  },
+  "java.util.SequencedMap": {
+    "simple": "SequencedMap",
+    "kind": "interface",
+    "declaration": "public interface SequencedMap<K, V> extends java.util.Map<K, V>",
+    "since": "21",
+    "java8": false,
+    "summary_en": "A Map that has a well-defined encounter order, that supports operations at both ends, and that is reversible. The <a href=\"SequencedCollection.html#encounter\">encounter order</a> of a SequencedMap is similar to that of the elements of a SequencedCollection, but the ordering applies to mappings instead of individual elements. <p> The bulk operations on this map, including the forEach and the replaceAll methods, operate on this map's mappings in encounter order. <p> The view collections provided by the keySet, values, entrySet, sequencedKeySet, sequencedValues, and sequencedEntrySet methods all reflect the encounter order of this map. Even though the return values of the keySet, values, and entrySet methods are not sequenced <i>types</i>, the elements in those view collections do reflect the encounter order of this map. Thus, the iterators returned by the statements {@snippet : var it1 = sequencedMap.entrySet().iterator(); var it2 = sequencedMap.sequencedEntrySet().iterator(); } both provide the mappings of sequencedMap in that map's encounter order. <p> This interface provides methods to add mappings, to retrieve mappings, and to remove mappings at either end of the map's encounter order. <p> This interface also defines the #reversed method, which provides a reverse-ordered <a href=\"Collection.html#view\">view</a> of this map. In the reverse-ordered view, the concepts of first and last are inverted, as are the concepts of successor and predecessor. The first mapping of this map is the last mapping of the reverse-ordered view, and vice-versa. The successor of some mapping in this map is its predecessor in the reversed view, and vice-versa. All methods that respect the encounter order of the map operate as if the encounter order is inverted. For instance, the forEach method of the reversed view reports the mappings in order from the last mapping of this map to the first. In addition, all of the view collections of the reversed view also reflect the inverse of this map's encounter order. For example, {@snippet : var itr = sequencedMap.reversed().entrySet().iterator(); } provides the mappings of this map in the inverse of the encounter order, that is, from the last mapping to the first mapping. The availability of the reversed method, and its impact on the ordering semantics of all applicable methods and views, allow convenient iteration, searching, copying, and streaming of this map's mappings in either forward order or reverse order. <p> A map's reverse-ordered view is generally not serializable, even if the original map is serializable. <p> The Map.Entry instances obtained by iterating the #entrySet view, the #sequencedEntrySet view, and its reverse-ordered view, maintain a connection to the underlying map. This connection is guaranteed only during the iteration. It is unspecified whether the connection is maintained outside of the iteration. If the underlying map permits it, calling an Entry's setValue method will modify the value of the underlying mapping. It is, however, unspecified whether modifications to the value in the underlying mapping are visible in the Entry instance. <p> The methods #firstEntry, #lastEntry, #pollFirstEntry, and #pollLastEntry return Map.Entry instances that represent snapshots of mappings as of the time of the call. They do <em>not</em> support mutation of the underlying map via the optional setValue method. <p> Depending upon the implementation, the Entry instances returned by other means might or might not be connected to the underlying map. For example, consider an Entry obtained in the following manner: {@snippet : var entry = sequencedMap.sequencedEntrySet().getFirst(); } It is not specified by this interface whether the setValue method of the Entry thus obtained will update a mapping in the underlying map, or whether it will throw an exception, or whether changes to the underlying map are visible in that Entry. <p> This interface has the same requirements on the equals and hashCode methods as defined by Map.equals and Map.hashCode. Thus, a Map and a SequencedMap will compare equals if and only if they have equal mappings, irrespective of ordering. <p> This class is a member of the <a href=\"/java.base/java/util/package-summary.html#CollectionsFramework\"> Java Collections Framework</a>.",
+    "members": {
+      "firstEntry": {
+        "kind": "method",
+        "name": "firstEntry",
+        "slug": "firstEntry",
+        "params": "",
+        "signature": "public Map.Entry<K, V> firstEntry()",
+        "returns_type": "Map.Entry<K, V>",
+        "static": false,
+        "summary_en": "Returns the first key-value mapping in this map, or null if the map is empty.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the first key-value mapping, or null if this map is empty",
+        "throws": []
+      },
+      "lastEntry": {
+        "kind": "method",
+        "name": "lastEntry",
+        "slug": "lastEntry",
+        "params": "",
+        "signature": "public Map.Entry<K, V> lastEntry()",
+        "returns_type": "Map.Entry<K, V>",
+        "static": false,
+        "summary_en": "Returns the last key-value mapping in this map, or null if the map is empty.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the last key-value mapping, or null if this map is empty",
+        "throws": []
+      },
+      "pollFirstEntry": {
+        "kind": "method",
+        "name": "pollFirstEntry",
+        "slug": "pollFirstEntry",
+        "params": "",
+        "signature": "public Map.Entry<K, V> pollFirstEntry()",
+        "returns_type": "Map.Entry<K, V>",
+        "static": false,
+        "summary_en": "Removes and returns the first key-value mapping in this map, or null if the map is empty (optional operation).",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the removed first entry of this map, or null if this map is empty",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "pollLastEntry": {
+        "kind": "method",
+        "name": "pollLastEntry",
+        "slug": "pollLastEntry",
+        "params": "",
+        "signature": "public Map.Entry<K, V> pollLastEntry()",
+        "returns_type": "Map.Entry<K, V>",
+        "static": false,
+        "summary_en": "Removes and returns the last key-value mapping in this map, or null if the map is empty (optional operation).",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "the removed last entry of this map, or null if this map is empty",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "putFirst": {
+        "kind": "method",
+        "name": "putFirst",
+        "slug": "putFirst",
+        "params": "K, V",
+        "signature": "public V putFirst(K, V)",
+        "returns_type": "V",
+        "static": false,
+        "summary_en": "Inserts the given mapping into the map if it is not already present, or replaces the value of a mapping if it is already present (optional operation). After this operation completes normally, the given mapping will be present in this map, and it will be the first mapping in this map's encounter order.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "k",
+            "doc": "the key"
+          },
+          {
+            "name": "v",
+            "doc": "the value"
+          }
+        ],
+        "returns": "the value previously associated with k, or null if none",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "putLast": {
+        "kind": "method",
+        "name": "putLast",
+        "slug": "putLast",
+        "params": "K, V",
+        "signature": "public V putLast(K, V)",
+        "returns_type": "V",
+        "static": false,
+        "summary_en": "Inserts the given mapping into the map if it is not already present, or replaces the value of a mapping if it is already present (optional operation). After this operation completes normally, the given mapping will be present in this map, and it will be the last mapping in this map's encounter order.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "k",
+            "doc": "the key"
+          },
+          {
+            "name": "v",
+            "doc": "the value"
+          }
+        ],
+        "returns": "the value previously associated with k, or null if none",
+        "throws": [
+          {
+            "type": "UnsupportedOperationException",
+            "doc": "if this collection implementation does not support this operation"
+          }
+        ]
+      },
+      "reversed": {
+        "kind": "method",
+        "name": "reversed",
+        "slug": "reversed",
+        "params": "",
+        "signature": "public abstract SequencedMap<K, V> reversed()",
+        "returns_type": "SequencedMap<K, V>",
+        "static": false,
+        "summary_en": "Returns a reverse-ordered <a href=\"Collection.html#view\">view</a> of this map. The encounter order of mappings in the returned view is the inverse of the encounter order of mappings in this map. The reverse ordering affects all order-sensitive operations, including those on the view collections of the returned view. If the implementation permits modifications to this view, the modifications \"write through\" to the underlying map. Changes to the underlying map might or might not be visible in this reversed view, depending upon the implementation.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a reverse-ordered view of this map",
+        "throws": [],
+        "abstract": true
+      },
+      "sequencedEntrySet": {
+        "kind": "method",
+        "name": "sequencedEntrySet",
+        "slug": "sequencedEntrySet",
+        "params": "",
+        "signature": "public SequencedSet<Map.Entry<K, V>> sequencedEntrySet()",
+        "returns_type": "SequencedSet<Map.Entry<K, V>>",
+        "static": false,
+        "summary_en": "Returns a SequencedSet view of this map's entrySet.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a SequencedSet view of this map's entrySet",
+        "throws": []
+      },
+      "sequencedKeySet": {
+        "kind": "method",
+        "name": "sequencedKeySet",
+        "slug": "sequencedKeySet",
+        "params": "",
+        "signature": "public SequencedSet<K> sequencedKeySet()",
+        "returns_type": "SequencedSet<K>",
+        "static": false,
+        "summary_en": "Returns a SequencedSet view of this map's keySet.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a SequencedSet view of this map's keySet",
+        "throws": []
+      },
+      "sequencedValues": {
+        "kind": "method",
+        "name": "sequencedValues",
+        "slug": "sequencedValues",
+        "params": "",
+        "signature": "public SequencedCollection<V> sequencedValues()",
+        "returns_type": "SequencedCollection<V>",
+        "static": false,
+        "summary_en": "Returns a SequencedCollection view of this map's values collection.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a SequencedCollection view of this map's values collection",
+        "throws": []
+      }
+    }
+  },
+  "java.util.SequencedSet": {
+    "simple": "SequencedSet",
+    "kind": "interface",
+    "declaration": "public interface SequencedSet<E> extends java.util.SequencedCollection<E>, java.util.Set<E>",
+    "since": "21",
+    "java8": false,
+    "summary_en": "A collection that is both a SequencedCollection and a Set. As such, it can be thought of either as a Set that also has a well-defined <a href=\"SequencedCollection.html#encounter\">encounter order</a>, or as a SequencedCollection that also has unique elements. <p> This interface has the same requirements on the equals and hashCode methods as defined by Set.equals and Set.hashCode. Thus, a Set and a SequencedSet will compare equals if and only if they have equal elements, irrespective of ordering. <p> SequencedSet defines the #reversed method, which provides a reverse-ordered <a href=\"Collection.html#view\">view</a> of this set. The only difference from the SequencedCollection.reversed method is that the return type of SequencedSet.reversed is SequencedSet. <p> This class is a member of the <a href=\"/java.base/java/util/package-summary.html#CollectionsFramework\"> Java Collections Framework</a>.",
+    "members": {
+      "reversed": {
+        "kind": "method",
+        "name": "reversed",
+        "slug": "reversed",
+        "params": "",
+        "signature": "public abstract SequencedSet<E> reversed()",
+        "returns_type": "SequencedSet<E>",
+        "static": false,
+        "summary_en": "Returns a reverse-ordered <a href=\"Collection.html#view\">view</a> of this collection. The encounter order of elements in the returned view is the inverse of the encounter order of elements in this collection. The reverse ordering affects all order-sensitive operations, including those on the view collections of the returned view. If the collection implementation permits modifications to this view, the modifications \"write through\" to the underlying collection. Changes to the underlying collection might or might not be visible in this reversed view, depending upon the implementation.",
+        "since": "21",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a reverse-ordered view of this collection, as a SequencedSet",
+        "throws": [],
+        "abstract": true,
+        "declared_in": "java.util.SequencedCollection"
+      }
+    }
+  }
+}

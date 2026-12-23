@@ -12,15 +12,15 @@ title: java.util.stream
 
 ## 类型清单
 
-本包 8 个类型已全部收录，每个类型都有类页与成员页。按类别列出：
+本包 10 个类型已全部收录，每个类型都有类页与成员页。按类别列出：
 
-### 接口（6）
+### 接口（7）
 
-[`BaseStream`](./BaseStream/index.md)、[`Collector`](./Collector/index.md)、[`DoubleStream`](./DoubleStream/index.md)、[`IntStream`](./IntStream/index.md)、[`LongStream`](./LongStream/index.md)、[`Stream`](./Stream/index.md)
+[`BaseStream`](./BaseStream/index.md)、[`Collector`](./Collector/index.md)、[`DoubleStream`](./DoubleStream/index.md)、[`Gatherer`](./Gatherer/index.md)、[`IntStream`](./IntStream/index.md)、[`LongStream`](./LongStream/index.md)、[`Stream`](./Stream/index.md)
 
-### 类（2）
+### 类（3）
 
-[`Collectors`](./Collectors/index.md)、[`StreamSupport`](./StreamSupport/index.md)
+[`Collectors`](./Collectors/index.md)、[`Gatherers`](./Gatherers/index.md)、[`StreamSupport`](./StreamSupport/index.md)
 
 
 ## 参见

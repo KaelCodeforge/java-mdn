@@ -4,12 +4,9 @@
   "packages": {
     "java.lang": {
       "total": 108,
-      "covered": 106,
+      "covered": 108,
       "legacy": 1,
-      "missing": [
-        "java.lang.IO",
-        "java.lang.StableValue"
-      ]
+      "missing": []
     },
     "java.lang.annotation": {
       "total": 12,
@@ -151,14 +148,9 @@
     },
     "java.util": {
       "total": 109,
-      "covered": 105,
+      "covered": 109,
       "legacy": 0,
-      "missing": [
-        "java.util.HexFormat",
-        "java.util.SequencedCollection",
-        "java.util.SequencedMap",
-        "java.util.SequencedSet"
-      ]
+      "missing": []
     },
     "java.util.function": {
       "total": 43,
@@ -168,12 +160,9 @@
     },
     "java.util.stream": {
       "total": 10,
-      "covered": 8,
+      "covered": 10,
       "legacy": 0,
-      "missing": [
-        "java.util.stream.Gatherer",
-        "java.util.stream.Gatherers"
-      ]
+      "missing": []
     },
     "java.util.concurrent": {
       "total": 62,
@@ -1812,8 +1801,8 @@
     "packages": 63,
     "packages_covered": 4,
     "types_total": 1627,
-    "types_covered": 262,
+    "types_covered": 270,
     "types_legacy": 1,
-    "types_missing_in_covered": 8
+    "types_missing_in_covered": 0
   }
 }

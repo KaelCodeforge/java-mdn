@@ -1,0 +1,21 @@
+{
+  "java.util.stream.Gatherer": "Stream 的中间操作：把上游元素逐个整合成下游元素，可带状态，并能在输入结束时做终结动作",
+  "java.util.stream.Gatherer#Downstream": "流水线中的下一级，用于向下游发送元素",
+  "java.util.stream.Gatherer#Integrator": "接收元素、使用中间状态并向下游发送增量结果的函数",
+  "java.util.stream.Gatherer#andThen": "返回把本 Gatherer 的输出接到另一个 Gatherer 输入上的组合 Gatherer",
+  "java.util.stream.Gatherer#combiner": "合并两个中间状态的函数",
+  "java.util.stream.Gatherer#defaultCombiner": "默认的合并器，表示该 Gatherer 只能顺序求值",
+  "java.util.stream.Gatherer#defaultFinisher": "默认的终结器，表示输入结束时无需额外动作",
+  "java.util.stream.Gatherer#defaultInitializer": "默认的初始化器，表示该 Gatherer 无状态",
+  "java.util.stream.Gatherer#finisher": "输入结束时执行的终结动作",
+  "java.util.stream.Gatherer#initializer": "产生本次聚合所用中间状态的函数",
+  "java.util.stream.Gatherer#integrator": "整合单个元素并可选地向下游发送结果的核心函数",
+  "java.util.stream.Gatherer#of": "由给定函数组装一个可并行、无状态的 Gatherer",
+  "java.util.stream.Gatherer#ofSequential": "由给定函数组装一个仅顺序求值的 Gatherer",
+  "java.util.stream.Gatherers": "内置的 Gatherer 工厂：窗口、折叠、扫描与并发映射",
+  "java.util.stream.Gatherers#fold": "把全部元素按顺序折叠成一个结果",
+  "java.util.stream.Gatherers#mapConcurrent": "以限定的最大并发度并发地对元素应用映射函数",
+  "java.util.stream.Gatherers#scan": "对元素做前缀扫描：每处理一个元素就输出一次当前累积值",
+  "java.util.stream.Gatherers#windowFixed": "把元素按固定大小切成互不重叠的窗口列表",
+  "java.util.stream.Gatherers#windowSliding": "把元素按固定大小切成逐元素滑动的重叠窗口列表"
+}

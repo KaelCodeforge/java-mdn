@@ -1,0 +1,676 @@
+{
+  "java.util.stream.Gatherer": {
+    "simple": "Gatherer",
+    "kind": "interface",
+    "declaration": "public interface Gatherer<T, A, R>",
+    "since": "24",
+    "java8": false,
+    "summary_en": "An intermediate operation that transforms a stream of input elements into a stream of output elements, optionally applying a final action when the end of the upstream is reached. The transformation may be stateless or stateful, and may buffer input before producing any output. <p>Gatherer operations can be performed either sequentially, or be parallelized -- if a combiner function is supplied. <p>There are many examples of gathering operations, including but not limited to: grouping elements into batches (windowing functions); de-duplicating consecutively similar elements; incremental accumulation functions (prefix scan); incremental reordering functions, etc. The class java.util.stream.Gatherers provides implementations of common gathering operations.",
+    "members": {
+      "andThen": {
+        "kind": "method",
+        "name": "andThen",
+        "slug": "andThen",
+        "params": "java.util.stream.Gatherer<? super R, ?, ? extends RR>",
+        "signature": "public Gatherer<T, ?, RR> andThen(java.util.stream.Gatherer<? super R, ?, ? extends RR>)",
+        "returns_type": "Gatherer<T, ?, RR>",
+        "static": false,
+        "summary_en": "Returns a composed Gatherer which connects the output of this Gatherer to the input of that Gatherer.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "that",
+            "doc": "the other gatherer"
+          },
+          {
+            "name": "<RR>",
+            "doc": "The type of output of that Gatherer"
+          }
+        ],
+        "returns": "returns a composed Gatherer which connects the output of this Gatherer as input that Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null"
+          }
+        ]
+      },
+      "combiner": {
+        "kind": "method",
+        "name": "combiner",
+        "slug": "combiner",
+        "params": "",
+        "signature": "public BinaryOperator<A> combiner()",
+        "returns_type": "BinaryOperator<A>",
+        "static": false,
+        "summary_en": "A function which accepts two intermediate states and combines them into one.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a function which accepts two intermediate states and combines them into one",
+        "throws": []
+      },
+      "defaultCombiner": {
+        "kind": "method",
+        "name": "defaultCombiner",
+        "slug": "defaultCombiner",
+        "params": "",
+        "signature": "public static BinaryOperator<A> defaultCombiner()",
+        "returns_type": "BinaryOperator<A>",
+        "static": true,
+        "summary_en": "Returns a combiner which is the default combiner of a Gatherer. The returned combiner identifies that the owning Gatherer must only be evaluated sequentially.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "the type of the state of the returned combiner"
+          }
+        ],
+        "returns": "the instance of the default combiner",
+        "throws": []
+      },
+      "defaultFinisher": {
+        "kind": "method",
+        "name": "defaultFinisher",
+        "slug": "defaultFinisher",
+        "params": "",
+        "signature": "public static BiConsumer<A, Gatherer.Downstream<? super R>> defaultFinisher()",
+        "returns_type": "BiConsumer<A, Gatherer.Downstream<? super R>>",
+        "static": true,
+        "summary_en": "Returns a finisher which is the default finisher of a Gatherer. The returned finisher identifies that the owning Gatherer performs no additional actions at the end of input.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "the type of the state of the returned finisher"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of the Downstream of the returned finisher"
+          }
+        ],
+        "returns": "the instance of the default finisher",
+        "throws": []
+      },
+      "defaultInitializer": {
+        "kind": "method",
+        "name": "defaultInitializer",
+        "slug": "defaultInitializer",
+        "params": "",
+        "signature": "public static Supplier<A> defaultInitializer()",
+        "returns_type": "Supplier<A>",
+        "static": true,
+        "summary_en": "Returns an initializer which is the default initializer of a Gatherer. The returned initializer identifies that the owner Gatherer is stateless.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "the type of the state of the returned initializer"
+          }
+        ],
+        "returns": "the instance of the default initializer",
+        "throws": []
+      },
+      "finisher": {
+        "kind": "method",
+        "name": "finisher",
+        "slug": "finisher",
+        "params": "",
+        "signature": "public BiConsumer<A, Gatherer.Downstream<? super R>> finisher()",
+        "returns_type": "BiConsumer<A, Gatherer.Downstream<? super R>>",
+        "static": false,
+        "summary_en": "A function which accepts the final intermediate state and a Downstream object, allowing to perform a final action at the end of input elements.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a function which transforms the intermediate result to the final result(s) which are then passed on to the provided Downstream",
+        "throws": []
+      },
+      "initializer": {
+        "kind": "method",
+        "name": "initializer",
+        "slug": "initializer",
+        "params": "",
+        "signature": "public Supplier<A> initializer()",
+        "returns_type": "Supplier<A>",
+        "static": false,
+        "summary_en": "A function that produces an instance of the intermediate state used for this gathering operation.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "A function that produces an instance of the intermediate state used for this gathering operation",
+        "throws": []
+      },
+      "integrator": {
+        "kind": "method",
+        "name": "integrator",
+        "slug": "integrator",
+        "params": "",
+        "signature": "public abstract Gatherer.Integrator<A, T, R> integrator()",
+        "returns_type": "Gatherer.Integrator<A, T, R>",
+        "static": false,
+        "summary_en": "A function which integrates provided elements, potentially using the provided intermediate state, optionally producing output to the provided Downstream.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a function which integrates provided elements, potentially using the provided state, optionally producing output to the provided Downstream",
+        "throws": [],
+        "abstract": true
+      },
+      "of-Void-T-R": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Void-T-R",
+        "params": "java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>",
+        "signature": "public static Gatherer<T, Void, R> of(java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>)",
+        "returns_type": "Gatherer<T, Void, R>",
+        "static": true,
+        "summary_en": "Returns a new, parallelizable, and stateless Gatherer described by the given integrator.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "of-Void-T-R-Void-GathererDownstream": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Void-T-R-Void-GathererDownstream",
+        "params": "java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>, java.util.function.BiConsumer<java.lang.Void, java.util.stream.Gatherer.Downstream<? super R>>",
+        "signature": "public static Gatherer<T, Void, R> of(java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>, java.util.function.BiConsumer<java.lang.Void, java.util.stream.Gatherer.Downstream<? super R>>)",
+        "returns_type": "Gatherer<T, Void, R>",
+        "static": true,
+        "summary_en": "Returns a new, parallelizable, and stateless Gatherer described by the given integrator and finisher.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "finisher",
+            "doc": "the finisher function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "of-Supplier-GathererIntegratorA-T-R-BinaryOperator-BiConsumerA-GathererDownstream": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-Supplier-GathererIntegratorA-T-R-BinaryOperator-BiConsumerA-GathererDownstream",
+        "params": "java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>, java.util.function.BinaryOperator<A>, java.util.function.BiConsumer<A, java.util.stream.Gatherer.Downstream<? super R>>",
+        "signature": "public static Gatherer<T, A, R> of(java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>, java.util.function.BinaryOperator<A>, java.util.function.BiConsumer<A, java.util.stream.Gatherer.Downstream<? super R>>)",
+        "returns_type": "Gatherer<T, A, R>",
+        "static": true,
+        "summary_en": "Returns a new, parallelizable, Gatherer described by the given initializer, integrator, combiner and finisher.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "initializer",
+            "doc": "the initializer function for the new gatherer"
+          },
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "combiner",
+            "doc": "the combiner function for the new gatherer"
+          },
+          {
+            "name": "finisher",
+            "doc": "the finisher function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<A>",
+            "doc": "the type of state for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "ofSequential-Void-T-R": {
+        "kind": "method",
+        "name": "ofSequential",
+        "slug": "ofSequential-Void-T-R",
+        "params": "java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>",
+        "signature": "public static Gatherer<T, Void, R> ofSequential(java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>)",
+        "returns_type": "Gatherer<T, Void, R>",
+        "static": true,
+        "summary_en": "Returns a new, sequential, and stateless Gatherer described by the given integrator.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the argument is null"
+          }
+        ]
+      },
+      "ofSequential-Supplier-GathererIntegratorA-T-R": {
+        "kind": "method",
+        "name": "ofSequential",
+        "slug": "ofSequential-Supplier-GathererIntegratorA-T-R",
+        "params": "java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>",
+        "signature": "public static Gatherer<T, A, R> ofSequential(java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>)",
+        "returns_type": "Gatherer<T, A, R>",
+        "static": true,
+        "summary_en": "Returns a new, sequential, Gatherer described by the given initializer and integrator.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "initializer",
+            "doc": "the initializer function for the new gatherer"
+          },
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<A>",
+            "doc": "the type of state for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "ofSequential-Void-T-R-Void-GathererDownstream": {
+        "kind": "method",
+        "name": "ofSequential",
+        "slug": "ofSequential-Void-T-R-Void-GathererDownstream",
+        "params": "java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>, java.util.function.BiConsumer<java.lang.Void, java.util.stream.Gatherer.Downstream<? super R>>",
+        "signature": "public static Gatherer<T, Void, R> ofSequential(java.util.stream.Gatherer.Integrator<java.lang.Void, T, R>, java.util.function.BiConsumer<java.lang.Void, java.util.stream.Gatherer.Downstream<? super R>>)",
+        "returns_type": "Gatherer<T, Void, R>",
+        "static": true,
+        "summary_en": "Returns a new, sequential, and stateless Gatherer described by the given integrator and finisher.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "finisher",
+            "doc": "the finisher function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "ofSequential-Supplier-GathererIntegratorA-T-R-BiConsumerA-GathererDownstream": {
+        "kind": "method",
+        "name": "ofSequential",
+        "slug": "ofSequential-Supplier-GathererIntegratorA-T-R-BiConsumerA-GathererDownstream",
+        "params": "java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>, java.util.function.BiConsumer<A, java.util.stream.Gatherer.Downstream<? super R>>",
+        "signature": "public static Gatherer<T, A, R> ofSequential(java.util.function.Supplier<A>, java.util.stream.Gatherer.Integrator<A, T, R>, java.util.function.BiConsumer<A, java.util.stream.Gatherer.Downstream<? super R>>)",
+        "returns_type": "Gatherer<T, A, R>",
+        "static": true,
+        "summary_en": "Returns a new, sequential, Gatherer described by the given initializer, integrator, and finisher.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "initializer",
+            "doc": "the initializer function for the new gatherer"
+          },
+          {
+            "name": "integrator",
+            "doc": "the integrator function for the new gatherer"
+          },
+          {
+            "name": "finisher",
+            "doc": "the finisher function for the new gatherer"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input elements for the new gatherer"
+          },
+          {
+            "name": "<A>",
+            "doc": "the type of state for the new gatherer"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results for the new gatherer"
+          }
+        ],
+        "returns": "the new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any argument is null"
+          }
+        ]
+      },
+      "Downstream": {
+        "kind": "nested",
+        "name": "Downstream",
+        "slug": "Downstream",
+        "params": "",
+        "signature": "public static interface Downstream<T>",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "A Downstream object is the next stage in a pipeline of operations, to which elements can be sent.",
+        "since": "24",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "the type of elements this downstream accepts"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Downstream<T>"
+      },
+      "Integrator-nested": {
+        "kind": "nested",
+        "name": "Integrator",
+        "slug": "Integrator-nested",
+        "params": "",
+        "signature": "public static interface Integrator<A, T, R>",
+        "returns_type": "interface",
+        "static": true,
+        "summary_en": "An Integrator receives elements and processes them, optionally using the supplied state, and optionally sends incremental results downstream.",
+        "since": "24",
+        "since_inherited": false,
+        "param_docs": [
+          {
+            "name": "<A>",
+            "doc": "the type of state used by this integrator"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of elements this integrator consumes"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results this integrator can produce"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "abstract": true,
+        "declaration": "public static interface Integrator<A, T, R>"
+      }
+    }
+  },
+  "java.util.stream.Gatherers": {
+    "simple": "Gatherers",
+    "kind": "class",
+    "declaration": "public final class Gatherers",
+    "since": "24",
+    "java8": false,
+    "summary_en": "Implementations of Gatherer that provide useful intermediate operations, such as windowing functions, folding functions, transforming elements concurrently, etc.",
+    "members": {
+      "fold": {
+        "kind": "method",
+        "name": "fold",
+        "slug": "fold",
+        "params": "java.util.function.Supplier<R>, java.util.function.BiFunction<? super R, ? super T, ? extends R>",
+        "signature": "public static Gatherer<T, ?, R> fold(java.util.function.Supplier<R>, java.util.function.BiFunction<? super R, ? super T, ? extends R>)",
+        "returns_type": "Gatherer<T, ?, R>",
+        "static": true,
+        "summary_en": "Returns a Gatherer that performs an ordered, <i>reduction-like</i>, transformation for scenarios where no combiner-function can be implemented, or for reductions which are intrinsically order-dependent.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "initial",
+            "doc": "the identity value for the fold operation"
+          },
+          {
+            "name": "folder",
+            "doc": "the folding function"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of elements the returned gatherer consumes"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of elements the returned gatherer produces"
+          }
+        ],
+        "returns": "a new Gatherer",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any of the parameters are null"
+          }
+        ]
+      },
+      "mapConcurrent": {
+        "kind": "method",
+        "name": "mapConcurrent",
+        "slug": "mapConcurrent",
+        "params": "int, java.util.function.Function<? super T, ? extends R>",
+        "signature": "public static Gatherer<T, ?, R> mapConcurrent(int, java.util.function.Function<? super T, ? extends R>)",
+        "returns_type": "Gatherer<T, ?, R>",
+        "static": true,
+        "summary_en": "An operation which executes a function concurrently with a configured level of max concurrency, using <a href=\"/java.base/java/lang/Thread.html#virtual-threads\">virtual threads</a>. This operation preserves the ordering of the stream.",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "maxConcurrency",
+            "doc": "the maximum concurrency desired"
+          },
+          {
+            "name": "mapper",
+            "doc": "a function to be executed concurrently"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of input"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of output"
+          }
+        ],
+        "returns": "a new Gatherer",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if maxConcurrency is less than 1"
+          },
+          {
+            "type": "NullPointerException",
+            "doc": "if mapper is null"
+          }
+        ]
+      },
+      "scan": {
+        "kind": "method",
+        "name": "scan",
+        "slug": "scan",
+        "params": "java.util.function.Supplier<R>, java.util.function.BiFunction<? super R, ? super T, ? extends R>",
+        "signature": "public static Gatherer<T, ?, R> scan(java.util.function.Supplier<R>, java.util.function.BiFunction<? super R, ? super T, ? extends R>)",
+        "returns_type": "Gatherer<T, ?, R>",
+        "static": true,
+        "summary_en": "Returns a Gatherer that performs a Prefix Scan -- an incremental accumulation -- using the provided functions. Starting with an initial value obtained from the Supplier, each subsequent value is obtained by applying the BiFunction to the current value and the next input element, after which the resulting value is produced downstream. <p>Example: {@snippet lang = java: // will contain: [\"1\", \"12\", \"123\", \"1234\", \"12345\", \"123456\", \"1234567\", \"12345678\", \"123456789\"] List<String> numberStrings = Stream.of(1,2,3,4,5,6,7,8,9) .gather( Gatherers.scan(() -> \"\", (string, number) -> string + number) ) .toList(); }",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "initial",
+            "doc": "the supplier of the initial value for the scanner"
+          },
+          {
+            "name": "scanner",
+            "doc": "the function to apply for each element"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of element which this gatherer consumes"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of element which this gatherer produces"
+          }
+        ],
+        "returns": "a new Gatherer which performs a prefix scan",
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if any of the parameters are null"
+          }
+        ]
+      },
+      "windowFixed": {
+        "kind": "method",
+        "name": "windowFixed",
+        "slug": "windowFixed",
+        "params": "int",
+        "signature": "public static Gatherer<TR, ?, List<TR>> windowFixed(int)",
+        "returns_type": "Gatherer<TR, ?, List<TR>>",
+        "static": true,
+        "summary_en": "Returns a Gatherer that gathers elements into windows -- encounter-ordered groups of elements -- of a fixed size. If the stream is empty then no window will be produced. The last window may contain fewer elements than the supplied window size. <p>Example: {@snippet lang = java: // will contain: [[1, 2, 3], [4, 5, 6], [7, 8]] List<List<Integer>> windows = Stream.of(1,2,3,4,5,6,7,8).gather(Gatherers.windowFixed(3)).toList(); }",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "windowSize",
+            "doc": "the size of the windows"
+          },
+          {
+            "name": "<TR>",
+            "doc": "the type of elements the returned gatherer consumes and the contents of the windows it produces"
+          }
+        ],
+        "returns": "a new gatherer which groups elements into fixed-size windows",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "when windowSize is less than 1"
+          }
+        ]
+      },
+      "windowSliding": {
+        "kind": "method",
+        "name": "windowSliding",
+        "slug": "windowSliding",
+        "params": "int",
+        "signature": "public static Gatherer<TR, ?, List<TR>> windowSliding(int)",
+        "returns_type": "Gatherer<TR, ?, List<TR>>",
+        "static": true,
+        "summary_en": "Returns a Gatherer that gathers elements into windows -- encounter-ordered groups of elements -- of a given size, where each subsequent window includes all elements of the previous window except for the least recent, and adds the next element in the stream. If the stream is empty then no window will be produced. If the size of the stream is smaller than the window size then only one window will be produced, containing all elements in the stream. <p>Example: {@snippet lang = java: // will contain: [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]] List<List<Integer>> windows2 = Stream.of(1,2,3,4,5,6,7,8).gather(Gatherers.windowSliding(2)).toList(); // will contain: [[1, 2, 3, 4, 5, 6], [2, 3, 4, 5, 6, 7], [3, 4, 5, 6, 7, 8]] List<List<Integer>> windows6 = Stream.of(1,2,3,4,5,6,7,8).gather(Gatherers.windowSliding(6)).toList(); }",
+        "since": "24",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "windowSize",
+            "doc": "the size of the windows"
+          },
+          {
+            "name": "<TR>",
+            "doc": "the type of elements the returned gatherer consumes and the contents of the windows it produces"
+          }
+        ],
+        "returns": "a new gatherer which groups elements into sliding windows",
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "when windowSize is less than 1"
+          }
+        ]
+      }
+    }
+  }
+}

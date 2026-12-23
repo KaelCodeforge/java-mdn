@@ -141,6 +141,19 @@ def family_slugs(entry, anchor):
     return [s for s, m in entry['members'].items() if (m.get('page') or m['slug']) == anchor]
 
 
+def check_jrefs(text, rel, issues):
+    """{{Jref}} 必须能被 compat.json 解析（与构建期宏同一套规则）。"""
+    for ref in JREF_RE.findall(text):
+        ref = ref.strip()
+        if '#' not in ref:
+            continue
+        c, m = ref.split('#', 1)
+        if c not in COMPAT:
+            issues.append((rel, 'error', f'{{{{Jref}}}} 指向不存在的类：{c}'))
+        elif not resolve(COMPAT[c], m):
+            issues.append((rel, 'error', f'{{{{Jref}}}} 指向不存在的成员：{ref}'))
+
+
 def check_page(path, rel, is_draft, issues, stats):
     text = path.read_text(encoding='utf-8')
     fm = frontmatter(text)
@@ -149,7 +162,9 @@ def check_page(path, rel, is_draft, issues, stats):
         return
     if '#' not in key:
         stats['class'] += 1
-        return                     # 类页由 flaws.py 管，这里只查成员页
+        # 类页的正文结构由 flaws.py 管；但 {{Jref}} 解析不了会在构建期直接报错，必须在这拦
+        check_jrefs(text, rel, issues)
+        return
     cls, anchor = key.split('#', 1)
     entry = COMPAT.get(cls)
     if not entry:
@@ -245,15 +260,7 @@ def check_page(path, rel, is_draft, issues, stats):
         issues.append((rel, 'error', f'宏少了一层花括号：{m.group(0)}'))
 
     # 4) Jref 必须能解析
-    for ref in JREF_RE.findall(text):
-        ref = ref.strip()
-        if '#' not in ref:
-            continue
-        c, m = ref.split('#', 1)
-        if c not in COMPAT:
-            issues.append((rel, 'error', f'{{{{Jref}}}} 指向不存在的类：{c}'))
-        elif not resolve(COMPAT[c], m):
-            issues.append((rel, 'error', f'{{{{Jref}}}} 指向不存在的成员：{ref}'))
+    check_jrefs(text, rel, issues)
 
     # 5) doctest：成对、非空、section 名字带族锚点
     #    流水线生成的页面（generated: true）还没有手写示例，显式标了「示例待补」就放行
@@ -321,6 +328,9 @@ def main():
     args = ap.parse_args()
 
     root = DRAFTS if args.drafts else CONTENT
+    if args.drafts and not args.paths and not DRAFTS.exists():
+        print('drafts/ 不存在（还没有用 draft_members.py 起草的页面），没什么可查的')
+        return 0
     targets = [Path(p) for p in args.paths] or [root]
     files = []
     for t in targets:

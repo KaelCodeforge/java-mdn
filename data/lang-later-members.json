@@ -1,4 +1,114 @@
 {
+  "java.lang.IO": {
+    "simple": "IO",
+    "kind": "class",
+    "declaration": "public final class IO",
+    "since": "25",
+    "java8": false,
+    "summary_en": "A collection of static methods that provide convenient access to System#in and System#out for line-oriented input and output. <p> The #readln() and #readln(String) methods decode bytes read from System.in into characters. The charset used for decoding is specified by the stdin.encoding property. If this property is not present, or if the charset it names cannot be loaded, then UTF-8 is used instead. Decoding always replaces malformed and unmappable byte sequences with the charset's default replacement string. <p> Charset decoding is set up upon the first call to one of the readln methods. Decoding may buffer additional bytes beyond those that have been decoded to characters returned to the application. After the first call to one of the readln methods, any subsequent use of System.in results in unspecified behavior.",
+    "members": {
+      "print": {
+        "kind": "method",
+        "name": "print",
+        "slug": "print",
+        "params": "Object",
+        "signature": "public static void print(Object)",
+        "returns_type": "void",
+        "static": true,
+        "summary_en": "Writes a string representation of the specified object to the standard output. <p> The effect is as if print(obj) had been called on System.out.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "the object to print, may be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "println": {
+        "kind": "method",
+        "name": "println",
+        "slug": "println",
+        "params": "",
+        "signature": "public static void println()",
+        "returns_type": "void",
+        "static": true,
+        "summary_en": "Writes a line separator to the standard output. <p> The effect is as if println() had been called on System.out.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": []
+      },
+      "println-Object": {
+        "kind": "method",
+        "name": "println",
+        "slug": "println-Object",
+        "params": "Object",
+        "signature": "public static void println(Object)",
+        "returns_type": "void",
+        "static": true,
+        "summary_en": "Writes a string representation of the specified object and then writes a line separator to the standard output. <p> The effect is as if println(obj) had been called on System.out.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "the object to print, may be null"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "readln": {
+        "kind": "method",
+        "name": "readln",
+        "slug": "readln",
+        "params": "",
+        "signature": "public static String readln()",
+        "returns_type": "String",
+        "static": true,
+        "summary_en": "Reads a single line of text from the standard input. <p> One line is read from the decoded input as if by BufferedReader.readLine() and then the result is returned. <p> If necessary, this method first sets up charset decoding, as described in above in the class specification.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": "a string containing the line read from the standard input, not including any line separator characters. Returns null if an end of stream has been reached without having read any characters.",
+        "throws": [
+          {
+            "type": "IOError",
+            "doc": "if an I/O error occurs"
+          }
+        ]
+      },
+      "readln-String": {
+        "kind": "method",
+        "name": "readln",
+        "slug": "readln-String",
+        "params": "String",
+        "signature": "public static String readln(String)",
+        "returns_type": "String",
+        "static": true,
+        "summary_en": "Writes a prompt and then reads a line of input. <p> Writes a prompt as if by calling print, and then reads a single line of text as if by calling readln. <p> If necessary, this method first sets up charset decoding, as described in above in the class specification.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "prompt",
+            "doc": "the prompt string, may be null"
+          }
+        ],
+        "returns": "a string containing the line read from the standard input, not including any line separator characters. Returns null if an end of stream has been reached without having read any characters.",
+        "throws": [
+          {
+            "type": "IOError",
+            "doc": "if an I/O error occurs"
+          }
+        ]
+      }
+    }
+  },
   "java.lang.IllegalCallerException": {
     "simple": "IllegalCallerException",
     "kind": "class",
@@ -1645,6 +1755,401 @@
         "returns": null,
         "throws": [],
         "declaration": "public static final class Carrier"
+      }
+    }
+  },
+  "java.lang.StableValue": {
+    "simple": "StableValue",
+    "kind": "interface",
+    "declaration": "public interface StableValue<T>",
+    "since": "25",
+    "java8": false,
+    "summary_en": "A stable value is a holder of contents that can be set at most once. <p> A StableValue<T> is typically created using the factory method StableValue.of()}. When created this way, the stable value is <em>unset</em>, which means it holds no <em>contents</em>. Its contents, of type T, can be <em>set</em> by calling trySet(), setOrThrow(), or orElseSet(). Once set, the contents can never change and can be retrieved by calling orElseThrow() , orElse(), or orElseSet(). <p> Consider the following example where a stable value field \"logger\" is a shallowly immutable holder of contents of type Logger and that is initially created as <em>unset</em>, which means it holds no contents. Later in the example, the state of the \"logger\" field is checked and if it is still <em>unset</em>, the contents is <em>set</em>: {@snippet lang = java: public class Component { // Creates a new unset stable value with no contents // @link substring=\"of\" target=\"#of\" : private final StableValue<Logger> logger = StableValue.of(); private Logger getLogger() { if (!logger.isSet()) { logger.trySet(Logger.create(Component.class)); } return logger.orElseThrow(); } public void process() { getLogger().info(\"Process started\"); // ... } } } <p> If getLogger() is called from several threads, several instances of Logger might be created. However, the contents can only be set at most once meaning the first writer wins. <p> In order to guarantee that, even under races, only one instance of Logger is ever created, the orElseSet() method can be used instead, where the contents are lazily computed, and atomically set, via a supplier. In the example below, the supplier is provided in the form of a lambda expression: {@snippet lang = java: public class Component { // Creates a new unset stable value with no contents // @link substring=\"of\" target=\"#of\" : private final StableValue<Logger> logger = StableValue.of(); private Logger getLogger() { return logger.orElseSet( () -> Logger.create(Component.class) ); } public void process() { getLogger().info(\"Process started\"); // ... } } } <p> The getLogger() method calls logger.orElseSet() on the stable value to retrieve its contents. If the stable value is <em>unset</em>, then orElseSet() evaluates the given supplier, and sets the contents to the result; the result is then returned to the client. In other words, orElseSet() guarantees that a stable value's contents is <em>set</em> before it returns. <p> Furthermore, orElseSet() guarantees that out of one or more suppliers provided, only at most one is ever evaluated, and that one is only ever evaluated once, even when logger.orElseSet() is invoked concurrently. This property is crucial as evaluation of the supplier may have side effects, for example, the call above to Logger.create() may result in storage resources being prepared. <h2 id=\"stable-functions\">Stable Functions</h2> Stable values provide the foundation for higher-level functional abstractions. A <em>stable supplier</em> is a supplier that computes a value and then caches it into a backing stable value storage for subsequent use. A stable supplier is created via the StableValue.supplier() factory, by providing an underlying Supplier which is invoked when the stable supplier is first accessed: {@snippet lang = java: public class Component { private final Supplier<Logger> logger = // @link substring=\"supplier\" target=\"#supplier(Supplier)\" : StableValue.supplier( () -> Logger.getLogger(Component.class) ); public void process() { logger.get().info(\"Process started\"); // ... } } } A stable supplier encapsulates access to its backing stable value storage. This means that code inside Component can obtain the logger object directly from the stable supplier, without having to go through an accessor method like getLogger(). <p> A <em>stable int function</em> is a function that takes an int parameter and uses it to compute a result that is then cached by the backing stable value storage for that parameter value. A stable IntFunction is created via the StableValue.intFunction() factory. Upon creation, the input range (i.e. [0, size)) is specified together with an underlying IntFunction which is invoked at most once per input value. In effect, the stable int function will act like a cache for the underlying IntFunction: {@snippet lang = java: final class PowerOf2Util { private PowerOf2Util() {} private static final int SIZE = 6; private static final IntFunction<Integer> UNDERLYING_POWER_OF_TWO = v -> 1 << v; private static final IntFunction<Integer> POWER_OF_TWO = // @link substring=\"intFunction\" target=\"#intFunction(int,IntFunction)\" : StableValue.intFunction(SIZE, UNDERLYING_POWER_OF_TWO); public static int powerOfTwo(int a) { return POWER_OF_TWO.apply(a); } } int result = PowerOf2Util.powerOfTwo(4); // May eventually constant fold to 16 at runtime } The PowerOf2Util.powerOfTwo() function is a <em>partial function</em> that only allows a subset [0, 5] of the underlying function's UNDERLYING_POWER_OF_TWO input range. <p> A <em>stable function</em> is a function that takes a parameter (of type T) and uses it to compute a result (of type R) that is then cached by the backing stable value storage for that parameter value. A stable function is created via the StableValue.function() factory. Upon creation, the input Set is specified together with an underlying Function which is invoked at most once per input value. In effect, the stable function will act like a cache for the underlying Function: {@snippet lang = java: class Log2Util { private Log2Util() {} private static final Set<Integer> KEYS = Set.of(1, 2, 4, 8, 16, 32); private static final UnaryOperator<Integer> UNDERLYING_LOG2 = i -> 31 - Integer.numberOfLeadingZeros(i); private static final Function<Integer, Integer> LOG2 = // @link substring=\"function\" target=\"#function(Set,Function)\" : StableValue.function(KEYS, UNDERLYING_LOG2); public static int log2(int a) { return LOG2.apply(a); } } int result = Log2Util.log2(16); // May eventually constant fold to 4 at runtime } The Log2Util.log2() function is a <em>partial function</em> that only allows a subset {1, 2, 4, 8, 16, 32} of the underlying function's UNDERLYING_LOG2 input range. <h2 id=\"stable-collections\">Stable Collections</h2> Stable values can also be used as backing storage for collections. A <em>stable list</em> is an unmodifiable list, backed by an array of stable values. The stable list elements are computed when they are first accessed, using a provided IntFunction: {@snippet lang = java: final class PowerOf2Util { private PowerOf2Util() {} private static final int SIZE = 6; private static final IntFunction<Integer> UNDERLYING_POWER_OF_TWO = v -> 1 << v; private static final List<Integer> POWER_OF_TWO = // @link substring=\"list\" target=\"#list(int,IntFunction)\" : StableValue.list(SIZE, UNDERLYING_POWER_OF_TWO); public static int powerOfTwo(int a) { return POWER_OF_TWO.get(a); } } int result = PowerOf2Util.powerOfTwo(4); // May eventually constant fold to 16 at runtime } <p> Similarly, a <em>stable map</em> is an unmodifiable map whose keys are known at construction. The stable map values are computed when they are first accessed, using a provided Function: {@snippet lang = java: class Log2Util { private Log2Util() {} private static final Set<Integer> KEYS = Set.of(1, 2, 4, 8, 16, 32); private static final UnaryOperator<Integer> UNDERLYING_LOG2 = i -> 31 - Integer.numberOfLeadingZeros(i); private static final Map<Integer, INTEGER> LOG2 = // @link substring=\"map\" target=\"#map(Set,Function)\" : StableValue.map(CACHED_KEYS, UNDERLYING_LOG2); public static int log2(int a) { return LOG2.get(a); } } int result = Log2Util.log2(16); // May eventually constant fold to 4 at runtime } <h2 id=\"composition\">Composing stable values</h2> A stable value can depend on other stable values, forming a dependency graph that can be lazily computed but where access to individual elements can still be performant. In the following example, a single Foo and a Bar instance (that is dependent on the Foo instance) are lazily created, both of which are held by stable values: {@snippet lang = java: public final class DependencyUtil { private DependencyUtil() {} public static class Foo { // ... } public static class Bar { public Bar(Foo foo) { // ... } } private static final Supplier<Foo> FOO = StableValue.supplier(Foo::new); private static final Supplier<Bar> BAR = StableValue.supplier(() -> new Bar(FOO.get())); public static Foo foo() { return FOO.get(); } public static Bar bar() { return BAR.get(); } } } Calling bar() will create the Bar singleton if it is not already created. Upon such a creation, the dependent Foo will first be created if the Foo does not already exist. <p> Another example, which has a more complex dependency graph, is to compute the Fibonacci sequence lazily: {@snippet lang = java: public final class Fibonacci { private Fibonacci() {} private static final int MAX_SIZE_INT = 46; private static final IntFunction<Integer> FIB = StableValue.intFunction(MAX_SIZE_INT, Fibonacci::fib); public static int fib(int n) { return n < 2 ? n : FIB.apply(n - 1) + FIB.apply(n - 2); } } } Both FIB and Fibonacci::fib recurse into each other. Because the stable int function FIB caches intermediate results, the initial computational complexity is reduced from exponential to linear compared to a traditional non-caching recursive fibonacci method. Once computed, the VM is free to constant-fold expressions like Fibonacci.fib(5). <p> The fibonacci example above is a directed acyclic graph (i.e., it has no circular dependencies and is therefore a dependency tree): {@snippet lang=text : ___________fib(5)____________ / \\ ____fib(4)____ ____fib(3)____ / \\ / \\ fib(3) fib(2) fib(2) fib(1) / \\ / \\ / \\ fib(2) fib(1) fib(1) fib(0) fib(1) fib(0) } If there are circular dependencies in a dependency graph, a stable value will eventually throw an IllegalStateException upon referencing elements in a circularity. <h2 id=\"thread-safety\">Thread Safety</h2> The contents of a stable value is guaranteed to be set at most once. If competing threads are racing to set a stable value, only one update succeeds, while the other updates are blocked until the stable value is set, whereafter the other updates observes the stable value is set and leave the stable value unchanged. <p> The at-most-once write operation on a stable value that succeeds (e.g. trySet()) <em>happens-before</em> any successful read operation (e.g. #orElseThrow()). A successful write operation can be either: <ul> <li>a #trySet(Object) that returns true,</li> <li>a #setOrThrow(Object) that does not throw, or</li> <li>an #orElseSet(Supplier) that successfully runs the supplier</li> </ul> A successful read operation can be either: <ul> <li>a #orElseThrow() that does not throw,</li> <li>a orElse(other) that does not return the other value</li> <li>an #orElseSet(Supplier) that does not throw, or</li> <li>an #isSet() that returns true</li> </ul> <p> The method #orElseSet(Supplier) guarantees that the provided Supplier is invoked successfully at most once, even under race. Invocations of #orElseSet(Supplier) form a total order of zero or more exceptional invocations followed by zero (if the contents were already set) or one successful invocation. Since stable functions and stable collections are built on top of the same principles as orElseSet() they too are thread safe and guarantee at-most-once-per-input invocation. <h2 id=\"performance\">Performance</h2> As the contents of a stable value can never change after it has been set, a JVM implementation may, for a set stable value, elide all future reads of that stable value, and instead directly use any contents that it has previously observed. This is true if the reference to the stable value is a constant (e.g. in cases where the stable value itself is stored in a static final field). Stable functions and collections are built on top of StableValue. As such, they might also be eligible for the same JVM optimizations as for StableValue.",
+    "members": {
+      "equals": {
+        "kind": "method",
+        "name": "equals",
+        "slug": "equals",
+        "params": "Object",
+        "signature": "public abstract boolean equals(Object)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "{@return true if this == obj, false otherwise}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "obj",
+            "doc": "to check for equality"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "function": {
+        "kind": "method",
+        "name": "function",
+        "slug": "function",
+        "params": "java.util.Set<? extends T>, java.util.function.Function<? super T, ? extends R>",
+        "signature": "public static Function<T, R> function(java.util.Set<? extends T>, java.util.function.Function<? super T, ? extends R>)",
+        "returns_type": "Function<T, R>",
+        "static": true,
+        "summary_en": "{@return a new stable Function} <p> The returned function is a caching function that, for each allowed input in the given set of inputs, records the values of the provided underlying function upon being first accessed via the returned function's apply() method. If the returned function is invoked with an input that is not in inputs, an IllegalArgumentException will be thrown. <p> The provided underlying function is guaranteed to be successfully invoked at most once per allowed input, even in a multi-threaded environment. Competing threads invoking the returned function's apply() method when a value is already under computation will block until a value is computed or an exception is thrown by the computing thread. <p> If invoking the provided underlying function throws an exception, it is rethrown to the initial caller and no contents is recorded. <p> If the provided underlying function recursively calls the returned function for the same input, an IllegalStateException will be thrown.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "inputs",
+            "doc": "the set of (non-null) allowed input values"
+          },
+          {
+            "name": "underlying",
+            "doc": "Function used to compute cached values"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of the input to the returned Function"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results delivered by the returned Function"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the provided set of inputs contains a null element."
+          }
+        ]
+      },
+      "hashCode": {
+        "kind": "method",
+        "name": "hashCode",
+        "slug": "hashCode",
+        "params": "",
+        "signature": "public abstract int hashCode()",
+        "returns_type": "int",
+        "static": false,
+        "summary_en": "{@return the code of this object}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "intFunction": {
+        "kind": "method",
+        "name": "intFunction",
+        "slug": "intFunction",
+        "params": "int, java.util.function.IntFunction<? extends R>",
+        "signature": "public static IntFunction<R> intFunction(int, java.util.function.IntFunction<? extends R>)",
+        "returns_type": "IntFunction<R>",
+        "static": true,
+        "summary_en": "{@return a new stable IntFunction} <p> The returned function is a caching function that, for each allowed int input, records the values of the provided underlying function upon being first accessed via the returned function's apply() method. If the returned function is invoked with an input that is not in the range [0, size), an IllegalArgumentException will be thrown. <p> The provided underlying function is guaranteed to be successfully invoked at most once per allowed input, even in a multi-threaded environment. Competing threads invoking the returned function's apply() method when a value is already under computation will block until a value is computed or an exception is thrown by the computing thread. <p> If invoking the provided underlying function throws an exception, it is rethrown to the initial caller and no contents is recorded. <p> If the provided underlying function recursively calls the returned function for the same input, an IllegalStateException will be thrown.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "size",
+            "doc": "the upper bound of the range [0, size) indicating the allowed inputs"
+          },
+          {
+            "name": "underlying",
+            "doc": "IntFunction used to compute cached values"
+          },
+          {
+            "name": "<R>",
+            "doc": "the type of results delivered by the returned IntFunction"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the provided size is negative."
+          }
+        ]
+      },
+      "isSet": {
+        "kind": "method",
+        "name": "isSet",
+        "slug": "isSet",
+        "params": "",
+        "signature": "public abstract boolean isSet()",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "{@return true if the contents is set, false otherwise}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "list": {
+        "kind": "method",
+        "name": "list",
+        "slug": "list",
+        "params": "int, java.util.function.IntFunction<? extends E>",
+        "signature": "public static List<E> list(int, java.util.function.IntFunction<? extends E>)",
+        "returns_type": "List<E>",
+        "static": true,
+        "summary_en": "{@return a new stable list with the provided size} <p> The returned list is an unmodifiable list with the provided size. The list's elements are computed via the provided mapper when they are first accessed (e.g. via List::get). <p> The provided mapper function is guaranteed to be successfully invoked at most once per list index, even in a multi-threaded environment. Competing threads accessing an element already under computation will block until an element is computed or an exception is thrown by the computing thread. <p> If invoking the provided mapper function throws an exception, it is rethrown to the initial caller and no value for the element is recorded. <p> Any subList or List#reversed() views of the returned list are also stable. <p> The returned list and its subList or List#reversed() views implement the RandomAccess interface. <p> The returned list is unmodifiable and does not implement the operations in the List interface. <p> If the provided mapper recursively calls the returned list for the same index, an IllegalStateException will be thrown.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "size",
+            "doc": "the size of the returned list"
+          },
+          {
+            "name": "mapper",
+            "doc": "to invoke whenever an element is first accessed (may return null)"
+          },
+          {
+            "name": "<E>",
+            "doc": "the type of elements in the returned list"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalArgumentException",
+            "doc": "if the provided size is negative."
+          }
+        ]
+      },
+      "map": {
+        "kind": "method",
+        "name": "map",
+        "slug": "map",
+        "params": "java.util.Set<K>, java.util.function.Function<? super K, ? extends V>",
+        "signature": "public static Map<K, V> map(java.util.Set<K>, java.util.function.Function<? super K, ? extends V>)",
+        "returns_type": "Map<K, V>",
+        "static": true,
+        "summary_en": "{@return a new stable map with the provided keys} <p> The returned map is an unmodifiable map whose keys are known at construction. The map's values are computed via the provided mapper when they are first accessed (e.g. via Map::get). <p> The provided mapper function is guaranteed to be successfully invoked at most once per key, even in a multi-threaded environment. Competing threads accessing a value already under computation will block until an element is computed or an exception is thrown by the computing thread. <p> If invoking the provided mapper function throws an exception, it is rethrown to the initial caller and no value associated with the provided key is recorded. <p> Any Map#values() or Map#entrySet() views of the returned map are also stable. <p> The returned map is unmodifiable and does not implement the operations in the Map interface. <p> If the provided mapper recursively calls the returned map for the same key, an IllegalStateException will be thrown.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "keys",
+            "doc": "the (non-null) keys in the returned map"
+          },
+          {
+            "name": "mapper",
+            "doc": "to invoke whenever an associated value is first accessed (may return null)"
+          },
+          {
+            "name": "<K>",
+            "doc": "the type of keys maintained by the returned map"
+          },
+          {
+            "name": "<V>",
+            "doc": "the type of mapped values in the returned map"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NullPointerException",
+            "doc": "if the provided set of inputs contains a null element."
+          }
+        ]
+      },
+      "of": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of",
+        "params": "",
+        "signature": "public static StableValue<T> of()",
+        "returns_type": "StableValue<T>",
+        "static": true,
+        "summary_en": "{@return a new unset stable value} <p> An unset stable value has no contents.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "<T>",
+            "doc": "type of the contents"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "of-T": {
+        "kind": "method",
+        "name": "of",
+        "slug": "of-T",
+        "params": "T",
+        "signature": "public static StableValue<T> of(T)",
+        "returns_type": "StableValue<T>",
+        "static": true,
+        "summary_en": "{@return a new pre-set stable value with the provided contents}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "contents",
+            "doc": "to set"
+          },
+          {
+            "name": "<T>",
+            "doc": "type of the contents"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "orElse": {
+        "kind": "method",
+        "name": "orElse",
+        "slug": "orElse",
+        "params": "T",
+        "signature": "public abstract T orElse(T)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "{@return the contents if set, otherwise, returns the provided other value}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "other",
+            "doc": "to return if the contents is not set"
+          }
+        ],
+        "returns": null,
+        "throws": [],
+        "abstract": true
+      },
+      "orElseSet": {
+        "kind": "method",
+        "name": "orElseSet",
+        "slug": "orElseSet",
+        "params": "java.util.function.Supplier<? extends T>",
+        "signature": "public abstract T orElseSet(java.util.function.Supplier<? extends T>)",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "{@return the contents; if unset, first attempts to compute and set the contents using the provided supplier} <p> The provided supplier is guaranteed to be invoked at most once if it completes without throwing an exception. If this method is invoked several times with different suppliers, only one of them will be invoked provided it completes without throwing an exception. <p> If the supplier throws an (unchecked) exception, the exception is rethrown and no contents is set. The most common usage is to construct a new object serving as a lazily computed value or memoized result, as in: {@snippet lang=java: Value v = stable.orElseSet(Value::new); } <p> When this method returns successfully, the contents is always set. <p> The provided supplier will only be invoked once even if invoked from several threads unless the supplier throws an exception.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "supplier",
+            "doc": "to be used for computing the contents, if not previously set"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if the provided supplier recursively attempts to set this stable value."
+          }
+        ],
+        "abstract": true
+      },
+      "orElseThrow": {
+        "kind": "method",
+        "name": "orElseThrow",
+        "slug": "orElseThrow",
+        "params": "",
+        "signature": "public abstract T orElseThrow()",
+        "returns_type": "T",
+        "static": false,
+        "summary_en": "{@return the contents if set, otherwise, throws NoSuchElementException}",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [],
+        "returns": null,
+        "throws": [
+          {
+            "type": "NoSuchElementException",
+            "doc": "if no contents is set"
+          }
+        ],
+        "abstract": true
+      },
+      "setOrThrow": {
+        "kind": "method",
+        "name": "setOrThrow",
+        "slug": "setOrThrow",
+        "params": "T",
+        "signature": "public abstract void setOrThrow(T)",
+        "returns_type": "void",
+        "static": false,
+        "summary_en": "Sets the contents of this StableValue to the provided contents, or, if already set, throws IllegalStateException. <p> When this method returns (or throws an exception), the contents is always set.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "contents",
+            "doc": "to set"
+          }
+        ],
+        "returns": null,
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if the contents was already set"
+          },
+          {
+            "type": "IllegalStateException",
+            "doc": "if a supplier invoked by #orElseSet(Supplier) recursively attempts to set this stable value by calling this method directly or indirectly."
+          }
+        ],
+        "abstract": true
+      },
+      "supplier": {
+        "kind": "method",
+        "name": "supplier",
+        "slug": "supplier",
+        "params": "java.util.function.Supplier<? extends T>",
+        "signature": "public static Supplier<T> supplier(java.util.function.Supplier<? extends T>)",
+        "returns_type": "Supplier<T>",
+        "static": true,
+        "summary_en": "{@return a new stable supplier} <p> The returned supplier is a caching supplier that records the value of the provided underlying supplier upon being first accessed via the returned supplier's get() method. <p> The provided underlying supplier is guaranteed to be successfully invoked at most once even in a multi-threaded environment. Competing threads invoking the returned supplier's get() method when a value is already under computation will block until a value is computed or an exception is thrown by the computing thread. The competing threads will then observe the newly computed value (if any) and will then never execute the underlying supplier. <p> If the provided underlying supplier throws an exception, it is rethrown to the initial caller and no contents is recorded. <p> If the provided underlying supplier recursively calls the returned supplier, an IllegalStateException will be thrown.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "underlying",
+            "doc": "supplier used to compute a cached value"
+          },
+          {
+            "name": "<T>",
+            "doc": "the type of results supplied by the returned supplier"
+          }
+        ],
+        "returns": null,
+        "throws": []
+      },
+      "trySet": {
+        "kind": "method",
+        "name": "trySet",
+        "slug": "trySet",
+        "params": "T",
+        "signature": "public abstract boolean trySet(T)",
+        "returns_type": "boolean",
+        "static": false,
+        "summary_en": "Tries to set the contents of this StableValue to the provided contents. The contents of this StableValue can only be set once, implying this method only returns true once. <p> When this method returns, the contents of this StableValue is always set.",
+        "since": "25",
+        "since_inherited": true,
+        "param_docs": [
+          {
+            "name": "contents",
+            "doc": "to set"
+          }
+        ],
+        "returns": "true if the contents of this StableValue was set to the provided contents, false otherwise",
+        "throws": [
+          {
+            "type": "IllegalStateException",
+            "doc": "if a supplier invoked by #orElseSet(Supplier) recursively attempts to set this stable value by calling this method directly or indirectly."
+          }
+        ],
+        "abstract": true
       }
     }
   },

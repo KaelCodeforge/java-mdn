@@ -276,15 +276,19 @@ def slugs(titles):
     return out
 
 
-def dump_types(names, home=JDK8_HOME):
-    """用指定 JDK 反射出这些类型的成员清单"""
+def dump_types(names, home=JDK8_HOME, preview=False):
+    """用指定 JDK 反射出这些类型的成员清单。preview=True 时给 JVM 加 --enable-preview，
+    否则预览 API（如 java.lang.StableValue）会因类文件带预览标记而加载失败。"""
     WORK.mkdir(parents=True, exist_ok=True)
     lst = WORK / 'gen.txt'
     lst.write_text('\n'.join(sorted(names)) + '\n', encoding='utf-8')
     subprocess.run([str(Path(home) / 'bin' / 'javac'), '-d', str(WORK),
                     str(ROOT / 'scripts' / 'java' / 'DumpLang.java')],
                    check=True, capture_output=True, text=True)
-    res = subprocess.run([str(Path(home) / 'bin' / 'java'), '-cp', str(WORK), 'DumpLang', str(lst)],
+    java_cmd = [str(Path(home) / 'bin' / 'java')]
+    if preview:
+        java_cmd.append('--enable-preview')
+    res = subprocess.run(java_cmd + ['-cp', str(WORK), 'DumpLang', str(lst)],
                          check=True, capture_output=True, text=True)
     return json.loads(res.stdout)
 
